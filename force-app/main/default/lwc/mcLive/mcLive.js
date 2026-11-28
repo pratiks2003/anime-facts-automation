@@ -215,7 +215,7 @@ export default class McLive extends LightningElement {
             keys.forEach((k) => this.seen.add(k));
             this.firstLoad = false;
         });
-        return list;
+        return list.reverse(); // newest first (owner preference)
     }
     get hasEvents() { return this.events.length > 0; }
 

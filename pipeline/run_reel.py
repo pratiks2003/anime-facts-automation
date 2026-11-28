@@ -200,14 +200,17 @@ def publish_to_instagram(video: Path, caption: str, thumb_offset_ms: int, video_
     # a designed cover (public JPEG) beats a frame offset; Meta ignores thumb_offset when cover_url is set
     extra.update({"cover_url": cover_url} if cover_url else {"thumb_offset_ms": thumb_offset_ms})
     result = None
+    def blocked(exc) -> bool:  # Meta "API access blocked" (code 200): never retry - it worsens the account flag
+        return getattr(exc, "code", None) == 200 or "access blocked" in str(exc).lower()
+
     if audio and audio_video_url:
         try:
             result = ig.publish_reel(caption, video_url=audio_video_url, publish=True, audio=audio, **extra)
             if result.published and result.media_id:
                 return result.media_id, result.permalink, True
         except (InstagramAPIError, ContainerError) as exc:
-            if "publish:" in str(exc):
-                raise  # the container was fine; don't risk a duplicate post via the fallback
+            if "publish:" in str(exc) or blocked(exc):
+                raise  # duplicate-post risk, or Meta blocked the app: stop here, no fallbacks
             log(f"Instagram audio publish failed ({exc}); posting the library-music cut instead")
         result = None
     if video_url:
@@ -216,8 +219,8 @@ def publish_to_instagram(video: Path, caption: str, thumb_offset_ms: int, video_
         except (InstagramAPIError, ContainerError) as exc:
             if trial and isinstance(exc, InstagramAPIError) and exc.code == 10:
                 raise TrialNotAvailable(str(exc)) from None  # account not eligible for Trial Reels yet
-            if "publish:" in str(exc):
-                raise  # the container was fine; don't risk a duplicate post via the fallback
+            if "publish:" in str(exc) or blocked(exc):
+                raise  # duplicate-post risk, or Meta blocked the app: stop here, no fallbacks
             log(f"video_url publish failed ({exc}); trying direct upload")
     if result is None:
         result = ig.publish_reel(caption, video_path=str(video), publish=True, **extra)

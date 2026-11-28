@@ -803,7 +803,18 @@ def generate(args, sf) -> int:
     if linked:
         fields["Anime__r"] = {"AniList_Id__c": plan.anilist_id}
     if not manifest["publishable"]:
-        raise RuntimeError(f"not publishable: unverified={manifest['unverified_knowledge_ids']} missing={manifest['missing_knowledge_ids']}")
+        reasons = []
+        if not manifest.get("knowledge_ids"):
+            reasons.append("the script cites NO verified facts (every Reel must be grounded in at least one; a theory/What If "
+                           "angle still needs real facts to build on) - remake citing facts, the show is not necessarily exhausted")
+        if manifest.get("unverified_knowledge_ids"):
+            reasons.append(f"cites unverified facts {manifest['unverified_knowledge_ids']}")
+        if manifest.get("missing_knowledge_ids"):
+            reasons.append(f"cites unknown fact ids {manifest['missing_knowledge_ids']}")
+        errors = (manifest.get("validation") or {}).get("errors") or []
+        if errors:
+            reasons.append(f"video validation errors: {errors[:3]}")
+        raise RuntimeError("not publishable: " + ("; ".join(reasons) or "unknown reason"))
 
     if trending_sound:
         fields.update(Approval_Status__c="Pending", Needs_Trending_Sound__c=True,

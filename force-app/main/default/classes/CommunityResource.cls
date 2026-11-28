@@ -10,6 +10,14 @@ global with sharing class CommunityResource {
 
     @HttpPost
     global static void run() {
+        try {
+            runInner();
+        } finally {
+            AiBudget.flush();  // save this request's AI usage (after its AI calls)
+        }
+    }
+
+    private static void runInner() {
         RestResponse res = RestContext.response;
         res.addHeader('Content-Type', 'application/json');
         try {
@@ -46,10 +54,18 @@ global with sharing class CommunityResource {
                 res.responseBody = Blob.valueOf(JSON.serialize(new Map<String, Object>{ 'auto_reply' => autoReply, 'replies' => new List<Object>(), 'ideas_added' => 0 }));
                 return;
             }
-            Map<String, Object> out = PromptRunner.runJson(
-                'Insta_Community_Manager',
-                new Map<String, Object>{ 'reel' => request.get('reel'), 'comments' => fresh }
-            );
+            Map<String, Object> out;
+            try {
+                out = PromptRunner.runJson(
+                    'Insta_Community_Manager',
+                    new Map<String, Object>{ 'reel' => request.get('reel'), 'comments' => fresh }
+                );
+            } catch (AiBudget.ExhaustedException e) {  // Reels keep their AI; replies wait until tomorrow
+                res.statusCode = 200;
+                res.responseBody = Blob.valueOf(JSON.serialize(new Map<String, Object>{ 'auto_reply' => autoReply, 'replies' => new List<Object>(),
+                    'ideas_added' => 0, 'budget_exhausted' => true, 'message' => e.getMessage() }));
+                return;
+            }
             List<Social_Post__c> posts = [SELECT Id FROM Social_Post__c WHERE Instagram_Media_Id__c = :mediaId LIMIT 1];
             Id postId = posts.isEmpty() ? null : posts[0].Id;
             Set<String> categories = new Set<String>();

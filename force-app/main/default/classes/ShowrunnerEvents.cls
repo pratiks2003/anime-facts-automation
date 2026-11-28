@@ -70,6 +70,7 @@ public with sharing class ShowrunnerEvents {
                 ShowrunnerSupport.log('Planner', 'Handled event', reelId, 'EVENT plan_due ' + reelId + '\n\nShowrunner: ' + answers.get(reelId)
                     + (fallback.isEmpty() ? '' : '\n(No plan submitted for some slots: rendered with the default plan.)'), false, 'info');
             }
+            AiBudget.flush();
         }
     }
 
@@ -113,6 +114,7 @@ public with sharing class ShowrunnerEvents {
                 }
                 ShowrunnerSupport.log(agent, action, reelId, event + '\n\nShowrunner: ' + answer, false, 'info');
             }
+            AiBudget.flush();
         }
     }
 
@@ -123,6 +125,7 @@ public with sharing class ShowrunnerEvents {
         Invocable.Action action = Invocable.Action.createCustomAction('generateAiAgentResponse', AGENT);
         action.setInvocationParameter('userMessage', message);
         Invocable.Action.Result result = action.invoke()[0];
+        AiBudget.note('agents');
         if (!result.isSuccess()) {
             return 'Agent error: ' + JSON.serialize(result.getErrors()).abbreviate(500);
         }

@@ -16,6 +16,21 @@ public with sharing class PromptRunner {
     }
 
     public static String run(String templateName, String requestJson) {
+        String category = AiBudget.categoryOf(templateName);
+        AiBudget.check(category);  // comments have a daily cap; Reels are never blocked
+        try {
+            String text = generate(templateName, requestJson);
+            AiBudget.note(category);
+            return text;
+        } catch (AiBudget.ExhaustedException e) {
+            throw e;
+        } catch (Exception e) {
+            AiBudget.fail(category, e.getMessage());
+            throw e;
+        }
+    }
+
+    private static String generate(String templateName, String requestJson) {
         calls++;
         if (Test.isRunningTest()) {
             if (mock == null || !mock.containsKey(templateName) || mock.get(templateName).isEmpty()) {
@@ -23,6 +38,11 @@ public with sharing class PromptRunner {
             }
             return mock.get(templateName).remove(0);
         }
+        return firstText(templateName, ConnectApi.EinsteinLLM.generateMessagesForPromptTemplate(templateName, buildInput(requestJson)));
+    }
+
+    @TestVisible
+    private static ConnectApi.EinsteinPromptTemplateGenerationsInput buildInput(String requestJson) {
         ConnectApi.EinsteinPromptTemplateGenerationsInput input = new ConnectApi.EinsteinPromptTemplateGenerationsInput();
         ConnectApi.WrappedValue value = new ConnectApi.WrappedValue();
         value.value = requestJson;
@@ -30,11 +50,12 @@ public with sharing class PromptRunner {
         input.additionalConfig = new ConnectApi.EinsteinLlmAdditionalConfigInput();
         input.additionalConfig.applicationName = 'PromptBuilderPreview';
         input.isPreview = false;
-        ConnectApi.EinsteinPromptTemplateGenerationsRepresentation out = ConnectApi.EinsteinLLM.generateMessagesForPromptTemplate(
-            templateName,
-            input
-        );
-        if (out.generations == null || out.generations.isEmpty()) {
+        return input;
+    }
+
+    @TestVisible
+    private static String firstText(String templateName, ConnectApi.EinsteinPromptTemplateGenerationsRepresentation out) {
+        if (out == null || out.generations == null || out.generations.isEmpty()) {
             throw new PromptException(templateName + ' returned no generation');
         }
         return out.generations[0].text;

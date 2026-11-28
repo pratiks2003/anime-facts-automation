@@ -47,8 +47,14 @@ def run(days: int = 14, max_replies: int = 30, pause: float = 4.0, sleep=time.sl
             continue
         content = post.get("Content__r") or {}
         reel = {"format": content.get("Format__c"), "anime": (content.get("Anime__r") or {}).get("Name"), "hook": content.get("Hook__c")}
+        # questions and liked comments first: they matter most when the daily AI budget is tight
+        comments = sorted(comments, key=lambda c: ("?" not in (c.get("text") or ""), -(c.get("likes") or 0)))
         result = sf.apex_post("insta/studio/comments", {"media_id": media_id, "reel": reel,
                                                         "comments": [{k: c[k] for k in ("id", "text", "likes")} for c in comments]}) or {}
+        if result.get("budget_exhausted"):
+            print(f"[comments] {result.get('message') or 'daily comment AI budget used up'}; stopping (Reels are not affected)")
+            stats["budget_exhausted"] = True
+            break
         if "error" in result:
             print(f"[comments] agent error for {media_id}: {result['error']}")
             continue

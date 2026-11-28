@@ -35,6 +35,7 @@ public with sharing class ShowrunnerSystemHealth {
         }
         h.put('quality_checker_last_2_days', new Map<String, Object>{ 'checked' => checked, 'not_checked' => unchecked });
         h.put('reels_without_agent_plan_7d', unplanned);
+        h.put('ai_usage_today', AiBudget.summary());
         h.put('open_owner_items', [SELECT COUNT() FROM Agent_Activity__c WHERE Needs_Owner__c = true AND Resolved__c = false]);
         List<String> requests = new List<String>();
         for (Agent_Activity__c a : [SELECT Details__c FROM Agent_Activity__c WHERE Action__c IN ('Improvement request', 'Feature request')

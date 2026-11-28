@@ -17,6 +17,14 @@ global with sharing class TrendBriefResource {
 
     @HttpPost
     global static void run() {
+        try {
+            runInner();
+        } finally {
+            AiBudget.flush();  // save this request's AI usage (after its AI calls)
+        }
+    }
+
+    private static void runInner() {
         RestResponse res = RestContext.response;
         res.addHeader('Content-Type', 'application/json');
         try {

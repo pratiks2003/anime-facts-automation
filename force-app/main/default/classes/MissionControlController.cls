@@ -35,7 +35,7 @@ public with sharing class MissionControlController {
             return '';
         }
         try {
-            return ShowrunnerEvents.ask(question.abbreviate(2000));
+            return AiBudget.flushAfter(ShowrunnerEvents.ask(question.abbreviate(2000)));
         } catch (Exception e) {
             throw new AuraHandledException('The Showrunner could not answer right now: ' + e.getMessage());
         }

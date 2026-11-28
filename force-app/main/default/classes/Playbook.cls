@@ -22,6 +22,7 @@ public with sharing class Playbook {
         'avoid_shows' => new List<String>{ '[]', 'Shows to avoid (max 10).' },
         'format_mix' => new List<String>{ '{}', 'Preferred formats with weights 0-1, e.g. {"Fan Theory":0.4}.' },
         'hook_rules' => new List<String>{ '[]', 'Proven hook / editing rules backed by the scoreboard (max 8 short rules).' },
+        'comment_ai_daily_budget' => new List<String>{ '60', 'AI calls per day for comment replies (10-200). One call answers a whole batch of new comments on a Reel; Reels are never limited.' },
         'trending_audio_share' => new List<String>{ '0.7', 'Share of Reels that get a licensed trending Instagram track (0-1); the rest keep library music so the scoreboard can compare.' }
     };
 
@@ -130,6 +131,7 @@ public with sharing class Playbook {
         if (key == 'drop_after_losers') return range(value, 1, 4);
         if (key == 'drop_hours') return range(value, 12, 168);
         if (key == 'trending_audio_share') return range(value, 0, 1);
+        if (key == 'comment_ai_daily_budget') return range(value, 10, 200);
         if (key == 'focus_shows' || key == 'avoid_shows' || key == 'hook_rules') {
             if (!(value instanceof List<Object>)) return key + ' must be a JSON list of strings.';
             Integer max = key == 'hook_rules' ? 8 : 10;

@@ -49,7 +49,7 @@ public with sharing class MissionControlController {
         Map<String, Object> a = new Map<String, Object>{
             'automationEnabled' => s.Automation_Enabled__c == true,
             'dryRun' => s.Dry_Run__c == true,
-            'reelsPerDay' => s.Two_Reels_Per_Day__c != true ? 1 : (s.Three_Reels_Per_Day__c == true ? 3 : 2)
+            'reelsPerDay' => (s.Two_Reels_Per_Day__c != true ? 1 : (s.Three_Reels_Per_Day__c == true ? 3 : 2)) + (String.isNotBlank(s.Night_Slot_IST__c) ? 1 : 0)
         };
         Datetime next;
         String nextName;

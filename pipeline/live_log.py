@@ -139,6 +139,13 @@ def _fb(m):
     return {"title": "Cross-posted to Facebook Reels", "detail": m[1]}
 
 
+@rule(r"\[facebook\] Facebook status: (.*)", "growth")
+def _fb_status(m):
+    return {"title": "Facebook status: " + ("published" if "publish=published" in m[1] else
+                                          "draft - not public yet" if "publish=draft" in m[1] else "checking"),
+            "detail": m[1]}
+
+
 @rule(r"\[reel\] (FAILED .*)", "error")
 def _failed(m):
     return {"title": "Failed", "detail": m[1]}

@@ -25,6 +25,11 @@
                 <label>Evening</label>
             </value>
             <value>
+                <fullName>Night</fullName>
+                <default>false</default>
+                <label>Night</label>
+            </value>
+            <value>
                 <fullName>Manual</fullName>
                 <default>false</default>
                 <label>Manual</label>

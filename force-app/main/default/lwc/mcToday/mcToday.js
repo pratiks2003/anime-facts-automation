@@ -70,7 +70,7 @@ export default class McToday extends LightningElement {
         return sched.map((s) => {
             const idx = sorted.findIndex((x) => x.name === s.name);
             // a slot's Reel has a fixed id: R-<yyyyMMdd IST>-AM|MD|PM (test / dry-run Reels never take its place)
-            const slotId = 'R-' + todayKey.replace(/-/g, '') + '-' + ({ Morning: 'AM', Midday: 'MD', Evening: 'PM' }[s.name] || '');
+            const slotId = 'R-' + todayKey.replace(/-/g, '') + '-' + ({ Morning: 'AM', Midday: 'MD', Evening: 'PM', Night: 'NT' }[s.name] || '');
             let reel = reels.find((r) => r.id === slotId) || posted.find((r) => r.id === slotId);
             let state = s.done ? 'Missed' : 'Planned';
             let cls = 'pill';

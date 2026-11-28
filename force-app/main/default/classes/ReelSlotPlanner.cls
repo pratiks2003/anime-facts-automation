@@ -7,8 +7,9 @@ public with sharing class ReelSlotPlanner {
     public static final String MORNING = 'Morning';
     public static final String MIDDAY = 'Midday';
     public static final String EVENING = 'Evening';
+    public static final String NIGHT = 'Night';
     /** Slot -> External Id suffix (R-yyyyMMdd-AM / -MD / -PM). */
-    public static final Map<String, String> SUFFIX = new Map<String, String>{ 'Morning' => 'AM', 'Midday' => 'MD', 'Evening' => 'PM' };
+    public static final Map<String, String> SUFFIX = new Map<String, String>{ 'Morning' => 'AM', 'Midday' => 'MD', 'Evening' => 'PM', 'Night' => 'NT' };
 
     /** Slot name -> HH:mm (IST) for the enabled cadence: 1, 2 or 3 Reels a day. */
     public static Map<String, String> enabledSlots(InstaAgent_Settings__c settings) {
@@ -18,6 +19,9 @@ public with sharing class ReelSlotPlanner {
                 enabled.put(MIDDAY, String.isBlank(settings.Midday_Slot_IST__c) ? '13:30' : settings.Midday_Slot_IST__c);
             }
             enabled.put(EVENING, settings.Evening_Slot_IST__c);
+        }
+        if (String.isNotBlank(settings.Night_Slot_IST__c)) {  // 4th Reel for US/UK/DE/AU evenings
+            enabled.put(NIGHT, settings.Night_Slot_IST__c);
         }
         return enabled;
     }

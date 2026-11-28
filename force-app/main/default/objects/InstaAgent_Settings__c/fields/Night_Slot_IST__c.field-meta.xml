@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Night_Slot_IST__c</fullName>
+    <description>Optional 4th daily Reel (HH:mm IST), aimed at US/UK/DE/AU evenings. Blank = off.</description>
+    <label>Night Slot (IST)</label>
+    <length>5</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

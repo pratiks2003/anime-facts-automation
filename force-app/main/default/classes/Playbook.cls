@@ -15,8 +15,8 @@ public with sharing class Playbook {
         'explore_share' => new List<String>{ '0.2', 'Share of slots used to test something new (0.05-0.5); the rest repeat what is winning.' },
         'drop_after_losers' => new List<String>{ '2', 'Drop a show after this many loser Reels in a row (1-4).' },
         'drop_hours' => new List<String>{ '48', 'How long a dropped show stays dropped, in hours (12-168).' },
-        'slot_times' => new List<String>{ '{"Morning":"09:00","Midday":"13:30","Evening":"19:00"}',
-            'Posting times IST (07:00-23:30, at least 3 h apart). Changing this moves the real schedule.' },
+        'slot_times' => new List<String>{ '{"Morning":"09:00","Midday":"13:30","Evening":"19:00","Night":"03:00"}',
+            'Posting times IST (Morning/Midday/Evening/Night; Night targets US/UK/DE/AU evenings; at least 3 h apart). Changing this moves the real schedule.' },
         'style_defaults' => new List<String>{ '{}', 'Default editor style for every Reel (keys from get_editor_capabilities); the Planner can still override per Reel.' },
         'focus_shows' => new List<String>{ '[]', 'Shows to prioritise (max 10).' },
         'avoid_shows' => new List<String>{ '[]', 'Shows to avoid (max 10).' },
@@ -119,6 +119,7 @@ public with sharing class Playbook {
             if (t.containsKey('Morning')) s.Morning_Slot_IST__c = (String) t.get('Morning');
             if (t.containsKey('Midday')) s.Midday_Slot_IST__c = (String) t.get('Midday');
             if (t.containsKey('Evening')) s.Evening_Slot_IST__c = (String) t.get('Evening');
+            if (t.containsKey('Night')) s.Night_Slot_IST__c = (String) t.get('Night');
             upsert s;
         }
     }
@@ -153,16 +154,18 @@ public with sharing class Playbook {
         if (key == 'slot_times') {
             List<Integer> minutes = new List<Integer>();
             for (String slot : m.keySet()) {
-                if (slot != 'Morning' && slot != 'Midday' && slot != 'Evening') return 'slots are Morning, Midday and Evening.';
+                if (slot != 'Morning' && slot != 'Midday' && slot != 'Evening' && slot != 'Night') return 'slots are Morning, Midday, Evening and Night.';
                 String t = String.valueOf(m.get(slot));
                 if (!Pattern.matches('([01][0-9]|2[0-3]):[0-5][0-9]', t)) return slot + ' must be HH:mm.';
                 Integer mins = Integer.valueOf(t.left(2)) * 60 + Integer.valueOf(t.right(2));
-                if (mins < 7 * 60 || mins > 23 * 60 + 30) return slot + ' must be between 07:00 and 23:30 IST.';
                 minutes.add(mins);
             }
             minutes.sort();
             for (Integer i = 1; i < minutes.size(); i++) {
                 if (minutes[i] - minutes[i - 1] < 180) return 'slots must be at least 3 hours apart (posting-safety).';
+            }
+            if (minutes.size() > 1 && minutes[0] + 1440 - minutes[minutes.size() - 1] < 180) {
+                return 'slots must be at least 3 hours apart, also across midnight (posting-safety).';
             }
             return null;
         }

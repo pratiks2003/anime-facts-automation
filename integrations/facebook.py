@@ -35,6 +35,32 @@ def _call(method: str, url: str, params: Optional[dict] = None, headers: Optiona
         return json.loads(r.read().decode() or "{}")
 
 
+def report_status(video_id: str, page_token: str, version: str, opener=urllib.request.urlopen, polls: int = 6,
+                  wait: float = 15.0, sleep=None) -> Optional[str]:
+    """Ask Facebook what really happened (GET /{video-id}?fields=status): processing / ready / published / draft."""
+    import time
+
+    sleep = sleep or time.sleep
+    publish = None
+    for i in range(polls):
+        try:
+            st = _call("GET", f"{GRAPH}/{version}/{video_id}", {"fields": "status", "access_token": page_token}, opener=opener)
+        except Exception as exc:
+            log(f"status check failed ({type(exc).__name__}: {str(exc)[:120]})")
+            return None
+        status = st.get("status") or {}
+        video = status.get("video_status")
+        publish = (status.get("publishing_phase") or {}).get("publish_status")
+        if publish in ("published", "draft", "scheduled", "error") or video in ("error", "upload_failed", "expired"):
+            break
+        if i < polls - 1:
+            sleep(wait)
+    note = {"published": "public on the Page", "draft": "saved as a DRAFT - not public yet (the app is in Development mode: "
+            "only app-role users can see it until the app is switched to Live)"}.get(publish, "still processing")
+    log(f"Facebook status: video={video} publish={publish} - {note}")
+    return publish
+
+
 def cross_post_reel(video_url: str, description: str, opener=urllib.request.urlopen) -> Optional[str]:
     """Publish the same Reel on the Facebook Page. Returns the video id, or None (off / failed - never raises)."""
     page = os.environ.get("FB_PAGE_ID", "").strip()
@@ -51,6 +77,7 @@ def cross_post_reel(video_url: str, description: str, opener=urllib.request.urlo
         _call("POST", f"{GRAPH}/{version}/{page}/video_reels", {"upload_phase": "finish", "video_id": video_id,
               "video_state": "PUBLISHED", "description": description[:2000], "access_token": page_token}, opener=opener)
         log(f"cross-posted to Facebook Reels ({video_id})")
+        report_status(video_id, page_token, version, opener)
         return str(video_id)
     except Exception as exc:
         log(f"Facebook cross-post skipped ({type(exc).__name__}: {str(exc)[:200]})")

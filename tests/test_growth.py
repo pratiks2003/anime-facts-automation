@@ -88,3 +88,20 @@ class YouTubeTests(unittest.TestCase):
         for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
             os.environ.pop(k, None)
         self.assertIsNone(upload_short("x.mp4", "cap"))
+
+
+class FacebookStatusTests(unittest.TestCase):
+    def test_reports_draft_and_published(self):
+        import io, json as _j
+        from integrations.facebook import report_status
+        def opener_for(payload):
+            class R(io.BytesIO):
+                def __enter__(self): return self
+                def __exit__(self, *a): return False
+            return lambda req, timeout=0: R(_j.dumps(payload).encode())
+        self.assertEqual(report_status("v", "t", "v27.0", opener_for({"status": {"video_status": "ready",
+                         "publishing_phase": {"publish_status": "draft"}}}), sleep=lambda s: None), "draft")
+        self.assertEqual(report_status("v", "t", "v27.0", opener_for({"status": {"video_status": "ready",
+                         "publishing_phase": {"publish_status": "published"}}}), sleep=lambda s: None), "published")
+        from pipeline.live_log import parse
+        self.assertIn("draft", parse("[facebook] Facebook status: video=ready publish=draft - x")["title"])

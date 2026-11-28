@@ -177,7 +177,11 @@ CLIP_PROMPT = """You are the clip editor of a top anime edit page (millions of f
 You only use footage that makes the edit look premium and fits the exact words being said. Below are candidate video clips (one frame
 each) and the Reel's sentences. Approve a clip only if it is FINISHED {anime} anime footage (final colour animation or a
 clean official illustration) - reject rough sketches, storyboards, animation-process footage, logos/title cards, ads,
-game collabs, merchandise, live action and anything from another show.
+video-game footage or 3D/CGI renders (game collabs, gacha trailers), merchandise, live action and anything from another show.
+The Planner's direction for this Reel: {direction}
+If a sentence is about a specific character, only place a clip there when that character is clearly on screen. If the
+direction says the Reel is ONLY about one character (e.g. "Zoro only"), reject every clip where another main character is
+visible or the character is absent.
 For approved clips pick the sentence it fits best (the character/moment described), or null if it is only a generic
 hype shot of the show.
 
@@ -187,14 +191,15 @@ Sentences:
 Return ONLY JSON: {{"clips": [{{"clip": n, "approved": bool, "scene": sentence_number|null, "why": str}}]}}"""
 
 
-def approve_clips(gemini: Gemini, clip_dirs: List[str], scene_texts: List[str], anime: str) -> Optional[dict]:
+def approve_clips(gemini: Gemini, clip_dirs: List[str], scene_texts: List[str], anime: str,
+                  direction: str = "") -> Optional[dict]:
     """{clip_dir: scene_index|None} for approved clips (rejected ones are left out); None when unavailable."""
     from PIL import Image
 
     if not clip_dirs:
         return {}
     sentences = "\n".join(f"{i + 1}. {t[:200]}" for i, t in enumerate(scene_texts))
-    parts = [{"text": CLIP_PROMPT.format(anime=anime, sentences=sentences)}]
+    parts = [{"text": CLIP_PROMPT.format(anime=anime, sentences=sentences, direction=(direction or "(none)")[:900])}]
     for i, d in enumerate(clip_dirs):
         frames = sorted(__import__("pathlib").Path(d).glob("*.jpg"))
         if not frames:

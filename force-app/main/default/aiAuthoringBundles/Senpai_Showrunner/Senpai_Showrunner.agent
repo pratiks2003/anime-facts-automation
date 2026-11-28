@@ -368,6 +368,8 @@ subagent strategist:
                    Judge slots by how they do for that audience; never remove the Night slot (owner decision).
                  - slot_times: only with clear slot evidence (n >= 3 per slot) and at most once a week; keep 3 h gaps. Use
                    get_playbook data.audience_online_hours (followers online by hour) - post 30-60 min BEFORE the peaks.
+                 - clip_accounts: Reels with real anime clips beat still-picture Reels. When a show lacks clips, add its OFFICIAL
+                   Instagram accounts (the show's own page, its studio, its official distributor) - never fan or edit pages.
                  - trending_audio_share: compare by_audio on the scoreboard (Instagram trending audio vs library music); move the
                    share toward the winner once each side has n >= 4, but keep at least 0.1 on the other side to keep learning.
                  - never fight an automatic rollback without new evidence.

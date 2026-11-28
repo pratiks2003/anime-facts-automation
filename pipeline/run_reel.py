@@ -702,6 +702,11 @@ def generate(args, sf) -> int:
                                "effects": {str(i + 1) + ":" + str(sc.get("role")): sc.get("fx")
                                            for i, sc in enumerate(script.get("scenes") or []) if sc.get("fx")},
                                "style": directive.get("style")}
+    try:  # official Instagram accounts the agents added as clip sources (playbook clip_accounts)
+        rows = sf.query("SELECT Value__c FROM Agent_Playbook__c WHERE Key__c = 'clip_accounts' LIMIT 1") or []
+        script["clip_accounts_extra"] = [str(h).lstrip("@") for h in json.loads(rows[0]["Value__c"])][:10] if rows else []
+    except Exception:
+        script["clip_accounts_extra"] = []
     if editor_requests:
         report_feature_requests(sf, cid, editor_requests)
     trending_sound = False  # the owner wants zero manual steps: always render with library music

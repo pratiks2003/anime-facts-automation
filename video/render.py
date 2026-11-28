@@ -324,12 +324,17 @@ def gather_clips(script: dict, cache: Path, style: dict, inspector, accounts) ->
     from .official_art import anilist_gallery
 
     try:
+        from .official_accounts import official_accounts
+
         gallery = anilist_gallery(script["anime"])
         names = [n for n, _, _ in gallery.get("characters", [])][:8]
         wanted = int(sum(1 for _ in script["scenes"]) * 3 * style["clip_ratio"]) + 2
-        return find_clips(script["anime"], cache / "clips", style["grading"], inspector, list(accounts or []),
-                          gallery.get("trailer_id"), names, max_clips=min(20, wanted),
-                          show_accounts=gallery.get("instagram", []))
+        wiki = official_accounts(script["anime"])
+        show_accounts = list(dict.fromkeys(list(gallery.get("instagram", [])) + wiki["show"]))  # all on-topic
+        # studios + the agents' own list post about many shows: their captions must mention this one
+        watch = list(dict.fromkeys(list(accounts or []) + wiki["studios"] + list(script.get("clip_accounts_extra") or [])))
+        return find_clips(script["anime"], cache / "clips", style["grading"], inspector, watch,
+                          gallery.get("trailer_id"), names, max_clips=min(20, wanted), show_accounts=show_accounts)
     except Exception as exc:
         log(f"warning: clips unavailable ({type(exc).__name__}: {str(exc)[:160]})")
         return []
@@ -441,7 +446,8 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         gemini = Gemini.from_env() if images else None
         clip_scenes = None
         if clips:
-            approval = approve_clips(gemini, clips, [sc.get("narration", "") for sc in script["scenes"]], script["anime"]) \
+            approval = approve_clips(gemini, clips, [sc.get("narration", "") for sc in script["scenes"]], script["anime"],
+                                     direction=" ".join(str((script.get("direction") or {}).get(k) or "") for k in ("topic", "brief"))) \
                 if gemini else None
             if approval is None:  # no clip editor available: clips only as generic hook/outro motion
                 clip_scenes = {c: None for c in clips}

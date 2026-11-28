@@ -452,14 +452,22 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         shots = resolve_shots(script, narration, style, primary, cache, backup, extra_records, stock,
                               inspector=inspector, clips=clips, clip_scenes=clip_scenes) if images else [[] for _ in scene_assets]
         image_rejections = list(getattr(resolve_shots, "rejections", []))
+        vetted_out: set = set()
+        if images and gemini is not None:  # who is in each picture, checked BEFORE rendering (e.g. "Zoro only" briefs)
+            from .visual_qa import vet_pictures
+
+            vetted_out = vet_pictures(script, shots, gemini)
+            if vetted_out:
+                shots = resolve_shots(script, narration, style, primary, cache, backup, extra_records, stock,
+                                      inspector=reset(inspector), clips=clips, banned=vetted_out, clip_scenes=clip_scenes)
         music_file = local_music or (Path(music_asset.path) if music_asset else None)
         beats = audio_library.beat_times(music_file) if music_file else []
         log(f"beat sync: {len(beats)} beats" if beats else "beat sync: off (no steady pulse)")
         renderer = CinematicRenderer(script, narration, style, shots, handle=channel.get("handle", ""), beats=beats)
         visual_qa = run_visual_qa(script, narration, style, renderer, gemini, channel, beats,
                                   lambda banned: resolve_shots(script, narration, style, primary, cache, backup, extra_records,
-                                                               stock, inspector=reset(inspector), clips=clips, banned=banned,
-                                                               clip_scenes=clip_scenes))
+                                                               stock, inspector=reset(inspector), clips=clips,
+                                                               banned=set(banned) | vetted_out, clip_scenes=clip_scenes))
         renderer = visual_qa.pop("renderer", renderer)
     else:
         renderer = FrameRenderer(script, narration, handle=channel.get("handle", ""), sources_note=on_screen_sources,

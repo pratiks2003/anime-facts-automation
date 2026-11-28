@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import base64
 import json
+from pathlib import Path
 import os
 import re
 import sys
@@ -262,6 +263,61 @@ sketch / ad / wrong show / wrong character / unsafe, or null"}}"""
 
 NAME_STOP = {"this", "that", "they", "their", "what", "when", "with", "from", "even", "could", "would", "every",
              "anime", "manga", "season", "episode", "chapter", "fans", "real", "world", "berries", "million"}
+
+
+VET_PROMPT = """You are the photo editor of "Senpai Secrets", checking pictures BEFORE they are edited into a Reel about {anime}.
+The Planner's direction for this Reel: {direction}
+Each picture below comes with the narration sentence it will be shown under. REJECT a picture when:
+- it is from a different anime than {anime}, live action, a fan crossover / mash-up, merchandise, or mostly text;
+- the sentence (or the Reel's direction) is about a specific character and the picture shows a DIFFERENT main character,
+  or - when the direction says the Reel is ONLY about one character (e.g. "Zoro only") - ANY other main character is visible;
+- it clearly does not fit what the sentence says.
+Keep everything else (scenery, the right character, fitting moments). Be decisive, not picky about style.
+Return ONLY JSON: {{"reject": [{{"picture": n, "reason": "short reason"}}]}} (empty list if all are fine)."""
+
+
+def vet_pictures(script: dict, shots: List[List[str]], gemini, limit: int = 40) -> set:
+    """One Gemini call over every still picture chosen for the Reel, before rendering. Returns rejected paths."""
+    from PIL import Image
+
+    items = []
+    seen = set()
+    scenes = script.get("scenes") or []
+    for si, paths in enumerate(shots):
+        for path in paths or []:
+            if not path or path in seen or Path(path).is_dir():
+                continue  # video clips are vetted by the clip editor
+            seen.add(path)
+            items.append((si, path))
+    items = items[:limit]
+    if not items or gemini is None:
+        return set()
+    direction = script.get("direction") or {}
+    brief = " ".join(str(direction.get(k) or "") for k in ("topic", "brief")).strip() or "(none)"
+    parts = [{"text": VET_PROMPT.format(anime=script.get("anime", ""), direction=brief[:900])}]
+    for k, (si, path) in enumerate(items, start=1):
+        sentence = (scenes[si].get("narration") if si < len(scenes) else "") or ""
+        try:
+            img = Image.open(path).convert("RGB")
+        except Exception:
+            continue
+        parts.append({"text": f"Picture {k} - narration: \"{sentence[:220]}\""})
+        parts.append(jpeg_part(img, width=256))
+    result = gemini.json(parts)
+    if not result:
+        log("picture vet unavailable (Gemini busy); the after-render check still runs")
+        return set()
+    bad = set()
+    for row in result.get("reject") or []:
+        try:
+            k = int(row.get("picture")) - 1
+        except (TypeError, ValueError):
+            continue
+        if 0 <= k < len(items):
+            bad.add(items[k][1])
+            log(f"picture vet: rejected picture {k + 1} ({row.get('reason')})")
+    log(f"picture vet: {len(bad)} of {len(items)} pictures rejected before rendering")
+    return bad
 
 
 def wrong_character(sentence: str, on_screen: str, script: dict) -> Optional[str]:

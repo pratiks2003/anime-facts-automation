@@ -1,12 +1,13 @@
 name: Reply to comments
 
-# Every 2 hours at :23 for all recent Reels, plus every 15 min for Reels in their first 2 hours
-# (early replies are a ranking signal; that run makes no Instagram call when nothing was posted lately). Also manual.
+# Triggered by Salesforce (CommentsScheduler, a reliable clock): "full" every 2 hours, "recent" every 15 minutes while a
+# Reel is under 2 hours old (early replies are a ranking signal). GitHub's own cron below is only a backup.
 on:
   schedule:
-    - cron: "23 */2 * * *"
-    - cron: "8,38,53 * * * *"
+    - cron: "23 */4 * * *"
   workflow_dispatch:
+    inputs:
+      mode: { description: "full (last 14 days) or recent (Reels from the last 2 hours)", required: false, default: "full" }
 
 permissions:
   contents: read
@@ -33,7 +34,7 @@ jobs:
           python-version: "3.12"
       - name: Reply to new comments
         env:
-          FULL_RUN: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '23 */2 * * *' }}
+          FULL_RUN: ${{ github.event_name == 'schedule' || inputs.mode != 'recent' }}
         run: |
           if [ "$FULL_RUN" = "true" ]; then
             python -m pipeline.comments --days 14 --max-replies 30

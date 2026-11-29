@@ -110,6 +110,7 @@ jobs:
             output/*.script.json
             output/*/manifest.json
             output/*/cover.jpg
+            output/*/slide-*.jpg
             output/*/video.mp4
           retention-days: 7
           if-no-files-found: ignore

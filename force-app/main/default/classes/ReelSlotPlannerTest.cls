@@ -48,6 +48,24 @@ private class ReelSlotPlannerTest {
     }
 
     @IsTest
+    static void dailyCarouselGetsItsOwnSlot() {
+        InstaAgentTestUtil.settings(true, true);
+        // 20:40 IST -> the carousel (21:00 by default) is due with its own id; the 19:00 Reel slot already exists
+        Datetime now = ReelSlotPlanner.istToGmt(Date.newInstance(2026, 11, 25), '21:00').addMinutes(-20);
+        insert new Anime_Content__c(Name = 'evening', External_Id__c = 'R-20261125-PM', Slot__c = 'Evening', Status__c = 'Published');
+        List<String> due = new List<String>();
+        for (ReelSlotPlanner.Slot s : ReelSlotPlanner.dueSlots(now, InstaAgentConfig.get())) due.add(s.externalId);
+        Assert.isTrue(due.contains('R-20261125-CR'), 'due: ' + due + ' slots: ' + ReelSlotPlanner.postingSlots(InstaAgentConfig.get()));
+        List<Anime_Content__c> created = ReelSlotPlanner.planDue(now);
+        Assert.areEqual(1, created.size());
+        Anime_Content__c c = [SELECT External_Id__c, Slot__c, Format__c FROM Anime_Content__c WHERE Id = :created[0].Id];
+        Assert.areEqual('R-20261125-CR', c.External_Id__c);
+        Assert.areEqual('Carousel', c.Slot__c);
+        Assert.areEqual(ReelSlotPlanner.CAROUSEL_DEFAULT_FORMAT, c.Format__c);
+        Assert.isFalse(ReelSlotPlanner.enabledSlots(InstaAgentConfig.get()).containsKey('Carousel'), 'Reel slots stay Reel slots');
+    }
+
+    @IsTest
     static void rotationCoversEveryDayAndSlot() {
         Map<String, String> rotation = ReelSlotPlanner.rotation();
         for (String day : new List<String>{ 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun' }) {

@@ -30,6 +30,11 @@
                 <label>Night</label>
             </value>
             <value>
+                <fullName>Carousel</fullName>
+                <default>false</default>
+                <label>Carousel</label>
+            </value>
+            <value>
                 <fullName>Manual</fullName>
                 <default>false</default>
                 <label>Manual</label>

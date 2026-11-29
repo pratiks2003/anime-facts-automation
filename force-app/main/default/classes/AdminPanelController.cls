@@ -298,7 +298,7 @@ public with sharing class AdminPanelController {
         Date todayIst = Date.valueOf(now.format('yyyy-MM-dd', InstaAgentConfig.TIMEZONE_ID));
         for (Integer d = 0; d < 4 && result.size() < howMany; d++) {
             Date day = todayIst.addDays(d);
-            Map<String, String> slots = ReelSlotPlanner.enabledSlots(s);
+            Map<String, String> slots = ReelSlotPlanner.postingSlots(s);
             for (String slot : slots.keySet()) {
                 Datetime at = ReelSlotPlanner.istToGmt(day, slots.get(slot));
                 if (at > now && result.size() < howMany) {

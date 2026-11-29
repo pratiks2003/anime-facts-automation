@@ -8,8 +8,12 @@ public with sharing class ReelSlotPlanner {
     public static final String MIDDAY = 'Midday';
     public static final String EVENING = 'Evening';
     public static final String NIGHT = 'Night';
-    /** Slot -> External Id suffix (R-yyyyMMdd-AM / -MD / -PM). */
-    public static final Map<String, String> SUFFIX = new Map<String, String>{ 'Morning' => 'AM', 'Midday' => 'MD', 'Evening' => 'PM', 'Night' => 'NT' };
+    /** One image carousel a day (not a Reel); its time is the agents' playbook value slot_times.Carousel. */
+    public static final String CAROUSEL = 'Carousel';
+    public static final String CAROUSEL_DEFAULT_TIME = '21:00';
+    public static final String CAROUSEL_DEFAULT_FORMAT = 'Hidden Details';
+    /** Slot -> External Id suffix (R-yyyyMMdd-AM / -MD / -PM / -NT, carousel -CR). */
+    public static final Map<String, String> SUFFIX = new Map<String, String>{ 'Morning' => 'AM', 'Midday' => 'MD', 'Evening' => 'PM', 'Night' => 'NT', 'Carousel' => 'CR' };
 
     /** Slot name -> HH:mm (IST) for the enabled cadence: 1, 2 or 3 Reels a day. */
     public static Map<String, String> enabledSlots(InstaAgent_Settings__c settings) {
@@ -20,10 +24,34 @@ public with sharing class ReelSlotPlanner {
             }
             enabled.put(EVENING, settings.Evening_Slot_IST__c);
         }
-        if (String.isNotBlank(settings.Night_Slot_IST__c)) {  // 4th Reel for US/UK/DE/AU evenings
+        if (String.isNotBlank(settings.Night_Slot_IST__c)) {  // 4th Reel for US/UK/DE/AU evenings (day slots serve India)
             enabled.put(NIGHT, settings.Night_Slot_IST__c);
         }
         return enabled;
+    }
+
+    /** Every scheduled post: the Reel slots plus the daily carousel (unless the agents switched it off). */
+    public static Map<String, String> postingSlots(InstaAgent_Settings__c settings) {
+        Map<String, String> all = enabledSlots(settings);
+        String carouselAt = carouselTime();  // (Apex names ignore case: a local "carousel" would hide CAROUSEL)
+        if (carouselAt != null) {
+            all.put(CAROUSEL, carouselAt);
+        }
+        return all;
+    }
+
+    /** HH:mm of the daily carousel from the playbook (slot_times.Carousel), the default when unset, null when "off". */
+    public static String carouselTime() {
+        Object times = Playbook.getAll().get('slot_times');
+        Object value = times instanceof Map<String, Object> ? ((Map<String, Object>) times).get(CAROUSEL) : null;
+        if (value == null) {
+            return CAROUSEL_DEFAULT_TIME;
+        }
+        String t = String.valueOf(value).trim();
+        if (t.equalsIgnoreCase('off')) {
+            return null;
+        }
+        return Pattern.matches('([01][0-9]|2[0-3]):[0-5][0-9]', t) ? t : CAROUSEL_DEFAULT_TIME;
     }
     /** Dispatch this long before the slot so the Reel is rendered and posted on time. */
     public static final Integer LEAD_MINUTES = 60;
@@ -46,7 +74,7 @@ public with sharing class ReelSlotPlanner {
     /** Slots (today and tomorrow, IST) whose time falls inside [now - catch-up, now + lead]. */
     public static List<Slot> dueSlots(Datetime now, InstaAgent_Settings__c settings) {
         List<Slot> due = new List<Slot>();
-        Map<String, String> enabled = enabledSlots(settings);
+        Map<String, String> enabled = postingSlots(settings);
         Date todayIst = Date.valueOf(now.format('yyyy-MM-dd', InstaAgentConfig.TIMEZONE_ID));
         for (Date day : new List<Date>{ todayIst.addDays(-1), todayIst, todayIst.addDays(1) }) {
             for (String slotName : enabled.keySet()) {
@@ -83,11 +111,14 @@ public with sharing class ReelSlotPlanner {
                 continue;
             }
             String format = rotation.get(s.dayOfWeek + '|' + s.name);
+            if (format == null) {
+                format = s.name == CAROUSEL ? CAROUSEL_DEFAULT_FORMAT : 'Fact';
+            }
             created.add(
                 new Anime_Content__c(
-                    Name = (format == null ? 'Fact' : format) + ' · ' + s.scheduledFor.format('d MMM', InstaAgentConfig.TIMEZONE_ID) + ' ' + s.name,
+                    Name = format + ' · ' + s.scheduledFor.format('d MMM', InstaAgentConfig.TIMEZONE_ID) + ' ' + s.name,
                     External_Id__c = s.externalId,
-                    Format__c = format == null ? 'Fact' : format,
+                    Format__c = format,
                     Slot__c = s.name,
                     Scheduled_For__c = s.scheduledFor,
                     Status__c = 'Queued',

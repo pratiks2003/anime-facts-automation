@@ -548,6 +548,10 @@ def music_picker_for(sf, script: dict, duration_hint: float = 40.0):
 
 
 def generate(args, sf) -> int:
+    if args.slot == "Carousel":  # the daily image carousel: same team and guardrails, slides instead of a video
+        from pipeline.carousel import generate as generate_carousel
+
+        return generate_carousel(args, sf)
     from pipeline.github_release import ReleaseStore
     from pipeline.llm import LLM
     from pipeline.planner import plan_reel
@@ -911,10 +915,14 @@ def publish(args, sf) -> int:
     if live:
         live.add("stage", "Publishing", "Approved by the Editor agent - posting to Instagram")
     rows = [] if isinstance(sf, NullSalesforce) else sf.query(
-        f"SELECT Caption__c, Video_URL__c, Cover_URL__c, Render_Report__c, Script_JSON__c, Format__c FROM Anime_Content__c "
-        f"WHERE External_Id__c = '{cid}' LIMIT 1")
+        f"SELECT Caption__c, Video_URL__c, Cover_URL__c, Render_Report__c, Script_JSON__c, Format__c, Slot__c FROM Anime_Content__c "
+        f"WHERE External_Id__c = {soql_str(cid)} LIMIT 1")
     if not rows:
         raise RuntimeError(f"Reel {cid} not found in Salesforce")
+    if rows[0].get("Slot__c") == "Carousel":
+        from pipeline.carousel import publish as publish_carousel
+
+        return publish_carousel(args, sf, rows[0])
     store = ReleaseStore.from_env()
     if not store:
         raise RuntimeError("GITHUB_TOKEN/GITHUB_REPOSITORY needed to fetch the preview")

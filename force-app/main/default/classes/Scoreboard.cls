@@ -3,7 +3,9 @@
  *
  * Performance index = 0.6 x views / median views + 0.4 x watch time / median watch time
  * (medians over this channel's published Reels of the last 30 days that are at least 12 hours old).
- * 1.00 = a normal Reel for this account. Verdict: Winner at 1.25+, Loser at 0.75 or less, Too young under 12 h.
+ * Image carousels have no watch time and get far fewer views than Reels, so they are scored only against other carousels:
+ * 0.6 x views / median carousel views + 0.4 x (saves + shares) / median carousel (saves + shares).
+ * 1.00 = a normal Reel (or carousel) for this account. Verdict: Winner at 1.25+, Loser at 0.75 or less, Too young under 12 h.
  *
  * insights() groups scored Reels by show, format, slot, effect, style and planner, and applies the playbook's
  * drop rule (e.g. 2 losers in a row on a show -> drop it for 48 h).
@@ -16,26 +18,41 @@ public with sharing class Scoreboard {
     /** Re-scores the last 30 days of published Reels. Returns how many Reels changed. */
     public static Integer refresh(Datetime now) {
         List<Social_Post__c> posts = [
-            SELECT Content__c, Published_At__c, Views__c, Avg_Watch_Time_Ms__c, Content__r.Performance_Index__c, Content__r.Verdict__c
+            SELECT Content__c, Published_At__c, Views__c, Avg_Watch_Time_Ms__c, Saves__c, Shares__c, Content__r.Slot__c,
+                Content__r.Performance_Index__c, Content__r.Verdict__c
             FROM Social_Post__c
             WHERE Status__c = 'Published' AND Content__c != null AND Is_Trial__c = false AND Published_At__c >= :now.addDays(-30)
         ];
         List<Decimal> views = new List<Decimal>();
         List<Decimal> watch = new List<Decimal>();
+        List<Decimal> carouselViews = new List<Decimal>();
+        List<Decimal> carouselSaves = new List<Decimal>();
         for (Social_Post__c p : posts) {
             if (ageHours(p.Published_At__c, now) >= MIN_AGE_HOURS && p.Views__c != null) {
+                if (isCarousel(p)) {
+                    carouselViews.add(p.Views__c);
+                    carouselSaves.add(savesShares(p));
+                    continue;
+                }
                 views.add(p.Views__c);
                 if (p.Avg_Watch_Time_Ms__c != null) watch.add(p.Avg_Watch_Time_Ms__c);
             }
         }
         Decimal medViews = median(views);
         Decimal medWatch = median(watch);
+        Decimal medCarouselViews = median(carouselViews);
+        Decimal medCarouselSaves = median(carouselSaves);
         Map<Id, Anime_Content__c> updates = new Map<Id, Anime_Content__c>();
         for (Social_Post__c p : posts) {
             Decimal index = null;
             String verdict;
             if (ageHours(p.Published_At__c, now) < MIN_AGE_HOURS) {
                 verdict = 'Too young';
+            } else if (isCarousel(p) && (p.Views__c == null || medCarouselViews == null || medCarouselViews == 0)) {
+                verdict = 'No data';
+            } else if (isCarousel(p)) {  // second signal: saves + shares instead of watch time
+                index = index(p.Views__c, savesShares(p), medCarouselViews, medCarouselSaves);
+                verdict = index >= WINNER ? 'Winner' : (index <= LOSER ? 'Loser' : 'Average');
             } else if (p.Views__c == null || medViews == null || medViews == 0) {
                 verdict = 'No data';
             } else {
@@ -50,6 +67,14 @@ public with sharing class Scoreboard {
             update updates.values();
         }
         return updates.size();
+    }
+
+    static Boolean isCarousel(Social_Post__c p) {
+        return p.Content__r != null && p.Content__r.Slot__c == ReelSlotPlanner.CAROUSEL;
+    }
+
+    static Decimal savesShares(Social_Post__c p) {
+        return (p.Saves__c == null ? 0 : p.Saves__c) + (p.Shares__c == null ? 0 : p.Shares__c);
     }
 
     @TestVisible
@@ -180,6 +205,7 @@ public with sharing class Scoreboard {
         Decimal freshHours = freshest == null ? null : (Decimal.valueOf(now.getTime() - freshest.getTime()) / 3600000).setScale(1);
         return new Map<String, Object>{
             'how_to_read' => 'performance index 1.00 = a normal Reel for this account (views 60%, watch time 40%). Winner >= 1.25, loser <= 0.75. '
+                + 'Carousels (slot Carousel) are scored only against other carousels (views 60%, saves + shares 40%). '
                 + 'Reels younger than ' + MIN_AGE_HOURS + ' h are too young to judge. n = scored Reels; small n is weak evidence.',
             'scored_reels' => byPlanner.isEmpty() ? 0 : count(byPlanner),
             'too_young_to_judge' => tooYoung,

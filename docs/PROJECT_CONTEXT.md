@@ -14,7 +14,9 @@ AI agents plan, write, edit, quality-check, post and learn from every Reel. It p
 **The owner's goals, in their words:** "views and nothing else"; **zero intervention** ("I trust the experts"); everything in the cloud
 (the Mac is not on 24/7); **zero paid APIs** (free tiers only); the owner checks the admin website once a day on an iPhone 13 mini.
 
-**Target audience:** anime fans in the **US, UK, Germany and Australia** (English, Western fandom).
+**Target audience (owner, 29 Nov):** English-speaking anime fans in **India first and worldwide** for the Morning, Midday, Evening
+and Carousel posts; only the **03:00 IST Night** Reel targets the **US, UK, Germany and Australia** (Western fandom). (On 28 Nov this
+was wrongly recorded as US/UK/DE/AU for everything.)
 
 ---
 
@@ -103,7 +105,7 @@ Router `showrunner` → subagents. Every agent has a long expert-persona playboo
 Hard-won agent rules (in the instructions): act in the same turn (never "next I will…"); only claim actions actually performed;
 keep the Planner's show in remakes unless the show itself is the problem; last remake must change angle on a repeated problem
 (the pipeline can't follow "if X then switch"); never call a loser a winner (submit_plan returns the real scoreboard record and refuses
-DROPPED shows); quote evidence; Night slot = prime Western slot; never tell the owner to "add facts" (= exhausted show → switch).
+DROPPED shows); quote evidence; day slots + Carousel = India + worldwide, Night slot = prime Western slot; never tell the owner to "add facts" (= exhausted show → switch).
 
 Apex actions live in `classes/Showrunner*.cls` (+ `Scoreboard`, `Playbook`, `AiBudget`, `DataRetention`).
 **Every new invocable/REST class must be added to `InstaAgent_Integration` classAccesses** (else 403 / agent can't call it).
@@ -117,13 +119,16 @@ Refreshed by `tools/sync_knowledge.py` (API v67+ `einstein/data-libraries/{id}/f
 ## 5. Scoreboard, playbook, self-improvement
 
 - **Performance index** = 0.6 × views/median + 0.4 × watch time/median (30-day medians, posts ≥ 12 h old). 1.00 = normal for this account.
+  **Carousels** are scored only against other carousels: 0.6 × views/median + 0.4 × (saves + shares)/median (no watch time for carousels).
   Winner ≥ 1.25, Loser ≤ 0.75, "Too young" < 12 h. Evidence grouped by show/format/slot/effect/style/audio/planner; drop rule;
   fact inventory per show (THIN / RUNNING DRY).
 - **Playbook keys** (Strategist-tunable, validated ranges, logged, auto-rollback): explore_share, drop_after_losers, drop_hours,
-  slot_times (Morning/Midday/Evening/Night, ≥ 3 h apart), style_defaults, focus_shows, avoid_shows, format_mix, hook_rules,
+  slot_times (Morning/Midday/Evening/Night ≥ 3 h apart; Carousel HH:mm or "off", ≥ 90 min from every Reel slot; partial changes
+  merge), style_defaults, focus_shows, avoid_shows, format_mix, hook_rules,
   trending_audio_share (0.7), comment_ai_daily_budget (60), clip_accounts.
 - As of 29 Nov: Strategist set focus_shows = ["One Piece"], avoid_shows = ["Fool Night"].
-- Owner decisions recorded as lessons: target US/UK/DE/AU, 4 slots, Night slot is never removed.
+- Owner decisions recorded as lessons: India + worldwide on day slots, US/UK/DE/AU on the Night slot, 4 Reel slots, Night slot is
+  never removed (lesson updated 29 Nov).
 
 ---
 
@@ -178,6 +183,11 @@ System user **senpai-publisher** (ID 61596881286868) has Full control of the app
 - Reposting others' videos: Meta policy forbids republishing other users' content; Instagram demotes unoriginal-content accounts
   (Apr 2026). Hashtag search needs App Review and omits video URLs for copyrighted audio. **Clips only from official accounts.**
 - Rate limits: IG 100 API posts/24 h; FB Reels 30/24 h. Our own guard: 6/24 h, 90 min gap.
+- **Carousels** (Content Publishing docs, checked 29 Nov): child container per image (`image_url`, `is_carousel_item=true`) →
+  `media_type=CAROUSEL` + `children` → `media_publish`; max 20 items; **JPEG only**, 8 MB, aspect 4:5-1.91:1, width 320-1440,
+  all cropped like the first image; `image_url` must be public (no direct upload for images); a carousel = **1 post**; no audio
+  option. The page states the limit as both 50 and 100 posts/24 h. Insights for FEED media: views, reach, saved, shares,
+  total_interactions, likes, comments - **no ig_reels_avg_watch_time**; "Insights data is not available for any media within an album".
 
 **YouTube** project **senpai-shorts** (OAuth Desktop client, app "In production"/unverified, scope youtube.upload only).
 - **No audit needed** for public uploads; `videos.insert` = 1 unit from a 100 uploads/day bucket (YouTube API team email).
@@ -192,7 +202,7 @@ Llama fallback writer, Llama vision fallback, Aura-2 TTS (free daily allocation 
 
 ## 8. The video product
 
-- 4 slots/day IST: **03:00 Night** (US/UK/DE/AU prime), 09:00, 13:30, 19:00. Formats: Fact, Backstory, Fan Theory, Hidden Details,
+- 4 slots/day IST: **03:00 Night** (US/UK/DE/AU prime), 09:00, 13:30, 19:00 (India + worldwide). Formats: Fact, Backstory, Fan Theory, Hidden Details,
   Who Would Win, Ranking, Quiz, What If, Behind the Scenes, Why It's Trending, Just Announced, Hype Check, This Week's Drops, Season Preview.
 - Cinematic style: full-bleed shots, beat-synced cuts, grading, transitions; **captions = stable 2-3 word phrases**, spoken word
   highlighted (one-word mode retired by the owner).
@@ -208,6 +218,15 @@ Llama fallback writer, Llama vision fallback, Aura-2 TTS (free daily allocation 
 - Music: licensed library (CC) + **trending Instagram audio** for ~70% (voice-only cut `{cid}-voice.mp4` + audio_configuration;
   fallback library cut). Story teaser `{cid}-story.mp4` (8 s hook + banner). First-comment question. Search caption (show name in line 1).
 - Quality: Gemini visual QA rounds (edit score, direction score), fact checker, gate; "not publishable" if no cited verified facts.
+
+**Daily image carousel** (`pipeline/carousel.py`, slot `Carousel`, id `R-yyyyMMdd-CR`, default 21:00 IST, time = playbook
+`slot_times.Carousel`, owned by the Strategist; "off" pauses it). The Planner plans it like a Reel (list formats, India + worldwide).
+GitHub `reel.yml` routes slot Carousel to the carousel job: facts (same planner, verified only) → slide text (LLM chain, template
+fallback; every slide cites a fact id) → pictures (same sources + CLIP inspector, never reused) → 1080×1350 JPEG slides (cover,
+4-6 fact slides, "save + follow" slide) → Gemini checks all slides (score < 7 or unchecked → QA issue → gate holds → Editor; one
+automatic picture-swap round for bad slides) → slides uploaded as release assets `{cid}-sNN.jpg` (public URLs) → posting guard →
+`publish_carousel` → first-comment question. No Story/Facebook/YouTube for carousels. Editor-approved carousels post via
+`publish.yml` from `Render_Report__c.slides`.
 
 ---
 
@@ -259,12 +278,13 @@ Llama fallback writer, Llama vision fallback, Aura-2 TTS (free daily allocation 
   system-user token → first full 3-platform Reel (Black Clover, trending audio "Open Air") → Night slot + US/UK/DE/AU targeting.
 - **29 Nov:** Night Reel stuck (safety net skipped Night; Editor claimed approval it didn't do) → fixed; pre-render picture vet;
   more official clip sources (Wikidata) + stricter clip editor; comment scheduler on Salesforce; AI budget; voice/caption overhaul
-  (whisper timings, 2-3 word captions, 1.1×, pronunciations); storage cleanup; facts kept in Data 360.
+  (whisper timings, 2-3 word captions, 1.1×, pronunciations); storage cleanup; facts kept in Data 360. Audience corrected to India +
+  worldwide (Night slot = US/UK/DE/AU). **Daily image carousel** built (agent v22).
 
 ## 13. Open items / ideas not built
 - Switch the Meta app to **Live** (fixes FB Reels visibility) - wait for a few calm days; Business Verification not required.
 - **Bench of backup Reels** for slots that fail after both remakes.
-- **Carousels** (not built).
+
 - Midday 13:30 IST is 03:00 US East - Strategist may move it once slot evidence exists.
 - Audience-hours (`online_followers`) is not in Meta's current metric list → may never return data (needs 100+ followers anyway).
 - Clip sources for shows without official accounts (Black Clover, Fool Night) stay limited by design (legal sources only).

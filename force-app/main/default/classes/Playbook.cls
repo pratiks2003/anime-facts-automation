@@ -9,14 +9,18 @@ public with sharing class Playbook {
     public static final Decimal ROLLBACK_DROP = 0.8;
     public static final Integer JUDGE_AFTER = 4;
     public static final Integer KEEP_AFTER = 8;
+    /** The carousel keeps the posting-limit gap (90 min) from every Reel slot. */
+    public static final Integer CAROUSEL_GAP_MINUTES = 90;
 
     /** key -> [default JSON, explanation] */
     public static final Map<String, List<String>> SPEC = new Map<String, List<String>>{
         'explore_share' => new List<String>{ '0.2', 'Share of slots used to test something new (0.05-0.5); the rest repeat what is winning.' },
         'drop_after_losers' => new List<String>{ '2', 'Drop a show after this many loser Reels in a row (1-4).' },
         'drop_hours' => new List<String>{ '48', 'How long a dropped show stays dropped, in hours (12-168).' },
-        'slot_times' => new List<String>{ '{"Morning":"09:00","Midday":"13:30","Evening":"19:00","Night":"03:00"}',
-            'Posting times IST (Morning/Midday/Evening/Night; Night targets US/UK/DE/AU evenings; at least 3 h apart). Changing this moves the real schedule.' },
+        'slot_times' => new List<String>{ '{"Morning":"09:00","Midday":"13:30","Evening":"19:00","Night":"03:00","Carousel":"21:00"}',
+            'Posting times IST. Reels: Morning/Midday/Evening serve India + worldwide fans, Night targets US/UK/DE/AU evenings; Reel slots at least 3 h apart. '
+            + 'Carousel = the daily image carousel ("off" to pause it), at least ' + CAROUSEL_GAP_MINUTES + ' min from every Reel slot. '
+            + 'Send only the slots you change; the others keep their times. Changing this moves the real schedule.' },
         'style_defaults' => new List<String>{ '{}', 'Default editor style for every Reel (keys from get_editor_capabilities); the Planner can still override per Reel.' },
         'focus_shows' => new List<String>{ '[]', 'Shows to prioritise (max 10).' },
         'avoid_shows' => new List<String>{ '[]', 'Shows to avoid (max 10).' },
@@ -85,6 +89,11 @@ public with sharing class Playbook {
             value = JSON.deserializeUntyped(valueJson);
         } catch (Exception e) {
             return 'Refused: value must be JSON (e.g. 0.3, ["One Piece"], {"Morning":"08:30"}).';
+        }
+        if (key == 'slot_times' && value instanceof Map<String, Object> && getAll().get(key) instanceof Map<String, Object>) {
+            Map<String, Object> merged = new Map<String, Object>((Map<String, Object>) getAll().get(key));
+            merged.putAll((Map<String, Object>) value);  // a partial change never wipes the other slots
+            value = merged;
         }
         String problem = validate(key, value);
         if (problem != null) {
@@ -156,12 +165,26 @@ public with sharing class Playbook {
         }
         if (key == 'slot_times') {
             List<Integer> minutes = new List<Integer>();
+            Integer carousel;
             for (String slot : m.keySet()) {
-                if (slot != 'Morning' && slot != 'Midday' && slot != 'Evening' && slot != 'Night') return 'slots are Morning, Midday, Evening and Night.';
+                if (slot != 'Morning' && slot != 'Midday' && slot != 'Evening' && slot != 'Night' && slot != 'Carousel') {
+                    return 'slots are Morning, Midday, Evening, Night and Carousel.';
+                }
                 String t = String.valueOf(m.get(slot));
-                if (!Pattern.matches('([01][0-9]|2[0-3]):[0-5][0-9]', t)) return slot + ' must be HH:mm.';
+                if (slot == 'Carousel' && t.equalsIgnoreCase('off')) continue;
+                if (!Pattern.matches('([01][0-9]|2[0-3]):[0-5][0-9]', t)) return slot + ' must be HH:mm' + (slot == 'Carousel' ? ' or "off".' : '.');
                 Integer mins = Integer.valueOf(t.left(2)) * 60 + Integer.valueOf(t.right(2));
-                minutes.add(mins);
+                if (slot == 'Carousel') {
+                    carousel = mins;
+                } else {
+                    minutes.add(mins);
+                }
+            }
+            for (Integer reel : carousel == null ? new List<Integer>() : minutes) {
+                Integer diff = Math.abs(reel - carousel);
+                if (Math.min(diff, 1440 - diff) < CAROUSEL_GAP_MINUTES) {
+                    return 'the Carousel must be at least ' + CAROUSEL_GAP_MINUTES + ' min from every Reel slot (posting-safety).';
+                }
             }
             minutes.sort();
             for (Integer i = 1; i < minutes.size(); i++) {

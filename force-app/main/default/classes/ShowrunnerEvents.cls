@@ -51,9 +51,11 @@ public with sharing class ShowrunnerEvents {
             for (Anime_Content__c c : [SELECT Id, External_Id__c, Slot__c, Scheduled_For__c, Format__c FROM Anime_Content__c WHERE Id IN :ids]) {
                 String answer;
                 try {
-                    answer = disabled ? 'disabled' : ask('EVENT plan_due: Reel ' + c.External_Id__c + ' is the ' + c.Slot__c + ' slot, posting at '
-                        + c.Scheduled_For__c.format('HH:mm', InstaAgentConfig.TIMEZONE_ID) + ' IST (rotation suggests ' + c.Format__c
-                        + '). Decide what this Reel should be to get the most views right now, then submit_plan.');
+                    String what = c.Slot__c == ReelSlotPlanner.CAROUSEL
+                        ? ' (an IMAGE CAROUSEL post, not a video: 6-8 swipeable fact slides)' : '';
+                    answer = disabled ? 'disabled' : ask('EVENT plan_due: Reel ' + c.External_Id__c + ' is the ' + c.Slot__c + ' slot' + what
+                        + ', posting at ' + c.Scheduled_For__c.format('HH:mm', InstaAgentConfig.TIMEZONE_ID) + ' IST (rotation suggests ' + c.Format__c
+                        + '). Decide what this ' + (what == '' ? 'Reel' : 'carousel') + ' should be to get the most views right now, then submit_plan.');
                 } catch (Exception e) {
                     answer = 'Agent unavailable: ' + e.getMessage();
                 }

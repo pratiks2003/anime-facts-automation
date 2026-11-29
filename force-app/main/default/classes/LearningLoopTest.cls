@@ -26,6 +26,50 @@ private class LearningLoopTest {
     }
 
     @IsTest
+    static void carouselsAreScoredAgainstCarousels() {
+        Anime__c op = [SELECT Id FROM Anime__c WHERE Name = 'One Piece'];
+        Datetime now = Datetime.now();
+        List<Anime_Content__c> cs = new List<Anime_Content__c>();
+        for (Integer i = 1; i <= 3; i++) {
+            cs.add(new Anime_Content__c(Name = 'CR-' + i, External_Id__c = 'CR-' + i, Format__c = 'Ranking', Status__c = 'Published',
+                Slot__c = 'Carousel', Anime__c = op.Id));
+        }
+        insert cs;
+        // carousels get far fewer views than the Reels (2000 / 1800 / ...): judged only against each other
+        insert new List<Social_Post__c>{
+            new Social_Post__c(Content__c = cs[0].Id, Status__c = 'Published', Published_At__c = now.addHours(-30), Views__c = 300,
+                Saves__c = 40, Shares__c = 10, Instagram_Media_Id__c = 'mc1'),
+            new Social_Post__c(Content__c = cs[1].Id, Status__c = 'Published', Published_At__c = now.addHours(-26), Views__c = 100,
+                Saves__c = 5, Shares__c = 0, Instagram_Media_Id__c = 'mc2'),
+            new Social_Post__c(Content__c = cs[2].Id, Status__c = 'Published', Published_At__c = now.addHours(-20), Views__c = 150,
+                Saves__c = 10, Shares__c = 2, Instagram_Media_Id__c = 'mc3')
+        };
+        Scoreboard.refresh(now);
+        Map<String, Anime_Content__c> byId = new Map<String, Anime_Content__c>();
+        for (Anime_Content__c c : [SELECT External_Id__c, Verdict__c, Performance_Index__c FROM Anime_Content__c]) byId.put(c.External_Id__c, c);
+        Assert.areEqual('Winner', byId.get('CR-1').Verdict__c, 'best carousel wins although Reels have more views');
+        Assert.areEqual('Loser', byId.get('CR-2').Verdict__c);
+        Assert.areEqual(1.00, byId.get('CR-3').Performance_Index__c, 'the median carousel is 1.00');
+        Assert.areEqual('Winner', byId.get('LL-1').Verdict__c, 'Reel scores unchanged by carousels');
+        Assert.isTrue(JSON.serialize(Scoreboard.insights(now, null).get('by_slot')).contains('Carousel'));
+    }
+
+    @IsTest
+    static void carouselTimeIsTheAgentsCall() {
+        Assert.areEqual('21:00', ReelSlotPlanner.carouselTime(), 'default');
+        Assert.isTrue(Playbook.change('slot_times', '{"Carousel":"19:30"}', 'x', 'Strategist').contains('90 min'), 'too close to Evening');
+        Assert.isTrue(Playbook.change('slot_times', '{"Carousel":"9pm"}', 'x', 'Strategist').startsWith('Refused'));
+        Assert.isTrue(Playbook.change('slot_times', '{"Carousel":"22:00"}', 'carousels save best late', 'Strategist').startsWith('Changed'));
+        Assert.areEqual('22:00', ReelSlotPlanner.carouselTime());
+        Map<String, Object> times = (Map<String, Object>) Playbook.getAll().get('slot_times');
+        Assert.areEqual('03:00', times.get('Night'), 'a partial change keeps the other slots');
+        Assert.areEqual('19:00', InstaAgentConfig.get().Evening_Slot_IST__c);
+        Assert.isTrue(Playbook.change('slot_times', '{"Carousel":"off"}', 'carousels keep losing', 'Strategist').startsWith('Changed'));
+        Assert.isNull(ReelSlotPlanner.carouselTime());
+        Assert.isFalse(ReelSlotPlanner.postingSlots(InstaAgentConfig.get()).containsKey('Carousel'));
+    }
+
+    @IsTest
     static void scoresVerdictsAndEvidence() {
         Datetime now = Datetime.now();
         Assert.isTrue(Scoreboard.refresh(now) >= 6);

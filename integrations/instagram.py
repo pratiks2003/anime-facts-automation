@@ -318,6 +318,39 @@ class InstagramClient:
                 self._sleep(20 * attempt)
         raise last  # pragma: no cover
 
+    # ---------- carousels ----------
+
+    MAX_CAROUSEL_ITEMS = 20  # Meta: "Carousels are limited to 20 images, videos, or a mix of the two."
+
+    def create_carousel_item(self, image_url: str) -> str:
+        """Child container for one carousel slide (a public JPEG; Meta downloads it)."""
+        if not image_url.startswith("https://"):
+            raise ValueError("image_url must be a public https:// URL")
+        data = self._request("POST", f"{self.user_id}/media", {"image_url": image_url, "is_carousel_item": "true"})
+        if "id" not in data:
+            raise InstagramAPIError(f"carousel item container returned no id: {data}")
+        return str(data["id"])
+
+    def publish_carousel(self, image_urls: List[str], caption: str = "") -> PublishResult:
+        """Content publishing for a carousel: one child container per image -> a CAROUSEL container -> media_publish.
+        Counts as one post against Instagram's publishing limit."""
+        if not 2 <= len(image_urls) <= self.MAX_CAROUSEL_ITEMS:
+            raise ValueError(f"a carousel needs 2-{self.MAX_CAROUSEL_ITEMS} images, got {len(image_urls)}")
+        self._check_caption(caption)
+        children = []
+        for url in image_urls:
+            child = self.create_carousel_item(url)
+            self.wait_for_container(child, interval=5.0, timeout=180.0)
+            children.append(child)
+        data = self._request("POST", f"{self.user_id}/media",
+                             {"media_type": "CAROUSEL", "children": ",".join(children), "caption": caption})
+        if "id" not in data:
+            raise InstagramAPIError(f"carousel container returned no id: {data}")
+        container = str(data["id"])
+        self.wait_for_container(container, interval=10.0, timeout=300.0)
+        media_id = self.publish_container(container)
+        return PublishResult(container, "PUBLISHED", True, media_id, self.permalink(media_id))
+
     # ---------- growth ----------
 
     def search_audio(self, query: Optional[str] = None, audio_type: str = "music") -> List[dict]:
@@ -353,15 +386,18 @@ class InstagramClient:
 
     INSIGHT_METRICS = {"views": "views", "reach": "reach", "shares": "shares", "saved": "saves",
                        "total_interactions": "interactions", "ig_reels_avg_watch_time": "avg_watch_ms"}
+    REELS_ONLY_METRICS = {"ig_reels_avg_watch_time"}  # Meta's insights table lists it for REELS only
 
     def media_metrics(self, media_id: str) -> Dict[str, object]:
         """Basic counts (always available) + Insights (needs instagram_manage_insights)."""
-        base = self._request("GET", media_id, {"fields": "like_count,comments_count,permalink,thumbnail_url,timestamp"})
+        base = self._request("GET", media_id, {"fields": "like_count,comments_count,permalink,thumbnail_url,timestamp,media_type"})
         out: Dict[str, object] = {"likes": base.get("like_count"), "comments": base.get("comments_count"),
                                   "permalink": base.get("permalink"), "thumbnail_url": base.get("thumbnail_url"),
-                                  "insights_available": False}
+                                  "media_type": base.get("media_type"), "insights_available": False}
+        metrics = [m for m in self.INSIGHT_METRICS
+                   if base.get("media_type") != "CAROUSEL_ALBUM" or m not in self.REELS_ONLY_METRICS]
         try:
-            data = self._request("GET", f"{media_id}/insights", {"metric": ",".join(self.INSIGHT_METRICS)})
+            data = self._request("GET", f"{media_id}/insights", {"metric": ",".join(metrics)})
             for row in data.get("data", []):
                 key = self.INSIGHT_METRICS.get(row.get("name"))
                 values = row.get("values") or [{}]

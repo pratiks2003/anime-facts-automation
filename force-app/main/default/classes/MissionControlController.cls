@@ -53,7 +53,7 @@ public with sharing class MissionControlController {
         };
         Datetime next;
         String nextName;
-        Map<String, String> slots = ReelSlotPlanner.enabledSlots(s);
+        Map<String, String> slots = ReelSlotPlanner.postingSlots(s);
         List<Map<String, Object>> schedule = new List<Map<String, Object>>();
         Date today = Date.valueOf(now.format('yyyy-MM-dd', InstaAgentConfig.TIMEZONE_ID));
         for (Integer d = 0; d < 2; d++) {

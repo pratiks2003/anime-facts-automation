@@ -713,6 +713,13 @@ def generate(args, sf) -> int:
     OUTPUT.mkdir(exist_ok=True)
     script_path = OUTPUT / f"{cid}.script.json"
     script_path.write_text(json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")
+    try:  # names the voice would mispronounce -> dub-style respellings (captions keep the real spelling)
+        from video.pronounce import learn
+        from video.visual_qa import Gemini
+
+        learn(script, Gemini.from_env())
+    except Exception as exc:
+        log(f"pronunciation step skipped ({type(exc).__name__})")
 
     stage("Rendering")
     picker = music_picker_for(sf, script)

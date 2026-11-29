@@ -23,8 +23,8 @@ VOICES_FILE = MODEL_DIR / "voices-v1.0.bin"
 PRONUNCIATIONS_FILE = PROJECT_ROOT / "assets" / "pronunciations.json"
 
 SAMPLE_RATE = 24000
-SENTENCE_GAP = 0.12  # s of silence between sentences
-SCENE_GAP = 0.22     # s of silence between scenes
+SENTENCE_GAP = 0.18  # s of silence between sentences (a natural breath)
+SCENE_GAP = 0.30     # s of silence between scenes
 LEAD_IN = 0.15       # s of silence at the very start
 
 
@@ -128,6 +128,15 @@ def distribute_words(words: List[str], t0: float, t1: float) -> List[Word]:
 
 
 def time_sentence(sentence: str, audio: np.ndarray, sr: int, offset: float) -> List[Word]:
+    words = sentence.split()
+    try:  # real timings: a speech recogniser listens to the voice (falls back to estimates below)
+        from .align import align_words
+
+        times = align_words(words, audio, sr)
+    except Exception:
+        times = None
+    if times:
+        return [Word(w, round(offset + t0, 3), round(offset + t1, 3)) for w, (t0, t1) in zip(words, times)]
     s, e = speech_span(audio, sr)
     clauses = split_clauses(sentence)
     if len(clauses) > 1:
@@ -219,7 +228,7 @@ class Narrator:
 
     def synthesize(self, text: str, voice: str, speed: float) -> np.ndarray:
         if self.backend == "aura":
-            return self.aura.synthesize(text, voice)
+            return self.aura.synthesize(apply_pronunciations(text, self.respell), voice)
         samples, sr = self._kokoro_engine().create(apply_pronunciations(text, self.respell), voice=voice, speed=speed, lang="en-us")
         if sr != SAMPLE_RATE:
             raise RuntimeError(f"unexpected Kokoro sample rate {sr}")

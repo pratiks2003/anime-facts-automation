@@ -11,7 +11,7 @@ from typing import Any, Dict
 DEFAULT_STYLE: Dict[str, Any] = {
     "name": "Cinematic Story",
     "layout": "cinematic",        # cinematic (full-bleed shots) | classic (cards, headlines)
-    "caption_mode": "word",       # word (one at a time) | chunk (2-3 words) | none
+    "caption_mode": "chunk",      # chunk (stable 2-3 word phrases, spoken word highlighted) | none  (owner's choice)
     "caption_size": 118,          # px
     "caption_y": 0.50,            # vertical position as a fraction of the height
     "keyword_color": True,        # highlight names / emphasis words in the accent colour
@@ -24,7 +24,7 @@ DEFAULT_STYLE: Dict[str, Any] = {
     "show_brand": False,
     "show_progress": False,
     "watermark": "SENPAI SECRETS",
-    "voice_speed": 1.2,           # Kokoro speed (measured: 1.2 ~ 205 words/min, like top story Reels)
+    "voice_speed": 1.1,           # Kokoro speed (1.1 ~ 185 words/min: clear and human; owner asked for slower reading)
     "music_gain_db": -7.0,        # music bed relative to the voice in pauses (reference Reels sit ~ -7 dB)
     "sfx_density": "medium",      # low | medium | high
     "outro_cta": True,
@@ -38,7 +38,7 @@ DEFAULT_STYLE: Dict[str, Any] = {
 
 _CHOICES = {
     "layout": ("cinematic", "classic"),
-    "caption_mode": ("word", "chunk", "none"),
+    "caption_mode": ("chunk", "none"),
     "grading": ("none", "dark", "vivid"),
     "transition": ("cut", "flash", "glitch"),
     "sfx_density": ("low", "medium", "high"),
@@ -48,7 +48,7 @@ _RANGES = {
     "caption_y": (0.30, 0.70),
     "image_interval": (1.2, 8.0),
     "motion": (0.0, 1.0),
-    "voice_speed": (0.9, 1.5),
+    "voice_speed": (0.95, 1.15),
     "music_gain_db": (-20.0, -4.0),
     "target_seconds": (15, 90),
     "clip_ratio": (0.0, 1.0),
@@ -65,6 +65,8 @@ def resolve_style(spec: Any) -> Dict[str, Any]:
     if not isinstance(spec, dict):
         return style
     for key, value in spec.items():
+        if key == "caption_mode" and value == "word":
+            value = "chunk"  # one-word captions were retired (owner: 2-3 words per screen read better)
         if key in _CHOICES:
             if value in _CHOICES[key]:
                 style[key] = value

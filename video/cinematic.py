@@ -160,6 +160,22 @@ class CinematicRenderer:
             for i, w in enumerate(scene.words):
                 self.words.append((w, style["keyword_color"] and is_keyword(w.text, i, emphasis)))
         self.font = font("Anton-Regular.ttf", int(style["caption_size"]))
+        # stable 2-3 word phrases: a phrase appears, stays while it is spoken, then the next one replaces it
+        self.chunks: List[Tuple[float, float, List[int]]] = []
+        group: List[int] = []
+        for i, (w, _) in enumerate(self.words):
+            prev = self.words[i - 1][0] if i else None
+            gap = prev is not None and w.start - prev.end > 0.35
+            text_len = len(" ".join(self.words[k][0].text for k in group + [i]))
+            if group and (len(group) >= 3 or text_len > 18 or gap):
+                self.chunks.append((self.words[group[0]][0].start, self.words[group[-1]][0].end, group))
+                group = []
+            group.append(i)
+            if re.search(r"[.!?,;:]$", w.text):
+                self.chunks.append((self.words[group[0]][0].start, self.words[group[-1]][0].end, group))
+                group = []
+        if group:
+            self.chunks.append((self.words[group[0]][0].start, self.words[group[-1]][0].end, group))
         self.punch_beats = (beats or [])[::2] if style.get("beat_punch", 0) < 0.8 else list(beats or [])
         self.shake_times = sorted({round(w.start, 2) for w, key in self.words if key} |
                                   {round(sc.start, 2) for sc in narration.scenes[1:]})
@@ -395,6 +411,8 @@ class CinematicRenderer:
         return img
 
     def caption(self, img: Image.Image, t: float) -> None:
+        if self.style["caption_mode"] == "chunk" and self.chunks:
+            return self.caption_chunk(img, t)
         current = None
         for idx, (w, key) in enumerate(self.words):
             if w.start - 0.04 <= t <= w.end + 0.12:
@@ -424,3 +442,41 @@ class CinematicRenderer:
         ImageDraw.Draw(glow).text((W // 2, y), text, font=fnt, fill=200, anchor="mm", stroke_width=14, stroke_fill=200)
         img.paste((0, 0, 0), mask=glow.filter(ImageFilter.GaussianBlur(10)))
         ImageDraw.Draw(img).text((W // 2, y), text, font=fnt, fill=color, anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
+
+    def caption_chunk(self, img: Image.Image, t: float) -> None:
+        """A stable 2-3 word phrase; the word being spoken (and key words) in the accent colour."""
+        chunk = None
+        for c in self.chunks:
+            if c[0] - 0.04 <= t <= c[1] + 0.12:
+                chunk = c
+        if chunk is None:
+            return
+        start, _, idxs = chunk
+        words = [(clean_text(self.words[i][0].text).upper().strip(" ,;:"), self.words[i]) for i in idxs]
+        words = [(txt, wk) for txt, wk in words if txt]
+        if not words:
+            return
+        fnt = self.font
+        line = " ".join(txt for txt, _ in words)
+        while fnt.getlength(line) > W - 120 and fnt.size > 56:
+            fnt = font("Anton-Regular.ttf", fnt.size - 8)
+        pop = 1.0 + 0.08 * max(0.0, 1 - (t - start) / 0.12)  # the phrase lands with a small pop
+        if pop > 1.001:
+            fnt = font("Anton-Regular.ttf", int(fnt.size * pop))
+        y = int(H * self.style["caption_y"])
+        si = self.scene_index(t)
+        if si < len(self.fx) and "versus" in self.fx[si] and abs(y - H // 2) < 200:
+            y = H // 2 + 230
+        glow = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(glow).text((W // 2, y), line, font=fnt, fill=200, anchor="mm", stroke_width=14, stroke_fill=200)
+        img.paste((0, 0, 0), mask=glow.filter(ImageFilter.GaussianBlur(10)))
+        space = fnt.getlength(" ")
+        x = W // 2 - fnt.getlength(line) / 2
+        d = ImageDraw.Draw(img)
+        for txt, (w, key) in words:
+            speaking = w.start - 0.04 <= t <= w.end + 0.06
+            color = self.theme.accent if speaking or (key and self.style.get("keyword_color")) else (255, 255, 255)
+            if speaking and key:
+                color = self.theme.accent2
+            d.text((x, y), txt, font=fnt, fill=color, anchor="lm", stroke_width=6, stroke_fill=(0, 0, 0))
+            x += fnt.getlength(txt) + space

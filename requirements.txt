@@ -14,3 +14,5 @@ soundfile==0.14.0
 # Shot pictures: official-trailer stills (yt-dlp) and the local CLIP image inspector (tokenizer)
 yt-dlp==2026.11.23
 tokenizers==0.23.3
+faster-whisper==1.1.1  # word timings for captions (tiny.en, CPU)
+requests>=2.31

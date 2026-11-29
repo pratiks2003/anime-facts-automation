@@ -61,7 +61,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: models
-          key: models-${{ hashFiles('video/fetch_models.py', 'video/image_check.py') }}
+          key: models-${{ hashFiles('video/fetch_models.py', 'video/image_check.py', 'video/align.py') }}
 
       - name: Fetch model (checksum verified)
         run: python -m video.fetch_models
@@ -85,10 +85,10 @@ jobs:
       - name: Commit new verified knowledge
         if: always()
         run: |
-          if [ -n "$(git status --porcelain knowledge/)" ]; then
+          if [ -n "$(git status --porcelain knowledge/ assets/pronunciations.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add knowledge/
+            git add knowledge/ assets/pronunciations.json
             git commit -m "Add auto-verified knowledge (${{ inputs.content_id }})"
             for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done
           fi

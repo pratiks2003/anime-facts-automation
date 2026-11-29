@@ -4,6 +4,7 @@
   (Agent_Playbook__c "trending_audio"). Each Reel then gets a licensed catalog track attached by Instagram at publish
   time, for the playbook's trending_audio_share of Reels (the rest keep library music - the scoreboard compares).
 - Audience hours: followers online by hour -> Agent_Playbook__c "audience_online_hours" for the Strategist.
+- Audience: followers by country / city / age -> Agent_Playbook__c "audience_demographics" (needs 100+ followers).
 - First comment: a question under every new Reel (early comments are a strong ranking signal).
 - Search captions: the first caption line carries the show name (Instagram search matches caption keywords).
 
@@ -88,6 +89,43 @@ def sync_audience_hours(ig, sf) -> Dict[str, int]:
                                            "timezone": "account time zone (Instagram)", "followers_online_by_hour": hours})
         log(f"audience hours stored (peak hour {max(hours, key=hours.get)})")
     return hours
+
+
+def _shares(counts: Dict[str, int], top: int) -> List[dict]:
+    total = sum(counts.values()) or 1
+    rows = sorted(counts.items(), key=lambda kv: -kv[1])[:top]
+    return [{"name": k, "followers": v, "share": round(v / total, 3)} for k, v in rows]
+
+
+def sync_audience_demographics(ig, sf) -> dict:
+    """Who follows us (Meta follower_demographics): the Planner and Strategist pick topics and times for them."""
+    out: dict = {"fetched_at": datetime.now(timezone.utc).isoformat(), "source": "Instagram follower_demographics",
+                 "note": "top 45 values per breakdown (Meta); data can be up to 48 h old"}
+    for breakdown, top in (("country", 10), ("city", 10), ("age", 8), ("gender", 3)):
+        counts: Dict[str, int] = {}
+        for timeframe in ("this_month", "last_30_days"):
+            try:
+                counts = ig.follower_demographics(breakdown, timeframe)
+            except Exception as exc:
+                log(f"follower {breakdown} ({timeframe}) unavailable ({str(exc)[:120]})")
+                counts = {}
+            if counts:
+                break
+        if counts:
+            out[breakdown] = _shares(counts, top)
+    if not any(k in out for k in ("country", "city", "age")):
+        log("audience demographics: Instagram returned no data")
+        return {}
+    _put(sf, "audience_demographics", out)
+    log("audience stored: " + ", ".join(f"{r['name']} {r['share']:.0%}" for r in out.get("country", [])[:4]))
+    return out
+
+
+def _age_hours(value: Optional[dict]) -> Optional[float]:
+    try:
+        return (datetime.now(timezone.utc) - datetime.fromisoformat(value["fetched_at"])).total_seconds() / 3600
+    except (KeyError, TypeError, ValueError):
+        return None
 
 
 # ------------------------------------------------------------------ per Reel
@@ -188,20 +226,23 @@ def main(argv=None) -> int:
     if sf is None:
         log("Salesforce not configured")
         return 0
-    current = _get(sf, "trending_audio") or {}
-    try:
-        age_h = (datetime.now(timezone.utc) - datetime.fromisoformat(current["fetched_at"])).total_seconds() / 3600
-    except (KeyError, TypeError, ValueError):
-        age_h = None
-    if age_h is not None and age_h < 20 and "--force" not in argv:
-        log(f"trending audio is {age_h:.0f} h old; no refresh needed")
+    force = "--force" in argv
+    audio_age = _age_hours(_get(sf, "trending_audio"))
+    audience_age = _age_hours(_get(sf, "audience_demographics"))
+    audio_due = force or audio_age is None or audio_age >= 20
+    audience_due = force or audience_age is None or audience_age >= 20
+    if not audio_due and not audience_due:
+        log(f"trending audio ({audio_age:.0f} h) and audience ({audience_age:.0f} h) are fresh; no refresh needed")
         return 0
     ig = client_from_env()
-    try:
-        sync_trending_audio(ig, sf)
-    except Exception as exc:
-        log(f"trending audio sync failed ({exc}); Reels keep library music")
-    sync_audience_hours(ig, sf)
+    if audio_due:
+        try:
+            sync_trending_audio(ig, sf)
+        except Exception as exc:
+            log(f"trending audio sync failed ({exc}); Reels keep library music")
+    if audience_due:
+        sync_audience_hours(ig, sf)
+        sync_audience_demographics(ig, sf)
     return 0
 
 

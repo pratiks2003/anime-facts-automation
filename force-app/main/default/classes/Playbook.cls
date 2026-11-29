@@ -41,10 +41,10 @@ public with sharing class Playbook {
         return out;
     }
 
-    /** Data GitHub writes for the agents (not tunable): trending audio list, followers online by hour. */
+    /** Data GitHub writes for the agents (not tunable): trending audio list, followers online by hour, follower demographics. */
     public static Map<String, Object> data() {
         Map<String, Object> out = new Map<String, Object>();
-        for (Agent_Playbook__c r : [SELECT Key__c, Value__c FROM Agent_Playbook__c WHERE Key__c IN ('audience_online_hours', 'trending_audio')]) {
+        for (Agent_Playbook__c r : [SELECT Key__c, Value__c FROM Agent_Playbook__c WHERE Key__c IN ('audience_online_hours', 'audience_demographics', 'trending_audio')]) {
             Object v = ShowrunnerSupport.parse(r.Value__c);
             if (r.Key__c == 'trending_audio' && v instanceof Map<String, Object>) {
                 List<Object> tracks = (List<Object>) ((Map<String, Object>) v).get('tracks');

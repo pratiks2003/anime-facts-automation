@@ -44,7 +44,10 @@ Write a carousel of {n_min}-{n_max} fact slides plus a cover. JSON:
   "question": "a short question for the comments",
   "caption": "2-3 short lines for the post caption (no hashtags), first line names the show",
   "hashtags": ["5-8 hashtags with #"]}}
-One fact per slide, the strongest first, no spoilers in the cover."""
+One fact per slide, the strongest first, no spoilers in the cover.
+HONESTY RULE: the cover, question and caption must describe the slides you actually wrote. If the facts above do not cover
+the topic / angle, do NOT promise it: build the cover around what the facts really show (e.g. a common thread like
+"secrets of the Straw Hats' rivals"). A cover that promises something the slides don't deliver is a failed carousel."""
 
 QA_PROMPT = """You are the quality checker of the Instagram page "Senpai Secrets". Below are the {n} slides of an image carousel
 about {anime}, in order. Judge it like the best anime pages: would people stop, swipe to the end and save it?

@@ -384,6 +384,23 @@ class InstagramClient:
                 return {str(k): int(v) for k, v in values[-1]["value"].items()}
         return {}
 
+    def follower_demographics(self, breakdown: str, timeframe: str = "this_month") -> Dict[str, int]:
+        """Followers by country / city / age / gender (top 45 per Meta; needs 100+ followers; data up to 48 h late).
+        Returns {dimension value: followers}, empty when Instagram has no data."""
+        if breakdown not in ("country", "city", "age", "gender"):
+            raise ValueError("breakdown must be country, city, age or gender")
+        data = self._request("GET", f"{self.user_id}/insights", {
+            "metric": "follower_demographics", "period": "lifetime", "timeframe": timeframe,
+            "breakdown": breakdown, "metric_type": "total_value"})
+        out: Dict[str, int] = {}
+        for row in data.get("data") or []:
+            for b in (row.get("total_value") or {}).get("breakdowns") or []:
+                for r in b.get("results") or []:
+                    key = "|".join(str(v) for v in r.get("dimension_values") or [])
+                    if key:
+                        out[key] = int(r.get("value") or 0)
+        return out
+
     INSIGHT_METRICS = {"views": "views", "reach": "reach", "shares": "shares", "saved": "saves",
                        "total_interactions": "interactions", "ig_reels_avg_watch_time": "avg_watch_ms"}
     REELS_ONLY_METRICS = {"ig_reels_avg_watch_time"}  # Meta's insights table lists it for REELS only

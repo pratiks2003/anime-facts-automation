@@ -180,6 +180,33 @@ class InstagramCarouselTests(unittest.TestCase):
         self.assertIn("ig_reels_avg_watch_time", graph.calls[1][2]["metric"])
 
 
+class AudienceTests(unittest.TestCase):
+    def test_follower_demographics_parsed(self):
+        graph = FakeGraph([("/1789/insights", {"data": [{"name": "follower_demographics", "total_value": {"breakdowns": [
+            {"dimension_keys": ["country"], "results": [{"dimension_values": ["IN"], "value": 70},
+                                                          {"dimension_values": ["US"], "value": 20}]}]}}]})])
+        out = client(graph).follower_demographics("country")
+        self.assertEqual(out, {"IN": 70, "US": 20})
+        params = graph.calls[0][2]
+        self.assertEqual((params["metric"], params["breakdown"], params["metric_type"], params["period"]),
+                         ("follower_demographics", "country", "total_value", "lifetime"))
+
+    def test_sync_stores_shares_for_the_agents(self):
+        from pipeline import growth
+
+        ig = mock.Mock()
+        ig.follower_demographics.side_effect = lambda b, tf: {"country": {"IN": 75, "US": 25}}.get(b, {})
+        sf = mock.Mock()
+        out = growth.sync_audience_demographics(ig, sf)
+        self.assertEqual(out["country"][0], {"name": "IN", "followers": 75, "share": 0.75})
+        stored = sf.upsert.call_args
+        self.assertEqual(stored[0][2], "audience_demographics")
+        ig.follower_demographics.side_effect = lambda b, tf: {}
+        sf.reset_mock()
+        self.assertEqual(growth.sync_audience_demographics(ig, sf), {})
+        sf.upsert.assert_not_called()
+
+
 class FakeSF:
     """Records Salesforce callbacks; the quality gate answer is scripted."""
 

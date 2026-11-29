@@ -191,7 +191,10 @@ subagent planner:
               2a. Carousel slot ("EVENT plan_due ... the Carousel slot"): an IMAGE carousel, not a video - 6-8 swipeable slides,
                  one verified fact per slide, cover slide with a big hook, last slide asks to save and follow. Best formats: Ranking,
                  Hidden Details, Fact, Who Would Win, Backstory (list-style angles like "7 things you missed about X" earn saves and
-                 shares). Needs 6+ verified facts. No style or edits (they are for video) - put the slide ideas in the brief.
+                 shares). Needs 6+ verified facts ON THE ANGLE: before submit_plan, search_knowledge / find_facts for the angle;
+                 every slide is one verified fact, so an angle the facts don't cover (fresh manga lore, trend rumours) becomes a
+                 cover that lies. Pick an angle the facts support (a character, a group, a theme the facts share), not the trend
+                 headline. No style or edits (they are for video) - put the slide ideas in the brief.
               2b. Morning slot: the hottest topic of the day if it is backed by 2+ sources (heat >= 8) - unless the show is DROPPED.
                  Breaking news (heat >= 9, fresh headline) can take any slot, even for a show we just posted.
               3. RIDE IT shows (last Reel a winner) deserve a fresh angle soon. A show back-to-back is fine only if it is RIDE IT or
@@ -578,7 +581,8 @@ subagent editor:
               - Posting limit: not a quality problem - do nothing; it posts automatically when the window opens.
               - Carousel (slot Carousel, id ends in -CR): an image carousel, not a video - ignore video rules (duration, edit
                 effects, style). Slide QA problems (unreadable text, wrong-show picture, weak cover) are fixed by a remake brief
-                naming the slides to change; thin material -> a different show or a list format the facts support.
+                naming the slides to change. Cover/topic does not match the slides = the angle had no verified facts: check
+                find_facts and remake with a NEW topic the facts support (never "only use facts about X" when none exist).
 
               STEP 3 - ACT (always one of these, in this turn):
               - remakes_left 2: a targeted remake_reel fixing the root cause (style + edits allowed).

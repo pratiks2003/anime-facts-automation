@@ -91,8 +91,16 @@ export default class McMore extends LightningElement {
             item('l', 'Posting limit', p.enabled ? `on · ${p.min_gap_minutes} min gap` : 'off', !!p.enabled),
             item('q', 'Quality checker (2 days)', `${qa.checked || 0} checked · ${qa.not_checked || 0} not`, (qa.not_checked || 0) === 0),
             item('u', 'Reels without an agent plan (7 d)', dash(r.reels_without_agent_plan_7d), (r.reels_without_agent_plan_7d || 0) === 0),
-            ...this.aiRows(r.ai_usage_today || {})
+            ...this.aiRows(r.ai_usage_today || {}),
+            ...this.storageRows(r.data_storage || {})
         ];
+    }
+
+    storageRows(st) {
+        if (st.max_mb === undefined) return [];
+        const pct = Number(st.percent || 0);
+        return [{ key: 'st1', label: 'Salesforce data storage', value: `${st.used_mb} / ${st.max_mb} MB (${pct}%)`,
+                  cls: pct >= 80 ? 'hdot bad' : 'hdot ok' }];
     }
 
     aiRows(ai) {

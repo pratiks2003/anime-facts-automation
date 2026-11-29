@@ -46,7 +46,9 @@ class SlideTextTests(unittest.TestCase):
                      "not a slide"]}
         out = carousel.clean_slides(draft, FACTS, "One Piece")
         self.assertEqual([s["knowledge_id"] for s in out["slides"]], ["OP-001", "OP-002"])
-        self.assertEqual(out["slides"][1]["body"], "Verified fact number 2. It is true.")  # empty body -> the fact itself
+        # the slide text is the verified fact word for word, never the writer's rephrasing
+        self.assertEqual(out["slides"][0]["body"], "Verified fact number 1. It is true.")
+        self.assertEqual(out["slides"][0]["headline"], "Fact title 1")
         self.assertLessEqual(len(out["cover_headline"].split()), 8)
         self.assertEqual(out["hashtags"], ["#onepiece", "#anime"])
 
@@ -125,7 +127,10 @@ class QualityTests(unittest.TestCase):
             p = tmp / f"s{i}.jpg"
             Image.new("RGB", (1080, 1350), (i * 40, 20, 20)).save(p)
             paths.append(p)
-        qa = carousel.check_slides(paths, "One Piece", Gem())
+        gem = Gem()
+        qa = carousel.check_slides(paths, "One Piece", gem, FACTS[:2], "My caption")
+        self.assertIn("Verified fact number 2", gem.parts[0]["text"])  # the checker sees the facts it judges against
+        self.assertIn("My caption", gem.parts[0]["text"])
         self.assertEqual(qa["score"], 8.0)
         self.assertEqual(qa["bad_slides"], [2, 3])
 

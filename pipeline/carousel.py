@@ -44,7 +44,8 @@ Write a carousel of {n_min}-{n_max} fact slides plus a cover. JSON:
   "question": "a short question for the comments",
   "caption": "2-3 short lines for the post caption (no hashtags), first line names the show",
   "hashtags": ["5-8 hashtags with #"]}}
-One fact per slide, the strongest first, no spoilers in the cover.
+One fact per slide, the strongest first, no spoilers in the cover. The slides show each fact's own title and text, word for
+word - you choose which facts and their order; your words appear only on the cover, the question and the caption.
 HONESTY RULE: the cover, question and caption must describe the slides you actually wrote. If the facts above do not cover
 the topic / angle, do NOT promise it: build the cover around what the facts really show (e.g. a common thread like
 "secrets of the Straw Hats' rivals"). A cover that promises something the slides don't deliver is a failed carousel."""
@@ -53,6 +54,10 @@ QA_PROMPT = """You are the quality checker of the Instagram page "Senpai Secrets
 about {anime}, in order. Judge it like the best anime pages: would people stop, swipe to the end and save it?
 Check every slide: text readable on a phone, no text cut off or covering a face, the picture fits the show ({anime}) and
 the character the slide names, nothing blurry / ugly / NSFW / watermarked, the cover hook makes you swipe.
+HONESTY (score 4 or lower if broken): the cover, the closing question and the caption must promise only what the slides
+show, and every slide must state only what its verified fact says. Verified facts behind the slides:
+{facts}
+Caption: {caption}
 Return ONLY JSON: {{"score": 0-10, "issues": ["short, concrete problems"], "bad_slides": [slide numbers to fix],
 "up_to_mark": true/false}}"""
 
@@ -99,9 +104,12 @@ def clean_slides(draft: dict, facts: List[dict], anime: str) -> dict:
         if kid not in by_id or kid in seen:
             continue
         seen.add(kid)
-        body = _first_sentences(s.get("body") or by_id[kid].get("content", ""), 220)
-        slides.append({"knowledge_id": kid, "headline": _short(s.get("headline") or by_id[kid].get("title"), 7),
-                       "body": body, "subject": str(s.get("subject") or "").strip()[:60]})
+        # the slide text is the verified fact itself: a writer that rephrases can stretch a true fact into a false claim
+        # (first live test: "Robin's height matches the mural figures"). The writer only picks, orders and frames facts.
+        fact = by_id[kid]
+        slides.append({"knowledge_id": kid, "headline": _short(fact.get("title") or s.get("headline"), 7),
+                       "body": _first_sentences(fact.get("content", ""), 220),
+                       "subject": str(s.get("subject") or (fact.get("characters") or [""])[0]).strip()[:60]})
         if len(slides) >= MAX_FACT_SLIDES:
             break
     tags = [t if str(t).startswith("#") else f"#{t}" for t in (draft.get("hashtags") or []) if str(t).strip()][:8]
@@ -369,13 +377,14 @@ def validate_slides(paths: List[Path]) -> List[str]:
     return errors
 
 
-def check_slides(paths: List[Path], anime: str, gemini) -> Optional[dict]:
-    """The quality checker (Gemini) looks at every slide. None when it is unavailable."""
+def check_slides(paths: List[Path], anime: str, gemini, facts: Optional[List[dict]] = None, caption: str = "") -> Optional[dict]:
+    """The quality checker (Gemini) looks at every slide and the facts behind them. None when it is unavailable."""
     if gemini is None:
         return None
     from video.visual_qa import jpeg_part
 
-    parts = [{"text": QA_PROMPT.format(n=len(paths), anime=anime)}]
+    fact_lines = "\n".join(f"- {f.get('title', '')}: {f.get('content', '')}" for f in facts or []) or "-"
+    parts = [{"text": QA_PROMPT.format(n=len(paths), anime=anime, facts=fact_lines[:4000], caption=caption[:600] or "-")}]
     for i, p in enumerate(paths):
         parts.append({"text": f"Slide {i + 1}"})
         with Image.open(p) as im:
@@ -479,12 +488,14 @@ def generate(args, sf) -> int:
     from video.visual_qa import Gemini
 
     gemini = Gemini.from_env()
-    qa = check_slides(paths, plan.anime, gemini)
+    used = [f for f in plan.facts if f["id"] in {s["knowledge_id"] for s in carousel["slides"]}]
+    caption = build_caption(carousel, plan.anime)
+    qa = check_slides(paths, plan.anime, gemini, used, caption)
     issues = qa_issues(qa)
     if issues and qa and qa.get("bad_slides") and picker is not None:  # one repair round: new pictures for the bad slides
         log(f"QA: {issues}; swapping pictures on slides {qa['bad_slides']}")
         paths = render_slides(carousel, plan.anime, picker, out, swaps=qa["bad_slides"])
-        qa = check_slides(paths, plan.anime, gemini) or qa
+        qa = check_slides(paths, plan.anime, gemini, used, caption) or qa
         issues = qa_issues(qa)
     log(f"QA: score {qa.get('score') if qa else '-'}; issues: {issues or 'none'}")
 
@@ -499,7 +510,6 @@ def generate(args, sf) -> int:
     linked = ensure_anime(sf, plan.anime, plan.anilist_id)
     ids = [s["knowledge_id"] for s in carousel["slides"]]
     sync_facts(sf, [f for f in plan.facts if f["id"] in ids], plan.anilist_id if linked else None)
-    caption = build_caption(carousel, plan.anime)
     script = dict(carousel, anime=plan.anime, format=fmt, kind="carousel", source=source,
                   picture_hashes=picker.hashes if picker else [])
     report = {"kind": "carousel", "slides": slide_urls, "slide_count": len(paths),

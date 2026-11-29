@@ -74,3 +74,10 @@ class CapabilityExportTests(unittest.TestCase):
         from tools.export_capabilities import TARGET, render
         self.assertEqual(TARGET.read_text(), render(),
                          "editor capabilities changed: run python -m tools.export_capabilities and deploy the static resource")
+
+
+class FactCapTests(unittest.TestCase):
+    def test_newest_facts_only(self):
+        from tools.sync_knowledge import newest
+        recs = [{"id": f"F{i}", "last_reviewed": None} for i in range(5)] + [{"id": "R", "last_reviewed": "2026-11-28"}]
+        self.assertEqual([r["id"] for r in newest(recs, 3)], ["R", "F4", "F3"])

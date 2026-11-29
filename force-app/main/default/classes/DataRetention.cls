@@ -4,7 +4,7 @@
  *   Reels + posts older than 120 days, agent notes older than 30 days (never unresolved "Needs you" items),
  *   jobs older than 14 days, comment replies older than 30 days, AI usage older than 60 days,
  *   trend briefs beyond the newest 14, used / rejected fan ideas older than 30 days.
- * Verified facts, lessons, playbook and strategy changes are kept.
+ * Lessons, playbook and strategy changes are kept. Facts live in Data 360 + GitHub; the org keeps recent ones only.
  * Also warns the owner (once a day) when storage passes 80%.
  *
  * Schedule once:  DataRetention.schedule();
@@ -27,6 +27,8 @@ public with sharing class DataRetention implements Schedulable {
         deleted.put('jobs', purge([SELECT Id FROM Video_Job__c WHERE CreatedDate < :now.addDays(-14) LIMIT 2000]));
         deleted.put('comment_replies', purge([SELECT Id FROM Comment_Reply__c WHERE CreatedDate < :now.addDays(-30) LIMIT 2000]));
         deleted.put('ai_usage', purge([SELECT Id FROM AI_Usage__c WHERE Day__c < :today.addDays(-60) LIMIT 2000]));
+        // facts: Data 360 + GitHub keep all of them; the org keeps only facts refreshed in the last 30 days (newest 300)
+        deleted.put('facts', purge([SELECT Id FROM Anime_Knowledge__c WHERE LastModifiedDate < :now.addDays(-30) LIMIT 2000]));
         deleted.put('ideas', purge([SELECT Id FROM Topic_Idea__c WHERE Status__c IN ('Used', 'Rejected') AND CreatedDate < :now.addDays(-30) LIMIT 2000]));
         List<Trend_Brief__c> briefs = [SELECT Id FROM Trend_Brief__c ORDER BY CreatedDate DESC LIMIT 500];
         List<Trend_Brief__c> oldBriefs = new List<Trend_Brief__c>();

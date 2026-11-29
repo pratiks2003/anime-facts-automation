@@ -1,7 +1,7 @@
 """Keep the agents' knowledge in sync with knowledge/*.jsonl.
 
-1. Anime_Knowledge__c: every fact, bulk upserted. This is what the agents' find_facts action searches, and it is
-   always current: GitHub's API-only Salesforce user can write it after every render.
+1. Anime_Knowledge__c: the newest 300 facts (the 5 MB org can't hold them all), bulk upserted. The agents' find_facts
+   keyword search uses it; facts not refreshed for 30 days are removed by the nightly DataRetention job.
 2. The Agentforce Data Library "Senpai_Knowledge" (Data Cloud, search by meaning): one .txt per show, replaced only
    when that show's facts changed. Managing a library needs an Agentforce-licensed user, which the integration
    user is not, so from GitHub this part is skipped quietly. Refresh it from an admin session with --cli.
@@ -81,10 +81,19 @@ def fact_rows(records: List[dict], anime_ids: Dict[str, str]) -> List[dict]:
     return rows
 
 
+SALESFORCE_CAP = 300  # the 5 MB org keeps only the newest facts; Data 360 + GitHub hold all of them
+
+
+def newest(records: List[dict], cap: int = SALESFORCE_CAP) -> List[dict]:
+    """Newest facts first: by last review date, then by position in the knowledge files (appended = newer)."""
+    ranked = sorted(enumerate(records), key=lambda p: (str(p[1].get("last_reviewed") or ""), p[0]), reverse=True)
+    return [r for _, r in ranked[:cap]]
+
+
 def mirror_facts(sf, records: List[dict]) -> int:
-    """Every fact -> Anime_Knowledge__c, 200 per call (sObject Collections upsert)."""
+    """The newest facts -> Anime_Knowledge__c (find_facts), 200 per call. Older ones age out (nightly cleanup)."""
     anime_ids = {r["Name"].lower(): r["Id"] for r in sf.query("SELECT Id, Name FROM Anime__c")}
-    rows = fact_rows(records, anime_ids)
+    rows = fact_rows(newest(records), anime_ids)
     done = 0
     for i in range(0, len(rows), 200):
         chunk = rows[i:i + 200]

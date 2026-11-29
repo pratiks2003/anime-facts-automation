@@ -79,6 +79,10 @@ public with sharing class DataRetention implements Schedulable {
         for (CronTrigger t : [SELECT Id FROM CronTrigger WHERE CronJobDetail.Name = :JOB_NAME]) {
             System.abortJob(t.Id);
         }
-        System.schedule(JOB_NAME, '0 50 19 * * ?', new DataRetention());  // 19:50 GMT = 01:20 IST
+        // cron runs in the scheduling user's time zone: convert 01:20 IST into it
+        Datetime next = ReelSlotPlanner.istToGmt(Date.today().addDays(1), '01:20');
+        String tz = UserInfo.getTimeZone().getID();
+        String cron = '0 ' + next.format('m', tz) + ' ' + next.format('H', tz) + ' * * ?';
+        System.schedule(JOB_NAME, cron, new DataRetention());
     }
 }

@@ -1,0 +1,270 @@
+# Senpai Secrets / InstaAgent: full project context
+
+> This is the long-form memory of the project: what was built, why, how it fits together, every important ID and setting,
+> the rules the owner set, and every incident and lesson so far. Read it at the start of a new session.
+> Last updated: 29 Nov 2026. Public repo: no secrets or personal details here. Secret names only, never values.
+
+---
+
+## 1. What this is
+
+An autonomous anime-facts **short-video channel** called **Senpai Secrets** (Instagram **@senpai.secrets.official**).
+AI agents plan, write, edit, quality-check, post and learn from every Reel. It posts to **Instagram + Facebook Reels + YouTube Shorts**.
+
+**The owner's goals, in their words:** "views and nothing else"; **zero intervention** ("I trust the experts"); everything in the cloud
+(the Mac is not on 24/7); **zero paid APIs** (free tiers only); the owner checks the admin website once a day on an iPhone 13 mini.
+
+**Target audience:** anime fans in the **US, UK, Germany and Australia** (English, Western fandom).
+
+---
+
+## 2. Architecture (three planes)
+
+| Plane | Runs on | Does |
+|---|---|---|
+| **Brain / control** | Salesforce org **InstaAgent** (Developer Edition, Agentforce + Data Cloud "Data 360") | Agents decide; schedules; stores every Reel, decision, score, lesson; admin website |
+| **Execution** | **GitHub Actions** (repo `pratiks2003/anime-facts-automation`, public) | Research, script, pictures/clips, voice, video render, quality checks, publishing |
+| **Platforms** | Meta Graph API (Instagram + Facebook), YouTube Data API | Posting, metrics, comments, trending audio |
+
+Flow of one Reel:
+1. `ReelScheduler` (Apex, hourly) creates the slot record (`R-yyyyMMdd-AM|MD|PM|NT`) ~60 min before the slot.
+2. `ShowrunnerEvents.planSlots` wakes the **Planner** agent ("EVENT plan_due") → it reads the scoreboard/playbook/trends/facts and calls
+   `submit_plan` (show, topic, format, brief, style, edits) → `ReelDispatchQueueable` dispatches `reel.yml` on GitHub.
+   If the agent doesn't plan in time, the slot renders with the default plan.
+3. GitHub `pipeline/run_reel.py generate`: plan → facts (RAG + Wikipedia ingest) → script (Salesforce Prompt Builder via Apex REST
+   "studio", Cloudflare Llama fallback, template last) → pronunciations → render (`video/render.py`) → quality checks → upload →
+   publish (Instagram, then Story teaser, first comment, Facebook, YouTube).
+4. Quality gate holds a weak Reel → **Editor** agent wakes ("EVENT reel_held") → remake (max 2) or approve. Failures → **Ops** agent.
+5. Metrics sync → **Scoreboard** scores each Reel → **Strategist** daily review (23:40 IST) tunes the **playbook**.
+
+Older v1 architecture notes: `docs/ARCHITECTURE.md` (partly outdated - slots, writer and agents changed since).
+
+---
+
+## 3. Salesforce org
+
+- **Org:** Developer Edition, My Domain `orgfarm-ddb627c69d-dev-ed.develop.my.salesforce.com` (CLI alias `InstaAgent`).
+- **Admin website (LWR, login):** `https://orgfarm-ddb627c69d-dev-ed.develop.my.site.com/admin/` → `adminShell`.
+- **Public website (LWR):** `https://orgfarm-ddb627c69d-dev-ed.develop.my.site.com/senpai/` → `instaPublicSite` (privacy section `#privacy`).
+- **Salesforce mobile:** "Mission Control" tab (FlexiPage `Mission_Control`, hosts `adminShell`).
+- **Users:**
+  - owner admin user;
+  - **GitHub integration user** `instaagent.integration…@example.com` (profile "Minimum Access - API Only Integrations", permset
+    `InstaAgent_Integration`) behind External Client App **InstaAgent_GitHub** (client credentials);
+  - **Agent user** `senpai.showrunner.00dgk00000h7w0quae@example.com` (Einstein Agent User; permsets AgentforceServiceAgentUser,
+    InstaAgent_Integration, GenieUserEnhancedSecurity (Data Cloud User), UserExternalCredential read);
+  - External Client App **InstaAgent_Knowledge_Sync** (client credentials, **runs as the owner**, API scope only) - used ONLY by the
+    Data 360 library sync step (GitHub secrets `SF_KB_CLIENT_ID/SECRET`).
+- **Named Credential** `GitHub_API` (Apex → GitHub workflow dispatch). `GitHub_Repository__c` in settings.
+- **Storage:** 5 MB data (most records = 2 KB). Nightly `DataRetention` keeps it ~1-2.5 MB (see §9).
+
+### Settings (`InstaAgent_Settings__c`, custom setting)
+Automation_Enabled, Dry_Run (false = live), Auto_Approve, Two/Three_Reels_Per_Day, slot times
+(`Morning_Slot_IST__c` 09:00, `Midday_Slot_IST__c` 13:30, `Evening_Slot_IST__c` 19:00, `Night_Slot_IST__c` 03:00),
+**Post_Limit_Enabled (must stay TRUE)**, Daily_Post_Limit 6, Min_Post_Gap_Minutes 90, Auto_Reply_Comments, Watchlist, Trial_Reels_Enabled.
+Incident: the posting limit was found OFF on 28 Nov (a Settings save); it was switched back on. Keep it on.
+
+### Key objects
+| Object | Purpose |
+|---|---|
+| `Anime_Content__c` | One Reel: External_Id (`R-…`), Slot, Status (Queued/Generating/Rendered/Approved/Publishing/Published/Failed), Approval_Status, Hold_Reason, `Showrunner_Directive__c` (plan JSON: show, topic, format, notes/brief, style, edits, scoreboard_at_plan), Script_JSON, Render_Report (visual_qa scores, direction score, effects, trending_audio, cover), Music_Choice, Remakes, **Performance_Index__c, Verdict__c**, Dry_Run |
+| `Video_Job__c` | One GitHub run: Correlation_Id, Job_Type, Status, Stage, Run_URL, **Live_Log__c** (JSON lines streamed live) |
+| `Social_Post__c` | One published post: Instagram_Media_Id, Permalink, Published_At, Views/Reach/Shares/Saves/Comments/Avg_Watch_Time_Ms, Metrics_Updated_At |
+| `Agent_Activity__c` | Every agent decision/note; `Needs_Owner__c` + `Resolved__c` = the "Needs you" inbox |
+| `Agent_Lesson__c` | Lessons the agents learned (area, active) |
+| `Agent_Playbook__c` | The agents' own strategy settings, one row per Key (see §5) + data rows (trending_audio, audience_online_hours) |
+| `Strategy_Change__c` | Every playbook change with baseline/result index; auto **rollback** if 4+ Reels score 20% worse; Kept after 8 |
+| `AI_Usage__c` | AI calls per day per category (reels / comments / agents), failures + last error |
+| `Anime_Knowledge__c` | Salesforce copy of the newest 300 verified facts (for `find_facts`); full set lives in Data 360 + GitHub |
+| `Comment_Reply__c`, `Topic_Idea__c`, `Trend_Brief__c`, `Style__c`, `Reference_Reel__c`, `Anime__c`, `Performance_Review__c` | Comments/replies, fan ideas, research briefs, style library, learn-from-a-Reel, shows, reviews |
+
+### Scheduled Apex jobs (cron runs in the scheduling user's time zone = Pacific; convert IST!)
+- **InstaAgent Reel Scheduler** (hourly): stale-job timeouts, Scoreboard.refresh, Playbook.review (rollbacks), plan due slots,
+  release posting-limit waits, **nudge undecided Reels** (40 min → re-wake Editor; 40 min later → post best version unless a
+  fact problem), daily review at IST hour 23.
+- **InstaAgent Comments :05/:20/:35/:50** (`CommentsScheduler`): "full" comment run every 2 h, "recent" every 15 min while a Reel is < 2 h old.
+- **InstaAgent Data Cleanup** (`DataRetention`, 01:20 IST).
+
+---
+
+## 4. The agents (Agentforce "Senpai_Showrunner", Agent Script)
+
+File: `force-app/main/default/aiAuthoringBundles/Senpai_Showrunner/Senpai_Showrunner.agent` (active **v21+**).
+Router `showrunner` → subagents. Every agent has a long expert-persona playbook of instructions (all scenarios).
+
+| Subagent | Woken by | Owns | Main actions |
+|---|---|---|---|
+| **Planner** | `EVENT plan_due` | what each slot becomes | get_scoreboard, get_playbook, get_trends, get_recent_reels, get_lessons, search_knowledge, find_facts, get_editor_capabilities, **submit_plan**, request_improvement |
+| **Editor** | `EVENT reel_held` (+ nudges) | held Reels | get_reel_report, **remake_reel** (max 2, style+edits), **decide_reel** (approve only - no owner holds), notify_owner, record_lesson |
+| **Ops** | `EVENT reel_failed` | failures | get_reel_report, get_system_health, ops_action (retry/notify), remake_reel, request_improvement |
+| **Strategist** | `EVENT daily_review` 23:40 IST | playbook + system health | get_scoreboard, get_playbook, **update_playbook**, retire_lesson, request_improvement, notify_owner |
+| **Insights** | owner questions (site "Ask the Showrunner") | answers only | read-only tools (cannot change settings) |
+
+Hard-won agent rules (in the instructions): act in the same turn (never "next I will…"); only claim actions actually performed;
+keep the Planner's show in remakes unless the show itself is the problem; last remake must change angle on a repeated problem
+(the pipeline can't follow "if X then switch"); never call a loser a winner (submit_plan returns the real scoreboard record and refuses
+DROPPED shows); quote evidence; Night slot = prime Western slot; never tell the owner to "add facts" (= exhausted show → switch).
+
+Apex actions live in `classes/Showrunner*.cls` (+ `Scoreboard`, `Playbook`, `AiBudget`, `DataRetention`).
+**Every new invocable/REST class must be added to `InstaAgent_Integration` classAccesses** (else 403 / agent can't call it).
+
+**Knowledge:** Data 360 library **Senpai_Knowledge** (id `1JDgK000009eCJpWAM`, SFDRIVE, one .txt per show) → retriever action
+target `retriever://File_Senpai_Knowledge_1Cx_W0q17064c29` (source `File_Senpai_Knowledge`, input `searchText`, output `results`).
+Refreshed by `tools/sync_knowledge.py` (API v67+ `einstein/data-libraries/{id}/files`) after every render + daily (`knowledge.yml`).
+
+---
+
+## 5. Scoreboard, playbook, self-improvement
+
+- **Performance index** = 0.6 × views/median + 0.4 × watch time/median (30-day medians, posts ≥ 12 h old). 1.00 = normal for this account.
+  Winner ≥ 1.25, Loser ≤ 0.75, "Too young" < 12 h. Evidence grouped by show/format/slot/effect/style/audio/planner; drop rule;
+  fact inventory per show (THIN / RUNNING DRY).
+- **Playbook keys** (Strategist-tunable, validated ranges, logged, auto-rollback): explore_share, drop_after_losers, drop_hours,
+  slot_times (Morning/Midday/Evening/Night, ≥ 3 h apart), style_defaults, focus_shows, avoid_shows, format_mix, hook_rules,
+  trending_audio_share (0.7), comment_ai_daily_budget (60), clip_accounts.
+- As of 29 Nov: Strategist set focus_shows = ["One Piece"], avoid_shows = ["Fool Night"].
+- Owner decisions recorded as lessons: target US/UK/DE/AU, 4 slots, Night slot is never removed.
+
+---
+
+## 6. GitHub side
+
+### Workflows
+| Workflow | Trigger | Does |
+|---|---|---|
+| `reel.yml` | dispatched by Salesforce | generate + render + gate + publish; commits new facts + learned pronunciations; facts/library sync |
+| `publish.yml` | dispatched on approval | publishes an already-rendered Reel (+ story, first comment, FB, YT) |
+| `metrics.yml` | cron 07:17/12:17/18:17 IST + manual | Instagram metrics → Social_Post; growth daily (trending audio list, audience hours) when > 20 h old; health check once a day |
+| `comments.yml` | **dispatched by Salesforce** (mode full/recent); GitHub cron every 4 h as backup | Community Manager replies |
+| `research.yml` | cron ×3/day | trends (AniList, ANN, Crunchyroll news, Bluesky, Wikipedia pageviews, watchlist) → Trend_Brief |
+| `knowledge.yml` | daily + manual | facts → Anime_Knowledge__c (newest 300) + Data 360 library |
+| `ig-check.yml` | manual only | ONE read-only Instagram call (access check) |
+| `analyze.yml`, `render-sample.yml`, `python-tests.yml` | manual / push | learn-from-a-Reel, sample render, tests |
+
+**GitHub cron is unreliable for this repo** (runs skipped or hours late) → anything time-critical is triggered by Salesforce.
+
+### Secrets / variables (names only)
+Secrets: `IG_ACCESS_TOKEN` (system user **senpai-publisher**, never expires), `FB_ACCESS_TOKEN` (same system user, Page perms),
+`SF_CLIENT_ID/SECRET` (integration user), `SF_KB_CLIENT_ID/SECRET` (knowledge sync, owner), `YT_CLIENT_ID/SECRET/REFRESH_TOKEN`,
+`GEMINI_API_KEY`, `CF_ACCOUNT_ID`, `CF_API_TOKEN`, `GOOGLE_CSE_*` (optional). Vars: `SF_DOMAIN`, `IG_USER_ID` (17841471589322732),
+`IG_LOGIN` = unified, `FB_PAGE_ID`. Local `.env` has IG/CF/Gemini only (never call Instagram from the Mac).
+
+### Python packages
+- `pipeline/`: run_reel (orchestrator), planner, writer, studio (Agentforce prompt calls), news, ingest, metrics, comments, growth
+  (trending audio, first comment, story teaser, search captions), health, live_log (streams events to Live_Log__c).
+- `video/`: render, cinematic (renderer + 13 per-scene effects + stable 2-3 word captions), editing (capability manifest →
+  `EditorCapabilities` static resource via `python -m tools.export_capabilities`, a test enforces sync), style (Style Spec + clamps),
+  visual_qa (Gemini: visual QA, **pre-render picture vet**, clip editor, direction score; Cloudflare vision fallback), image_check
+  (local CLIP inspector), clips (official-account clips), official_accounts (Wikidata Instagram handles), tts (Kokoro/Aura +
+  pronunciations), **align** (faster-whisper word timings), pronounce (Gemini learns name pronunciations), audio_library, cover, etc.
+- `integrations/`: instagram (Graph API: publish, Audio API, stories, comments, insights), facebook (Reels cross-post + status),
+  youtube (Shorts upload), salesforce (client credentials REST).
+- `tools/`: sync_knowledge, export_capabilities, youtube_auth (one-time OAuth → gh secrets), deploy_prompts, build_audio_library.
+- Tests: `python -m unittest discover -s tests` (~175).
+
+---
+
+## 7. Platforms - facts verified against official docs
+
+**Meta app** "senpaisecrets Token" (App ID `1120427770900158`), **Development mode**, business portfolio "Senpai Secrets".
+System user **senpai-publisher** (ID 61596881286868) has Full control of the app, the Instagram account and the FB Page.
+@senpai.secrets.official is an Instagram tester on the app.
+- Own-account use needs only **Standard Access**: no Business Verification, no App Review (Meta docs). Meta's AI support claimed
+  otherwise - it was wrong.
+- **Instagram Audio API** (`GET /ig_audio`, attach via `audio_configuration` with `video_url` only): licensed tracks, no preview,
+  no start point; trending list is regional (India) → mood searches preferred.
+- **Development mode → Facebook Reels are visible only to app-role users** ("draft"/manual share). Switching the app to **Live**
+  would fix it (not done yet; wait for stable days). The status check now logs Facebook's real publish_status.
+- Reposting others' videos: Meta policy forbids republishing other users' content; Instagram demotes unoriginal-content accounts
+  (Apr 2026). Hashtag search needs App Review and omits video URLs for copyrighted audio. **Clips only from official accounts.**
+- Rate limits: IG 100 API posts/24 h; FB Reels 30/24 h. Our own guard: 6/24 h, 90 min gap.
+
+**YouTube** project **senpai-shorts** (OAuth Desktop client, app "In production"/unverified, scope youtube.upload only).
+- **No audit needed** for public uploads; `videos.insert` = 1 unit from a 100 uploads/day bucket (YouTube API team email).
+  Studio upload default is Public. Downloading YouTube videos is forbidden by YouTube policy (no Shorts as clip source).
+
+**Gemini** free tier: Flash-Lite is the workhorse (Pro has no free quota, Flash 429s, 503s common). **Cloudflare Workers AI**:
+Llama fallback writer, Llama vision fallback, Aura-2 TTS (free daily allocation often exhausted → Kokoro).
+**GIPHY/Tenor:** not usable (GIPHY forbids storing/commercial; Tenor closed to new clients Jan 2026).
+**Salesforce AI:** no published daily cap for Developer Edition; we count calls ourselves (`AiBudget`).
+
+---
+
+## 8. The video product
+
+- 4 slots/day IST: **03:00 Night** (US/UK/DE/AU prime), 09:00, 13:30, 19:00. Formats: Fact, Backstory, Fan Theory, Hidden Details,
+  Who Would Win, Ranking, Quiz, What If, Behind the Scenes, Why It's Trending, Just Announced, Hype Check, This Week's Drops, Season Preview.
+- Cinematic style: full-bleed shots, beat-synced cuts, grading, transitions; **captions = stable 2-3 word phrases**, spoken word
+  highlighted (one-word mode retired by the owner).
+- Voice: Kokoro (am_fenrir etc.) at **1.1×** (max 1.15), sentence breaths 0.18 s; Aura first when quota allows; **word timings by
+  faster-whisper tiny.en** (fallback: length-based); **dub-style pronunciations** in `assets/pronunciations.json` (Luffy "Loo-fee",
+  Asta "Ah-stah"…; Gemini adds new names per script, committed back).
+- Pictures: wiki scenes, Fandom galleries, AniList, trailer stills; CLIP inspector (photos/text/logos/merch/game/NSFW, dedupe within +
+  across Reels); **Gemini pre-render vet** (wrong character, other main characters in one-character briefs, crossovers, live action).
+- Clips: official show accounts (AniList + Wikidata), studios (Wikidata, caption must mention show), 5 distributors, agent list;
+  Gemini clip editor rejects game/3D/live action, wrong character, off-brief.
+- 13 agent-directed effects: impact_text, versus, freeze, rank_badge, bw, red_tint, blue_tint, letterbox, zoom_punch, glitch,
+  flash, shake, slow_zoom. Unsupported asks → "Feature request".
+- Music: licensed library (CC) + **trending Instagram audio** for ~70% (voice-only cut `{cid}-voice.mp4` + audio_configuration;
+  fallback library cut). Story teaser `{cid}-story.mp4` (8 s hook + banner). First-comment question. Search caption (show name in line 1).
+- Quality: Gemini visual QA rounds (edit score, direction score), fact checker, gate; "not publishable" if no cited verified facts.
+
+---
+
+## 9. Safety nets and limits
+- Posting: 6/24 h, 90 min gap (code + settings); Meta "access blocked" → stop immediately, no fallbacks.
+- No owner holds: Editor remakes ≤ 2 then approves; nudge safety net covers **all scheduled slots incl. Night**.
+- AI budget: comments capped (60 calls/day, playbook), Reels/agents never capped; failures recorded to learn the org's real limit.
+- Storage: nightly cleanup (reels/posts > 120 d, notes/replies/ideas > 30 d, jobs > 14 d, AI usage > 60 d, briefs > 14, facts
+  not refreshed in 30 d), recycle bin emptied, 80% warning to "Needs you". Health card shows storage + AI usage.
+- Health: daily Instagram read; `ig-check.yml` for a manual single read.
+
+---
+
+## 10. Owner rules (follow these)
+1. **Hands-off mode:** don't change code/settings/agents or trigger anything without the owner's OK, except critical breakage
+   (and then tell them first). Never post/approve/re-trigger Reels by hand unless the owner explicitly asks in that message.
+2. **Verify platform facts** (Meta, YouTube, Salesforce, GitHub, Google…) against current official docs before stating them; cite them.
+3. **Instagram/Meta calls only from GitHub Actions**, never from the Mac. Minimise extra Instagram calls.
+4. Commits as **pratiks2003** (repo-local config) with the `Co-Authored-By` trailer. Don't commit secrets. Public repo.
+5. No piracy/streaming-site scraping, no YouTube cookies/proxies, no reposting other creators' content.
+6. Answer questions directly; don't start tool work when only asked a question. Explain in plain words; the owner reads on a phone.
+7. Brand: fun, catchy, confident; facts must be true; no AI tag / sources on the video.
+
+---
+
+## 11. Runbooks
+- **Deploy Apex:** `sf project deploy start -o InstaAgent -d <files> --test-level RunSpecifiedTests -t <Tests…>` (each deployed
+  class needs ≥ 75% from the listed tests; PromptRunner needs PromptRunnerTest + ScriptStudioTest etc.).
+- **Agent:** edit `.agent` → `sf agent validate authoring-bundle -o InstaAgent --api-name Senpai_Showrunner` → `sf agent publish
+  authoring-bundle …` → `sf agent activate -o InstaAgent --api-name Senpai_Showrunner --version N --json` (always pass `--version`,
+  otherwise it hangs). Instruction continuation lines: 14/16 spaces.
+- **Site:** deploy LWC → `sf community publish -n "InstaAgent Admin" -o InstaAgent` (public site: "Senpai Secrets").
+- **Editor capabilities changed:** `python -m tools.export_capabilities` + deploy `staticresources`.
+- **Restart a slot (only when the owner asks):** set the Reel Queued / clear directive / Remakes 0, then `ShowrunnerEvents.planSlots`.
+- **Scheduled Apex cron:** compute in the scheduling user's time zone (Pacific), see `DataRetention.schedule()`.
+- **GitHub Pages** (`gh-pages` branch): homepage, privacy (`#deletion`), terms - used by Google/Meta app settings.
+- Meta "API access blocked": check developers.facebook.com app Alerts / Required actions; a fresh system-user token fixed it on 28 Nov.
+
+---
+
+## 12. Timeline of the project
+- **24 Nov:** Phase 1 (schema, BM25 RAG, AniList trends); new IG account; video engine (Kokoro, typography); first manual Reel.
+- **25 Nov:** v2 renderer (cinematic), Style library, Creative Strategist, research, learn-from-a-Reel, licensed music; Gemini visual QA.
+- **26 Nov:** first **Meta block** (test bursts from Mac + GitHub) → rule: IG only from GitHub, spacing guard.
+- **27 Nov:** Fool Night ×4 problem → variety rules; posting limit setting; Reddit dropped.
+- **28 Nov:** real Agentforce Showrunner (Editor/Ops/Insights) → Data Cloud knowledge → Planner, no holds, booming shows may repeat →
+  editor effects + capabilities → scoreboard/playbook/Strategist/rollbacks → Mission Control → growth levers (trending audio,
+  first comment, story, FB, YT) → mobile-first admin site + Live "agent brain" → second **Meta block** after FB setup, fixed with a
+  system-user token → first full 3-platform Reel (Black Clover, trending audio "Open Air") → Night slot + US/UK/DE/AU targeting.
+- **29 Nov:** Night Reel stuck (safety net skipped Night; Editor claimed approval it didn't do) → fixed; pre-render picture vet;
+  more official clip sources (Wikidata) + stricter clip editor; comment scheduler on Salesforce; AI budget; voice/caption overhaul
+  (whisper timings, 2-3 word captions, 1.1×, pronunciations); storage cleanup; facts kept in Data 360.
+
+## 13. Open items / ideas not built
+- Switch the Meta app to **Live** (fixes FB Reels visibility) - wait for a few calm days; Business Verification not required.
+- **Bench of backup Reels** for slots that fail after both remakes.
+- **Carousels** (not built).
+- Midday 13:30 IST is 03:00 US East - Strategist may move it once slot evidence exists.
+- Audience-hours (`online_followers`) is not in Meta's current metric list → may never return data (needs 100+ followers anyway).
+- Clip sources for shows without official accounts (Black Clover, Fool Night) stay limited by design (legal sources only).

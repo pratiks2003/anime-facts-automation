@@ -85,7 +85,7 @@ class IngestTests(unittest.TestCase):
 class WriterTests(unittest.TestCase):
     def script(self, **overrides):
         scenes = [
-            {"role": "hook", "headline": "Guess who", "emphasis": ["who"], "narration": "Three clues. " * 8, "image_prompt": "sea"},
+            {"role": "hook", "headline": "Guess who", "emphasis": ["who"], "narration": "Three clues. " * 18, "image_prompt": "sea"},
             {"role": "fact", "headline": "Clue one", "tag": "CLUE 1", "narration": "He can't swim at all. " * 4, "knowledge_ids": ["OP-101"], "image_prompt": "hat"},
             {"role": "twist", "headline": "The answer", "narration": "It is Luffy, the rubber captain. " * 3, "knowledge_ids": ["OP-102"], "image_prompt": "luffy", "image_style": "character"},
             {"role": "outro", "headline": "Your turn", "narration": "Did you get it? Comment below and follow.", "image_prompt": "ship"},
@@ -203,7 +203,7 @@ class StudioAndQATests(unittest.TestCase):
 
     def studio_reply(self, **script_overrides):
         script = {"title": "Drops", "mood": "hype", "scenes": [
-            {"role": "hook", "headline": "JoJo returns", "narration": "Steel Ball Run is back and it is wild. " * 4, "image_prompt": "desert race"},
+            {"role": "hook", "headline": "JoJo returns", "narration": "Steel Ball Run is back and it is wild. " * 6, "image_prompt": "desert race"},
             {"role": "fact", "headline": "Friday drop", "narration": "Episode ten lands Friday afternoon, so clear your schedule. " * 3, "knowledge_ids": ["NEWS-001"], "image_prompt": "horse"},
             {"role": "outro", "headline": "Your pick?", "narration": "Which one are you watching first? Tell me below.", "image_prompt": "fans"}],
             "caption": "Friday is JoJo day", "hashtags": ["#anime", "#jojo", "#steelballrun", "#animenews", "#otaku"]}
@@ -345,7 +345,7 @@ class RepairAfterQATests(unittest.TestCase):
     def test_length_issue_goes_to_the_director(self):
         from pipeline.run_reel import repair_after_qa
         shorter = self.script()
-        shorter["scenes"][0]["narration"] = "Big secret incoming. " * 9
+        shorter["scenes"][0]["narration"] = "Big secret incoming. " * 14
 
         class SF:
             calls = []
@@ -411,7 +411,7 @@ class QualityGateTests(unittest.TestCase):
             self.assertIn(UNCHECKED, qa_review(self._manifest({"status": "unavailable (Gemini busy)"}), {"scenes": []}, {}))
             self.assertEqual(qa_review(self._manifest({"status": "checked", "issues": [], "up_to_mark": True}), {"scenes": []}, {}), [])
             low = qa_review(self._manifest({"status": "checked", "issues": [], "up_to_mark": False, "edit_score": 5}), {"scenes": []}, {})
-            self.assertTrue(any("edit quality 5" in i for i in low))
+            self.assertEqual(low, [], "a low edit score is advisory: cheap shots are swapped during the render")
 
 
 class HotTopicRepeatTests(unittest.TestCase):
@@ -436,9 +436,10 @@ class QualityLoopholeTests(unittest.TestCase):
         manifest = {"validation": {"summary": {"duration": 40}}, "images": [],
                     "visual_qa": {"status": "unavailable (Gemini busy)", "edit_score": 4.0, "up_to_mark": False,
                                   "issues": [], "edit_notes": ["off-topic shots"]}}
+        from pipeline.run_reel import UNCHECKED
         with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "x"}):
             issues = qa_review(manifest, {"scenes": []}, {})
-        self.assertTrue(any("edit quality 4.0" in i for i in issues))
+        self.assertIn(UNCHECKED, issues)  # never posted unchecked, even with an old low score on file
 
 
 class SpacingTests(unittest.TestCase):

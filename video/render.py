@@ -295,16 +295,37 @@ def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, bea
         weak = [(i, better) for i, better in result.get("weak", []) if i not in result["bad"]]
         if result["edit_score"] is not None and result["edit_score"] >= 8:
             weak = []
-        if (not result["bad"] and not weak) or attempt == rounds:
-            break
-        for i, better in weak:
+        # cheap shots (covers, repeats, filler; framed pictures when the edit is below 8) are swapped in this run -
+        # the old way held the whole Reel for "edit 6/10: covers..." and paid for a full remake
+        taken = {i for i, _ in weak} | set(result["bad"])
+        cheap = [(i, kind, better) for i, kind, better, _ in result.get("cheap", [])
+                 if i not in taken and (kind != "framed" or (result["edit_score"] or 0) < 8)]
+        from .visual_qa import remember, scene_subject
+
+        def scene_of(shot) -> int:
+            return next((k for k, sc in enumerate(narration.scenes) if sc.start <= shot.start < sc.end + 0.01),
+                        len(narration.scenes) - 1)
+
+        for i in result["bad"]:  # wrong character / wrong show / unsafe: remembered for next time
             shot = renderer.shots[i]
-            scene_index = next((k for k, sc in enumerate(narration.scenes) if sc.start <= shot.start < sc.end + 0.01),
-                               len(narration.scenes) - 1)
-            plan = script["scenes"][scene_index].setdefault("shots", [])
-            plan.insert(0, {"subject": better, "scene": better, "source": "wiki"})
+            if shot.source and not Path(shot.source).is_dir():
+                remember(shot.source, "final check: wrong for this shot", scene_subject(script["scenes"], scene_of(shot)),
+                         result.get("on_screen", {}).get(i, ""), script.get("anime", ""))
+        if (not result["bad"] and not weak and not cheap) or attempt == rounds:
+            break
+        for i, better in weak + [(i, better) for i, _, better in cheap]:
+            shot = renderer.shots[i]
+            if better:
+                plan = script["scenes"][scene_of(shot)].setdefault("shots", [])
+                plan.insert(0, {"subject": better, "scene": better, "source": "wiki"})
             if shot.source:
                 result["bad_sources"].append(shot.source)
+        for i, kind, _ in cheap:
+            src = renderer.shots[i].source
+            if kind == "cover" and src and not Path(src).is_dir():
+                remember(src, "cover / poster with big title text", anime=script.get("anime", ""))
+        if cheap:
+            log(f"  swapping {len(cheap)} cheap shot(s): " + ", ".join(f"{i + 1} ({k})" for i, k, _ in cheap))
         log(f"  editor asks for {len(weak)} better shot(s): " + "; ".join(b for _, b in weak)[:300]) if weak else None
         new = set(result["bad_sources"]) - banned
         if not new:

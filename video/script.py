@@ -24,7 +24,7 @@ from typing import List
 MODES = ("fact", "theory", "what_if", "ranking")
 ROLES = ("hook", "fact", "twist", "theory", "what_if", "rank", "outro")
 HEADLINE_MAX = 48
-MIN_WORDS, MAX_WORDS = 60, 300  # ~20-90 s at the cinematic voice speed (x1.3 ~ 3.2 words/s)
+MIN_WORDS, MAX_WORDS = 80, 300  # ~25-90 s (60 words let a 17 s Reel through) at the cinematic voice speed (x1.3 ~ 3.2 words/s)
 
 
 class ScriptError(ValueError):

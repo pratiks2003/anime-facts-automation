@@ -282,9 +282,8 @@ def qa_review(manifest: dict, script: dict, quality: dict) -> List[str]:
         issues.append(UNCHECKED)
     if visual.get("status") == "checked" and visual.get("issues"):
         issues.append("visual QA: " + "; ".join(visual["issues"])[:400])
-    if visual.get("up_to_mark") is False or (visual.get("edit_score") is not None and visual["edit_score"] < 7):
-        # the last real verdict counts - "re-check unavailable" never upgrades a below-bar edit
-        issues.append(f"edit quality {visual.get('edit_score')}/10 (quality checker): " + "; ".join(visual.get("edit_notes") or [])[:300])
+    # The edit score is advisory (kept in the render report): cheap shots are swapped during the render, and on this
+    # account the score did not predict views (a 5/10 Reel scored 4.1x). Only hard problems hold a Reel.
     fact_check = (quality or {}).get("fact_check") or {}
     if fact_check and not fact_check.get("pass", True):
         issues.append("fact checker flagged: " + "; ".join(str(i.get("problem", i)) for i in fact_check.get("issues", []))[:300])
@@ -306,7 +305,8 @@ def repair_after_qa(sf, cid: str, format_name: str, plan, script: dict, manifest
         if scene.get("image_source") == "official" and not img:
             scene["image_source"] = "ai"
             changed = True
-    script_issues = [i for i in issues if "official images" not in i]
+    script_issues = [i for i in issues if "official images" not in i and not i.startswith("visual QA")
+                     and i != UNCHECKED]  # pictures are fixed by re-picking, never by rewriting the narration
     new_quality = None
     if script_issues and not isinstance(sf, NullSalesforce):
         facts = [{k: f.get(k) for k in ("id", "anime", "title", "content", "characters", "spoiler_level")} for f in plan.facts]
@@ -325,6 +325,54 @@ def repair_after_qa(sf, cid: str, format_name: str, plan, script: dict, manifest
                 fixed, changed, new_quality = candidate, True, result
                 log(f"team revised the script: score {result.get('quality', {}).get('overall')}, facts pass={result.get('fact_check', {}).get('pass')}")
     return (fixed, new_quality) if changed else None
+
+
+SCRIPT_BAR = 8.0
+
+
+def script_gate(sf, cid: str, format_name: str, plan, script: dict, result: dict):
+    """Fix a weak script BEFORE rendering (one revision in this run) instead of holding the rendered Reel.
+    Returns (script, quality) when the revision is better, else None (the best version is kept)."""
+    from pipeline.writer import check_script, normalise
+
+    score = (result.get("quality") or {}).get("overall")
+    facts_ok = (result.get("fact_check") or {}).get("pass", True)
+    try:
+        score = float(score) if score is not None else None
+    except (TypeError, ValueError):
+        score = None
+    if facts_ok and (score is None or score >= SCRIPT_BAR):
+        return None
+    issues = []
+    if not facts_ok:
+        issues.append("fact checker flagged: " + "; ".join(str(i.get("problem", i)) for i in (result.get("fact_check") or {}).get("issues", []))[:400])
+    if score is not None and score < SCRIPT_BAR:
+        issues.append(f"director score {score}/10 is below {SCRIPT_BAR}: " + "; ".join(map(str, (result.get("quality") or {}).get("notes") or []))[:400])
+    log("script gate (before render): " + " | ".join(issues)[:300])
+    facts = [{k: f.get(k) for k in ("id", "anime", "title", "content", "characters", "spoiler_level")} for f in plan.facts]
+    try:
+        revised = sf.apex_post("insta/studio/revise", {"content_id": cid, "format": format_name, "anime": plan.anime,
+                                                       "facts": facts, "script": script, "issues": issues})
+    except Exception as exc:
+        log(f"script gate: revise unavailable ({exc}); keeping the current script")
+        return None
+    if not isinstance(revised, dict) or not isinstance(revised.get("script"), dict):
+        return None
+    candidate = normalise(revised["script"], cid, plan.anime, format_name)
+    for key in ("voice", "speed", "mood", "music_keywords", "music_energy", "style"):
+        if key in script and key not in candidate:
+            candidate[key] = script[key]
+    if check_script(candidate, {f["id"] for f in plan.facts}):
+        return None
+    new_score = (revised.get("quality") or {}).get("overall")
+    new_facts_ok = (revised.get("fact_check") or {}).get("pass", True)
+    try:
+        new_score = float(new_score) if new_score is not None else None
+    except (TypeError, ValueError):
+        new_score = None
+    improved = (new_facts_ok and not facts_ok) or (new_facts_ok and (new_score or 0) > (score or 0))
+    log(f"script gate: revision scored {new_score}, facts pass={new_facts_ok} -> {'using it' if improved else 'keeping the original'}")
+    return (candidate, revised) if improved else None
 
 
 def gate_decision(sf, content_id: str) -> tuple:
@@ -559,6 +607,7 @@ def generate(args, sf) -> int:
     from video.render import render
 
     cid, job = args.content_id, args.job_id
+    os.environ["REEL_ID"] = job or cid  # this run's file in the permanent picture reject list
     from pipeline.live_log import install
 
     live = install(sf, job)  # streams the pipeline's key moments to the admin site's Live view
@@ -678,6 +727,9 @@ def generate(args, sf) -> int:
                                   angle=angle, length_seconds=decision.get("length_seconds"), style=style)
             script, source, quality = result["script"], "Agentforce", result
             log(f"agents: score {result['quality'].get('overall')} in {result.get('calls')} calls; facts pass={result['fact_check'].get('pass')}")
+            better = script_gate(sf, cid, args.format, plan, script, result)
+            if better is not None:
+                script, quality = better
         except Exception as exc:
             log(f"Agentforce studio unavailable ({type(exc).__name__}: {str(exc)[:200]})")
     if script is None:

@@ -126,6 +126,30 @@ private class ShowrunnerActionsTest {
     }
 
     @IsTest
+    static void outOfRemakesIsDecidedInCode() {
+        insert new List<Anime_Content__c>{
+            new Anime_Content__c(Name = 'R3', External_Id__c = 'SR-3', Format__c = 'Fact', Status__c = 'Rendered', Approval_Status__c = 'Pending',
+                Hold_Reason__c = 'QA issues: visual QA: shot 2 wrong', Remakes__c = 2, Render_Report__c = '{"fact_check": {"pass": true}}'),
+            new Anime_Content__c(Name = 'R4', External_Id__c = 'SR-4', Format__c = 'Fact', Status__c = 'Rendered', Approval_Status__c = 'Pending',
+                Hold_Reason__c = 'QA issues: x', Remakes__c = 2, Render_Report__c = '{"fact_check": {"pass": false}}'),
+            new Anime_Content__c(Name = 'R5', External_Id__c = 'SR-5', Format__c = 'Fact', Status__c = 'Rendered', Approval_Status__c = 'Pending',
+                Hold_Reason__c = 'QA issues: x', Remakes__c = 1)
+        };
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        Test.startTest();
+        ShowrunnerEvents.finishOutOfRemakes(new List<String>{ 'EVENT reel_held: Reel SR-3 was held.', 'EVENT reel_held: Reel SR-4 was held.',
+            'EVENT reel_held: Reel SR-5 was held.' });
+        Test.stopTest();
+        Map<String, String> status = new Map<String, String>();
+        for (Anime_Content__c c : [SELECT External_Id__c, Approval_Status__c FROM Anime_Content__c WHERE External_Id__c IN ('SR-3', 'SR-4', 'SR-5')]) {
+            status.put(c.External_Id__c, c.Approval_Status__c);
+        }
+        Assert.areEqual('Approved', status.get('SR-3'), 'no remakes left: best version posts');
+        Assert.areEqual('Rejected', status.get('SR-4'), 'fact problem (report written with spaces) is never posted');
+        Assert.areEqual('Pending', status.get('SR-5'), 'a remake is still possible: the Editor decides');
+    }
+
+    @IsTest
     static void eventsWakeTheShowrunner() {
         Anime_Content__c c = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'SR-2'];
         Test.startTest();

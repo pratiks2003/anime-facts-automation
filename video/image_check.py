@@ -34,13 +34,15 @@ MEAN = np.array([0.48145466, 0.4578275, 0.40821073], dtype=np.float32)
 STD = np.array([0.26862954, 0.26130258, 0.27577711], dtype=np.float32)
 
 # Zero-shot labels: what kind of picture is this?
-GOOD_LABELS = ["an anime screenshot", "anime character artwork", "a manga panel", "anime key visual poster",
-               "a cartoon illustration"]
+GOOD_LABELS = ["an anime screenshot", "anime character artwork", "a manga panel", "a cartoon illustration"]
 BAD_LABELS = {  # kind -> prompts (probabilities are summed per kind)
     "photo": ["a real photograph", "a photo of a person", "a photo of nature, animals or the sea", "a photo of a city or building"],
     "text": ["a page of text or a screenshot of a website", "a title card with large Japanese text",
              "an anime frame covered with Japanese captions, credits or a price sign", "a logo with stars and katakana"],
     "logo": ["a logo or title text on a plain background"],
+    # covers look "premium" to CLIP but cheap in a Reel (the final checker's top complaint)
+    "cover": ["a manga volume cover with a big title and volume number", "a magazine cover with headlines",
+              "a movie or anime poster with a large title logo and credits", "a book cover"],
     "merch": ["a toy figure or merchandise product photo"],
     "game": ["a video game user interface screenshot", "a 3D video game character render", "a Fortnite skin"],
     "sketch": ["a rough pencil sketch", "an unfinished storyboard or animation key-frame drawing", "messy line art scribbles"],
@@ -211,6 +213,11 @@ class Inspector:
         if problem:
             return self._reject(problem)
         h = dhash(img)
+        from .reject_list import shared
+
+        remembered = shared().blocked(h, subject)
+        if remembered:
+            return self._reject(f"rejected before: {remembered}", h=h)
         if any(hamming(h, s) <= 6 for s in self.seen):
             return self._reject("duplicate of a picture already used", h=h)
         if any(hamming(h, s) <= 6 for s in self.preset):

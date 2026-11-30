@@ -97,7 +97,7 @@
     <formulas>
         <name>NeedsHold</name>
         <dataType>Boolean</dataType>
-        <expression>AND(ISPICKVAL({!$Record.Approval_Status__c}, &quot;Auto-Approved&quot;), OR(NOT(ISBLANK({!$Record.QA_Issues__c})), AND(NOT(ISBLANK({!$Record.Quality_Score__c})), {!$Record.Quality_Score__c} &lt; BLANKVALUE({!$Setup.InstaAgent_Settings__c.Quality_Threshold__c}, 8))))</expression>
+        <expression>AND(ISPICKVAL({!$Record.Approval_Status__c}, &quot;Auto-Approved&quot;), NOT(ISBLANK({!$Record.QA_Issues__c})))</expression>
     </formulas>
     <interviewLabel>Reel Quality Gate {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Reel Quality Gate</label>

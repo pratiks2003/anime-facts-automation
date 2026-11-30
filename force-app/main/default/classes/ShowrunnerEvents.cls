@@ -116,7 +116,35 @@ public with sharing class ShowrunnerEvents {
                 }
                 ShowrunnerSupport.log(agent, action, reelId, event + '\n\nShowrunner: ' + answer, false, 'info');
             }
+            finishOutOfRemakes(events);
             AiBudget.flush();
+        }
+    }
+
+    /**
+     * A held Reel with no remakes left is decided in code right after the Editor's turn (agents sometimes say
+     * "I approved it" without calling decide_reel): post the best version, unless the fact checker flagged it.
+     */
+    public static void finishOutOfRemakes(List<String> events) {
+        Set<String> ids = new Set<String>();
+        for (String event : events) {
+            if (event.startsWith('EVENT reel_held')) ids.add(event.substringBetween('Reel ', ' '));
+        }
+        if (ids.isEmpty()) return;
+        for (Anime_Content__c c : [SELECT Id, External_Id__c, Hold_Reason__c, QA_Issues__c, Render_Report__c, Remakes__c
+                                   FROM Anime_Content__c WHERE External_Id__c IN :ids AND Status__c = 'Rendered'
+                                   AND Approval_Status__c = 'Pending' AND Hold_Reason__c != null]) {
+            if (c.Hold_Reason__c.startsWith('Posting limit') || c.Hold_Reason__c.startsWith('Showrunner:')) continue;
+            if (c.Remakes__c == null || c.Remakes__c < ShowrunnerSupport.MAX_REMAKES) continue;
+            Boolean factProblem = (c.QA_Issues__c != null && c.QA_Issues__c.containsIgnoreCase('fact checker flagged'))
+                || (c.Render_Report__c != null && c.Render_Report__c.replace(' ', '').contains('"pass":false'));
+            if (factProblem) {
+                update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected', Hold_Reason__c = 'Skipped: fact problem, no remakes left');
+                ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'No remakes left and the fact checker flagged it: skipped this slot.', true, 'info');
+            } else {
+                update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Approved', Hold_Reason__c = null);
+                ShowrunnerSupport.log('Ops', 'Auto-approved', c.External_Id__c, 'No remakes left: posting the best version (owner rule: no empty slots).', false, 'info');
+            }
         }
     }
 

@@ -193,8 +193,7 @@ def find_clips(anime: str, cache: Path, grading: str, inspector=None, watchlist:
         own = instagram_sources([anime, *names], show_accounts, limit=6, require_mention=False)
         log(f"official show accounts {list(show_accounts)}: {len(own)} Reels")
         urls += own
-    if trailer_id:
-        urls.append(f"https://www.youtube.com/watch?v={trailer_id}")
+    # trailer_id is ignored: owner rule - no YouTube downloads (clips come from official Instagram accounts only)
     urls += instagram_sources([anime, *names], watchlist)
     if not urls:
         log("no clip sources found")

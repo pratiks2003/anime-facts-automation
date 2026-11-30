@@ -1,3 +1,2 @@
 # Research jobs only (analyze.yml / research.yml): reference Reel download + transcription. Free / open source.
 -r requirements.txt
-faster-whisper==1.2.1

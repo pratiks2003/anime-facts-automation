@@ -51,8 +51,13 @@ edit_score 1-10 (relevance of every shot to the words, variety, polish, no repea
 anime edit). up_to_mark = edit_score >= 7.
 Big on-screen words in the middle are OUR captions - ignore them.
 
+For every shot also set "cheap": "cover" (book / volume / magazine cover or poster with big title text), "framed" (small
+picture floating on a blurred background), "filler" (generic picture that says nothing about the sentence), "repeat" (same
+artwork as an earlier shot) or null. Cheap shots are swapped automatically, so tag every one you see.
+
 Return ONLY JSON: {{"shots": [{{"shot": n, "on_screen": str, "matches": bool, "severity": "major"|"minor"|null,
-"problem": str|null, "better": "what should be shown instead"|null}}], "summary": "one sentence",
+"problem": str|null, "better": "what should be shown instead"|null, "cheap": "cover"|"framed"|"filler"|"repeat"|null}}],
+"summary": "one sentence",
 "edit_score": 1-10, "up_to_mark": bool, "edit_notes": ["what would make this a better edit"]}}
 major = wrong character / wrong show / unsafe / watermark; minor = weak but acceptable."""
 
@@ -148,12 +153,14 @@ def review(renderer, narration, script: dict, gemini: Gemini, shot_sources: List
     result = gemini.json(parts)
     if not result:
         return None
-    bad, issues, weak = [], [], []
+    bad, issues, weak, cheap = [], [], [], []
     for row in result.get("shots") or []:
         try:
             idx = int(row.get("shot")) - 1
         except (TypeError, ValueError):
             continue
+        if 0 <= idx < len(shots) and str(row.get("cheap") or "").lower() in ("cover", "framed", "filler", "repeat"):
+            cheap.append((idx, str(row["cheap"]).lower(), str(row.get("better") or "")[:120], str(row.get("on_screen") or "")))
         if 0 <= idx < len(shots) and row.get("matches") is False and row.get("better"):
             weak.append((idx, str(row["better"])[:120]))  # what the editor wants instead (any severity)
         if 0 <= idx < len(shots) and row.get("matches") is False and row.get("severity") == "major":
@@ -169,7 +176,9 @@ def review(renderer, narration, script: dict, gemini: Gemini, shot_sources: List
             "edit_notes": [str(n)[:200] for n in (result.get("edit_notes") or [])][:5],
             "direction_score": result.get("direction_score") if direction else None,
             "direction_notes": [str(n)[:200] for n in (result.get("direction_notes") or [])][:5] if direction else [],
-            "weak": weak,
+            "weak": weak, "cheap": cheap,
+            "on_screen": {int(r["shot"]) - 1: str(r.get("on_screen") or "") for r in result.get("shots") or []
+                          if str(r.get("shot") or "").isdigit()},
             "bad_sources": [shot_sources[i] for i in bad if i < len(shot_sources) and shot_sources[i]]}
 
 
@@ -274,11 +283,36 @@ VET_PROMPT = """You are the photo editor of "Senpai Secrets", checking pictures 
 The Planner's direction for this Reel: {direction}
 Each picture below comes with the narration sentence it will be shown under. REJECT a picture when:
 - it is from a different anime than {anime}, live action, a fan crossover / mash-up, merchandise, or mostly text;
+- it is a book / manga volume / magazine cover or a poster with a big title logo, a chapter title page, or a game render;
+- it is the same artwork as an earlier picture in this list (a repeat);
+- it is generic filler (random scenery, a crowd, the sea) while the sentence talks about something specific;
 - the sentence (or the Reel's direction) is about a specific character and the picture shows a DIFFERENT main character,
   or - when the direction says the Reel is ONLY about one character (e.g. "Zoro only") - ANY other main character is visible;
 - it clearly does not fit what the sentence says.
-Keep everything else (scenery, the right character, fitting moments). Be decisive, not picky about style.
-Return ONLY JSON: {{"reject": [{{"picture": n, "reason": "short reason"}}]}} (empty list if all are fine)."""
+Keep everything else (the right character, fitting moments, scenery that fits the sentence). The final checker rejects
+the whole Reel for covers, repeats and filler, so reject them here, where swapping is cheap.
+Return ONLY JSON: {{"reject": [{{"picture": n, "reason": "short reason", "shows": "main character visible, or empty"}}]}}
+(empty list if all are fine)."""
+
+
+def scene_subject(scenes: list, index: int) -> str:
+    """The character a scene is about (its first planned shot subject), for subject-scoped rejections."""
+    if not 0 <= index < len(scenes):
+        return ""
+    for shot in scenes[index].get("shots") or []:
+        if isinstance(shot, dict) and shot.get("subject"):
+            return str(shot["subject"])
+    return str(scenes[index].get("subject") or "")
+
+
+def remember(path, reason: str, subject: str = "", shows: str = "", anime: str = "") -> None:
+    """Add a rejected picture to the permanent reject list (never breaks a render)."""
+    try:
+        from .reject_list import shared
+
+        shared().add(path, reason, subject=subject, shows=shows, anime=anime)
+    except Exception as exc:
+        log(f"reject list unavailable ({type(exc).__name__})")
 
 
 def vet_pictures(script: dict, shots: List[List[str]], gemini, limit: int = 40) -> set:
@@ -321,6 +355,8 @@ def vet_pictures(script: dict, shots: List[List[str]], gemini, limit: int = 40) 
         if 0 <= k < len(items):
             bad.add(items[k][1])
             log(f"picture vet: rejected picture {k + 1} ({row.get('reason')})")
+            remember(items[k][1], str(row.get("reason") or ""), scene_subject(scenes, items[k][0]),
+                     str(row.get("shows") or ""), script.get("anime", ""))
     log(f"picture vet: {len(bad)} of {len(items)} pictures rejected before rendering")
     return bad
 

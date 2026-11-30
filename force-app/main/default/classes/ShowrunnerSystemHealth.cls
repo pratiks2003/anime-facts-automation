@@ -31,7 +31,8 @@ public with sharing class ShowrunnerSystemHealth {
                                    WHERE CreatedDate >= :now.addDays(-7) LIMIT 60]) {
             if (c.Slot__c != null && String.isBlank(c.Showrunner_Directive__c)) unplanned++;
             if (c.CreatedDate < now.addDays(-2) || String.isBlank(c.Render_Report__c)) continue;
-            if (c.Render_Report__c.contains('"status":"checked"')) checked++; else unchecked++;
+            // the report is Python json.dumps output ("status": "checked", with a space)
+            if (c.Render_Report__c.replace(' ', '').contains('"status":"checked"')) checked++; else unchecked++;
         }
         h.put('quality_checker_last_2_days', new Map<String, Object>{ 'checked' => checked, 'not_checked' => unchecked });
         h.put('reels_without_agent_plan_7d', unplanned);

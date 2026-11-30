@@ -1,0 +1,23 @@
+@import 'c/instaStyles';
+
+.status { max-width: 560px; padding: 8px 0 24px; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.head h2 { margin: 0; font-size: 24px; }
+h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ia-muted); margin: 20px 0 8px; }
+.card { background: var(--ia-panel); border: 1px solid var(--ia-line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.next { border-color: var(--ia-accent); margin-top: 12px; }
+.row { display: flex; gap: 12px; align-items: flex-start; }
+.between { justify-content: space-between; align-items: center; }
+.time { min-width: 52px; }
+.grow { flex: 1; min-width: 0; }
+.strong { font-weight: 700; }
+.small { font-size: 14px; }
+.tiny { font-size: 12px; }
+.clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.body { margin-top: 4px; line-height: 1.4; overflow-wrap: anywhere; }
+.kv { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--ia-line); }
+.kv:last-child { border-bottom: 0; }
+.warn-line { color: var(--ia-warn); font-weight: 700; margin: 0 0 8px; }
+.error { color: #ffc2c8; }
+.btn_small { padding: 6px 12px; font-size: 12px; }
+a { color: var(--ia-info) !important; text-decoration: none; }

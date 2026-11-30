@@ -109,3 +109,4 @@ a.btn:not(.btn_primary) { color: var(--ia-text) !important; }
 
 .privacy h3 { margin: 18px 0 6px; font-size: 15px; }
 .privacy p { max-width: 760px; line-height: 1.6; }
+.footer .status-link { color: var(--ia-muted) !important; }

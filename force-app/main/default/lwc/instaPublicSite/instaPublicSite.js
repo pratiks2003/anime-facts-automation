@@ -26,12 +26,44 @@ export default class InstaPublicSite extends LightningElement {
     loadingFacts = true;
     dropsError;
     voted = new Set();
+    isStatus = false;
+    scrollTo;
 
     connectedCallback() {
+        this.onHash = () => this.readHash();
+        window.addEventListener('hashchange', this.onHash);
+        this.readHash();
         try {
             this.voted = new Set(JSON.parse(window.localStorage.getItem(VOTED_KEY) || '[]'));
         } catch (e) {
             this.voted = new Set();
+        }
+    }
+
+    disconnectedCallback() {
+        window.removeEventListener('hashchange', this.onHash);
+    }
+
+    /** #status = the owner's read-only status view; any other anchor = the fan page. */
+    readHash() {
+        const hash = window.location.hash || '';
+        const wasStatus = this.isStatus;
+        this.isStatus = hash === '#status';
+        if (wasStatus && !this.isStatus && hash.length > 1) {
+            this.scrollTo = hash.slice(1); // the fan sections render again; jump once they exist
+        }
+        if (this.isStatus) {
+            window.scrollTo(0, 0);
+        }
+    }
+
+    renderedCallback() {
+        if (this.scrollTo) {
+            const target = this.template.querySelector(`[id^="${this.scrollTo}"]`);
+            this.scrollTo = undefined;
+            if (target) {
+                target.scrollIntoView();
+            }
         }
     }
 

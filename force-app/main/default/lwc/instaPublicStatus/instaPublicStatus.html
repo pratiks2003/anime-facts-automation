@@ -1,0 +1,90 @@
+<template>
+    <section class="status">
+        <div class="head">
+            <div>
+                <h2>Channel status</h2>
+                <p class="muted tiny">Read-only. Updated {updated} IST.</p>
+            </div>
+            <button class="btn btn_small" onclick={handleRefresh} disabled={loading}>Refresh</button>
+        </div>
+        <template lwc:if={error}><p class="error">Status is unavailable right now.</p></template>
+
+        <template lwc:if={ready}>
+            <div class="card next">
+                <div class="muted tiny">Next post</div>
+                <div class="strong">{nextLine}</div>
+            </div>
+
+            <h3>Today (IST)</h3>
+            <template for:each={slots} for:item="s">
+                <div key={s.key} class="card row">
+                    <div class="time"><div class="strong">{s.time}</div><div class="muted tiny">{s.name}</div></div>
+                    <div class="grow">
+                        <span class={s.cls}>{s.status}</span>
+                        <template lwc:if={s.reason}><span class="muted tiny"> {s.reason}</span></template>
+                        <template lwc:if={s.what}><div class="strong small clip">{s.what}</div></template>
+                        <template lwc:if={s.topic}><div class="muted small clip">{s.topic}</div></template>
+                        <template lwc:if={s.permalink}>
+                            <a class="tiny" href={s.permalink} target="_blank" rel="noopener">{s.postedLine} ↗</a>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <h3>Health</h3>
+            <div class="card">
+                <template for:each={health} for:item="h">
+                    <div key={h.key} class="kv"><span class="muted small">{h.label}</span><span class={h.cls}>{h.value}</span></div>
+                </template>
+            </div>
+
+            <h3>Agent decisions</h3>
+            <template lwc:if={needsOwnerLine}><p class="warn-line small">{needsOwnerLine}</p></template>
+            <template lwc:if={hasDecisions}>
+                <template for:each={decisions} for:item="d">
+                    <div key={d.key} class="card">
+                        <div class="strong small">{d.head}</div>
+                        <div class="muted tiny">{d.meta}</div>
+                        <template lwc:if={d.summary}><div class="small body">{d.summary}</div></template>
+                    </div>
+                </template>
+            </template>
+            <template lwc:else><p class="muted small">No decisions yet.</p></template>
+
+            <h3>Last 7 days</h3>
+            <template lwc:if={hasRecent}>
+                <template for:each={recent} for:item="r">
+                    <div key={r.key} class="card">
+                        <div class="row between">
+                            <span class="strong small clip">{r.title}</span>
+                            <span class={r.verdictCls}>{r.verdictText}</span>
+                        </div>
+                        <div class="muted tiny">{r.when}</div>
+                        <div class="small">{r.stats}</div>
+                        <template lwc:if={r.permalink}><a class="tiny" href={r.permalink} target="_blank" rel="noopener">Open ↗</a></template>
+                    </div>
+                </template>
+            </template>
+            <template lwc:else><p class="muted small">Nothing posted in the last 7 days.</p></template>
+
+            <h3>Scoreboard (30 days)</h3>
+            <template lwc:if={hasBoard}>
+                <p class="muted tiny">Index 1.00 = a normal post. Winner 1.25+, loser 0.75 or less. {board.scored} scored.</p>
+                <div class="card">
+                    <div class="muted tiny">By slot</div>
+                    <template for:each={board.bySlot} for:item="g">
+                        <div key={g.key} class="kv"><span class="small">{g.name} <span class="muted tiny">{g.n}</span></span><span class={g.cls}>{g.value}</span></div>
+                    </template>
+                </div>
+                <div class="card">
+                    <div class="muted tiny">By format</div>
+                    <template for:each={board.byFormat} for:item="g">
+                        <div key={g.key} class="kv"><span class="small">{g.name} <span class="muted tiny">{g.n}</span></span><span class={g.cls}>{g.value}</span></div>
+                    </template>
+                </div>
+            </template>
+            <template lwc:else><p class="muted small">No scored posts yet.</p></template>
+        </template>
+        <template lwc:elseif={loading}><p class="muted small">Loading…</p></template>
+    </section>
+</template>

@@ -1,0 +1,45 @@
+<template>
+    <template lwc:if={error}><div class="error-box section">{error}</div></template>
+    <template lwc:if={ready}>
+        <section class="kpis section">
+            <template for:each={kpis} for:item="k">
+                <div key={k.key} class="card kpi"><div class={k.cls}>{k.value}</div><div class="tiny muted">{k.label}</div></div>
+            </template>
+        </section>
+        <section class="section">
+            <div class="section-title">Up next</div>
+            <div class="card">
+                <template for:each={upcoming} for:item="u">
+                    <div key={u.key} class="row jrow">
+                        <div class="grow"><div class="strong small">{u.format}</div><div class="tiny faint">{u.slot} slot · {u.when}</div></div>
+                        <span class="tiny muted">{u.relative}</span>
+                    </div>
+                </template>
+                <div class="tiny faint mt">{schedulerText}</div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="section-title">Recent GitHub runs</div>
+            <template lwc:if={hasJobs}>
+                <div class="card">
+                    <template for:each={jobs} for:item="j">
+                        <div key={j.key} class="row jrow top">
+                            <div class="grow">
+                                <div class="strong small">{j.reel}</div>
+                                <div class="tiny faint">{j.type} · {j.when}<template lwc:if={j.stage}> · {j.stage}</template></div>
+                                <template lwc:if={j.error}><div class="tiny err">{j.error}</div></template>
+                            </div>
+                            <div class="side">
+                                <span class={j.cls}>{j.status}</span>
+                                <template lwc:if={j.runUrl}><a class="tiny" href={j.runUrl} target="_blank" rel="noopener">View run ↗</a></template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+            <template lwc:else><div class="card empty">No runs yet.</div></template>
+        </section>
+    </template>
+    <template lwc:elseif={error}></template>
+    <template lwc:else><div class="skeleton"></div><div class="skeleton"></div></template>
+</template>

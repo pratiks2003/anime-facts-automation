@@ -1,0 +1,42 @@
+<template>
+    <template lwc:if={inTool}>
+        <div class="row tool-head section">
+            <button class="btn small" onclick={back} aria-label="Back">‹ Back</button>
+            <span class="strong">{toolTitle}</span>
+        </div>
+        <div class="tool">
+            <template lwc:if={isSettings}><c-pm-settings></c-pm-settings></template>
+            <template lwc:if={isQueue}><c-pm-queue></c-pm-queue></template>
+            <template lwc:if={isPublished}><c-pm-posts></c-pm-posts></template>
+            <template lwc:if={isComments}><c-pm-comments></c-pm-comments></template>
+            <template lwc:if={isIdeas}><c-pm-ideas></c-pm-ideas></template>
+            <template lwc:if={isLearn}><c-pm-learn></c-pm-learn></template>
+            <template lwc:if={isClassic}><c-pm-classic></c-pm-classic></template>
+        </div>
+    </template>
+
+    <template lwc:else>
+        <section class="section">
+            <div class="section-title">System health</div>
+            <template lwc:if={healthError}><div class="error-box">{healthError}</div></template>
+            <div class="card">
+                <template for:each={checks} for:item="c">
+                    <div key={c.key} class="row hrow"><span class={c.cls}></span><span class="small grow">{c.label}</span><span class="small strong">{c.value}</span></div>
+                </template>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-title">Tools <span class="hint">view only</span></div>
+            <div class="card list">
+                <template for:each={tools} for:item="t">
+                    <button key={t.id} class="item" data-id={t.id} onclick={openTool} aria-label={t.label}>
+                        <span class="ico">{t.icon}</span>
+                        <span class="grow txt"><span class="strong small">{t.label}</span><span class="tiny faint">{t.sub}</span></span>
+                        <span class="faint">›</span>
+                    </button>
+                </template>
+            </div>
+        </section>
+    </template>
+</template>

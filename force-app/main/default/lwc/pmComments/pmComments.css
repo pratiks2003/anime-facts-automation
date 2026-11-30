@@ -1,0 +1,5 @@
+@import 'c/mcStyles';
+.mt { margin-top: 6px; }
+.wrapchips { flex-wrap: wrap; overflow: visible; }
+.reply { color: #ffc2cd; word-break: break-word; }
+.err { color: #ffd0d0; }

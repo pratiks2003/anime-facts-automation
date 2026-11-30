@@ -1,4 +1,9 @@
 <template>
+    <template lwc:if={isStatus}>
+        <!-- #status: the owner's read-only mirror of the admin app (no buttons that change anything) -->
+        <c-pm-shell></c-pm-shell>
+    </template>
+    <template lwc:else>
     <div class="site">
         <header class="nav">
             <div class="brand">
@@ -14,10 +19,6 @@
             <a class="follow" href={instagramUrl} target="_blank" rel="noopener">Follow</a>
         </header>
 
-        <template lwc:if={isStatus}>
-            <c-insta-public-status></c-insta-public-status>
-        </template>
-        <template lwc:else>
         <section class="hero">
             <p class="eyebrow">Daily anime secrets · verified facts · zero spoilers by default</p>
             <h1>The anime facts your friends <span class="accent">didn't know</span>.</h1>
@@ -134,12 +135,11 @@
                 <a href={instagramUrl} target="_blank" rel="noopener">@senpai.secrets.official</a> on Instagram.</p>
         </section>
 
-        </template>
-
         <footer class="footer">
             <p>Senpai Secrets is an unofficial fan channel. Anime titles, characters and key art belong to their creators and studios.
                 Facts link to their sources; illustrations are AI-generated fan art.</p>
             <p><a href="#privacy">Privacy policy</a> · <a href="#status" class="status-link">Status</a></p>
         </footer>
     </div>
+    </template>
 </template>

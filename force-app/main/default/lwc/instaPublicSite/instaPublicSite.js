@@ -44,11 +44,11 @@ export default class InstaPublicSite extends LightningElement {
         window.removeEventListener('hashchange', this.onHash);
     }
 
-    /** #status = the owner's read-only status view; any other anchor = the fan page. */
+    /** #status (or #admin) = the owner's read-only mirror of the admin app; any other anchor = the fan page. */
     readHash() {
         const hash = window.location.hash || '';
         const wasStatus = this.isStatus;
-        this.isStatus = hash === '#status';
+        this.isStatus = hash === '#status' || hash === '#admin';
         if (wasStatus && !this.isStatus && hash.length > 1) {
             this.scrollTo = hash.slice(1); // the fan sections render again; jump once they exist
         }

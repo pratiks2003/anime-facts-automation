@@ -1,0 +1,32 @@
+<template>
+    <template lwc:if={error}><div class="error-box section">{error}</div></template>
+    <template lwc:if={ready}>
+        <section class="section">
+            <div class="section-title">Senpai's replies <span class="hint">fans' own words are not shown here</span></div>
+            <div class="card">
+                <div class="chips wrapchips">
+                    <template for:each={statusCounts} for:item="c"><span key={c.key} class={c.cls}>{c.label} {c.n}</span></template>
+                </div>
+                <div class="chips wrapchips mt">
+                    <template for:each={categoryCounts} for:item="c"><span key={c.key} class="pill">{c.label} {c.n}</span></template>
+                </div>
+            </div>
+        </section>
+        <template lwc:if={hasRows}>
+            <template for:each={rows} for:item="c">
+                <div key={c.key} class="card">
+                    <div class="row between"><span class={c.cls}>{c.status}</span><span class="tiny faint">{c.when}</span></div>
+                    <template lwc:if={c.reply}><div class="small reply mt">↳ {c.reply}</div></template>
+                    <template lwc:else><div class="small faint mt">(no reply)</div></template>
+                    <div class="tiny faint mt">{c.category} · {c.reel}
+                        <template lwc:if={c.link}> · <a href={c.link} target="_blank" rel="noopener">Reel ↗</a></template>
+                    </div>
+                    <template lwc:if={c.error}><div class="tiny err mt">{c.error}</div></template>
+                </div>
+            </template>
+        </template>
+        <template lwc:else><div class="card empty">No comments yet.</div></template>
+    </template>
+    <template lwc:elseif={error}></template>
+    <template lwc:else><div class="skeleton"></div></template>
+</template>

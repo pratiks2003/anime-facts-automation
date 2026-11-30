@@ -1,0 +1,51 @@
+<template>
+    <div class="chips section">
+        <template for:each={filters} for:item="f">
+            <button key={f.value} class={f.cls} data-value={f.value} onclick={handleFilter}>{f.value}</button>
+        </template>
+    </div>
+    <template lwc:if={error}><div class="error-box section">{error}</div></template>
+    <template lwc:if={loading}><div class="skeleton"></div><div class="skeleton"></div></template>
+    <template lwc:elseif={hasCards}>
+        <template for:each={cards} for:item="r">
+            <article key={r.id} class="card q">
+                <div class="row top tap" data-id={r.id} onclick={toggle} role="button" aria-label={r.name}>
+                    <template lwc:if={r.cover}><img class="cover" src={r.cover} alt="" loading="lazy" /></template>
+                    <template lwc:else><div class="cover ph">{r.format}</div></template>
+                    <div class="grow">
+                        <div class="row wrap">
+                            <span class={r.statusCls}>{r.status}</span>
+                            <template lwc:if={r.hasScore}><span class={r.scoreCls}>{r.qualityScore}/10</span></template>
+                            <template lwc:if={r.held}><span class="pill warn">Held</span></template>
+                            <template lwc:if={r.dryRun}><span class="pill">dry run</span></template>
+                        </div>
+                        <div class="strong small mt">{r.name}</div>
+                        <div class="faint tiny">{r.format} · {r.when}</div>
+                        <div class="small clamp2 mt muted">{r.captionPreview}</div>
+                    </div>
+                </div>
+                <template lwc:if={r.open}>
+                    <div class="detail">
+                        <template lwc:if={r.video}><video class="video" src={r.video} poster={r.cover} controls playsinline preload="none"></video></template>
+                        <template lwc:if={r.hook}><p class="hook">“{r.hook}”</p></template>
+                        <template lwc:if={r.error}><div class="error-box small mt">{r.error}</div></template>
+                        <template lwc:if={r.holdReason}><div class="hold small mt">⏸ {r.holdReason}</div></template>
+                        <div class="row wrap mt tiny muted">
+                            <template lwc:if={r.scriptSource}><span>Script: {r.scriptSource}</span></template>
+                            <template lwc:if={r.style}><span>Style: {r.style}</span></template>
+                            <template lwc:if={r.needsTrendingSound}><span>🎵 Needs a trending sound</span></template>
+                        </div>
+                        <template lwc:if={r.brief}><p class="tiny muted">🎬 {r.brief}</p></template>
+                        <template lwc:if={r.music}><p class="tiny muted">🎵 {r.music} <template lwc:if={r.musicRating}>· rated {r.musicRating}</template></p></template>
+                        <template lwc:if={r.directorNotes}><div class="h">Director notes</div><div class="box small pre">{r.directorNotes}</div></template>
+                        <template lwc:if={r.qaIssues}><div class="h">QA issues</div><div class="box small pre">{r.qaIssues}</div></template>
+                        <div class="h">Caption</div><div class="box small pre">{r.captionText}</div>
+                        <template lwc:if={r.hashtags}><div class="tiny faint mt">{r.hashtags}</div></template>
+                        <template lwc:if={r.permalink}><a class="btn small mt" href={r.permalink} target="_blank" rel="noopener">Instagram ↗</a></template>
+                    </div>
+                </template>
+            </article>
+        </template>
+    </template>
+    <template lwc:else><div class="card empty">No Reels here yet.</div></template>
+</template>

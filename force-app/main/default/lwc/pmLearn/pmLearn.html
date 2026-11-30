@@ -1,0 +1,52 @@
+<template>
+    <template lwc:if={error}><div class="error-box section">{error}</div></template>
+    <template lwc:if={ready}>
+        <template lwc:if={brief}>
+            <section class="section">
+                <div class="section-title">Today's trend brief <span class="hint">{brief.date}</span></div>
+                <div class="card">
+                    <div class="small pre">{brief.summary}</div>
+                    <template lwc:if={brief.needsTrendingSound}><div class="small ok mt">A trending sound is driving reach.</div></template>
+                    <template lwc:if={hasSignals}>
+                        <div class="tiny faint mt2">What breakout Reels look like</div>
+                        <ul class="lessons"><template for:each={signals} for:item="s"><li key={s.key}>{s.text}</li></template></ul>
+                    </template>
+                    <template lwc:if={hasGaps}>
+                        <div class="tiny faint mt2">Where we fall short</div>
+                        <ul class="lessons"><template for:each={gaps} for:item="g"><li key={g.key}>{g.text}</li></template></ul>
+                    </template>
+                </div>
+            </section>
+        </template>
+        <section class="section">
+            <div class="section-title">Learned from Reels</div>
+            <template lwc:if={hasReferences}>
+                <template for:each={references} for:item="r">
+                    <div key={r.key} class="card">
+                        <div class="row between"><span class="strong small ellipsis grow">{r.name}</span><span class={r.cls}>{r.status}</span></div>
+                        <div class="tiny faint"><a href={r.url} target="_blank" rel="noopener">{r.url}</a> · {r.when}</div>
+                        <template lwc:if={r.notes}><div class="tiny muted mt">{r.notes}</div></template>
+                        <template lwc:if={r.style}><div class="tiny muted mt">New style: {r.style}</div></template>
+                        <template lwc:if={r.error}><div class="tiny err mt">{r.error}</div></template>
+                        <template lwc:if={r.hasLessons}>
+                            <ul class="lessons"><template for:each={r.lessonList} for:item="l"><li key={l.key}>{l.text}</li></template></ul>
+                        </template>
+                    </div>
+                </template>
+            </template>
+            <template lwc:else><div class="card empty">No reference Reels yet.</div></template>
+        </section>
+        <section class="section">
+            <div class="section-title">Style library</div>
+            <template for:each={styles} for:item="s">
+                <div key={s.key} class="card">
+                    <div class="row between"><span class="strong small">{s.name}</span><span class={s.cls}>{s.status}</span></div>
+                    <template lwc:if={s.description}><div class="tiny muted mt">{s.description}</div></template>
+                    <div class="tiny faint mt">{s.stats}</div>
+                </div>
+            </template>
+        </section>
+    </template>
+    <template lwc:elseif={error}></template>
+    <template lwc:else><div class="skeleton"></div><div class="skeleton"></div></template>
+</template>

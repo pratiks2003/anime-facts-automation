@@ -1,0 +1,38 @@
+<template>
+    <template lwc:if={error}><div class="error-box section">{error}</div></template>
+    <template lwc:if={ready}>
+        <section class="section">
+            <div class="section-title">Automation <span class="hint">read-only</span></div>
+            <div class="card">
+                <template for:each={toggles} for:item="t">
+                    <div key={t.key} class="row trow">
+                        <div class="grow"><div class="strong small">{t.label}</div><div class="tiny faint">{t.help}</div></div>
+                        <span class={t.cls}>{t.state}</span>
+                    </div>
+                </template>
+            </div>
+        </section>
+        <section class="section">
+            <div class="section-title">Posting times (IST)</div>
+            <div class="card">
+                <template for:each={times} for:item="t">
+                    <div key={t.key} class="row trow"><span class="small grow">{t.label}</span><span class="strong">{t.value}</span></div>
+                </template>
+            </div>
+        </section>
+        <section class="section">
+            <div class="section-title">Posting limit</div>
+            <div class="card">
+                <div class="row trow"><span class="small grow">Posts in the last 24 h</span><span class={usedCls}>{usedLabel}</span></div>
+                <div class="row trow"><span class="small grow">Max posts per 24 h</span><span class="strong">{values.dailyPostLimit}</span></div>
+                <div class="row trow"><span class="small grow">Minimum minutes between posts</span><span class="strong">{values.minPostGap}</span></div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="section-title">Trend watchlist</div>
+            <div class="card"><div class="small pre">{watchlist}</div><div class="tiny faint mt">Repository: {values.repository}</div></div>
+        </section>
+    </template>
+    <template lwc:elseif={error}></template>
+    <template lwc:else><div class="skeleton"></div><div class="skeleton"></div></template>
+</template>

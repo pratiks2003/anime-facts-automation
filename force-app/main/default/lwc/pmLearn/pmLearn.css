@@ -1,0 +1,7 @@
+@import 'c/mcStyles';
+.mt { margin-top: 6px; }
+.mt2 { margin-top: 12px; }
+.ok { color: var(--good); }
+.err { color: #ffd0d0; }
+.lessons { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: #cfd3e4; }
+a { word-break: break-all; }

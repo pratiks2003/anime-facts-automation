@@ -1,0 +1,14 @@
+@import 'c/mcStyles';
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kpis .card + .card { margin-top: 0; }
+.kpi .big { font-size: 26px; }
+.big.good { color: var(--good); }
+.big.live { color: var(--live); }
+.big.warn { color: var(--warn); }
+.big.bad { color: var(--bad); }
+.jrow { padding: 10px 0; border-top: 1px solid var(--line); }
+.jrow:first-child { border-top: 0; padding-top: 0; }
+.top { align-items: flex-start; }
+.side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+.err { color: #ffd0d0; word-break: break-word; margin-top: 4px; }
+.mt { margin-top: 10px; }

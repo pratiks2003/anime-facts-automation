@@ -1,0 +1,36 @@
+<template>
+    <template lwc:if={error}><div class="error-box section">{error}</div></template>
+    <template lwc:if={ready}>
+        <template lwc:if={review}>
+            <section class="section">
+                <div class="section-title">Performance Analyst <span class="hint">{review.name}</span></div>
+                <div class="card">
+                    <div class="small pre">{review.summary}</div>
+                    <div class="tiny faint mt">Feature: {review.feature} · Avoid: {review.avoid} · Reels analysed: {review.reels}</div>
+                    <template lwc:if={hasLessons}>
+                        <ul class="lessons"><template for:each={lessons} for:item="l"><li key={l.key}>{l.text}</li></template></ul>
+                    </template>
+                </div>
+            </section>
+        </template>
+        <section class="section">
+            <div class="section-title">Topic backlog <span class="hint">Suggested = waiting for review</span></div>
+            <template lwc:if={hasIdeas}>
+                <div class="card">
+                    <template for:each={ideas} for:item="i">
+                        <div key={i.key} class="row irow">
+                            <div class="grow">
+                                <div class="strong small">{i.name}</div>
+                                <div class="tiny faint">{i.meta}</div>
+                            </div>
+                            <span class={i.cls}>{i.status}</span>
+                        </div>
+                    </template>
+                </div>
+            </template>
+            <template lwc:else><div class="card empty">No ideas yet.</div></template>
+        </section>
+    </template>
+    <template lwc:elseif={error}></template>
+    <template lwc:else><div class="skeleton"></div></template>
+</template>

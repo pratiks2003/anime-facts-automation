@@ -149,6 +149,14 @@ subagent planner:
                     description: "Optional JSON object of style settings, e.g. {\"transition\":\"flash\",\"image_interval\":1.8}; empty for the default look"
                 edits: string
                     description: "Optional JSON object: scene role -> effects, e.g. {\"hook\":[{\"fx\":\"impact_text\",\"text\":\"NOBODY NOTICED\"}],\"twist\":[\"freeze\",\"bw\"]}"
+                hookVisual: string
+                    description: "Hook 1: what the very first shot shows, e.g. Nami close-up with the tattoo visible"
+                hookText: string
+                    description: "Hook 2: on-screen text for the first 2 seconds, max 5 words, e.g. SHE HID THIS FOR YEARS"
+                hookSpoken: string
+                    description: "Hook 3: the exact first spoken line, e.g. Nami's tattoo is not just a design."
+                shareReason: string
+                    description: "Why a viewer would SEND this Reel to a friend, e.g. send it to your friend who loves Nami"
             outputs:
                 outcome: string
                     description: "Whether rendering started"
@@ -226,7 +234,12 @@ subagent planner:
               - Anything the editor cannot do: ask anyway in the brief - it is logged as a feature request.
               
               STEP 4 - SUBMIT: call submit_plan exactly once with the reel id from the event: show, sharp topic, format, a brief
-              (hook line, shots, payoff, tone, why it wins views), style and edits. In the brief quote the evidence exactly: the show's
+              (hook line, shots, payoff, tone, why it wins views), style and edits, and ALWAYS the three hooks + share reason:
+              hookVisual (the strongest picture first), hookText (max 5 words on screen), hookSpoken (the exact first line) and
+              shareReason (why someone SENDS it to a friend: a debate, a shock fact, "your friend who loves X"). Shares are the
+              strongest reach signal. Quiz = "Guess Who": 3 clues with the character hidden, then the reveal - great for
+              comments and full watch-throughs. Voice test: put {"voice_gender":"female"} in style for about 1 Reel in 3 (the
+              rest male) until by_style shows a winner with n >= 4 each; then follow the winner. In the brief quote the evidence exactly: the show's
               avg index, n and last verdicts (newest first) and the best alternative. Never call a loser a winner; if it is a bet,
               say "trend bet" or "exploration". If submit_plan is refused, read why and choose again (at most twice).
               Then, if you learned something durable, record_lesson (planning). Finish with one line: what you planned and why.
@@ -392,6 +405,10 @@ subagent strategist:
                    index < 0.75 while their saves + shares are below Reels'); switch it back on later to re-test.
                  - clip_accounts: Reels with real anime clips beat still-picture Reels. When a show lacks clips, add its OFFICIAL
                    Instagram accounts (the show's own page, its studio, its official distributor) - never fan or edit pages.
+                 - hashtag_share (posts that keep hashtags, default 0.5): compare by_hashtags; once each side has n >= 6, move
+                   toward the winner but keep at least 0.1 on the other side. Voice: compare by_style voice_gender (male vs female)
+                   the same way and record a planning lesson with the winner.
+                 - style_defaults is applied to every Reel in code (under the Planner's per-Reel style).
                  - trending_audio_share: compare by_audio on the scoreboard (Instagram trending audio vs library music); move the
                    share toward the winner once each side has n >= 4, but keep at least 0.1 on the other side to keep learning.
                  - never fight an automatic rollback without new evidence.
@@ -534,7 +551,9 @@ subagent editor:
                 style: string
                     description: "Optional JSON object of style settings, e.g. {\"transition\":\"flash\",\"image_interval\":1.8}; empty for the default look"
                 edits: string
-                    description: "Optional JSON object: scene role -> effects, e.g. {\"hook\":[{\"fx\":\"impact_text\",\"text\":\"NOBODY NOTICED\"}],\"twist\":[\"freeze\",\"bw\"]}"
+                    description: "Optional JSON object: scene role OR scene number (from get_reel_report) -> effects, e.g. {\"4\":[\"freeze\"],\"hook\":[{\"fx\":\"impact_text\",\"text\":\"NOBODY NOTICED\"}]}"
+                mode: string
+                    description: "reshoot = same script + voice, new pictures (picture / edit problems); rewrite = same plan, new script (script or fact problems); replan = new show / topic / format (thin material)"
             outputs:
                 outcome: string
                     description: "Whether the remake started"
@@ -594,8 +613,13 @@ subagent editor:
                 naming the slides to change. Cover/topic does not match the slides = the angle had no verified facts: check
                 find_facts and remake with a NEW topic the facts support (never "only use facts about X" when none exist).
 
-              STEP 3 - ACT (always one of these, in this turn):
-              - remakes_left 2: a targeted remake_reel fixing the root cause (style + edits allowed).
+              STEP 3 - ACT (always one of these, in this turn). Pick the remake MODE by hold reason - cheapest fix first:
+              - wrong / cheap / repeated pictures, wrong character on a shot, visual QA issues -> mode "reshoot" (same script and
+                voice, new pictures; name the scene numbers to fix in the notes; edits can target a scene number, e.g. {"4":["freeze"]}).
+              - fact checker flagged, too short / too long, weak script -> mode "rewrite" (same plan, new script).
+              - the show / angle has too little material (thin facts, no pictures) -> mode "replan" with a new show or topic.
+              The Planner's brief, hooks and share reason are kept automatically; your notes are added on top.
+              - remakes_left 2: a targeted remake_reel in the right mode, fixing the root cause.
               - remakes_left 1: the SAFEST remake - if the show/material was the problem, switch to the evidence leader show and a
                 proven format; keep effects simple. Do not gamble the last remake on the same thin material.
                 If the SAME problem happened twice (e.g. wrong characters in a one-character Reel), the last remake must change
@@ -646,7 +670,9 @@ subagent ops:
                 style: string
                     description: "Optional JSON object of style settings, e.g. {\"transition\":\"flash\",\"image_interval\":1.8}; empty for the default look"
                 edits: string
-                    description: "Optional JSON object: scene role -> effects, e.g. {\"hook\":[{\"fx\":\"impact_text\",\"text\":\"NOBODY NOTICED\"}],\"twist\":[\"freeze\",\"bw\"]}"
+                    description: "Optional JSON object: scene role OR scene number (from get_reel_report) -> effects, e.g. {\"4\":[\"freeze\"],\"hook\":[{\"fx\":\"impact_text\",\"text\":\"NOBODY NOTICED\"}]}"
+                mode: string
+                    description: "reshoot = same script + voice, new pictures (picture / edit problems); rewrite = same plan, new script (script or fact problems); replan = new show / topic / format (thin material)"
             outputs:
                 outcome: string
                     description: "Whether the remake started"

@@ -16,8 +16,10 @@ public with sharing class ShowrunnerRemakeReel {
         public String format;
         @InvocableVariable(label='Style' description='Optional JSON object of editor style settings, e.g. {"transition":"flash","grading":"vivid","image_interval":1.8}. See get_editor_capabilities.')
         public String style;
-        @InvocableVariable(label='Edits' description='Optional JSON object: scene role -> effects, e.g. {"hook":[{"fx":"impact_text","text":"NOBODY NOTICED"},"freeze"],"twist":["bw"]}. See get_editor_capabilities.')
+        @InvocableVariable(label='Edits' description='Optional JSON object: scene role or scene number -> effects, e.g. {"hook":[{"fx":"impact_text","text":"NOBODY NOTICED"}],"4":["freeze"]}. See get_editor_capabilities.')
         public String edits;
+        @InvocableVariable(label='Mode' description='reshoot = same script + voice, new pictures (picture problems); rewrite = same plan, new script (script / fact problems); replan = new show / topic / format (thin material). Default: replan if show/topic/format changes, else rewrite.')
+        public String mode;
     }
     public class Result {
         @InvocableVariable(label='Outcome' description='Whether the remake started, or why not')
@@ -42,11 +44,35 @@ public with sharing class ShowrunnerRemakeReel {
         for (Schema.PicklistEntry e : Anime_Content__c.Format__c.getDescribe().getPicklistValues()) {
             formats.add(e.getValue());
         }
-        Map<String, Object> directive = new Map<String, Object>{ 'notes' => q.notes, 'by' => 'Showrunner', 'at' => Datetime.now() };
+        // the Planner's direction (brief, hooks, share reason, style, topic) is kept; the Editor's fix is added on top
+        Object old = ShowrunnerSupport.parse(c.Showrunner_Directive__c);
+        Map<String, Object> directive = old instanceof Map<String, Object>
+            ? new Map<String, Object>((Map<String, Object>) old) : new Map<String, Object>();
+        directive.remove('mode');
+        directive.remove('scoreboard_at_plan');
+        if (!directive.containsKey('notes')) directive.put('notes', q.notes);
+        directive.put('fix_notes', q.notes);
+        directive.put('by', 'Showrunner');
+        directive.put('at', Datetime.now());
+        Boolean changesPlan = String.isNotBlank(q.show) || String.isNotBlank(q.topic) || String.isNotBlank(q.format);
+        String mode = String.isBlank(q.mode) ? (changesPlan ? 'replan' : 'rewrite') : q.mode.trim().toLowerCase();
+        if (mode != 'reshoot' && mode != 'rewrite' && mode != 'replan') {
+            r.outcome = 'Refused: mode must be reshoot, rewrite or replan.';
+            return new List<Result>{ r };
+        }
+        if (mode == 'reshoot' && changesPlan) mode = 'replan';  // a new show / topic needs a new script
+        if (mode == 'reshoot' && String.isBlank(c.Script_JSON__c)) mode = 'rewrite';  // nothing to reshoot yet
+        directive.put('mode', mode);
         if (String.isNotBlank(q.show)) directive.put('show', q.show.trim());
         if (String.isNotBlank(q.topic)) directive.put('topic', q.topic.trim());
         if (String.isNotBlank(q.format) && formats.contains(q.format.trim())) directive.put('format', q.format.trim());
-        ShowrunnerEditorCapabilities.addEditing(directive, q.style, q.edits);
+        if (mode == 'replan') {
+            directive.remove('hooks');  // the old hooks belong to the old topic
+            if (changesPlan) directive.put('notes', q.notes);
+        }
+        if (String.isNotBlank(q.style) || String.isNotBlank(q.edits)) {
+            ShowrunnerEditorCapabilities.addEditing(directive, q.style, q.edits);
+        }
         c.Showrunner_Directive__c = JSON.serialize(directive).abbreviate(5000);
         c.Remakes__c = done + 1;
         c.Status__c = 'Queued';
@@ -62,7 +88,7 @@ public with sharing class ShowrunnerRemakeReel {
         update c;
         System.enqueueJob(new ReelDispatchQueueable(new List<Id>{ c.Id }, ReelDispatchQueueable.GENERATE));
         ShowrunnerSupport.log('Showrunner', 'Remake Reel', q.reelId, JSON.serialize(directive), false, 'info');
-        r.outcome = 'Remake ' + (done + 1) + ' of ' + ShowrunnerSupport.MAX_REMAKES + ' started for ' + q.reelId + '.';
+        r.outcome = 'Remake ' + (done + 1) + ' of ' + ShowrunnerSupport.MAX_REMAKES + ' (' + mode + ') started for ' + q.reelId + '.';
         return new List<Result>{ r };
     }
 }

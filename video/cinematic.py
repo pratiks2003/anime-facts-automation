@@ -225,6 +225,12 @@ class CinematicRenderer:
         if not fx:
             return img
         dt = t - self.narration.scenes[si].start
+        if "hide" in fx:  # Guess Who hint scene: nobody can tell who it is until the reveal
+            img = img.filter(ImageFilter.GaussianBlur(34))
+            img = ImageEnhance.Brightness(ImageEnhance.Color(img).enhance(0.2)).enhance(0.45)
+            d = ImageDraw.Draw(img)
+            d.text((W // 2, int(H * 0.30)), "?", font=font("Anton-Regular.ttf", 420), fill=(255, 255, 255),
+                   anchor="mm", stroke_width=10, stroke_fill=(0, 0, 0))
         if "bw" in fx:
             img = ImageOps.grayscale(img).convert("RGB")
         for name, tint in (("red_tint", (150, 0, 0)), ("blue_tint", (0, 40, 140))):

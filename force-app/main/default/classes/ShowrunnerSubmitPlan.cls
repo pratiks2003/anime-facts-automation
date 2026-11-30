@@ -18,6 +18,14 @@ public with sharing class ShowrunnerSubmitPlan {
         public String style;
         @InvocableVariable(label='Edits' description='Optional JSON object: scene role -> effects, e.g. {"hook":[{"fx":"impact_text","text":"NOBODY NOTICED"},"freeze"],"twist":["bw"]}. See get_editor_capabilities.')
         public String edits;
+        @InvocableVariable(label='Hook visual' description='Hook 1 - what the first shot shows (e.g. "Nami close-up, tattoo visible")')
+        public String hookVisual;
+        @InvocableVariable(label='Hook text' description='Hook 2 - on-screen text in the first 2 seconds, max 5 words (e.g. "SHE HID THIS FOR YEARS")')
+        public String hookText;
+        @InvocableVariable(label='Hook spoken' description='Hook 3 - the exact first spoken line (e.g. "Nami\'s tattoo is not just a design.")')
+        public String hookSpoken;
+        @InvocableVariable(label='Share reason' description='Why a viewer would SEND this Reel to a friend (e.g. "send it to your friend who loves Nami")')
+        public String shareReason;
     }
     public class Result {
         @InvocableVariable(label='Outcome' description='Whether rendering started')
@@ -52,6 +60,12 @@ public with sharing class ShowrunnerSubmitPlan {
             c.Format__c = q.format.trim();
         }
         ShowrunnerEditorCapabilities.addEditing(plan, q.style, q.edits);
+        Map<String, Object> hooks = new Map<String, Object>();
+        if (String.isNotBlank(q.hookVisual)) hooks.put('visual', q.hookVisual.abbreviate(200));
+        if (String.isNotBlank(q.hookText)) hooks.put('text', q.hookText.abbreviate(40));
+        if (String.isNotBlank(q.hookSpoken)) hooks.put('spoken', q.hookSpoken.abbreviate(200));
+        if (!hooks.isEmpty()) plan.put('hooks', hooks);
+        if (String.isNotBlank(q.shareReason)) plan.put('share_reason', q.shareReason.abbreviate(200));
         plan.put('scoreboard_at_plan', record);  // what the evidence really said, for the Strategist's audit
         c.Showrunner_Directive__c = JSON.serialize(plan).abbreviate(5000);
         c.Topic__c = q.topic == null ? c.Topic__c : q.topic.abbreviate(255);

@@ -104,6 +104,45 @@ private class ShowrunnerActionsTest {
     }
 
     @IsTest
+    static void plansCarryThreeHooksAndAShareReason() {
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        insert new Anime_Content__c(Name = 'R6', External_Id__c = 'SR-6', Format__c = 'Fact', Status__c = 'Queued', Approval_Status__c = 'Pending');
+        ShowrunnerSubmitPlan.Request q = new ShowrunnerSubmitPlan.Request();
+        q.reelId = 'SR-6'; q.show = 'One Piece'; q.topic = 'Nami tattoo'; q.format = 'Backstory'; q.brief = 'b';
+        q.hookVisual = 'Nami close-up'; q.hookText = 'SHE HID THIS FOR YEARS'; q.hookSpoken = 'Nami\'s tattoo is not just a design.';
+        q.shareReason = 'send it to your Nami fan friend';
+        Test.startTest();
+        ShowrunnerSubmitPlan.run(new List<ShowrunnerSubmitPlan.Request>{ q });
+        Test.stopTest();
+        Map<String, Object> d = (Map<String, Object>) JSON.deserializeUntyped(
+            [SELECT Showrunner_Directive__c FROM Anime_Content__c WHERE External_Id__c = 'SR-6'].Showrunner_Directive__c);
+        Assert.areEqual('SHE HID THIS FOR YEARS', ((Map<String, Object>) d.get('hooks')).get('text'));
+        Assert.areEqual('send it to your Nami fan friend', d.get('share_reason'));
+    }
+
+    @IsTest
+    static void remakeModesKeepThePlannersDirection() {
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        Anime_Content__c c = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'SR-1'];
+        update new Anime_Content__c(Id = c.Id, Showrunner_Directive__c = '{"notes":"Planner brief","topic":"Gear 5","hooks":{"text":"LOOK"},"share_reason":"send it","scoreboard_at_plan":{"n":1}}');
+        ShowrunnerRemakeReel.Request q = new ShowrunnerRemakeReel.Request();
+        q.reelId = 'SR-1'; q.notes = 'swap the cover in scene 4'; q.mode = 'reshoot'; q.edits = '{"4":["freeze"]}';
+        Test.startTest();
+        Assert.isTrue(ShowrunnerRemakeReel.run(new List<ShowrunnerRemakeReel.Request>{ q })[0].outcome.contains('(reshoot)'));
+        Test.stopTest();
+        Map<String, Object> d = (Map<String, Object>) JSON.deserializeUntyped(
+            [SELECT Showrunner_Directive__c FROM Anime_Content__c WHERE Id = :c.Id].Showrunner_Directive__c);
+        Assert.areEqual('reshoot', d.get('mode'));
+        Assert.areEqual('Planner brief', d.get('notes'), 'the brief survives the remake');
+        Assert.areEqual('swap the cover in scene 4', d.get('fix_notes'));
+        Assert.areEqual('Gear 5', d.get('topic'));
+        Assert.isNotNull(d.get('hooks'));
+        Assert.isFalse(d.containsKey('scoreboard_at_plan'));
+        q.mode = 'sideways';
+        Assert.isTrue(ShowrunnerRemakeReel.run(new List<ShowrunnerRemakeReel.Request>{ q })[0].outcome.startsWith('Refused'));
+    }
+
+    @IsTest
     static void lessonsAndOps() {
         ShowrunnerRecordLesson.Request l = new ShowrunnerRecordLesson.Request();
         l.lesson = 'Never post the same show twice in a row'; l.area = 'planning'; l.reelId = 'SR-1';

@@ -17,7 +17,8 @@ public with sharing class ShowrunnerReelReport {
         if (script instanceof Map<String, Object> && ((Map<String, Object>) script).get('scenes') instanceof List<Object>) {
             for (Object o : (List<Object>) ((Map<String, Object>) script).get('scenes')) {
                 Map<String, Object> s = (Map<String, Object>) o;
-                scenes.add(new Map<String, Object>{ 'role' => s.get('role'), 'narration' => s.get('narration') });
+                scenes.add(new Map<String, Object>{ 'scene' => scenes.size() + 1, 'role' => s.get('role'), 'narration' => s.get('narration'),
+                    'fx' => s.get('fx') });  // scene numbers: remake edits can target one scene ({"4":["freeze"]})
             }
         }
         List<Video_Job__c> jobs = [SELECT Job_Type__c, Status__c, Stage__c, Error_Message__c, Run_URL__c FROM Video_Job__c

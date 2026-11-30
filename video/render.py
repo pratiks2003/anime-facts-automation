@@ -403,6 +403,9 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
     # a fixed channel voice (owner's choice) beats the Director's suggestion
     voice = voice or channel.get("fixed_voice") or script.get("voice") or channel.get("voice", "am_fenrir")
     style = resolve_style(script.get("style"))
+    if style.get("voice_gender") == "female":  # the agents' voice test (scoreboard by_style voice_gender)
+        voice = channel.get("female_voice", "af_heart")
+        script["voice_locked"] = True
     cinematic = style["layout"] == "cinematic"
     # the style owns pacing in the cinematic layout; classic keeps the old voice speed
     speed = speed or (style["voice_speed"] if cinematic else None) or script.get("speed") or channel.get("speed", 1.1)

@@ -31,6 +31,7 @@
   "flash": "White flash as the scene starts.",
   "freeze": "Freeze-frame record-scratch: the first 0.7 s holds still, desaturated, with a white flash and a slow push-in (for 'wait... what?' moments).",
   "glitch": "Glitch hit (RGB split + slices) as the scene starts, whatever the global transition.",
+  "hide": "Hides who is on screen for the whole scene: heavy blur + dark silhouette + a big '?' (Guess Who hint scenes; reveal in the next scene with flash / zoom_punch).",
   "impact_text": "Huge slam-in text over the scene's first ~1.4 s (e.g. 'EXPOSED', 'NOBODY NOTICED'). Uses 'text', else the scene headline. Params: text, color.",
   "letterbox": "Cinematic black bars for the whole scene (epic / backstory moments).",
   "rank_badge": "Big rank number badge in the top corner for the whole scene (e.g. '#3'). Params: text.",
@@ -40,7 +41,7 @@
   "versus": "Split screen: the scene's first two pictures stacked top/bottom with a VS badge (for Who Would Win / comparisons). Needs 2+ pictures in the scene.",
   "zoom_punch": "Hard zoom punch as the scene starts."
  },
- "how_to_request": "submit_plan / remake_reel take 'style' (JSON object of Style Spec keys) and 'edits' (JSON object: role -> list of effects). Roles: hook, fact, twist, theory, what_if, rank, outro, all.",
+ "how_to_request": "submit_plan / remake_reel take 'style' (JSON object of Style Spec keys) and 'edits' (JSON object: role or scene number -> list of effects). Roles: hook, fact, twist, theory, what_if, rank, outro, all. To target ONE scene use its number from get_reel_report (\"3\" or \"scene_3\"). 'transition' is a style key, not a role.",
  "style": {
   "booleans": [
    "keyword_color",
@@ -74,6 +75,10 @@
     "cut",
     "flash",
     "glitch"
+   ],
+   "voice_gender": [
+    "male",
+    "female"
    ]
   },
   "defaults": {
@@ -100,6 +105,7 @@
    "speed_lines": true,
    "target_seconds": 45,
    "transition": "glitch",
+   "voice_gender": "male",
    "voice_speed": 1.1,
    "watermark": "SENPAI SECRETS"
   },

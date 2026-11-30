@@ -29,7 +29,7 @@ FORMAT_GUIDE: Dict[str, Dict[str, str]] = {
                       "tone": "hype fight-commentator"},
     "Ranking": {"mode": "ranking", "shape": "hook -> 3 'rank' scenes as a countdown (#3, #2, #1; the renderer numbers them) -> outro asking for their #1",
                 "tone": "confident list-video energy"},
-    "Quiz": {"mode": "fact", "shape": "hook ('guess the character in 3 clues') -> 3 'fact' scenes with tags 'CLUE 1..3' (vaguest first, never say the name) -> 'twist' scene with tag 'THE ANSWER' revealing it -> outro: 'did you get it before clue 3?'",
+    "Quiz": {"mode": "fact", "shape": "hook ('guess the character in 3 clues') -> 3 'fact' scenes with tags 'CLUE 1..3' (vaguest first, never say the name; the pictures are hidden behind a silhouette) -> 'twist' scene with tag 'THE ANSWER' revealing it -> outro: 'did you get it before clue 3? send it to a friend who wouldn't'",
              "tone": "game-show"},
     "Behind the Scenes": {"mode": "fact", "shape": "hook -> 3 'fact' scenes about creation/production -> outro",
                           "tone": "insider secrets"},

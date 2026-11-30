@@ -12,12 +12,21 @@ Anything the editor cannot do is reported back as an unsupported request (a feat
 from __future__ import annotations
 
 import json
+import re
 import sys
 from typing import Any, Dict, List, Tuple
 
 from .style import style_limits
 
 ROLES = ("hook", "fact", "twist", "theory", "what_if", "rank", "outro", "all")
+# names the agents invent -> the role they mean
+ROLE_ALIASES = {"hook_visual": "hook", "hook_scene": "hook", "intro": "hook", "opening": "hook", "fact_scenes": "fact",
+                "facts": "fact", "character_reveal": "twist", "reveal": "twist", "ending": "outro", "cta": "outro",
+                "ranking": "rank", "whatif": "what_if"}
+EFFECT_ALIASES = {"versus_split": "versus", "vs": "versus", "split_screen": "versus", "freeze_frame": "freeze",
+                  "black_and_white": "bw", "grayscale": "bw", "zoom": "zoom_punch", "punch": "zoom_punch",
+                  "impact": "impact_text", "blur": "hide", "silhouette": "hide", "mystery": "hide"}
+SCENE_KEY = re.compile(r"^(?:scene[ _-]?)?(\d{1,2})$|^(?:hook|fact|twist|outro)[ _-]?scene[ _-]?(\d{1,2})$")
 
 # name -> what it does (shown to the agents); params: optional keys the effect understands
 EFFECTS: Dict[str, Dict[str, Any]] = {
@@ -39,6 +48,8 @@ EFFECTS: Dict[str, Dict[str, Any]] = {
     "flash": {"does": "White flash as the scene starts.", "params": []},
     "shake": {"does": "Strong camera shake as the scene starts.", "params": []},
     "slow_zoom": {"does": "Strong continuous push-in on every picture of the scene (tension).", "params": []},
+    "hide": {"does": "Hides who is on screen for the whole scene: heavy blur + dark silhouette + a big '?' (Guess Who "
+                     "hint scenes; reveal in the next scene with flash / zoom_punch).", "params": []},
 }
 COLORS = {"red": (235, 40, 40), "yellow": (255, 214, 0), "white": (255, 255, 255), "cyan": (0, 220, 255),
           "green": (60, 230, 90), "pink": (255, 70, 170), "orange": (255, 140, 0)}
@@ -48,7 +59,9 @@ def manifest() -> Dict[str, Any]:
     """Everything the agents may ask for, with limits. Sent to Salesforce for the Showrunner agents."""
     return {
         "how_to_request": "submit_plan / remake_reel take 'style' (JSON object of Style Spec keys) and 'edits' "
-                          "(JSON object: role -> list of effects). Roles: " + ", ".join(ROLES) + ".",
+                          "(JSON object: role or scene number -> list of effects). Roles: " + ", ".join(ROLES)
+                          + ". To target ONE scene use its number from get_reel_report (\"3\" or \"scene_3\"). "
+                          "'transition' is a style key, not a role.",
         "effects": {k: v["does"] + (f" Params: {', '.join(v['params'])}." if v["params"] else "") for k, v in EFFECTS.items()},
         "effect_colors": sorted(COLORS),
         "style": style_limits(),
@@ -81,13 +94,21 @@ def normalize_edits(edits: Any) -> Tuple[Dict[str, List[dict]], List[str]]:
             unsupported.append(f"edits not understood: {str(edits)[:200]}")
         return out, unsupported
     for role, items in edits.items():
-        role_key = str(role).strip().lower().replace(" ", "_")
-        if role_key not in ROLES:
-            unsupported.append(f"unknown scene role '{role}' (use {', '.join(ROLES)})")
+        role_key = str(role).strip().lower().replace(" ", "_").replace("-", "_")
+        role_key = ROLE_ALIASES.get(role_key, role_key)
+        number = SCENE_KEY.match(role_key)
+        if number:
+            role_key = f"#{int(number.group(1) or number.group(2))}"  # one exact scene (1-based)
+        elif role_key == "transition":
+            unsupported.append("'transition' is a style key (style.transition: cut | flash | glitch), not a scene")
+            continue
+        elif role_key not in ROLES:
+            unsupported.append(f"unknown scene role '{role}' (use {', '.join(ROLES)} or a scene number)")
             continue
         for item in items if isinstance(items, list) else [items]:
             fx = dict(item) if isinstance(item, dict) else {"fx": item}
             name = str(fx.get("fx") or fx.get("effect") or "").strip().lower().replace(" ", "_").replace("-", "_")
+            name = EFFECT_ALIASES.get(name, name)
             if name not in EFFECTS:
                 unsupported.append(f"{role_key}: '{fx.get('fx') or fx.get('effect') or item}'")
                 continue
@@ -115,8 +136,8 @@ def style_overrides(style: dict, requested: Any) -> Tuple[dict, List[str]]:
 def apply_edits(script: dict, edits: Dict[str, List[dict]]) -> int:
     """Attach effects to scenes by role ('all' = every scene). Returns how many were placed."""
     placed = 0
-    for scene in script.get("scenes") or []:
-        wanted = list(edits.get("all", [])) + list(edits.get(str(scene.get("role")), []))
+    for n, scene in enumerate(script.get("scenes") or [], start=1):
+        wanted = list(edits.get("all", [])) + list(edits.get(str(scene.get("role")), [])) + list(edits.get(f"#{n}", []))
         if wanted:
             existing = scene.setdefault("fx", [])
             for fx in wanted:

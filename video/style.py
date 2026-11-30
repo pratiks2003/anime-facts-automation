@@ -34,6 +34,7 @@ DEFAULT_STYLE: Dict[str, Any] = {
     "beat_punch": 0.6,            # zoom-punch on the music beat (0 = off)
     "shake": 0.5,                 # camera shake when a highlighted word lands (0 = off)
     "speed_lines": True,          # anime action lines on action words
+    "voice_gender": "male",       # male (channel voice am_fenrir) | female (af_heart) - a test the scoreboard judges
 }
 
 _CHOICES = {
@@ -42,6 +43,7 @@ _CHOICES = {
     "grading": ("none", "dark", "vivid"),
     "transition": ("cut", "flash", "glitch"),
     "sfx_density": ("low", "medium", "high"),
+    "voice_gender": ("male", "female"),
 }
 _RANGES = {
     "caption_size": (60, 150),

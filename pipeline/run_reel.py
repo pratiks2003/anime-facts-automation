@@ -375,6 +375,64 @@ def script_gate(sf, cid: str, format_name: str, plan, script: dict, result: dict
     return (candidate, revised) if improved else None
 
 
+def previous_script(sf, cid: str) -> Optional[dict]:
+    """The script this Reel was last rendered with (for a reshoot)."""
+    try:
+        rows = sf.query(f"SELECT Script_JSON__c FROM Anime_Content__c WHERE External_Id__c = {soql_str(cid)} LIMIT 1") or []
+        script = json.loads(rows[0]["Script_JSON__c"]) if rows and rows[0].get("Script_JSON__c") else None
+    except Exception:
+        return None
+    if not isinstance(script, dict) or not script.get("scenes"):
+        return None
+    for scene in script["scenes"]:  # the old shot choices are exactly what the Editor wants replaced
+        scene.pop("shots", None)
+    script.pop("picture_hashes", None)
+    return script
+
+
+def playbook_value(sf, key: str):
+    """A playbook value (JSON) the Strategist tunes; None when unset or unreachable."""
+    if isinstance(sf, NullSalesforce):
+        return None
+    try:
+        rows = sf.query(f"SELECT Value__c FROM Agent_Playbook__c WHERE Key__c = {soql_str(key)} LIMIT 1") or []
+        return json.loads(rows[0]["Value__c"]) if rows and rows[0].get("Value__c") else None
+    except Exception:
+        return None
+
+
+def hashtags_on(sf, cid: str, default: float = 0.5) -> bool:
+    """Deterministic per Reel: about hashtag_share of posts keep hashtags, the rest go without (a test)."""
+    try:
+        share = float(playbook_value(sf, "hashtag_share") if playbook_value(sf, "hashtag_share") is not None else default)
+    except (TypeError, ValueError):
+        share = default
+    return int(hashlib.sha1(f"tags|{cid}".encode()).hexdigest(), 16) % 100 < round(share * 100)
+
+
+def strip_hashtags(caption: str) -> str:
+    import re
+
+    lines = [re.sub(r"(^|\s)#\w+", "", line).rstrip() for line in caption.splitlines()]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+def directive_lessons(directive: dict) -> List[str]:
+    """The Planner's direction as must-follow notes for the writers (brief, three hooks, share reason)."""
+    out = [f"SHOWRUNNER (must follow): {directive.get('notes')}"]
+    hooks = directive.get("hooks") if isinstance(directive.get("hooks"), dict) else {}
+    if hooks:
+        out.append("THREE HOOKS in the first 2 seconds (must follow): open the narration with this exact spoken line: "
+                   f"\"{hooks.get('spoken') or '-'}\"; on-screen text: \"{hooks.get('text') or '-'}\"; first shot: "
+                   f"{hooks.get('visual') or '-'}.")
+    if directive.get("share_reason"):
+        out.append(f"SHARE REASON (must follow): the outro must give viewers this reason to send the Reel to a friend: "
+                   f"{directive['share_reason']}")
+    if directive.get("fix_notes"):
+        out.append(f"EDITOR FIX (must follow): {directive['fix_notes']}")
+    return out
+
+
 def gate_decision(sf, content_id: str) -> tuple:
     """(hold, trial) read back after the Reel Quality Gate flow ran on our update."""
     if isinstance(sf, NullSalesforce):
@@ -643,7 +701,9 @@ def generate(args, sf) -> int:
             f"notes={str(directive.get('notes'))[:200]}")
     # Creative Strategist: what to make and how it should look (format, angle, length, style)
     decision = {}
-    if not isinstance(sf, NullSalesforce):
+    if directive:  # the Planner already decided: no second planner with a random explore/test/invent style roll
+        log("Planner directive present: skipping the Creative Strategist")
+    elif not isinstance(sf, NullSalesforce):
         try:
             from pipeline.studio import strategy
 
@@ -657,6 +717,12 @@ def generate(args, sf) -> int:
 
     style = decision.get("style") or resolve_style(None)
     editor_requests: List[str] = []  # what the agents asked the editor for but it cannot do yet (feature requests)
+    defaults = playbook_value(sf, "style_defaults")
+    if isinstance(defaults, dict) and defaults:  # the Strategist's default look (playbook), under the Planner's style
+        from video.editing import style_overrides
+
+        style, _ = style_overrides(style, defaults)
+        log(f"playbook style_defaults applied: {defaults}")
     if directive.get("style"):
         from video.editing import style_overrides
 
@@ -666,7 +732,7 @@ def generate(args, sf) -> int:
     angle = str(decision.get("angle") or "")
     lessons, idea = learning_inputs(sf, args.format)
     if directive:
-        lessons = [f"SHOWRUNNER (must follow): {directive.get('notes')}"] + lessons
+        lessons = directive_lessons(directive) + lessons
     hot_topic = decision.get("hot_topic") if isinstance(decision.get("hot_topic"), dict) else None
     history = recent_reels(sf, exclude=cid)
     if hot_topic or args.slot == "Morning":  # enforced in code: topic, show and per-day variety
@@ -719,7 +785,12 @@ def generate(args, sf) -> int:
 
     stage("Writing script (agents)")
     script, source, quality = None, None, {}
-    if not isinstance(sf, NullSalesforce):
+    if directive.get("mode") == "reshoot":  # Editor's targeted fix: same script and voice, new pictures only
+        script = previous_script(sf, cid)
+        if script:
+            source = "Template"  # picklist has no "reshoot"; the log and directive say what happened
+            log("reshoot: keeping the approved script; only the pictures are picked again (used ones are avoided)")
+    if script is None and not isinstance(sf, NullSalesforce):
         try:
             from pipeline.studio import agent_script
 
@@ -753,8 +824,19 @@ def generate(args, sf) -> int:
         edits, unsupported = normalize_edits(directive["edits"])
         editor_requests += unsupported
         log(f"Showrunner edits: {apply_edits(script, edits)} effect(s) placed; not supported yet: {unsupported or '-'}")
+    if args.format == "Quiz":  # Guess Who: clues hide the character, the answer scene reveals it
+        from video.editing import apply_edits
+
+        placed = apply_edits(script, {"fact": [{"fx": "hide"}], "twist": [{"fx": "flash"}, {"fx": "zoom_punch"}]})
+        log(f"Guess Who: {placed} hide / reveal effect(s) placed")
+    hooks = directive.get("hooks") if isinstance(directive.get("hooks"), dict) else {}
+    if hooks.get("text") and script.get("scenes"):  # the on-screen hook text lands on the first scene
+        first = script["scenes"][0].setdefault("fx", [])
+        if not any((f.get("fx") if isinstance(f, dict) else f) == "impact_text" for f in first):
+            first.insert(0, {"fx": "impact_text", "text": str(hooks["text"])[:40]})
     if directive:  # the quality checker (Gemini) judges the Reel against this direction too
         script["direction"] = {"brief": str(directive.get("notes") or "")[:900], "topic": directive.get("topic"),
+                               "hooks": hooks or None, "share_reason": directive.get("share_reason"),
                                "effects": {str(i + 1) + ":" + str(sc.get("role")): sc.get("fx")
                                            for i, sc in enumerate(script.get("scenes") or []) if sc.get("fx")},
                                "style": directive.get("style")}
@@ -819,6 +901,10 @@ def generate(args, sf) -> int:
         from video.audio_library import FORMAT_MOODS
 
         manifest["caption"] = search_caption(manifest["caption"], plan.anime)
+        if not hashtags_on(sf, cid):  # the agents' hashtag test (playbook hashtag_share; scoreboard by_hashtags)
+            manifest["caption"] = strip_hashtags(manifest["caption"])
+            script["hashtags"] = []
+            log("hashtag test: this Reel posts without hashtags")
         trending = choose_trending(sf, FORMAT_MOODS.get(args.format) or ["epic"], recent_music(sf), cid)
     except Exception as exc:
         log(f"trending audio unavailable ({type(exc).__name__}: {str(exc)[:120]})")

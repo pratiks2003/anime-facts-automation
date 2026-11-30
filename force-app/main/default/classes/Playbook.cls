@@ -28,6 +28,7 @@ public with sharing class Playbook {
         'hook_rules' => new List<String>{ '[]', 'Proven hook / editing rules backed by the scoreboard (max 8 short rules).' },
         'clip_accounts' => new List<String>{ '[]', 'Extra OFFICIAL Instagram accounts (studios / distributors / a show\'s own page) used as clip sources (max 10 handles). Never fan or edit pages.' },
         'comment_ai_daily_budget' => new List<String>{ '60', 'AI calls per day for comment replies (10-200). One call answers a whole batch of new comments on a Reel; Reels are never limited.' },
+        'hashtag_share' => new List<String>{ '0.5', 'Share of posts that keep hashtags (0-1); the rest post without (a test: compare by_hashtags on the scoreboard).' },
         'trending_audio_share' => new List<String>{ '0.7', 'Share of Reels that get a licensed trending Instagram track (0-1); the rest keep library music so the scoreboard can compare.' }
     };
 
@@ -140,7 +141,7 @@ public with sharing class Playbook {
         if (key == 'explore_share') return range(value, 0.05, 0.5);
         if (key == 'drop_after_losers') return range(value, 1, 4);
         if (key == 'drop_hours') return range(value, 12, 168);
-        if (key == 'trending_audio_share') return range(value, 0, 1);
+        if (key == 'trending_audio_share' || key == 'hashtag_share') return range(value, 0, 1);
         if (key == 'comment_ai_daily_budget') return range(value, 10, 200);
         if (key == 'focus_shows' || key == 'avoid_shows' || key == 'hook_rules' || key == 'clip_accounts') {
             if (!(value instanceof List<Object>)) return key + ' must be a JSON list of strings.';

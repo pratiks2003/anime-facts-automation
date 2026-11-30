@@ -144,3 +144,63 @@ class PictureRuleTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Phase2Tests(unittest.TestCase):
+    def test_edits_by_scene_number_and_invented_names(self):
+        from video.editing import apply_edits, normalize_edits
+
+        edits, unsupported = normalize_edits({"scene_2": ["versus_split"], "3": [{"fx": "freeze-frame"}],
+                                              "hook_visual": ["zoom"], "character_reveal": ["flash"], "transition": "glitch"})
+        self.assertEqual(edits["#2"], [{"fx": "versus"}])
+        self.assertEqual(edits["#3"], [{"fx": "freeze"}])
+        self.assertEqual(edits["hook"], [{"fx": "zoom_punch"}])
+        self.assertEqual(edits["twist"], [{"fx": "flash"}])
+        self.assertTrue(any("style key" in u for u in unsupported))
+        script = {"scenes": [{"role": "hook"}, {"role": "fact"}, {"role": "fact"}, {"role": "twist"}]}
+        apply_edits(script, edits)
+        self.assertEqual(script["scenes"][1]["fx"], [{"fx": "versus"}])  # only scene 2, not every fact scene
+        self.assertEqual(script["scenes"][2]["fx"], [{"fx": "freeze"}])
+
+    def test_hide_effect_hides_the_picture(self):
+        from video.editing import EFFECTS
+
+        self.assertIn("hide", EFFECTS)
+
+    def test_hashtag_test_is_stable_and_split(self):
+        from pipeline import run_reel
+
+        sf = mock.Mock()
+        with mock.patch.object(run_reel, "playbook_value", return_value=0.5):
+            first = [run_reel.hashtags_on(sf, f"R-{i}") for i in range(200)]
+            again = [run_reel.hashtags_on(sf, f"R-{i}") for i in range(200)]
+        self.assertEqual(first, again)
+        self.assertTrue(60 < sum(first) < 140)
+        self.assertEqual(run_reel.strip_hashtags("Nami's secret | One Piece\n\nFollow for more\n\n#onepiece #anime"),
+                         "Nami's secret | One Piece\n\nFollow for more")
+
+    def test_planner_hooks_and_share_reason_reach_the_writer(self):
+        from pipeline.run_reel import directive_lessons
+
+        lessons = directive_lessons({"notes": "brief", "hooks": {"visual": "Nami close-up", "text": "SHE HID THIS",
+                                                                 "spoken": "Nami's tattoo isn't just a design."},
+                                     "share_reason": "send it to your Nami fan friend", "fix_notes": "swap scene 4"})
+        joined = " ".join(lessons)
+        for part in ("Nami's tattoo isn't just a design.", "SHE HID THIS", "send it to your Nami fan friend", "swap scene 4"):
+            self.assertIn(part, joined)
+
+    def test_reshoot_reuses_the_script_without_old_shots(self):
+        from pipeline.run_reel import previous_script
+
+        sf = mock.Mock()
+        sf.query.return_value = [{"Script_JSON__c": json.dumps({"scenes": [{"role": "hook", "shots": [{"subject": "x"}]}],
+                                                                "picture_hashes": ["ab"]})}]
+        script = previous_script(sf, "R-1")
+        self.assertNotIn("shots", script["scenes"][0])
+        self.assertNotIn("picture_hashes", script)
+
+    def test_female_voice_is_a_style_choice(self):
+        from video.style import resolve_style
+
+        self.assertEqual(resolve_style({"voice_gender": "female"})["voice_gender"], "female")
+        self.assertEqual(resolve_style({"voice_gender": "robot"})["voice_gender"], "male")

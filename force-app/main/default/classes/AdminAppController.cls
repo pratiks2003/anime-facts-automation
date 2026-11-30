@@ -95,7 +95,9 @@ public with sharing class AdminAppController {
                 Music_Choice__c, Scheduled_For__c, CreatedDate, Error_Message__c,
                 (SELECT Views__c, Reach__c, Shares__c, Saves__c, Likes__c, Comments__c, Avg_Watch_Time_Ms__c, Permalink__c, Published_At__c
                  FROM Social_Posts__r ORDER BY CreatedDate DESC LIMIT 1)
-            FROM Anime_Content__c WHERE Status__c IN :ACTIVE AND LastModifiedDate = LAST_N_DAYS:1 ORDER BY LastModifiedDate DESC LIMIT 1];
+            FROM Anime_Content__c WHERE Status__c IN :ACTIVE AND Dry_Run__c = false AND Slot__c IN :LIVE_SLOTS
+                AND Scheduled_For__c >= :Datetime.now().addHours(-12)
+            ORDER BY Scheduled_For__c DESC LIMIT 1];  // the newest real slot in progress (never old test / dry-run Reels)
         if (!active.isEmpty()) return active;
         return [
             SELECT Id, External_Id__c, Slot__c, Anime__r.Name, Script_JSON__c, Format__c, Topic__c, Status__c, Approval_Status__c, Hold_Reason__c,
@@ -103,8 +105,10 @@ public with sharing class AdminAppController {
                 Music_Choice__c, Scheduled_For__c, CreatedDate, Error_Message__c,
                 (SELECT Views__c, Reach__c, Shares__c, Saves__c, Likes__c, Comments__c, Avg_Watch_Time_Ms__c, Permalink__c, Published_At__c
                  FROM Social_Posts__r ORDER BY CreatedDate DESC LIMIT 1)
-            FROM Anime_Content__c ORDER BY LastModifiedDate DESC LIMIT 1];
+            FROM Anime_Content__c WHERE Dry_Run__c = false AND Slot__c IN :LIVE_SLOTS AND Status__c = 'Published'
+            ORDER BY Scheduled_For__c DESC NULLS LAST, CreatedDate DESC LIMIT 1];  // else the latest posted Reel
     }
+    private static final Set<String> LIVE_SLOTS = new Set<String>{ 'Morning', 'Midday', 'Evening', 'Night', 'Carousel' };
 
     /** Chips for the reel switcher: newest first. */
     @AuraEnabled

@@ -13,6 +13,7 @@ The brief lands in Trend_Brief__c; winning topics go to the Topic_Idea__c backlo
 from __future__ import annotations
 
 import argparse
+import re
 import json
 import os
 import statistics
@@ -69,6 +70,21 @@ def watchlist_signals(ig, names: List[str]) -> tuple:
     return pages, problems
 
 
+def competitor_top_posts(pages: List[dict], limit: int = 12) -> List[dict]:
+    """Breakout posts across the watched pages (engagement >= 1.5x the page's median), best first, compact."""
+    rows = []
+    for page in pages or []:
+        for p in page.get("top_posts") or []:
+            if (p.get("ratio") or 0) < 1.5:
+                continue
+            caption = re.sub(r"\s+", " ", str(p.get("caption") or "")).strip()
+            rows.append({"page": page.get("username"), "type": p.get("type"), "times_normal": p.get("ratio"),
+                         "likes": p.get("likes"), "comments": p.get("comments"), "at": p.get("at"),
+                         "hook": caption.split(". ")[0][:140], "permalink": p.get("permalink")})
+    rows.sort(key=lambda r: r["times_normal"] or 0, reverse=True)
+    return rows[:limit]
+
+
 def anilist_signals() -> List[dict]:
     from trends.anilist import fetch_trending
 
@@ -113,6 +129,14 @@ def collect(sf, ig, yt_key: Optional[str]) -> dict:
     if ig is not None:
         signals["watchlist"], problems = watchlist_signals(ig, watchlist(sf))
         signals["problems"] += problems
+        try:  # the Planner studies what is breaking out on competitor pages this week (angles, hooks - never content)
+            from pipeline.growth import _put
+
+            top = competitor_top_posts(signals["watchlist"])
+            if top:
+                _put(sf, "competitor_top_posts", {"collected_at": signals["collected_at"], "posts": top})
+        except Exception as exc:
+            signals["problems"].append(f"competitor top posts: {str(exc)[:120]}")
     try:  # what fans are discussing right now: forum threads, news headlines, Bluesky buzz
         from research.conversation import collect as conversation
 

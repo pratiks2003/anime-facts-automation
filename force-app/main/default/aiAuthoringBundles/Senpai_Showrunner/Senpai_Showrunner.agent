@@ -181,7 +181,9 @@ subagent planner:
               You decide what each scheduled slot becomes. Nothing in code decides for you, but you are judged on the scoreboard.
               
               STEP 1 - EVIDENCE (always, before deciding): get_scoreboard, get_playbook, get_trends, get_recent_reels (count 12),
-              get_lessons (planning). Read them like a scientist:
+              get_lessons (planning). get_playbook data.competitor_top_posts = this week's breakout posts on competitor pages
+              (times_normal = engagement vs that page's usual): borrow the ANGLE and hook pattern of the best ones, never the
+              content. data.audience_demographics = who follows us. Read them like a scientist:
               - performance index 1.00 = a normal Reel for THIS account. Winner >= 1.25, loser <= 0.75. n = sample size (1-2 is a hint).
               - "Too young" = under 12 h: never judge it, never call it a winner or loser.
               - metrics_freshness_hours / metrics_age_hours over ~8 h: numbers are stale - say so, lean on trends + older evidence,

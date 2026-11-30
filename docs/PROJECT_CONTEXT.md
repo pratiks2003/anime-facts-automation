@@ -220,6 +220,29 @@ Llama fallback writer, Llama vision fallback, Aura-2 TTS (free daily allocation 
   fallback library cut). Story teaser `{cid}-story.mp4` (8 s hook + banner). First-comment question. Search caption (show name in line 1).
 - Quality: Gemini visual QA rounds (edit score, direction score), fact checker, gate; "not publishable" if no cited verified facts.
 
+**First-time-right design (30 Nov, "judge before you render, render once")** - before: ~3 renders per post, 25 of 33 holds were
+pictures / polish, and the edit score did not predict views (a 5/10 Reel scored 4.1x).
+- Script gate before render (`script_gate`: director < 8 or fact flag -> one in-run revision, better version kept). The flow no
+  longer holds on Quality_Score; only QA_Issues hold.
+- Pictures: pre-render vet uses the final judge's rules (covers, title posters, chapter pages, repeats, filler); CLIP "cover"
+  labels; wiki SKIP for Volume/Chapter/magazine files; the after-render check tags cheap shots (cover/framed/filler/repeat)
+  which are swapped in the same run.
+- **Reject list** `video/reject_list.py`: dHash fingerprint + reason + scope (global, or per subject for "wrong character"; a
+  Nami picture rejected for Zoro stays allowed for Nami; "shows" remembers who is in it). One JSONL per run in
+  `assets/rejected_pictures/`, committed by reel.yml; the Inspector checks it first.
+- Hard-only holds: facts, wrong show/character/unsafe shots, too short/long (min 80 words), missing images, unchecked. Edit
+  score is advisory. Out of remakes -> `ShowrunnerEvents.finishOutOfRemakes` posts the best version (or skips on facts).
+- Remake modes (`remake_reel.mode`): reshoot (same script, new pictures), rewrite, replan; the Planner's brief/hooks/share
+  reason survive (`fix_notes` on top). Edits can target a scene number ("4"); invented role/effect names are mapped.
+- Plans carry **three hooks** (hookVisual, hookText, hookSpoken) + **shareReason**. Quiz = **Guess Who** ("hide" effect on
+  clues, flash + zoom on the reveal). Tests judged by the scoreboard: voice (`style.voice_gender`, by_style) and hashtags
+  (playbook `hashtag_share` 0.5, by_hashtags). Creative Strategist skipped when a plan exists; `style_defaults` applied in code.
+- Planner sees `data.competitor_top_posts` (watchlist breakouts, times_normal >= 1.5) and `data.audience_demographics`.
+- Strategist owns ALL slot times (owner, 30 Nov): 4 Reels/day, move any slot by engagement / active followers; Night gets a
+  fair test (4 Reels in proven formats).
+- No YouTube downloads (trailer download removed; YouTube's thumbnail stills only).
+- Public read-only **Status** page: `/senpai/#status` (no login).
+
 **Daily image carousel** (`pipeline/carousel.py`, slot `Carousel`, id `R-yyyyMMdd-CR`, default 21:00 IST, time = playbook
 `slot_times.Carousel`, owned by the Strategist; "off" pauses it). The Planner plans it like a Reel (list formats, India + worldwide).
 GitHub `reel.yml` routes slot Carousel to the carousel job: facts (same planner, verified only) → slide text (LLM chain, template
@@ -284,7 +307,9 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
 
 ## 13. Open items / ideas not built
 - Switch the Meta app to **Live** (fixes FB Reels visibility) - wait for a few calm days; Business Verification not required.
-- **Bench of backup Reels** for slots that fail after both remakes.
+- **Bench of backup Reels** for slots that fail after both remakes (still open; out-of-remake Reels now post the best version).
+- Local anime picture models (deepghs imgutils: text/cover detection, aesthetic, character match; RapidOCR text ratio): licences
+  and CPU timings not checked yet. One contact-sheet Gemini storyboard call not built yet.
 
 - Midday 13:30 IST is 03:00 US East - Strategist may move it once slot evidence exists.
 - Audience-hours (`online_followers`) is not in Meta's current metric list → may never return data (needs 100+ followers anyway).

@@ -204,3 +204,15 @@ class Phase2Tests(unittest.TestCase):
 
         self.assertEqual(resolve_style({"voice_gender": "female"})["voice_gender"], "female")
         self.assertEqual(resolve_style({"voice_gender": "robot"})["voice_gender"], "male")
+
+
+class CompetitorTests(unittest.TestCase):
+    def test_only_breakouts_reach_the_planner(self):
+        from research.run_research import competitor_top_posts
+
+        pages = [{"username": "a", "top_posts": [{"caption": "Nobody noticed this. Look", "ratio": 3.0, "likes": 9},
+                                                 {"caption": "normal post", "ratio": 1.0}]},
+                 {"username": "b", "top_posts": [{"caption": "Top 5 saddest deaths", "ratio": 5.5}]}]
+        out = competitor_top_posts(pages)
+        self.assertEqual([r["page"] for r in out], ["b", "a"])
+        self.assertEqual(out[1]["hook"], "Nobody noticed this")

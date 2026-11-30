@@ -127,8 +127,9 @@ Refreshed by `tools/sync_knowledge.py` (API v67+ `einstein/data-libraries/{id}/f
   merge), style_defaults, focus_shows, avoid_shows, format_mix, hook_rules,
   trending_audio_share (0.7), comment_ai_daily_budget (60), clip_accounts.
 - As of 29 Nov: Strategist set focus_shows = ["One Piece"], avoid_shows = ["Fool Night"].
-- Owner decisions recorded as lessons: India + worldwide on day slots, US/UK/DE/AU on the Night slot, 4 Reel slots, Night slot is
-  never removed (lesson updated 29 Nov).
+- Owner decisions recorded as lessons: India + worldwide on day slots, US/UK/DE/AU on the Night slot, 4 Reels a day. **30 Nov:
+  the Strategist may move ANY slot (Night included) to where engagement / active followers are** (n >= 4 per slot or audience
+  hours; one slot_times change per 3 days). Night gets a fair test first: 4 Reels in proven formats only.
 
 ---
 

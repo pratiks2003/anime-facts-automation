@@ -6,7 +6,8 @@
 An autonomous anime Reels channel (**@senpai.secrets.official**). Agentforce agents in the Salesforce org **InstaAgent** (CLI alias
 `InstaAgent`) plan, edit, quality-check, post and learn. GitHub Actions (this repo, public) renders and posts to Instagram, Facebook
 Reels and YouTube Shorts. 4 Reels/day at 03:00, 09:00, 13:30 and 19:00 IST, plus 1 Instagram image carousel/day (default 21:00 IST,
-agents own the time). Audience: India first + English-speaking fans worldwide; only the 03:00 Night slot targets the US, UK, Germany, Australia.
+agents own the time). Audience: India first + English-speaking fans worldwide; only the Night slot targets the US, UK, Germany, Australia.
+The Strategist agent owns all posting times (keeps 4 Reels/day; moves any slot by engagement / active followers).
 Owner goal: views, zero intervention, zero paid APIs.
 
 ## Non-negotiable rules

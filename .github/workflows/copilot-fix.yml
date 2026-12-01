@@ -2,7 +2,7 @@ name: Copilot fix
 run-name: "Copilot fix: ${{ inputs.title }}"
 
 # An agent's improvement request -> GitHub Copilot CLI (the owner's Copilot plan, COPILOT_GITHUB_TOKEN) changes the
-# Python code -> our own tests run -> a pull request waits for the owner's tap. Nothing merges by itself.
+# Python code -> our own tests run -> a pull request that merges itself when safe (tests pass, none removed, <= 400 lines).
 # Copilot never sees the repo write token: checkout keeps no credentials and the push happens in a later step.
 
 on:
@@ -50,6 +50,9 @@ jobs:
           pip install -q -r requirements.txt
           npm install -g @github/copilot@1.0.117
           copilot --version
+
+      - name: Count tests before
+        run: echo "TESTS_BEFORE=$(grep -rh 'def test_' tests | wc -l)" >> "$GITHUB_ENV"
 
       - name: Copilot makes the change
         env:
@@ -101,7 +104,7 @@ jobs:
           tail -20 "$RUNNER_TEMP/tests.txt"
           echo "passed=$([ $code = 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
-      - name: Open a pull request (waits for the owner)
+      - name: Open a pull request and merge it when safe
         env:
           GH_TOKEN: ${{ github.token }}
           TITLE: ${{ inputs.title }}
@@ -131,9 +134,23 @@ jobs:
           } > "$RUNNER_TEMP/body.md"
           draft=""; [ "$PASSED" = true ] || draft="--draft"
           cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
-          # Needs the repo setting "Allow GitHub Actions to create and approve pull requests" (owner turns it on).
+          # Needs the repo setting "Allow GitHub Actions to create and approve pull requests" (on since 1 Dec).
           if ! gh pr create $draft --base main --head "$branch" --title "Copilot fix: ${TITLE}" --body-file "$RUNNER_TEMP/body.md"; then
             link="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1"
             echo "Could not open the pull request automatically. Open it here: $link"
             printf '\n\nOpen the pull request: %s\n' "$link" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # The owner chose auto-merge (1 Dec). Safety: our tests pass, no test removed, small change. Otherwise it waits.
+          tests_after=$(grep -rh 'def test_' tests | wc -l)
+          changed=$(git diff --numstat main HEAD | awk '{s += $1 + $2} END {print s + 0}')
+          why=""
+          [ "$PASSED" = true ] || why="tests failed"
+          [ "$tests_after" -ge "$TESTS_BEFORE" ] || why="${why:+$why, }tests were removed ($TESTS_BEFORE -> $tests_after)"
+          [ "$changed" -le 400 ] || why="${why:+$why, }change too big ($changed lines)"
+          if [ -z "$why" ]; then
+            gh pr merge "$branch" --squash --delete-branch && echo "Merged ($changed lines)." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Not merged: $why. The pull request waits for the owner." | tee -a "$GITHUB_STEP_SUMMARY"
+            gh pr comment "$branch" --body "Not merged automatically: $why."
           fi

@@ -1,6 +1,6 @@
 /**
  * Agents fix code without the owner or Claude: a new improvement request starts copilot-fix.yml, where GitHub Copilot
- * (the owner's Copilot plan) changes the Python code, our tests run, and a pull request waits for the owner's tap.
+ * (the owner's Copilot plan) changes the Python code, our tests run, and the pull request merges itself when safe.
  * Capped per day because the free Copilot allowance is small.
  */
 public with sharing class CopilotFixDispatch implements Queueable, Database.AllowsCallouts {
@@ -31,7 +31,7 @@ public with sharing class CopilotFixDispatch implements Queueable, Database.Allo
         try {
             GitHubService.dispatchWorkflow(InstaAgentConfig.repository(), WORKFLOW, new Map<String, String>{
                 'title' => title.abbreviate(80), 'details' => details.abbreviate(4000), 'activity_id' => String.valueOf(activityId) });
-            outcome = 'GitHub Copilot is working on "' + title + '". A pull request will wait for the owner.';
+            outcome = 'GitHub Copilot is working on "' + title + '". The pull request merges itself when our tests pass.';
         } catch (Exception e) {
             outcome = 'Could not start the Copilot fix for "' + title + '": ' + e.getMessage();
         }

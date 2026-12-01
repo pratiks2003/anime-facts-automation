@@ -24,9 +24,9 @@ public with sharing class ShowrunnerRequestImprovement {
             Severity__c = 'info', Needs_Owner__c = false, Details__c = (title + '\n' + q.details).abbreviate(5000));
         insert filed;
         r.outcome = 'Filed: ' + title;
-        // Python-side fixes: GitHub Copilot drafts the change and a pull request waits for the owner (daily cap)
+        // Python-side fixes: GitHub Copilot makes the change and it merges itself when tests pass (daily cap)
         if (CopilotFixDispatch.maybe(filed.Id, title, String.valueOf(q.details))) {
-            r.outcome += '. GitHub Copilot is drafting a fix; a pull request will wait for the owner.';
+            r.outcome += '. GitHub Copilot is drafting a fix; it goes live by itself when our tests pass (Python code only).';
         }
         return new List<Result>{ r };
     }

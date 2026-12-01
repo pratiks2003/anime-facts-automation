@@ -155,7 +155,7 @@ class ShotSources:
 def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[str]], cache: Path,
                   backup: List[str], extra_records: Optional[List[dict]] = None,
                   last_resort: List[str] = (), inspector=None, clips: Optional[List[str]] = None,
-                  banned: Optional[set] = None, clip_scenes: Optional[dict] = None) -> List[List[str]]:
+                  banned: Optional[set] = None, clip_scenes: Optional[dict] = None, pool: int = 1) -> List[List[str]]:
     """Image paths per scene. Every picture is inspected before use and never repeated;
     when a scene runs out of distinct good pictures it gets fewer, longer shots instead."""
     from .image_check import Inspector
@@ -206,6 +206,11 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
         return verdict.ok
 
     result: List[List[str]] = []
+    wanted: List[int] = []  # shots each scene should end up with (pool > 1 collects extra candidates for ranking)
+
+    def stills(paths: List[str]) -> int:
+        return sum(1 for x in paths if not Path(x).is_dir())
+
     for i, (scene, timing) in enumerate(zip(script["scenes"], narration.scenes)):
         count = max(1, round(max(0.5, timing.end - timing.start) / style["image_interval"]))
         paths: List[str] = []
@@ -226,12 +231,16 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
             paths.insert(0, first)
             clip_slots -= 1
         still_target = count - clip_slots
+        wanted.append(count)
+
+        def enough_stills(paths: List[str]) -> bool:  # pool 1 = the original rule
+            return len(paths) >= still_target if pool <= 1 else stills(paths) >= still_target * pool
         characters = named_in(scene.get("narration", ""), record_characters(scene, extra_records))
         plan = shot_plan(scene, script, count, characters)
         subjects = [s.get("subject") for s in plan if s.get("source", "wiki") in ("wiki", "official", "any", "")]
         subjects = [x for x in dict.fromkeys([*subjects, *characters, script["anime"], *reel_characters]) if x]
         for shot in plan:  # 1) the exact moment each sentence describes
-            if len(paths) >= still_target:
+            if enough_stills(paths):
                 break
             for path in sources.for_scene(str(shot.get("scene") or ""), shot.get("subject", "")):
                 if path not in paths and take(path, shot.get("subject", "")):
@@ -239,29 +248,35 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
                     break  # one picture per described moment; the next shot gets its own
         for subject in subjects:  # 2) the people / things named
             for path in sources.for_subject(subject):
-                if len(paths) >= still_target:
+                if enough_stills(paths):
                     break
                 if path not in paths and take(path, subject):
                     paths.append(path)
-            if len(paths) >= still_target:
+            if enough_stills(paths):
                 break
         scenes_left = max(1, len(script["scenes"]) - i)
         fair_share = max(clip_slots, -(-len(clip_pool) // scenes_left))  # spread clips over the whole Reel
         added = 0
+        def full(paths: List[str]) -> bool:  # pool > 1: extra stills are candidates, not shots
+            return len(paths) >= count if pool <= 1 else len(paths) - stills(paths) + min(stills(paths), still_target) >= count
+
         for clip in clips_for(i, last_scene):  # anime motion between the stills (only where it fits)
-            if len(paths) >= count or added >= fair_share:
+            if full(paths) or added >= fair_share:
                 break
             clip_pool.remove(clip)
             paths.append(clip)
             added += 1
+        def pool_full(paths: List[str]) -> bool:
+            return len(paths) >= count if pool <= 1 else stills(paths) >= max(1, count - (len(paths) - stills(paths))) * pool
+
         for path in general:  # the show's own screenshots / trailer / characters
-            if len(paths) >= count:
+            if pool_full(paths):
                 break
             if take(path, script["anime"]):
                 paths.append(path)
-        if len(paths) < count:
+        if not pool_full(paths):
             for path in [*backup, *last_resort]:
-                if len(paths) >= count:
+                if pool_full(paths):
                     break
                 if path and path not in paths and take(path, script["anime"], "anime" if path in backup else "scene",
                                                        scene.get("image_prompt", "")):
@@ -280,4 +295,5 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
     for r in rejections[:12]:
         log(f"  rejected {r}")
     resolve_shots.rejections = rejections
+    resolve_shots.wanted = wanted
     return result

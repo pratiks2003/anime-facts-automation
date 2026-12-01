@@ -85,10 +85,10 @@ jobs:
       - name: Commit new verified knowledge
         if: always()
         run: |
-          if [ -n "$(git status --porcelain knowledge/ assets/pronunciations.json assets/rejected_pictures/)" ]; then
+          if [ -n "$(git status --porcelain knowledge/ assets/pronunciations.json assets/rejected_pictures/ assets/picture_memory/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add knowledge/ assets/pronunciations.json assets/rejected_pictures/
+            git add knowledge/ assets/pronunciations.json assets/rejected_pictures/ assets/picture_memory/
             git commit -m "Add auto-verified knowledge (${{ inputs.content_id }})"
             for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done
           fi

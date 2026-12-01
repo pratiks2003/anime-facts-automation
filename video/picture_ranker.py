@@ -1,0 +1,246 @@
+"""Rank-then-pick: every candidate picture for every scene is judged together, then each scene gets its best one.
+
+Old way: take picture 1; if a checker rejects it, take picture 2 (never compared, never re-checked).
+New way:
+1. resolve_shots collects a POOL (about 3x the stills each scene needs), already filtered by the free local
+   Inspector (covers, text, photos, duplicates, the permanent reject list).
+2. ONE quality-checker call sees all candidates as numbered contact sheets next to each scene's sentence and
+   returns, per picture: who / what it shows, a fit score 0-10 for its sentence, and a cheap flag.
+3. Each scene gets its highest-scoring pictures (no picture used twice). A scene whose best fit is poor gets a
+   neutral earlier picture instead of a wrong character.
+4. What each picture shows is saved in the picture memory (by visual fingerprint), so the next Reel already knows
+   "this is Nico Robin" and the Planner can see how many pictures a character really has.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+TILE = 256
+COLS, ROWS = 4, 3
+MAX_PICTURES = 72          # 6 contact sheets per call
+GOOD_FIT, MIN_FIT = 6, 4   # >= GOOD_FIT preferred; below MIN_FIT never shown
+MEMORY_DIR = Path(__file__).resolve().parent.parent / "assets" / "picture_memory"
+
+PROMPT = """You are the photo editor of "Senpai Secrets", picking pictures for a Reel about {anime}.
+The Planner's direction: {direction}
+Below are the Reel's scenes (with the sentence spoken over each) and numbered candidate pictures on contact sheets.
+Every picture is a candidate for ONE scene (given in the list). For EVERY picture return:
+- "shows": the main character(s) you recognise, or what it shows if no character (e.g. "Nico Robin", "Arlong Park",
+  "the Straw Hats", "a ship at sea"). Be precise; say "unknown character" if unsure.
+- "fit": 0-10, how well it fits ITS scene's sentence: 9-10 = exactly the character / moment named; 6-8 = right
+  character or clearly related; 3-5 = generic but harmless (no wrong main character); 0-2 = WRONG character for a
+  sentence about someone else, another show, live action, unsafe.
+- "cheap": "cover" (book / volume / magazine cover, poster with big title), "text" (mostly text), "repeat" (same art
+  as another candidate), "lowres" or null.
+Scenes:
+{scenes}
+Pictures:
+{pictures}
+Return ONLY JSON: {{"pictures": [{{"n": number, "shows": str, "fit": 0-10, "cheap": str|null}}]}}"""
+
+
+def log(msg: str) -> None:
+    print(f"[ranker] {msg}", file=sys.stderr, flush=True)
+
+
+# ------------------------------------------------------------------ picture memory
+
+class PictureMemory:
+    """fingerprint -> what the picture shows (one JSONL per run, committed by reel.yml)."""
+
+    def __init__(self, root: Path = MEMORY_DIR, run_id: str = "local"):
+        self.root = Path(root)
+        self.run_file = self.root / f"{re.sub(r'[^A-Za-z0-9_-]', '_', run_id)}.jsonl"
+        self.known: Dict[int, dict] = {}
+        if self.root.exists():
+            for f in sorted(self.root.glob("*.jsonl")):
+                for line in f.read_text(encoding="utf-8").splitlines():
+                    try:
+                        e = json.loads(line)
+                        self.known[int(e["h"], 16)] = e
+                    except (ValueError, KeyError):
+                        continue
+
+    def lookup(self, h: Optional[int]) -> Optional[dict]:
+        if h is None:
+            return None
+        if h in self.known:
+            return self.known[h]
+        from .reject_list import MATCH_BITS, hamming
+
+        for k, e in self.known.items():
+            if hamming(h, k) <= MATCH_BITS:
+                return e
+        return None
+
+    def save(self, h: Optional[int], shows: str, anime: str) -> None:
+        if h is None or not shows or self.lookup(h):
+            return
+        entry = {"h": format(h, "016x"), "shows": str(shows)[:80], "anime": str(anime)[:60]}
+        self.root.mkdir(parents=True, exist_ok=True)
+        with self.run_file.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        self.known[h] = entry
+
+
+def memory() -> PictureMemory:
+    import os
+
+    global _MEMORY
+    try:
+        return _MEMORY
+    except NameError:
+        _MEMORY = PictureMemory(run_id=os.environ.get("REEL_ID") or "local")
+        return _MEMORY
+
+
+# ------------------------------------------------------------------ ranking
+
+def contact_sheets(items: List[Tuple[int, str]]):
+    """[(number, path)] -> list of PIL images with numbered tiles (12 per sheet)."""
+    from PIL import Image, ImageDraw, ImageOps
+
+    from .visuals import font
+
+    sheets = []
+    per = COLS * ROWS
+    for start in range(0, len(items), per):
+        chunk = items[start:start + per]
+        sheet = Image.new("RGB", (COLS * TILE, ROWS * TILE), (0, 0, 0))
+        d = ImageDraw.Draw(sheet)
+        for k, (n, path) in enumerate(chunk):
+            try:
+                with Image.open(path) as im:
+                    tile = ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), (TILE, TILE))
+            except Exception:
+                continue
+            x, y = (k % COLS) * TILE, (k // COLS) * TILE
+            sheet.paste(tile, (x, y))
+            d.rectangle([x, y, x + 54, y + 40], fill=(0, 0, 0))
+            d.text((x + 27, y + 20), str(n), font=font("Poppins-Bold.ttf", 28), fill=(255, 220, 0), anchor="mm")
+        sheets.append(sheet)
+    return sheets
+
+
+def is_clip(path: str) -> bool:
+    return Path(path).is_dir()
+
+
+def rank_pictures(script: dict, pools: List[List[str]], wanted: List[int], gemini) -> Optional[List[List[str]]]:
+    """pools: per scene, clips + candidate stills (best source first). wanted: stills+clips each scene should get.
+    Returns the chosen pictures per scene, or None when the checker is unavailable (caller keeps the old order)."""
+    from .image_check import dhash
+    from .reject_list import shared as rejects
+
+    if gemini is None:
+        return None
+    scenes = script.get("scenes") or []
+    mem = memory()
+    items: List[Tuple[int, int, str]] = []  # (number, scene index, path)
+    seen = set()
+    for si, pool in enumerate(pools):
+        for path in pool:
+            if is_clip(path) or path in seen:
+                continue
+            seen.add(path)
+            items.append((len(items) + 1, si, path))
+    items = items[:MAX_PICTURES]
+    if not items:
+        return None
+    hashes: Dict[str, Optional[int]] = {}
+    for _, _, path in items:
+        try:
+            from PIL import Image
+
+            with Image.open(path) as im:
+                hashes[path] = dhash(im.convert("RGB"))
+        except Exception:
+            hashes[path] = None
+    direction = script.get("direction") or {}
+    brief = " ".join(str(direction.get(k) or "") for k in ("topic", "brief")).strip() or "(none)"
+    scene_lines = "\n".join(f"Scene {i + 1}: \"{str(sc.get('narration') or '')[:220]}\"" for i, sc in enumerate(scenes))
+    picture_lines = []
+    for n, si, path in items:
+        known = mem.lookup(hashes.get(path))
+        hint = f" (earlier check: shows {known['shows']})" if known else ""
+        picture_lines.append(f"Picture {n} -> scene {si + 1}{hint}")
+    from .visual_qa import jpeg_part
+
+    parts = [{"text": PROMPT.format(anime=script.get("anime", ""), direction=brief[:700], scenes=scene_lines,
+                                    pictures="\n".join(picture_lines))}]
+    for k, sheet in enumerate(contact_sheets([(n, p) for n, _, p in items])):
+        parts.append({"text": f"Contact sheet {k + 1}"})
+        parts.append(jpeg_part(sheet, width=COLS * TILE))
+    result = gemini.json(parts)
+    if not isinstance(result, dict) or not isinstance(result.get("pictures"), list):
+        log("picture ranking unavailable (checker busy); keeping the inspector's order")
+        return None
+    verdicts: Dict[int, dict] = {}
+    for row in result["pictures"]:
+        try:
+            verdicts[int(row.get("n"))] = row
+        except (TypeError, ValueError):
+            continue
+    scored: Dict[int, List[Tuple[float, str]]] = {}
+    for n, si, path in items:
+        v = verdicts.get(n) or {}
+        try:
+            fit = float(v.get("fit"))
+        except (TypeError, ValueError):
+            fit = 5.0  # unjudged: harmless middle
+        cheap = str(v.get("cheap") or "").lower()
+        if cheap in ("cover", "text", "lowres"):
+            fit = min(fit, 2.0)
+        elif cheap == "repeat":
+            fit -= 2
+        shows = str(v.get("shows") or "")
+        if shows and "unknown" not in shows.lower():
+            mem.save(hashes.get(path), shows, script.get("anime", ""))
+        subject = subject_of(scenes, si)
+        if fit < MIN_FIT and path:  # remembered: never offered again for this subject (or at all, for covers)
+            reason = f"cover / text: {shows}" if cheap in ("cover", "text") else f"ranked {fit:.0f}/10 for this scene - shows {shows}"
+            rejects().add(path, reason, subject=subject, shows=shows, anime=script.get("anime", ""), h=hashes.get(path))
+        scored.setdefault(si, []).append((fit, path))
+    chosen = assign(pools, wanted, scored)
+    log("ranked " + str(len(items)) + " pictures: " + ", ".join(
+        f"scene {i + 1} best {max((f for f, _ in scored.get(i, [])), default=0):.0f}" for i in range(len(pools))))
+    return chosen
+
+
+def subject_of(scenes: list, index: int) -> str:
+    from .visual_qa import scene_subject
+
+    return scene_subject(scenes, index)
+
+
+def assign(pools: List[List[str]], wanted: List[int], scored: Dict[int, List[Tuple[float, str]]]) -> List[List[str]]:
+    """Each scene: its clips, then its best stills (fit >= MIN_FIT, never used twice). A scene with no fitting still
+    reuses the best good picture of the Reel (not the one just shown) rather than showing a wrong character."""
+    used = set()
+    out: List[List[str]] = []
+    best_overall: List[Tuple[float, str]] = sorted((x for rows in scored.values() for x in rows if x[0] >= GOOD_FIT),
+                                                   reverse=True)
+    for si, pool in enumerate(pools):
+        clips = [p for p in pool if is_clip(p)]
+        need = max(1, wanted[si] if si < len(wanted) else 1)
+        stills_needed = max(0, need - len(clips)) if clips else need
+        picks = []
+        for fit, path in sorted(scored.get(si, []), reverse=True):
+            if len(picks) >= stills_needed:
+                break
+            if fit >= MIN_FIT and path not in used:
+                picks.append(path)
+                used.add(path)
+        row = clips[:need] + picks
+        if not row:
+            previous = out[-1][-1] if out and out[-1] else None
+            reuse = [p for _, p in best_overall if p != previous]
+            if reuse:
+                row = [reuse[si % len(reuse)]]
+        out.append(row)
+    return out

@@ -479,25 +479,42 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
             else:
                 clips = [c for c in clips if c in approval]
                 clip_scenes = approval
-        shots = resolve_shots(script, narration, style, primary, cache, backup, extra_records, stock,
-                              inspector=inspector, clips=clips, clip_scenes=clip_scenes) if images else [[] for _ in scene_assets]
-        image_rejections = list(getattr(resolve_shots, "rejections", []))
         vetted_out: set = set()
-        if images and gemini is not None:  # who is in each picture, checked BEFORE rendering (e.g. "Zoro only" briefs)
-            from .visual_qa import vet_pictures
 
-            vetted_out = vet_pictures(script, shots, gemini)
-            if vetted_out:
-                shots = resolve_shots(script, narration, style, primary, cache, backup, extra_records, stock,
-                                      inspector=reset(inspector), clips=clips, banned=vetted_out, clip_scenes=clip_scenes)
+        def pick(banned=frozenset(), first: bool = False):
+            """Rank-then-pick: a pool of ~3 candidates per shot, judged together, best per scene (picture_ranker).
+            Falls back to the inspector's order + the one-by-one vet when the checker is busy."""
+            from .picture_ranker import rank_pictures
+
+            insp = inspector if first else reset(inspector)
+            if gemini is not None:
+                pools = resolve_shots(script, narration, style, primary, cache, backup, extra_records, stock, inspector=insp,
+                                      clips=clips, banned=set(banned) | vetted_out, clip_scenes=clip_scenes, pool=3)
+                ranked = rank_pictures(script, pools, list(getattr(resolve_shots, "wanted", [])), gemini)
+                if ranked is not None:
+                    return ranked
+                insp = reset(inspector)
+            chosen = resolve_shots(script, narration, style, primary, cache, backup, extra_records, stock, inspector=insp,
+                                   clips=clips, banned=set(banned) | vetted_out, clip_scenes=clip_scenes)
+            if gemini is not None:  # who is in each picture, checked BEFORE rendering
+                from .visual_qa import vet_pictures
+
+                out = vet_pictures(script, chosen, gemini)
+                if out:
+                    vetted_out.update(out)
+                    chosen = resolve_shots(script, narration, style, primary, cache, backup, extra_records, stock,
+                                           inspector=reset(inspector), clips=clips, banned=set(banned) | vetted_out,
+                                           clip_scenes=clip_scenes)
+            return chosen
+
+        shots = pick(first=True) if images else [[] for _ in scene_assets]
+        image_rejections = list(getattr(resolve_shots, "rejections", []))
         music_file = local_music or (Path(music_asset.path) if music_asset else None)
         beats = audio_library.beat_times(music_file) if music_file else []
         log(f"beat sync: {len(beats)} beats" if beats else "beat sync: off (no steady pulse)")
         renderer = CinematicRenderer(script, narration, style, shots, handle=channel.get("handle", ""), beats=beats)
         visual_qa = run_visual_qa(script, narration, style, renderer, gemini, channel, beats,
-                                  lambda banned: resolve_shots(script, narration, style, primary, cache, backup, extra_records,
-                                                               stock, inspector=reset(inspector), clips=clips,
-                                                               banned=set(banned) | vetted_out, clip_scenes=clip_scenes))
+                                  lambda banned: pick(banned))
         renderer = visual_qa.pop("renderer", renderer)
     else:
         renderer = FrameRenderer(script, narration, handle=channel.get("handle", ""), sources_note=on_screen_sources,

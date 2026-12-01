@@ -236,3 +236,59 @@ class PostingJobTests(unittest.TestCase):
 
         edits, unsupported = normalize_edits({"backstory": ["bw"]})
         self.assertEqual((edits, unsupported), ({"fact": [{"fx": "bw"}]}, []))
+
+
+class RankThenPickTests(unittest.TestCase):
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        self.pics = [str(picture(self.dir / f"p{i}.png", i + 10)) for i in range(6)]
+        self.script = {"anime": "One Piece", "scenes": [
+            {"narration": "Nico Robin can sprout arms anywhere.", "shots": [{"subject": "Nico Robin"}]},
+            {"narration": "The Straw Hats sail on.", "shots": [{"subject": "Straw Hats"}]}]}
+
+    def ranked(self, answer, pools, wanted=(1, 1)):
+        from video import picture_ranker
+
+        gem = mock.Mock()
+        gem.json.return_value = answer
+        mem = picture_ranker.PictureMemory(self.dir / "memory", run_id="t")
+        with mock.patch.object(picture_ranker, "memory", return_value=mem), \
+                mock.patch("video.reject_list.shared") as rejects:
+            out = picture_ranker.rank_pictures(self.script, pools, list(wanted), gem)
+        return out, mem, rejects, gem
+
+    def test_best_match_wins_and_wrong_character_is_never_shown(self):
+        pools = [self.pics[0:3], self.pics[3:6]]
+        answer = {"pictures": [
+            {"n": 1, "shows": "Vivi", "fit": 1}, {"n": 2, "shows": "Nico Robin", "fit": 9}, {"n": 3, "shows": "Zoro", "fit": 2},
+            {"n": 4, "shows": "the Straw Hats", "fit": 8}, {"n": 5, "shows": "a ship", "fit": 5},
+            {"n": 6, "shows": "magazine", "fit": 9, "cheap": "cover"}]}
+        out, mem, rejects, gem = self.ranked(answer, pools)
+        self.assertEqual(out, [[self.pics[1]], [self.pics[3]]])
+        self.assertEqual(len(gem.json.call_args[0][0]), 1 + 2)  # one call: prompt + one contact sheet
+        rejected = [c.args[1] for c in rejects.return_value.add.call_args_list]
+        self.assertTrue(any("Vivi" in r for r in rejected) and any("cover" in r for r in rejected))
+        from video.image_check import dhash
+        from PIL import Image
+        with Image.open(self.pics[1]) as im:
+            self.assertEqual(mem.lookup(dhash(im.convert("RGB")))["shows"], "Nico Robin")
+
+    def test_scene_without_a_fitting_picture_reuses_a_good_one(self):
+        pools = [self.pics[0:2], self.pics[2:4]]
+        answer = {"pictures": [{"n": 1, "shows": "Nico Robin", "fit": 9}, {"n": 2, "shows": "Robin", "fit": 7},
+                               {"n": 3, "shows": "Vivi", "fit": 1}, {"n": 4, "shows": "Buggy", "fit": 0}]}
+        out, *_ = self.ranked(answer, pools)
+        self.assertEqual(out[0], [self.pics[0]])
+        self.assertEqual(out[1], [self.pics[1]])  # never Vivi / Buggy: a good earlier-ranked picture instead
+
+    def test_busy_checker_falls_back(self):
+        out, *_ = self.ranked(None, [self.pics[0:2], self.pics[2:4]])
+        self.assertIsNone(out)
+
+    def test_clips_are_kept(self):
+        from video.picture_ranker import assign
+
+        clip = str(self.dir / "clipdir")
+        Path(clip).mkdir()
+        out = assign([[clip, self.pics[0]], [self.pics[1]]], [2, 1], {0: [(8, self.pics[0])], 1: [(7, self.pics[1])]})
+        self.assertEqual(out, [[clip, self.pics[0]], [self.pics[1]]])

@@ -21,6 +21,7 @@ from .tts import Narration, Word
 from .visuals import H, W, base_background, clean_text, cover, font, pill, theme_for
 
 OVERSCAN = 1.16
+PAN_MIN_HEIGHT = 900   # wide pictures at least this tall fill the screen and pan (<= ~2.5x upscale stays sharp)
 STOPWORDS = {"the", "a", "an", "and", "or", "but", "of", "to", "in", "on", "at", "for", "is", "it", "its", "this", "that",
              "with", "as", "by", "be", "are", "was", "were", "from", "his", "her", "their", "they", "he", "she", "you",
              "your", "we", "our", "i", "my", "me", "so", "if", "not", "do", "does", "did", "just", "than", "then"}
@@ -56,11 +57,15 @@ def grade(img: Image.Image, mode: str) -> Image.Image:
     return img
 
 
-def prepare(img: Image.Image, mode: str) -> Image.Image:
-    """Fill a 9:16 overscanned canvas. Big portrait art is covered; wide/square art - and any picture too small
-    to fill the frame sharply - sits on a blurred copy of itself instead of being blown up."""
+def prepare(img: Image.Image, mode: str, landscape: str = "pan") -> Image.Image:
+    """Fill a 9:16 overscanned canvas. Big portrait art is covered. Sharp wide art fills the full height and is panned
+    across by the renderer (landscape="pan", like pro edit pages); small wide art - and any picture too small to fill
+    the frame sharply - sits on a blurred copy of itself instead of being blown up."""
     size = (int(W * OVERSCAN), int(H * OVERSCAN))
     ratio = img.width / img.height
+    if landscape == "pan" and ratio > 1.0 and img.height >= PAN_MIN_HEIGHT:
+        wide = img.resize((max(size[0], int(size[1] * ratio)), size[1]), Image.LANCZOS)
+        return grade(wide, mode)
     scale_needed = max(size[0] / img.width, size[1] / img.height)
     if ratio <= 0.75 and scale_needed > 1.6:  # small portrait (e.g. 460x690 poster): framed, at most 2x
         canvas = cover(img, (size[0] // 8, size[1] // 8)).filter(ImageFilter.GaussianBlur(4)).resize(size, Image.BILINEAR)
@@ -128,10 +133,11 @@ class CinematicRenderer:
                         self.shots.append(Shot(start, end, None, True, (0.0, 0.0), clip=frames, source=path, scene=si))
                         continue
                     path = None
-                key = f"{path}|{style['grading']}"
+                key = f"{path}|{style['grading']}|{style.get('landscape', 'pan')}"
                 if path and key not in cache:
                     try:
-                        cache[key] = prepare(ImageOps.exif_transpose(Image.open(path)).convert("RGB"), style["grading"])
+                        cache[key] = prepare(ImageOps.exif_transpose(Image.open(path)).convert("RGB"), style["grading"],
+                                             style.get("landscape", "pan"))
                     except Exception:
                         path = None
                 img = cache.get(key) if path else prepare(self.fallback, style["grading"])
@@ -319,6 +325,9 @@ class CinematicRenderer:
         cw, ch = min(cw, big.width), min(ch, big.height)
         free_x, free_y = big.width - cw, big.height - ch
         px = 0.5 + 0.45 * m * shot.pan[0] * (progress - 0.5)
+        if big.width > big.height:  # a full-height wide picture: sweep across it so nothing important stays hidden
+            sweep = progress if shot.pan[0] >= 0 else 1 - progress
+            px = 0.12 + 0.76 * motion.ease(sweep) if hasattr(motion, "ease") else 0.12 + 0.76 * sweep
         py = 0.5 + 0.45 * m * shot.pan[1] * (progress - 0.5)
         left, top = int(free_x * min(1, max(0, px))), int(free_y * min(1, max(0, py)))
         if shot.layers is None:

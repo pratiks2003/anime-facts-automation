@@ -35,6 +35,7 @@ DEFAULT_STYLE: Dict[str, Any] = {
     "shake": 0.5,                 # camera shake when a highlighted word lands (0 = off)
     "speed_lines": True,          # anime action lines on action words
     "voice_gender": "male",       # male (channel voice am_fenrir) | female (af_heart) - a test the scoreboard judges
+    "landscape": "pan",           # pan (sharp wide pictures fill the screen and pan across) | framed (old floating look)
 }
 
 _CHOICES = {
@@ -44,6 +45,7 @@ _CHOICES = {
     "transition": ("cut", "flash", "glitch"),
     "sfx_density": ("low", "medium", "high"),
     "voice_gender": ("male", "female"),
+    "landscape": ("pan", "framed"),
 }
 _RANGES = {
     "caption_size": (60, 150),

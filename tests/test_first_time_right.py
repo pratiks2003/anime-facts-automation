@@ -335,3 +335,16 @@ class AgentAliasTests(unittest.TestCase):
         self.assertEqual((edits, unsupported), ({"twist": [{"fx": "blue_tint"}]}, []))
         edits, _ = normalize_edits({"x": ["y"]}, {"roles": {"x": "not_a_role"}, "effects": {"y": "teleport"}})
         self.assertEqual(edits, {})  # bad targets are ignored, never invented
+
+
+class WidePictureTests(unittest.TestCase):
+    def test_sharp_wide_pictures_fill_the_screen_small_ones_stay_framed(self):
+        from video.cinematic import H, OVERSCAN, W, prepare
+
+        big = prepare(Image.new("RGB", (1920, 1080), (90, 60, 30)), "none", "pan")
+        self.assertEqual(big.height, int(H * OVERSCAN))
+        self.assertGreater(big.width, big.height)  # wide canvas: the renderer pans across it
+        small = prepare(Image.new("RGB", (640, 360), (90, 60, 30)), "none", "pan")
+        self.assertEqual(small.size, (int(W * OVERSCAN), int(H * OVERSCAN)))  # too small to fill sharply: framed
+        old = prepare(Image.new("RGB", (1920, 1080), (90, 60, 30)), "none", "framed")
+        self.assertEqual(old.size, (int(W * OVERSCAN), int(H * OVERSCAN)))

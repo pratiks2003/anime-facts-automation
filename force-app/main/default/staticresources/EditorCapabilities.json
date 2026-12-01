@@ -62,6 +62,10 @@
     "dark",
     "vivid"
    ],
+   "landscape": [
+    "pan",
+    "framed"
+   ],
    "layout": [
     "cinematic",
     "classic"
@@ -90,6 +94,7 @@
    "grading": "dark",
    "image_interval": 2.6,
    "keyword_color": true,
+   "landscape": "pan",
    "layout": "cinematic",
    "motion": 0.7,
    "music_gain_db": -7.0,

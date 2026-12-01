@@ -242,7 +242,24 @@ pictures / polish, and the edit score did not predict views (a 5/10 Reel scored 
 - Strategist owns ALL slot times (owner, 30 Nov): 4 Reels/day, move any slot by engagement / active followers; Night gets a
   fair test (4 Reels in proven formats).
 - No YouTube downloads (trailer download removed; YouTube's thumbnail stills only).
-- Public read-only **Status** page: `/senpai/#status` (no login).
+- Public read-only **Status** page: `/senpai/#status` (no login). Since 1 Dec it is a full read-only mirror of the admin
+  site (`#admin` too): `PublicAdminMirrorController` (12 cacheable read methods, the only new guest class) + `pm*` LWCs.
+
+**1 Dec additions**
+- **Rank-then-pick pictures** (`video/picture_ranker.py`): `resolve_shots(pool=3)` collects ~3 candidates per shot; one
+  checker call over numbered contact sheets returns shows / fit 0-10 / cheap per picture; each scene gets its best (nothing
+  below 4); picture memory `assets/picture_memory/` (fingerprint -> what it shows) -> playbook data `picture_inventory`.
+- Wide pictures >= 900 px tall fill the screen and pan across (`style.landscape` pan | framed); small ones stay framed.
+- `Features__c` why-it-won tags (hook type, length, share, voice, tags, hooks3); scoreboard `by_feature` + `tests` with
+  verdicts (n >= 6 per arm, winner at +15%). Playbook `active_tests` (max 2) = the Strategist's experiment manager.
+- Playbook `edit_aliases`: the Strategist maps new role / effect names itself (no code). No verified FREE AI coding agent
+  exists (Gemini CLI free path ended 18 Jun 2026; Copilot agent and claude-code-action are paid) -> code changes stay with
+  the developer.
+- `ResearchDispatch`: Salesforce starts research.yml 61-150 min before each Reel slot (GitHub cron ran 8 h late); first run
+  of the day full, later ones `--light` (no Instagram calls).
+- YouTube Shorts views on the Reel record (`YouTube_Video_Id__c`, `YouTube_Views__c`; needs secret `YT_API_KEY`);
+  weekly `fact-topup.yml` for the top 3 shows.
+- Regressions fixed: remake NullPointerException (no show given), carousel posting needed PIL in publish.yml.
 
 **Daily image carousel** (`pipeline/carousel.py`, slot `Carousel`, id `R-yyyyMMdd-CR`, default 21:00 IST, time = playbook
 `slot_times.Carousel`, owned by the Strategist; "off" pauses it). The Planner plans it like a Reel (list formats, India + worldwide).

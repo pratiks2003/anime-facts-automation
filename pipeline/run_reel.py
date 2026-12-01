@@ -401,8 +401,17 @@ def playbook_value(sf, key: str):
         return None
 
 
+def active_tests(sf) -> List[str]:
+    """The Strategist's running experiments (playbook active_tests, max 2); default: hashtags + voice."""
+    value = playbook_value(sf, "active_tests")
+    return [str(v) for v in value][:2] if isinstance(value, list) else ["hashtags", "voice"]
+
+
 def hashtags_on(sf, cid: str, default: float = 0.5) -> bool:
-    """Deterministic per Reel: about hashtag_share of posts keep hashtags, the rest go without (a test)."""
+    """Deterministic per Reel: about hashtag_share of posts keep hashtags, the rest go without (a test).
+    Only while "hashtags" is an active test; otherwise hashtag_share decides alone (1 = always, 0 = never)."""
+    if "hashtags" not in active_tests(sf) and playbook_value(sf, "hashtag_share") is None:
+        return True
     try:
         share = float(playbook_value(sf, "hashtag_share") if playbook_value(sf, "hashtag_share") is not None else default)
     except (TypeError, ValueError):
@@ -415,6 +424,37 @@ def strip_hashtags(caption: str) -> str:
 
     lines = [re.sub(r"(^|\s)#\w+", "", line).rstrip() for line in caption.splitlines()]
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+HOOK_SHOCK = ("secret", "nobody", "never", "hidden", "truth", "real reason", "missed", "didn't know", "shocking",
+              "actually", "lied", "dark")
+
+
+def hook_type(script: dict) -> str:
+    """question | number | shock | you | statement - from the first spoken sentence."""
+    import re
+
+    first = re.split(r"(?<=[.!?])\s", str(((script.get("scenes") or [{}])[0]).get("narration") or "").strip())[0].lower()
+    if "?" in first:
+        return "question"
+    if re.search(r"\b\d+\b|\b(two|three|four|five|seven|ten)\b", first):
+        return "number"
+    if any(w in first for w in HOOK_SHOCK):
+        return "shock"
+    if re.search(r"\byou(r)?\b", first):
+        return "you"
+    return "statement"
+
+
+def reel_features(script: dict, directive: dict, duration: Optional[float], tags_on: bool, style: dict) -> str:
+    """Compact "why it won" tags for the scoreboard (Features__c): hook, length, share reason, voice, hashtags."""
+    secs = float(duration or 0)
+    length = "short" if secs and secs < 30 else ("medium" if secs <= 42 else "long")
+    parts = {"hook": hook_type(script), "len": length,
+             "share": "yes" if directive.get("share_reason") else "no",
+             "voice": str((style or {}).get("voice_gender") or "male"), "tags": "on" if tags_on else "off",
+             "hooks3": "yes" if isinstance(directive.get("hooks"), dict) and directive["hooks"] else "no"}
+    return ";".join(f"{k}={v}" for k, v in parts.items())[:255]
 
 
 def directive_lessons(directive: dict) -> List[str]:
@@ -901,7 +941,8 @@ def generate(args, sf) -> int:
         from video.audio_library import FORMAT_MOODS
 
         manifest["caption"] = search_caption(manifest["caption"], plan.anime)
-        if not hashtags_on(sf, cid):  # the agents' hashtag test (playbook hashtag_share; scoreboard by_hashtags)
+        tags_on = hashtags_on(sf, cid)
+        if not tags_on:  # the agents' hashtag test (playbook hashtag_share; scoreboard by_hashtags)
             manifest["caption"] = strip_hashtags(manifest["caption"])
             script["hashtags"] = []
             log("hashtag test: this Reel posts without hashtags")
@@ -937,6 +978,15 @@ def generate(args, sf) -> int:
     used = [f for f in plan.facts if f["id"] in set(manifest["knowledge_ids"])]
     linked = ensure_anime(sf, plan.anime, plan.anilist_id)
     sync_facts(sf, used, plan.anilist_id if linked else None)
+    try:  # how many good pictures each character really has: the Planner avoids angles we can't show
+        from pipeline.growth import _put
+        from video.picture_ranker import inventory
+
+        inv = inventory()
+        if inv and not isinstance(sf, NullSalesforce):
+            _put(sf, "picture_inventory", {"updated_at": now_iso(), "known_pictures": inv})
+    except Exception as exc:
+        log(f"picture inventory not updated ({type(exc).__name__})")
 
     script["picture_hashes"] = manifest.get("picture_hashes") or []  # the next Reels won't reuse these pictures
     hook = script["scenes"][0]["narration"].split(". ")[0][:250]
@@ -944,6 +994,8 @@ def generate(args, sf) -> int:
         "Name": script["title"][:80], "Topic__c": script["title"][:255], "Hook__c": hook, "Format__c": args.format,
         "Script_JSON__c": json.dumps(script, ensure_ascii=False)[:131000],
         "Caption__c": manifest["caption"][:5000], "Hashtags__c": " ".join(script["hashtags"])[:255],
+        "Features__c": reel_features(script, directive, manifest["validation"]["summary"].get("duration"),
+                                     bool(script.get("hashtags")), script.get("style") or {}),
         "Knowledge_Ids__c": ",".join(manifest["knowledge_ids"])[:255], "Sources__c": (manifest.get("sources") or "")[:2000],
         "Cover_URL__c": urls.get(f"{cid}.jpg"), "Video_URL__c": urls.get(f"{cid}.mp4"),
         "Duration_Seconds__c": manifest["validation"]["summary"].get("duration"), "Status__c": "Rendered",
@@ -1034,7 +1086,7 @@ def generate(args, sf) -> int:
     cross_post_reel(urls.get(f"{cid}.mp4"), manifest["caption"])  # off unless FB_PAGE_ID is configured
     from integrations.youtube import upload_short
 
-    upload_short(Path(manifest["video"]), manifest["caption"], plan.anime)  # off unless YT_REFRESH_TOKEN is configured
+    sf.record_youtube(cid, upload_short(Path(manifest["video"]), manifest["caption"], plan.anime))  # off unless YT_REFRESH_TOKEN is set
     sf.job_update(job, Status__c="Succeeded", Stage__c="Published", Completed_At__c=now_iso())
     log(f"published: {permalink}")
     return 0
@@ -1104,7 +1156,7 @@ def publish(args, sf) -> int:
     cross_post_reel(main_url, rows[0]["Caption__c"] or "")  # off unless FB_PAGE_ID is configured
     from integrations.youtube import upload_short
 
-    upload_short(video, rows[0]["Caption__c"] or "")  # off unless YT_REFRESH_TOKEN is configured
+    sf.record_youtube(cid, upload_short(video, rows[0]["Caption__c"] or ""))  # off unless YT_REFRESH_TOKEN is configured
     sf.job_update(job, Status__c="Succeeded", Stage__c="Published", Completed_At__c=now_iso())
     return 0
 

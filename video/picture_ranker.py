@@ -88,6 +88,18 @@ class PictureMemory:
         self.known[h] = entry
 
 
+def inventory(mem: Optional["PictureMemory"] = None, top: int = 25) -> Dict[str, Dict[str, int]]:
+    """Known good pictures per show and subject, e.g. {"One Piece": {"nico robin": 14, ...}} (for the Planner)."""
+    mem = mem or memory()
+    out: Dict[str, Dict[str, int]] = {}
+    for e in mem.known.values():
+        anime, shows = str(e.get("anime") or "?"), str(e.get("shows") or "").strip().lower()
+        if shows and "unknown" not in shows:
+            out.setdefault(anime, {})
+            out[anime][shows] = out[anime].get(shows, 0) + 1
+    return {a: dict(sorted(s.items(), key=lambda kv: -kv[1])[:top]) for a, s in out.items()}
+
+
 def memory() -> PictureMemory:
     import os
 

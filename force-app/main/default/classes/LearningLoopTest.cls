@@ -55,6 +55,25 @@ private class LearningLoopTest {
     }
 
     @IsTest
+    static void experimentsGetVerdicts() {
+        Anime__c op = [SELECT Id FROM Anime__c WHERE Name = 'One Piece'];
+        List<Anime_Content__c> rows = new List<Anime_Content__c>();
+        for (Integer i = 0; i < 12; i++) {
+            Boolean q = Math.mod(i, 2) == 0;
+            rows.add(new Anime_Content__c(Name = 'F' + i, External_Id__c = 'F-' + i, Format__c = 'Fact', Status__c = 'Published',
+                Slot__c = 'Morning', Anime__c = op.Id, Verdict__c = 'Average', Performance_Index__c = q ? 2.0 : 1.0,
+                Features__c = 'hook=' + (q ? 'question' : 'statement') + ';voice=male'));
+        }
+        insert rows;
+        String body = JSON.serialize(Scoreboard.insights(Datetime.now(), null).get('tests'));
+        Assert.isTrue(body.contains('WINNER question'), body);
+        Assert.isFalse(body.contains('"test":"voice"'), 'one arm only is not a test');
+        Assert.isTrue(Playbook.change('active_tests', '["hook","length"]', 'hooks next', 'Strategist').startsWith('Changed'));
+        Assert.isTrue(Playbook.change('active_tests', '["hook","length","voice"]', 'x', 'Strategist').startsWith('Refused'));
+        Assert.isTrue(Playbook.change('active_tests', '["dance"]', 'x', 'Strategist').startsWith('Refused'));
+    }
+
+    @IsTest
     static void carouselTimeIsTheAgentsCall() {
         Assert.areEqual('21:00', ReelSlotPlanner.carouselTime(), 'default');
         Assert.isTrue(Playbook.change('slot_times', '{"Carousel":"19:30"}', 'x', 'Strategist').contains('90 min'), 'too close to Evening');

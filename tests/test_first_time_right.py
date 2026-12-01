@@ -292,3 +292,35 @@ class RankThenPickTests(unittest.TestCase):
         Path(clip).mkdir()
         out = assign([[clip, self.pics[0]], [self.pics[1]]], [2, 1], {0: [(8, self.pics[0])], 1: [(7, self.pics[1])]})
         self.assertEqual(out, [[clip, self.pics[0]], [self.pics[1]]])
+
+
+class WhyItWonTests(unittest.TestCase):
+    def test_hook_types(self):
+        from pipeline.run_reel import hook_type
+
+        cases = {"Why did Oda hide this? Nobody knows.": "question", "3 secrets about Zoro.": "number",
+                 "Nobody noticed this detail.": "shock", "You will love Luffy here.": "you",
+                 "Luffy has a rubber body.": "statement"}
+        for line, kind in cases.items():
+            self.assertEqual(hook_type({"scenes": [{"narration": line}]}), kind, line)
+
+    def test_features_line(self):
+        from pipeline.run_reel import reel_features
+
+        f = reel_features({"scenes": [{"narration": "Why is Nami so smart?"}]}, {"share_reason": "send it",
+                          "hooks": {"text": "X"}}, 36.0, False, {"voice_gender": "female"})
+        self.assertEqual(f, "hook=question;len=medium;share=yes;voice=female;tags=off;hooks3=yes")
+
+    def test_hashtags_always_on_when_not_tested(self):
+        from pipeline import run_reel
+
+        with mock.patch.object(run_reel, "playbook_value", side_effect=lambda sf, k: ["voice"] if k == "active_tests" else None):
+            self.assertTrue(all(run_reel.hashtags_on(mock.Mock(), f"R-{i}") for i in range(30)))
+
+    def test_picture_inventory(self):
+        from video.picture_ranker import PictureMemory, inventory
+
+        mem = PictureMemory(Path(tempfile.mkdtemp()), run_id="t")
+        for i, who in enumerate(["Nico Robin", "Nico Robin", "Zoro", "unknown character"]):
+            mem.save(i * 99991, who, "One Piece")
+        self.assertEqual(inventory(mem), {"One Piece": {"nico robin": 2, "zoro": 1}})

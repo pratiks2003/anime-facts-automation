@@ -2,6 +2,12 @@
 
 Uploads are public (privacyStatus "public"); no API audit is needed for that (confirmed by the YouTube API Services
 team, Nov 2026). Quota: videos.insert costs 1 unit per upload from a separate bucket of 100 uploads a day.
+
+Stats read-back (video_stats): videos.list part=statistics, 1 unit per call (https://developers.google.com/youtube/v3/docs/videos/list);
+ids are sent in batches of 50 (the docs give no id cap; 50 = the API's usual page size). Google's docs say to use
+an API key for requests that only read public data (https://developers.google.com/youtube/v3/guides/authentication), so it
+uses YT_API_KEY when set. Without it, it tries the existing OAuth token; that token only has the youtube.upload scope, and the
+docs don't say that scope can read stats - if it gets HTTP 403, add the YT_API_KEY secret.
 """
 
 from __future__ import annotations
@@ -17,6 +23,8 @@ from typing import Optional
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status"
+VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos"
+MAX_IDS_PER_CALL = 50
 
 
 def log(msg: str) -> None:
@@ -65,3 +73,29 @@ def upload_short(video: Path, caption: str, anime: str = "", opener=urllib.reque
     except Exception as exc:
         log(f"YouTube upload skipped ({type(exc).__name__}: {str(exc)[:200]})")
         return None
+
+
+def video_stats(video_ids, opener=urllib.request.urlopen) -> dict:
+    """{video_id: {"views", "likes", "comments"}} for our public Shorts. 1 quota unit per 50 ids. Raises on HTTP errors."""
+    ids = [v for v in dict.fromkeys(str(i).strip() for i in video_ids or []) if v]
+    if not ids:
+        return {}
+    key = os.environ.get("YT_API_KEY", "").strip()
+    token = None if key else access_token(opener)
+    if not (key or token):
+        return {}
+    out = {}
+    for i in range(0, len(ids), MAX_IDS_PER_CALL):
+        params = {"part": "statistics", "id": ",".join(ids[i:i + MAX_IDS_PER_CALL])}  # maxResults is not supported with id
+        if key:
+            params["key"] = key
+        req = urllib.request.Request(f"{VIDEOS_URL}?{urllib.parse.urlencode(params)}")
+        if token:
+            req.add_header("Authorization", f"Bearer {token}")
+        with opener(req, timeout=30) as r:
+            data = json.loads(r.read().decode())
+        for item in data.get("items") or []:
+            st = item.get("statistics") or {}
+            out[item.get("id")] = {k: int(st[f]) for k, f in (("views", "viewCount"), ("likes", "likeCount"),
+                                                                ("comments", "commentCount")) if str(st.get(f, "")).isdigit()}
+    return out

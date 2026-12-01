@@ -140,10 +140,11 @@ Refreshed by `tools/sync_knowledge.py` (API v67+ `einstein/data-libraries/{id}/f
 |---|---|---|
 | `reel.yml` | dispatched by Salesforce | generate + render + gate + publish; commits new facts + learned pronunciations; facts/library sync |
 | `publish.yml` | dispatched on approval | publishes an already-rendered Reel (+ story, first comment, FB, YT) |
-| `metrics.yml` | cron 07:17/12:17/18:17 IST + manual | Instagram metrics → Social_Post; growth daily (trending audio list, audience hours) when > 20 h old; health check once a day |
+| `metrics.yml` | cron 07:17/12:17/18:17 IST + manual | YouTube Shorts views → Anime_Content__c.YouTube_Views__c (videos.list, needs secret `YT_API_KEY`); Instagram metrics → Social_Post; growth daily (trending audio list, audience hours) when > 20 h old; health check once a day |
 | `comments.yml` | **dispatched by Salesforce** (mode full/recent); GitHub cron every 4 h as backup | Community Manager replies |
 | `research.yml` | cron ×3/day | trends (AniList, ANN, Crunchyroll news, Bluesky, Wikipedia pageviews, watchlist) → Trend_Brief |
 | `knowledge.yml` | daily + manual | facts → Anime_Knowledge__c (newest 300) + Data 360 library |
+| `fact-topup.yml` | cron Sunday 11:07 IST + manual | `pipeline.fact_topup`: top 3 shows by avg Performance_Index (≥ 1.0, ≥ 2 scored Reels, 30 days) → up to 2 new quote-verified Wikipedia pages each (max 6 LLM calls), commit knowledge/, sync library |
 | `ig-check.yml` | manual only | ONE read-only Instagram call (access check) |
 | `analyze.yml`, `render-sample.yml`, `python-tests.yml` | manual / push | learn-from-a-Reel, sample render, tests |
 

@@ -1,4 +1,4 @@
-"""Daily Instagram metrics sync -> Salesforce Social_Post__c (run by metrics.yml).
+"""Daily Instagram metrics sync -> Salesforce Social_Post__c, plus YouTube Shorts views -> Anime_Content__c (metrics.yml).
 
   python -m pipeline.metrics [--days 30]
 """
@@ -57,10 +57,40 @@ def sync(days: int = 30) -> dict:
     return stats
 
 
+def sync_youtube(sf, days: int = 30, stats_fn=None) -> dict:
+    """YouTube Shorts views for recent Reels -> Anime_Content__c.YouTube_Views__c. One videos.list call (1 quota unit) per 50
+    Reels and one Salesforce call per 200. Never raises: YouTube must not break the Instagram sync."""
+    out = {"youtube_reels": 0, "youtube_updated": 0}
+    try:
+        if stats_fn is None:
+            from integrations.youtube import video_stats as stats_fn
+        since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        rows = sf.query("SELECT Id, YouTube_Video_Id__c, YouTube_Views__c FROM Anime_Content__c WHERE YouTube_Video_Id__c != null "
+                        f"AND CreatedDate >= {since} ORDER BY CreatedDate DESC LIMIT 200")
+        out["youtube_reels"] = len(rows)
+        if not rows:
+            return out
+        found = stats_fn([r["YouTube_Video_Id__c"] for r in rows])
+        records = [{"attributes": {"type": "Anime_Content__c"}, "id": r["Id"], "YouTube_Views__c": found[r["YouTube_Video_Id__c"]]["views"]}
+                   for r in rows if "views" in found.get(r["YouTube_Video_Id__c"], {})
+                   and found[r["YouTube_Video_Id__c"]]["views"] != r.get("YouTube_Views__c")]
+        for i in range(0, len(records), 200):
+            sf.request("PATCH", "composite/sobjects", {"allOrNone": False, "records": records[i:i + 200]})
+        out["youtube_updated"] = len(records)
+    except Exception as exc:
+        out["youtube_error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+        if "403" in str(exc):
+            print("[metrics] YouTube refused the stats read (HTTP 403): add a YT_API_KEY secret (YouTube Data API v3 key)")
+    return out
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--days", type=int, default=30)
     args = parser.parse_args(argv)
+    sf = SalesforceClient.from_env()
+    if sf is not None:  # first, so an Instagram failure can't skip it
+        print(f"[metrics] {sync_youtube(sf, args.days)}")
     stats = sync(args.days)
     print(f"[metrics] {stats}")
     if not stats["insights"] and stats["posts"]:

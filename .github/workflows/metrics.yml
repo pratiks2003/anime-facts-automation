@@ -26,12 +26,16 @@ jobs:
       SF_DOMAIN: ${{ vars.SF_DOMAIN }}
       SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
       SF_CLIENT_SECRET: ${{ secrets.SF_CLIENT_SECRET }}
+      YT_API_KEY: ${{ secrets.YT_API_KEY }}  # YouTube views read-back (public stats); falls back to the upload token
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Sync metrics to Salesforce
+      - name: Sync metrics to Salesforce (YouTube views, then Instagram)
         run: python -m pipeline.metrics --days 30
       - name: Growth data - trending Instagram audio + audience hours (refreshes when older than 20 h)
         if: always()

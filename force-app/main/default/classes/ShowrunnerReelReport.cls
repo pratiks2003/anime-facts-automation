@@ -30,6 +30,7 @@ public with sharing class ShowrunnerReelReport {
             'director_score' => c.Quality_Score__c, 'qa_issues' => c.QA_Issues__c, 'director_notes' => c.Director_Notes__c,
             'render_report' => ShowrunnerSupport.parse(c.Render_Report__c), 'strategy' => ShowrunnerSupport.parse(c.Strategy__c),
             'scenes' => scenes, 'error' => c.Error_Message__c, 'remakes_so_far' => c.Remakes__c == null ? 0 : c.Remakes__c,
+            'youtube_views' => c.YouTube_Video_Id__c == null ? null : c.YouTube_Views__c,
             'remakes_left' => ShowrunnerSupport.MAX_REMAKES - (c.Remakes__c == null ? 0 : c.Remakes__c.intValue()),
             'last_job' => jobs.isEmpty() ? null : new Map<String, Object>{ 'type' => jobs[0].Job_Type__c, 'status' => jobs[0].Status__c,
                 'stage' => jobs[0].Stage__c, 'error' => jobs[0].Error_Message__c }

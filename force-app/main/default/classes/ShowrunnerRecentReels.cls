@@ -23,6 +23,7 @@ public with sharing class ShowrunnerRecentReels {
         List<Map<String, Object>> rows = new List<Map<String, Object>>();
         for (Anime_Content__c c : [
             SELECT External_Id__c, CreatedDate, Slot__c, Anime__r.Name, Format__c, Topic__c, Status__c, Quality_Score__c, Performance_Index__c, Verdict__c,
+                YouTube_Views__c, YouTube_Video_Id__c,
                 Hold_Reason__c, (SELECT Views__c, Reach__c, Shares__c, Saves__c, Avg_Watch_Time_Ms__c, Published_At__c, Metrics_Updated_At__c FROM Social_Posts__r LIMIT 1)
             FROM Anime_Content__c ORDER BY CreatedDate DESC LIMIT :n
         ]) {
@@ -35,6 +36,7 @@ public with sharing class ShowrunnerRecentReels {
                 'shares' => p == null ? null : p.Shares__c, 'saves' => p == null ? null : p.Saves__c,
                 'avg_watch_seconds' => p == null || p.Avg_Watch_Time_Ms__c == null ? null : p.Avg_Watch_Time_Ms__c / 1000,
                 'performance_index' => c.Performance_Index__c, 'verdict' => c.Verdict__c,
+                'youtube_views' => c.YouTube_Video_Id__c == null ? null : c.YouTube_Views__c,
                 'post_age_hours' => p == null || p.Published_At__c == null ? null : hours(p.Published_At__c),
                 'metrics_age_hours' => p == null || p.Metrics_Updated_At__c == null ? null : hours(p.Metrics_Updated_At__c)
             });
@@ -42,7 +44,7 @@ public with sharing class ShowrunnerRecentReels {
         Result r = new Result();
         r.reelsJson = JSON.serialize(new Map<String, Object>{
             'note' => 'performance_index 1.00 = normal for this account; verdict "Too young" = under 12 h, do not judge it. '
-                + 'metrics_age_hours = how stale the numbers are.', 'reels' => rows });
+                + 'metrics_age_hours = how stale the numbers are. youtube_views = the same Reel as a YouTube Short (not in the index).', 'reels' => rows });
         return new List<Result>{ r };
     }
 }

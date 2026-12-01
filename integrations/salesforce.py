@@ -142,6 +142,16 @@ class SalesforceClient:
             "Status__c": "Published",
         })
 
+    def record_youtube(self, content_id: str, video_id: Optional[str]) -> None:
+        """The Reel's YouTube Short id goes on Anime_Content__c (never a Social_Post__c row, so YouTube can't count toward
+        the Instagram posting limit or scoreboard). Never raises: the Reel is already live by now."""
+        if not video_id:
+            return
+        try:
+            self.reel_update(content_id, YouTube_Video_Id__c=str(video_id)[:20])
+        except Exception as exc:
+            print(f"[salesforce] YouTube id not recorded for {content_id}: {exc}")
+
 
 class NullSalesforce:
     """Used when Salesforce isn't configured (local runs): callbacks become log lines."""

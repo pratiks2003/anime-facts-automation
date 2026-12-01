@@ -1,0 +1,62 @@
+name: Weekly fact top-up
+
+# Once a week: new quote-verified Wikipedia facts for the top 3 shows on the scoreboard (pipeline.fact_topup), committed to
+# knowledge/ and synced to the agents' library. Salesforce + Wikipedia + AniList only - never calls Instagram.
+# Max 6 LLM calls a run. GitHub cron is unreliable for this repo (runs can be late or skipped); fine for a weekly,
+# non-critical job - run it by hand from the Actions tab if a week is missed.
+on:
+  schedule:
+    - cron: "37 5 * * 0"  # Sunday 11:07 IST (between Reel slots)
+  workflow_dispatch:
+    inputs:
+      shows: { description: "Top shows to top up", required: false, default: "3" }
+      pages: { description: "New Wikipedia pages per show", required: false, default: "2" }
+
+permissions:
+  contents: write # commit new knowledge
+
+concurrency:
+  group: knowledge
+  cancel-in-progress: false
+
+jobs:
+  topup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      SF_DOMAIN: ${{ vars.SF_DOMAIN }}
+      SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
+      SF_CLIENT_SECRET: ${{ secrets.SF_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the knowledge loader dependency
+        run: pip install "$(grep '^rank-bm25' requirements.txt)"
+      - name: Top up facts for the winning shows
+        env:
+          IN_SHOWS: ${{ inputs.shows || '3' }}
+          IN_PAGES: ${{ inputs.pages || '2' }}
+        run: python -m pipeline.fact_topup --shows "$IN_SHOWS" --pages "$IN_PAGES" --max-llm-calls 6
+
+      - name: Commit new verified knowledge
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain knowledge/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add knowledge/
+            git commit -m "Add auto-verified knowledge (weekly top-up)"
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done
+          fi
+
+      - name: Refresh the agents' knowledge library (Data Cloud)
+        if: always()
+        continue-on-error: true
+        env: # only this step may use the owner-run app (Data Library access)
+          SF_CLIENT_ID: ${{ secrets.SF_KB_CLIENT_ID || secrets.SF_CLIENT_ID }}
+          SF_CLIENT_SECRET: ${{ secrets.SF_KB_CLIENT_SECRET || secrets.SF_CLIENT_SECRET }}
+        run: python -m tools.sync_knowledge

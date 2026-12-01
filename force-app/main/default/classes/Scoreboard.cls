@@ -105,7 +105,7 @@ public with sharing class Scoreboard {
         Integer dropHours = Playbook.intValue('drop_hours', 48);
         List<Anime_Content__c> reels = [
             SELECT External_Id__c, CreatedDate, Slot__c, Anime__r.Name, Format__c, Topic__c, Verdict__c, Performance_Index__c,
-                Showrunner_Directive__c, Scored_At__c, Music_Choice__c, Hashtags__c,
+                Showrunner_Directive__c, Scored_At__c, Music_Choice__c, Hashtags__c, Features__c,
                 (SELECT Views__c, Avg_Watch_Time_Ms__c, Published_At__c, Metrics_Updated_At__c FROM Social_Posts__r LIMIT 1)
             FROM Anime_Content__c
             WHERE Verdict__c != null AND CreatedDate >= :now.addDays(-30)
@@ -119,6 +119,7 @@ public with sharing class Scoreboard {
         Map<String, Map<String, Object>> byPlanner = new Map<String, Map<String, Object>>();
         Map<String, Map<String, Object>> byAudio = new Map<String, Map<String, Object>>();
         Map<String, Map<String, Object>> byHashtags = new Map<String, Map<String, Object>>();
+        Map<String, Map<String, Object>> byFeature = new Map<String, Map<String, Object>>();
         Map<String, List<Anime_Content__c>> showHistory = new Map<String, List<Anime_Content__c>>();
         List<String> tooYoung = new List<String>();
         Datetime freshest;
@@ -141,6 +142,11 @@ public with sharing class Scoreboard {
             add(bySlot, c.Slot__c, c);
             add(byAudio, c.Music_Choice__c != null && c.Music_Choice__c.startsWith('Instagram trending audio') ? 'Instagram trending audio' : 'library music', c);
             add(byHashtags, String.isBlank(c.Hashtags__c) ? 'no hashtags' : 'with hashtags', c);
+            if (String.isNotBlank(c.Features__c)) {
+                for (String pair : c.Features__c.split(';')) {
+                    if (pair.contains('=')) add(byFeature, pair.trim(), c);  // e.g. hook=question
+                }
+            }
             Map<String, Object> directive = parse(c.Showrunner_Directive__c);
             add(byPlanner, directive.isEmpty() ? 'default plan (no agent)' : String.valueOf(directive.get('by')), c);
             Object style = directive.get('style');
@@ -213,10 +219,45 @@ public with sharing class Scoreboard {
             'too_young_to_judge' => tooYoung,
             'metrics_freshness_hours' => freshHours,
             'by_show' => shows, 'by_format' => finish(byFormat), 'by_slot' => finish(bySlot),
-            'by_effect' => finish(byEffect), 'by_audio' => finish(byAudio), 'by_hashtags' => finish(byHashtags), 'by_style' => finish(byStyle), 'by_planner' => finish(byPlanner),
+            'by_effect' => finish(byEffect), 'by_audio' => finish(byAudio), 'by_hashtags' => finish(byHashtags),
+            'by_feature' => finish(byFeature), 'tests' => tests(byFeature), 'by_style' => finish(byStyle), 'by_planner' => finish(byPlanner),
             'fact_inventory' => inventory,
             'drop_rule' => 'drop a show after ' + dropAfter + ' losers in a row, for ' + dropHours + ' h (playbook)'
         };
+    }
+
+    public static final Integer TEST_MIN_N = 6;
+    /** Each feature with 2+ values = an experiment: arms, n, avg index and a verdict once every arm has n >= 6. */
+    @TestVisible
+    static List<Map<String, Object>> tests(Map<String, Map<String, Object>> byFeature) {
+        Map<String, List<Map<String, Object>>> arms = new Map<String, List<Map<String, Object>>>();
+        for (String key : byFeature.keySet()) {
+            String name = key.substringBefore('=');
+            if (!arms.containsKey(name)) arms.put(name, new List<Map<String, Object>>());
+            Map<String, Object> g = byFeature.get(key);
+            Decimal avg = g.get('avg_index') != null ? (Decimal) g.get('avg_index')  // finish() already ran
+                : ((Decimal) g.get('sum') / (Integer) g.get('n')).setScale(2);
+            arms.get(name).add(new Map<String, Object>{ 'arm' => key.substringAfter('='), 'n' => g.get('n'), 'avg_index' => avg });
+        }
+        List<Map<String, Object>> out = new List<Map<String, Object>>();
+        for (String name : arms.keySet()) {
+            List<Map<String, Object>> a = arms.get(name);
+            if (a.size() < 2) continue;
+            Boolean enough = true;
+            Map<String, Object> best;
+            Map<String, Object> worst;
+            for (Map<String, Object> arm : a) {
+                if ((Integer) arm.get('n') < TEST_MIN_N) enough = false;
+                if (best == null || (Decimal) arm.get('avg_index') > (Decimal) best.get('avg_index')) best = arm;
+                if (worst == null || (Decimal) arm.get('avg_index') < (Decimal) worst.get('avg_index')) worst = arm;
+            }
+            Decimal lift = (Decimal) worst.get('avg_index') == 0 ? null
+                : (((Decimal) best.get('avg_index') / (Decimal) worst.get('avg_index') - 1) * 100).setScale(0);
+            out.add(new Map<String, Object>{ 'test' => name, 'arms' => a,
+                'verdict' => !enough ? 'running: needs n >= ' + TEST_MIN_N + ' per arm'
+                    : (lift != null && lift >= 15 ? 'WINNER ' + best.get('arm') + ' (+' + lift + '%)' : 'no clear difference (< 15%)') });
+        }
+        return out;
     }
 
     static void add(Map<String, Map<String, Object>> groups, String key, Anime_Content__c c) {

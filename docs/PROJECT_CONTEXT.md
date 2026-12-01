@@ -252,9 +252,13 @@ pictures / polish, and the edit score did not predict views (a 5/10 Reel scored 
 - Wide pictures >= 900 px tall fill the screen and pan across (`style.landscape` pan | framed); small ones stay framed.
 - `Features__c` why-it-won tags (hook type, length, share, voice, tags, hooks3); scoreboard `by_feature` + `tests` with
   verdicts (n >= 6 per arm, winner at +15%). Playbook `active_tests` (max 2) = the Strategist's experiment manager.
-- Playbook `edit_aliases`: the Strategist maps new role / effect names itself (no code). No verified FREE AI coding agent
-  exists (Gemini CLI free path ended 18 Jun 2026; Copilot agent and claude-code-action are paid) -> code changes stay with
-  the developer.
+- Playbook `edit_aliases`: the Strategist maps new role / effect names itself (no code).
+- **Copilot fix** (`copilot-fix.yml`, `CopilotFixDispatch.cls`): every new "Request Improvement" starts GitHub Copilot CLI
+  (owner's Copilot Free plan, secret `COPILOT_GITHUB_TOKEN` = fine-grained PAT with Account permission "Copilot Requests").
+  Python-only changes (.github/, force-app/, assets/, requirements reverted); our tests run; a PR waits for the owner (never
+  auto-merges). Max 2 a day (small free allowance). Copilot never sees the repo write token. Proven 1 Dec (PR #1). The cloud
+  "assign issue to Copilot" agent is NOT in Free. PRs open automatically only once the owner enables Settings -> Actions ->
+  "Allow GitHub Actions to create and approve pull requests"; until then the run log gives a compare link.
 - `ResearchDispatch`: Salesforce starts research.yml 61-150 min before each Reel slot (GitHub cron ran 8 h late); first run
   of the day full, later ones `--light` (no Instagram calls).
 - YouTube Shorts views on the Reel record (`YouTube_Video_Id__c`, `YouTube_Views__c`; needs secret `YT_API_KEY`);

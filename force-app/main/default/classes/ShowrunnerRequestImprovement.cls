@@ -20,9 +20,14 @@ public with sharing class ShowrunnerRequestImprovement {
             r.outcome = 'Already open: ' + title;
             return new List<Result>{ r };
         }
-        insert new Agent_Activity__c(Name = title, Agent__c = 'Strategist', Action__c = 'Improvement request', Severity__c = 'info',
-            Needs_Owner__c = false, Details__c = (title + '\n' + q.details).abbreviate(5000));
+        Agent_Activity__c filed = new Agent_Activity__c(Name = title, Agent__c = 'Strategist', Action__c = 'Improvement request',
+            Severity__c = 'info', Needs_Owner__c = false, Details__c = (title + '\n' + q.details).abbreviate(5000));
+        insert filed;
         r.outcome = 'Filed: ' + title;
+        // Python-side fixes: GitHub Copilot drafts the change and a pull request waits for the owner (daily cap)
+        if (CopilotFixDispatch.maybe(filed.Id, title, String.valueOf(q.details))) {
+            r.outcome += '. GitHub Copilot is drafting a fix; a pull request will wait for the owner.';
+        }
         return new List<Result>{ r };
     }
 }

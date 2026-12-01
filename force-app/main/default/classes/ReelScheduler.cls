@@ -33,6 +33,11 @@ public with sharing class ReelScheduler implements Schedulable {
         }
         releasePostingLimitHolds(now);
         nudgeUndecidedReels(now);
+        try {
+            ResearchDispatch.maybe(now);  // fresh trends 1-2 h before each Reel slot
+        } catch (Exception e) {
+            ShowrunnerSupport.log('Ops', 'Research error', null, e.getMessage(), false, 'warning');
+        }
     }
 
     public static final Integer UNDECIDED_MINUTES = 40;

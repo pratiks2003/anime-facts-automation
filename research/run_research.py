@@ -171,17 +171,22 @@ def collect(sf, ig, yt_key: Optional[str]) -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="collect and print signals; no agent call")
+    parser.add_argument("--light", action="store_true",
+                        help="pre-slot refresh: news, AniList and fan buzz only - no Instagram calls (watchlist once a day)")
     args = parser.parse_args(argv)
     from pipeline.run_reel import salesforce
 
     sf = salesforce()
-    try:
-        from integrations.instagram import client_from_env
+    ig = None
+    if args.light:
+        log("light refresh: no Instagram calls (competitor pages are read once a day)")
+    else:
+        try:
+            from integrations.instagram import client_from_env
 
-        ig = client_from_env()
-    except Exception as exc:
-        log(f"Instagram unavailable ({exc}); skipping the watchlist")
-        ig = None
+            ig = client_from_env()
+        except Exception as exc:
+            log(f"Instagram unavailable ({exc}); skipping the watchlist")
     signals = collect(sf, ig, os.environ.get("YT_API_KEY"))
     talk = signals.get("conversation") or {}
     log(f"conversation: {len(talk.get('forum', []))} threads, {len(talk.get('news', []))} headlines, "

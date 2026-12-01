@@ -293,6 +293,15 @@ class RankThenPickTests(unittest.TestCase):
         out = assign([[clip, self.pics[0]], [self.pics[1]]], [2, 1], {0: [(8, self.pics[0])], 1: [(7, self.pics[1])]})
         self.assertEqual(out, [[clip, self.pics[0]], [self.pics[1]]])
 
+    def test_no_fit_scene_reuses_a_good_picture_not_shown_just_before(self):
+        from video.picture_ranker import assign
+
+        out = assign([[self.pics[0]], [self.pics[1]], [self.pics[2]]], [1, 1, 1],
+                     {0: [(8, self.pics[0])], 1: [(2, self.pics[1])], 2: [(7, self.pics[2])]})
+        self.assertNotEqual(out[1], [self.pics[1]])
+        self.assertIn(out[1][0], [self.pics[0], self.pics[2]])
+        self.assertNotEqual(out[1][0], out[0][-1])
+
 
 class WhyItWonTests(unittest.TestCase):
     def test_hook_types(self):

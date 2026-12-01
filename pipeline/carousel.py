@@ -18,7 +18,10 @@ import re
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+try:  # only slide making needs the image library; the posting job (publish.yml) does not install it
+    from PIL import Image, ImageDraw, ImageFilter, ImageOps
+except ImportError:  # pragma: no cover - exercised by a subprocess test
+    Image = ImageDraw = ImageFilter = ImageOps = None
 
 SLIDE_W, SLIDE_H = 1080, 1350  # 4:5, the tallest feed ratio Instagram allows
 MIN_FACT_SLIDES, MAX_FACT_SLIDES = 4, 6  # + cover + closing slide = 6-8 slides

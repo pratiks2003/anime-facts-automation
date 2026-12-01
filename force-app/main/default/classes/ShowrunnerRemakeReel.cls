@@ -81,7 +81,7 @@ public with sharing class ShowrunnerRemakeReel {
         c.Error_Message__c = null;
         if (directive.containsKey('format')) c.Format__c = (String) directive.get('format');
         if (directive.containsKey('topic')) c.Topic__c = ((String) directive.get('topic')).abbreviate(255);
-        if (directive.containsKey('show')) {
+        if (String.isNotBlank(q.show)) {  // only when the Editor switches show (the kept Planner show is already linked)
             List<Anime__c> anime = [SELECT Id FROM Anime__c WHERE Name = :q.show.trim() LIMIT 1];
             c.Anime__c = anime.isEmpty() ? null : anime[0].Id;
         }

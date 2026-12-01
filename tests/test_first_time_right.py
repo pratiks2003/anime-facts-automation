@@ -216,3 +216,23 @@ class CompetitorTests(unittest.TestCase):
         out = competitor_top_posts(pages)
         self.assertEqual([r["page"] for r in out], ["b", "a"])
         self.assertEqual(out[1]["hook"], "Nobody noticed this")
+
+
+class PostingJobTests(unittest.TestCase):
+    def test_carousel_posting_works_without_the_image_library(self):
+        """publish.yml installs no packages: posting an approved carousel must not need PIL (30 Nov failure)."""
+        import subprocess
+        import sys
+
+        code = ("import sys; sys.modules['PIL'] = None\n"
+                "from pipeline import carousel, run_reel\n"
+                "assert callable(carousel.publish) and callable(carousel.post)\n")
+        out = subprocess.run([sys.executable, "-c", code], cwd=str(Path(__file__).resolve().parent.parent),
+                             capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+
+    def test_backstory_role_is_understood(self):
+        from video.editing import normalize_edits
+
+        edits, unsupported = normalize_edits({"backstory": ["bw"]})
+        self.assertEqual((edits, unsupported), ({"fact": [{"fx": "bw"}]}, []))

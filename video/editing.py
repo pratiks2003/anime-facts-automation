@@ -22,7 +22,9 @@ ROLES = ("hook", "fact", "twist", "theory", "what_if", "rank", "outro", "all")
 # names the agents invent -> the role they mean
 ROLE_ALIASES = {"hook_visual": "hook", "hook_scene": "hook", "intro": "hook", "opening": "hook", "fact_scenes": "fact",
                 "facts": "fact", "character_reveal": "twist", "reveal": "twist", "ending": "outro", "cta": "outro",
-                "ranking": "rank", "whatif": "what_if"}
+                "ranking": "rank", "whatif": "what_if",
+                "backstory": "fact", "flashback": "fact", "story": "fact", "detail": "fact", "details": "fact",
+                "conclusion": "outro", "verdict": "twist", "answer": "twist"}
 EFFECT_ALIASES = {"versus_split": "versus", "vs": "versus", "split_screen": "versus", "freeze_frame": "freeze",
                   "black_and_white": "bw", "grayscale": "bw", "zoom": "zoom_punch", "punch": "zoom_punch",
                   "impact": "impact_text", "blur": "hide", "silhouette": "hide", "mystery": "hide"}

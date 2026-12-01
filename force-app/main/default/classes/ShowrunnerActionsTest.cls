@@ -138,6 +138,12 @@ private class ShowrunnerActionsTest {
         Assert.areEqual('Gear 5', d.get('topic'));
         Assert.isNotNull(d.get('hooks'));
         Assert.isFalse(d.containsKey('scoreboard_at_plan'));
+        // the Editor's usual reshoot names no show: must not crash (30 Nov NullPointerException)
+        ShowrunnerRemakeReel.Request noShow = new ShowrunnerRemakeReel.Request();
+        noShow.reelId = 'SR-1'; noShow.notes = 'scenes 3-5 must show Nico Robin'; noShow.mode = 'reshoot';
+        update new Anime_Content__c(Id = c.Id, Remakes__c = 0, Status__c = 'Rendered',
+            Showrunner_Directive__c = '{"notes":"brief","show":"One Piece","topic":"Robin"}');
+        Assert.isTrue(ShowrunnerRemakeReel.run(new List<ShowrunnerRemakeReel.Request>{ noShow })[0].outcome.startsWith('Remake 1'));
         q.mode = 'sideways';
         Assert.isTrue(ShowrunnerRemakeReel.run(new List<ShowrunnerRemakeReel.Request>{ q })[0].outcome.startsWith('Refused'));
     }

@@ -324,3 +324,14 @@ class WhyItWonTests(unittest.TestCase):
         for i, who in enumerate(["Nico Robin", "Nico Robin", "Zoro", "unknown character"]):
             mem.save(i * 99991, who, "One Piece")
         self.assertEqual(inventory(mem), {"One Piece": {"nico robin": 2, "zoro": 1}})
+
+
+class AgentAliasTests(unittest.TestCase):
+    def test_agents_can_teach_the_editor_new_names(self):
+        from video.editing import normalize_edits
+
+        edits, unsupported = normalize_edits({"emotional_beat": ["sad_grade"]},
+                                             {"roles": {"emotional_beat": "twist"}, "effects": {"sad_grade": "blue_tint"}})
+        self.assertEqual((edits, unsupported), ({"twist": [{"fx": "blue_tint"}]}, []))
+        edits, _ = normalize_edits({"x": ["y"]}, {"roles": {"x": "not_a_role"}, "effects": {"y": "teleport"}})
+        self.assertEqual(edits, {})  # bad targets are ignored, never invented

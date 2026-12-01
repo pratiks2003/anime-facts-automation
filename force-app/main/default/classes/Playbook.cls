@@ -28,6 +28,7 @@ public with sharing class Playbook {
         'hook_rules' => new List<String>{ '[]', 'Proven hook / editing rules backed by the scoreboard (max 8 short rules).' },
         'clip_accounts' => new List<String>{ '[]', 'Extra OFFICIAL Instagram accounts (studios / distributors / a show\'s own page) used as clip sources (max 10 handles). Never fan or edit pages.' },
         'comment_ai_daily_budget' => new List<String>{ '60', 'AI calls per day for comment replies (10-200). One call answers a whole batch of new comments on a Reel; Reels are never limited.' },
+        'edit_aliases' => new List<String>{ '{}', 'Names the agents use -> what the editor understands, e.g. {"roles":{"backstory":"fact"},"effects":{"versus_split":"versus"}}. Targets must be real roles / effects (get_editor_capabilities). Fixes "unknown role / effect" feature requests without code.' },
         'active_tests' => new List<String>{ '["hashtags","voice"]', 'The experiments running now (max 2): hashtags, voice, length, hook, share. Judge them on get_scoreboard tests; when one has a verdict, lock the winner in and start the next.' },
         'hashtag_share' => new List<String>{ '0.5', 'Share of posts that keep hashtags (0-1); the rest post without (a test: compare by_hashtags on the scoreboard).' },
         'trending_audio_share' => new List<String>{ '0.7', 'Share of Reels that get a licensed trending Instagram track (0-1); the rest keep library music so the scoreboard can compare.' }
@@ -144,6 +145,25 @@ public with sharing class Playbook {
         if (key == 'drop_hours') return range(value, 12, 168);
         if (key == 'trending_audio_share' || key == 'hashtag_share') return range(value, 0, 1);
         if (key == 'comment_ai_daily_budget') return range(value, 10, 200);
+        if (key == 'edit_aliases') {
+            if (!(value instanceof Map<String, Object>)) return 'edit_aliases must be {"roles":{...},"effects":{...}}.';
+            Map<String, Object> m = (Map<String, Object>) value;
+            Set<String> roles = new Set<String>{ 'hook', 'fact', 'twist', 'theory', 'what_if', 'rank', 'outro', 'all' };
+            Map<String, Object> caps = ShowrunnerEditorCapabilities.load();
+            Set<String> effects = caps.get('effects') instanceof Map<String, Object> ? ((Map<String, Object>) caps.get('effects')).keySet() : new Set<String>();
+            for (String part : m.keySet()) {
+                if (part != 'roles' && part != 'effects') return 'edit_aliases has only "roles" and "effects".';
+                if (!(m.get(part) instanceof Map<String, Object>)) return part + ' must be an object: alias -> target.';
+                Map<String, Object> aliases = (Map<String, Object>) m.get(part);
+                if (aliases.size() > 40) return 'at most 40 ' + part + ' aliases.';
+                for (String alias : aliases.keySet()) {
+                    String target = String.valueOf(aliases.get(alias));
+                    if (part == 'roles' && !roles.contains(target)) return alias + ': "' + target + '" is not a role (' + String.join(new List<String>(roles), ', ') + ').';
+                    if (part == 'effects' && !effects.isEmpty() && !effects.contains(target)) return alias + ': "' + target + '" is not an effect the editor has.';
+                }
+            }
+            return null;
+        }
         if (key == 'active_tests') {
             if (!(value instanceof List<Object>) || ((List<Object>) value).size() > 2) return 'active_tests is a JSON list of at most 2 tests.';
             Set<String> allowed = new Set<String>{ 'hashtags', 'voice', 'length', 'hook', 'share' };

@@ -183,7 +183,13 @@ subagent planner:
               STEP 1 - EVIDENCE (always, before deciding): get_scoreboard, get_playbook, get_trends, get_recent_reels (count 12),
               get_lessons (planning). get_playbook data.competitor_top_posts = this week's breakout posts on competitor pages
               (times_normal = engagement vs that page's usual): borrow the ANGLE and hook pattern of the best ones, never the
-              content. data.audience_demographics = who follows us. Read them like a scientist:
+              content. data.audience_demographics = who follows us. data.picture_inventory = good pictures we already know
+              per show / character (missing = not seen yet, not zero): a Reel about a character we can barely show (e.g.
+              Joy Boy) ends up with wrong faces - pick angles about characters and moments we can show well.
+              get_playbook active_tests = the experiments running now: plan so each test gets fair, balanced data
+              (hook: alternate question / shock / number hooks; length: alternate style target_seconds 30 vs 45;
+              voice: about 1 in 3 with {"voice_gender":"female"}; share: some plans with, some without a share reason).
+              Read them like a scientist:
               - performance index 1.00 = a normal Reel for THIS account. Winner >= 1.25, loser <= 0.75. n = sample size (1-2 is a hint).
               - "Too young" = under 12 h: never judge it, never call it a winner or loser.
               - metrics_freshness_hours / metrics_age_hours over ~8 h: numbers are stale - say so, lean on trends + older evidence,
@@ -407,9 +413,17 @@ subagent strategist:
                    index < 0.75 while their saves + shares are below Reels'); switch it back on later to re-test.
                  - clip_accounts: Reels with real anime clips beat still-picture Reels. When a show lacks clips, add its OFFICIAL
                    Instagram accounts (the show's own page, its studio, its official distributor) - never fan or edit pages.
-                 - hashtag_share (posts that keep hashtags, default 0.5): compare by_hashtags; once each side has n >= 6, move
-                   toward the winner but keep at least 0.1 on the other side. Voice: compare by_style voice_gender (male vs female)
-                   the same way and record a planning lesson with the winner.
+                 - EXPERIMENTS (you are the experiment manager): get_scoreboard tests lists each test with arms, n and a
+                   verdict. Keep at most 2 tests in active_tests (playbook). When a test says WINNER: lock it in (hashtags ->
+                   hashtag_share 1.0 or 0.0; voice / length -> style_defaults; hook / share -> hook_rules), record a planning
+                   lesson with the numbers, remove it from active_tests and start the next one from: hashtags, voice, length,
+                   hook, share. "no clear difference" after n >= 10 per arm: keep the cheaper / simpler option and move on.
+                   Never judge a test before its verdict says so. by_feature also shows which hooks, lengths and share
+                   reasons win across all Reels - turn clear patterns into hook_rules.
+                 - FIX WHAT YOU CAN YOURSELF: get_system_health open_improvement_requests. "unknown scene role X" or an unknown
+                   effect that means an EXISTING role / effect (e.g. "backstory" = fact, "versus_split" = versus) -> add it to
+                   edit_aliases (update_playbook; send the whole object). Real new abilities and code bugs: request_improvement
+                   with the evidence (the owner's developer builds them).
                  - style_defaults is applied to every Reel in code (under the Planner's per-Reel style).
                  - trending_audio_share: compare by_audio on the scoreboard (Instagram trending audio vs library music); move the
                    share toward the winner once each side has n >= 4, but keep at least 0.1 on the other side to keep learning.

@@ -86,9 +86,14 @@ def parse_json(value: Any) -> Any:
     return value
 
 
-def normalize_edits(edits: Any) -> Tuple[Dict[str, List[dict]], List[str]]:
-    """-> (role -> [{"fx", "text"?, "color"?}], unsupported requests as readable strings)."""
+def normalize_edits(edits: Any, aliases: Any = None) -> Tuple[Dict[str, List[dict]], List[str]]:
+    """-> (role -> [{"fx", "text"?, "color"?}], unsupported requests as readable strings).
+    aliases: the agents' own name mappings (playbook edit_aliases: {"roles": {...}, "effects": {...}})."""
     edits = parse_json(edits)
+    extra = aliases if isinstance(aliases, dict) else {}
+    role_aliases = {**ROLE_ALIASES, **{str(k).lower(): str(v) for k, v in (extra.get("roles") or {}).items() if str(v) in ROLES}}
+    effect_aliases = {**EFFECT_ALIASES, **{str(k).lower(): str(v) for k, v in (extra.get("effects") or {}).items()
+                                           if str(v) in EFFECTS}}
     out: Dict[str, List[dict]] = {}
     unsupported: List[str] = []
     if not isinstance(edits, dict):
@@ -97,7 +102,7 @@ def normalize_edits(edits: Any) -> Tuple[Dict[str, List[dict]], List[str]]:
         return out, unsupported
     for role, items in edits.items():
         role_key = str(role).strip().lower().replace(" ", "_").replace("-", "_")
-        role_key = ROLE_ALIASES.get(role_key, role_key)
+        role_key = role_aliases.get(role_key, role_key)
         number = SCENE_KEY.match(role_key)
         if number:
             role_key = f"#{int(number.group(1) or number.group(2))}"  # one exact scene (1-based)
@@ -110,7 +115,7 @@ def normalize_edits(edits: Any) -> Tuple[Dict[str, List[dict]], List[str]]:
         for item in items if isinstance(items, list) else [items]:
             fx = dict(item) if isinstance(item, dict) else {"fx": item}
             name = str(fx.get("fx") or fx.get("effect") or "").strip().lower().replace(" ", "_").replace("-", "_")
-            name = EFFECT_ALIASES.get(name, name)
+            name = effect_aliases.get(name, name)
             if name not in EFFECTS:
                 unsupported.append(f"{role_key}: '{fx.get('fx') or fx.get('effect') or item}'")
                 continue

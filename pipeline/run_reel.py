@@ -861,7 +861,7 @@ def generate(args, sf) -> int:
     if directive.get("edits"):
         from video.editing import apply_edits, normalize_edits
 
-        edits, unsupported = normalize_edits(directive["edits"])
+        edits, unsupported = normalize_edits(directive["edits"], playbook_value(sf, "edit_aliases"))
         editor_requests += unsupported
         log(f"Showrunner edits: {apply_edits(script, edits)} effect(s) placed; not supported yet: {unsupported or '-'}")
     if args.format == "Quiz":  # Guess Who: clues hide the character, the answer scene reveals it

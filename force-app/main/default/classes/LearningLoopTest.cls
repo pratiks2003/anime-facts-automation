@@ -71,6 +71,9 @@ private class LearningLoopTest {
         Assert.isTrue(Playbook.change('active_tests', '["hook","length"]', 'hooks next', 'Strategist').startsWith('Changed'));
         Assert.isTrue(Playbook.change('active_tests', '["hook","length","voice"]', 'x', 'Strategist').startsWith('Refused'));
         Assert.isTrue(Playbook.change('active_tests', '["dance"]', 'x', 'Strategist').startsWith('Refused'));
+        Assert.isTrue(Playbook.change('edit_aliases', '{"roles":{"backstory":"fact"},"effects":{"versus_split":"versus"}}', 'fix feature requests', 'Strategist').startsWith('Changed'));
+        Assert.isTrue(Playbook.change('edit_aliases', '{"roles":{"x":"nope"}}', 'x', 'Strategist').startsWith('Refused'));
+        Assert.isTrue(Playbook.change('edit_aliases', '{"effects":{"y":"teleport"}}', 'x', 'Strategist').startsWith('Refused'));
     }
 
     @IsTest

@@ -1,0 +1,139 @@
+name: Copilot fix
+run-name: "Copilot fix: ${{ inputs.title }}"
+
+# An agent's improvement request -> GitHub Copilot CLI (the owner's Copilot plan, COPILOT_GITHUB_TOKEN) changes the
+# Python code -> our own tests run -> a pull request waits for the owner's tap. Nothing merges by itself.
+# Copilot never sees the repo write token: checkout keeps no credentials and the push happens in a later step.
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "Short name of the problem"
+        required: true
+        type: string
+      details:
+        description: "What is wrong, the evidence, what to change"
+        required: true
+        type: string
+      activity_id:
+        description: "Salesforce Agent_Activity__c id (optional)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: copilot-fix
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Install
+        run: |
+          pip install -q -r requirements.txt
+          npm install -g @github/copilot@1.0.117
+          copilot --version
+
+      - name: Copilot makes the change
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          TITLE: ${{ inputs.title }}
+          DETAILS: ${{ inputs.details }}
+        run: |
+          cat > "$RUNNER_TEMP/prompt.txt" <<EOF
+          You are fixing the code of an autonomous anime Reels channel. Read CLAUDE.md and docs/PROJECT_CONTEXT.md first.
+
+          Request from the channel's agents:
+          Title: ${TITLE}
+          Details: ${DETAILS}
+
+          Rules:
+          - Change only Python code and tests (pipeline/, video/, research/, integrations/, content/, rag/, trends/,
+            tools/, tests/). Never touch .github/, force-app/ (Salesforce), secrets, requirements files or assets/.
+          - If the request needs a Salesforce/agent change or is unclear or risky, change NOTHING and explain why.
+          - Smallest correct change. Keep the existing style. Add or update a unit test for the behaviour you change.
+          - Run: python -m unittest discover -s tests -t . -q   and make sure everything passes.
+          - No new dependencies, no network calls to Instagram, Meta or YouTube.
+          - Finish by writing a short plain-English summary (what you changed and why, or why you changed nothing)
+            to the file .copilot-summary.md in the repository root.
+          EOF
+          set +e
+          copilot -p "$(cat "$RUNNER_TEMP/prompt.txt")" \
+            --allow-tool=write \
+            --allow-tool='shell(python:*)' --allow-tool='shell(git diff:*)' --allow-tool='shell(git status:*)' \
+            --allow-tool='shell(ls:*)' --allow-tool='shell(cat:*)' --allow-tool='shell(grep:*)' \
+            --allow-tool='shell(find:*)' --allow-tool='shell(head:*)' --allow-tool='shell(sed -n:*)' \
+            --no-ask-user 2>&1 | tee "$RUNNER_TEMP/copilot.log"
+          echo "copilot exit: ${PIPESTATUS[0]}"
+
+      - name: Keep only allowed changes
+        run: |
+          mv .copilot-summary.md "$RUNNER_TEMP/summary.md" 2>/dev/null || echo "(Copilot wrote no summary)" > "$RUNNER_TEMP/summary.md"
+          git checkout -- .github force-app assets requirements*.txt 2>/dev/null || true
+          git clean -fdq -- .github force-app assets 2>/dev/null || true
+          git status --short
+          git diff --stat
+
+      - name: Our own tests
+        id: tests
+        run: |
+          set +e
+          python -m rag.validate > "$RUNNER_TEMP/tests.txt" 2>&1 && \
+          python -m unittest discover -s tests -t . -q >> "$RUNNER_TEMP/tests.txt" 2>&1
+          code=$?
+          tail -20 "$RUNNER_TEMP/tests.txt"
+          echo "passed=$([ $code = 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Open a pull request (waits for the owner)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ inputs.title }}
+          ACTIVITY: ${{ inputs.activity_id }}
+          PASSED: ${{ steps.tests.outputs.passed }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No code change."; cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          branch="copilot-fix/${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b "$branch"
+          git add -A
+          git commit -q -m "Copilot fix: ${TITLE}"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
+          {
+            echo "**Agent request:** ${TITLE}"
+            [ -n "$ACTIVITY" ] && echo "Salesforce activity: ${ACTIVITY}"
+            echo
+            echo "**Our tests:** $([ "$PASSED" = true ] && echo 'all passed' || echo 'FAILED - do not merge')"
+            echo
+            echo "**Copilot's summary:**"
+            cat "$RUNNER_TEMP/summary.md"
+            echo
+            echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > "$RUNNER_TEMP/body.md"
+          draft=""; [ "$PASSED" = true ] || draft="--draft"
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+          # Needs the repo setting "Allow GitHub Actions to create and approve pull requests" (owner turns it on).
+          if ! gh pr create $draft --base main --head "$branch" --title "Copilot fix: ${TITLE}" --body-file "$RUNNER_TEMP/body.md"; then
+            link="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1"
+            echo "Could not open the pull request automatically. Open it here: $link"
+            printf '\n\nOpen the pull request: %s\n' "$link" >> "$GITHUB_STEP_SUMMARY"
+          fi

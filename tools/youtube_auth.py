@@ -4,7 +4,8 @@
 
 Opens Google sign-in in your browser (choose the account that owns the channel; on "Google hasn't verified this app"
 click Advanced -> Go to Senpai Secrets Uploader), then stores YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN as
-GitHub secrets with the gh CLI. No secret is ever printed. Only the youtube.upload permission is requested.
+GitHub secrets with the gh CLI. No secret is ever printed. Permissions requested: upload, read stats, analytics, comments
+(tick every box on Google's permission screen, or the unticked ones are left out).
 """
 
 from __future__ import annotations
@@ -22,7 +23,12 @@ import urllib.request
 import webbrowser
 
 REPO = "pratiks2003/anime-facts-automation"
-SCOPE = "https://www.googleapis.com/auth/youtube.upload"
+SCOPE = " ".join("https://www.googleapis.com/auth/" + s for s in (
+    "youtube.upload",          # post Shorts
+    "youtube.readonly",        # views, likes, comment counts
+    "yt-analytics.readonly",   # watch time, % watched
+    "youtube.force-ssl",       # read + reply to comments
+))
 
 
 def main(path: str) -> int:

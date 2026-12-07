@@ -6,7 +6,7 @@ team, Nov 2026). Quota: videos.insert costs 1 unit per upload from a separate bu
 Stats read-back (video_stats): videos.list part=statistics, 1 unit per call (https://developers.google.com/youtube/v3/docs/videos/list);
 ids are sent in batches of 50 (the docs give no id cap; 50 = the API's usual page size). Google's docs say to use
 an API key for requests that only read public data (https://developers.google.com/youtube/v3/guides/authentication), so it
-uses YT_API_KEY when set. Without it, it tries the existing OAuth token; that token only has the youtube.upload scope, and the
+uses YT_API_KEY when set. Without it, it tries the existing OAuth token; that token only has the upload scope only until 7 Dec (now also youtube.readonly), and the
 docs don't say that scope can read stats - if it gets HTTP 403, add the YT_API_KEY secret.
 """
 

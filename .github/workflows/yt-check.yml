@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Token scopes + one stats read
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -36,4 +37,21 @@ jobs:
               print("Stats read OK:", [i.get("statistics") for i in data.get("items", [])])
           except urllib.error.HTTPError as e:
               print("Stats read FAILED: HTTP", e.code, e.read().decode()[:400])
+          PY
+      - name: Mission progress reads (YouTube only, nothing written)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          from datetime import date
+          from integrations.youtube import access_token
+          from pipeline.mission import youtube_progress
+          out = youtube_progress(access_token(), date.today())
+          print("parts:", sorted(k for k in out if k != "errors"))
+          print("errors:", out.get("errors"))
+          print("channel:", out.get("channel"))
+          print("90 days:", out.get("last_90_days"))
+          print("videos:", len(out.get("videos_30d") or {}), "daily rows:", len(out.get("daily") or []))
           PY

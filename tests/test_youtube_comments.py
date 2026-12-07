@@ -2,7 +2,10 @@ import io
 import json
 import os
 import unittest
+import urllib.error
 import urllib.parse
+import xml.etree.ElementTree as ET
+from pathlib import Path
 
 from integrations import youtube
 from pipeline import comments
@@ -43,6 +46,15 @@ class Opener:
         else:
             body = {"items": []}
         return FakeResp(json.dumps(body).encode())
+
+
+class FailingReplyOpener(Opener):
+    def __call__(self, req, timeout=30):
+        if "/comments?" in req.full_url and req.get_method() == "POST":
+            body = json.dumps({"error": {"code": 403, "message": "Comments are disabled.",
+                                         "errors": [{"reason": "commentsDisabled"}]}}).encode()
+            raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, io.BytesIO(body))
+        return super().__call__(req, timeout)
 
 
 class FakeSF:
@@ -102,6 +114,24 @@ class YouTubeCommentsTest(unittest.TestCase):
                                                "Posted_At__c": sf.upserts[0][1]["Posted_At__c"]}))
         q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse([u for u in op.urls if "commentThreads" in u][0]).query))
         self.assertEqual((q["part"], q["videoId"], q["textFormat"]), ("snippet,replies", "vid1", "plainText"))
+
+    def test_failed_reply_records_youtube_api_reason(self):
+        op = FailingReplyOpener([thread("t1", "Who wins?", "fan1")])
+        sf = FakeSF()
+        stats = comments.run_youtube(sf, opener=op, sleep=lambda s: None)
+        self.assertEqual(stats["failed"], 1)
+        self.assertEqual(sf.upserts[0][1]["Status__c"], "Failed")
+        self.assertIn("HTTP 403", sf.upserts[0][1]["Error_Message__c"])
+        self.assertIn("commentsDisabled", sf.upserts[0][1]["Error_Message__c"])
+        self.assertIn("Comments are disabled.", sf.upserts[0][1]["Error_Message__c"])
+
+    def test_youtube_prompt_requires_comment_specific_replies(self):
+        path = (Path(__file__).resolve().parents[1] / "force-app/main/default/genAiPromptTemplates/"
+                "Insta_Community_Manager.genAiPromptTemplate-meta.xml")
+        root = ET.parse(path).getroot()
+        content = root.find(".//{http://soap.sforce.com/2006/04/metadata}content").text
+        self.assertIn("YOUTUBE RELEVANCE", content)
+        self.assertIn("do not guess what they mean or force an anime joke", content)
 
     def test_no_token_no_calls(self):
         for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):

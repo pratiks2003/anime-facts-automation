@@ -94,7 +94,8 @@ def youtube_progress(token: str, today: date, opener=urllib.request.urlopen) -> 
 
     def by_type(days: int):
         rows = report(token, TOTAL_METRICS, today - timedelta(days=days), today, opener, dimensions="creatorContentType")
-        return {str(r.pop("creatorContentType")): {k: _num(v) for k, v in r.items()} for r in rows}
+        # the API returns camelCase values ("shorts", "videoOnDemand", "creatorContentTypeUnspecified"): store lower case
+        return {str(r.pop("creatorContentType")).lower(): {k: _num(v) for k, v in r.items()} for r in rows}
 
     def daily():
         rows = report(token, "views,engagedViews,subscribersGained,subscribersLost,estimatedMinutesWatched",
@@ -152,7 +153,7 @@ def build(previous: Optional[dict], youtube: dict, instagram: dict, ig_daily: Li
     for vid, row in (youtube.get("videos_30d") or {}).items():
         if vid in reel_ids:
             row["reel"] = reel_ids[vid]
-    shorts90 = ((youtube.get("last_90_days") or {}).get("SHORTS") or {})
+    shorts90 = ((youtube.get("last_90_days") or {}).get("shorts") or {})
     point = {"day": now.date().isoformat(),
              "yt_subscribers": (youtube.get("channel") or {}).get("subscriberCount"),
              "yt_shorts_views_90d": shorts90.get("views"), "yt_shorts_engaged_views_90d": shorts90.get("engagedViews"),

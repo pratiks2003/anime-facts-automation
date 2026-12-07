@@ -65,7 +65,7 @@ class MissionTest(unittest.TestCase):
             (lambda u: "channels" in u, {"items": [{"statistics": {"subscriberCount": "42", "viewCount": "9000", "videoCount": "22"}}]}),
             (lambda u: q(u).get("dimensions") == "creatorContentType", {
                 "columnHeaders": [{"name": "creatorContentType"}, {"name": "views"}, {"name": "engagedViews"}],
-                "rows": [["SHORTS", 8000, 6000.0], ["VIDEO_ON_DEMAND", 10, 9]]}),
+                "rows": [["shorts", 8000, 6000.0], ["videoOnDemand", 10, 9]]}),
             (lambda u: q(u).get("dimensions") == "day", {
                 "columnHeaders": [{"name": "day"}, {"name": "views"}], "rows": [["2026-12-05", 600]]}),
             (lambda u: q(u).get("dimensions") == "video", {
@@ -74,7 +74,8 @@ class MissionTest(unittest.TestCase):
         ]
         out = mission.youtube_progress("t", date(2026, 12, 7), opener_for(responses, seen))
         self.assertEqual(out["channel"]["subscriberCount"], 42)
-        self.assertEqual(out["last_90_days"]["SHORTS"], {"views": 8000, "engagedViews": 6000})
+        self.assertEqual(out["last_90_days"]["shorts"], {"views": 8000, "engagedViews": 6000})
+        self.assertIn("videoondemand", out["last_90_days"])
         self.assertEqual(out["videos_30d"]["xKLoqdQnnOc"]["averageViewPercentage"], 71.46)
         video_q = [q(u) for u in seen if q(u).get("dimensions") == "video"][0]
         self.assertEqual((video_q["sort"], video_q["maxResults"], video_q["ids"]), ("-views", "50", "channel==MINE"))

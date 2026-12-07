@@ -36,7 +36,7 @@ private class ShowrunnerMissionProgressTest {
     static void summaryForTheWebsite() {
         String stored = JSON.serialize(new Map<String, Object>{ 'updated_at' => '2026-12-07T10:00:00Z',
             'youtube' => new Map<String, Object>{ 'channel' => new Map<String, Object>{ 'subscriberCount' => 50, 'videoCount' => 22 },
-                'last_90_days' => new Map<String, Object>{ 'SHORTS' => new Map<String, Object>{ 'views' => 300000, 'engagedViews' => 200000 } } },
+                'last_90_days' => new Map<String, Object>{ 'shorts' => new Map<String, Object>{ 'views' => 300000, 'engagedViews' => 200000 } } },
             'instagram' => new Map<String, Object>{ 'followers_count' => 321 } });
         Map<String, Object> s = ShowrunnerMissionProgress.summary(stored, new Map<String, String>{ 'Morning' => '09:00' });
         List<Object> ms = (List<Object>) s.get('milestones');

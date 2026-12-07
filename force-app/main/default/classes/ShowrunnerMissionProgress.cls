@@ -53,7 +53,7 @@ public with sharing class ShowrunnerMissionProgress {
         Map<String, Object> yt = m.get('youtube') instanceof Map<String, Object> ? (Map<String, Object>) m.get('youtube') : new Map<String, Object>();
         Map<String, Object> channel = yt.get('channel') instanceof Map<String, Object> ? (Map<String, Object>) yt.get('channel') : new Map<String, Object>();
         Map<String, Object> d90 = yt.get('last_90_days') instanceof Map<String, Object> ? (Map<String, Object>) yt.get('last_90_days') : new Map<String, Object>();
-        Map<String, Object> shorts = d90.get('SHORTS') instanceof Map<String, Object> ? (Map<String, Object>) d90.get('SHORTS') : new Map<String, Object>();
+        Map<String, Object> shorts = d90.get('shorts') instanceof Map<String, Object> ? (Map<String, Object>) d90.get('shorts') : new Map<String, Object>();
         Map<String, Object> ig = m.get('instagram') instanceof Map<String, Object> ? (Map<String, Object>) m.get('instagram') : new Map<String, Object>();
         Decimal subs = num(channel.get('subscriberCount'));
         Decimal views90 = num(shorts.get('views'));

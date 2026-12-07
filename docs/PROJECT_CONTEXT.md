@@ -396,7 +396,11 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   `searchQuery`, outputs `webSearchSummary` + `citationSources`; definition copied from Salesforce's forcedotcom/sf-skills
   sales agent). Default provider You.com; no siteFilter. Web text is not a verified fact: scripts still use verified facts.
   It is not exposed in REST `/actions/standard`; publish validation is the only check. Agent v35 (v34 = same action, no
-  instruction lines). The model is GPT-4.1 (org default, retires March 2027; upgrade = owner's call).
+  instruction lines).
+- **Model** (owner, 8 Dec): agent-level `model_config: model: "model://sfdc_ai__DefaultAzureOpenAIGPT56Terra"` (GPT-5.6 Terra,
+  Standard tier like GPT-4.1, which retires March 2027). Names: developer.salesforce.com/docs/einstein/genai/guide/supported-models.html.
+  The validator accepts ANY name and the trace never shows the model; proof = a fake name makes preview fail ("ACTION_FAILED").
+  Prompt templates still pick their own model (sfdc_ai__DefaultGPT41). Agent v37.
 - **Copilot fix** may now change force-app/ (Salesforce). Those pull requests never merge themselves: they wait for the owner,
   who reviews and deploys. Python-only fixes still auto-merge when safe.
 

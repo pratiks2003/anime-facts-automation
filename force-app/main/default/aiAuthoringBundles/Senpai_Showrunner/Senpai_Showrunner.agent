@@ -10,6 +10,9 @@ config:
     agent_label: "Senpai Showrunner"
     description: "Master agent of the Senpai Secrets channel: routes events and questions to the Planner, Strategist, Editor, Ops and Insights subagents, which diagnose problems and fix them with single-purpose actions."
 
+model_config:
+    model: "model://sfdc_ai__DefaultAzureOpenAIGPT56Terra"
+
 knowledge:
     rag_feature_config_id: "1JDgK000009eCJpWAM"
 

@@ -1,0 +1,250 @@
+<template>
+    <div class="hq">
+        <div class="glow g1"></div><div class="glow g2"></div>
+
+        <header class="top">
+            <div class="brand">
+                <div class="logo">先</div>
+                <div>
+                    <div class="title">Senpai <span class="grad">HQ</span></div>
+                    <div class="sub">{updated}</div>
+                </div>
+            </div>
+            <span class={statusCls}><span class="pulse"></span>{statusText}</span>
+        </header>
+
+        <nav class="nav">
+            <template for:each={sections} for:item="s">
+                <button key={s.id} class="chip" data-id={s.id} onclick={jump}>{s.label}</button>
+            </template>
+        </nav>
+
+        <template lwc:if={error}><div class="alert hot"><b>Could not load</b><span>{error}</span></div></template>
+        <template lwc:if={loading}><div class="loading"><span></span><span></span><span></span></div></template>
+
+        <template lwc:if={ready}>
+            <template lwc:if={hasAlerts}>
+                <div class="alerts">
+                    <template for:each={alerts} for:item="a">
+                        <div key={a.key} class={a.level}><b>{a.title}</b><span>{a.text}</span></div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- NOW -->
+            <section data-sec="now">
+                <div class="hero card">
+                    <div class="eyebrow">Next post</div>
+                    <div class="big">{nextLine}</div>
+                    <div class="muted">{nextIn}</div>
+                    <div class="slots">
+                        <template for:each={slots} for:item="s">
+                            <div key={s.key} class={s.cls}><i></i><b>{s.time}</b><span>{s.name}</span></div>
+                        </template>
+                    </div>
+                </div>
+                <div class="grid4">
+                    <template for:each={nowStats} for:item="k">
+                        <div key={k.key} class="stat card"><div class="num">{k.value}</div><div class="lbl">{k.label}</div>
+                            <template lwc:if={k.hint}><div class="hint">{k.hint}</div></template></div>
+                    </template>
+                </div>
+            </section>
+
+            <!-- MISSION -->
+            <section data-sec="mission">
+                <h2>Mission <small>a channel people love · monetization on the way</small></h2>
+                <div class="card">
+                    <template lwc:if={hasMission}>
+                        <template for:each={milestones} for:item="m">
+                            <div key={m.key} class="mile">
+                                <div class="row"><span>{m.label}</span><b>{m.pct}%</b></div>
+                                <div class="track"><span style={m.style}></span></div>
+                                <div class="hint">{m.text}</div>
+                            </div>
+                        </template>
+                        <div class="grid4 inner">
+                            <template for:each={audience} for:item="a">
+                                <div key={a.key} class="mini"><div class="num sm">{a.value}</div><div class="lbl">{a.label}</div></div>
+                            </template>
+                        </div>
+                    </template>
+                    <template lwc:else><div class="empty">Waiting for the first YouTube + Instagram read. It arrives with the next metrics run.</div></template>
+                </div>
+                <template lwc:if={hasWeek}>
+                    <div class="card">
+                        <div class="eyebrow">Instagram · last 7 days vs the 7 before</div>
+                        <template for:each={week} for:item="w">
+                            <div key={w.key} class="row line"><span class="cap">{w.label}</span><span class="muted">{w.text}</span><b class={w.cls}>{w.change}</b></div>
+                        </template>
+                    </div>
+                </template>
+            </section>
+
+            <!-- AGENTS -->
+            <section data-sec="brain">
+                <h2>What the agents think <small>in their own words</small></h2>
+                <template lwc:if={review}>
+                    <div class="card strat">
+                        <div class="row"><span class="who"><i style="background:#a78bfa"></i>Strategist · daily review</span><span class="muted">{reviewWhen}</span></div>
+                        <div class={reviewCls}>{review.text}</div>
+                        <button class="link" onclick={toggleReview}>{reviewLabel}</button>
+                    </div>
+                </template>
+                <div class="card">
+                    <div class="eyebrow">Journal</div>
+                    <template lwc:if={hasJournal}>
+                        <template for:each={journal} for:item="j">
+                            <div key={j.key} class="jrow">
+                                <div class="row"><span class="who"><i style={j.dot}></i>{j.agent}<em>{j.kind}</em></span><span class="muted">{j.when}</span></div>
+                                <div class="jtext"><template lwc:if={j.reel}><b class="reel">{j.reel}</b> </template>{j.entry}</div>
+                            </div>
+                        </template>
+                    </template>
+                    <template lwc:else><div class="empty">No entries yet. The agents start writing with their next plans and reviews.</div></template>
+                </div>
+                <template lwc:if={hasCheckins}>
+                    <div class="card">
+                        <div class="eyebrow">Check-ins they booked</div>
+                        <template for:each={checkins} for:item="c">
+                            <div key={c.key} class="jrow">
+                                <div class="row"><span class="who"><i style={c.dot}></i>{c.agent}</span><span class="muted">{c.when} · in {c.inText}</span></div>
+                                <div class="jtext clamp">{c.reason}</div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:if={hasRequests}>
+                    <div class="card">
+                        <div class="eyebrow">They asked for (open)</div>
+                        <template for:each={requests} for:item="r">
+                            <div key={r.key} class="jrow">
+                                <div class="row"><b class="rtitle">{r.title}</b><span class="muted">{r.when}</span></div>
+                                <div class="hint">{r.type} · {r.agent}</div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </section>
+
+            <!-- POSTS -->
+            <section data-sec="posts">
+                <h2>Latest posts <small>Instagram + YouTube</small></h2>
+                <template lwc:if={hasPosts}>
+                    <div class="scroller">
+                        <template for:each={posts} for:item="p">
+                            <div key={p.key} class="post">
+                                <a href={p.link} target="_blank" class="cover">
+                                    <img src={p.cover} alt={p.topic} loading="lazy"/>
+                                    <span class={p.vCls}>{p.verdict}</span>
+                                    <span class="when">{p.when}</span>
+                                </a>
+                                <div class="pbody">
+                                    <div class="show">{p.show}</div>
+                                    <div class="topic">{p.topic}</div>
+                                    <div class="nums">
+                                        <span><em>IG</em>{p.igViews}</span>
+                                        <span><em>YT</em>{p.ytViews}</span>
+                                        <span><em>idx</em>{p.index}</span>
+                                    </div>
+                                    <template lwc:if={p.ytPct}><div class="hint">YouTube watched {p.ytPct} · idx {p.ytIndex}</div></template>
+                                    <template lwc:if={p.ytLink}><a class="link" href={p.ytLink} target="_blank">Open on YouTube</a></template>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:else><div class="card empty">No posts yet.</div></template>
+            </section>
+
+            <!-- WHAT WORKS -->
+            <section data-sec="works">
+                <h2>What works <small>index 1.0 = our normal</small></h2>
+                <div class="tabs">
+                    <template for:each={worksTabs} for:item="t"><button key={t.id} class={t.cls} data-id={t.id} onclick={pickWorks}>{t.label}</button></template>
+                </div>
+                <div class="card">
+                    <template lwc:if={hasWorks}>
+                        <div class="legend"><span><i class="ig"></i>Instagram</span><span><i class="yt"></i>YouTube</span></div>
+                        <template for:each={worksRows} for:item="w">
+                            <div key={w.key} class="wrow">
+                                <div class="row"><span class="name"><span class="cap">{w.name}</span> <em>n={w.n}</em>
+                                    <template lwc:if={w.status}><span class="tag">{w.status}</span></template></span>
+                                    <span><b>{w.ig}</b><template lwc:if={w.yt}> · <b class="ytc">{w.yt}</b></template></span></div>
+                                <div class="track thin"><span class="ig" style={w.igStyle}></span></div>
+                                <template lwc:if={w.yt}><div class="track thin"><span class="yt" style={w.ytStyle}></span></div></template>
+                            </div>
+                        </template>
+                    </template>
+                    <template lwc:else><div class="empty">Not enough scored posts yet.</div></template>
+                </div>
+            </section>
+
+            <!-- TRENDS -->
+            <section data-sec="trends">
+                <h2>Trending in anime <small>{trendsWhen}</small></h2>
+                <div class="card">
+                    <template lwc:if={hasTrends}>
+                        <template for:each={trends} for:item="t">
+                            <div key={t.key} class="trow">
+                                <div class="row"><span class="ttopic">{t.topic}</span><b class="heat">{t.heat}</b></div>
+                                <div class="track thin"><span class="hot" style={t.style}></span></div>
+                                <div class="hint cap">{t.anime} · {t.kind}<template lwc:if={t.link}> · <a class="link" href={t.link} target="_blank">source</a></template></div>
+                            </div>
+                        </template>
+                    </template>
+                    <template lwc:else><div class="empty">No trend brief yet today.</div></template>
+                </div>
+            </section>
+
+            <!-- STRATEGY -->
+            <section data-sec="strategy">
+                <h2>Strategy <small>set by the agents</small></h2>
+                <template lwc:if={hasChanges}>
+                    <div class="card">
+                        <div class="eyebrow">Recent changes · baseline → result</div>
+                        <template for:each={changes} for:item="c">
+                            <div key={c.key} class="jrow">
+                                <div class="row"><b class="cap">{c.setting}</b><span class={c.sCls}>{c.status}</span></div>
+                                <div class="hint">{c.from} → {c.to} · {c.when} <template lwc:if={c.result}>· index {c.result}</template></div>
+                                <div class="jtext clamp">{c.why}</div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <div class="card">
+                    <div class="eyebrow">Playbook now</div>
+                    <template for:each={playbook} for:item="p">
+                        <div key={p.key} class="pb"><span class="cap">{p.label}</span><b>{p.value}</b></div>
+                    </template>
+                </div>
+            </section>
+
+            <!-- HEALTH -->
+            <section data-sec="health">
+                <h2>Health</h2>
+                <div class="grid4">
+                    <template for:each={healthTiles} for:item="t">
+                        <div key={t.key} class={t.cls}><div class="num sm">{t.value}</div><div class="lbl">{t.label}</div></div>
+                    </template>
+                </div>
+            </section>
+
+            <!-- ACTIVITY -->
+            <section data-sec="feed">
+                <h2>Activity <small>tap to expand</small></h2>
+                <div class="card">
+                    <template for:each={feed} for:item="a">
+                        <div key={a.key} class={a.rowCls} data-key={a.key} onclick={toggleFeed}>
+                            <div class="row"><span class="who"><i style={a.dot}></i>{a.agent}<em>{a.action}</em></span><span class="muted">{a.when}</span></div>
+                            <template lwc:if={a.reel}><div class="hint">{a.reel}</div></template>
+                            <template lwc:if={a.text}><div class={a.cls}>{a.text}</div></template>
+                        </div>
+                    </template>
+                </div>
+            </section>
+
+            <footer>Read-only · refreshes every minute · @senpai.secrets.official</footer>
+        </template>
+    </div>
+</template>

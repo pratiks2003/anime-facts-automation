@@ -1029,7 +1029,7 @@ public without sharing class PublicAdminMirrorController {
 
     /** Removes emails, credentials, tokens and user / org ids from free text, then truncates. */
     @TestVisible
-    private static String scrub(String value, Integer max) {
+    public static String scrub(String value, Integer max) {
         if (value == null) return null;
         String s = value.length() > max * 2 ? value.left(max * 2) : value;
         s = s.replaceAll('[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+', '[hidden]')

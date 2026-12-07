@@ -47,7 +47,9 @@ Older v1 architecture notes: `docs/ARCHITECTURE.md` (partly outdated - slots, wr
 
 - **Org:** Developer Edition, My Domain `orgfarm-ddb627c69d-dev-ed.develop.my.salesforce.com` (CLI alias `InstaAgent`).
 - **Admin website (LWR, login):** `https://orgfarm-ddb627c69d-dev-ed.develop.my.site.com/admin/` → `adminShell`.
-- **Public website (LWR):** `https://orgfarm-ddb627c69d-dev-ed.develop.my.site.com/senpai/` → `instaPublicSite` (privacy section `#privacy`).
+- **Owner HQ (public, no login, read-only, since 8 Dec):** `https://orgfarm-ddb627c69d-dev-ed.develop.my.site.com/senpai/` → `senpaiHq`
+  (one call: `HqController.dashboard`, guest-safe, reuses PublicAdminMirrorController + journal, check-ins, activity, YouTube per Short).
+  The old fan page (`instaPublicSite`) is no longer on the site. Privacy / terms for Google + Meta live on GitHub Pages.
 - **Salesforce mobile:** "Mission Control" tab (FlexiPage `Mission_Control`, hosts `adminShell`).
 - **Users:**
   - owner admin user;

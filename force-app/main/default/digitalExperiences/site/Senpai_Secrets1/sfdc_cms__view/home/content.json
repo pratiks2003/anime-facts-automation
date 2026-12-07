@@ -25,7 +25,7 @@
                   "children": [
                     {
                       "attributes": {},
-                      "definition": "c:instaPublicSite",
+                      "definition": "c:senpaiHq",
                       "id": "8a2f6c1e-4b3d-4e5f-9a1b-2c3d4e5f6a7b",
                       "type": "component"
                     }
@@ -51,8 +51,8 @@
             {
               "attributes": {
                 "customHeadTags": "",
-                "description": "Verified anime facts, this week's must-watch episodes, and the Reels from @senpai.secrets.official.",
-                "pageTitle": "Senpai Secrets - daily anime secrets",
+                "description": "Senpai Secrets HQ: what the channel's agents are doing and how it is growing.",
+                "pageTitle": "Senpai HQ",
                 "recordId": "{!recordId}"
               },
               "definition": "community_builder:seoAssistant",

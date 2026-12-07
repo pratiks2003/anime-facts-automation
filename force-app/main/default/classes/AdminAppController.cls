@@ -108,7 +108,7 @@ public with sharing class AdminAppController {
             FROM Anime_Content__c WHERE Dry_Run__c = false AND Slot__c IN :LIVE_SLOTS AND Status__c = 'Published'
             ORDER BY Scheduled_For__c DESC NULLS LAST, CreatedDate DESC LIMIT 1];  // else the latest posted Reel
     }
-    private static final Set<String> LIVE_SLOTS = new Set<String>{ 'Morning', 'Midday', 'Evening', 'Night', 'Carousel' };
+    private static final Set<String> LIVE_SLOTS = new Set<String>{ 'Morning', 'Midday', 'Evening', 'Night', 'Extra', 'Carousel' };
 
     /** Chips for the reel switcher: newest first. */
     @AuraEnabled
@@ -192,6 +192,12 @@ public with sharing class AdminAppController {
         Map<String, Object> out = new Map<String, Object>();
         Datetime now = Datetime.now();
         try { out.put('scoreboard', Scoreboard.insights(now, null)); } catch (Exception e) { out.put('scoreboard', new Map<String, Object>()); }
+        try {
+            List<Agent_Playbook__c> mp = [SELECT Value__c FROM Agent_Playbook__c WHERE Key__c = 'mission_progress' LIMIT 1];
+            out.put('mission', ShowrunnerMissionProgress.summary(mp.isEmpty() ? null : mp[0].Value__c, ReelSlotPlanner.postingSlots(InstaAgentConfig.get())));
+        } catch (Exception e) {
+            out.put('mission', new Map<String, Object>{ 'hasData' => false });
+        }
         try {
             Map<String, Object> values = Playbook.getAll();
             Map<String, String> what = Playbook.explanations();

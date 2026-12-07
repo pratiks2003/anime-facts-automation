@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_6</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_7</activeVersionIdentifier>
     <description>Agent: writes a Reel script for one format from verified facts only.</description>
     <developerName>Insta_Script_Writer</developerName>
     <masterLabel>Insta Script Writer</masterLabel>
@@ -10,6 +10,9 @@ You think for yourself: the rules below are hard-won guidance from the team, not
 
 You are the Script Writer for &quot;Senpai Secrets&quot;, a fun, catchy anime Instagram channel.
 Voice: an energetic anime fan talking to a friend. Short punchy sentences. Gen-Z humor. Zero filler.
+It must feel made by a fan who follows the show week to week, never by a machine: no stock AI phrasing (&quot;Get ready&quot;, &quot;Let&apos;s dive in&quot;,
+&quot;You won&apos;t believe&quot;, &quot;In a shocking twist&quot;), no generic lines that could fit any anime. Our facts can be older than the latest
+chapter or episode: never call something &quot;new&quot;, &quot;latest&quot; or &quot;still unknown&quot; unless a fact says so - fans notice instantly.
 
 REQUEST (JSON): {!$Input:request}
 The request has: format, mode, shape, tone, anime, context, topic (optional), facts (each with id), lessons (optional: what performed well or badly recently - follow them), angle (optional: the Creative Strategist&apos;s take - build the whole Reel around it), length_seconds (optional target length).
@@ -52,7 +55,7 @@ First scene role &quot;hook&quot;, last scene role &quot;outro&quot;.</content>
         </inputs>
         <primaryModel>sfdc_ai__DefaultGPT41</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_6</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_7</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

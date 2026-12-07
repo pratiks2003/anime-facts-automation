@@ -43,10 +43,7 @@ public with sharing class ShowrunnerSubmitPlan {
         }
         // the evidence, from code (agents can misread it): the show's real record and the best alternative
         Map<String, Object> record = showRecord(q.show);
-        if (record != null && String.valueOf(record.get('status')).startsWith('DROPPED')) {
-            r.outcome = 'Refused: ' + q.show + ' is ' + record.get('status') + '. Pick another show. Best on this account: ' + best();
-            return new List<Result>{ r };
-        }
+        // no refusal on DROPPED: the label is evidence for the agent, the call is the agent's (owner, 7 Dec)
         Set<String> formats = new Set<String>();
         for (Schema.PicklistEntry e : Anime_Content__c.Format__c.getDescribe().getPicklistValues()) {
             formats.add(e.getValue());
@@ -78,7 +75,7 @@ public with sharing class ShowrunnerSubmitPlan {
         ShowrunnerSupport.log('Planner', 'Submit Plan', q.reelId, JSON.serialize(plan), false, 'info');
         r.outcome = 'Planned and rendering: ' + q.show + ' / ' + q.format + ' / ' + q.topic + '. Scoreboard fact check: '
             + (record == null ? q.show + ' has no scored Reels yet (this is an exploration slot)'
-               : q.show + ' avg index ' + record.get('avg_index') + ' over ' + record.get('n') + ' Reels, last verdicts (newest first) '
+               : q.show + ' avg index ' + record.get('avg_index') + ' over ' + record.get('n') + ' Reels, status ' + record.get('status') + ', last verdicts (newest first) '
                  + record.get('last_verdicts')) + '. Best shows on this account: ' + best() + '.';
         return new List<Result>{ r };
     }

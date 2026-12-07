@@ -262,6 +262,6 @@ private class ShowrunnerActionsTest {
         ShowrunnerSubmitPlan.Request q = new ShowrunnerSubmitPlan.Request();
         q.reelId = 'SR-5'; q.show = 'Loser Show'; q.topic = 't'; q.format = 'Fact'; q.brief = 'b';
         String outcome = ShowrunnerSubmitPlan.run(new List<ShowrunnerSubmitPlan.Request>{ q })[0].outcome;
-        Assert.isTrue(outcome.startsWith('Refused') && outcome.contains('DROPPED'), outcome);
+        Assert.isTrue(outcome.startsWith('Planned') && outcome.contains('DROPPED'), 'a dropped show is evidence, not a block: ' + outcome);
     }
 }

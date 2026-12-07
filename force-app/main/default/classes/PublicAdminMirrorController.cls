@@ -303,7 +303,7 @@ public without sharing class PublicAdminMirrorController {
             FROM Anime_Content__c WHERE Dry_Run__c = false AND Slot__c IN :LIVE_SLOTS AND Status__c = 'Published'
             ORDER BY Scheduled_For__c DESC NULLS LAST, CreatedDate DESC LIMIT 1];  // else the latest posted Reel
     }
-    private static final Set<String> LIVE_SLOTS = new Set<String>{ 'Morning', 'Midday', 'Evening', 'Night', 'Carousel' };
+    private static final Set<String> LIVE_SLOTS = new Set<String>{ 'Morning', 'Midday', 'Evening', 'Night', 'Extra', 'Carousel' };
 
     /** 0 Plan, 1 Write, 2 Edit, 3 Quality check, 4 Decide, 5 Post, 6 Live on IG (same rules as AdminAppController.step). */
     @TestVisible
@@ -370,6 +370,12 @@ public without sharing class PublicAdminMirrorController {
         Datetime now = Datetime.now();
         Map<String, Agent_Playbook__c> pb = playbookRows();
         try { out.put('scoreboard', insights(now, pb)); } catch (Exception e) { out.put('scoreboard', new Map<String, Object>()); }
+        try {
+            List<Agent_Playbook__c> mp = [SELECT Value__c FROM Agent_Playbook__c WHERE Key__c = 'mission_progress' LIMIT 1];
+            out.put('mission', ShowrunnerMissionProgress.summary(mp.isEmpty() ? null : mp[0].Value__c, postingSlots(InstaAgentConfig.get())));
+        } catch (Exception e) {
+            out.put('mission', new Map<String, Object>{ 'hasData' => false });
+        }
         try {
             List<Map<String, Object>> rows = new List<Map<String, Object>>();
             for (String k : Playbook.SPEC.keySet()) {

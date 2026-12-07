@@ -69,8 +69,8 @@ private class LearningLoopTest {
         Assert.isTrue(body.contains('WINNER question'), body);
         Assert.isFalse(body.contains('"test":"voice"'), 'one arm only is not a test');
         Assert.isTrue(Playbook.change('active_tests', '["hook","length"]', 'hooks next', 'Strategist').startsWith('Changed'));
-        Assert.isTrue(Playbook.change('active_tests', '["hook","length","voice"]', 'x', 'Strategist').startsWith('Refused'));
-        Assert.isTrue(Playbook.change('active_tests', '["dance"]', 'x', 'Strategist').startsWith('Refused'));
+        Assert.isTrue(Playbook.change('active_tests', '["hook","length","voice"]', 'three at once is their call', 'Strategist').startsWith('Changed'));
+        Assert.isTrue(Playbook.change('active_tests', '[42]', 'x', 'Strategist').startsWith('Refused'), 'still must be strings');
         Assert.isTrue(Playbook.change('edit_aliases', '{"roles":{"backstory":"fact"},"effects":{"versus_split":"versus"}}', 'fix feature requests', 'Strategist').startsWith('Changed'));
         Assert.isTrue(Playbook.change('edit_aliases', '{"roles":{"x":"nope"}}', 'x', 'Strategist').startsWith('Refused'));
         Assert.isTrue(Playbook.change('edit_aliases', '{"effects":{"y":"teleport"}}', 'x', 'Strategist').startsWith('Refused'));
@@ -110,7 +110,8 @@ private class LearningLoopTest {
     @IsTest
     static void playbookGuardrailsAndRollback() {
         Scoreboard.refresh(Datetime.now());
-        Assert.isTrue(Playbook.change('explore_share', '0.9', 'x', 'Strategist').startsWith('Refused'));
+        Assert.isTrue(Playbook.change('explore_share', '1.5', 'x', 'Strategist').startsWith('Refused'), 'a share is 0-1');
+        Assert.isTrue(Playbook.change('explore_share', '0.9', 'go wide', 'Strategist').startsWith('Changed'), 'no strategy range');
         Assert.isTrue(Playbook.change('nope', '1', 'x', 'Strategist').startsWith('Refused'));
         Assert.isTrue(Playbook.change('trending_audio_share', '1.5', 'x', 'Strategist').startsWith('Refused'));
         Assert.isTrue(Playbook.change('trending_audio_share', '0.5', 'compare trending vs library evenly', 'Strategist').startsWith('Changed'));
@@ -124,20 +125,30 @@ private class LearningLoopTest {
         Assert.isTrue(Playbook.change('hook_rules', '["Open on a question"]', 'winners open with questions', 'Strategist').startsWith('Changed'));
         Assert.isTrue(Playbook.change('hook_rules', '["Open on a question"]', 'same', 'Strategist').startsWith('No change'));
 
-        // a change followed by 4 bad Reels is rolled back
+        // a change followed by bad Reels is measured, never reverted by code (the agents decide)
         Strategy_Change__c ch = [SELECT Id FROM Strategy_Change__c WHERE Setting__c = 'slot_times'];
         Test.setCreatedDate(ch.Id, Datetime.now().addDays(-5));
         update new Strategy_Change__c(Id = ch.Id, Baseline_Index__c = 2.0);
-        Assert.areEqual(1, Playbook.review());
-        Assert.areEqual('Rolled back', [SELECT Status__c FROM Strategy_Change__c WHERE Id = :ch.Id].Status__c);
-        Assert.areEqual('19:00', InstaAgentConfig.get().Evening_Slot_IST__c);
+        Assert.isTrue(Playbook.review() >= 1);
+        Strategy_Change__c after = [SELECT Status__c, Reels_Since__c FROM Strategy_Change__c WHERE Id = :ch.Id];
+        Assert.areEqual('Active', after.Status__c);
+        Assert.isTrue(after.Reels_Since__c > 0);
+        Assert.areEqual('19:30', InstaAgentConfig.get().Evening_Slot_IST__c);
+        // the schedule: any slot can go off, Extra adds a post, and the only limit is the posting ceiling
+        Assert.isTrue(Playbook.change('slot_times', '{"Morning":"off","Extra":"16:00"}', 'test a 16:00 post', 'Strategist').startsWith('Changed'));
+        Assert.isNull(InstaAgentConfig.get().Morning_Slot_IST__c);
+        Assert.areEqual('16:00', ReelSlotPlanner.enabledSlots(InstaAgentConfig.get()).get('Extra'));
+        Assert.isFalse(ReelSlotPlanner.enabledSlots(InstaAgentConfig.get()).containsKey('Morning'));
+        String tooMany = Playbook.change('slot_times', '{"Morning":"06:00","Midday":"10:00","Evening":"13:00","Night":"00:30","Extra":"16:00","Carousel":"22:30"}', 'x', 'Strategist');
+        Assert.isTrue(tooMany.startsWith('Changed'), '6 posts, all 90+ min apart: ' + tooMany);
+        Assert.isTrue(Playbook.change('slot_times', '{"Carousel":"23:30"}', 'x', 'Strategist').contains('ceiling'), 'carousel 60 min from Night (00:30) across midnight');
 
         ShowrunnerUpdatePlaybook.Request u = new ShowrunnerUpdatePlaybook.Request();
         u.key = 'drop_hours'; u.valueJson = '24'; u.reason = 'losers recover after a day';
         Assert.isTrue(ShowrunnerUpdatePlaybook.run(new List<ShowrunnerUpdatePlaybook.Request>{ u })[0].outcome.startsWith('Changed'));
         Assert.areEqual(24, Playbook.intValue('drop_hours', 48));
         String pb = ShowrunnerGetPlaybook.run(new List<ShowrunnerGetPlaybook.Request>{ new ShowrunnerGetPlaybook.Request() })[0].playbookJson;
-        Assert.isTrue(pb.contains('drop_hours') && pb.contains('Rolled back'), pb);
+        Assert.isTrue(pb.contains('drop_hours') && pb.contains('recent_changes'), pb);
         Assert.isNull(Playbook.validate('style_defaults', new Map<String, Object>{ 'transition' => 'flash' }));
         Assert.isNotNull(Playbook.validate('style_defaults', new Map<String, Object>{ 'neon' => true }));
     }

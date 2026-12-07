@@ -4,11 +4,13 @@
 
 ## What this is
 An autonomous anime Reels channel (**@senpai.secrets.official**). Agentforce agents in the Salesforce org **InstaAgent** (CLI alias
-`InstaAgent`) plan, edit, quality-check, post and learn. GitHub Actions (this repo, public) renders and posts to Instagram, Facebook
-Reels and YouTube Shorts. 4 Reels/day at 03:00, 09:00, 13:30 and 19:00 IST, plus 1 Instagram image carousel/day (default 21:00 IST,
-agents own the time). Audience: India first + English-speaking fans worldwide; only the Night slot targets the US, UK, Germany, Australia.
-The Strategist agent owns all posting times (keeps 4 Reels/day; moves any slot by engagement / active followers).
-Owner goal: views, zero intervention, zero paid APIs.
+`InstaAgent`) plan, edit, quality-check, post and learn. GitHub Actions (this repo, public) renders and posts to Instagram, Facebook Reels and YouTube Shorts.
+**Since 7 Dec 2026 the agents run it like their own channel:** no hard-coded posts per day, times, audience or strategy rules.
+They get a mission (build a channel people love; monetization is a milestone, not the end), live progress
+(`get_mission_progress`), what fans say (`get_audience_voice`) and full access. The Strategist owns the schedule
+(playbook `slot_times`: Morning/Midday/Evening/Night/Extra Reels + Carousel, any time or "off"). Never re-add fixed
+strategy rules to the agents or code; phrase things as goals, evidence and platform facts.
+Owner goal: a channel people love (views, followers, reach, monetization on the way), zero intervention, zero paid APIs.
 
 ## Non-negotiable rules
 1. **Hands-off.** Don't change code, settings or agents, and don't trigger Reels, without the owner's OK in this conversation.
@@ -17,7 +19,7 @@ Owner goal: views, zero intervention, zero paid APIs.
    stating them, and cite them. Never answer from memory. (I was wrong twice: the IG Audio API and the YouTube "audit".)
 3. **Instagram/Meta calls happen only from GitHub Actions**, never from this Mac. Keep Instagram calls minimal. On "API access
    blocked", stop immediately.
-4. **Posting limit stays ON:** 6 per 24 h, 90-minute gap.
+4. **Posting limit stays ON:** 6 per 24 h, 90-minute gap. It is the only fixed ceiling on the agents' schedule (`Playbook.MAX_POSTS_PER_DAY` / `POST_GAP_MINUTES`).
 5. Commit as **pratiks2003** (repo-local git config), with the Co-Authored-By trailer. Public repo: no secrets, no personal data.
 6. No piracy or streaming-site scraping, no YouTube downloads, cookies or proxies, no reposting other creators' videos. Clips come
    from official accounts only.

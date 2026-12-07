@@ -99,6 +99,8 @@ private class ReelSlotPlannerTest {
         }
         Assert.isTrue(found, 'midday slot due');
         s.Two_Reels_Per_Day__c = false;
-        Assert.areEqual(1, ReelSlotPlanner.enabledSlots(s).size(), 'three needs two');
+        s.Midday_Slot_IST__c = null;
+        Assert.areEqual(new List<String>{ 'Morning', 'Evening' }, new List<String>(ReelSlotPlanner.enabledSlots(s).keySet()),
+            'the schedule is the times the agents set; the old cadence switches no longer gate slots');
     }
 }

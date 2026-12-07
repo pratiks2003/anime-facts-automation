@@ -1,35 +1,37 @@
 /**
  * The agents' own playbook: strategy settings they tune themselves (Agent_Playbook__c, one row per key).
  *
- * Guardrails in code: every value is validated against a range; every change is logged in Strategy_Change__c with
- * the baseline (average performance index of the 10 Reels before). review() compares the Reels since the change:
- * 20% worse after 4+ scored Reels -> rolled back automatically; after 8 Reels without a drop -> kept.
+ * The agents own every value. Code only checks that a value is well-formed (JSON shape, HH:mm, a share between 0 and 1)
+ * and enforces the one posting-safety ceiling the owner set (Instagram must not see bursts): at most MAX_POSTS_PER_DAY
+ * scheduled posts, at least POST_GAP_MINUTES apart. Every change is logged in Strategy_Change__c with the baseline
+ * (average performance index of the 10 Reels before); review() only MEASURES the Reels since - the agents decide
+ * whether to keep a change (owner, 7 Dec: no automatic rollbacks).
  */
 public with sharing class Playbook {
-    public static final Decimal ROLLBACK_DROP = 0.8;
-    public static final Integer JUDGE_AFTER = 4;
-    public static final Integer KEEP_AFTER = 8;
-    /** The carousel keeps the posting-limit gap (90 min) from every Reel slot. */
-    public static final Integer CAROUSEL_GAP_MINUTES = 90;
+    /** Posting-safety ceiling (owner rule, same as the posting guard): 6 posts per 24 h, 90 min apart. */
+    public static final Integer MAX_POSTS_PER_DAY = 6;
+    public static final Integer POST_GAP_MINUTES = 90;
+    /** Schedule names (labels only; the agents decide what each is for). Carousel = image carousel, the rest are Reels. */
+    public static final List<String> SLOT_NAMES = new List<String>{ 'Morning', 'Midday', 'Evening', 'Night', 'Extra', 'Carousel' };
 
     /** key -> [default JSON, explanation] */
     public static final Map<String, List<String>> SPEC = new Map<String, List<String>>{
-        'explore_share' => new List<String>{ '0.2', 'Share of slots used to test something new (0.05-0.5); the rest repeat what is winning.' },
-        'drop_after_losers' => new List<String>{ '2', 'Drop a show after this many loser Reels in a row (1-4).' },
-        'drop_hours' => new List<String>{ '48', 'How long a dropped show stays dropped, in hours (12-168).' },
+        'explore_share' => new List<String>{ '0.2', 'Share of slots used to test something new (0-1); the rest repeat what is working.' },
+        'drop_after_losers' => new List<String>{ '2', 'The scoreboard marks a show DROPPED after this many weak Reels in a row (0 = never). A label for you, not a block: you may still plan a dropped show.' },
+        'drop_hours' => new List<String>{ '48', 'How long the DROPPED label stays on a show, in hours.' },
         'slot_times' => new List<String>{ '{"Morning":"09:00","Midday":"13:30","Evening":"19:00","Night":"03:00","Carousel":"21:00"}',
-            'Posting times IST. Reels: Morning/Midday/Evening serve India + worldwide fans, Night targets US/UK/DE/AU evenings; Reel slots at least 3 h apart. '
-            + 'Carousel = the daily image carousel ("off" to pause it), at least ' + CAROUSEL_GAP_MINUTES + ' min from every Reel slot. '
-            + 'Send only the slots you change; the others keep their times. Changing this moves the real schedule.' },
+            'Your posting schedule, IST: Morning, Midday, Evening, Night and Extra are Reels, Carousel is the image carousel. Each is "HH:mm" or "off". '
+            + 'The names are only labels - any time, any audience, as many or as few as you want. Only ceiling (posting safety): at most '
+            + MAX_POSTS_PER_DAY + ' posts a day, at least ' + POST_GAP_MINUTES + ' min apart. Send only the slots you change. This moves the real schedule.' },
         'style_defaults' => new List<String>{ '{}', 'Default editor style for every Reel (keys from get_editor_capabilities); the Planner can still override per Reel.' },
-        'focus_shows' => new List<String>{ '[]', 'Shows to prioritise (max 10).' },
-        'avoid_shows' => new List<String>{ '[]', 'Shows to avoid (max 10).' },
+        'focus_shows' => new List<String>{ '[]', 'Shows to prioritise.' },
+        'avoid_shows' => new List<String>{ '[]', 'Shows to avoid.' },
         'format_mix' => new List<String>{ '{}', 'Preferred formats with weights 0-1, e.g. {"Fan Theory":0.4}.' },
-        'hook_rules' => new List<String>{ '[]', 'Proven hook / editing rules backed by the scoreboard (max 8 short rules).' },
-        'clip_accounts' => new List<String>{ '[]', 'Extra OFFICIAL Instagram accounts (studios / distributors / a show\'s own page) used as clip sources (max 10 handles). Never fan or edit pages.' },
-        'comment_ai_daily_budget' => new List<String>{ '60', 'AI calls per day for comment replies (10-200). One call answers a whole batch of new comments on a Reel; Reels are never limited.' },
+        'hook_rules' => new List<String>{ '[]', 'Hook / editing rules you have learned.' },
+        'clip_accounts' => new List<String>{ '[]', 'Extra OFFICIAL Instagram accounts (studios / distributors / a show\'s own page) used as clip sources. Never fan or edit pages.' },
+        'comment_ai_daily_budget' => new List<String>{ '60', 'AI calls per day for comment replies. One call answers a whole batch of new comments on a Reel; Reels are never limited.' },
         'edit_aliases' => new List<String>{ '{}', 'Names the agents use -> what the editor understands, e.g. {"roles":{"backstory":"fact"},"effects":{"versus_split":"versus"}}. Targets must be real roles / effects (get_editor_capabilities). Fixes "unknown role / effect" feature requests without code.' },
-        'active_tests' => new List<String>{ '["hashtags","voice"]', 'The experiments running now (max 2): hashtags, voice, length, hook, share. Judge them on get_scoreboard tests; when one has a verdict, lock the winner in and start the next.' },
+        'active_tests' => new List<String>{ '["hashtags","voice"]', 'The experiments you are running now (names you choose; get_scoreboard tests measures hashtags, voice, length, hook and share).' },
         'hashtag_share' => new List<String>{ '0.5', 'Share of posts that keep hashtags (0-1); the rest post without (a test: compare by_hashtags on the scoreboard).' },
         'trending_audio_share' => new List<String>{ '0.7', 'Share of Reels that get a licensed trending Instagram track (0-1); the rest keep library music so the scoreboard can compare.' }
     };
@@ -116,8 +118,7 @@ public with sharing class Playbook {
             New_Value__c = newJson, Reason__c = reason.abbreviate(5000), Changed_By__c = agent, Status__c = 'Active',
             Baseline_Index__c = Scoreboard.averageIndex(Datetime.now(), 10), Reels_Since__c = 0);
         ShowrunnerSupport.log(agent, 'Changed playbook', null, key + ': ' + oldJson + ' -> ' + newJson + '\nWhy: ' + reason, false, 'info');
-        return 'Changed ' + key + ' to ' + newJson + '. It is reviewed automatically: if the next ' + JUDGE_AFTER
-            + '+ Reels score 20% below the baseline, it rolls back.';
+        return 'Changed ' + key + ' to ' + newJson + '. Its results are measured on get_playbook recent_changes; you decide whether to keep it.';
     }
 
     static void apply(String key, Object value) {
@@ -130,21 +131,25 @@ public with sharing class Playbook {
         if (key == 'slot_times') {
             Map<String, Object> t = (Map<String, Object>) value;
             InstaAgent_Settings__c s = InstaAgentConfig.get();
-            if (t.containsKey('Morning')) s.Morning_Slot_IST__c = (String) t.get('Morning');
-            if (t.containsKey('Midday')) s.Midday_Slot_IST__c = (String) t.get('Midday');
-            if (t.containsKey('Evening')) s.Evening_Slot_IST__c = (String) t.get('Evening');
-            if (t.containsKey('Night')) s.Night_Slot_IST__c = (String) t.get('Night');
+            if (t.containsKey('Morning')) s.Morning_Slot_IST__c = slotValue(t.get('Morning'));
+            if (t.containsKey('Midday')) s.Midday_Slot_IST__c = slotValue(t.get('Midday'));
+            if (t.containsKey('Evening')) s.Evening_Slot_IST__c = slotValue(t.get('Evening'));
+            if (t.containsKey('Night')) s.Night_Slot_IST__c = slotValue(t.get('Night'));
+            if (t.containsKey('Extra')) s.Extra_Slot_IST__c = slotValue(t.get('Extra'));
             upsert s;
         }
     }
 
+    /** "off" -> blank setting (slot paused). */
+    static String slotValue(Object v) {
+        String t = v == null ? '' : String.valueOf(v).trim();
+        return t.equalsIgnoreCase('off') ? null : t;
+    }
+
     @TestVisible
     static String validate(String key, Object value) {
-        if (key == 'explore_share') return range(value, 0.05, 0.5);
-        if (key == 'drop_after_losers') return range(value, 1, 4);
-        if (key == 'drop_hours') return range(value, 12, 168);
-        if (key == 'trending_audio_share' || key == 'hashtag_share') return range(value, 0, 1);
-        if (key == 'comment_ai_daily_budget') return range(value, 10, 200);
+        if (key == 'explore_share' || key == 'trending_audio_share' || key == 'hashtag_share') return range(value, 0, 1);
+        if (key == 'drop_after_losers' || key == 'drop_hours' || key == 'comment_ai_daily_budget') return range(value, 0, 100000);
         if (key == 'edit_aliases') {
             if (!(value instanceof Map<String, Object>)) return 'edit_aliases must be {"roles":{...},"effects":{...}}.';
             Map<String, Object> m = (Map<String, Object>) value;
@@ -164,20 +169,10 @@ public with sharing class Playbook {
             }
             return null;
         }
-        if (key == 'active_tests') {
-            if (!(value instanceof List<Object>) || ((List<Object>) value).size() > 2) return 'active_tests is a JSON list of at most 2 tests.';
-            Set<String> allowed = new Set<String>{ 'hashtags', 'voice', 'length', 'hook', 'share' };
-            for (Object o : (List<Object>) value) {
-                if (!allowed.contains(String.valueOf(o))) return 'tests are hashtags, voice, length, hook and share.';
-            }
-            return null;
-        }
-        if (key == 'focus_shows' || key == 'avoid_shows' || key == 'hook_rules' || key == 'clip_accounts') {
+        if (key == 'active_tests' || key == 'focus_shows' || key == 'avoid_shows' || key == 'hook_rules' || key == 'clip_accounts') {
             if (!(value instanceof List<Object>)) return key + ' must be a JSON list of strings.';
-            Integer max = key == 'hook_rules' ? 8 : 10;
-            if (((List<Object>) value).size() > max) return key + ' allows at most ' + max + ' items.';
             for (Object o : (List<Object>) value) {
-                if (!(o instanceof String) || ((String) o).length() > 200) return key + ' items must be short strings.';
+                if (!(o instanceof String) || ((String) o).length() > 500) return key + ' items must be strings (up to 500 characters).';
             }
             return null;
         }
@@ -195,33 +190,22 @@ public with sharing class Playbook {
         }
         if (key == 'slot_times') {
             List<Integer> minutes = new List<Integer>();
-            Integer carousel;
             for (String slot : m.keySet()) {
-                if (slot != 'Morning' && slot != 'Midday' && slot != 'Evening' && slot != 'Night' && slot != 'Carousel') {
-                    return 'slots are Morning, Midday, Evening, Night and Carousel.';
-                }
-                String t = String.valueOf(m.get(slot));
-                if (slot == 'Carousel' && t.equalsIgnoreCase('off')) continue;
-                if (!Pattern.matches('([01][0-9]|2[0-3]):[0-5][0-9]', t)) return slot + ' must be HH:mm' + (slot == 'Carousel' ? ' or "off".' : '.');
-                Integer mins = Integer.valueOf(t.left(2)) * 60 + Integer.valueOf(t.right(2));
-                if (slot == 'Carousel') {
-                    carousel = mins;
-                } else {
-                    minutes.add(mins);
-                }
+                if (!SLOT_NAMES.contains(slot)) return 'schedule names are ' + String.join(SLOT_NAMES, ', ') + ' (labels only - pick any time for each).';
+                String t = String.valueOf(m.get(slot)).trim();
+                if (t.equalsIgnoreCase('off') || String.isBlank(t)) continue;
+                if (!Pattern.matches('([01][0-9]|2[0-3]):[0-5][0-9]', t)) return slot + ' must be HH:mm (IST) or "off".';
+                minutes.add(Integer.valueOf(t.left(2)) * 60 + Integer.valueOf(t.right(2)));
             }
-            for (Integer reel : carousel == null ? new List<Integer>() : minutes) {
-                Integer diff = Math.abs(reel - carousel);
-                if (Math.min(diff, 1440 - diff) < CAROUSEL_GAP_MINUTES) {
-                    return 'the Carousel must be at least ' + CAROUSEL_GAP_MINUTES + ' min from every Reel slot (posting-safety).';
-                }
+            if (minutes.size() > MAX_POSTS_PER_DAY) {
+                return 'posting-safety ceiling: at most ' + MAX_POSTS_PER_DAY + ' posts a day (you scheduled ' + minutes.size() + ').';
             }
             minutes.sort();
-            for (Integer i = 1; i < minutes.size(); i++) {
-                if (minutes[i] - minutes[i - 1] < 180) return 'slots must be at least 3 hours apart (posting-safety).';
-            }
-            if (minutes.size() > 1 && minutes[0] + 1440 - minutes[minutes.size() - 1] < 180) {
-                return 'slots must be at least 3 hours apart, also across midnight (posting-safety).';
+            for (Integer i = 0; i < minutes.size() && minutes.size() > 1; i++) {
+                Integer next = i + 1 < minutes.size() ? minutes[i + 1] : minutes[0] + 1440;  // also across midnight
+                if (next - minutes[i] < POST_GAP_MINUTES) {
+                    return 'posting-safety ceiling: posts must be at least ' + POST_GAP_MINUTES + ' min apart (two of yours are ' + (next - minutes[i]) + ' min apart).';
+                }
             }
             return null;
         }
@@ -247,28 +231,20 @@ public with sharing class Playbook {
         return d < lo || d > hi ? 'must be between ' + lo + ' and ' + hi + '.' : null;
     }
 
-    /** Judges active changes against their baseline; rolls back the ones that made things worse. */
+    /** Measures active changes against their baseline (Reels since + their average index). Never reverts anything. */
     public static Integer review() {
-        Integer rolledBack = 0;
+        Integer measured = 0;
         List<Strategy_Change__c> changes = [SELECT Id, CreatedDate, Setting__c, Old_Value__c, New_Value__c, Baseline_Index__c, Changed_By__c
-                                            FROM Strategy_Change__c WHERE Status__c = 'Active' ORDER BY CreatedDate LIMIT 20];
+                                            FROM Strategy_Change__c WHERE Status__c = 'Active' ORDER BY CreatedDate DESC LIMIT 20];
         for (Strategy_Change__c ch : changes) {
             List<Anime_Content__c> since = Scoreboard.scoredSince(ch.CreatedDate);
             ch.Reels_Since__c = since.size();
             ch.Result_Index__c = Scoreboard.avg(since);
-            if (since.size() >= JUDGE_AFTER && ch.Baseline_Index__c != null && ch.Result_Index__c < ch.Baseline_Index__c * ROLLBACK_DROP) {
-                apply(ch.Setting__c, JSON.deserializeUntyped(ch.Old_Value__c));
-                ch.Status__c = 'Rolled back';
-                rolledBack++;
-                ShowrunnerSupport.log('Strategist', 'Rolled back change', null, ch.Setting__c + ' back to ' + ch.Old_Value__c
-                    + ': results fell from ' + ch.Baseline_Index__c + ' to ' + ch.Result_Index__c + ' over ' + since.size() + ' Reels.', false, 'warning');
-            } else if (since.size() >= KEEP_AFTER) {
-                ch.Status__c = 'Kept';
-            }
+            measured++;
         }
         if (!changes.isEmpty()) {
             update changes;
         }
-        return rolledBack;
+        return measured;
     }
 }

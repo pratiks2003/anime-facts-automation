@@ -3,6 +3,7 @@ import getGrowth from '@salesforce/apex/PublicAdminMirrorController.growth';
 import { ago, errorText, indexBar, parseJson } from 'c/mcUtils';
 
 const VIEWS = [
+    { id: 'mission', label: 'Mission' },
     { id: 'score', label: 'Scoreboard' },
     { id: 'strategy', label: 'Strategy' },
     { id: 'requests', label: 'Agent requests' },
@@ -18,10 +19,19 @@ const GROUPS = [
     { key: 'by_planner', title: 'Who planned it' }
 ];
 
+function fmt(n) {
+    if (n === null || n === undefined || n === '') return '-';
+    const v = Number(n);
+    if (Number.isNaN(v)) return String(n);
+    if (v >= 1000000) return `${(v / 1000000).toFixed(v >= 10000000 ? 0 : 1)}M`;
+    if (v >= 10000) return `${Math.round(v / 1000)}k`;
+    return v.toLocaleString('en-IN');
+}
+
 export default class PmGrowth extends LightningElement {
     data;
     error;
-    view = 'score';
+    view = 'mission';
     open = {};
 
     connectedCallback() {
@@ -40,6 +50,41 @@ export default class PmGrowth extends LightningElement {
     get views() { return VIEWS.map((v) => ({ ...v, cls: v.id === this.view ? 'chip on' : 'chip' })); }
     pick(event) { this.view = event.currentTarget.dataset.id; }
     get isScore() { return this.view === 'score'; }
+    // ---- Mission: where the channel stands (pipeline.mission -> ShowrunnerMissionProgress.summary)
+    get isMission() { return this.view === 'mission'; }
+    get mission() { return (this.data && this.data.mission) || {}; }
+    get hasMission() { return !!this.mission.hasData; }
+    get missionUpdated() { return this.mission.updatedAt ? `Updated ${ago(this.mission.updatedAt)}` : ''; }
+    get milestones() {
+        return (this.mission.milestones || []).map((m, i) => ({
+            key: `m${i}`, label: m.label, pct: m.pct || 0,
+            text: `${fmt(m.current)} / ${fmt(m.target)}`,
+            barStyle: `width:${Math.max(1, m.pct || 0)}%`
+        }));
+    }
+    get statRows() {
+        const m = this.mission;
+        return [
+            { key: 'f', label: 'Instagram followers', value: fmt(m.igFollowers) },
+            { key: 'v', label: 'YouTube Shorts', value: fmt(m.ytVideos) },
+            { key: 'e', label: 'YouTube engaged views (90 days)', value: fmt(m.ytEngagedViews90d) }
+        ];
+    }
+    get weekRows() {
+        const w = this.mission.igWeek || {};
+        return ['views', 'reach', 'shares', 'saves', 'comments'].filter((k) => w[k]).map((k) => {
+            const c = w[k].change_pct;
+            return { key: k, label: k, last: fmt(w[k].last_7_days), prev: fmt(w[k].previous_7_days),
+                change: c === null || c === undefined ? '' : `${c > 0 ? '+' : ''}${c}%`,
+                cls: c === null || c === undefined ? 'pill' : c >= 0 ? 'pill good' : 'pill warn' };
+        });
+    }
+    get hasWeek() { return this.weekRows.length > 0; }
+    get scheduleRows() {
+        return (this.mission.schedule || []).slice().sort((a, b) => (a.at > b.at ? 1 : -1))
+            .map((s) => ({ key: s.name, name: s.name === 'Carousel' ? 'Carousel (images)' : `${s.name} Reel`, at: s.at }));
+    }
+
     get isStrategy() { return this.view === 'strategy'; }
     get isRequests() { return this.view === 'requests'; }
     get isTrends() { return this.view === 'trends'; }

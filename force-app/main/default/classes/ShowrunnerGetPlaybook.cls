@@ -20,7 +20,7 @@ public with sharing class ShowrunnerGetPlaybook {
         }
         Result r = new Result();
         r.playbookJson = JSON.serialize(new Map<String, Object>{ 'values' => Playbook.getAll(), 'what_each_does' => Playbook.explanations(), 'data' => Playbook.data(),
-            'recent_changes' => changes, 'guardrail' => 'changes roll back automatically if the next 4+ Reels score 20% below the baseline' });
+            'recent_changes' => changes, 'note' => 'recent_changes shows how each change did (baseline vs result index); nothing is reverted automatically - keep or undo is your call' });
         return new List<Result>{ r };
     }
 }

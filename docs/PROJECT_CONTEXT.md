@@ -327,6 +327,27 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   (whisper timings, 2-3 word captions, 1.1×, pronunciations); storage cleanup; facts kept in Data 360. Audience corrected to India +
   worldwide (Night slot = US/UK/DE/AU). **Daily image carousel** built (agent v22).
 
+## 12b. 7 Dec 2026: the agents own the channel (agent v29)
+- Owner direction: no hard-coded strategy. Mission in the agent's system instructions (owner's words): build a channel people
+  love and keep coming back to; learn likes / dislikes from comments, shares, saves, watch time, follows, swipe-aways;
+  monetization is a milestone, not the finish line. Platform facts (YPP thresholds, originality review, AI disclosure, Meta
+  burst blocks) are given as knowledge, not rules. Everything the audience sees must feel fan-made ("stop using ai bro" comment).
+- Only fixed: posting ceiling 6/24 h, 90 min apart; stop on Meta "API access blocked"; true facts; no piracy / reposting.
+- Code: Playbook validates shape only + the ceiling (no ranges, no max list sizes, any active_tests); **no automatic rollback**
+  (review() only measures); submit_plan no longer refuses DROPPED shows (label = evidence). Schedule = playbook slot_times,
+  any slot "off", new `Extra` Reel slot (`Extra_Slot_IST__c`, id suffix EX); Two/Three_Reels_Per_Day no longer gate slots.
+  Remake cap (2) kept as a runaway guard.
+- New: `pipeline/mission.py` (metrics.yml step) -> playbook data row `mission_progress` (YouTube channel + Analytics: subs,
+  90/365-day views by content type, daily series, per-Short retention; IG followers = 1 call; IG daily totals from Salesforce;
+  120-day history). Agent actions `get_mission_progress` (ShowrunnerMissionProgress) and `get_audience_voice`
+  (ShowrunnerAudienceVoice: comments + our replies + fan ideas). Website Growth tab -> "Mission" view (admin + public mirror).
+- YouTube token re-issued 7 Dec with youtube.upload + youtube.readonly + yt-analytics.readonly + youtube.force-ssl
+  (`tools/youtube_auth.py`); `yt-check.yml` = manual read-only check of scopes + one stats read. YT_API_KEY not needed.
+- Prompts (Script Writer, Caption Writer, Community Manager): fan voice, no stock AI phrasing, never call a fan's newer canon
+  fact a "theory", never deny AI if sincerely asked.
+- Not built yet: reading replies under our replies (Meta docs could not be verified), YouTube comment replies, YouTube watch
+  time in the scoreboard.
+
 ## 13. Open items / ideas not built
 - Switch the Meta app to **Live** (fixes FB Reels visibility) - wait for a few calm days; Business Verification not required.
 - **Bench of backup Reels** for slots that fail after both remakes (still open; out-of-remake Reels now post the best version).

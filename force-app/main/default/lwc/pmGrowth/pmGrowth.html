@@ -5,6 +5,58 @@
     <template lwc:if={error}><div class="error-box section">{error}</div></template>
     <template lwc:if={ready}>
 
+        <template lwc:if={isMission}>
+            <section class="section card intro">
+                <div class="row wrap"><span class="pill">The agents' mission</span><span class="tiny faint">{missionUpdated}</span></div>
+                <p class="small muted">Build a channel people love and keep coming back to. Monetization is a milestone, not the finish line. The agents choose how - this is where they stand.</p>
+            </section>
+            <template lwc:if={hasMission}>
+                <section class="section">
+                    <div class="section-title">YouTube monetization <span class="hint">first stage</span></div>
+                    <div class="card">
+                        <template for:each={milestones} for:item="m">
+                            <div key={m.key} class="srow">
+                                <div class="row between"><span class="strong small ellipsis grow">{m.label}</span><span class="small strong">{m.pct}%</span></div>
+                                <div class="bar"><span style={m.barStyle}></span></div>
+                                <div class="tiny faint">{m.text}</div>
+                            </div>
+                        </template>
+                    </div>
+                </section>
+                <section class="section">
+                    <div class="section-title">Audience</div>
+                    <div class="card">
+                        <template for:each={statRows} for:item="r">
+                            <div key={r.key} class="row between irow"><span class="small">{r.label}</span><span class="small strong">{r.value}</span></div>
+                        </template>
+                    </div>
+                </section>
+                <template lwc:if={hasWeek}>
+                    <section class="section">
+                        <div class="section-title">Instagram this week <span class="hint">last 7 vs previous 7 days</span></div>
+                        <div class="card">
+                            <template for:each={weekRows} for:item="w">
+                                <div key={w.key} class="row between irow">
+                                    <span class="small strong cap grow">{w.label}</span>
+                                    <span class="tiny faint">{w.last} vs {w.prev}</span>
+                                    <span class={w.cls}>{w.change}</span>
+                                </div>
+                            </template>
+                        </div>
+                    </section>
+                </template>
+            </template>
+            <template lwc:else><div class="card empty">No measurements yet - they appear after the next metrics run.</div></template>
+            <section class="section">
+                <div class="section-title">Posting schedule <span class="hint">set by the agents, IST</span></div>
+                <div class="card">
+                    <template for:each={scheduleRows} for:item="s">
+                        <div key={s.key} class="row between irow"><span class="small">{s.name}</span><span class="small strong">{s.at}</span></div>
+                    </template>
+                </div>
+            </section>
+        </template>
+
         <template lwc:if={isScore}>
             <section class="section card intro">
                 <div class="row wrap"><span class={freshCls}>{freshness}</span><span class="pill">{scored} scored Reels</span></div>

@@ -10,7 +10,10 @@ public class InstaAgentTestUtil {
         s.Auto_Approve__c = true;
         s.Dry_Run__c = true;
         s.Morning_Slot_IST__c = '09:00';
-        s.Evening_Slot_IST__c = '19:00';
+        s.Evening_Slot_IST__c = twoPerDay ? '19:00' : null;  // slots = the times set (blank = off)
+        s.Midday_Slot_IST__c = null;
+        s.Night_Slot_IST__c = null;
+        s.Extra_Slot_IST__c = null;
         s.GitHub_Repository__c = 'owner/repo';
         s.Generate_Workflow__c = 'reel.yml';
         upsert s;

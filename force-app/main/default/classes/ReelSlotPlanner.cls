@@ -13,19 +13,19 @@ public with sharing class ReelSlotPlanner {
     public static final String CAROUSEL_DEFAULT_TIME = '21:00';
     public static final String CAROUSEL_DEFAULT_FORMAT = 'Hidden Details';
     /** Slot -> External Id suffix (R-yyyyMMdd-AM / -MD / -PM / -NT, carousel -CR). */
-    public static final Map<String, String> SUFFIX = new Map<String, String>{ 'Morning' => 'AM', 'Midday' => 'MD', 'Evening' => 'PM', 'Night' => 'NT', 'Carousel' => 'CR' };
+    public static final Map<String, String> SUFFIX = new Map<String, String>{ 'Morning' => 'AM', 'Midday' => 'MD', 'Evening' => 'PM', 'Night' => 'NT', 'Extra' => 'EX', 'Carousel' => 'CR' };
 
-    /** Slot name -> HH:mm (IST) for the enabled cadence: 1, 2 or 3 Reels a day. */
+    public static final String EXTRA = 'Extra';
+
+    /** Reel slot name -> HH:mm (IST): every Reel slot the agents scheduled (playbook slot_times, mirrored into settings;
+     *  blank = off). The names are labels only - how many and when is the agents' call, within the posting ceiling. */
     public static Map<String, String> enabledSlots(InstaAgent_Settings__c settings) {
-        Map<String, String> enabled = new Map<String, String>{ MORNING => settings.Morning_Slot_IST__c };
-        if (settings.Two_Reels_Per_Day__c) {
-            if (settings.Three_Reels_Per_Day__c == true) {
-                enabled.put(MIDDAY, String.isBlank(settings.Midday_Slot_IST__c) ? '13:30' : settings.Midday_Slot_IST__c);
-            }
-            enabled.put(EVENING, settings.Evening_Slot_IST__c);
-        }
-        if (String.isNotBlank(settings.Night_Slot_IST__c)) {  // 4th Reel for US/UK/DE/AU evenings (day slots serve India)
-            enabled.put(NIGHT, settings.Night_Slot_IST__c);
+        Map<String, String> enabled = new Map<String, String>();
+        Map<String, String> all = new Map<String, String>{ MORNING => settings.Morning_Slot_IST__c, MIDDAY => settings.Midday_Slot_IST__c,
+            EVENING => settings.Evening_Slot_IST__c, NIGHT => settings.Night_Slot_IST__c, EXTRA => settings.Extra_Slot_IST__c };
+        for (String name : all.keySet()) {
+            String t = all.get(name) == null ? '' : all.get(name).trim();
+            if (Pattern.matches('([01][0-9]|2[0-3]):[0-5][0-9]', t)) enabled.put(name, t);
         }
         return enabled;
     }

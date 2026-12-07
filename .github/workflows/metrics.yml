@@ -37,6 +37,9 @@ jobs:
           python-version: "3.12"
       - name: Sync metrics to Salesforce (YouTube views, then Instagram)
         run: python -m pipeline.metrics --days 30
+      - name: Mission progress - YouTube channel + analytics, Instagram followers (1 call), daily totals
+        if: always()
+        run: python -m pipeline.mission
       - name: Growth data - trending Instagram audio + audience hours (refreshes when older than 20 h)
         if: always()
         run: python -m pipeline.growth daily

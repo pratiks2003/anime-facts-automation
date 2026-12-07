@@ -31,6 +31,11 @@ public with sharing class ReelScheduler implements Schedulable {
             // the Showrunner's Planner decides what each slot becomes (falls back to direct rendering)
             ShowrunnerEvents.planSlots(new List<Id>(new Map<Id, Anime_Content__c>(planned).keySet()));
         }
+        try {
+            ShowrunnerCheckIn.fireDue(now);  // the agents' own follow-ups
+        } catch (Exception e) {
+            ShowrunnerSupport.log('Ops', 'Check-in error', null, e.getMessage(), false, 'warning');
+        }
         releasePostingLimitHolds(now);
         nudgeUndecidedReels(now);
         try {

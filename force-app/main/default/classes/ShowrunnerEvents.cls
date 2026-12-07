@@ -55,7 +55,9 @@ public with sharing class ShowrunnerEvents {
                         ? ' (an IMAGE CAROUSEL post, not a video: 6-8 swipeable fact slides)' : '';
                     answer = disabled ? 'disabled' : ask('EVENT plan_due: Reel ' + c.External_Id__c + ' is the ' + c.Slot__c + ' slot' + what
                         + ', posting at ' + c.Scheduled_For__c.format('HH:mm', InstaAgentConfig.TIMEZONE_ID) + ' IST (rotation suggests ' + c.Format__c
-                        + '). Decide what this ' + (what == '' ? 'Reel' : 'carousel') + ' should be to get the most views right now, then submit_plan.');
+                        + '). It goes to Instagram, Facebook and YouTube Shorts. Decide what this ' + (what == '' ? 'Reel' : 'carousel')
+                        + ' should be for the mission (people who love it, watch it to the end, share it, follow, and come back), '
+                        + 'including its YouTube title and description and your prediction, then submit_plan in this turn.');
                 } catch (Exception e) {
                     answer = 'Agent unavailable: ' + e.getMessage();
                 }
@@ -83,9 +85,11 @@ public with sharing class ShowrunnerEvents {
             return;
         }
         System.enqueueJob(new Wake(new List<String>{
-            'EVENT daily_review: It is the end of ' + String.valueOf(today) + '. Run your daily self-audit: get_scoreboard, get_system_health, '
-            + 'get_playbook and get_lessons. Decide what to keep doing, what to change in the playbook (with evidence), which lessons to '
-            + 'record or retire, and what is broken or blind in the system (request_improvement). Then summarise the day for the owner.'
+            'EVENT daily_review: It is the end of ' + String.valueOf(today) + '. Run your daily review of the channel as its owner: '
+            + 'get_mission_progress, get_scoreboard, get_audience_voice, get_playbook, journal read, get_system_health and the libraries. '
+            + 'What moved toward the mission today and why? What do fans love or dislike? Decide what to keep, change (playbook, with evidence) '
+            + 'or test next; save what you learned (add_knowledge), book check-ins for open questions, request_improvement for anything broken, '
+            + 'and write the day in your journal for the owner.'
         }, 'Strategist', 'Daily review'));
     }
 

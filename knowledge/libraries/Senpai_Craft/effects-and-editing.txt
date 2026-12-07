@@ -1,0 +1,12 @@
+# Effects and editing (team know-how; the editor's real abilities are in get_editor_capabilities)
+
+- 2-3 purposeful effects beat ten. Effects should underline a beat, not decorate every scene.
+- Hook scene: impact_text with a few words + zoom_punch or glitch grabs attention.
+- Who Would Win / comparisons: versus on the comparison scene makes the debate visual.
+- Ranking: rank_badge with "#3" style text on each entry.
+- Backstory / flashback: bw or letterbox signals "the past".
+- Horror / villains: red_tint. Sad / mystery: blue_tint. Twist reveal: freeze on the reveal frame.
+- Scene roles the editor understands: hook, fact, twist, theory, what_if, rank, outro, all. Edits can target a scene number.
+- Full-screen art and real anime clips beat small framed pictures and text cards. Wide pictures pan across the screen.
+- Wrong faces kill trust: a Reel about a character we can barely picture (see picture_inventory) ends up with wrong shots.
+  Pick angles about characters and moments we can show well.

@@ -1,0 +1,8 @@
+# Instagram originality and recommendations
+Source: https://creators.instagram.com/original-content-guidelines , https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators (checked 7 Dec 2026)
+
+- Accounts that mostly post unoriginal reels, photos or carousels can become ineligible for recommendation to
+  non-followers; eligibility returns once most recent posts (rolling 30 days) are original.
+- Professional accounts can check Account Status for recommendation eligibility (the owner checked on 7 Dec 2026: nothing
+  unusual shown).
+- Meta policy forbids republishing other users' content; clips only from official accounts.

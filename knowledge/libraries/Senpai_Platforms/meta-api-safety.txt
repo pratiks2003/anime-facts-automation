@@ -1,0 +1,10 @@
+# Meta / Instagram API safety (our own history + Meta docs)
+
+- Our Instagram API access was blocked twice after bursts of calls: 26 Nov 2026 (test bursts from a laptop + GitHub) and
+  28 Nov 2026 (after Facebook setup; fixed with a fresh system-user token). Since then: Instagram calls only from GitHub
+  Actions, spaced out; on "API access blocked" (subcode 5258005) stop immediately - never retry.
+- Owner ceiling: at most 6 posts per 24 h, at least 90 minutes apart (code enforces it).
+- Meta's documented limits (checked 29 Nov 2026): Instagram 100 API-published posts per 24 h; Facebook Reels 30 per 24 h.
+- The metrics job reads insights for about 60 posts per run (about 60 Instagram calls) - do not run it in quick succession.
+- Facebook Reels: our Meta app is in Development mode, so our Facebook Reels are visible only to app-role users until the
+  app is switched to Live (owner action, not done yet).

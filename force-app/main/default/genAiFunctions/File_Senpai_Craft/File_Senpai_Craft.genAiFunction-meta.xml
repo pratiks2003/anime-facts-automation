@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>How to make great anime Reels and Shorts: formats, hooks, effects, quizzes, series, carousels, voice, captions - with the reason each works.</description>
+    <developerName>File_Senpai_Craft</developerName>
+    <invocationTarget>File_Senpai_Craft_1Cx_W0qb8446c19</invocationTarget>
+    <invocationTargetType>retriever</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>File_Senpai_Craft</localDeveloperName>
+    <masterLabel>Get Information from Senpai_Craft</masterLabel>
+    <progressIndicatorMessage>Getting information...</progressIndicatorMessage>
+</GenAiFunction>

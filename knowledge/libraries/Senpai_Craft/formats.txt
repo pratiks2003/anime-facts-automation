@@ -1,0 +1,12 @@
+# Formats - what each is good for (team know-how; the scoreboard by_format is the judge)
+
+- Fact / Hidden Details: one strong, surprising verified fact per beat. Hidden Details ("things you missed") earns rewatches.
+- Backstory: a character's past told as a story with a turn at the end.
+- Fan Theory / What If: speculation built on verified facts - always framed as a theory, never stated as canon.
+- Who Would Win: a debate starter. Comments come from people disagreeing - end with "who wins? comment".
+- Ranking: countdown structure (#5 -> #1) keeps people to the end; the #1 is the payoff.
+- Quiz works best as "Guess Who": 3 clues with the character hidden, then the reveal (flash + zoom on the reveal). Viewers
+  guess in the comments and watch to the end to check - good for comments and full watch-throughs.
+- News formats (Why It's Trending, Just Announced, Hype Check, This Week's Drops, Season Preview) need a real fresh headline,
+  not lore - they also work when a show has few verified facts.
+- Lore formats need enough verified facts on the exact angle; check search_knowledge / find_facts before committing.

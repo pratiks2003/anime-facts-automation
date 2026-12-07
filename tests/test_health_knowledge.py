@@ -31,6 +31,37 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class AgentLibraryTests(unittest.TestCase):
+    def test_seed_files_and_agent_notes_by_topic(self):
+        import tempfile
+        from pathlib import Path
+        from tools.sync_knowledge import library_documents, library_ids, sync_library
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "Senpai_Craft").mkdir()
+            (Path(d) / "Senpai_Craft" / "hooks.txt").write_text("hook know-how")
+            notes = [{"Library__c": "Senpai_Craft", "Topic__c": "YouTube titles", "Lesson__c": "Questions win.", "Recorded_By__c": "Strategist",
+                      "CreatedDate": "2026-12-08T01:00:00Z"},
+                     {"Library__c": None, "Area__c": "writing", "Lesson__c": "Short lines.", "Source_Reel__c": "R-1"}]
+            craft = library_documents("Senpai_Craft", notes, Path(d))
+            self.assertEqual(sorted(craft), ["agent-notes-youtube-titles.txt", "hooks.txt"])
+            self.assertIn(b"Questions win.", craft["agent-notes-youtube-titles.txt"])
+            learn = library_documents("Senpai_Learnings", notes, Path(d))
+            self.assertIn(b"(Reel R-1)", learn["agent-notes-writing.txt"])
+        self.assertEqual(set(library_ids()), {"Senpai_Craft", "Senpai_Platforms", "Senpai_Learnings", "Senpai_Audience"})
+
+        class FakeLib:
+            def __init__(self, files): self.existing, self.calls = files, []
+            def files(self): return self.existing
+            def add(self, docs, first=False): self.calls.append(("add", sorted(docs), first))
+            def delete(self, fid): self.calls.append(("delete", fid))
+        empty = FakeLib({})
+        sync_library(empty, "Senpai_Craft", {"a.txt": b"1"})
+        self.assertEqual(empty.calls, [("add", ["a.txt"], True)])  # first upload builds the retriever
+        full = FakeLib({"a.txt": {"fileId": "f1", "fileSize": 9}, "old.txt": {"fileId": "f2", "fileSize": 1}})
+        sync_library(full, "Senpai_Craft", {"a.txt": b"1", "b.txt": b"2"})
+        self.assertEqual(full.calls, [("add", ["b.txt"], False), ("delete", "f1"), ("add", ["a.txt"], False), ("delete", "f2")])
+
+
 class EditorCapabilityTests(unittest.TestCase):
     def test_requests_are_validated_and_unknowns_reported(self):
         from video.editing import apply_edits, normalize_edits, style_overrides

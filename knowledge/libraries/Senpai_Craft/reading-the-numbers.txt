@@ -1,0 +1,10 @@
+# Reading the numbers like a scientist
+
+- Performance index 1.00 = a normal Reel for THIS account recently (0.6 x views / median + 0.4 x watch time / median, 30 days).
+  It is relative: if the whole account drops, the index cannot see it - get_mission_progress shows the absolute trend.
+- YouTube index is the same idea for Shorts (views + average view %), on its own scale.
+- Sample size: 1-2 Reels is a hint, not evidence. Compare groups only when each has several Reels.
+- Reels under 12 hours are too young to judge.
+- Stale metrics (hours since the last sync on the scoreboard) mean today's numbers are not in yet - say so and lean on older
+  evidence.
+- Separate what the data proves from what it suggests, and say how you would test the suggestion.

@@ -9,6 +9,10 @@
   python -m tools.sync_knowledge            # GitHub: mirror facts (+ library if the user may manage it)
   python -m tools.sync_knowledge --cli      # laptop: library refresh through the logged-in sf CLI (admin)
   python -m tools.sync_knowledge --dry-run  # only show what would change
+
+3. The agents' own libraries (knowledge/libraries/<Library>/): Senpai_Craft, Senpai_Platforms, Senpai_Learnings and
+   Senpai_Audience. Each gets its seed .txt files plus the agents' notes from Agent_Lesson__c (add_knowledge /
+   record_lesson), one file per topic. Lessons without a library go to Senpai_Learnings. Retired notes drop out.
 """
 
 from __future__ import annotations
@@ -118,7 +122,8 @@ class Library:
     def delete(self, file_id: str) -> None:
         self.sf.request("DELETE", f"{self.base}/files/{file_id}", version=API)
 
-    def add(self, docs: Dict[str, bytes]) -> None:
+    def add(self, docs: Dict[str, bytes], first: bool = False) -> None:
+        """Upload files. The first upload to an empty library goes to /indexing (that also builds its retriever)."""
         names = list(docs)
         resp = self.sf.request("POST", f"{self.base}/file-upload-urls", {"files": [{"fileName": n} for n in names]},
                                version=API) or {}
@@ -134,7 +139,7 @@ class Library:
                 if r.status >= 300:
                     raise RuntimeError(f"upload of {name} failed: HTTP {r.status}")
             uploaded.append({"filePath": entry["filePath"], "fileSize": len(docs[name])})
-        self.sf.request("POST", f"{self.base}/files", {"uploadedFiles": uploaded}, version=API)
+        self.sf.request("POST", f"{self.base}/{'indexing' if first else 'files'}", {"uploadedFiles": uploaded}, version=API)
 
 
 class CliSalesforce:
@@ -174,6 +179,76 @@ def plan(docs: Dict[str, bytes], existing: Dict[str, dict]) -> Dict[str, List[st
     return {"new": new, "changed": changed}
 
 
+LIBRARIES_DIR = ROOT / "knowledge" / "libraries"
+
+
+def library_ids() -> Dict[str, str]:
+    try:
+        return json.loads((LIBRARIES_DIR / "libraries.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def slug(text: str) -> str:
+    out = "".join(c if c.isalnum() else "-" for c in str(text or "").lower()).strip("-")
+    while "--" in out:
+        out = out.replace("--", "-")
+    return out[:60] or "general"
+
+
+def library_documents(name: str, notes: List[dict], root: Path = LIBRARIES_DIR) -> Dict[str, bytes]:
+    """Seed files of one library + its agent notes (one "agent-notes-<topic>.txt" per topic)."""
+    docs = {f.name: f.read_bytes() for f in sorted((root / name).glob("*.txt"))}
+    by_topic = defaultdict(list)
+    for n in notes:
+        lib = n.get("Library__c") or "Senpai_Learnings"
+        if lib == name and (n.get("Lesson__c") or "").strip():
+            by_topic[slug(n.get("Topic__c") or n.get("Area__c") or "general")].append(n)
+    for topic, rows in sorted(by_topic.items()):
+        lines = [f"# {name} / {topic} - notes the agents wrote from their own results", "",
+                 "Hypotheses and lessons from our channel. Newer notes can overrule older ones; check the evidence.", ""]
+        for r in rows:
+            lines += [f"## {str(r.get('CreatedDate') or '')[:10]} by {r.get('Recorded_By__c') or 'agent'}"
+                      + (f" (Reel {r['Source_Reel__c']})" if r.get("Source_Reel__c") else ""), r["Lesson__c"].strip(), ""]
+        docs[f"agent-notes-{topic}.txt"] = "\n".join(lines).encode("utf-8")
+    return docs
+
+
+def agent_notes(sf) -> List[dict]:
+    return sf.query("SELECT Library__c, Topic__c, Area__c, Lesson__c, Recorded_By__c, Source_Reel__c, CreatedDate "
+                    "FROM Agent_Lesson__c WHERE Active__c = true ORDER BY CreatedDate ASC LIMIT 2000") or []
+
+
+def sync_library(lib: "Library", name: str, docs: Dict[str, bytes], dry_run: bool = False) -> None:
+    existing = lib.files()
+    todo = plan(docs, existing)
+    gone = [n for n in existing if n not in docs]
+    log(f"{name}: {len(docs)} files locally, {len(existing)} in the library; new: {todo['new'] or '-'}; "
+        f"changed: {todo['changed'] or '-'}; removed: {gone or '-'}")
+    if dry_run:
+        return
+    if todo["new"]:
+        lib.add({n: docs[n] for n in todo["new"]}, first=not existing)
+    for n in todo["changed"]:
+        lib.delete(existing[n]["fileId"])
+        lib.add({n: docs[n]})
+    for n in gone:
+        lib.delete(existing[n]["fileId"])
+
+
+def sync_agent_libraries(sf, dry_run: bool = False, opener: Callable = urllib.request.urlopen) -> None:
+    try:
+        notes = agent_notes(sf)
+    except Exception as exc:
+        log(f"agent notes not readable ({str(exc)[:120]}); syncing seed files only")
+        notes = []
+    for name, library_id in library_ids().items():
+        try:
+            sync_library(Library(sf, library_id, opener), name, library_documents(name, notes), dry_run)
+        except Exception as exc:
+            log(f"{name}: library sync failed ({str(exc)[:160]})")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -190,6 +265,7 @@ def main(argv=None) -> int:
             log(f"{mirror_facts(sf, records)} of {len(records)} facts mirrored to Anime_Knowledge__c (find_facts)")
         except Exception as exc:
             log(f"fact mirror failed: {exc}")
+    sync_agent_libraries(sf, args.dry_run)
     lib = Library(sf)
     try:
         existing = lib.files()

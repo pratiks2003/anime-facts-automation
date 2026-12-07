@@ -1,0 +1,9 @@
+# Running experiments
+
+- Change one thing at a time when you want to know what caused a result; otherwise you only know that something changed.
+- Give both arms a fair, balanced share of posts (similar shows / formats / slots) so the comparison is about the variable.
+- get_scoreboard tests reports each test's arms, n and a verdict. Wait for a real verdict before locking a winner in.
+- Built-in test variables: hashtags (hashtag_share), voice (style voice_gender), length (style target_seconds), hook type,
+  share reason, trending Instagram audio vs library music (trending_audio_share; scoreboard by_audio).
+- When a test is decided, lock the winner into the playbook and record the result in the Learnings library with the numbers.
+- Nothing is rolled back automatically: you own keeping or undoing changes (get_playbook recent_changes shows results).

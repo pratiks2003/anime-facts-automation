@@ -85,7 +85,7 @@ def learning_inputs(sf, format_name: str) -> tuple:
         rows = sf.query("SELECT Hook_Lessons__c FROM Performance_Review__c ORDER BY CreatedDate DESC LIMIT 1")
         if rows and rows[0].get("Hook_Lessons__c"):
             lessons = [l.strip() for l in rows[0]["Hook_Lessons__c"].splitlines() if l.strip()][:5]
-        agent = sf.query("SELECT Lesson__c FROM Agent_Lesson__c WHERE Active__c = true AND Area__c IN "
+        agent = sf.query("SELECT Lesson__c FROM Agent_Lesson__c WHERE Active__c = true AND Library__c = null AND Area__c IN "
                          "('planning', 'writing', 'visuals') ORDER BY CreatedDate DESC LIMIT 8") or []
         lessons = [r["Lesson__c"] for r in agent if r.get("Lesson__c")] + lessons
         ideas = sf.query("SELECT Id, Name, Anime__c FROM Topic_Idea__c WHERE Status__c = 'New' AND "
@@ -1086,7 +1086,8 @@ def generate(args, sf) -> int:
     cross_post_reel(urls.get(f"{cid}.mp4"), manifest["caption"])  # off unless FB_PAGE_ID is configured
     from integrations.youtube import upload_short
 
-    sf.record_youtube(cid, upload_short(Path(manifest["video"]), manifest["caption"], plan.anime))  # off unless YT_REFRESH_TOKEN is set
+    sf.record_youtube(cid, upload_short(Path(manifest["video"]), manifest["caption"], plan.anime,
+                                        youtube=showrunner_directive(sf, cid).get("youtube")))  # off unless YT_REFRESH_TOKEN is set
     sf.job_update(job, Status__c="Succeeded", Stage__c="Published", Completed_At__c=now_iso())
     log(f"published: {permalink}")
     return 0
@@ -1156,7 +1157,7 @@ def publish(args, sf) -> int:
     cross_post_reel(main_url, rows[0]["Caption__c"] or "")  # off unless FB_PAGE_ID is configured
     from integrations.youtube import upload_short
 
-    sf.record_youtube(cid, upload_short(video, rows[0]["Caption__c"] or ""))  # off unless YT_REFRESH_TOKEN is configured
+    sf.record_youtube(cid, upload_short(video, rows[0]["Caption__c"] or "", youtube=showrunner_directive(sf, cid).get("youtube")))  # off unless YT_REFRESH_TOKEN is configured
     sf.job_update(job, Status__c="Succeeded", Stage__c="Published", Completed_At__c=now_iso())
     return 0
 

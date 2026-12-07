@@ -1,0 +1,9 @@
+# Image carousels
+
+- A carousel is swipeable slides, not a video: cover slide with a big hook, one fact per slide, last slide asks to save and
+  follow.
+- List-style angles earn saves and shares ("7 things you missed about X", rankings, hidden details, who would win).
+- Every slide is one VERIFIED fact. An angle the facts do not cover (fresh manga lore, trend rumours) produces a cover that
+  promises more than the slides deliver - pick an angle the facts support (a character, a group, a theme).
+- Carousels are scored only against other carousels (views + saves + shares). Our carousels got 0-5 views each from 1 to 6
+  Dec 2026 - whether they are worth a daily slot is an open question for the Strategist.

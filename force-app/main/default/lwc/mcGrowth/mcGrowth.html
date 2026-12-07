@@ -48,6 +48,33 @@
             </template>
             <template lwc:else><div class="card empty">No measurements yet - they appear after the next metrics run.</div></template>
             <section class="section">
+                <div class="section-title">Agents' journal <span class="hint">in their own words</span></div>
+                <div class="card">
+                    <template lwc:if={hasJournal}>
+                        <template for:each={journalRows} for:item="j">
+                            <div key={j.key} class="srow">
+                                <div class="row between"><span class="pill">{j.kind}</span><span class="tiny faint">{j.who} · {j.when}</span></div>
+                                <div class="small">{j.entry}</div>
+                            </div>
+                        </template>
+                    </template>
+                    <template lwc:else><div class="tiny faint">Nothing written yet.</div></template>
+                </div>
+            </section>
+            <template lwc:if={hasCheckins}>
+                <section class="section">
+                    <div class="section-title">Check-ins they booked <span class="hint">they wake themselves up</span></div>
+                    <div class="card">
+                        <template for:each={checkinRows} for:item="c">
+                            <div key={c.key} class="srow">
+                                <div class="row between"><span class="small strong">{c.agent}</span><span class="tiny faint">{c.when}</span></div>
+                                <div class="tiny muted">{c.reason}</div>
+                            </div>
+                        </template>
+                    </div>
+                </section>
+            </template>
+            <section class="section">
                 <div class="section-title">Posting schedule <span class="hint">set by the agents, IST</span></div>
                 <div class="card">
                     <template for:each={scheduleRows} for:item="s">

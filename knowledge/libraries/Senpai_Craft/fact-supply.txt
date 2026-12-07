@@ -1,0 +1,9 @@
+# When a show runs out of facts
+
+- fact_inventory on the scoreboard shows verified facts per show. A thin show (few facts) produces thin, repetitive or held
+  Reels on lore formats.
+- Options: switch to a news format if there is a real headline, pick a different show, or ask for a fact top-up (the weekly
+  fact-topup job adds verified Wikipedia facts for the best shows).
+- Never tell the owner to "add facts": a running-dry show is a strategy signal (rest it or switch), not owner work.
+- Fans often know newer chapters / episodes than our facts. Never present an old fact as the latest; frame uncertain
+  current events as a question.

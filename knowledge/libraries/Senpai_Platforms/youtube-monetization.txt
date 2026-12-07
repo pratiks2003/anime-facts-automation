@@ -1,0 +1,11 @@
+# YouTube monetization (YouTube Partner Program)
+Source: https://support.google.com/youtube/answer/72851 and https://support.google.com/youtube/answer/13429240 (checked 7 Dec 2026)
+
+- First stage (fan funding, Shopping): 500 subscribers + 3 valid public uploads in the last 90 days + either 3,000 valid
+  public watch hours in the last 12 months or 3 million valid public Shorts views in the last 90 days.
+- Ad revenue sharing: 1,000 subscribers + either 4,000 valid public watch hours (long-form, 365 days) or 10 million valid
+  public Shorts views in the last 90 days.
+- YouTube announced (support.google.com/youtube/thread/451804019) that from 1 Feb 2027 new applicants need 20 million Shorts
+  views in 90 days (or 8,000 watch hours) plus 1,000 subscribers; the 500-subscriber stage is unchanged.
+- Every channel that meets the numbers goes through a review.
+- Our channel on 7 Dec 2026: 13 subscribers, 14,497 Shorts views in 90 days, 35 videos.

@@ -377,6 +377,14 @@ public without sharing class PublicAdminMirrorController {
             out.put('mission', new Map<String, Object>{ 'hasData' => false });
         }
         try {
+            List<Object> journal = new List<Object>();
+            for (Object o : ShowrunnerJournal.read()) { if (journal.size() < 15) journal.add(o); }
+            out.put('journal', journal);
+            out.put('checkins', ShowrunnerCheckIn.upcoming());
+        } catch (Exception e) {
+            out.put('journal', new List<Object>());
+        }
+        try {
             List<Map<String, Object>> rows = new List<Map<String, Object>>();
             for (String k : Playbook.SPEC.keySet()) {
                 rows.add(new Map<String, Object>{ 'key' => k, 'value' => JSON.serialize(trimDeep(playbookValue(pb, k), 0)),

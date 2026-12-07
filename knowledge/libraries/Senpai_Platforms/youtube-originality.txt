@@ -1,0 +1,10 @@
+# YouTube originality: inauthentic and reused content
+Source: https://support.google.com/youtube/answer/1311392 , https://support.google.com/youtube/blog/356734251 (July 2025),
+https://support.google.com/youtube/answer/12504220 (checked 7 Dec 2026)
+
+- "Inauthentic content" (formerly "repetitious") covers mass-produced or repetitive content; channels whose videos feel
+  interchangeable or template-made can be refused monetization. Applies to the whole channel.
+- Reused content (others' clips, compilations, little added value) is assessed separately from copyright.
+- Using AI is not disqualifying on its own; content must be original and add value.
+- Shorts views of unedited clips from others' movies / TV, reuploads and compilations without original content do not count
+  toward monetized Shorts views.

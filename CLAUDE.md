@@ -10,6 +10,9 @@ They get a mission (build a channel people love; monetization is a milestone, no
 (`get_mission_progress`), what fans say (`get_audience_voice`) and full access. The Strategist owns the schedule
 (playbook `slot_times`: Morning/Midday/Evening/Night/Extra Reels + Carousel, any time or "off"). Never re-add fixed
 strategy rules to the agents or code; phrase things as goals, evidence and platform facts.
+**Since 8 Dec (v30)** they also have a journal (shown on the website), four Data 360 libraries they search and grow
+(Senpai_Craft / Platforms / Learnings / Audience via add_knowledge), self-booked check-ins, run_job, predictions with post-mortems,
+and their own YouTube titles. Copilot can propose Salesforce changes, but those PRs wait for the owner.
 Owner goal: a channel people love (views, followers, reach, monetization on the way), zero intervention, zero paid APIs.
 
 ## Non-negotiable rules

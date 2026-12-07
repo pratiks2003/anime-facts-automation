@@ -85,6 +85,11 @@ class YouTubeTests(unittest.TestCase):
         m = shorts_metadata("Gear 5 is wild | One Piece\n#onepiece #anime", "One Piece")
         self.assertEqual(m["snippet"]["title"], "Gear 5 is wild | One Piece #Shorts")
         self.assertEqual(m["snippet"]["tags"], ["onepiece", "anime"])
+        own = shorts_metadata("cap #x", "One Piece", {"title": "Why Zoro never gets lost", "description": "Zoro's map problem.",
+                                                     "tags": ["#zoro", "one piece"]})
+        self.assertEqual(own["snippet"]["title"], "Why Zoro never gets lost #Shorts")
+        self.assertEqual(own["snippet"]["description"], "Zoro's map problem.")
+        self.assertEqual(own["snippet"]["tags"], ["zoro", "one piece"])
         for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
             os.environ.pop(k, None)
         self.assertIsNone(upload_short("x.mp4", "cap"))

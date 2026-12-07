@@ -26,6 +26,14 @@ public with sharing class ShowrunnerSubmitPlan {
         public String hookSpoken;
         @InvocableVariable(label='Share reason' description='Why a viewer would SEND this Reel to a friend (e.g. "send it to your friend who loves Nami")')
         public String shareReason;
+        @InvocableVariable(label='Prediction' description='Your prediction before it posts: views after 24 h on Instagram and on YouTube, and why (checked against reality in the post-mortem)')
+        public String prediction;
+        @InvocableVariable(label='YouTube title' description='Title written for YouTube Shorts viewers and search (max ~90 characters; #Shorts is added). Empty = taken from the caption.')
+        public String youtubeTitle;
+        @InvocableVariable(label='YouTube description' description='Description for YouTube (first line matters most; can include a question for comments and a few hashtags). Empty = the caption.')
+        public String youtubeDescription;
+        @InvocableVariable(label='YouTube tags' description='Optional comma-separated tags for YouTube, e.g. one piece, zoro, anime theory')
+        public String youtubeTags;
     }
     public class Result {
         @InvocableVariable(label='Outcome' description='Whether rendering started')
@@ -63,6 +71,16 @@ public with sharing class ShowrunnerSubmitPlan {
         if (String.isNotBlank(q.hookSpoken)) hooks.put('spoken', q.hookSpoken.abbreviate(200));
         if (!hooks.isEmpty()) plan.put('hooks', hooks);
         if (String.isNotBlank(q.shareReason)) plan.put('share_reason', q.shareReason.abbreviate(200));
+        if (String.isNotBlank(q.prediction)) plan.put('prediction', q.prediction.trim().abbreviate(500));
+        Map<String, Object> youtube = new Map<String, Object>();
+        if (String.isNotBlank(q.youtubeTitle)) youtube.put('title', q.youtubeTitle.trim().abbreviate(90));
+        if (String.isNotBlank(q.youtubeDescription)) youtube.put('description', q.youtubeDescription.trim().abbreviate(1500));
+        if (String.isNotBlank(q.youtubeTags)) {
+            List<String> tags = new List<String>();
+            for (String t : q.youtubeTags.split(',')) if (String.isNotBlank(t) && tags.size() < 15) tags.add(t.trim().abbreviate(30));
+            youtube.put('tags', tags);
+        }
+        if (!youtube.isEmpty()) plan.put('youtube', youtube);
         plan.put('scoreboard_at_plan', record);  // what the evidence really said, for the Strategist's audit
         c.Showrunner_Directive__c = JSON.serialize(plan).abbreviate(5000);
         c.Topic__c = q.topic == null ? c.Topic__c : q.topic.abbreviate(255);
@@ -73,10 +91,16 @@ public with sharing class ShowrunnerSubmitPlan {
         update c;
         System.enqueueJob(new ReelDispatchQueueable(new List<Id>{ c.Id }, ReelDispatchQueueable.GENERATE));
         ShowrunnerSupport.log('Planner', 'Submit Plan', q.reelId, JSON.serialize(plan), false, 'info');
+        // the post-mortem: the Planner is woken a day after the slot to compare its prediction with what happened
+        Datetime slotAt = [SELECT Scheduled_For__c FROM Anime_Content__c WHERE Id = :c.Id].Scheduled_For__c;
+        Integer hours = slotAt == null ? 26 : Math.max(1, (Integer) ((slotAt.getTime() - Datetime.now().getTime()) / 3600000) + 26);
+        String booked = ShowrunnerCheckIn.book('Planner', hours, 'Post-mortem for ' + q.reelId + ': compare your prediction ('
+            + (String.isBlank(q.prediction) ? 'none given' : q.prediction.trim().abbreviate(300)) + ') with the real numbers on Instagram and YouTube '
+            + '(get_reel_report). Why was it right or wrong? Save what you learned (add_knowledge to Senpai_Learnings) and journal it.', q.reelId);
         r.outcome = 'Planned and rendering: ' + q.show + ' / ' + q.format + ' / ' + q.topic + '. Scoreboard fact check: '
             + (record == null ? q.show + ' has no scored Reels yet (this is an exploration slot)'
                : q.show + ' avg index ' + record.get('avg_index') + ' over ' + record.get('n') + ' Reels, status ' + record.get('status') + ', last verdicts (newest first) '
-                 + record.get('last_verdicts')) + '. Best shows on this account: ' + best() + '.';
+                 + record.get('last_verdicts')) + '. Best shows on this account: ' + best() + '. ' + booked;
         return new List<Result>{ r };
     }
 

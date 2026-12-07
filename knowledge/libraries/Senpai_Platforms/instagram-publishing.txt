@@ -1,0 +1,8 @@
+# Instagram publishing facts (Meta docs, checked 29 Nov 2026)
+
+- Own-account publishing needs only Standard Access (no Business Verification, no App Review).
+- Instagram Audio API (GET /ig_audio, attach via audio_configuration with video_url): licensed tracks, no preview, no start
+  point; the trending list is regional.
+- Carousels: one child container per image (JPEG only, max 8 MB, aspect 4:5 to 1.91:1, up to 20 items), public image URLs;
+  a carousel counts as one post; carousel insights have no watch time.
+- Hashtag search needs App Review and omits video URLs for copyrighted audio.

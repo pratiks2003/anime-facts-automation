@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Topic__c</fullName>
+    <description>Topic inside the library (becomes the file name, e.g. hooks, youtube-retention).</description>
+    <label>Topic</label>
+    <length>80</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

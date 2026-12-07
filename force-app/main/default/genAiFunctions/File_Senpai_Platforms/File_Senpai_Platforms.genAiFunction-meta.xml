@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiFunction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Instagram, YouTube and Facebook facts (monetization, originality, limits, policies), each with its official source and date.</description>
+    <developerName>File_Senpai_Platforms</developerName>
+    <invocationTarget>File_Senpai_Platforms_1Cx_W0qffeeb053</invocationTarget>
+    <invocationTargetType>retriever</invocationTargetType>
+    <isConfirmationRequired>false</isConfirmationRequired>
+    <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+    <localDeveloperName>File_Senpai_Platforms</localDeveloperName>
+    <masterLabel>Get Information from Senpai_Platforms</masterLabel>
+    <progressIndicatorMessage>Getting information...</progressIndicatorMessage>
+</GenAiFunction>

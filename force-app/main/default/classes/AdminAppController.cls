@@ -199,6 +199,14 @@ public with sharing class AdminAppController {
             out.put('mission', new Map<String, Object>{ 'hasData' => false });
         }
         try {
+            List<Object> journal = new List<Object>();
+            for (Object o : ShowrunnerJournal.read()) { if (journal.size() < 15) journal.add(o); }
+            out.put('journal', journal);
+            out.put('checkins', ShowrunnerCheckIn.upcoming());
+        } catch (Exception e) {
+            out.put('journal', new List<Object>());
+        }
+        try {
             Map<String, Object> values = Playbook.getAll();
             Map<String, String> what = Playbook.explanations();
             List<Map<String, Object>> rows = new List<Map<String, Object>>();

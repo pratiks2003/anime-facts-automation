@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Library__c</fullName>
+    <description>Data 360 library this note belongs to (Senpai_Craft, Senpai_Platforms, Senpai_Learnings, Senpai_Audience); blank = Senpai_Learnings.</description>
+    <label>Library</label>
+    <length>40</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

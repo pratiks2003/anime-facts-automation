@@ -2,7 +2,9 @@ name: Copilot fix
 run-name: "Copilot fix: ${{ inputs.title }}"
 
 # An agent's improvement request -> GitHub Copilot CLI (the owner's Copilot plan, COPILOT_GITHUB_TOKEN) changes the
-# Python code -> our own tests run -> a pull request that merges itself when safe (tests pass, none removed, <= 400 lines).
+# code -> our own tests run -> a pull request. Python-only changes merge themselves when safe (tests pass, none removed,
+# <= 400 lines). Salesforce changes (force-app/: Apex, agent, fields) NEVER merge themselves: the pull request waits for the
+# owner, who reviews and deploys it.
 # Copilot never sees the repo write token: checkout keeps no credentials and the push happens in a later step.
 
 on:
@@ -68,14 +70,20 @@ jobs:
           Details: ${DETAILS}
 
           Rules:
-          - Change only Python code and tests (pipeline/, video/, research/, integrations/, content/, rag/, trends/,
-            tools/, tests/). Never touch .github/, force-app/ (Salesforce), secrets, requirements files or assets/.
-          - If the request needs a Salesforce/agent change or is unclear or risky, change NOTHING and explain why.
+          - You may change Python code and tests (pipeline/, video/, research/, integrations/, content/, rag/, trends/,
+            tools/, tests/) and Salesforce metadata in force-app/ (Apex classes with their test classes, the agent bundle,
+            fields, LWC). Never touch .github/, secrets, requirements files or assets/.
+          - Salesforce changes are only proposed: the owner reviews and deploys them. Follow the Gotchas in CLAUDE.md
+            (new invocable / REST classes need InstaAgent_Integration classAccesses; every Apex change needs a test class
+            that covers it; exception class names end in "Exception"). Never weaken the posting limit
+            (Playbook.MAX_POSTS_PER_DAY / POST_GAP_MINUTES) or add fixed strategy rules for the agents.
+          - If the request is unclear or risky, change NOTHING and explain why.
           - Smallest correct change. Keep the existing style. Add or update a unit test for the behaviour you change.
           - Run: python -m unittest discover -s tests -t . -q   and make sure everything passes.
           - No new dependencies, no network calls to Instagram, Meta or YouTube.
           - Finish by writing a short plain-English summary (what you changed and why, or why you changed nothing)
-            to the file .copilot-summary.md in the repository root.
+            to the file .copilot-summary.md in the repository root. If you changed force-app/, add a line listing the
+            exact paths to deploy and the test classes to run.
           EOF
           set +e
           copilot -p "$(cat "$RUNNER_TEMP/prompt.txt")" \
@@ -89,8 +97,8 @@ jobs:
       - name: Keep only allowed changes
         run: |
           mv .copilot-summary.md "$RUNNER_TEMP/summary.md" 2>/dev/null || echo "(Copilot wrote no summary)" > "$RUNNER_TEMP/summary.md"
-          git checkout -- .github force-app assets requirements*.txt 2>/dev/null || true
-          git clean -fdq -- .github force-app assets 2>/dev/null || true
+          git checkout -- .github assets requirements*.txt 2>/dev/null || true
+          git clean -fdq -- .github assets 2>/dev/null || true
           git status --short
           git diff --stat
 
@@ -126,6 +134,12 @@ jobs:
             [ -n "$ACTIVITY" ] && echo "Salesforce activity: ${ACTIVITY}"
             echo
             echo "**Our tests:** $([ "$PASSED" = true ] && echo 'all passed' || echo 'FAILED - do not merge')"
+            if git diff --name-only main HEAD | grep -q '^force-app/'; then
+              echo
+              echo "**Salesforce change - waits for you.** Files:"
+              git diff --name-only main HEAD | grep '^force-app/' | sed 's/^/- /'
+              echo "Deploy after review with sf project deploy start (Apex tests in the org check it)."
+            fi
             echo
             echo "**Copilot's summary:**"
             cat "$RUNNER_TEMP/summary.md"
@@ -148,6 +162,9 @@ jobs:
           [ "$PASSED" = true ] || why="tests failed"
           [ "$tests_after" -ge "$TESTS_BEFORE" ] || why="${why:+$why, }tests were removed ($TESTS_BEFORE -> $tests_after)"
           [ "$changed" -le 400 ] || why="${why:+$why, }change too big ($changed lines)"
+          if git diff --name-only main HEAD | grep -q '^force-app/'; then
+            why="${why:+$why, }it changes Salesforce (force-app/), which only the owner deploys"
+          fi
           if [ -z "$why" ]; then
             gh pr merge "$branch" --squash --delete-branch && echo "Merged ($changed lines)." | tee -a "$GITHUB_STEP_SUMMARY"
           else

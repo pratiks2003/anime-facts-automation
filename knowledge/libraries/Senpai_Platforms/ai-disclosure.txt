@@ -1,0 +1,8 @@
+# AI disclosure rules
+YouTube - source: https://support.google.com/youtube/answer/14328491 , https://blog.youtube/news-and-events/disclosing-ai-generated-content/ (checked 7 Dec 2026)
+- Disclosure is required for realistic altered or synthetic content: a real person appearing to say or do something they
+  did not, altered footage of real events or places, realistic scenes that never happened.
+- Not required: clearly animated or fantastical content, AI used for scripts, ideas or captions.
+Instagram - source: Instagram Platform changelog, 22 Jun 2026 (developers.facebook.com/documentation/instagram-platform/changelog)
+- The Content Publishing API has an is_ai_generated parameter on media containers that applies Meta's "AI info" label
+  (for carousels: on the carousel container only). Our pipeline does not set it yet.

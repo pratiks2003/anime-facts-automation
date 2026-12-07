@@ -1,0 +1,10 @@
+# YouTube Shorts craft (team hypotheses - verify with our own YouTube numbers)
+
+- Our YouTube Shorts are re-uploads of the Reel with the Instagram caption as title/description. A YouTube-native title
+  (searchable show + character + hook, no hashtag soup) may do better - test it.
+- Retention per Short (averageViewPercentage, averageViewDuration in get_mission_progress videos_30d) shows where viewers
+  swipe away: compare Shorts that keep people with ones that lose them early - usually the hook or a slow middle.
+- Subscribers are a monetization requirement: a Short that makes people want MORE (series, recurring formats) gives a
+  reason to subscribe.
+- On 5 Dec 2026 a Short had 620 YouTube views while the same Reel had about 150 on Instagram: YouTube may be our faster
+  growing platform right now - watch get_mission_progress.

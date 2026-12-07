@@ -1,0 +1,10 @@
+# Voice, captions and replies - feeling fan-made
+
+- Everything the audience sees should feel made by a fan who follows the show week to week. Generic lines that could fit any
+  anime, stock AI phrasing ("Get ready to...", "Dive into...", "You won't believe...") and wrong or outdated facts are what
+  make fans comment "stop using AI" (it happened on 2 Dec 2026 when a reply called Sanji's Conqueror's Haki a "theory").
+- Replies: react to the exact thing the fan said, vary how replies start, not every reply needs a question or emoji, never
+  correct a fan about newer canon you cannot confirm - be curious ("wait, which chapter?").
+- Voice: Kokoro / Aura synthetic voices at about 1.1x speed, dub-style pronunciations in assets/pronunciations.json; voice
+  gender is a test arm (style voice_gender) - the scoreboard by_style compares.
+- Captions: line 1 must work before "more" and add something new (not a copy of the hook); end with one easy question.

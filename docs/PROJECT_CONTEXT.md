@@ -91,7 +91,7 @@ Incident: the posting limit was found OFF on 28 Nov (a Settings save); it was sw
 
 ## 4. The agents (Agentforce "Senpai_Showrunner", Agent Script)
 
-File: `force-app/main/default/aiAuthoringBundles/Senpai_Showrunner/Senpai_Showrunner.agent` (active **v21+**).
+File: `force-app/main/default/aiAuthoringBundles/Senpai_Showrunner/Senpai_Showrunner.agent` (active **v30**, see 12b / 12c).
 Router `showrunner` → subagents. Every agent has a long expert-persona playbook of instructions (all scenarios).
 
 | Subagent | Woken by | Owns | Main actions |
@@ -352,6 +352,31 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   30 days, 12 h+). Per-Short avg view % / seconds written by pipeline.mission (YouTube_Avg_View_Pct__c / _Seconds__c).
   Groups show yt_avg_index + yt_n next to avg_index; get_recent_reels / get_reel_report include the YouTube numbers.
 - Not built yet: reading replies under our replies on Instagram (Meta docs could not be verified).
+
+## 12c. 8 Dec 2026: self-sufficient agents (agent v30)
+- **Four agent libraries in Data 360** (SFDRIVE, ids in `knowledge/libraries/libraries.json`): Senpai_Craft (how to make great
+  Shorts/Reels), Senpai_Platforms (verified platform rules, each with URL + date), Senpai_Learnings (what worked/failed for us),
+  Senpai_Audience (what fans like/dislike). Seeds = `knowledge/libraries/<Library>/*.txt`. The agents grow them with
+  **add_knowledge** (`ShowrunnerAddKnowledge` -> Agent_Lesson__c with `Library__c` + `Topic__c`); `tools/sync_knowledge.py`
+  uploads seeds + notes (one `agent-notes-<topic>.txt` per topic; lessons without a library -> Senpai_Learnings; retired notes
+  drop out). First upload to an empty library = POST `/indexing` (builds the retriever), later = `/files`. Search actions
+  search_craft / search_platforms / search_learnings / search_audience (retriever targets in the .agent file).
+  Library notes are excluded from the pipeline's lesson prompts and get_lessons (`Library__c = null` filter).
+- **journal** (`ShowrunnerJournal`, playbook row `journal`, newest first, <= 30k chars): the agents' thoughts, plans,
+  predictions and results. Shown on the website Mission view (admin + public mirror) with upcoming check-ins.
+- **schedule_check_in** (`ShowrunnerCheckIn`): Agent_Activity__c "Check-in" (Resolved = false, Details JSON with due). The
+  hourly ReelScheduler wakes due ones (max 3 per tick, max 30 open, <= 14 days ahead: AI-budget guards) with
+  "EVENT check_in for the <Agent> ..."; the router sends it to that agent.
+- **run_job** (`ShowrunnerRunJob`): research, research_light, metrics, comments, fact_topup, knowledge_sync, analyze_reel (creates
+  a Reference_Reel__c -> analyze.yml). Burst guard on Instagram jobs (research, metrics, comments): 120 min apart, max 4 agent-
+  started per 24 h.
+- **submit_plan** takes prediction, youtubeTitle, youtubeDescription, youtubeTags (directive `prediction`, `youtube`), and books a
+  Planner post-mortem check-in ~26 h after the slot. `integrations/youtube.shorts_metadata` uses the directive's YouTube fields.
+- Instructions rewritten step by step (Planner 494 -> 873 words, Strategist 321 -> 651, Editor 724 -> 824, Insights 173 -> 215):
+  remember (journal) -> measure -> listen -> search libraries -> decide (hook / payoff / share / exploit-explore / prediction) ->
+  YouTube metadata -> submit -> journal; post-mortems feed Senpai_Learnings. Backup of v29: none in repo (git history).
+- **Copilot fix** may now change force-app/ (Salesforce). Those pull requests never merge themselves: they wait for the owner,
+  who reviews and deploys. Python-only fixes still auto-merge when safe.
 
 ## 13. Open items / ideas not built
 - Switch the Meta app to **Live** (fixes FB Reels visibility) - wait for a few calm days; Business Verification not required.

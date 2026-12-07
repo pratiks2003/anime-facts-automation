@@ -51,6 +51,21 @@ export default class PmGrowth extends LightningElement {
     pick(event) { this.view = event.currentTarget.dataset.id; }
     get isScore() { return this.view === 'score'; }
     // ---- Mission: where the channel stands (pipeline.mission -> ShowrunnerMissionProgress.summary)
+    // ---- the agents' journal + their self-booked check-ins (ShowrunnerJournal / ShowrunnerCheckIn)
+    get journalRows() {
+        return ((this.data && this.data.journal) || []).map((j, i) => ({
+            key: `j${i}`, kind: j.kind || 'thought', who: j.agent || 'Agent', when: j.at ? ago(j.at) : '',
+            entry: (j.reel ? `${j.reel}: ` : '') + (j.entry || '')
+        }));
+    }
+    get hasJournal() { return this.journalRows.length > 0; }
+    get checkinRows() {
+        return ((this.data && this.data.checkins) || []).map((c, i) => ({
+            key: `c${i}`, agent: c.agent || 'Agent', reason: c.reason || '',
+            when: c.due ? new Date(c.due).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' IST' : ''
+        }));
+    }
+    get hasCheckins() { return this.checkinRows.length > 0; }
     get isMission() { return this.view === 'mission'; }
     get mission() { return (this.data && this.data.mission) || {}; }
     get hasMission() { return !!this.mission.hasData; }

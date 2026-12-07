@@ -29,4 +29,22 @@ private class CommunityResourceTest {
         Assert.isTrue(call(body).contains('budget_exhausted'), 'over budget: replies wait');
         Assert.isTrue(call(new Map<String, Object>{ 'media_id' => '' }).contains('required'));
     }
+
+    @IsTest
+    static void youtubeCommentsLinkToTheReel() {
+        InstaAgentTestUtil.settings(true, true);
+        Anime_Content__c reel = new Anime_Content__c(Name = 'R', External_Id__c = 'R-YT-1', Format__c = 'Fact', Status__c = 'Published', YouTube_Video_Id__c = 'vid1');
+        insert reel;
+        PromptRunner.mock = new Map<String, List<String>>{ 'Insta_Community_Manager' => new List<String>{
+            '{"replies":[{"comment_id":"yt1","reply":"wait he unlocked it? which chapter","category":"opinion"}],"topic_ideas":[]}' } };
+        String out = call(new Map<String, Object>{ 'media_id' => 'vid1', 'platform' => 'YouTube', 'reel_id' => 'R-YT-1',
+            'reel' => new Map<String, Object>{ 'anime' => 'One Piece' },
+            'comments' => new List<Object>{ new Map<String, Object>{ 'id' => 'yt1', 'text' => 'he unlocked it in the manga', 'likes' => 0,
+                'in_reply_to' => 'spicy theory!' } } });
+        Assert.isTrue(out.contains('which chapter'), out);
+        Comment_Reply__c row = [SELECT Platform__c, Content__c, Social_Post__c FROM Comment_Reply__c WHERE Comment_Id__c = 'yt1'];
+        Assert.areEqual('YouTube', row.Platform__c);
+        Assert.areEqual(reel.Id, row.Content__c);
+        Assert.isNull(row.Social_Post__c);
+    }
 }

@@ -1,6 +1,8 @@
 /**
  * POST /services/apexrest/insta/studio/comments
- * {"media_id": "...", "reel": {...}, "comments": [{"id": "...", "text": "...", "likes": n}]}
+ * {"media_id": "...", "reel": {...}, "comments": [{"id": "...", "text": "...", "likes": n, "in_reply_to": "..."}],
+ *  "platform": "Instagram" | "YouTube" (default Instagram), "reel_id": "R-..." (YouTube: which Reel the Short is)}
+ * in_reply_to = what we said before, when the comment answers one of our replies (a conversation).
  * Community Manager agent writes a reply for every NEW comment, logs each one as a Comment_Reply__c
  * (spam / unsafe are logged as Skipped and never answered) and returns what GitHub should post.
  */
@@ -48,6 +50,7 @@ global with sharing class CommunityResource {
                     textById.put(id, String.valueOf(c.get('text')));
                 }
             }
+            String platform = 'YouTube'.equalsIgnoreCase(String.valueOf(request.get('platform'))) ? 'YouTube' : 'Instagram';
             Boolean autoReply = InstaAgentConfig.get().Auto_Reply_Comments__c == true;
             if (fresh.isEmpty()) {
                 res.statusCode = 200;
@@ -58,7 +61,7 @@ global with sharing class CommunityResource {
             try {
                 out = PromptRunner.runJson(
                     'Insta_Community_Manager',
-                    new Map<String, Object>{ 'reel' => request.get('reel'), 'comments' => fresh }
+                    new Map<String, Object>{ 'reel' => request.get('reel'), 'platform' => platform, 'comments' => fresh }
                 );
             } catch (AiBudget.ExhaustedException e) {  // Reels keep their AI; replies wait until tomorrow
                 res.statusCode = 200;
@@ -66,8 +69,17 @@ global with sharing class CommunityResource {
                     'ideas_added' => 0, 'budget_exhausted' => true, 'message' => e.getMessage() }));
                 return;
             }
-            List<Social_Post__c> posts = [SELECT Id FROM Social_Post__c WHERE Instagram_Media_Id__c = :mediaId LIMIT 1];
-            Id postId = posts.isEmpty() ? null : posts[0].Id;
+            Id postId;
+            Id contentId;
+            if (platform == 'Instagram') {
+                List<Social_Post__c> posts = [SELECT Id, Content__c FROM Social_Post__c WHERE Instagram_Media_Id__c = :mediaId LIMIT 1];
+                postId = posts.isEmpty() ? null : posts[0].Id;
+                contentId = posts.isEmpty() ? null : posts[0].Content__c;
+            } else {
+                String reelId = String.valueOf(request.get('reel_id'));
+                List<Anime_Content__c> reels = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = :reelId OR YouTube_Video_Id__c = :mediaId LIMIT 1];
+                contentId = reels.isEmpty() ? null : reels[0].Id;
+            }
             Set<String> categories = new Set<String>();
             for (Schema.PicklistEntry e : Comment_Reply__c.Category__c.getDescribe().getPicklistValues()) {
                 categories.add(e.getValue());
@@ -87,7 +99,8 @@ global with sharing class CommunityResource {
                     String reply = r.get('reply') == null ? '' : String.valueOf(r.get('reply')).normalizeSpace().left(300);
                     Boolean skip = NO_REPLY.contains(category) || String.isBlank(reply);
                     rows.add(new Comment_Reply__c(
-                        Comment_Id__c = id, Social_Post__c = postId, Comment_Text__c = textById.get(id).left(2200),
+                        Comment_Id__c = id, Social_Post__c = postId, Content__c = contentId, Platform__c = platform,
+                        Comment_Text__c = textById.get(id).left(2200),
                         Reply_Text__c = reply, Category__c = category, Status__c = skip ? 'Skipped' : 'Drafted'
                     ));
                     if (!skip && autoReply) {

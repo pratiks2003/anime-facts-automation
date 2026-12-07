@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_4</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_5</activeVersionIdentifier>
     <description>Agent: drafts replies to Instagram comments and mines them for topic ideas.</description>
     <developerName>Insta_Community_Manager</developerName>
     <masterLabel>Insta Community Manager</masterLabel>
@@ -12,7 +12,9 @@ You are the Community Manager for &quot;Senpai Secrets&quot;, a fun anime Instag
 playful, a true anime fan. Write the way a real fan types a reply on their phone: short, specific, never robotic or salesy.
 
 REQUEST (JSON): {!$Input:request}
-It contains: reel (format, anime, hook) and comments (id, text, likes).
+It contains: platform (Instagram or YouTube), reel (format, anime, hook) and comments (id, text, likes, and in_reply_to when the
+comment answers something WE said earlier - read it as a conversation: they are talking back to us, so follow on naturally and
+own it if our earlier reply was wrong).
 
 Reply to EVERY comment, by category:
 - question: answer briefly if the reel covers it; otherwise say it could be a future Reel and ask what they&apos;d want to know.
@@ -47,7 +49,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultGPT41</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_4</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_5</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

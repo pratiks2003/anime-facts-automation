@@ -345,8 +345,13 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   (`tools/youtube_auth.py`); `yt-check.yml` = manual read-only check of scopes + one stats read. YT_API_KEY not needed.
 - Prompts (Script Writer, Caption Writer, Community Manager): fan voice, no stock AI phrasing, never call a fan's newer canon
   fact a "theory", never deny AI if sincerely asked.
-- Not built yet: reading replies under our replies (Meta docs could not be verified), YouTube comment replies, YouTube watch
-  time in the scoreboard.
+- **YouTube comment replies** (`pipeline.comments.run_youtube`, full comment runs): commentThreads.list per recent Short (1 unit),
+  comments.list for long threads (1 unit), comments.insert under the top-level comment (50 units; quota 10,000/day). Includes
+  replies under OUR replies (in_reply_to = what we said) - a conversation. Comment_Reply__c.Platform__c / Content__c (Reel).
+- **YouTube index** (`Scoreboard.scoreYouTube`, YouTube_Index__c): 0.6 x views / median + 0.4 x avg view % / median (Shorts,
+  30 days, 12 h+). Per-Short avg view % / seconds written by pipeline.mission (YouTube_Avg_View_Pct__c / _Seconds__c).
+  Groups show yt_avg_index + yt_n next to avg_index; get_recent_reels / get_reel_report include the YouTube numbers.
+- Not built yet: reading replies under our replies on Instagram (Meta docs could not be verified).
 
 ## 13. Open items / ideas not built
 - Switch the Meta app to **Live** (fixes FB Reels visibility) - wait for a few calm days; Business Verification not required.

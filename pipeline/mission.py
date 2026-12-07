@@ -141,10 +141,27 @@ def instagram_daily(sf, today: date) -> List[dict]:
     return [days[k] for k in sorted(days)]
 
 
-def youtube_reel_ids(sf) -> Dict[str, str]:
-    rows = sf.query("SELECT External_Id__c, YouTube_Video_Id__c FROM Anime_Content__c WHERE YouTube_Video_Id__c != null "
-                    "ORDER BY CreatedDate DESC LIMIT 200")
-    return {r["YouTube_Video_Id__c"]: r["External_Id__c"] for r in rows}
+def youtube_reels(sf) -> Dict[str, dict]:
+    rows = sf.query("SELECT Id, External_Id__c, YouTube_Video_Id__c, YouTube_Avg_View_Pct__c, YouTube_Avg_View_Seconds__c "
+                    "FROM Anime_Content__c WHERE YouTube_Video_Id__c != null ORDER BY CreatedDate DESC LIMIT 200")
+    return {r["YouTube_Video_Id__c"]: r for r in rows}
+
+
+def write_retention(sf, videos: dict, reels: Dict[str, dict]) -> int:
+    """Per-Short retention from YouTube Analytics -> Anime_Content__c (the scoreboard's YouTube index uses it)."""
+    records = []
+    for vid, m in (videos or {}).items():
+        reel = reels.get(vid)
+        pct, secs = m.get("averageViewPercentage"), m.get("averageViewDuration")
+        if not reel or (pct is None and secs is None):
+            continue
+        if pct == reel.get("YouTube_Avg_View_Pct__c") and secs == reel.get("YouTube_Avg_View_Seconds__c"):
+            continue
+        records.append({"attributes": {"type": "Anime_Content__c"}, "id": reel["Id"],
+                        "YouTube_Avg_View_Pct__c": pct, "YouTube_Avg_View_Seconds__c": secs})
+    for i in range(0, len(records), 200):
+        sf.request("PATCH", "composite/sobjects", {"allOrNone": False, "records": records[i:i + 200]})
+    return len(records)
 
 
 def build(previous: Optional[dict], youtube: dict, instagram: dict, ig_daily: List[dict], reel_ids: Dict[str, str],
@@ -183,13 +200,18 @@ def sync(sf, ig=None, token: Optional[str] = None, opener=urllib.request.urlopen
         log(f"instagram daily skipped: {exc}")
         ig_daily = []
     try:
-        reel_ids = youtube_reel_ids(sf)
+        reels = youtube_reels(sf)
     except Exception:
-        reel_ids = {}
-    value = build(_get(sf, KEY), youtube, instagram, ig_daily, reel_ids, now)
+        reels = {}
+    retention = 0
+    try:
+        retention = write_retention(sf, youtube.get("videos_30d"), reels)
+    except Exception as exc:
+        log(f"retention write skipped: {exc}")
+    value = build(_get(sf, KEY), youtube, instagram, ig_daily, {v: r["External_Id__c"] for v, r in reels.items()}, now)
     _put(sf, KEY, value)
     return {"youtube_parts": sorted(k for k in youtube if k != "errors"), "youtube_errors": youtube.get("errors"),
-            "instagram": instagram, "days": len(ig_daily)}
+            "instagram": instagram, "days": len(ig_daily), "retention_updated": retention}
 
 
 def main(argv=None) -> int:

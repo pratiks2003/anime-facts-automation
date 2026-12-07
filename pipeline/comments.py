@@ -13,6 +13,7 @@ import argparse
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+from typing import Optional
 
 from integrations.instagram import InstagramAPIError, client_from_env
 from integrations.salesforce import SalesforceClient, now_iso
@@ -76,6 +77,83 @@ def run(days: int = 14, max_replies: int = 30, pause: float = 4.0, sleep=time.sl
     return stats
 
 
+def youtube_conversations(threads: list, own_channel: Optional[str], token=None, replies_fn=None) -> tuple:
+    """Comments worth answering on one Short -> (comments for the Community Manager, {comment id: parent id to reply under}).
+    Top-level comments by others, plus replies by others that come after one of OUR replies in a thread (they are talking
+    back to us; in_reply_to = what we said)."""
+    comments, parent = [], {}
+    for t in threads:
+        if t.get("author_channel") and t.get("author_channel") == own_channel:
+            continue  # our own top-level comment
+        replies = t.get("replies") or []
+        ours = [r for r in replies if own_channel and r.get("author_channel") == own_channel]
+        if t.get("id") and not ours:  # already answered by us (even by hand) -> only the follow-ups matter
+            comments.append({"id": t["id"], "text": t.get("text", ""), "likes": t.get("likes", 0)})
+            parent[t["id"]] = t["id"]
+        if ours and replies_fn and t.get("total_replies", 0) > len(replies):
+            replies = replies_fn(t["id"])  # only 5 come with the thread
+        last_ours = None
+        for r in sorted(replies, key=lambda r: r.get("at") or ""):
+            if own_channel and r.get("author_channel") == own_channel:
+                last_ours = r.get("text", "")
+            elif last_ours is not None and r.get("id"):
+                comments.append({"id": r["id"], "text": r.get("text", ""), "likes": r.get("likes", 0), "in_reply_to": last_ours})
+                parent[r["id"]] = t["id"]
+    return comments, parent
+
+
+def run_youtube(sf, days: int = 14, max_replies: int = 30, pause: float = 4.0, sleep=time.sleep, opener=None) -> dict:
+    """YouTube Shorts comments: same Community Manager, replies posted with comments.insert (50 quota units each)."""
+    from integrations import youtube
+    kw = {"opener": opener} if opener else {}
+    stats = {"videos": 0, "comments_seen": 0, "replied": 0, "failed": 0, "ideas": 0}
+    token = youtube.access_token(**kw)
+    if not token:
+        return {**stats, "skipped": "no YouTube token"}
+    own = youtube.my_channel_id(token, **kw)
+    since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    reels = sf.query("SELECT External_Id__c, YouTube_Video_Id__c, Format__c, Anime__r.Name, Hook__c FROM Anime_Content__c "
+                     f"WHERE YouTube_Video_Id__c != null AND CreatedDate >= {since} ORDER BY CreatedDate DESC LIMIT 30")
+    for reel in reels:
+        if stats["replied"] >= max_replies:
+            break
+        vid = reel["YouTube_Video_Id__c"]
+        try:
+            threads = youtube.comment_threads(token, vid, **kw)
+        except Exception as exc:
+            print(f"[comments] YouTube {vid}: cannot read comments ({str(exc)[:160]})")
+            continue
+        stats["videos"] += 1
+        comments, parent = youtube_conversations(threads, own, replies_fn=lambda pid: youtube.comment_replies(token, pid, **kw))
+        stats["comments_seen"] += len(comments)
+        if not comments:
+            continue
+        info = {"format": reel.get("Format__c"), "anime": (reel.get("Anime__r") or {}).get("Name"), "hook": reel.get("Hook__c")}
+        result = sf.apex_post("insta/studio/comments", {"media_id": vid, "platform": "YouTube", "reel_id": reel.get("External_Id__c"),
+                                                        "reel": info, "comments": comments}) or {}
+        if result.get("budget_exhausted"):
+            stats["budget_exhausted"] = True
+            break
+        if "error" in result:
+            print(f"[comments] agent error for YouTube {vid}: {result['error']}")
+            continue
+        stats["ideas"] += int(result.get("ideas_added") or 0)
+        for item in result.get("replies") or []:
+            if stats["replied"] >= max_replies:
+                break
+            cid = item["comment_id"]
+            try:
+                reply_id = youtube.reply_comment(token, parent.get(cid, cid), item["reply"], **kw)
+                sf.upsert("Comment_Reply__c", "Comment_Id__c", cid,
+                          {"Status__c": "Posted", "Instagram_Reply_Id__c": reply_id, "Posted_At__c": now_iso()})
+                stats["replied"] += 1
+            except Exception as exc:
+                sf.upsert("Comment_Reply__c", "Comment_Id__c", cid, {"Status__c": "Failed", "Error_Message__c": str(exc)[:255]})
+                stats["failed"] += 1
+            sleep(pause)
+    return stats
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--days", type=int, default=14)
@@ -84,6 +162,12 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     stats = run(args.days, args.max_replies, hours=args.hours)
     print(f"[comments] {stats}")
+    if not args.hours:  # full runs also answer YouTube (every 2 h; YouTube's quota is per day, not per burst)
+        sf = SalesforceClient.from_env()
+        try:
+            print(f"[comments] YouTube {run_youtube(sf, args.days, args.max_replies)}")
+        except Exception as exc:
+            print(f"[comments] YouTube skipped: {type(exc).__name__}: {str(exc)[:200]}")
     return 0
 
 

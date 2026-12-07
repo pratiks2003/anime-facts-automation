@@ -6,6 +6,8 @@
  * Image carousels have no watch time and get far fewer views than Reels, so they are scored only against other carousels:
  * 0.6 x views / median carousel views + 0.4 x (saves + shares) / median carousel (saves + shares).
  * 1.00 = a normal Reel (or carousel) for this account. Verdict: Winner at 1.25+, Loser at 0.75 or less, Too young under 12 h.
+ * YouTube index (YouTube_Index__c, its own scale): 0.6 x YouTube views / median + 0.4 x average view % / median over this
+ * channel's Shorts of the last 30 days (12 h+ old). Groups show it as yt_avg_index next to the Instagram avg_index.
  *
  * insights() groups scored Reels by show, format, slot, effect, style and planner, and applies the playbook's
  * drop rule (e.g. 2 losers in a row on a show -> drop it for 48 h).
@@ -63,10 +65,39 @@ public with sharing class Scoreboard {
                 updates.put(p.Content__c, new Anime_Content__c(Id = p.Content__c, Performance_Index__c = index, Verdict__c = verdict, Scored_At__c = now));
             }
         }
+        scoreYouTube(now, updates);
         if (!updates.isEmpty()) {
             update updates.values();
         }
         return updates.size();
+    }
+
+    /** YouTube index per Short: views (videos.list) + average view % (YouTube Analytics), against this channel's medians. */
+    static void scoreYouTube(Datetime now, Map<Id, Anime_Content__c> updates) {
+        List<Anime_Content__c> shorts = [SELECT Id, CreatedDate, Scheduled_For__c, YouTube_Views__c, YouTube_Avg_View_Pct__c, YouTube_Index__c
+                                         FROM Anime_Content__c WHERE YouTube_Video_Id__c != null AND CreatedDate >= :now.addDays(-30) LIMIT 500];
+        List<Decimal> views = new List<Decimal>();
+        List<Decimal> pct = new List<Decimal>();
+        for (Anime_Content__c c : shorts) {
+            if (ageHours(c.Scheduled_For__c == null ? c.CreatedDate : c.Scheduled_For__c, now) >= MIN_AGE_HOURS && c.YouTube_Views__c != null) {
+                views.add(c.YouTube_Views__c);
+                if (c.YouTube_Avg_View_Pct__c != null) pct.add(c.YouTube_Avg_View_Pct__c);
+            }
+        }
+        Decimal medViews = median(views);
+        Decimal medPct = median(pct);
+        for (Anime_Content__c c : shorts) {
+            Decimal yt = null;
+            Boolean oldEnough = ageHours(c.Scheduled_For__c == null ? c.CreatedDate : c.Scheduled_For__c, now) >= MIN_AGE_HOURS;
+            if (oldEnough && c.YouTube_Views__c != null && medViews != null && medViews > 0) {
+                yt = index(c.YouTube_Views__c, c.YouTube_Avg_View_Pct__c, medViews, medPct);
+            }
+            if (yt != c.YouTube_Index__c) {
+                Anime_Content__c u = updates.containsKey(c.Id) ? updates.get(c.Id) : new Anime_Content__c(Id = c.Id);
+                u.YouTube_Index__c = yt;
+                updates.put(c.Id, u);
+            }
+        }
     }
 
     static Boolean isCarousel(Social_Post__c p) {
@@ -104,7 +135,7 @@ public with sharing class Scoreboard {
         Integer dropAfter = Playbook.intValue('drop_after_losers', 2);
         Integer dropHours = Playbook.intValue('drop_hours', 48);
         List<Anime_Content__c> reels = [
-            SELECT External_Id__c, CreatedDate, Slot__c, Anime__r.Name, Format__c, Topic__c, Verdict__c, Performance_Index__c,
+            SELECT External_Id__c, CreatedDate, Slot__c, Anime__r.Name, Format__c, Topic__c, Verdict__c, Performance_Index__c, YouTube_Index__c,
                 Showrunner_Directive__c, Scored_At__c, Music_Choice__c, Hashtags__c, Features__c,
                 (SELECT Views__c, Avg_Watch_Time_Ms__c, Published_At__c, Metrics_Updated_At__c FROM Social_Posts__r LIMIT 1)
             FROM Anime_Content__c
@@ -263,13 +294,17 @@ public with sharing class Scoreboard {
     static void add(Map<String, Map<String, Object>> groups, String key, Anime_Content__c c) {
         key = String.isBlank(key) ? 'unknown' : key;
         if (!groups.containsKey(key)) {
-            groups.put(key, new Map<String, Object>{ 'name' => key, 'n' => 0, 'sum' => 0.0, 'wins' => 0, 'losses' => 0 });
+            groups.put(key, new Map<String, Object>{ 'name' => key, 'n' => 0, 'sum' => 0.0, 'wins' => 0, 'losses' => 0, 'yt_n' => 0, 'yt_sum' => 0.0 });
         }
         Map<String, Object> g = groups.get(key);
         g.put('n', (Integer) g.get('n') + 1);
         g.put('sum', (Decimal) g.get('sum') + c.Performance_Index__c);
         if (c.Verdict__c == 'Winner') g.put('wins', (Integer) g.get('wins') + 1);
         if (c.Verdict__c == 'Loser') g.put('losses', (Integer) g.get('losses') + 1);
+        if (c.YouTube_Index__c != null) {
+            g.put('yt_n', (Integer) g.get('yt_n') + 1);
+            g.put('yt_sum', (Decimal) g.get('yt_sum') + c.YouTube_Index__c);
+        }
     }
 
     static List<Map<String, Object>> finish(Map<String, Map<String, Object>> groups) {
@@ -277,6 +312,12 @@ public with sharing class Scoreboard {
         for (Map<String, Object> g : groups.values()) {
             g.put('avg_index', ((Decimal) g.get('sum') / (Integer) g.get('n')).setScale(2));
             g.remove('sum');
+            Integer ytN = (Integer) g.remove('yt_n');
+            Decimal ytSum = (Decimal) g.remove('yt_sum');
+            if (ytN != null && ytN > 0) {
+                g.put('yt_avg_index', (ytSum / ytN).setScale(2));
+                g.put('yt_n', ytN);
+            }
             out.add(g);
         }
         // best first (simple insertion sort - lists are small)

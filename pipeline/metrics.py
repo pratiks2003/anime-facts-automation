@@ -80,7 +80,7 @@ def sync_youtube(sf, days: int = 30, stats_fn=None) -> dict:
     except Exception as exc:
         out["youtube_error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
         if "403" in str(exc):
-            print("[metrics] YouTube refused the stats read (HTTP 403): add a YT_API_KEY secret (YouTube Data API v3 key)")
+            print("[metrics] YouTube refused the stats read (HTTP 403): the token needs youtube.readonly - re-run tools/youtube_auth.py")
     return out
 
 

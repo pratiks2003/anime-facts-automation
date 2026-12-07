@@ -99,3 +99,62 @@ def video_stats(video_ids, opener=urllib.request.urlopen) -> dict:
             out[item.get("id")] = {k: int(st[f]) for k, f in (("views", "viewCount"), ("likes", "likeCount"),
                                                                 ("comments", "commentCount")) if str(st.get(f, "")).isdigit()}
     return out
+
+
+# ------------------------------------------------------------------ comments (scope youtube.force-ssl)
+# Docs (checked 7 Dec 2026): commentThreads.list part=snippet,replies videoId, maxResults 1-100, textFormat plainText,
+# 1 unit; the replies part holds at most 5 replies - comments.list parentId returns all (1 unit); comments.insert
+# with snippet.parentId + snippet.textOriginal posts a reply (50 units). Default quota 10,000 units a day.
+API = "https://www.googleapis.com/youtube/v3"
+
+
+def _api(token: str, path: str, params: dict, opener, body: Optional[dict] = None) -> dict:
+    url = f"{API}/{path}?{urllib.parse.urlencode(params)}"
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method="POST" if body is not None else "GET")
+    req.add_header("Authorization", f"Bearer {token}")
+    if body is not None:
+        req.add_header("Content-Type", "application/json; charset=UTF-8")
+    with opener(req, timeout=30) as r:
+        return json.loads(r.read().decode())
+
+
+def my_channel_id(token: str, opener=urllib.request.urlopen) -> Optional[str]:
+    items = _api(token, "channels", {"part": "id", "mine": "true"}, opener).get("items") or []
+    return items[0].get("id") if items else None
+
+
+def _comment(c: dict) -> dict:
+    sn = c.get("snippet") or {}
+    return {"id": c.get("id"), "text": sn.get("textDisplay") or sn.get("textOriginal") or "", "likes": sn.get("likeCount") or 0,
+            "at": sn.get("publishedAt") or "", "author_channel": (sn.get("authorChannelId") or {}).get("value")}
+
+
+def comment_threads(token: str, video_id: str, opener=urllib.request.urlopen, max_results: int = 50) -> list:
+    """Newest threads on one video: [{top-level comment..., "replies": [...], "total_replies": n}]."""
+    data = _api(token, "commentThreads", {"part": "snippet,replies", "videoId": video_id, "maxResults": str(max_results),
+                                          "order": "time", "textFormat": "plainText"}, opener)
+    out = []
+    for t in data.get("items") or []:
+        sn = t.get("snippet") or {}
+        top = _comment(sn.get("topLevelComment") or {})
+        top["replies"] = [_comment(r) for r in (t.get("replies") or {}).get("comments") or []]
+        top["total_replies"] = int(sn.get("totalReplyCount") or 0)
+        out.append(top)
+    return out
+
+
+def comment_replies(token: str, parent_id: str, opener=urllib.request.urlopen) -> list:
+    data = _api(token, "comments", {"part": "snippet", "parentId": parent_id, "maxResults": "100", "textFormat": "plainText"}, opener)
+    return [_comment(c) for c in data.get("items") or []]
+
+
+def reply_comment(token: str, parent_id: str, text: str, opener=urllib.request.urlopen) -> str:
+    """Reply under a top-level comment (YouTube has one level of replies). Returns the new comment id."""
+    if not text.strip():
+        raise ValueError("empty reply")
+    data = _api(token, "comments", {"part": "snippet"}, opener,
+                body={"snippet": {"parentId": parent_id, "textOriginal": text[:9000]}})
+    if not data.get("id"):
+        raise RuntimeError(f"reply returned no id: {str(data)[:200]}")
+    return str(data["id"])

@@ -108,6 +108,23 @@ private class LearningLoopTest {
     }
 
     @IsTest
+    static void youtubeIndexPerShort() {
+        List<Anime_Content__c> rows = new List<Anime_Content__c>();
+        for (Integer i = 0; i < 3; i++) {
+            rows.add(new Anime_Content__c(Name = 'Y' + i, External_Id__c = 'YT-' + i, Format__c = 'Fact', Status__c = 'Published',
+                YouTube_Video_Id__c = 'v' + i, YouTube_Views__c = 100 * (i + 1), YouTube_Avg_View_Pct__c = 50,
+                Scheduled_For__c = Datetime.now().addDays(-2)));
+        }
+        insert rows;
+        Scoreboard.refresh(Datetime.now());
+        Map<String, Decimal> idx = new Map<String, Decimal>();
+        for (Anime_Content__c c : [SELECT External_Id__c, YouTube_Index__c FROM Anime_Content__c WHERE External_Id__c LIKE 'YT-%']) idx.put(c.External_Id__c, c.YouTube_Index__c);
+        Assert.areEqual(1.00, idx.get('YT-1'), 'the median Short is 1.00');
+        Assert.areEqual(1.30, idx.get('YT-2'), '0.6 x 1.5 + 0.4 x 1.0 = ' + idx);
+        Assert.areEqual(0.70, idx.get('YT-0'), '0.6 x 0.5 + 0.4 x 1.0');
+    }
+
+    @IsTest
     static void playbookGuardrailsAndRollback() {
         Scoreboard.refresh(Datetime.now());
         Assert.isTrue(Playbook.change('explore_share', '1.5', 'x', 'Strategist').startsWith('Refused'), 'a share is 0-1');

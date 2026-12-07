@@ -17,13 +17,15 @@ public with sharing class ShowrunnerAudienceVoice {
         Integer n = requests == null || requests.isEmpty() || requests[0] == null || requests[0].count == null ? 40 : requests[0].count;
         n = Math.max(1, Math.min(n, 200));
         List<Map<String, Object>> comments = new List<Map<String, Object>>();
-        for (Comment_Reply__c c : [SELECT CreatedDate, Comment_Text__c, Reply_Text__c, Category__c, Status__c,
+        for (Comment_Reply__c c : [SELECT CreatedDate, Comment_Text__c, Reply_Text__c, Category__c, Status__c, Platform__c,
                                    Social_Post__r.Content__r.External_Id__c, Social_Post__r.Content__r.Format__c,
-                                   Social_Post__r.Content__r.Anime__r.Name, Social_Post__r.Content__r.Topic__c
+                                   Social_Post__r.Content__r.Anime__r.Name, Social_Post__r.Content__r.Topic__c,
+                                   Content__r.External_Id__c, Content__r.Format__c, Content__r.Anime__r.Name, Content__r.Topic__c
                                    FROM Comment_Reply__c ORDER BY CreatedDate DESC LIMIT :n]) {
-            Anime_Content__c reel = c.Social_Post__r == null ? null : c.Social_Post__r.Content__r;
+            Anime_Content__c reel = c.Content__r != null ? c.Content__r : (c.Social_Post__r == null ? null : c.Social_Post__r.Content__r);
             comments.add(new Map<String, Object>{ 'when' => c.CreatedDate, 'comment' => c.Comment_Text__c, 'our_reply' => c.Reply_Text__c,
-                'category' => c.Category__c, 'status' => c.Status__c, 'reel' => reel == null ? null : reel.External_Id__c,
+                'category' => c.Category__c, 'status' => c.Status__c,
+                'platform' => String.isBlank(c.Platform__c) ? 'Instagram' : c.Platform__c, 'reel' => reel == null ? null : reel.External_Id__c,
                 'show' => reel == null || reel.Anime__r == null ? null : reel.Anime__r.Name,
                 'format' => reel == null ? null : reel.Format__c, 'topic' => reel == null ? null : reel.Topic__c });
         }
@@ -35,7 +37,7 @@ public with sharing class ShowrunnerAudienceVoice {
         }
         Result r = new Result();
         r.voiceJson = JSON.serialize(new Map<String, Object>{ 'comments' => comments, 'fan_ideas' => ideas,
-            'note' => 'Instagram comments only for now; replies to our replies are not collected yet.' });
+            'note' => 'Instagram and YouTube comments. On YouTube, replies under our replies are included (in_reply_to); on Instagram only top-level comments are collected so far.' });
         return new List<Result>{ r };
     }
 }

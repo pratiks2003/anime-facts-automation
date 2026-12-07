@@ -36,6 +36,9 @@ class FakeSF:
     def __init__(self, posts=None, reels=None, stored=None):
         self.posts, self.reels, self.stored, self.put = posts or [], reels or [], stored, None
 
+    def request(self, method, path, payload):
+        self.patched = payload["records"]
+
     def query(self, soql):
         if "Agent_Playbook__c" in soql:
             return [{"Value__c": json.dumps(self.stored)}] if self.stored else []
@@ -93,12 +96,13 @@ class MissionTest(unittest.TestCase):
                             "Shares__c": 1, "Content__r": {"Slot__c": "Night"}},
                            {"Published_At__c": "2026-12-06T15:30:00.000+0000", "Views__c": 0,
                             "Content__r": {"Slot__c": "Carousel"}}],
-                    reels=[{"External_Id__c": "R-20261205-MD", "YouTube_Video_Id__c": "xKLoqdQnnOc"}],
+                    reels=[{"Id": "a01", "External_Id__c": "R-20261205-MD", "YouTube_Video_Id__c": "xKLoqdQnnOc"}],
                     stored={"history": [{"day": "2026-12-06", "yt_subscribers": 40}, {"day": "2026-12-07", "yt_subscribers": 1}]})
         ig = FakeIG()
         responses = [(lambda u: "channels" in u, {"items": [{"statistics": {"subscriberCount": "42"}}]}),
                      (lambda u: q(u).get("dimensions") == "video",
-                      {"columnHeaders": [{"name": "video"}, {"name": "views"}], "rows": [["xKLoqdQnnOc", 620]]}),
+                      {"columnHeaders": [{"name": "video"}, {"name": "views"}, {"name": "averageViewPercentage"},
+                                         {"name": "averageViewDuration"}], "rows": [["xKLoqdQnnOc", 620, 61.5, 24]]}),
                      (lambda u: "youtubeanalytics" in u, {"columnHeaders": [], "rows": []})]
         now = datetime(2026, 12, 7, 6, 0, tzinfo=timezone.utc)
         mission.sync(sf, ig, "t", opener_for(responses, []), now)
@@ -112,6 +116,8 @@ class MissionTest(unittest.TestCase):
         self.assertEqual((days["2026-12-07"]["reels"], days["2026-12-07"]["views"]), (1, 130))
         self.assertEqual(days["2026-12-06"]["carousels"], 1)
         self.assertEqual(len(ig.calls), 1)  # exactly one Instagram call
+        self.assertEqual(sf.patched, [{"attributes": {"type": "Anime_Content__c"}, "id": "a01",
+                                       "YouTube_Avg_View_Pct__c": 61.5, "YouTube_Avg_View_Seconds__c": 24}])
 
     def test_fit_keeps_json_inside_the_field(self):
         big = {"history": [{"day": f"d{i}", "x": "y" * 300} for i in range(120)], "youtube": {}, "instagram_daily": []}

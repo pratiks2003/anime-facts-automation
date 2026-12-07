@@ -7,7 +7,7 @@ public with sharing class ShowrunnerSupport {
             SELECT Id, External_Id__c, Name, Slot__c, Format__c, Topic__c, Status__c, Approval_Status__c, Hold_Reason__c,
                 Quality_Score__c, QA_Issues__c, Director_Notes__c, Strategy__c, Render_Report__c, Script_JSON__c, Caption__c,
                 Video_URL__c, Cover_URL__c, Error_Message__c, Remakes__c, Showrunner_Directive__c, Anime__r.Name, Style__r.Name,
-                Dry_Run__c, Attempts__c, CreatedDate, YouTube_Video_Id__c, YouTube_Views__c
+                Dry_Run__c, Attempts__c, CreatedDate, YouTube_Video_Id__c, YouTube_Views__c, YouTube_Avg_View_Pct__c, YouTube_Index__c
             FROM Anime_Content__c WHERE External_Id__c = :externalId LIMIT 1
         ];
         if (rows.isEmpty()) {

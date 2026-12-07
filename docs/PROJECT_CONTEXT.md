@@ -397,10 +397,19 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   sales agent). Default provider You.com; no siteFilter. Web text is not a verified fact: scripts still use verified facts.
   It is not exposed in REST `/actions/standard`; publish validation is the only check. Agent v35 (v34 = same action, no
   instruction lines).
-- **Model** (owner, 8 Dec): agent-level `model_config: model: "model://sfdc_ai__DefaultAzureOpenAIGPT56Terra"` (GPT-5.6 Terra,
-  Standard tier like GPT-4.1, which retires March 2027). Names: developer.salesforce.com/docs/einstein/genai/guide/supported-models.html.
-  The validator accepts ANY name and the trace never shows the model; proof = a fake name makes preview fail ("ACTION_FAILED").
-  Prompt templates still pick their own model (sfdc_ai__DefaultGPT41). Agent v37.
+- **Models** (owner, 8 Dec: "use Claude where it works best"; chosen from A/B tests, all Standard tier = same cost as GPT-4.1):
+  - Agent (v39): default `sfdc_ai__DefaultOpenAIGPT61Terra` (GPT-6.1 Terra: thorough, follows instructions); Strategist
+    `sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet` (a second model family audits the GPT agents' work; obeyed read-only,
+    checked the scoreboard before suggesting a show, refused to act on bad data).
+  - Prompt templates: Script Writer, Caption Writer, Community Manager = Claude Sonnet 5.5 (better fan voice, refuses to
+    write without facts); the other 9 = `sfdc_ai__DefaultGPT54` (strict JSON; Fact Checker on another family than the writer).
+  - NOT available in this org: every Advanced-tier model (Opus 5.5, GPT-6.1 Sol, GPT-6 Sol/Astra, GPT-5.5, Gemini 4 Carbon)
+    fails at runtime ("Live Chat support is currently unavailable" canned reply, LLM step empty in ~30 ms). Templates
+    reject GPT-5.6/6.1 at deploy ("Invalid PrimaryModel reference"); GPT-5.4, Claude 4.6-5.5 Sonnet and Gemini 4 Argon deploy.
+  - Model names: developer.salesforce.com/docs/ai/agentforce/guide/supported-models.html. The agent validator accepts ANY
+    name and traces never show the model; proof = a fake name fails in preview. Test templates with `aiplatform.ModelsAPI`.
+  - Speed: the script chain went from 13 calls / 68 s (GPT-4.1) to ~19 calls / 203 s, so Apex REST calls now wait 600 s
+    (integrations/salesforce.py; data calls 180 s). tools/deploy_prompts.py now also treats a <primaryModel> change as new content.
 - **Copilot fix** may now change force-app/ (Salesforce). Those pull requests never merge themselves: they wait for the owner,
   who reviews and deploys. Python-only fixes still auto-merge when safe.
 

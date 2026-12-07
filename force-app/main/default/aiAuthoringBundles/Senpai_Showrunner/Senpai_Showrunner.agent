@@ -11,7 +11,7 @@ config:
     description: "Master agent of the Senpai Secrets channel: routes events and questions to the Planner, Strategist, Editor, Ops and Insights subagents, which diagnose problems and fix them with single-purpose actions."
 
 model_config:
-    model: "model://sfdc_ai__DefaultAzureOpenAIGPT56Terra"
+    model: "model://sfdc_ai__DefaultOpenAIGPT61Terra"
 
 knowledge:
     rag_feature_config_id: "1JDgK000009eCJpWAM"
@@ -424,6 +424,9 @@ subagent planner:
 subagent strategist:
     label: "Strategist"
     description: "Head of Strategy: audits results and the whole system daily, tunes the team's playbook from evidence, retires stale lessons and files improvement requests."
+
+    model_config:
+        model: "model://sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet"
 
     actions:
         search_the_web:

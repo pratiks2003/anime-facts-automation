@@ -93,7 +93,9 @@ class SalesforceClient:
             req.add_header("Content-Type", "application/json")
             req.add_header("User-Agent", USER_AGENT)
             try:
-                with self._opener(req, timeout=180) as resp:
+                # Apex REST calls run AI chains (script studio: up to ~19 model calls, ~3-4 min on GPT-5.4 /
+                # Claude Sonnet 5.5); give them 10 min. Plain data calls stay at 3 min.
+                with self._opener(req, timeout=600 if base == "apexrest" else 180) as resp:
                     raw = resp.read()
                     return json.loads(raw.decode()) if raw else None
             except urllib.error.HTTPError as exc:

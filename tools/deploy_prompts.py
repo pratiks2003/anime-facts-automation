@@ -48,12 +48,15 @@ def retrieve(org: str, names) -> dict:
 
 
 def versions(xml: str):
-    """[(versionIdentifier, content)] in file order."""
+    """[(versionIdentifier, content + model)] in file order. The model counts as content: changing only
+    <primaryModel> must also create a new version."""
     out = []
     for block in re.findall(r"<templateVersions>(.*?)</templateVersions>", xml, re.S):
         vid = re.search(r"<versionIdentifier>([^<]+)</versionIdentifier>", block)
         content = re.search(r"<content>(.*?)</content>", block, re.S)
-        out.append((vid.group(1) if vid else None, html.unescape(content.group(1)) if content else ""))
+        model = re.search(r"<primaryModel>([^<]+)</primaryModel>", block)
+        text = (html.unescape(content.group(1)) if content else "").strip()
+        out.append((vid.group(1) if vid else None, text + "\n#model=" + (model.group(1) if model else "")))
     return out
 
 

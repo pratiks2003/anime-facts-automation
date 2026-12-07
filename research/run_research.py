@@ -3,7 +3,7 @@
 Signals (all free):
 - watchlist: public anime pages via Instagram business_discovery -> breakout posts (engagement vs the page's median)
 - anilist: trending shows right now
-- youtube: trending anime Shorts (only if YT_API_KEY is set; free 10k units/day)
+- youtube: the most-viewed new anime Shorts (YT_API_KEY or our YouTube sign-in; search.list has its own 100-a-day allowance)
 - ours: our recent Reels with metrics
 The brief lands in Trend_Brief__c; winning topics go to the Topic_Idea__c backlog.
 
@@ -92,21 +92,43 @@ def anilist_signals() -> List[dict]:
              "status": t.status, "genres": t.genres[:4]} for t in fetch_trending(limit=15)]
 
 
-def youtube_signals(api_key: str, opener=urllib.request.urlopen) -> List[dict]:
+YT_QUERIES = ["anime #shorts", "anime edit #shorts", "anime theory #shorts"]
+
+
+def youtube_signals(api_key: Optional[str] = None, opener=urllib.request.urlopen, token: Optional[str] = None,
+                    queries: List[str] = YT_QUERIES) -> List[dict]:
+    """Most-viewed anime Shorts of the last 4 days. One search.list call per query (YouTube gives search.list its own
+    allowance of 100 calls a day) + one videos.list call. Uses YT_API_KEY, else our YouTube sign-in (youtube.readonly)."""
+    if not api_key and token is None:
+        from integrations.youtube import access_token
+
+        token = access_token(opener)
+    if not (api_key or token):
+        return []
+
+    def get(url: str, params: dict) -> dict:
+        if api_key:
+            params = {**params, "key": api_key}
+        req = urllib.request.Request(f"{url}?{urllib.parse.urlencode(params)}")
+        if not api_key:
+            req.add_header("Authorization", f"Bearer {token}")
+        with opener(req, timeout=30) as resp:
+            return json.loads(resp.read().decode())
+
     after = (datetime.now(timezone.utc) - timedelta(days=4)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    q = urllib.parse.urlencode({"part": "snippet", "q": "anime #shorts", "type": "video", "videoDuration": "short",
-                                "order": "viewCount", "publishedAfter": after, "maxResults": 25, "key": api_key})
-    with opener(f"https://www.googleapis.com/youtube/v3/search?{q}", timeout=30) as resp:
-        items = json.loads(resp.read().decode()).get("items", [])
-    ids = ",".join(i["id"]["videoId"] for i in items if i.get("id", {}).get("videoId"))
+    ids: List[str] = []
+    for query in queries:
+        items = get("https://www.googleapis.com/youtube/v3/search", {"part": "snippet", "q": query, "type": "video",
+                    "videoDuration": "short", "order": "viewCount", "publishedAfter": after, "maxResults": 25}).get("items", [])
+        ids += [i["id"]["videoId"] for i in items if i.get("id", {}).get("videoId")]
+    ids = list(dict.fromkeys(ids))[:50]
     if not ids:
         return []
-    q = urllib.parse.urlencode({"part": "statistics,snippet", "id": ids, "key": api_key})
-    with opener(f"https://www.googleapis.com/youtube/v3/videos?{q}", timeout=30) as resp:
-        videos = json.loads(resp.read().decode()).get("items", [])
+    videos = get("https://www.googleapis.com/youtube/v3/videos", {"part": "statistics,snippet", "id": ",".join(ids)}).get("items", [])
     out = [{"title": v["snippet"]["title"][:140], "channel": v["snippet"].get("channelTitle"),
+            "tags": (v["snippet"].get("tags") or [])[:10],
             "views": int(v.get("statistics", {}).get("viewCount", 0))} for v in videos]
-    return sorted(out, key=lambda v: v["views"], reverse=True)[:15]
+    return sorted(out, key=lambda v: v["views"], reverse=True)[:30]
 
 
 def our_signals(sf) -> List[dict]:
@@ -147,7 +169,7 @@ def collect(sf, ig, yt_key: Optional[str]) -> dict:
     except Exception as exc:
         signals["problems"].append(f"conversation: {str(exc)[:160]}")
     for key, fn in (("anilist", anilist_signals), ("ours", lambda: our_signals(sf)),
-                    ("youtube", (lambda: youtube_signals(yt_key)) if yt_key else None)):
+                    ("youtube", lambda: youtube_signals(yt_key))):
         if fn is None:
             continue
         try:

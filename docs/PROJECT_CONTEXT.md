@@ -377,6 +377,11 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
 - Instructions rewritten step by step (Planner 494 -> 873 words, Strategist 321 -> 651, Editor 724 -> 824, Insights 173 -> 215):
   remember (journal) -> measure -> listen -> search libraries -> decide (hook / payoff / share / exploit-explore / prediction) ->
   YouTube metadata -> submit -> journal; post-mortems feed Senpai_Learnings. Backup of v29: none in repo (git history).
+- **Trend ranking without a fixed show list** (owner, 8 Dec: "it keeps uploading the same show"): `research/fusion.py` no
+  longer has MAIN_SHOWS or the 1.35x fame / 1.2x known-show boosts; score = heat x (1 + 0.15 x sources agreeing). New source
+  **youtube**: `research.run_research.youtube_signals` (3 searches + 1 videos.list per run, via YT_API_KEY or our YouTube
+  sign-in; search.list has its own 100-calls-a-day allowance per developers.google.com/youtube/v3/determine_quota_cost).
+  Agent v31: the Planner is told any anime can be planned (the pipeline tops up facts from AniList + Wikipedia itself).
 - **Copilot fix** may now change force-app/ (Salesforce). Those pull requests never merge themselves: they wait for the owner,
   who reviews and deploys. Python-only fixes still auto-merge when safe.
 

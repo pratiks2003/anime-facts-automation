@@ -7,10 +7,11 @@ Signals per show (all free, no keys):
   forum      - fresh AniList discussion threads
   news       - Anime News Network + Crunchyroll News headlines mentioning it
   watchlist  - breakout posts on watched Instagram pages mentioning it
-  ours       - how many verified facts we have (rich Reels need material)
+  youtube    - the most-viewed new anime Shorts on YouTube mentioning it
 
-A show is "hot" only when at least 2 independent sources agree. Big shows and shows we know well
-get extra weight, so day-to-day picks favour the main franchises fans follow.
+A show is "hot" only when at least 2 independent sources agree. No show gets a bonus for being famous or for
+being one we already covered (owner, 8 Dec): the score is only what fans are doing right now. Popularity and how
+many verified facts we have are reported next to it, for the agents to weigh themselves.
 """
 
 from __future__ import annotations
@@ -26,13 +27,6 @@ from datetime import datetime, timedelta, timezone
 from typing import Callable, Dict, List, Optional
 
 UA = {"User-Agent": "senpai-secrets-research/0.2 (anime trend research; personal)"}
-
-# Big franchises our audience follows: always measured, even when AniList trending moves on.
-MAIN_SHOWS = ["One Piece", "Naruto", "Boruto: Naruto Next Generations", "Jujutsu Kaisen", "Demon Slayer: Kimetsu no Yaiba",
-              "Chainsaw Man", "Attack on Titan", "My Hero Academia", "Dragon Ball", "Bleach", "Solo Leveling",
-              "Frieren: Beyond Journey's End", "Dandadan", "Spy × Family", "Hunter × Hunter", "Black Clover",
-              "One-Punch Man", "Kaiju No. 8", "Blue Lock", "Sakamoto Days", "Oshi no Ko", "Tokyo Revengers"]
-
 
 def log(msg: str) -> None:
     print(f"[fusion] {msg}", file=sys.stderr, flush=True)
@@ -135,7 +129,7 @@ def fuse(signals: dict, knowledge_counts: Dict[str, int], opener: Callable = url
         s = show(a["title"])
         s["popularity"] = a.get("popularity") or 0
         s["sources"]["anilist"] = round(1.0 - rank / 15, 2)
-    for name in [*MAIN_SHOWS, *extra_shows]:
+    for name in extra_shows:  # shows we covered before are measured too - no bonus, just a chance to show up
         show(name)
     for b in talk.get("bluesky") or []:
         if b.get("buzz"):
@@ -156,13 +150,19 @@ def fuse(signals: dict, knowledge_counts: Dict[str, int], opener: Callable = url
         if th:
             s["sources"]["forum"] = min(1.0, 0.3 + sum(t["replies"] for t in th) / 60)
             s["evidence"] += [f"Forum: {t['title']} ({t['replies']} replies)" for t in th[:1]]
+        yt = [v for v in signals.get("youtube") or []
+              if mentions(v.get("title", "") + " " + " ".join(v.get("tags") or []), name)]
+        if yt:
+            views = sum(v.get("views") or 0 for v in yt)
+            s["sources"]["youtube"] = round(min(1.0, 0.3 + math.log10(1 + views) / 8), 2)
+            s["evidence"].append(f"YouTube: {len(yt)} top new Shorts ({views} views), e.g. {yt[0]['title'][:70]}")
         bo = [p for p in breakouts if mentions(p.get("caption", ""), name)]
         if bo:
             s["sources"]["watchlist"] = min(1.0, 0.4 + 0.1 * max(p["ratio"] for p in bo))
             s["evidence"].append(f"Breakout post ({max(p['ratio'] for p in bo)}x): {bo[0]['caption'][:80]}")
-    # Wikipedia only for shows with at least one other signal or a main show (keeps calls bounded)
+    # Wikipedia only for shows with at least one other signal (keeps calls bounded)
     for s in shows.values():
-        if not s["sources"] and s["anime"] not in MAIN_SHOWS:
+        if not s["sources"]:
             continue
         w = wikipedia_interest(s["anime"], opener)
         if w:
@@ -175,11 +175,10 @@ def fuse(signals: dict, knowledge_counts: Dict[str, int], opener: Callable = url
         facts = max((c for k, c in knowledge_counts.items() if key_words(k) and key_words(k) == key_words(s["anime"])),
                     default=0)
         agree = len(s["sources"])
-        main = any(key_words(m) == key_words(s["anime"]) for m in MAIN_SHOWS) or (s.get("popularity") or 0) >= 300_000
         heat = sum(s["sources"].values())
-        score = heat * (1 + 0.15 * agree) * (1.35 if main else 1.0) * (1.2 if facts >= 6 else 1.0)
+        score = heat * (1 + 0.15 * agree)
         ranked.append({"anime": s["anime"], "score": round(score, 2), "sources_agreeing": agree,
-                       "sources": s["sources"], "main_show": main, "verified_facts": facts,
+                       "sources": s["sources"], "popularity": s.get("popularity"), "verified_facts": facts,
                        "hot": agree >= 2, "headline": s.get("headline"), "evidence": s["evidence"][:4],
                        "wikipedia": s.get("wikipedia")})
     ranked = [r for r in ranked if r["sources_agreeing"]]

@@ -314,15 +314,18 @@ subagent planner:
               - get_recent_reels (12): what we posted lately - do not repeat the last few shows, formats or angles unless the evidence says
                 fans want exactly more of that.
               - get_audience_voice: fan requests (a ready-made topic), corrections, complaints, what they loved.
-              - get_trends: what anime fans talk about today (heat 1-10, sources agreeing).
+              - get_trends: what anime fans talk about today across news, AniList, Wikipedia, Bluesky, forums and YouTube Shorts (heat
+                1-10, sources agreeing) - including shows we never covered. get_scoreboard only knows shows we already posted.
               
               STEP 3 - KNOW-HOW. Ask the libraries precise questions:
               - search_learnings: what worked and failed on OUR channel for this show, format or idea. Read it before repeating an idea.
               - search_craft: how to make this kind of Short great (hook, payoff, pacing, series, YouTube title).
               - search_audience: what our fans like and dislike about this show or format.
               - search_platforms: only when unsure whether something is allowed or counts (originality, AI disclosure, monetization).
-              - search_knowledge / find_facts: the verified facts for your angle. Scripts can only use verified facts: no facts, no Reel -
-                pick an angle the facts support. Fans often know newer events than our facts: frame anything maybe-outdated as a question.
+              - search_knowledge / find_facts: the verified facts we already hold. Scripts can only use verified facts, but any anime
+                can be planned: when we hold few facts on a show, the pipeline looks it up (AniList + Wikipedia) and verifies new facts
+                itself before writing; it only fails when Wikipedia has too little on it. So a show we never covered is open to you.
+                Fans often know newer events than our facts: frame anything maybe-outdated as a question.
               
               STEP 4 - DECIDE. Answer for yourself, with numbers from steps 2-3:
               a) Who is this for, and why do they stop scrolling in the first 1.5 seconds? (first picture, words on screen, first line)

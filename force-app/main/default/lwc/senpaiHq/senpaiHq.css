@@ -151,3 +151,13 @@ h2 small { font-size: 12px; font-weight: 500; color: var(--muted); }
 .loading span:nth-child(3) { animation-delay: 0.3s; background: var(--cyan); }
 @keyframes bounce { 0%, 100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(-8px); opacity: 1; } }
 footer { text-align: center; color: var(--muted); font-size: 11px; margin-top: 28px; }
+
+.hours { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; align-items: end; height: 120px; margin: 10px 0 6px; }
+.hcol { display: flex; flex-direction: column; align-items: center; height: 100%; }
+.hbar { flex: 1; width: 100%; display: flex; align-items: flex-end; }
+.hbar span { display: block; width: 100%; border-radius: 3px 3px 1px 1px; background: rgba(139, 92, 246, 0.55); }
+.hbar.peak span { background: var(--grad); box-shadow: 0 0 10px rgba(255, 77, 141, 0.5); }
+.hbar.none span { background: rgba(255, 255, 255, 0.08); }
+.pdot { width: 4px; height: 4px; border-radius: 50%; background: var(--cyan); margin-top: 3px; }
+.pdot.off { background: transparent; }
+.hcol em { font-style: normal; font-size: 9px; color: var(--muted); height: 11px; margin-top: 2px; }

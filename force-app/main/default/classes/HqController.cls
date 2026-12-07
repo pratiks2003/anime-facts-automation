@@ -21,6 +21,7 @@ public without sharing class HqController {
         try { out.put('checkins', checkins()); } catch (Exception e) { out.put('checkins', new List<Object>()); }
         try { out.put('activity', activity()); } catch (Exception e) { out.put('activity', new List<Object>()); }
         try { out.put('youtube', youtube()); } catch (Exception e) { out.put('youtube', new Map<String, Object>()); }
+        try { out.put('audienceHours', audienceHours()); } catch (Exception e) { out.put('audienceHours', new Map<String, Object>()); }
         return out;
     }
 
@@ -81,6 +82,19 @@ public without sharing class HqController {
             return s;
         }
         return details.trim();
+    }
+
+    /** When the audience watches (pipeline.audience_hours), without the raw readings. */
+    public static Map<String, Object> audienceHours() {
+        for (Agent_Playbook__c row : [SELECT Value__c FROM Agent_Playbook__c WHERE Key__c = 'audience_hours' LIMIT 1]) {
+            Object v = ShowrunnerSupport.parse(row.Value__c);
+            if (v instanceof Map<String, Object>) {
+                Map<String, Object> m = (Map<String, Object>) v;
+                m.remove('state');
+                return m;
+            }
+        }
+        return new Map<String, Object>();
     }
 
     /** YouTube numbers per Short, keyed by Reel id. */

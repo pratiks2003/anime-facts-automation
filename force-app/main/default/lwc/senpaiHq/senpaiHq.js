@@ -2,7 +2,7 @@ import { LightningElement } from 'lwc';
 import dashboard from '@salesforce/apex/HqController.dashboard';
 
 const SECTIONS = [
-    { id: 'now', label: 'Now' }, { id: 'mission', label: 'Mission' }, { id: 'brain', label: 'Agents' },
+    { id: 'now', label: 'Now' }, { id: 'mission', label: 'Mission' }, { id: 'hours', label: 'Peak hours' }, { id: 'brain', label: 'Agents' },
     { id: 'posts', label: 'Posts' }, { id: 'works', label: 'What works' }, { id: 'trends', label: 'Trends' },
     { id: 'strategy', label: 'Strategy' }, { id: 'health', label: 'Health' }, { id: 'feed', label: 'Activity' }
 ];
@@ -49,6 +49,7 @@ export default class SenpaiHq extends LightningElement {
     error;
     loading = true;
     works = 'by_show';
+    hoursPlatform = 'instagram';
     reviewOpen = false;
     expanded = {};
     timer;
@@ -155,6 +156,40 @@ export default class SenpaiHq extends LightningElement {
         });
     }
     get hasWeek() { return this.week.length > 0; }
+
+    // ---------------------------------------------------------------- when the audience watches (pipeline.audience_hours)
+    get hoursTabs() {
+        return [{ id: 'instagram', label: 'Instagram' }, { id: 'youtube', label: 'YouTube' }]
+            .map(t => ({ ...t, cls: 'tab' + (t.id === this.hoursPlatform ? ' active' : '') }));
+    }
+    pickHours(e) { this.hoursPlatform = e.currentTarget.dataset.id; }
+    get hoursData() {
+        const p = ((this.data && this.data.audienceHours) || {})[this.hoursPlatform] || {};
+        const settled = p.settled && (p.settled.peak_hours_ist || []).length ? p.settled : null;
+        return { kind: settled ? 'settled' : 'all', d: settled || p.all || null };
+    }
+    get hasHours() { return !!(this.hoursData.d && (this.hoursData.d.peak_hours_ist || []).length); }
+    get hoursBars() {
+        const d = this.hoursData.d || {};
+        const idx = d.index_by_hour_ist || {};
+        const peaks = new Set(d.peak_hours_ist || []);
+        const max = Math.max(1, ...Object.values(idx).filter(v => v !== null));
+        const sched = new Set((this.auto.schedule || []).map(s => String(s.time || '').slice(0, 2)));
+        return Array.from({ length: 24 }, (_, h) => {
+            const k = String(h).padStart(2, '0');
+            const v = idx[k];
+            return { key: k, label: h % 3 === 0 ? k : '', value: v === null || v === undefined ? '–' : v + 'x',
+                style: `height:${v === null || v === undefined ? 2 : Math.max(4, (v / max) * 100)}%`,
+                cls: 'hbar' + (peaks.has(k) ? ' peak' : '') + (v === null || v === undefined ? ' none' : ''),
+                post: sched.has(k) };
+        });
+    }
+    get hoursPeaks() { return ((this.hoursData.d || {}).peak_hours_ist || []).map(h => h + ':00').join(' · '); }
+    get hoursNote() {
+        return this.hoursData.kind === 'settled'
+            ? 'Posts older than a day: closest to when people scroll.'
+            : 'All posts (leans toward our own posting times until more data comes in).';
+    }
 
     // ---------------------------------------------------------------- agents' brain
     get review() { return this.gr.dailyReview || null; }

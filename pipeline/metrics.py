@@ -93,6 +93,12 @@ def main(argv=None) -> int:
         print(f"[metrics] {sync_youtube(sf, args.days)}")
     stats = sync(args.days)
     print(f"[metrics] {stats}")
+    try:  # when the audience watches (no extra API calls: compares this run's view counts with the last run's)
+        from pipeline.audience_hours import run as audience_hours
+
+        print(f"[metrics] audience hours: {audience_hours(sf or SalesforceClient.from_env())}")
+    except Exception as exc:
+        print(f"[metrics] audience hours skipped: {type(exc).__name__}: {str(exc)[:160]}")
     if not stats["insights"] and stats["posts"]:
         print("[metrics] Insights unavailable: add the instagram_manage_insights permission to the Meta login configuration")
     return 1 if stats["errors"] and not stats["updated"] else 0

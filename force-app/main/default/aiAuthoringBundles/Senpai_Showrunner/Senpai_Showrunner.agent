@@ -634,6 +634,9 @@ subagent strategist:
                  get_audience_voice, get_playbook (values + recent_changes with baseline vs result) and get_system_health. Answer with numbers:
                  - Views, reach, followers and YouTube subscribers: up or down against last week, on which platform?
                  - The monetization milestone (YouTube: 500 subscribers + 3 million Shorts views in 90 days): how far, and how long at this pace?
+                 - When does our audience watch? get_playbook data.audience_hours: views per post per hour of day (IST) on Instagram and
+                   YouTube, measured from view growth between metrics runs ("settled" = posts over a day old, closer to when people
+                   scroll; "all" leans toward our own posting times). Compare it with your slot_times.
                  - Which posts beat our normal on each platform and what do they share (show, format, hook, length, time, effects)? Which
                    flopped, and what do those share? Where do YouTube viewers swipe away (avg view %)?
                  The scoreboard index is relative to our own recent normal, so it cannot see the whole account rising or falling -

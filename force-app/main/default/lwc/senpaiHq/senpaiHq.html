@@ -81,6 +81,31 @@
                 </template>
             </section>
 
+            <!-- WHEN FANS WATCH -->
+            <section data-sec="hours">
+                <h2>When fans watch <small>IST · views per post per hour</small></h2>
+                <div class="tabs">
+                    <template for:each={hoursTabs} for:item="t"><button key={t.id} class={t.cls} data-id={t.id} onclick={pickHours}>{t.label}</button></template>
+                </div>
+                <div class="card">
+                    <template lwc:if={hasHours}>
+                        <div class="row"><span class="eyebrow">Peak hours</span><b class="grad">{hoursPeaks}</b></div>
+                        <div class="hours">
+                            <template for:each={hoursBars} for:item="b">
+                                <div key={b.key} class="hcol" title={b.value}>
+                                    <div class={b.cls}><span style={b.style}></span></div>
+                                    <template lwc:if={b.post}><i class="pdot"></i></template>
+                                    <template lwc:else><i class="pdot off"></i></template>
+                                    <em>{b.label}</em>
+                                </div>
+                            </template>
+                        </div>
+                        <div class="hint">{hoursNote} Dots = our current posting times.</div>
+                    </template>
+                    <template lwc:else><div class="empty">Measuring. The first peak hours appear after two metrics runs (about a day).</div></template>
+                </div>
+            </section>
+
             <!-- AGENTS -->
             <section data-sec="brain">
                 <h2>What the agents think <small>in their own words</small></h2>

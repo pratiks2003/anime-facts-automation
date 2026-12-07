@@ -9,7 +9,12 @@ private class HqControllerTest {
         ShowrunnerCheckIn.book('Planner', 5, 'check it', 'HQ-1');
         ShowrunnerSupport.log('Planner', 'Handled event', 'HQ-1', 'EVENT plan_due ...\n\nShowrunner: Planned a Zoro Short.', false, 'info');
         ShowrunnerSupport.log('Planner', 'Submit Plan', 'HQ-1', '{"show":"One Piece","format":"Fact","topic":"Zoro","prediction":"2k","youtube":{"title":"Zoro lost"}}', false, 'info');
+        insert new Agent_Playbook__c(Name = 'audience_hours', Key__c = 'audience_hours',
+            Value__c = '{"instagram":{"settled":{"peak_hours_ist":["21"]}},"state":{"snapshots":{}}}');
         Map<String, Object> d = HqController.dashboard(1);
+        String hours = JSON.serialize(d.get('audienceHours'));
+        Assert.isTrue(hours.contains('"21"') && !hours.contains('snapshots'), hours);
+        Assert.isFalse(JSON.serialize(Playbook.data()).contains('snapshots'));
         for (String k : new List<String>{ 'overview', 'growth', 'health', 'journal', 'checkins', 'activity', 'youtube' }) Assert.isTrue(d.containsKey(k), k);
         String journal = JSON.serialize(d.get('journal'));
         Assert.isTrue(journal.contains('Zoro') && !journal.contains('a@b.com'), journal);

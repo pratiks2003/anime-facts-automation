@@ -382,6 +382,11 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   **youtube**: `research.run_research.youtube_signals` (3 searches + 1 videos.list per run, via YT_API_KEY or our YouTube
   sign-in; search.list has its own 100-calls-a-day allowance per developers.google.com/youtube/v3/determine_quota_cost).
   Agent v31: the Planner is told any anime can be planned (the pipeline tops up facts from AniList + Wikipedia itself).
+- **Peak hours** (`pipeline/audience_hours.py`, metrics.yml step, no extra API calls): each metrics run's view counts
+  (Instagram Social_Post__c.Views__c, YouTube_Views__c) vs the previous run's; the gain is spread over the IST hours in
+  between and divided by post-hours observed -> index per hour ("all" and "settled" = posts > 24 h old), decay 0.98 per
+  run. Data row `audience_hours` (agents: get_playbook data.audience_hours, raw `state` stripped); HQ page "When fans
+  watch" chart. YouTube APIs have no hour-of-day data (finest = day, Pacific time; checked 8 Dec). Agent v32.
 - **Copilot fix** may now change force-app/ (Salesforce). Those pull requests never merge themselves: they wait for the owner,
   who reviews and deploys. Python-only fixes still auto-merge when safe.
 

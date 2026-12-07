@@ -391,6 +391,12 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   rules, quoted in `knowledge/libraries/Senpai_Platforms/youtube-originality.txt`). Planner step 4 f/g (compare with recent posts,
   change something real, what does it add beyond Wikipedia) and Strategist step 2b (last 10 posts as a reviewer). get_recent_reels
   now returns `look` per Reel (style, effects, hook text, YouTube title). Agent v33.
+- **Search the Web** (owner, 8 Dec: open web, no domain limits). Planner and Strategist have `search_the_web`, the Salesforce
+  standard action (`source: "EmployeeCopilot__WebSearch"`, `target: "standardInvocableAction://webSearchStream"`, input
+  `searchQuery`, outputs `webSearchSummary` + `citationSources`; definition copied from Salesforce's forcedotcom/sf-skills
+  sales agent). Default provider You.com; no siteFilter. Web text is not a verified fact: scripts still use verified facts.
+  It is not exposed in REST `/actions/standard`; publish validation is the only check. Agent v35 (v34 = same action, no
+  instruction lines). The model is GPT-4.1 (org default, retires March 2027; upgrade = owner's call).
 - **Copilot fix** may now change force-app/ (Salesforce). Those pull requests never merge themselves: they wait for the owner,
   who reviews and deploys. Python-only fixes still auto-merge when safe.
 

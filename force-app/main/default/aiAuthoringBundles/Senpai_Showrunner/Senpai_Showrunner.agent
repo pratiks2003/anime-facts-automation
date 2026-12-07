@@ -46,6 +46,33 @@ subagent planner:
     description: "Decides what each scheduled Reel becomes (show, topic, format, creative brief) to grow the channel - views, follows and an audience that comes back - then starts rendering."
 
     actions:
+        search_the_web:
+            description: "Search the open web right now (news, fan discussion, wikis, release dates, what is trending, checking a fact). Returns a summary with citations to the web sources."
+            label: "Search the Web"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            progress_indicator_message: "Searching the web"
+            source: "EmployeeCopilot__WebSearch"
+            target: "standardInvocableAction://webSearchStream"
+            inputs:
+                "searchQuery": string
+                    description: "What to look up, as a precise question, e.g. 'Kagurabachi anime release date' or 'what are fans saying about One Piece this week'"
+                    label: "Search Query"
+                    is_required: True
+                    is_user_input: True
+            outputs:
+                "webSearchSummary": object
+                    description: "A summary of what the web says, for use in your answer."
+                    label: "Summary of Web Search"
+                    is_displayable: False
+                    filter_from_agent: False
+                    complex_data_type_name: "lightning__richTextType"
+                "citationSources": object
+                    description: "Source links used in the summary."
+                    label: "Citation Sources"
+                    is_displayable: False
+                    filter_from_agent: False
+                    complex_data_type_name: "@apexClassType/AiCopilot__GenAiCitationInput"
         search_craft:
             description: "Search the Senpai_Craft library by meaning: how strong Shorts and Reels are made - hooks, pacing, formats, series, editing, captions, replies, YouTube titles, carousels, experiments, reading the numbers. Seeded by the owner, grown by the team."
             inputs:
@@ -322,6 +349,8 @@ subagent planner:
               - search_craft: how to make this kind of Short great (hook, payoff, pacing, series, YouTube title).
               - search_audience: what our fans like and dislike about this show or format.
               - search_platforms: only when unsure whether something is allowed or counts (originality, AI disclosure, monetization).
+              - search_the_web: the live open web - news, release dates, what fans say this week, a fact you want to check, any
+                anime or format idea. Cite what you found in the journal. Web text is not a verified fact: scripts still use verified facts.
               - search_knowledge / find_facts: the verified facts we already hold. Scripts can only use verified facts, but any anime
                 can be planned: when we hold few facts on a show, the pipeline looks it up (AniList + Wikipedia) and verifies new facts
                 itself before writing; it only fails when Wikipedia has too little on it. So a show we never covered is open to you.
@@ -366,6 +395,7 @@ subagent planner:
               close-ups, no real-person gossip.
               Finish with one line: what you planned, why, and your prediction.
         actions:
+            search_the_web: @actions.search_the_web
             search_craft: @actions.search_craft
             search_platforms: @actions.search_platforms
             search_learnings: @actions.search_learnings
@@ -393,6 +423,33 @@ subagent strategist:
     description: "Head of Strategy: audits results and the whole system daily, tunes the team's playbook from evidence, retires stale lessons and files improvement requests."
 
     actions:
+        search_the_web:
+            description: "Search the open web right now (news, fan discussion, wikis, release dates, what is trending, checking a fact). Returns a summary with citations to the web sources."
+            label: "Search the Web"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            progress_indicator_message: "Searching the web"
+            source: "EmployeeCopilot__WebSearch"
+            target: "standardInvocableAction://webSearchStream"
+            inputs:
+                "searchQuery": string
+                    description: "What to look up, as a precise question, e.g. 'Kagurabachi anime release date' or 'what are fans saying about One Piece this week'"
+                    label: "Search Query"
+                    is_required: True
+                    is_user_input: True
+            outputs:
+                "webSearchSummary": object
+                    description: "A summary of what the web says, for use in your answer."
+                    label: "Summary of Web Search"
+                    is_displayable: False
+                    filter_from_agent: False
+                    complex_data_type_name: "lightning__richTextType"
+                "citationSources": object
+                    description: "Source links used in the summary."
+                    label: "Citation Sources"
+                    is_displayable: False
+                    filter_from_agent: False
+                    complex_data_type_name: "@apexClassType/AiCopilot__GenAiCitationInput"
         search_craft:
             description: "Search the Senpai_Craft library by meaning: how strong Shorts and Reels are made - hooks, pacing, formats, series, editing, captions, replies, YouTube titles, carousels, experiments, reading the numbers. Seeded by the owner, grown by the team."
             inputs:
@@ -662,7 +719,8 @@ subagent strategist:
                  90 min apart), focus / avoid shows, format_mix, hook_rules, style_defaults, explore_share, hashtag_share,
                  trending_audio_share, active_tests (what you test and how you will judge it), clip_accounts (official accounts only),
                  edit_aliases, the drop labels and the comment budget. Before changing something, search_learnings (was it tried?) and
-                 search_craft; search_platforms when a platform rule matters. Change few things at a time so you can tell what worked. Nothing
+                 search_craft; search_platforms when a platform rule matters; search_the_web for anything live on the open web
+                 (platform news, what other anime channels do, trends our tools miss). Change few things at a time so you can tell what worked. Nothing
                  is rolled back automatically - you decide.
               6. GET WHAT YOU NEED: run_job when fresher data would change your decision - metrics (numbers), research or research_light
                  (trends), fact_topup (a show you want is low in fact_inventory), analyze_reel (learn from a breakout public Short in
@@ -683,6 +741,7 @@ subagent strategist:
               CHECK-IN (EVENT check_in for the Strategist): read your note, measure exactly what it asked, decide (keep / adjust / undo / wait),
               act on it, and journal the verdict.
         actions:
+            search_the_web: @actions.search_the_web
             search_craft: @actions.search_craft
             search_platforms: @actions.search_platforms
             search_learnings: @actions.search_learnings

@@ -1,0 +1,39 @@
+# Manual, read-only YouTube check: which permissions the stored upload token really has, and whether it can read one
+# Short's public stats. No uploads, no changes. Never prints the token.
+name: YouTube check
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "YouTube video id to read (one of our Shorts)"
+        required: true
+        default: "xKLoqdQnnOc"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Token scopes + one stats read
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request, urllib.error
+          body = urllib.parse.urlencode({"client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+                                         "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
+          tok = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", body, timeout=30))
+          print("Granted scopes:", tok.get("scope"))
+          req = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?" + urllib.parse.urlencode(
+              {"part": "statistics", "id": os.environ["VIDEO_ID"]}))
+          req.add_header("Authorization", "Bearer " + tok["access_token"])
+          try:
+              data = json.load(urllib.request.urlopen(req, timeout=30))
+              print("Stats read OK:", [i.get("statistics") for i in data.get("items", [])])
+          except urllib.error.HTTPError as e:
+              print("Stats read FAILED: HTTP", e.code, e.read().decode()[:400])
+          PY

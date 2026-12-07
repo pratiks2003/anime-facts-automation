@@ -387,6 +387,10 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   between and divided by post-hours observed -> index per hour ("all" and "settled" = posts > 24 h old), decay 0.98 per
   run. Data row `audience_hours` (agents: get_playbook data.audience_hours, raw `state` stripped); HQ page "When fans
   watch" chart. YouTube APIs have no hour-of-day data (finest = day, Pacific time; checked 8 Dec). Agent v32.
+- **Variety / "does it look templated?"** (owner, 8 Dec: agents must try different things; YouTube inauthentic + reused content
+  rules, quoted in `knowledge/libraries/Senpai_Platforms/youtube-originality.txt`). Planner step 4 f/g (compare with recent posts,
+  change something real, what does it add beyond Wikipedia) and Strategist step 2b (last 10 posts as a reviewer). get_recent_reels
+  now returns `look` per Reel (style, effects, hook text, YouTube title). Agent v33.
 - **Copilot fix** may now change force-app/ (Salesforce). Those pull requests never merge themselves: they wait for the owner,
   who reviews and deploys. Python-only fixes still auto-merge when safe.
 

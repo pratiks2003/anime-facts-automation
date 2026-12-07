@@ -1,10 +1,41 @@
-# YouTube originality: inauthentic and reused content
-Source: https://support.google.com/youtube/answer/1311392 , https://support.google.com/youtube/blog/356734251 (July 2025),
-https://support.google.com/youtube/answer/12504220 (checked 7 Dec 2026)
+# YouTube originality: inauthentic (mass-produced) and reused content
+Sources (read 8 Dec 2026): https://support.google.com/youtube/answer/1311392 (channel monetization policies),
+https://support.google.com/youtube/answer/1727191 (monetization disabled / appeals), https://support.google.com/youtube/answer/12504220
 
-- "Inauthentic content" (formerly "repetitious") covers mass-produced or repetitive content; channels whose videos feel
-  interchangeable or template-made can be refused monetization. Applies to the whole channel.
-- Reused content (others' clips, compilations, little added value) is assessed separately from copyright.
-- Using AI is not disqualifying on its own; content must be original and add value.
-- Shorts views of unedited clips from others' movies / TV, reuploads and compilations without original content do not count
-  toward monetized Shorts views.
+## Why this matters for us
+Monetization reviewers judge the CHANNEL AS A WHOLE, not one video. They "can't check every video", so they look at the
+main theme, the most-viewed and newest videos, the share of watch time, titles, thumbnails, descriptions and the About section.
+A channel that "feels" template-made can be refused even if each Short is fine on its own.
+
+## Inauthentic content (renamed from "repetitious content" on 15 Jul 2025) - YouTube's own words
+- Content must "Not be mass-produced, generic, repetitive, or manipulative. It should be made for the enjoyment or education of viewers".
+- It means "content that looks like it's made with a template, or that may feel repetitive to viewers after watching several
+  videos in a row from the same channel."
+- Allowed: "Same intro and outro for your videos, but the bulk of your content is different"; series where "each video has a
+  distinct storyline, focus, or concept."
+- Not allowed (examples): "Image slideshows, templated storylines, or scrolling text with minimal or no narrative, commentary,
+  or educational value"; "Videos where characters are put in the same situation over and over again with the same outcome";
+  "AI-generated content made with generic or unoriginal templates giving the impression of mass production without adding the
+  creator's original, authentic insights or perspective."
+- "If you use automated tools or templates to help create your content, the final product must still demonstrate your creative
+  vision." Using "AI to edit your video scripts or generate a unique background visual" is allowed.
+
+## Reused content - YouTube's own words
+- Not allowed: repurposing content "without adding significant original commentary, substantive modifications, or educational
+  or entertainment value." The test: "viewers can tell that there's a meaningful difference between the original video and your video."
+- Allowed examples: "Using clips for a critical review"; "Edited footage from other creators where you add a storyline and commentary".
+- Not allowed examples: "Clips of moments from your favorite show edited together with little or no narrative"; "Content that
+  exclusively features readings of other materials you did not originally create, like text from websites or news feeds".
+  (Our facts come from Wikipedia: a script that only reads them out is at risk - explain, connect, react, give a take.)
+- It "applies to your channel as a whole" and "even if you have permission from the original creator".
+
+## If it goes wrong
+A monetizing channel that breaks these can appeal, or re-apply "90 days after suspension" after fixing or removing the videos;
+re-review "takes about a month". Severe cases can lose monetization permanently.
+
+## How to read our own channel against this (questions, not rules)
+Watch the last 10 Shorts in a row as a viewer would: do they share the same effects, the same voice, the same title pattern
+("7 Hidden Details..."), the same structure, the same show? Would a reviewer say "template"? What did each one add that a
+Wikipedia page does not - a take, a connection, a question, a reveal? Variety levers we control: show, format, angle, hook type,
+structure, length, voice (style.voice_gender), colour grade, transitions, pacing (image_interval), effects per scene
+(get_editor_capabilities), title and description style, posting rhythm.

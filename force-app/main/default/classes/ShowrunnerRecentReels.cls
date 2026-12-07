@@ -9,12 +9,33 @@ public with sharing class ShowrunnerRecentReels {
     }
 
     public class Result {
-        @InvocableVariable(label='Recent Reels' description='JSON list: id, when, slot, show, format, topic, status, director score, hold reason, views, avg watch seconds')
+        @InvocableVariable(label='Recent Reels' description='JSON list: id, when, slot, show, format, topic, status, director score, hold reason, views, avg watch seconds, look (style, effects, hook text, YouTube title)')
         public String reelsJson;
     }
 
     static Decimal hours(Datetime t) {
         return (Decimal.valueOf(Datetime.now().getTime() - t.getTime()) / 3600000).setScale(1);
+    }
+
+    /** How the Reel looked and was titled (from its plan), so the agents can see when posts start to look alike. */
+    @TestVisible
+    static Map<String, Object> look(String directive) {
+        Object parsed = ShowrunnerSupport.parse(directive);
+        if (!(parsed instanceof Map<String, Object>)) return null;
+        Map<String, Object> d = (Map<String, Object>) parsed;
+        Set<String> effects = new Set<String>();
+        if (d.get('edits') instanceof Map<String, Object>) {
+            for (Object v : ((Map<String, Object>) d.get('edits')).values()) {
+                for (Object e : v instanceof List<Object> ? (List<Object>) v : new List<Object>{ v }) {
+                    Object name = e instanceof Map<String, Object> ? ((Map<String, Object>) e).get('fx') : e;
+                    if (name != null) effects.add(String.valueOf(name));
+                }
+            }
+        }
+        Map<String, Object> hooks = d.get('hooks') instanceof Map<String, Object> ? (Map<String, Object>) d.get('hooks') : new Map<String, Object>();
+        Map<String, Object> yt = d.get('youtube') instanceof Map<String, Object> ? (Map<String, Object>) d.get('youtube') : new Map<String, Object>();
+        return new Map<String, Object>{ 'style' => d.get('style'), 'effects' => new List<String>(effects),
+            'hook_text' => hooks.get('text'), 'youtube_title' => yt.get('title') };
     }
 
     @InvocableMethod(label='Get Recent Reels' description='Returns the most recent Reels with show, format, status, quality scores and Instagram metrics.')
@@ -24,7 +45,7 @@ public with sharing class ShowrunnerRecentReels {
         for (Anime_Content__c c : [
             SELECT External_Id__c, CreatedDate, Slot__c, Anime__r.Name, Format__c, Topic__c, Status__c, Quality_Score__c, Performance_Index__c, Verdict__c,
                 YouTube_Views__c, YouTube_Video_Id__c, YouTube_Avg_View_Pct__c, YouTube_Avg_View_Seconds__c, YouTube_Index__c,
-                Hold_Reason__c, (SELECT Views__c, Reach__c, Shares__c, Saves__c, Avg_Watch_Time_Ms__c, Published_At__c, Metrics_Updated_At__c FROM Social_Posts__r LIMIT 1)
+                Hold_Reason__c, Showrunner_Directive__c, (SELECT Views__c, Reach__c, Shares__c, Saves__c, Avg_Watch_Time_Ms__c, Published_At__c, Metrics_Updated_At__c FROM Social_Posts__r LIMIT 1)
             FROM Anime_Content__c ORDER BY CreatedDate DESC LIMIT :n
         ]) {
             Social_Post__c p = c.Social_Posts__r.isEmpty() ? null : c.Social_Posts__r[0];
@@ -38,7 +59,8 @@ public with sharing class ShowrunnerRecentReels {
                 'performance_index' => c.Performance_Index__c, 'verdict' => c.Verdict__c,
                 'youtube_views' => c.YouTube_Video_Id__c == null ? null : c.YouTube_Views__c, 'youtube_avg_view_pct' => c.YouTube_Avg_View_Pct__c, 'youtube_avg_view_seconds' => c.YouTube_Avg_View_Seconds__c, 'youtube_index' => c.YouTube_Index__c,
                 'post_age_hours' => p == null || p.Published_At__c == null ? null : hours(p.Published_At__c),
-                'metrics_age_hours' => p == null || p.Metrics_Updated_At__c == null ? null : hours(p.Metrics_Updated_At__c)
+                'metrics_age_hours' => p == null || p.Metrics_Updated_At__c == null ? null : hours(p.Metrics_Updated_At__c),
+                'look' => look(c.Showrunner_Directive__c)
             });
         }
         Result r = new Result();

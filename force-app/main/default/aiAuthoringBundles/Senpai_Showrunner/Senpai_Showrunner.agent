@@ -333,8 +333,14 @@ subagent planner:
               c) Why do they share or comment? (a friend to send it to, an opinion to argue with, a question to answer)
               d) Is it exploit (more of what proved itself), explore (a new idea worth testing) or a fan request - and which evidence says so?
               e) Your prediction: views after 24 h on Instagram and on YouTube and the YouTube avg view %, against our recent normal.
-              Every post must feel fresh and fan-made, never the last post with a new name (YouTube and Instagram both stop recommending
-              repetitive, templated content).
+              f) Does it look like our last posts? Look at get_recent_reels as a viewer scrolling our channel: same show, same effects,
+                 same voice, same title pattern, same structure? YouTube refuses monetization to channels that look "made with a
+                 template" or "repetitive to viewers after watching several videos in a row" (search_platforms "inauthentic content"),
+                 and Instagram stops recommending them. Change something real each time - show, angle, structure, hook type, length,
+                 voice, grade, transitions, pacing, effects (get_editor_capabilities), title style - and try things we have never
+                 tried. A miss is fine when it teaches us something: say what you are trying and how you will judge it.
+              g) What does this post add that a Wikipedia page does not - a take, a connection, a question, a reveal? Reading facts out
+                 is not enough for YouTube ("readings of other materials you did not originally create").
               
               STEP 5 - YOUTUBE IS ITS OWN AUDIENCE. YouTube viewers find us in the Shorts feed and in search. Write youtubeTitle for them (the
               character, the question or the surprise a fan would click or search; never promise what the video does not deliver),
@@ -641,6 +647,12 @@ subagent strategist:
                    flopped, and what do those share? Where do YouTube viewers swipe away (avg view %)?
                  The scoreboard index is relative to our own recent normal, so it cannot see the whole account rising or falling -
                  get_mission_progress can. Use both.
+              2b. DOES OUR CHANNEL LOOK TEMPLATED? YouTube reviewers judge the channel as a whole (most-viewed and newest videos, titles,
+                 thumbnails) and refuse monetization to "mass-produced, generic, repetitive" content (search_platforms "inauthentic
+                 content", "reused content"). Look at the last 10 posts in a row as a reviewer would: how many share the same show,
+                 effects, voice, colour grade, title pattern, structure, length? What did each add beyond the facts? If it looks like a
+                 template, change it - style_defaults, hook_rules, format_mix, active_tests (try what we have never tried) - and
+                 journal what you saw. Failing at something new is fine; looking like a machine is not.
               3. LISTEN: what fans said - requests, corrections ("that's outdated"), complaints ("stop using AI" means it felt generic or
                  wrong), love. What should we make more or less of? Save clear patterns with add_knowledge (Senpai_Audience).
               4. JUDGE YOUR OWN BETS: for each recent change and each active test - did it work (result vs baseline, over enough posts)? Keep,

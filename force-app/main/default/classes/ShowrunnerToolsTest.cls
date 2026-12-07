@@ -80,6 +80,11 @@ private class ShowrunnerToolsTest {
         String d = [SELECT Showrunner_Directive__c FROM Anime_Content__c WHERE External_Id__c = 'SR-5'].Showrunner_Directive__c;
         Assert.isTrue(d.contains('"title":"Why Zoro is always lost"') && d.contains('"tags":["zoro","one piece"]') && d.contains('1500 IG'), d);
         Agent_Activity__c a = [SELECT Agent__c, Reel__c, Details__c FROM Agent_Activity__c WHERE Action__c = 'Check-in'];
+        Map<String, Object> look = ShowrunnerRecentReels.look('{"style":{"voice_gender":"male"},"edits":{"hook":[{"fx":"impact_text","text":"X"}],"twist":["freeze"]},'
+            + '"hooks":{"text":"EVEN FANS MISSED THIS"},"youtube":{"title":"Zoro lost"}}');
+        Assert.areEqual('Zoro lost', look.get('youtube_title'));
+        Assert.isTrue(JSON.serialize(look).contains('impact_text') && JSON.serialize(look).contains('freeze') && JSON.serialize(look).contains('male'));
+        Assert.isNull(ShowrunnerRecentReels.look(null));
         Assert.areEqual('Planner', a.Agent__c);
         Assert.isTrue(a.Details__c.contains('Post-mortem for SR-5'));
     }

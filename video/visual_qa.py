@@ -32,21 +32,26 @@ eye that knows in one frame whether a Reel looks premium or cheap, and whether e
 yourself; the points below are what you always check, not the limit of what you may notice.
 The Reel is about: {anime}. Below are its shots in order. For each shot you get the sentence the narrator is
 saying while it is on screen, then the frame.
+Most frames are drawn for this Reel rather than taken from elsewhere - that is deliberate, because Instagram stops
+recommending accounts whose media is mostly unoriginal. So a frame being drawn is never itself the fault. Judge it
+exactly as you judge any other: right character, right show, good enough to post. If it is soft, mangled, off-model
+or wrong, say so plainly - that IS the fault, and it is worth saying.
 
 Judge every shot like a strict human editor:
 - on_screen: who/what is shown. Name anime characters when you recognise them.
 - matches: does the picture fit the sentence? If the sentence names or is clearly about a character, place or object
   (e.g. "the Elbaf mural"), that exact thing must be visible. Set matches=false (severity "minor") for shots that are
   merely generic when the sentence describes something specific, and say in "better" exactly what to show
-  (a fan-wiki-style search phrase, e.g. "Elbaf mural horned figure").
+  (a short description of the shot, e.g. "Elbaf mural horned figure").
 - Also fail a shot for: a different anime than {anime}; another creator's watermark or burned-in captions/subtitles;
   text-only / logo / title cards; rough sketches, storyboards or unfinished line art; merchandise, video-game or ad
   content; real-world photos; very low quality; nudity or gore.
 
 Then judge the WHOLE Reel as the channel's final quality checker: would a top anime edit page post this?
 Be strict about how it LOOKS, not only whether shots match: small pictures floating on a blurred background, book /
-volume covers with big title text, the same artwork style over and over, and shots that feel like filler all make it
-look cheap. If more than a quarter of the shots are small framed pictures or text-heavy covers, edit_score is at most 6.
+volume covers with big title text, the same artwork REPEATED, and shots that feel like filler all make it
+look cheap. One consistent art style across the Reel is not cheap - it is this channel's look, chosen on purpose;
+judge whether the frames are good and varied in what they SHOW, not whether they came from the same hand. If more than a quarter of the shots are small framed pictures or text-heavy covers, edit_score is at most 6.
 edit_score 1-10 (relevance of every shot to the words, variety, polish, no repeated/boring shots, looks like a real
 anime edit). up_to_mark = edit_score >= 7.
 Big on-screen words in the middle are OUR captions - ignore them.

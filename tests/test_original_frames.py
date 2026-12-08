@@ -199,3 +199,35 @@ class StyleCarriesTheModelTests(unittest.TestCase):
         good = sorted(NEURONS)[0]  # the team names it plainly; the full Cloudflare path is code's problem
         self.assertTrue(resolve_style({"image_model": good}).get("image_model", "").endswith(good))
         self.assertEqual(resolve_style({"image_model": "dall-e-9"}).get("image_model"), "")
+
+
+class VisualQAJudgesDrawnFramesFairlyTests(unittest.TestCase):
+    """Every frame is drawn now, so the editor's brief had to stop treating that as a defect. On 8 Dec the brief
+    said "the same artwork style over and over ... make it look cheap" - true when frames were scraped from a
+    dozen places, backwards once one art direction is the channel's identity. The two Reels before this change
+    scored edit 5.0/10 with the editor writing "non-canon/AI artwork instead of official anime scenes" as the
+    problem. The bar does not move: soft, off-model or wrong frames must still fail."""
+
+    def test_a_consistent_style_is_not_counted_as_cheap(self):
+        from video.visual_qa import PROMPT
+
+        self.assertNotIn("the same artwork style over and over", PROMPT)
+        self.assertIn("not cheap", PROMPT)
+
+    def test_being_drawn_is_never_itself_the_fault(self):
+        from video.visual_qa import PROMPT
+
+        self.assertIn("a frame being drawn is never itself the fault", PROMPT.lower())
+
+    def test_the_quality_bar_is_unchanged(self):
+        from video.visual_qa import PROMPT
+
+        for fail in ["rough sketches", "another creator's watermark", "very low quality",
+                     "off-model", "a different anime"]:
+            self.assertIn(fail, PROMPT, f"the editor must still fail {fail!r}")
+        self.assertIn("up_to_mark = edit_score >= 7", PROMPT)
+
+    def test_the_fix_for_a_weak_shot_is_not_pinned_to_a_wiki_search(self):
+        from video.visual_qa import PROMPT
+
+        self.assertNotIn("fan-wiki-style search phrase", PROMPT)

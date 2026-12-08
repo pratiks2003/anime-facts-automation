@@ -177,6 +177,18 @@ public with sharing class ScriptStudio {
      * Fact Checker -> minor issues: apply the checker's corrected sentence; major issues: Director fix pass.
      * Up to MAX_FACT_ROUNDS; if facts still fail, the Writer remakes the script with the problems as its brief.
      */
+    /**
+     * What the Writer is told when a claim cannot be supported: the angle is its call, not a sentence to defend.
+     * This is the whole point of the fact check - an unsupportable claim means the IDEA was wrong, not the wording.
+     */
+    public static final List<Object> ANGLE_IS_YOURS = new List<Object>{
+        'THE FACT CHECKER WILL NOT CLEAR THIS CLAIM, and patching the wording has already failed. Do not defend the '
+        + 'sentence. The honest move is usually a different angle: build the strongest Reel the verified facts above DO '
+        + 'support - a different detail, a different character, a different question - and say what you changed in '
+        + 'topic_note. A good Reel on a fact we can stand behind beats a clever one we cannot. Keeping the same angle is '
+        + 'fine ONLY if you can make every line something the facts above actually say.'
+    };
+
     public static void repairFacts(Map<String, Object> request, Result r, Map<String, Object> writerReq) {
         Map<String, Object> check;
         for (Integer round = 0; round < MAX_FACT_ROUNDS; round++) {
@@ -198,8 +210,16 @@ public with sharing class ScriptStudio {
             check = factCheck(request, r.script);
         }
         if (!(Boolean) check.get('pass') && writerReq != null) {
+            // The Writer may already drop an idea the facts do not support and say so in topic_note - but only when it
+            // writes from scratch. Here it was handed "your previous script + fix these notes", which reads as "defend
+            // that sentence", so it kept patching the same unsupportable claim (8 Dec: how Rukia got her name, three
+            // renders and a lost slot). Say plainly that changing the angle is the better answer, and let it choose.
             Map<String, Object> remakeReq = writerReq.clone();
-            remakeReq.put('director_notes', check.get('issues'));
+            List<Object> notes = new List<Object>(ANGLE_IS_YOURS);
+            if (check.get('issues') instanceof List<Object>) {
+                notes.addAll((List<Object>) check.get('issues'));
+            }
+            remakeReq.put('director_notes', notes);
             remakeReq.put('previous_script', r.script);
             Map<String, Object> remade = unwrap(PromptRunner.runJson(WRITER, remakeReq));
             Map<String, Object> verdict = direct(request, remade, null);

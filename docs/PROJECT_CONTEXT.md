@@ -446,6 +446,22 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   "arms":[...]}` or `{"name":"yttitle"}` in the playbook `experiments`; `cover_style_for` then assigns arms from a hash of the
   Reel id (even fill, same Reel always the same arm). The Planner may still set `coverStyle` for one Reel, and with no test
   declared nothing changes. Judge on yt_avg_index - Instagram's signal weight is ~0.17. Agent v45.
+- **The angle is the agents' call, not a rule of mine** (owner, 8 Dec: "I told you not to follow fixed guidelines, think
+  for themselves - they could choose another topic if one script fails"). The Midday loop was not Agentforce reasoning at
+  all: `ScriptStudio` is a fixed Apex sequence of prompt-template calls (Writer → Director → fact check → MAX_FACT_ROUNDS
+  repairs → one remake), and nothing in it ever asked whether the TOPIC should change. Three places forced the same idea:
+  1. `ScriptStudio.repairFacts` sent the Writer `previous_script` + "fix these notes", which reads as "defend that
+     sentence". The Writer already may drop an unsupportable idea and explain itself in `topic_note` - but only when
+     writing from scratch. It now gets `ANGLE_IS_YOURS` ahead of the issues: the claim will not clear, do not defend the
+     wording, build the strongest Reel the verified facts DO support and say what changed.
+  2. The Showrunner's Editor rules said, in my words, `fact checker flagged ... -> mode "rewrite" (same plan, new
+     script)` - a fixed answer for a judgement call. Now it reads the flag first: wording problem → rewrite; the facts do
+     not support the idea → `replan` with a topic they do support. `remake_reel` always could change show, topic and
+     format; it was simply told not to.
+  3. `run_reel.script_gate` passed only the issue text; it now carries the same permission to the revise call.
+  The lesson for me, not just them: when something goes wrong, check whether an instruction of mine removed the choice
+  before adding another retry. My first fix that day (FACT_TRIES = 3) was more hard-coded retries on the same doomed
+  topic. Agent v47.
 - **A flagged script is never rendered** (owner, 8 Dec: "how are the Reels being rendered before checking the fact?").
   `script_gate` already fact-checked BEFORE rendering - but it tried exactly one revision and, if that did not fix it,
   rendered anyway. Post-render QA then flagged the same problem, the Showrunner ordered a remake, and the whole pipeline

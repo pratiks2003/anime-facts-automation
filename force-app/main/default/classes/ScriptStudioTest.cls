@@ -166,4 +166,22 @@ private class ScriptStudioTest {
         StudioReviseResource.run();
         Assert.areEqual(400, RestContext.response.statusCode);
     }
+
+    @IsTest
+    static void theWriterIsToldTheAngleIsItsOwnWhenAClaimCannotBeSupported() {
+        // 8 Dec: the fact-repair remake handed the Writer "your previous script + fix these notes", which reads as
+        // "defend that sentence". An unsupportable claim means the idea was wrong, and choosing a new one is its call.
+        String told = String.join(ANGLE_NOTES(), ' ');
+        Assert.isTrue(told.contains('Do not defend the sentence'), told);
+        Assert.isTrue(told.contains('topic_note'), 'and it must say what it changed');
+        Assert.isTrue(told.containsIgnoreCase('different angle'), told);
+    }
+
+    static List<String> ANGLE_NOTES() {
+        List<String> out = new List<String>();
+        for (Object o : ScriptStudio.ANGLE_IS_YOURS) {
+            out.add(String.valueOf(o));
+        }
+        return out;
+    }
 }

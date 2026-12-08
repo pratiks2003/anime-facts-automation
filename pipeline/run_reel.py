@@ -913,10 +913,15 @@ def generate(args, sf) -> int:
         editor_requests += unsupported
         log(f"Showrunner edits: {apply_edits(script, edits)} effect(s) placed; not supported yet: {unsupported or '-'}")
     if args.format == "Quiz":  # Guess Who: clues hide the character, the answer scene reveals it
+        from pipeline.writer import hide_quiz_answer
         from video.editing import apply_edits
 
         placed = apply_edits(script, {"fact": [{"fx": "hide"}], "twist": [{"fx": "flash"}, {"fx": "zoom_punch"}]})
         log(f"Guess Who: {placed} hide / reveal effect(s) placed")
+        # last net: the title and the on-screen text must not answer the quiz (a viewer caught us doing exactly that)
+        hidden = hide_quiz_answer(script)
+        if hidden:
+            log(f"Guess Who: the answer was given away in {len(hidden)} place(s), now hidden - {'; '.join(hidden)}")
     hooks = directive.get("hooks") if isinstance(directive.get("hooks"), dict) else {}
     if hooks.get("text") and script.get("scenes"):  # the on-screen hook text lands on the first scene
         first = script["scenes"][0].setdefault("fx", [])

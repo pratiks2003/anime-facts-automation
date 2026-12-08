@@ -7,13 +7,22 @@ English anime dub says them. One small call per Reel, only when there are new na
 
 from __future__ import annotations
 
+import gzip
 import json
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 from typing import Dict, List
 
 FILE = Path(__file__).resolve().parent.parent / "assets" / "pronunciations.json"
+WORDS_FILE = Path(__file__).resolve().parent.parent / "assets" / "english_words.txt.gz"
+
+# Ordinary English words must never be respelled: the voice already says them right, and a guessed respelling makes it
+# worse ("Piece" -> "Peese" said "One Peese" on every One Piece Reel; "Tite" -> "Teet" butchered Tite Kubo on a Bleach
+# Short, and a viewer told us so). Anything in the dictionary is left alone - except these, which are dictionary words
+# AND names the voice gets wrong.
+NAMES_ANYWAY = {"asta", "maomao", "sode", "haki"}
 COMMON = set("""The This That These Those What Why When Where Who How Which And But Or If Then So Because Even Just Only Also
 Every Each All Some Most Many More Less Never Always Before After During While Until Since From Into Over Under Again One Two
 Three Four Five Six Seven Eight Nine Ten First Second Third Last Next Season Episode Chapter Part Arc Volume Netflix Crunchyroll
@@ -35,15 +44,51 @@ def log(msg: str) -> None:
     print(f"[voice] {msg}", file=sys.stderr, flush=True)
 
 
+@lru_cache(maxsize=1)
+def english_words() -> frozenset:
+    """Webster's Second International word list (1934 copyright lapsed), bundled so CI has it too.
+    Empty when the file is missing: then we simply keep the old behaviour rather than failing a render."""
+    try:
+        with gzip.open(WORDS_FILE, "rt", encoding="utf-8") as fh:
+            return frozenset(w.strip() for w in fh if w.strip())
+    except Exception as exc:
+        log(f"english word list unavailable ({type(exc).__name__}); not filtering common words")
+        return frozenset()
+
+
+def is_ordinary_english(word: str) -> bool:
+    """A word the voice already reads correctly, so respelling it can only do harm."""
+    w = word.strip().lower()
+    if w in NAMES_ANYWAY:
+        return False
+    words = english_words()
+    if not words:
+        return False
+    if w in words:
+        return True
+    # plurals and possessives of ordinary words ("Pirates", "Dragon's")
+    base = w.rstrip("'s") if w.endswith("'s") else (w[:-1] if w.endswith("s") else w)
+    return len(base) > 2 and base in words and base not in NAMES_ANYWAY
+
+
 def candidate_names(script: dict, known: Dict[str, str]) -> List[str]:
     text = " ".join(str(sc.get("narration") or "") for sc in script.get("scenes") or [])
     found = []
     for word in re.findall(r"\b[A-Z][a-z]+(?:-[A-Z]?[a-z]+)?\b", text):
         if word in COMMON or word.lower() in {k.lower() for k in known} or len(word) < 3:
             continue
+        if is_ordinary_english(word):
+            continue  # the voice says real English words fine; a guessed respelling only breaks them
         if word not in found:
             found.append(word)
     return found[:15]
+
+
+def prune(data: Dict[str, Dict[str, str]]) -> Dict[str, str]:
+    """Drops respellings of ordinary English words; returns what was dropped (used by tools/prune_pronunciations.py)."""
+    respell = data.setdefault("respell", {})
+    dropped = {name: respell.pop(name) for name in list(respell) if is_ordinary_english(name)}
+    return dropped
 
 
 def learn(script: dict, gemini) -> Dict[str, str]:
@@ -58,7 +103,8 @@ def learn(script: dict, gemini) -> Dict[str, str]:
         added = {}
         for name, spoken in (result.get("respell") or {}).items():
             spoken = str(spoken).strip()
-            if name in names and re.fullmatch(r"[A-Za-z][A-Za-z\- ]{1,40}", spoken) and spoken.lower() != name.lower():
+            if (name in names and not is_ordinary_english(name)
+                    and re.fullmatch(r"[A-Za-z][A-Za-z\- ]{1,40}", spoken) and spoken.lower() != name.lower()):
                 known[name] = spoken
                 added[name] = spoken
         if added:

@@ -29,7 +29,7 @@ FORMAT_GUIDE: Dict[str, Dict[str, str]] = {
                       "tone": "hype fight-commentator"},
     "Ranking": {"mode": "ranking", "shape": "hook -> 3 'rank' scenes as a countdown (#3, #2, #1; the renderer numbers them) -> outro asking for their #1",
                 "tone": "confident list-video energy"},
-    "Quiz": {"mode": "fact", "shape": "hook ('guess the character in 3 clues') -> 3 'fact' scenes with tags 'CLUE 1..3' (vaguest first, never say the name; the pictures are hidden behind a silhouette) -> 'twist' scene with tag 'THE ANSWER' revealing it -> outro: 'did you get it before clue 3? send it to a friend who wouldn't'",
+    "Quiz": {"mode": "fact", "shape": "hook ('guess the character in 3 clues') -> 3 'fact' scenes with tags 'CLUE 1..3' (vaguest first, never say the name; the pictures are hidden behind a silhouette) -> 'twist' scene with tag 'THE ANSWER' revealing it -> outro: 'did you get it before clue 3? send it to a friend who wouldn't'. THE TITLE AND THE CLUES MUST NOT GIVE THE ANSWER AWAY: no part of the name (first name, family name, clan) in the title, the on-screen text or any clue, and no 'she'/'he' before the answer - say 'this character'. A viewer called us out for titling one 'Guess The Kuchiki' when the answer was Rukia Kuchiki",
              "tone": "game-show"},
     "Behind the Scenes": {"mode": "fact", "shape": "hook -> 3 'fact' scenes about creation/production -> outro",
                           "tone": "insider secrets"},
@@ -96,6 +96,81 @@ def build_user_prompt(format_name: str, anime: str, facts: List[dict], topic_hin
         parts.append(f"TOPIC REQUESTED BY THE CHANNEL OWNER: {topic_hint}")
     parts.append("FACTS (cite by id; pick the most surprising ones, you don't need all):\n" + "\n".join(lines))
     return "\n".join(parts)
+
+
+QUIZ_STAND_IN = "Character"
+
+
+def quiz_answer_names(script: dict) -> List[str]:
+    """The proper names the answer scene reveals - the ones a quiz must not give away early.
+
+    Ordinary English words and the show's own name are not secrets ("Bleach" may appear; "Kuchiki" may not).
+    """
+    import re
+
+    from video.pronounce import is_ordinary_english
+
+    answer = " ".join(str(sc.get(k) or "") for sc in script.get("scenes") or []
+                      if sc.get("role") == "twist" for k in ("narration", "headline"))
+    show = {w.lower() for w in re.findall(r"[A-Za-z']+", str(script.get("anime") or ""))}
+    names = []
+    for word in re.findall(r"\b[A-Z][a-z]{2,}\b", answer):
+        low = word.lower()
+        if low in show or low in names or is_ordinary_english(word):
+            continue
+        names.append(low)
+    return names
+
+
+def hide_quiz_answer(script: dict) -> List[str]:
+    """Takes the answer out of a quiz's title, on-screen hook and clues. Returns what it had to hide.
+
+    A viewer told us why this matters: "Well it was written in the title of the video I think you should try harder
+    ones" - the Short was called "Guess The Kuchiki" and the answer was Rukia Kuchiki.
+    """
+    import re
+
+    names = quiz_answer_names(script)
+    if not names:
+        return []
+    pattern = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in names) + r")(?:'s)?\b(?:\s+\b(?:"
+                         + "|".join(re.escape(n) for n in names) + r")(?:'s)?\b)*", re.IGNORECASE)
+
+    def scrub(text: str, upper: bool) -> str:
+        out = pattern.sub(QUIZ_STAND_IN.upper() if upper else QUIZ_STAND_IN, str(text or ""))
+        return re.sub(r"\s{2,}", " ", out).strip()
+
+    hidden = []
+    if script.get("title") and pattern.search(str(script["title"])):
+        hidden.append(f'title "{script["title"]}"')
+        script["title"] = scrub(script["title"], upper=str(script["title"]).isupper())
+    for i, sc in enumerate(script.get("scenes") or []):
+        if sc.get("role") == "twist":
+            break  # from the answer on, the name is the point
+        if sc.get("headline") and pattern.search(str(sc["headline"])):
+            hidden.append(f'scene {i + 1} text "{sc["headline"]}"')
+            sc["headline"] = scrub(sc["headline"], upper=True)
+    return hidden
+
+
+def quiz_clue_leaks(script: dict) -> List[str]:
+    """Spoken clues that name the answer. Not rewritten here - a swapped word mid-sentence reads like nonsense
+    ("This Character was designed before Ichigo"), so the writer is asked to fix it properly."""
+    import re
+
+    names = quiz_answer_names(script)
+    if not names:
+        return []
+    pattern = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in names) + r")(?:'s)?\b", re.IGNORECASE)
+    leaks = []
+    for i, sc in enumerate(script.get("scenes") or []):
+        if sc.get("role") == "twist":
+            break
+        found = pattern.findall(str(sc.get("narration") or ""))
+        if found:
+            leaks.append(f'clue {i} says the answer ("{found[0]}") - a quiz must not name the character, '
+                         f'the family or the clan before THE ANSWER scene; say "this character"')
+    return leaks
 
 
 def check_script(script: dict, allowed_ids: set) -> List[str]:
@@ -179,7 +254,7 @@ def write_script(llm, script_id: str, format_name: str, anime: str, facts: List[
     user = build_user_prompt(format_name, anime, facts, topic_hint, context)
     raw = llm.json(SYSTEM, user, max_tokens=3500, temperature=0.9)
     script = normalise(raw, script_id, anime, format_name)
-    errors = check_script(script, allowed)
+    errors = check_script(script, allowed) + (quiz_clue_leaks(script) if format_name == "Quiz" else [])
     if errors:
         revision = (user + "\n\nYOUR PREVIOUS SCRIPT:\n" + json.dumps(raw, ensure_ascii=False)
                     + "\n\nFIX THESE PROBLEMS and return the full corrected JSON:\n- " + "\n- ".join(errors))

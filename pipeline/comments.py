@@ -66,8 +66,7 @@ def run(days: int = 14, max_replies: int = 30, pause: float = 4.0, sleep=time.sl
                 break
             try:
                 reply_id = ig.reply_to_comment(item["comment_id"], item["reply"])
-                sf.upsert("Comment_Reply__c", "Comment_Id__c", item["comment_id"],
-                          {"Status__c": "Posted", "Instagram_Reply_Id__c": reply_id, "Posted_At__c": now_iso()})
+                record_posted(sf, item["comment_id"], reply_id)
                 stats["replied"] += 1
             except (InstagramAPIError, ValueError) as exc:
                 sf.upsert("Comment_Reply__c", "Comment_Id__c", item["comment_id"],
@@ -75,6 +74,21 @@ def run(days: int = 14, max_replies: int = 30, pause: float = 4.0, sleep=time.sl
                 stats["failed"] += 1
             sleep(pause)  # human-like pacing; avoids looking like a spam bot
     return stats
+
+
+def record_posted(sf, comment_id: str, reply_id: str) -> None:
+    """A reply that is live must never be recorded as Failed.
+
+    It was: YouTube reply ids are ~49 characters and the field held 40, so every YouTube reply posted and was then
+    written down as a failure - the team's own audience view said nobody was being answered (found 8 Dec).
+    """
+    fields = {"Status__c": "Posted", "Instagram_Reply_Id__c": reply_id, "Posted_At__c": now_iso()}
+    try:
+        sf.upsert("Comment_Reply__c", "Comment_Id__c", comment_id, fields)
+    except Exception as exc:
+        fields.pop("Instagram_Reply_Id__c")
+        fields["Error_Message__c"] = f"posted, but the reply id was not recorded: {exc}"[:255]
+        sf.upsert("Comment_Reply__c", "Comment_Id__c", comment_id, fields)
 
 
 def youtube_conversations(threads: list, own_channel: Optional[str], token=None, replies_fn=None) -> tuple:
@@ -144,8 +158,7 @@ def run_youtube(sf, days: int = 14, max_replies: int = 30, pause: float = 4.0, s
             cid = item["comment_id"]
             try:
                 reply_id = youtube.reply_comment(token, parent.get(cid, cid), item["reply"], **kw)
-                sf.upsert("Comment_Reply__c", "Comment_Id__c", cid,
-                          {"Status__c": "Posted", "Instagram_Reply_Id__c": reply_id, "Posted_At__c": now_iso()})
+                record_posted(sf, cid, reply_id)
                 stats["replied"] += 1
             except Exception as exc:
                 sf.upsert("Comment_Reply__c", "Comment_Id__c", cid, {"Status__c": "Failed", "Error_Message__c": str(exc)[:255]})

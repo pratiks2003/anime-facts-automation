@@ -390,7 +390,7 @@ def official_asset(scene: dict, script: dict, index: int, cache: Path, vision) -
 def render(script_path: str, out_root: str = "output", voice: Optional[str] = None,
            speed: Optional[float] = None, stills: bool = False,
            images: bool = True, music: bool = True, extra_records: Optional[List[dict]] = None,
-           music_picker=None, recent_music=(), avoid_pictures=()) -> dict:
+           music_picker=None, recent_music=(), avoid_pictures=(), cover_style: str = "bottom") -> dict:
     script = load_script(script_path)
     try:
         from integrations.instagram import load_env_file
@@ -526,7 +526,7 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         try:
             from .cover import make_cover
 
-            cover_info = make_cover(renderer, script, out, gemini, channel.get("handle", ""))
+            cover_info = make_cover(renderer, script, out, gemini, channel.get("handle", ""), cover_style)
         except Exception as exc:
             log(f"warning: cover design failed ({type(exc).__name__}: {exc}); using a video frame")
 

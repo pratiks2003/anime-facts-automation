@@ -307,6 +307,8 @@ subagent planner:
                     description: "YouTube description: a hooking first line, a question that invites comments, a few hashtags. Empty = the caption"
                 youtubeTags: string
                     description: "Optional comma-separated YouTube tags, e.g. one piece, zoro, anime theory"
+                coverStyle: string
+                    description: "Cover layout: bottom (title over a fade at the bottom), top (title at the top, clear of YouTube's own Shorts title) or block (picture on top, a solid colour block carrying the title). Empty = the Strategist's cover test decides, or our usual look"
             outputs:
                 outcome: string
                     description: "Whether rendering started"
@@ -378,7 +380,9 @@ subagent planner:
               STEP 5 - YOUTUBE IS ITS OWN AUDIENCE. YouTube viewers find us in the Shorts feed and in search. Write youtubeTitle for them (the
               character, the question or the surprise a fan would click or search; never promise what the video does not deliver),
               youtubeDescription (a hooking first line, a question that invites comments, 3-5 relevant hashtags) and youtubeTags. Leave them
-              empty only on purpose (then the Instagram caption is used).
+              empty only on purpose (then the Instagram caption is used). THE COVER is the other half of the tap: coverStyle picks the layout
+              (bottom / top / block) when this Reel needs a particular one - leave it empty and the Strategist's cover test decides, so the test
+              stays clean.
               
               FORMATS ARE NOT A FIXED LIST (owner, 8 Dec): the picklist holds the kinds we have made so far, and submit_plan accepts any short
               format name. If the pages we watch are winning with a kind of post we do not make (the daily rival study names it: "Content type:
@@ -733,6 +737,11 @@ subagent strategist:
                  adjust or undo it now, and write the verdict to Senpai_Learnings (add_knowledge) so nobody repeats it blindly.
                  Declare the tests you mean to run in "experiments": [{"name": the feature the Planner varies, "hypothesis": what you expect and why,
                  "decide_after_n": posts per arm}]. Plan both arms deliberately; when every arm is full you are woken up to decide, with the numbers.
+                 THE COVER AND THE TITLE are the first thing anyone judges, and both are yours to test. Name a test "cover" (optionally with
+                 "arms": any of bottom / top / block) and the Planner varies the layout for you, filling the arms evenly; name one "yttitle" and
+                 the shape of the YouTube titles the Planner writes (question / number / shock / you / statement) becomes the arms by itself.
+                 YouTube's own Test & Compare lives in Studio, which no API reaches, so this is how we learn what gets the tap - judge it on
+                 yt_avg_index, where our real signal is.
               5. DECIDE THE NEXT MOVE yourself with update_playbook: one hypothesis per change, with the numbers behind it. You own everything
                  in the playbook: slot_times (how many posts, at what times, Reels or carousel, any slot "off"; the only ceiling is 6 a day,
                  90 min apart), focus / avoid shows, format_mix, hook_rules, style_defaults, explore_share, hashtag_share,

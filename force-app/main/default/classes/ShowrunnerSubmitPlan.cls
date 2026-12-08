@@ -34,11 +34,16 @@ public with sharing class ShowrunnerSubmitPlan {
         public String youtubeDescription;
         @InvocableVariable(label='YouTube tags' description='Optional comma-separated tags for YouTube, e.g. one piece, zoro, anime theory')
         public String youtubeTags;
+        @InvocableVariable(label='Cover style' description='The cover layout people see before they tap: bottom (title over a fade at the bottom), top (title at the top, clear of YouTube\'s own Shorts title) or block (picture on top, a solid colour block carrying the title). Empty = your "cover" experiment decides, or our usual look.')
+        public String coverStyle;
     }
     public class Result {
         @InvocableVariable(label='Outcome' description='Whether rendering started')
         public String outcome;
     }
+
+    /** The cover layouts the editor can build (video/cover.py COVER_STYLES). */
+    static final Set<String> COVER_STYLES = new Set<String>{ 'bottom', 'top', 'block' };
 
     @InvocableMethod(label='Submit Plan' description='Locks in the plan for a scheduled Reel slot and starts rendering it.')
     public static List<Result> run(List<Request> requests) {
@@ -90,6 +95,14 @@ public with sharing class ShowrunnerSubmitPlan {
             youtube.put('tags', tags);
         }
         if (!youtube.isEmpty()) plan.put('youtube', youtube);
+        if (String.isNotBlank(q.coverStyle)) {
+            String cs = q.coverStyle.trim().toLowerCase();
+            if (COVER_STYLES.contains(cs)) {
+                plan.put('cover_style', cs);
+            } else {
+                plan.put('cover_style_refused', 'cover style must be one of ' + String.join(new List<String>(COVER_STYLES), ', '));
+            }
+        }
         plan.put('scoreboard_at_plan', record);  // what the evidence really said, for the Strategist's audit
         c.Showrunner_Directive__c = JSON.serialize(plan).abbreviate(5000);
         c.Topic__c = q.topic == null ? c.Topic__c : q.topic.abbreviate(255);

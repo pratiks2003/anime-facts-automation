@@ -122,6 +122,28 @@ private class ShowrunnerActionsTest {
     }
 
     @IsTest
+    static void plansCanChooseACoverLayoutAndBadOnesAreRefused() {
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        insert new Anime_Content__c(Name = 'R7', External_Id__c = 'SR-7', Format__c = 'Fact', Status__c = 'Queued', Approval_Status__c = 'Pending');
+        insert new Anime_Content__c(Name = 'R8', External_Id__c = 'SR-8', Format__c = 'Fact', Status__c = 'Queued', Approval_Status__c = 'Pending');
+        ShowrunnerSubmitPlan.Request q = new ShowrunnerSubmitPlan.Request();
+        q.reelId = 'SR-7'; q.show = 'One Piece'; q.topic = 'Zoro eye'; q.format = 'Fact'; q.brief = 'b'; q.coverStyle = ' BLOCK ';
+        ShowrunnerSubmitPlan.Request bad = new ShowrunnerSubmitPlan.Request();
+        bad.reelId = 'SR-8'; bad.show = 'One Piece'; bad.topic = 'Zoro eye'; bad.format = 'Fact'; bad.brief = 'b'; bad.coverStyle = 'neon';
+        Test.startTest();
+        ShowrunnerSubmitPlan.run(new List<ShowrunnerSubmitPlan.Request>{ q });
+        ShowrunnerSubmitPlan.run(new List<ShowrunnerSubmitPlan.Request>{ bad });
+        Test.stopTest();
+        Map<String, Object> good = (Map<String, Object>) JSON.deserializeUntyped(
+            [SELECT Showrunner_Directive__c FROM Anime_Content__c WHERE External_Id__c = 'SR-7'].Showrunner_Directive__c);
+        Assert.areEqual('block', good.get('cover_style'));
+        Map<String, Object> refused = (Map<String, Object>) JSON.deserializeUntyped(
+            [SELECT Showrunner_Directive__c FROM Anime_Content__c WHERE External_Id__c = 'SR-8'].Showrunner_Directive__c);
+        Assert.isNull(refused.get('cover_style'));
+        Assert.isTrue(String.valueOf(refused.get('cover_style_refused')).contains('block'), String.valueOf(refused));
+    }
+
+    @IsTest
     static void remakeModesKeepThePlannersDirection() {
         Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
         Anime_Content__c c = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'SR-1'];

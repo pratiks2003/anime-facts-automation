@@ -36,7 +36,7 @@ public with sharing class Playbook {
         'trending_audio_share' => new List<String>{ '0.7', 'Share of Reels that get a licensed trending Instagram track (0-1); the rest keep library music so the scoreboard can compare.' },
         'watchlist' => new List<String>{ '[]', 'The Instagram pages you study (handles, no @, up to 20). Research reads their public posts every day and reports what beat their own normal (get_trends competitors). Add a page that is winning in our space, drop one that teaches us nothing - say why in the reason. Empty = the owner\'s original list.' },
         'experiments' => new List<String>{ '[]', 'Tests you are running, as [{"name":"hook","hypothesis":"a question hook beats a claim hook on YouTube","decide_after_n":6}]. '
-            + '"name" must be the feature the Planner sets per Reel (get_scoreboard by_feature / tests, e.g. hook, length, voice). Plan both arms yourself, '
+            + '"name" must be the feature the Planner sets per Reel (get_scoreboard by_feature / tests, e.g. hook, length, voice, cover, yttitle). Plan both arms yourself, '
             + 'then get_scoreboard tests shows each arm\'s n and index; when every arm reaches decide_after_n you are woken up to decide and write the result in the journal.' },
         'youtube_watchlist' => new List<String>{ '[]', 'YouTube channels you study (channel ids or @handles, up to 10). Research reports their recent Shorts and view counts - our strongest signal, since YouTube is where our views are.' }
     };

@@ -407,6 +407,37 @@ def active_tests(sf) -> List[str]:
     return [str(v) for v in value][:2] if isinstance(value, list) else ["hashtags", "voice"]
 
 
+def declared_experiment(sf, name: str) -> Optional[dict]:
+    """The team's own declared test by feature name (playbook experiments), or None when they are not running it."""
+    value = playbook_value(sf, "experiments")
+    if not isinstance(value, list):
+        return None
+    for item in value:
+        if isinstance(item, dict) and str(item.get("name") or "").strip().lower() == name:
+            return item
+    return None
+
+
+def cover_style_for(sf, cid: str, directive: dict) -> str:
+    """Which cover layout this Reel gets.
+
+    The Planner's own choice wins. Otherwise: only while the team has declared a "cover" experiment do we vary it -
+    then the arm is picked deterministically from the Reel id, so the arms fill evenly without anyone having to
+    remember whose turn it is. No declared test means our usual look, unchanged.
+    """
+    from video.cover import COVER_STYLES, normalise_style
+
+    asked = str(directive.get("cover_style") or "").strip().lower()
+    if asked in COVER_STYLES:
+        return asked
+    test = declared_experiment(sf, "cover")
+    if not test:
+        return COVER_STYLES[0]
+    arms = [normalise_style(a) for a in test.get("arms") or []] if isinstance(test.get("arms"), list) else []
+    arms = sorted(set(arms)) or list(COVER_STYLES)
+    return arms[int(hashlib.sha1(f"cover|{cid}".encode()).hexdigest(), 16) % len(arms)]
+
+
 def hashtags_on(sf, cid: str, default: float = 0.5) -> bool:
     """Deterministic per Reel: about hashtag_share of posts keep hashtags, the rest go without (a test).
     Only while "hashtags" is an active test; otherwise hashtag_share decides alone (1 = always, 0 = never)."""
@@ -435,6 +466,16 @@ def hook_type(script: dict) -> str:
     import re
 
     first = re.split(r"(?<=[.!?])\s", str(((script.get("scenes") or [{}])[0]).get("narration") or "").strip())[0].lower()
+    return phrase_type(first)
+
+
+def phrase_type(text: str) -> str:
+    """question | number | shock | you | statement - the shape of a line, used for hooks and YouTube titles."""
+    import re
+
+    first = str(text or "").strip().lower()
+    if not first:
+        return ""
     if "?" in first:
         return "question"
     if re.search(r"\b\d+\b|\b(two|three|four|five|seven|ten)\b", first):
@@ -446,7 +487,8 @@ def hook_type(script: dict) -> str:
     return "statement"
 
 
-def reel_features(script: dict, directive: dict, duration: Optional[float], tags_on: bool, style: dict) -> str:
+def reel_features(script: dict, directive: dict, duration: Optional[float], tags_on: bool, style: dict,
+                  cover: str = "") -> str:
     """Compact "why it won" tags for the scoreboard (Features__c): hook, length, share reason, voice, hashtags."""
     secs = float(duration or 0)
     length = "short" if secs and secs < 30 else ("medium" if secs <= 42 else "long")
@@ -454,6 +496,11 @@ def reel_features(script: dict, directive: dict, duration: Optional[float], tags
              "share": "yes" if directive.get("share_reason") else "no",
              "voice": str((style or {}).get("voice_gender") or "male"), "tags": "on" if tags_on else "off",
              "hooks3": "yes" if isinstance(directive.get("hooks"), dict) and directive["hooks"] else "no"}
+    if cover:  # the cover layout people saw before they tapped (an arm of the "cover" test)
+        parts["cover"] = cover
+    yt_title = ((directive.get("youtube") or {}) if isinstance(directive.get("youtube"), dict) else {}).get("title")
+    if yt_title:  # the shape of the title YouTube search and the Shorts shelf show (an arm of the "yttitle" test)
+        parts["yttitle"] = phrase_type(yt_title)
     return ";".join(f"{k}={v}" for k, v in parts.items())[:255]
 
 
@@ -902,12 +949,13 @@ def generate(args, sf) -> int:
 
     stage("Rendering")
     picker = music_picker_for(sf, script)
+    cover_style = cover_style_for(sf, cid, directive)
     manifest, qa_issues = None, []
     for attempt in range(2):  # render -> QA -> (team repairs -> re-render) at most once
         # a trending sound is added by hand in the Instagram app, so the export carries voice + SFX only
         manifest = render(str(script_path), str(OUTPUT), extra_records=plan.extra_records, music_picker=picker,
                           music=not trending_sound, recent_music=recent_music(sf),
-                          avoid_pictures=recent_pictures(sf))
+                          avoid_pictures=recent_pictures(sf), cover_style=cover_style)
         errors = manifest["validation"]["errors"]
         if errors:
             raise RuntimeError("video failed validation: " + "; ".join(errors))
@@ -996,7 +1044,8 @@ def generate(args, sf) -> int:
         "Script_JSON__c": json.dumps(script, ensure_ascii=False)[:131000],
         "Caption__c": manifest["caption"][:5000], "Hashtags__c": " ".join(script["hashtags"])[:255],
         "Features__c": reel_features(script, directive, manifest["validation"]["summary"].get("duration"),
-                                     bool(script.get("hashtags")), script.get("style") or {}),
+                                     bool(script.get("hashtags")), script.get("style") or {},
+                                     (manifest.get("designed_cover") or {}).get("style") or ""),
         "Knowledge_Ids__c": ",".join(manifest["knowledge_ids"])[:255], "Sources__c": (manifest.get("sources") or "")[:2000],
         "Cover_URL__c": urls.get(f"{cid}.jpg"), "Video_URL__c": urls.get(f"{cid}.mp4"),
         "Duration_Seconds__c": manifest["validation"]["summary"].get("duration"), "Status__c": "Rendered",

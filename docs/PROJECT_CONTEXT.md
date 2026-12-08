@@ -423,6 +423,22 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
 - **Comment replies check the web** (v40): Community_Manager flags a `research` query (max 3 per batch) for theories or
   questions the Reel doesn't settle; CommunityResource asks the Insights subagent (read-only message) to search_the_web,
   then reruns the template with the `evidence`. Unconfirmed = "debated / fan theory"; "unclear" = no guessing.
+- **YouTube covers** (8 Dec, owner spotted it): we never called `thumbnails.set`, so every Short used a frame YouTube chose.
+  `integrations/youtube.set_thumbnail` now waits for `processingDetails.processingStatus == "succeeded"` (official Shorts
+  requirement) and posts the designed cover as the raw body; `set_thumbnail_from_url` does the same from the release asset
+  for the publish-an-approved-Reel path. 403 = the channel needs youtube.com/verify once (the only official source tying
+  custom thumbnails to verification is support.google.com/youtube/answer/72431). Max 50 MiB, 9:16 recommended for Shorts.
+- **Formats are open** (owner, 8 Dec: "learn outside our declared format"): `Format__c` is no longer a restricted picklist
+  and ShowrunnerSubmitPlan accepts any short format name (<= 40 chars, letters/numbers/space/-/'/&//), telling the Planner
+  "NEW FORMAT: we have never posted a ... before". Before this it silently dropped an unknown format. The daily rival study
+  now also names the content type: the Style Analyst returns `content_type` (name, how_it_works, we_do_this, worth_trying)
+  and ReferenceReels writes it into the lessons the Planner reads. Agent v44.
+- **Pull requests merge themselves, and a bad one is reverted** (owner, 8 Dec: "don't wait for my approval, just merge it;
+  if something breaks, revert it then wait for approval"). copilot-fix.yml no longer holds force-app/ changes back; the
+  remaining guards only cover "we cannot tell whether it works" (our tests failed, a test was deleted, > 400 lines).
+  New `main-guard.yml` runs the whole suite after every push to main, reverts the breaking commit ("[guard]" in the message,
+  so it does not re-trigger) and opens an issue; a merged Salesforce change cannot be compiled without org credentials, so
+  `pipeline/ci_note.py` records one owner item on HQ ("Deploy waiting") instead of guessing.
 - **Learning from signal, not noise** (8 Dec PM, after the review below): three changes to Scoreboard.
   (a) Every post is scored against its WINDOW=11 nearest neighbours in time, not a 30-day median, so a drifting reach does
   not make old posts look like winning formats (it did: "Hidden Details 5.4x" was an era artefact).

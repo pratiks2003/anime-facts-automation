@@ -345,6 +345,22 @@ public with sharing class Scoreboard {
     }
 
     public static final Integer TEST_MIN_N = 6;
+
+    /** The experiments the team declared in the playbook, by feature name. */
+    @TestVisible
+    static Map<String, Map<String, Object>> declaredExperiments() {
+        Map<String, Map<String, Object>> out = new Map<String, Map<String, Object>>();
+        Object declared = Playbook.getAll().get('experiments');
+        if (declared instanceof List<Object>) {
+            for (Object o : (List<Object>) declared) {
+                if (!(o instanceof Map<String, Object>)) continue;
+                Map<String, Object> e = (Map<String, Object>) o;
+                String name = String.valueOf(e.get('name'));
+                if (String.isNotBlank(name)) out.put(name.toLowerCase(), e);
+            }
+        }
+        return out;
+    }
     /** Each feature with 2+ values = an experiment: arms, n, avg index and a verdict once every arm has n >= 6. */
     @TestVisible
     static List<Map<String, Object>> tests(Map<String, Map<String, Object>> byFeature) {
@@ -357,23 +373,39 @@ public with sharing class Scoreboard {
                 : ((Decimal) g.get('sum') / (Integer) g.get('n')).setScale(2);
             arms.get(name).add(new Map<String, Object>{ 'arm' => key.substringAfter('='), 'n' => g.get('n'), 'avg_index' => avg });
         }
+        Map<String, Map<String, Object>> declared = declaredExperiments();
         List<Map<String, Object>> out = new List<Map<String, Object>>();
         for (String name : arms.keySet()) {
             List<Map<String, Object>> a = arms.get(name);
             if (a.size() < 2) continue;
+            Map<String, Object> plan = declared.get(name.toLowerCase());
+            Integer needed = TEST_MIN_N;
+            if (plan != null && plan.get('decide_after_n') != null) {
+                try {
+                    needed = Integer.valueOf(String.valueOf(plan.get('decide_after_n')));
+                } catch (Exception ignored) {
+                    needed = TEST_MIN_N;
+                }
+            }
             Boolean enough = true;
             Map<String, Object> best;
             Map<String, Object> worst;
             for (Map<String, Object> arm : a) {
-                if ((Integer) arm.get('n') < TEST_MIN_N) enough = false;
+                if ((Integer) arm.get('n') < needed) enough = false;
                 if (best == null || (Decimal) arm.get('avg_index') > (Decimal) best.get('avg_index')) best = arm;
                 if (worst == null || (Decimal) arm.get('avg_index') < (Decimal) worst.get('avg_index')) worst = arm;
             }
             Decimal lift = (Decimal) worst.get('avg_index') == 0 ? null
                 : (((Decimal) best.get('avg_index') / (Decimal) worst.get('avg_index') - 1) * 100).setScale(0);
-            out.add(new Map<String, Object>{ 'test' => name, 'arms' => a,
-                'verdict' => !enough ? 'running: needs n >= ' + TEST_MIN_N + ' per arm'
-                    : (lift != null && lift >= 15 ? 'WINNER ' + best.get('arm') + ' (+' + lift + '%)' : 'no clear difference (< 15%)') });
+            Map<String, Object> row = new Map<String, Object>{ 'test' => name, 'arms' => a, 'ready_to_decide' => enough,
+                'verdict' => !enough ? 'running: needs n >= ' + needed + ' per arm'
+                    : (lift != null && lift >= 15 ? 'WINNER ' + best.get('arm') + ' (+' + lift + '%)' : 'no clear difference (< 15%)') };
+            if (plan != null) {
+                row.put('hypothesis', plan.get('hypothesis'));
+                row.put('decide_after_n', needed);
+                row.put('yours', true);  // one you declared in the playbook: you are woken up when it is ready
+            }
+            out.add(row);
         }
         return out;
     }

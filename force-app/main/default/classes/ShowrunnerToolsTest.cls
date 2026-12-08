@@ -88,4 +88,14 @@ private class ShowrunnerToolsTest {
         Assert.areEqual('Planner', a.Agent__c);
         Assert.isTrue(a.Details__c.contains('Post-mortem for SR-5'));
     }
+    @IsTest
+    static void theTeamCanGrowItsOwnAudioShelf() {
+        InstaAgentTestUtil.settings(true, true);
+        String out = ShowrunnerRunJob.start('refresh_audio', 'Backstory Reels all use the same two sad piano tracks',
+            null, 'Editor', Datetime.now(), 'moods=emotional search=lofi sad guitar');
+        Assert.isTrue(out.startsWith('Started: refresh_audio'), out);
+        Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c LIKE '%refresh_audio%']);
+        Assert.isTrue(ShowrunnerRunJob.start('not_a_job', 'why', null, 'Ops', Datetime.now()).startsWith('Unknown job'));
+    }
+
 }

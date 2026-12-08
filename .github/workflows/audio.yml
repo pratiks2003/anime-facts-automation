@@ -1,0 +1,58 @@
+name: Grow the audio library
+run-name: "Audio: ${{ inputs.detail }}"
+
+# The team's own shelf of music and sound effects. They run this when a mood or an effect role runs thin, or when they
+# want something the shelf does not have yet ("lofi sad guitar"). Openverse only, CC0 / CC BY, credits kept in the index.
+# Files go to the release assets the renderer already reads; the index is committed so the next Reel can use them.
+
+on:
+  workflow_dispatch:
+    inputs:
+      detail:
+        description: 'moods / roles to top up, e.g. "moods=phonk,emotional roles=whoosh search=lofi sad guitar"'
+        required: false
+        default: "moods=phonk,emotional"
+      reason:
+        description: "why (goes into the log)"
+        required: false
+
+permissions:
+  contents: write # new tracks are committed to assets/audio_library.json and uploaded to the release
+
+concurrency:
+  group: audio-library
+  cancel-in-progress: false
+
+jobs:
+  grow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Fetch new audio
+        env:
+          IN_DETAIL: ${{ inputs.detail }}
+        run: |
+          MOODS=$(printf '%s' "$IN_DETAIL" | sed -n 's/.*moods=\([^ ]*\).*/\1/p')
+          ROLES=$(printf '%s' "$IN_DETAIL" | sed -n 's/.*roles=\([^ ]*\).*/\1/p')
+          SEARCH=$(printf '%s' "$IN_DETAIL" | sed -n 's/.*search=\(.*\)/\1/p')
+          echo "moods=[$MOODS] roles=[$ROLES] search=[$SEARCH]"
+          python tools/build_audio_library.py --only "$MOODS" --only-sfx "$ROLES" --search "$SEARCH" --per-mood 6 --per-role 5
+      - name: Commit the new index
+        run: |
+          if ! git diff --quiet assets/audio_library.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/audio_library.json
+            git commit -m "Audio library: new tracks the team asked for"
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done
+          else
+            echo "nothing new"
+          fi

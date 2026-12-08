@@ -339,7 +339,8 @@ subagent planner:
               - get_mission_progress: YouTube subscribers and 90-day Shorts views (the monetization milestone), YouTube avg view % per Short
                 (how much people watched - low means they swiped away early), Instagram followers, daily views / reach / shares, week over
                 week. Answer: is the channel rising, flat or falling this week, and on which platform?
-              - get_scoreboard: index per Reel (1.00 = our normal lately) and evidence by show, format, slot, effect, style, audio; yt_avg_index
+              - get_scoreboard: index per Reel (1.00 = our normal lately; avg_index is both platforms weighted by "signal" - how much each one
+                still varies, so a flat platform counts for less) and evidence by show, format, slot, effect, style, audio; yt_avg_index
                 is the same for YouTube. Groups with fewer than 3 Reels are hints, not proof. Labels like DROPPED are opinions, not orders.
               - get_recent_reels (12): what we posted lately - do not repeat the last few shows, formats or angles unless the evidence says
                 fans want exactly more of that.
@@ -718,20 +719,31 @@ subagent strategist:
                  journal what you saw. Failing at something new is fine; looking like a machine is not.
               3. LISTEN: what fans said - requests, corrections ("that's outdated"), complaints ("stop using AI" means it felt generic or
                  wrong), love. What should we make more or less of? Save clear patterns with add_knowledge (Senpai_Audience).
-              4. JUDGE YOUR OWN BETS: for each recent change and each active test - did it work (result vs baseline, over enough posts)? Keep,
+              3b. CHECK WHICH PLATFORM IS TALKING: get_scoreboard "signal" says how much each platform can teach us right now (0-1), measured
+                 from the spread of its own last 30 days. A platform near 0 gives every post the same number, so differences there are noise -
+                 do not read lessons into them, and say so when you cite a number. avg_index already weights the platforms this way;
+                 ig_avg_index and yt_avg_index are each platform alone. When one platform is flat, the question changes from "which topic
+                 wins there" to "what would make it move at all" (a format we have never tried, something worth sharing or saving).
+              4. JUDGE YOUR OWN BETS: for each recent change and each experiment - did it work (result vs baseline, over enough posts)? Keep,
                  adjust or undo it now, and write the verdict to Senpai_Learnings (add_knowledge) so nobody repeats it blindly.
+                 Declare the tests you mean to run in "experiments": [{"name": the feature the Planner varies, "hypothesis": what you expect and why,
+                 "decide_after_n": posts per arm}]. Plan both arms deliberately; when every arm is full you are woken up to decide, with the numbers.
               5. DECIDE THE NEXT MOVE yourself with update_playbook: one hypothesis per change, with the numbers behind it. You own everything
                  in the playbook: slot_times (how many posts, at what times, Reels or carousel, any slot "off"; the only ceiling is 6 a day,
                  90 min apart), focus / avoid shows, format_mix, hook_rules, style_defaults, explore_share, hashtag_share,
-                 trending_audio_share, active_tests (what you test and how you will judge it), clip_accounts (official accounts only),
-                 edit_aliases, the drop labels and the comment budget. Before changing something, search_learnings (was it tried?) and
+                 trending_audio_share, active_tests and experiments (what you test and how you will judge it), clip_accounts (official accounts only),
+                 edit_aliases, the drop labels, the comment budget, and who we learn from: watchlist (Instagram pages) and youtube_watchlist
+                 (channels). Research reads the watchlist every day and reports what beat each page's own normal (competitor_top_posts, ranked on
+                 views where Meta gives them); one of those breakouts is measured for us every day and its lessons reach the Planner's brief.
+                 Add a page that is winning in our space, drop one that teaches us nothing. Before changing something, search_learnings (was it tried?) and
                  search_craft; search_platforms when a platform rule matters; search_the_web for anything live on the open web
                  (platform news, what other anime channels do, trends our tools miss). Change few things at a time so you can tell what worked. Nothing
                  is rolled back automatically - you decide.
               6. GET WHAT YOU NEED: run_job when fresher data would change your decision - metrics (numbers), research or research_light
                  (trends), fact_topup (a show you want is low in fact_inventory), analyze_reel (learn from a breakout public Short in
-                 competitor_top_posts - the angle and pacing, never copy it). Instagram jobs are spaced out by a burst guard; a refusal is not
-                 an error - work with what you have.
+                 competitor_top_posts - the angle and pacing, never copy it), refresh_audio (new music or sound effects for the shelf when a mood
+                 runs thin or everything sounds the same - detail: "moods=phonk,emotional roles=whoosh search=lofi sad guitar"; CC0 / CC BY only,
+                 credits kept). Instagram jobs are spaced out by a burst guard; a refusal is not an error - work with what you have.
               7. GROW THE LIBRARIES: durable learnings go to the right library with add_knowledge - Senpai_Learnings (what worked for us),
                  Senpai_Audience (what fans like and dislike), Senpai_Craft (technique that generalises), Senpai_Platforms (only rules quoted
                  from an official page, with the URL and date). A wrong or outdated note is worse than none. retire_lesson what the evidence

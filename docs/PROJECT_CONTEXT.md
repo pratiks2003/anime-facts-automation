@@ -423,6 +423,30 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
 - **Comment replies check the web** (v40): Community_Manager flags a `research` query (max 3 per batch) for theories or
   questions the Reel doesn't settle; CommunityResource asks the Insights subagent (read-only message) to search_the_web,
   then reruns the template with the `evidence`. Unconfirmed = "debated / fan theory"; "unclear" = no guessing.
+- **Learning from signal, not noise** (8 Dec PM, after the review below): three changes to Scoreboard.
+  (a) Every post is scored against its WINDOW=11 nearest neighbours in time, not a 30-day median, so a drifting reach does
+  not make old posts look like winning formats (it did: "Hidden Details 5.4x" was an era artefact).
+  (b) The verdict and the group averages use a DECISION INDEX: both platforms blended, each weighted by its own measured
+  spread (coefficient of variation, full weight at 0.5+). Instagram's last 20 Reels land 114-162 views, so its weight is
+  ~0.17 and YouTube's is 1.0 - decisions follow YouTube by themselves, and reverse if Instagram ever opens up. Reported to
+  the agents as get_scoreboard "signal"; ig_avg_index / yt_avg_index keep each platform alone. Nothing is hard-coded.
+  (c) Competitor posts are ranked on views (business_discovery `view_count`, "Available for Business Discovery API only"),
+  with the old likes+comments as fallback, and the field set degrades if Meta refuses a field.
+- **The agents choose who they study** (8 Dec): playbook `watchlist` / `youtube_watchlist` (owner's custom setting is only
+  the fallback). `RivalStudy` (ReelScheduler.tick, one per 24 h) queues the strongest unstudied breakout from
+  competitor_top_posts as a Reference_Reel__c -> analyze.yml measures it -> Style Analyst lessons -> the Planner's brief.
+- **Designed experiments** (8 Dec): playbook `experiments` = [{name (the feature the Planner varies), hypothesis,
+  decide_after_n 4-40}]. Scoreboard.tests() uses that n instead of TEST_MIN_N and returns hypothesis + ready_to_decide;
+  `ExperimentWatch` (hourly) books a Strategist check-in with the arm numbers when every arm is full, once a week per test.
+- **The audio shelf grows on request** (8 Dec): run_job `refresh_audio` -> audio.yml -> tools/build_audio_library.py
+  `--only` (moods) / `--only-sfx` (roles) / `--search` (their own words), Openverse CC0 / CC BY only, files to the release
+  assets, index committed. Visual effects stay code (15 in video/editing.py, params + `edit_aliases`); genuinely new ones
+  go through Copilot as a PR that waits for the owner.
+- **Instagram is a cold start, not a penalty** (8 Dec, owner checked Account Status in the app): "You don't have limits to
+  your profile reach", recommendations eligible. Yet views ~= reach ~= followers (126/113/128), watch 6-17 s, shares 0,
+  saves 0. So the seed audience does not react and nothing expands; YouTube has no such dependency (same Reel: 130 vs
+  1,000+ views). Instagram's Original Content Guidelines (creators.instagram.com/original-content-guidelines) are the rule
+  to respect, not the current cause. There is no API for account status - only the app shows it.
 - **A failure never costs a post** (owner, 8 Dec; v42 system instructions + code): the agents decide how many posts and when,
   and choosing not to post is fine, but a slot lost to a failure gets another interesting Reel. Code safety net
   `ReelRescue` (ReelScheduler.tick, hourly): a slot Reel that is Failed, or Rejected with a code "Skipped…" hold, within 6 h of

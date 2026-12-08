@@ -17,11 +17,12 @@ public with sharing class ShowrunnerRunJob implements Queueable, Database.Allows
         'comments' => new List<String>{ 'comments.yml', '{"mode":"recent"}', 'yes', 'read and reply to new comments (Instagram + YouTube)' },
         'fact_topup' => new List<String>{ 'fact-topup.yml', '{}', 'no', 'more verified facts for the top shows (Wikipedia / fandom wikis)' },
         'knowledge_sync' => new List<String>{ 'knowledge.yml', '{}', 'no', 'upload new library notes and facts to Data 360 so search finds them' },
-        'analyze_reel' => new List<String>{ 'analyze.yml', '{}', 'no', 'learn from a public Short / Reel (url): its pacing, cuts, text and audio' }
+        'analyze_reel' => new List<String>{ 'analyze.yml', '{}', 'no', 'learn from a public Short / Reel (url): its pacing, cuts, text and audio' },
+        'refresh_audio' => new List<String>{ 'audio.yml', '{}', 'no', 'add new music / sound effects to your shelf (detail: moods=phonk,emotional roles=whoosh search=lofi sad guitar)' }
     };
 
     public class Request {
-        @InvocableVariable(label='Job' description='research, research_light, metrics, comments, fact_topup, knowledge_sync or analyze_reel' required=true)
+        @InvocableVariable(label='Job' description='research, research_light, metrics, comments, fact_topup, knowledge_sync, analyze_reel or refresh_audio' required=true)
         public String job;
         @InvocableVariable(label='Reason' description='Why you want it now (shown to the owner)' required=true)
         public String reason;
@@ -29,21 +30,27 @@ public with sharing class ShowrunnerRunJob implements Queueable, Database.Allows
         public String url;
         @InvocableVariable(label='Agent' description='Who asked, e.g. Strategist')
         public String agent;
+        @InvocableVariable(label='Detail' description='refresh_audio only: what you need, e.g. "moods=phonk,emotional roles=whoosh search=lofi sad guitar". Moods: battle, hype, mystery, emotional, playful, news, epic, phonk, trailer. Roles: whoosh, impact, boom, riser, drop, sparkle, glitch, ding. search= adds your own words for anything the shelf lacks.')
+        public String detail;
     }
     public class Result {
         @InvocableVariable(label='Outcome' description='Started or why not')
         public String outcome;
     }
 
-    @InvocableMethod(label='Run Job' description='Start a GitHub job yourself: research, research_light, metrics, comments, fact_topup, knowledge_sync, or analyze_reel (learn from a public Short/Reel). Instagram jobs are spaced out to avoid Meta burst limits.')
+    @InvocableMethod(label='Run Job' description='Start a GitHub job yourself: research, research_light, metrics, comments, fact_topup, knowledge_sync, analyze_reel (learn from a public Short/Reel), or refresh_audio (new music / sound effects for your shelf). Instagram jobs are spaced out to avoid Meta burst limits.')
     public static List<Result> run(List<Request> requests) {
         Request q = requests[0];
         Result r = new Result();
-        r.outcome = start(q.job, q.reason, q.url, q.agent, Datetime.now());
+        r.outcome = start(q.job, q.reason, q.url, q.agent, Datetime.now(), q.detail);
         return new List<Result>{ r };
     }
 
     public static String start(String jobName, String reason, String url, String agent, Datetime now) {
+        return start(jobName, reason, url, agent, now, null);
+    }
+
+    public static String start(String jobName, String reason, String url, String agent, Datetime now, String detail) {
         String job = jobName == null ? '' : jobName.trim().toLowerCase().replace(' ', '_').replace('-', '_');
         if (!JOBS.containsKey(job)) {
             List<String> menu = new List<String>();
@@ -73,6 +80,10 @@ public with sharing class ShowrunnerRunJob implements Queueable, Database.Allows
             }
         }
         Map<String, String> inputs = (Map<String, String>) JSON.deserialize(JOBS.get(job)[1], Map<String, String>.class);
+        if (String.isNotBlank(detail)) {
+            inputs.put('detail', detail.trim().abbreviate(200));
+            inputs.put('reason', (reason == null ? '' : reason).abbreviate(200));
+        }
         System.enqueueJob(new ShowrunnerRunJob(JOBS.get(job)[0], inputs, job, who));
         log(job, who, reason);
         return 'Started: ' + job + ' (' + JOBS.get(job)[3] + '). Results land in Salesforce when GitHub finishes (usually 5-20 min); book a check-in if you want to look then.';

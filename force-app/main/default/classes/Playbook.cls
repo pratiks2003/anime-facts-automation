@@ -35,6 +35,9 @@ public with sharing class Playbook {
         'hashtag_share' => new List<String>{ '0.5', 'Share of posts that keep hashtags (0-1); the rest post without (a test: compare by_hashtags on the scoreboard).' },
         'trending_audio_share' => new List<String>{ '0.7', 'Share of Reels that get a licensed trending Instagram track (0-1); the rest keep library music so the scoreboard can compare.' },
         'watchlist' => new List<String>{ '[]', 'The Instagram pages you study (handles, no @, up to 20). Research reads their public posts every day and reports what beat their own normal (get_trends competitors). Add a page that is winning in our space, drop one that teaches us nothing - say why in the reason. Empty = the owner\'s original list.' },
+        'experiments' => new List<String>{ '[]', 'Tests you are running, as [{"name":"hook","hypothesis":"a question hook beats a claim hook on YouTube","decide_after_n":6}]. '
+            + '"name" must be the feature the Planner sets per Reel (get_scoreboard by_feature / tests, e.g. hook, length, voice). Plan both arms yourself, '
+            + 'then get_scoreboard tests shows each arm\'s n and index; when every arm reaches decide_after_n you are woken up to decide and write the result in the journal.' },
         'youtube_watchlist' => new List<String>{ '[]', 'YouTube channels you study (channel ids or @handles, up to 10). Research reports their recent Shorts and view counts - our strongest signal, since YouTube is where our views are.' }
     };
 
@@ -171,6 +174,28 @@ public with sharing class Playbook {
                     if (part == 'roles' && !roles.contains(target)) return alias + ': "' + target + '" is not a role (' + String.join(new List<String>(roles), ', ') + ').';
                     if (part == 'effects' && !effects.isEmpty() && !effects.contains(target)) return alias + ': "' + target + '" is not an effect the editor has.';
                 }
+            }
+            return null;
+        }
+        if (key == 'experiments') {
+            if (!(value instanceof List<Object>)) return 'experiments must be a JSON list, e.g. [{"name":"hook","hypothesis":"...","decide_after_n":6}].';
+            List<Object> items = (List<Object>) value;
+            if (items.size() > 6) return 'at most 6 experiments at once (each one needs posts to fill its arms).';
+            for (Object o : items) {
+                if (!(o instanceof Map<String, Object>)) return 'each experiment is an object with name, hypothesis and decide_after_n.';
+                Map<String, Object> e = (Map<String, Object>) o;
+                String name = String.valueOf(e.get('name'));
+                if (String.isBlank(name) || name == 'null' || name.length() > 40) return 'each experiment needs a short "name" (the feature you vary).';
+                if (String.isBlank(String.valueOf(e.get('hypothesis'))) || String.valueOf(e.get('hypothesis')) == 'null') {
+                    return '"' + name + '" needs a hypothesis: what you expect to happen and why.';
+                }
+                Decimal n;
+                try {
+                    n = Decimal.valueOf(String.valueOf(e.get('decide_after_n')));
+                } catch (Exception ignored) {
+                    return '"' + name + '" needs decide_after_n: how many posts per arm before you judge it.';
+                }
+                if (n < 4 || n > 40) return '"' + name + '" decide_after_n must be 4-40 posts per arm (fewer is noise).';
             }
             return null;
         }

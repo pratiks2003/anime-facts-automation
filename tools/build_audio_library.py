@@ -143,21 +143,40 @@ def main() -> int:
     parser.add_argument("--per-role", type=int, default=6)
     parser.add_argument("--no-upload", action="store_true")
     parser.add_argument("--only", default="", help="comma-separated music moods to (re)collect and MERGE into the index")
+    parser.add_argument("--only-sfx", default="", help="comma-separated SFX roles to (re)collect and MERGE into the index")
+    parser.add_argument("--search", default="", help="extra search terms (comma-separated) for the moods/roles in --only / --only-sfx")
     args = parser.parse_args()
     ov = Openverse()
     work = ROOT / "output" / "audio_library"
     work.mkdir(parents=True, exist_ok=True)
-    if args.only:
-        wanted = {m.strip() for m in args.only.split(",")}
+    if args.only or args.only_sfx:
+        extra = [t.strip() for t in args.search.split(",") if t.strip()]
         old = json.loads(INDEX.read_text()) if INDEX.exists() else {"music": [], "sfx": []}
-        new = collect(ov, {k: v for k, v in EXTRA_QUERIES.items() if k in wanted}, "music", args.per_mood, work)
-        seen = {e["id"] for e in old["music"]}
-        music = old["music"] + [e for e in new if e["id"] not in seen]
-        sfx = old["sfx"]
-        INDEX.write_text(json.dumps({**old, "music": music}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"merged: {len(new)} new tracks -> {len(music)} total")
+        added = {"music": [], "sfx": []}
+        for kind, names, known, per in (("music", args.only, {**MUSIC_QUERIES, **EXTRA_QUERIES}, args.per_mood),
+                                       ("sfx", args.only_sfx, SFX_QUERIES, args.per_role)):
+            wanted = {n.strip().lower() for n in names.split(",") if n.strip()}
+            if not wanted:
+                continue
+            queries = {key: (known.get(key, []) + extra)[:12] for key in wanted}
+            empty = [key for key, q in queries.items() if not q]
+            if empty:
+                print(f"skipped {kind} {empty}: unknown name and no --search terms", file=sys.stderr)
+                queries = {k: q for k, q in queries.items() if q}
+            if not queries:
+                continue
+            fresh = collect(ov, queries, kind, per, work)
+            seen = {e["id"] for e in old.get(kind) or []}
+            added[kind] = [e for e in fresh if e["id"] not in seen]
+            old[kind] = (old.get(kind) or []) + added[kind]
+        INDEX.write_text(json.dumps(old, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"merged: {len(added['music'])} new tracks, {len(added['sfx'])} new effects "
+              f"-> {len(old.get('music') or [])} tracks, {len(old.get('sfx') or [])} effects")
         if not args.no_upload:
-            upload("music-library", [work / e["file"] for e in new])
+            if added["music"]:
+                upload("music-library", [work / e["file"] for e in added["music"]])
+            if added["sfx"]:
+                upload("sfx-library", [work / e["file"] for e in added["sfx"]])
         return 0
     music = collect(ov, MUSIC_QUERIES, "music", args.per_mood, work)
     sfx = collect(ov, SFX_QUERIES, "sfx", args.per_role, work)

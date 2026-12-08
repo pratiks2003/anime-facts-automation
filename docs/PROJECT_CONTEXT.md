@@ -446,6 +446,16 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   "arms":[...]}` or `{"name":"yttitle"}` in the playbook `experiments`; `cover_style_for` then assigns arms from a hash of the
   Reel id (even fill, same Reel always the same arm). The Planner may still set `coverStyle` for one Reel, and with no test
   declared nothing changes. Judge on yt_avg_index - Instagram's signal weight is ~0.17. Agent v45.
+- **A flagged script is never rendered** (owner, 8 Dec: "how are the Reels being rendered before checking the fact?").
+  `script_gate` already fact-checked BEFORE rendering - but it tried exactly one revision and, if that did not fix it,
+  rendered anyway. Post-render QA then flagged the same problem, the Showrunner ordered a remake, and the whole pipeline
+  ran again. The Midday slot burned three renders and 50 minutes on one unsupported sentence about how Rukia got her name.
+  Now a fact problem gets up to `FACT_TRIES` (3) revisions, because rewriting a sentence costs seconds and a render costs
+  about 15 minutes; `_revise_once` keeps a still-flagged revision so the next attempt builds on it rather than restarting.
+  If the checker still will not clear it, `run_reel` raises `FactCheckRefused` **before any video is made** - deliberately
+  outside the studio try/except so it cannot fall through to another writer and render regardless. The slot is then
+  rescued onto a different topic within a minute, with its runway intact. Nothing is lost by failing early: a flagged Reel
+  was never going to post (`ShowrunnerEvents.finishOutOfRemakes` rejects it), it just used to take 50 minutes to say so.
 - **A slot can no longer be lost to slow reflexes** (owner, 8 Dec: the 13:30 Midday slot was skipped; "I told you this
   should be bulletproof"). Three faults compounded, all now fixed:
   1. *No runway.* `ReelSlotPlanner.LEAD_MINUTES` is a WINDOW, not a lead: the scheduler ticks hourly, so a slot was picked

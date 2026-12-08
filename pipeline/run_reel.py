@@ -134,6 +134,14 @@ class TrialNotAvailable(RuntimeError):
     pass
 
 
+class FactCheckRefused(RuntimeError):
+    """The fact checker will not clear this script, so there is nothing worth rendering.
+
+    Raised before any video is made. The slot is then rescued onto another topic within a minute, instead of spending
+    three renders and 50 minutes arriving at the same refusal.
+    """
+
+
 MIN_GAP_MINUTES = 90      # never two posts closer than this (bursts look like "unusual activity" to Meta)
 MAX_POSTS_PER_DAY = 6     # rolling 24 h (3 scheduled + room for breaking news / approvals)
 MAX_WAIT_MINUTES = 35     # how long a job may wait for the gap before handing over
@@ -328,15 +336,45 @@ def repair_after_qa(sf, cid: str, format_name: str, plan, script: dict, manifest
 
 
 SCRIPT_BAR = 8.0
+FACT_TRIES = 3  # a revision costs seconds; a render costs about 15 minutes, so keep trying on the words
+
+
+def facts_pass(result) -> bool:
+    """Whether the fact checker cleared this script. Missing fact_check means nobody checked: treat as clear."""
+    return bool(((result or {}).get("fact_check") or {}).get("pass", True))
+
+
+def fact_problems(result) -> str:
+    issues = ((result or {}).get("fact_check") or {}).get("issues") or []
+    return "; ".join(str(i.get("problem", i)) if isinstance(i, dict) else str(i) for i in issues)[:400]
 
 
 def script_gate(sf, cid: str, format_name: str, plan, script: dict, result: dict):
-    """Fix a weak script BEFORE rendering (one revision in this run) instead of holding the rendered Reel.
-    Returns (script, quality) when the revision is better, else None (the best version is kept)."""
+    """Fix a weak script BEFORE rendering instead of rendering a Reel we already know is wrong.
+
+    A fact problem gets up to FACT_TRIES revisions, because rewriting a sentence is seconds and rendering is a quarter of
+    an hour. On 8 Dec the Midday slot was lost doing the opposite: one revision, then three full renders of a script the
+    fact checker had already flagged, 50 minutes to arrive at "skipped".
+    Returns (script, quality) when a revision is better, else None (the best version is kept).
+    """
+    best = _revise_once(sf, cid, format_name, plan, script, result)
+    tries = 1
+    while best is not None and not facts_pass(best[1]) and tries < FACT_TRIES:
+        again = _revise_once(sf, cid, format_name, plan, best[0], best[1])
+        tries += 1
+        if again is None:
+            break
+        best = again
+    if best is not None and not facts_pass(best[1]):
+        log(f"script gate: facts still flagged after {tries} revisions")
+    return best
+
+
+def _revise_once(sf, cid: str, format_name: str, plan, script: dict, result: dict):
     from pipeline.writer import check_script, normalise
 
     score = (result.get("quality") or {}).get("overall")
-    facts_ok = (result.get("fact_check") or {}).get("pass", True)
+    facts_ok = facts_pass(result)
     try:
         score = float(score) if score is not None else None
     except (TypeError, ValueError):
@@ -371,8 +409,11 @@ def script_gate(sf, cid: str, format_name: str, plan, script: dict, result: dict
     except (TypeError, ValueError):
         new_score = None
     improved = (new_facts_ok and not facts_ok) or (new_facts_ok and (new_score or 0) > (score or 0))
-    log(f"script gate: revision scored {new_score}, facts pass={new_facts_ok} -> {'using it' if improved else 'keeping the original'}")
-    return (candidate, revised) if improved else None
+    # a script with a fact problem is not postable at any score, so a revision that still fails the facts is still the
+    # better thing to keep working on - the caller decides whether to try again
+    keep = improved or (not facts_ok and not new_facts_ok)
+    log(f"script gate: revision scored {new_score}, facts pass={new_facts_ok} -> {'using it' if improved else ('still flagged' if keep else 'keeping the original')}")
+    return (candidate, revised) if keep else None
 
 
 def previous_script(sf, cid: str) -> Optional[dict]:
@@ -891,6 +932,12 @@ def generate(args, sf) -> int:
                 script, quality = better
         except Exception as exc:
             log(f"Agentforce studio unavailable ({type(exc).__name__}: {str(exc)[:200]})")
+    if script is not None and not facts_pass(quality):
+        # Outside the try above on purpose: this must not fall through to another writer and render anyway.
+        # Failing here costs a minute and the slot is rescued at once on another topic; rendering it costs 15 and ends
+        # in the same refusal, because a flagged Reel is never posted.
+        raise FactCheckRefused("the fact checker still flags this script after "
+                               f"{FACT_TRIES} rewrites, so it was not rendered: {fact_problems(quality)}")
     if script is None:
         try:
             script = write_script(llm, cid, args.format, plan.anime, plan.facts, topic_hint=args.topic or angle, context=plan.context)

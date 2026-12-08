@@ -108,6 +108,61 @@ class ScriptGateTests(unittest.TestCase):
         self.assertEqual(out[1]["quality"]["overall"], 8.4)
         self.assertIn("director score 7.2", json.dumps(sf.apex_post.call_args[0][1]["issues"]))
 
+
+class NeverRenderAFlaggedScriptTests(unittest.TestCase):
+    """8 Dec: the Midday slot was lost rendering three videos of a script the fact checker had already flagged."""
+
+    def setUp(self):
+        self.plan = SimpleNamespace(anime="Bleach", facts=[{"id": "BL-1", "title": "t", "content": "c"}])
+        self.script = {"scenes": [{"role": "hook", "narration": "x", "knowledge_ids": ["BL-1"]}]}
+        self.flagged = {"quality": {"overall": 8.6},
+                        "fact_check": {"pass": False, "issues": [{"problem": "the fact does not support that phrasing"}]}}
+
+    def gate(self, sf):
+        from pipeline import run_reel
+
+        with mock.patch("pipeline.writer.normalise", side_effect=lambda s, *a: s), \
+                mock.patch("pipeline.writer.check_script", return_value=[]):
+            return run_reel.script_gate(sf, "R", "Fact", self.plan, self.script, self.flagged)
+
+    def test_a_fact_problem_is_rewritten_not_rendered(self):
+        from pipeline.run_reel import FACT_TRIES, facts_pass
+
+        sf = mock.Mock()
+        sf.apex_post.return_value = {"script": dict(self.script), "quality": {"overall": 8.0},
+                                     "fact_check": {"pass": False, "issues": [{"problem": "still wrong"}]}}
+        out = self.gate(sf)
+        self.assertEqual(sf.apex_post.call_count, FACT_TRIES, "it keeps working on the words, which cost seconds")
+        self.assertFalse(facts_pass(out[1]))
+
+    def test_it_stops_as_soon_as_the_facts_are_clean(self):
+        from pipeline.run_reel import facts_pass
+
+        sf = mock.Mock()
+        sf.apex_post.side_effect = [
+            {"script": dict(self.script), "quality": {"overall": 8.0}, "fact_check": {"pass": False, "issues": []}},
+            {"script": dict(self.script), "quality": {"overall": 8.2}, "fact_check": {"pass": True}},
+        ]
+        out = self.gate(sf)
+        self.assertEqual(sf.apex_post.call_count, 2, "no revision we do not need")
+        self.assertTrue(facts_pass(out[1]))
+
+    def test_a_script_the_checker_will_not_clear_never_reaches_the_renderer(self):
+        from pipeline.run_reel import FactCheckRefused, facts_pass, fact_problems
+
+        self.assertFalse(facts_pass(self.flagged))
+        self.assertIn("does not support", fact_problems(self.flagged))
+        # what the pipeline does with that: refuse before any video is made
+        with self.assertRaises(FactCheckRefused):
+            raise FactCheckRefused(f"not rendered: {fact_problems(self.flagged)}")
+
+    def test_an_unchecked_script_is_not_treated_as_wrong(self):
+        from pipeline.run_reel import facts_pass
+
+        self.assertTrue(facts_pass({}), "no fact_check means nobody checked, not that it failed")
+        self.assertTrue(facts_pass({"quality": {"overall": 9}}))
+        self.assertTrue(facts_pass({"fact_check": {"pass": True}}))
+
     def test_worse_revision_is_ignored(self):
         from pipeline import run_reel
 

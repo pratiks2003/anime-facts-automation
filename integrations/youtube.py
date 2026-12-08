@@ -92,7 +92,8 @@ def upload_short(video: Path, caption: str, anime: str = "", opener=urllib.reque
 # "Uploads a custom video thumbnail to YouTube and sets it for a video, including YouTube Shorts." For a Short it must be
 # called only after processing finishes (processingDetails.processingStatus == "succeeded"), or it may not be applied.
 # Scopes accepted: youtube, youtubepartner, youtube.force-ssl, youtube.upload (we upload with youtube.upload).
-# A custom thumbnail needs a verified channel (youtube.com/verify); without it the API answers 403.
+# A custom thumbnail is an INTERMEDIATE channel feature (support.google.com/youtube/answer/9890437), unlocked by phone
+# verification; without it the API answers 403. There is also a daily per-channel limit (429), lower on intermediate access.
 THUMBNAIL_URL = "https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set"
 VERIFY_HINT = ("YouTube refused the cover (403). Custom thumbnails need a verified channel: open youtube.com/verify once "
                "on the channel. Nothing else is affected - the Short is live with YouTube's own frame.")
@@ -143,6 +144,11 @@ def set_thumbnail(video_id: str, image=None, opener=urllib.request.urlopen, slee
         if exc.code == 403:
             log(VERIFY_HINT)
             return "failed: not verified (403) - youtube.com/verify"
+        if exc.code == 429:
+            # "There's a limit to how many custom thumbnails a channel can upload each day" (support.google.com/youtube/answer/72431).
+            # Intermediate access has the lower limit; it resets in 24 h. The Short keeps YouTube's own frame.
+            log("YouTube's daily custom-thumbnail limit is reached; this Short keeps YouTube's frame.")
+            return "failed: daily thumbnail limit reached (429) - resets in 24 h"
         return f"failed: HTTP {exc.code}"
     except Exception as exc:
         return f"failed: {type(exc).__name__}: {str(exc)[:120]}"

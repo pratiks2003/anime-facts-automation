@@ -426,8 +426,13 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
 - **YouTube covers** (8 Dec, owner spotted it): we never called `thumbnails.set`, so every Short used a frame YouTube chose.
   `integrations/youtube.set_thumbnail` now waits for `processingDetails.processingStatus == "succeeded"` (official Shorts
   requirement) and posts the designed cover as the raw body; `set_thumbnail_from_url` does the same from the release asset
-  for the publish-an-approved-Reel path. 403 = the channel needs youtube.com/verify once (the only official source tying
-  custom thumbnails to verification is support.google.com/youtube/answer/72431). Max 50 MiB, 9:16 recommended for Shorts.
+  for the publish-an-approved-Reel path. Max 50 MiB, 9:16 recommended for Shorts.
+  Custom thumbnails are an INTERMEDIATE channel feature (support.google.com/youtube/answer/9890437: the "Custom thumbnails"
+  row sits under Intermediate, unlocked by phone verification) - enabled on this channel since 8 Dec, so no wait. 403 =
+  not verified; 429 = the daily per-channel thumbnail limit (lower on intermediate access, resets in 24 h). ADVANCED access
+  (ID verification submitted 8 Dec, review ~24 h) adds: apply for monetization, A/B testing of titles and thumbnails,
+  clickable links, Related Video on a Short, pinned comments, chapters, multi-language, and higher daily limits. Note for
+  later: thumbnails.set answers 403 while a video has an active thumbnail A/B test running.
 - **Formats are open** (owner, 8 Dec: "learn outside our declared format"): `Format__c` is no longer a restricted picklist
   and ShowrunnerSubmitPlan accepts any short format name (<= 40 chars, letters/numbers/space/-/'/&//), telling the Planner
   "NEW FORMAT: we have never posted a ... before". Before this it silently dropped an unknown format. The daily rival study

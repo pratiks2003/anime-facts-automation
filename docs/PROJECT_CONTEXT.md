@@ -433,6 +433,19 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   (ID verification submitted 8 Dec, review ~24 h) adds: apply for monetization, A/B testing of titles and thumbnails,
   clickable links, Related Video on a Short, pinned comments, chapters, multi-language, and higher daily limits. Note for
   later: thumbnails.set answers 403 while a video has an active thumbnail A/B test running.
+  All three tiers are Enabled since 8 Dec. The 27 Shorts published before the fix are backfilled by `pipeline/youtube_covers.py`,
+  a step in metrics.yml: five per run, newest first, stops on 429, and a new `YouTube_Cover_Set__c` flag means no Short is
+  paid for twice (publish-time covers set it too, via `youtube_covers.mark`).
+- **Covers and titles are a test the team runs** (8 Dec). YouTube's own Test & Compare is Studio-only: it is not in the Data
+  API resource list (Thumbnails has exactly one method, `set`), and the Analytics API has no thumbnail impressions or CTR
+  metric (`impressions` is now `adImpressions`; the only CTR metrics are card/annotation ones). So the test runs across posts
+  instead, on the framework that already existed. `video/cover.py` builds three layouts - `bottom` (title over a bottom fade,
+  our old and only look), `top` (title at the top, clear of YouTube's own Shorts title overlay) and `block` (picture on the
+  upper 68%, a solid themed block carrying the title). Every Reel is tagged `cover=<layout>` and `yttitle=<shape>` in
+  `Features__c`, so Scoreboard.tests() turns them into arms with no extra code. The Strategist declares `{"name":"cover",
+  "arms":[...]}` or `{"name":"yttitle"}` in the playbook `experiments`; `cover_style_for` then assigns arms from a hash of the
+  Reel id (even fill, same Reel always the same arm). The Planner may still set `coverStyle` for one Reel, and with no test
+  declared nothing changes. Judge on yt_avg_index - Instagram's signal weight is ~0.17. Agent v45.
 - **Formats are open** (owner, 8 Dec: "learn outside our declared format"): `Format__c` is no longer a restricted picklist
   and ShowrunnerSubmitPlan accepts any short format name (<= 40 chars, letters/numbers/space/-/'/&//), telling the Planner
   "NEW FORMAT: we have never posted a ... before". Before this it silently dropped an unknown format. The daily rival study

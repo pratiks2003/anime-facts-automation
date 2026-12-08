@@ -34,6 +34,7 @@ def fetch(repo: str, token: Optional[str] = None, opener: Callable = urllib.requ
         items = json.loads(resp.read().decode())
     out = []
     for pr in items:
+        review = reviews(repo, pr.get("number"), token, opener)
         body = pr.get("body") or ""
         out.append({
             "number": pr.get("number"),
@@ -44,8 +45,30 @@ def fetch(repo: str, token: Optional[str] = None, opener: Callable = urllib.requ
             "by": ((pr.get("user") or {}).get("login") or ""),
             # Copilot fixes that touch Salesforce never merge themselves and still need a deploy after merging
             "salesforce": "Salesforce change" in body,
+            "review": review,  # "approved", "changes" or None: HQ says "Approved - merge it"
         })
     return out
+
+
+def reviews(repo: str, number, token: Optional[str] = None, opener: Callable = urllib.request.urlopen) -> Optional[str]:
+    """Latest review per reviewer -> "changes" if anyone asked for changes, else "approved" if anyone approved."""
+    try:
+        req = urllib.request.Request(f"{API}/repos/{repo}/pulls/{number}/reviews?per_page=100")
+        req.add_header("Accept", "application/vnd.github+json")
+        req.add_header("User-Agent", "senpai-hq")
+        if token:
+            req.add_header("Authorization", f"Bearer {token}")
+        with opener(req, timeout=30) as resp:
+            items = json.loads(resp.read().decode())
+    except Exception:
+        return None
+    latest = {}
+    for r in items if isinstance(items, list) else []:
+        state = str(r.get("state") or "").upper()
+        if state in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
+            latest[(r.get("user") or {}).get("login")] = state
+    states = set(latest.values())
+    return "changes" if "CHANGES_REQUESTED" in states else "approved" if "APPROVED" in states else None
 
 
 def run(sf, repo: str, token: Optional[str] = None, opener: Callable = urllib.request.urlopen,

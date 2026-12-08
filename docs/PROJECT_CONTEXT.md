@@ -48,7 +48,11 @@ Older v1 architecture notes: `docs/ARCHITECTURE.md` (partly outdated - slots, wr
 - **Org:** Developer Edition, My Domain `orgfarm-ddb627c69d-dev-ed.develop.my.salesforce.com` (CLI alias `InstaAgent`).
 - **Admin website (LWR, login):** `https://orgfarm-ddb627c69d-dev-ed.develop.my.site.com/admin/` → `adminShell`.
 - **Owner HQ (public, no login, read-only, since 8 Dec):** `https://orgfarm-ddb627c69d-dev-ed.develop.my.site.com/senpai/` → `senpaiHq`
-  (one call: `HqController.dashboard`, guest-safe, reuses PublicAdminMirrorController + journal, check-ins, activity, YouTube per Short).
+  (`HqController.dashboard` every 60 s + `PublicAdminMirrorController.reelStory` every 15 s for the Reel being made, both guest-safe).
+  Since 8 Dec PM: app-style tabs Live (Needs you + PRs, Making now stepper + last steps, next slot, last 24 h) / Reels
+  (history with filters; tap = one Reel's flow: 7-step stepper, why/prediction/hold/error, numbers, links, full timeline
+  from Live_Log + agent activity) / Agents (review, check-ins, journal, activity, all collapsed) / Growth. URL hash
+  (`#reels`, `#reel=R-…`) so the iPhone back button and shared links work.
   The old fan page (`instaPublicSite`) is no longer on the site. Privacy / terms for Google + Meta live on GitHub Pages.
 - **Salesforce mobile:** "Mission Control" tab (FlexiPage `Mission_Control`, hosts `adminShell`).
 - **Users:**
@@ -391,7 +395,8 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   rules, quoted in `knowledge/libraries/Senpai_Platforms/youtube-originality.txt`). Planner step 4 f/g (compare with recent posts,
   change something real, what does it add beyond Wikipedia) and Strategist step 2b (last 10 posts as a reviewer). get_recent_reels
   now returns `look` per Reel (style, effects, hook text, YouTube title). Agent v33.
-- **Search the Web** (owner, 8 Dec: open web, no domain limits). Planner and Strategist have `search_the_web`, the Salesforce
+- **Search the Web** (owner, 8 Dec: open web, no domain limits). Since v40 all five subagents (Planner, Strategist, Editor, Ops,
+  Insights) have `search_the_web`, the Salesforce
   standard action (`source: "EmployeeCopilot__WebSearch"`, `target: "standardInvocableAction://webSearchStream"`, input
   `searchQuery`, outputs `webSearchSummary` + `citationSources`; definition copied from Salesforce's forcedotcom/sf-skills
   sales agent). Default provider You.com; no siteFilter. Web text is not a verified fact: scripts still use verified facts.
@@ -410,9 +415,19 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
     name and traces never show the model; proof = a fake name fails in preview. Test templates with `aiplatform.ModelsAPI`.
   - Speed: the script chain went from 13 calls / 68 s (GPT-4.1) to ~19 calls / 203 s, so Apex REST calls now wait 600 s
     (integrations/salesforce.py; data calls 180 s). tools/deploy_prompts.py now also treats a <primaryModel> change as new content.
-- **HQ "Waiting for you"** (8 Dec): open pull requests at the top of the HQ page with a "Review & approve" link to GitHub's
-  files view. No approve button on HQ itself: the page is public with no login. `pipeline/pull_requests.py` (1 read-only
-  GitHub call) writes data row `open_prs`; it runs as the last step of comments.yml (Salesforce-triggered, every 15 min-2 h).
+- **HQ "Waiting for you"** (8 Dec): open pull requests in the Live tab's "Needs you" card with review state (Needs review /
+  Approved → "Merge it" / Changes asked) and a link to GitHub. No approve button on HQ itself: the page is public with no login.
+  `pipeline/pull_requests.py` (read-only: PR list + reviews per PR) writes data row `open_prs`. It runs in prs.yml on
+  pull_request_target (opened/closed/reopened/draft changes; runs main's file, never PR code) and after every "Copilot fix" run
+  (bot-opened PRs fire no PR events), and as the last step of comments.yml.
+- **Comment replies check the web** (v40): Community_Manager flags a `research` query (max 3 per batch) for theories or
+  questions the Reel doesn't settle; CommunityResource asks the Insights subagent (read-only message) to search_the_web,
+  then reruns the template with the `evidence`. Unconfirmed = "debated / fan theory"; "unclear" = no guessing.
+- **A failure never costs a post** (owner, 8 Dec; v42 system instructions + code): the agents decide how many posts and when,
+  and choosing not to post is fine, but a slot lost to a failure gets another interesting Reel. Code safety net
+  `ReelRescue` (ReelScheduler.tick, hourly): a slot Reel that is Failed, or Rejected with a code "Skipped…" hold, within 6 h of
+  its slot and untouched for 30 min is reset once (no directive/topic, so the pipeline picks another topic the facts support)
+  and dispatched. A second failure → "Skipped: rescue failed" + one owner alert. Agent rejections are never overridden.
 - **Reel length** belongs to the agents: video/script.py `word_range(length_seconds)` = 70-140% of ~3.3 words/s of the
   Planner's length (style.target_seconds now reaches the writer); 40-300 words only catches broken output; default 80-300.
   A script that misses only on length gets one `studio/revise` round before falling back.
@@ -421,7 +436,7 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
 
 ## 13. Open items / ideas not built
 - Switch the Meta app to **Live** (fixes FB Reels visibility) - wait for a few calm days; Business Verification not required.
-- **Bench of backup Reels** for slots that fail after both remakes (still open; out-of-remake Reels now post the best version).
+- **Bench of backup Reels** for slots that fail after both remakes (partly done: ReelRescue makes one fresh Reel; out-of-remake Reels post the best version).
 - Local anime picture models (deepghs imgutils: text/cover detection, aesthetic, character match; RapidOCR text ratio): licences
   and CPU timings not checked yet. One contact-sheet Gemini storyboard call not built yet.
 

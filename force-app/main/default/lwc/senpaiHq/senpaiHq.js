@@ -1,11 +1,14 @@
 import { LightningElement } from 'lwc';
 import dashboard from '@salesforce/apex/HqController.dashboard';
+import reelStory from '@salesforce/apex/PublicAdminMirrorController.reelStory';
 
-const SECTIONS = [
-    { id: 'now', label: 'Now' }, { id: 'mission', label: 'Mission' }, { id: 'hours', label: 'Peak hours' }, { id: 'brain', label: 'Agents' },
-    { id: 'posts', label: 'Posts' }, { id: 'works', label: 'What works' }, { id: 'trends', label: 'Trends' },
-    { id: 'strategy', label: 'Strategy' }, { id: 'health', label: 'Health' }, { id: 'feed', label: 'Activity' }
-];
+const TABS = [{ id: 'live', label: 'Live' }, { id: 'reels', label: 'Reels' }, { id: 'agents', label: 'Agents' }, { id: 'growth', label: 'Growth' }];
+const STEPS = ['Plan', 'Write', 'Edit', 'Check', 'Decide', 'Post', 'Live'];
+const KIND_COLORS = { plan: '#a78bfa', script: '#a78bfa', music: '#22d3ee', shots: '#22d3ee', cover: '#22d3ee', qa: '#fbbf24', gate: '#fbbf24',
+    publish: '#ff4d8d', growth: '#34d399', error: '#f87171', stage: '#6b7280' };
+const REEL_FILTERS = [{ id: 'all', label: 'All' }, { id: 'posted', label: 'Posted' }, { id: 'problems', label: 'Problems' }];
+const ACTIVE = new Set(['Queued', 'Generating', 'Rendered', 'Approved', 'Publishing']);
+const PROBLEM = new Set(['Failed', 'Rejected', 'Held']);
 const AGENT_COLORS = { planner: '#ff4d8d', strategist: '#a78bfa', editor: '#22d3ee', ops: '#fbbf24', insights: '#34d399', showrunner: '#e5e7eb' };
 const TZ = 'Asia/Kolkata';
 const WORKS = [{ id: 'by_show', label: 'Shows' }, { id: 'by_format', label: 'Formats' }, { id: 'by_slot', label: 'Slots' }, { id: 'by_effect', label: 'Effects' }];
@@ -38,6 +41,25 @@ function ist(iso, withDay) {
     if (withDay) { o.day = 'numeric'; o.month = 'short'; }
     return new Date(iso).toLocaleString('en-IN', o);
 }
+function statusCls(status, approval) {
+    const k = String(status || '');
+    if (k === 'Published') return 'pill p-good';
+    if (k === 'Failed' || approval === 'Rejected') return 'pill p-bad';
+    if (ACTIVE.has(k)) return 'pill p-live';
+    return 'pill p-mid';
+}
+function statusLabel(status, approval) {
+    if (status === 'Published') return 'Posted';
+    if (approval === 'Rejected') return 'Skipped';
+    if (status === 'Generating') return 'Making';
+    if (status === 'Rendered') return 'Checking';
+    if (status === 'Publishing' || status === 'Approved') return 'Posting';
+    return status || '–';
+}
+function firstLine(text, max) {
+    const t = String(text || '').split('\n').map(x => x.trim()).filter(Boolean)[0] || '';
+    return t.length > max ? t.slice(0, max - 1) + '…' : t;
+}
 function color(agent) { return AGENT_COLORS[String(agent || '').toLowerCase()] || '#9ca3af'; }
 function verdictCls(v) {
     const k = String(v || '').toLowerCase();
@@ -54,17 +76,87 @@ export default class SenpaiHq extends LightningElement {
     expanded = {};
     timer;
     tick = 0;
+    tab = 'live';
+    reelFilter = 'all';
+    openReel;          // Reel id shown in the flow view (Reels tab)
+    story;             // reelStory() of openReel
+    storyLoading = false;
+    liveStory;         // reelStory() of the Reel being made right now
+    showAllEvents = false;
+    showPlaybook = false;
+    feedAll = false;
 
     connectedCallback() {
+        this.readHash();
+        this.onHash = () => this.readHash();
+        window.addEventListener('hashchange', this.onHash);
         this.load();
-        this.timer = setInterval(() => { this.tick += 1; if (this.tick % 2 === 0) this.load(); }, 30000);
+        // every 15 s: the live Reel's flow; every 60 s: the whole page
+        this.timer = setInterval(() => {
+            this.tick += 1;
+            if (this.tick % 4 === 0) this.load();
+            else this.loadLive();
+            if (this.openReel && this.story && this.story.inProgress) this.loadStory(this.openReel);
+        }, 15000);
     }
-    disconnectedCallback() { clearInterval(this.timer); }
+    disconnectedCallback() {
+        clearInterval(this.timer);
+        window.removeEventListener('hashchange', this.onHash);
+    }
+
+    // #reels, #reel=R-20261208-AM, #agents ... so the phone's back button and shared links work
+    readHash() {
+        const h = decodeURIComponent((window.location.hash || '').replace(/^#/, ''));
+        if (h.startsWith('reel=')) {
+            const id = h.slice(5);
+            this.tab = 'reels';
+            if (/^[A-Za-z0-9_-]{1,60}$/.test(id) && id !== this.openReel) {
+                this.openReel = id;
+                this.story = undefined;
+                this.showAllEvents = false;
+                this.loadStory(id);
+            }
+            return;
+        }
+        this.openReel = undefined;
+        this.story = undefined;
+        this.tab = TABS.some(t => t.id === h) ? h : 'live';
+    }
+    go(hash) {
+        if (window.location.hash !== '#' + hash) window.location.hash = hash;
+        else this.readHash();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    pickTab(e) { this.go(e.currentTarget.dataset.id); }
+    openFlow(e) {
+        const id = e.currentTarget.dataset.id;
+        if (id) this.go('reel=' + id);
+    }
+    closeFlow() { this.go('reels'); }
+
+    async loadStory(id) {
+        this.storyLoading = !this.story;
+        try {
+            const s = await reelStory({ externalId: id, bucket: Math.floor(Date.now() / 15000) });
+            if (id === this.openReel) this.story = s;
+        } catch (e) {
+            if (id === this.openReel) this.story = { found: false };
+        }
+        this.storyLoading = false;
+    }
+    async loadLive() {
+        const a = this.auto.active;
+        if (!a || !a.id) { this.liveStory = undefined; return; }
+        try {
+            this.liveStory = await reelStory({ externalId: a.id, bucket: Math.floor(Date.now() / 15000) });
+        } catch (e) { /* keep the last one */ }
+    }
 
     async load() {
         try {
             this.data = await dashboard({ bucket: Math.floor(Date.now() / 60000) });
             this.error = undefined;
+            this.loadLive();
         } catch (e) {
             this.error = (e && e.body && e.body.message) || 'Could not load the data.';
         }
@@ -79,13 +171,18 @@ export default class SenpaiHq extends LightningElement {
     get kpis() { return this.ov.kpis || {}; }
     get report() { return this.he.report || {}; }
     get mission() { return this.gr.mission || {}; }
-    get sections() { return SECTIONS; }
     get updated() { return this.data ? 'updated ' + ago(this.data.generatedAt) : 'loading…'; }
-
-    jump(event) {
-        const el = this.template.querySelector(`[data-sec="${event.currentTarget.dataset.id}"]`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    get stale() { return this.data && (Date.now() - new Date(this.data.generatedAt).getTime()) > 5 * 60000; }
+    get tabs() {
+        const needs = this.needsCount;
+        return TABS.map(t => ({ ...t, cls: 'tabbtn' + (t.id === this.tab ? ' active' : ''),
+            badge: t.id === 'live' && needs ? needs : null }));
     }
+    get isLive() { return this.tab === 'live'; }
+    get isReels() { return this.tab === 'reels' && !this.openReel; }
+    get isFlow() { return this.tab === 'reels' && !!this.openReel; }
+    get isAgents() { return this.tab === 'agents'; }
+    get isGrowth() { return this.tab === 'growth'; }
 
     // ---------------------------------------------------------------- status + alerts
     get statusText() {
@@ -110,14 +207,143 @@ export default class SenpaiHq extends LightningElement {
             key: 'pr' + p.number,
             number: p.number,
             title: String(p.title || '').replace(/^Copilot fix:\s*/i, ''),
-            url: p.url ? p.url + '/files' : '#',
-            action: p.draft ? 'View draft' : 'Review & approve',
-            meta: [p.salesforce ? 'Salesforce change: deploy after merging' : 'Code change',
-                p.opened ? 'opened ' + ago(p.opened) : ''].filter(Boolean).join(' · ')
+            url: p.url ? (p.review === 'approved' ? p.url : p.url + '/files') : '#',
+            action: p.draft ? 'View draft' : p.review === 'approved' ? 'Merge it' : p.review === 'changes' ? 'See changes' : 'Review',
+            state: p.review === 'approved' ? 'Approved' : p.review === 'changes' ? 'Changes asked' : p.draft ? 'Draft' : 'Needs review',
+            stateCls: 'pill ' + (p.review === 'approved' ? 'p-good' : p.review === 'changes' ? 'p-bad' : 'p-mid'),
+            meta: [p.salesforce ? 'Salesforce: deploy after merge' : 'Code', p.opened ? ago(p.opened) : ''].filter(Boolean).join(' · ')
         }));
     }
+    get prsChecked() {
+        const at = ((this.data && this.data.prs) || {}).updated_at;
+        return at ? 'checked ' + ago(at) : '';
+    }
+    get needsCount() { return this.alerts.length + this.prs.length; }
+    get hasNeeds() { return this.needsCount > 0; }
     get hasPrs() { return this.prs.length > 0; }
     get prCount() { return this.prs.length === 1 ? '1 pull request' : this.prs.length + ' pull requests'; }
+
+    // ---------------------------------------------------------------- live: the Reel being made now
+    get active() { return this.auto.active || null; }
+    get hasActive() { return !!(this.active && this.active.id); }
+    get liveSteps() { return this.stepper(this.liveStory, this.active ? null : 0); }
+    get liveStage() {
+        const s = this.liveStory;
+        return (s && s.stage) || (this.active && this.active.stage) || 'Starting…';
+    }
+    get liveEvents() { return this.events(this.liveStory, 4); }
+    get liveTitle() { const a = this.active || {}; return [a.show, a.slot].filter(Boolean).join(' · '); }
+    get liveTopic() { return firstLine(this.active && this.active.topic, 110); }
+    get liveRun() { return this.active && this.active.runUrl; }
+    openLive() { if (this.active && this.active.id) this.go('reel=' + this.active.id); }
+    get postedToday() {
+        return (this.ov.postedToday || []).slice().reverse().map((p, i) => ({
+            key: 'pt' + i, id: p.id, show: p.show, topic: firstLine(p.topic, 70), when: ist(p.publishedAt) + ' IST',
+            views: num(p.views), cover: p.cover, link: p.permalink
+        }));
+    }
+    get hasPostedToday() { return this.postedToday.length > 0; }
+
+    stepper(story, fallback) {
+        const at = story && story.step !== undefined && story.step !== null ? story.step : fallback;
+        const live = story && story.inProgress;
+        return STEPS.map((label, i) => ({
+            key: 'st' + i, label,
+            cls: 'step' + (at === null || at === undefined ? '' : i < at ? ' done' : i === at ? (live ? ' now' : ' done') : '')
+        }));
+    }
+    events(story, limit) {
+        const list = ((story && story.events) || []).slice().reverse();
+        return list.slice(0, limit).map((e, i) => {
+            const key = 'ev' + i;
+            const kind = String(e.kind || 'stage').toLowerCase();
+            const c = e.source === 'agent' ? color(e.agent) : KIND_COLORS[kind] || '#6b7280';
+            const open = !!this.expanded[key];
+            return {
+                key, time: ist(e.t), title: e.source === 'agent' ? (e.agent || 'Agent') + ': ' + (e.title || '') : (e.title || kind),
+                detail: e.detail ? String(e.detail).trim() : '', dot: `background:${c}`,
+                cls: 'evtext' + (open ? ' open' : ''), rowCls: 'ev' + (kind === 'error' || e.severity === 'warning' ? ' bad' : '')
+            };
+        });
+    }
+
+    // ---------------------------------------------------------------- reels history + one Reel's flow
+    get reelFilters() { return REEL_FILTERS.map(f => ({ ...f, cls: 'tab' + (f.id === this.reelFilter ? ' active' : '') })); }
+    pickReelFilter(e) { this.reelFilter = e.currentTarget.dataset.id; }
+    get reelList() {
+        const yt = (this.data && this.data.youtube) || {};
+        return (this.ov.reels || []).filter(r => {
+            if (this.reelFilter === 'posted') return r.status === 'Published';
+            if (this.reelFilter === 'problems') return PROBLEM.has(r.status) || r.status === 'Failed' || (r.remakes || 0) > 0;
+            return true;
+        }).map(r => {
+            const y = yt[r.id] || {};
+            return {
+                key: r.id, id: r.id, show: r.show || '–', slot: r.slot, topic: firstLine(r.topic, 90) || 'Topic not picked yet', cover: r.cover,
+                status: statusLabel(r.status), sCls: statusCls(r.status),
+                when: ist(r.publishedAt || r.scheduledFor || r.createdDate, true),
+                nums: r.status === 'Published' ? `IG ${num(r.views)} · YT ${num(y.views)}` : (r.remakes ? r.remakes + ' remake(s)' : ''),
+                verdict: r.verdict, vCls: verdictCls(r.verdict)
+            };
+        });
+    }
+    get hasReelList() { return this.reelList.length > 0; }
+
+    get flowFound() { return !!(this.story && this.story.found); }
+    get flowMissing() { return !!(this.story && this.story.found === false); }
+    get flowReel() { return (this.story && this.story.reel) || {}; }
+    get flowTitle() { const r = this.flowReel; return [r.show, r.format, r.slot].filter(Boolean).join(' · '); }
+    get flowStatus() { const r = this.flowReel; return statusLabel(r.status, r.approval); }
+    get flowStatusCls() { const r = this.flowReel; return statusCls(r.status, r.approval); }
+    get flowWhen() {
+        const r = this.flowReel;
+        return r.publishedAt ? 'Posted ' + ist(r.publishedAt, true) + ' IST' : r.scheduledFor ? 'Slot ' + ist(r.scheduledFor, true) + ' IST' : '';
+    }
+    get flowSteps() { return this.stepper(this.story, null); }
+    get flowWhy() {
+        const r = this.flowReel;
+        const plan = (this.story && this.story.plan) || {};
+        const out = [];
+        if (plan.why || plan.reason) out.push({ key: 'w1', label: 'Why this Reel', text: String(plan.why || plan.reason) });
+        if (plan.prediction) out.push({ key: 'w2', label: 'Prediction', text: String(plan.prediction) });
+        if (r.holdReason) out.push({ key: 'w3', label: r.approval === 'Rejected' ? 'Why skipped' : 'Why held', text: r.holdReason, bad: true });
+        if (r.error) out.push({ key: 'w4', label: 'What failed', text: r.error, bad: true });
+        if (r.remakes) out.push({ key: 'w5', label: 'Remakes', text: String(r.remakes) });
+        return out.map(x => ({ ...x, cls: 'why' + (x.bad ? ' bad' : '') }));
+    }
+    get hasFlowWhy() { return this.flowWhy.length > 0; }
+    get flowNums() {
+        const r = this.flowReel;
+        const y = ((this.data && this.data.youtube) || {})[r.id] || {};
+        if (r.status !== 'Published' || ((r.views === null || r.views === undefined) && !y.views)) return [];
+        return [
+            { key: 'n1', label: 'IG views', value: num(r.views) }, { key: 'n2', label: 'YT views', value: num(y.views) },
+            { key: 'n3', label: 'Watch', value: r.watchSeconds ? r.watchSeconds + ' s' : '–' }, { key: 'n4', label: 'Index', value: r.index ? num(r.index) + 'x' : '–' }
+        ];
+    }
+    get hasFlowNums() { return this.flowNums.length > 0; }
+    get flowLinks() {
+        const r = this.flowReel;
+        const y = ((this.data && this.data.youtube) || {})[r.id] || {};
+        const jobs = (this.story && this.story.jobs) || [];
+        const run = jobs.length ? jobs[jobs.length - 1].runUrl : null;
+        return [
+            r.permalink ? { key: 'l1', label: 'Instagram', url: r.permalink } : null,
+            y.id ? { key: 'l2', label: 'YouTube', url: 'https://youtube.com/shorts/' + y.id } : null,
+            r.video && r.status !== 'Published' ? { key: 'l3', label: 'Video', url: r.video } : null,
+            run ? { key: 'l4', label: 'Build log', url: run } : null
+        ].filter(Boolean);
+    }
+    get hasFlowLinks() { return this.flowLinks.length > 0; }
+    get flowEvents() { return this.events(this.story, this.showAllEvents ? 250 : 25); }
+    get flowEventCount() { return ((this.story && this.story.events) || []).length; }
+    get moreEvents() { return !this.showAllEvents && this.flowEventCount > 25; }
+    get flowLive() { return !!(this.story && this.story.inProgress); }
+    showAll() { this.showAllEvents = true; }
+    toggleEvent(e) {
+        const k = e.currentTarget.dataset.key;
+        this.expanded = { ...this.expanded, [k]: !this.expanded[k] };
+    }
 
     // ---------------------------------------------------------------- now
     get nextLine() {
@@ -212,9 +438,9 @@ export default class SenpaiHq extends LightningElement {
     get reviewLabel() { return this.reviewOpen ? 'Show less' : 'Read all'; }
     toggleReview() { this.reviewOpen = !this.reviewOpen; }
     get journal() {
-        return (this.data && this.data.journal || []).map((j, i) => ({
+        return (this.data && this.data.journal || []).slice(0, 12).map((j, i) => ({
             key: 'j' + i, agent: j.agent || 'Agent', kind: j.kind || 'thought', when: ago(j.at), reel: j.reel, entry: j.entry,
-            dot: `background:${color(j.agent)}`
+            dot: `background:${color(j.agent)}`, cls: 'jtext clamp' + (this.expanded['j' + i] ? ' open' : '')
         }));
     }
     get hasJournal() { return this.journal.length > 0; }
@@ -276,6 +502,8 @@ export default class SenpaiHq extends LightningElement {
     get trendsWhen() { return this.gr.trendsAt ? ago(this.gr.trendsAt) : ''; }
 
     // ---------------------------------------------------------------- strategy
+    togglePlaybook() { this.showPlaybook = !this.showPlaybook; }
+    get playbookLabel() { return this.showPlaybook ? 'Hide playbook' : 'Show full playbook'; }
     get playbook() {
         return (this.gr.playbook || []).filter(p => p.value !== null && p.value !== undefined && p.value !== '').map(p => {
             let v = String(p.value);
@@ -319,7 +547,7 @@ export default class SenpaiHq extends LightningElement {
 
     // ---------------------------------------------------------------- activity
     get feed() {
-        return (this.data && this.data.activity || []).map((a, i) => {
+        return (this.data && this.data.activity || []).slice(0, this.feedAll ? 40 : 12).map((a, i) => {
             const key = 'a' + i;
             const open = !!this.expanded[key];
             return { key, agent: a.agent, action: a.action, reel: a.reel, when: ago(a.when), text: a.text,
@@ -327,6 +555,8 @@ export default class SenpaiHq extends LightningElement {
                 rowCls: 'frow' + (a.severity === 'warning' || a.severity === 'critical' ? ' warn' : '') };
         });
     }
+    get moreFeed() { return !this.feedAll && ((this.data && this.data.activity) || []).length > 12; }
+    showFeed() { this.feedAll = true; }
     toggleFeed(e) {
         const k = e.currentTarget.dataset.key;
         this.expanded = { ...this.expanded, [k]: !this.expanded[k] };

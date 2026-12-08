@@ -28,6 +28,10 @@ class PullRequestTests(unittest.TestCase):
         seen = {}
 
         def opener(req, timeout):
+            if "/reviews" in req.full_url:
+                body = [{"user": {"login": "o"}, "state": "CHANGES_REQUESTED"}, {"user": {"login": "o"}, "state": "APPROVED"}] \
+                    if "/pulls/2/" in req.full_url else [{"user": {"login": "o"}, "state": "COMMENTED"}]
+                return Resp(json.dumps(body).encode())
             seen["url"], seen["auth"] = req.full_url, req.get_header("Authorization")
             return Resp(json.dumps(PRS).encode())
 
@@ -38,6 +42,16 @@ class PullRequestTests(unittest.TestCase):
         self.assertTrue(out[0]["salesforce"])
         self.assertFalse(out[1]["salesforce"])
         self.assertTrue(out[1]["draft"])
+        self.assertEqual(out[0]["review"], "approved")  # the newest review per reviewer counts
+        self.assertIsNone(out[1]["review"])
+
+    def test_review_lookup_failure_is_harmless(self):
+        def opener(req, timeout):
+            if "/reviews" in req.full_url:
+                raise OSError("boom")
+            return Resp(json.dumps(PRS[:1]).encode())
+
+        self.assertIsNone(fetch("o/r", None, opener)[0]["review"])
 
     def test_run_writes_data_row(self):
         class SF:

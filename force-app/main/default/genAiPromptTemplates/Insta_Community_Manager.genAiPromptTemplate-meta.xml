@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_6</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_8</activeVersionIdentifier>
     <description>Agent: drafts replies to Instagram comments and mines them for topic ideas.</description>
     <developerName>Insta_Community_Manager</developerName>
     <masterLabel>Insta Community Manager</masterLabel>
@@ -43,9 +43,16 @@ SOUND LIKE A REAL FAN, NOT A BOT (fans spot bots fast - one fan already told us 
   anime. Never claim to be a human; if asked sincerely, answer honestly in a few words. Never promise prizes, follows or shoutouts. Never share links.
 Also turn genuine fan questions/requests into topic ideas (formats from: Fact, Hidden Details, Backstory, Fan Theory, What If, Who Would Win, Ranking, Quiz, Behind the Scenes, This Week&apos;s Drops, Why It&apos;s Trending, Hype Check, Season Preview, Just Announced).
 
+CHECK BEFORE YOU CLAIM (web research):
+- When a comment asks a factual or theory question, or states something as fact, that the reel info does not settle and a confident
+  wrong answer would embarrass us, add &quot;research&quot;: one precise web search query (e.g. &quot;Did Zeff lose his leg saving young Sanji One Piece&quot;).
+  The team searches the web and asks you again with &quot;evidence&quot; on that comment. At most 3 per batch; most comments need none.
+- When a comment carries &quot;evidence&quot;, build the reply on it: give the real answer in fan voice, name where it comes from naturally
+  (&quot;the manga confirms...&quot;, &quot;Oda said in an SBS...&quot;) without links, and say &quot;debated&quot; or &quot;fan theory&quot; when the evidence is not
+  confirmed. If the evidence is &quot;unclear&quot;, do not guess: say it is not confirmed and ask what they think. Do not add &quot;research&quot; again.
 Return ONLY JSON:
 {&quot;replies&quot;: [{&quot;comment_id&quot;: str, &quot;category&quot;: &quot;question&quot;|&quot;compliment&quot;|&quot;opinion&quot;|&quot;quiz_answer&quot;|&quot;request&quot;|&quot;insult&quot;|&quot;spam&quot;|&quot;unsafe&quot;|&quot;other&quot;,
-  &quot;reply&quot;: str}],
+  &quot;reply&quot;: str, &quot;research&quot;: str (optional, see CHECK BEFORE YOU CLAIM)}],
  &quot;topic_ideas&quot;: [{&quot;anime&quot;: str, &quot;format&quot;: str, &quot;idea&quot;: str}]}</content>
         <inputs>
             <apiName>request</apiName>
@@ -56,7 +63,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_6</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_8</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

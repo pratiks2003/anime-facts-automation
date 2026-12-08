@@ -47,4 +47,20 @@ private class CommunityResourceTest {
         Assert.areEqual(reel.Id, row.Content__c);
         Assert.isNull(row.Social_Post__c);
     }
+
+    @IsTest
+    static void questionsTheReelDoesNotSettleAreCheckedOnTheWeb() {
+        InstaAgentTestUtil.settings(true, true);
+        PromptRunner.mock = new Map<String, List<String>>{ 'Insta_Community_Manager' => new List<String>{
+            '{"replies":[{"comment_id":"q1","reply":"guess: yes","category":"question","research":"Did Zeff lose his leg saving Sanji"},'
+                + '{"comment_id":"q2","reply":"thank you!","category":"compliment"}],"topic_ideas":[]}',
+            '{"replies":[{"comment_id":"q1","reply":"Yep, the manga confirms Zeff gave up his leg for little Sanji","category":"question"}]}' } };
+        String out = call(new Map<String, Object>{ 'media_id' => 'm9', 'reel' => new Map<String, Object>{ 'anime' => 'One Piece' },
+            'comments' => new List<Object>{
+                new Map<String, Object>{ 'id' => 'q1', 'text' => 'did zeff really lose his leg for sanji??', 'likes' => 0 },
+                new Map<String, Object>{ 'id' => 'q2', 'text' => 'love this', 'likes' => 0 } } });
+        Assert.isTrue(out.contains('manga confirms') && !out.contains('guess: yes') && out.contains('thank you'), out);
+        Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Name LIKE 'Checked the web%']);
+        Assert.isTrue(CommunityResource.researchMessage('One Piece', 'x', 'q').contains('Read only'));
+    }
 }

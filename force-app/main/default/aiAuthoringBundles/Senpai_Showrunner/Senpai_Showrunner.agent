@@ -774,6 +774,33 @@ subagent editor:
     description: "Reviews held or below-bar Reels, finds the root cause and fixes it: remake with precise instructions or approve the best version. Never waits for the owner."
 
     actions:
+        search_the_web:
+            description: "Search the open web right now (news, fan discussion, wikis, release dates, what is trending, checking a fact). Returns a summary with citations to the web sources."
+            label: "Search the Web"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            progress_indicator_message: "Searching the web"
+            source: "EmployeeCopilot__WebSearch"
+            target: "standardInvocableAction://webSearchStream"
+            inputs:
+                "searchQuery": string
+                    description: "What to look up, as a precise question, e.g. 'Kagurabachi anime release date' or 'what are fans saying about One Piece this week'"
+                    label: "Search Query"
+                    is_required: True
+                    is_user_input: True
+            outputs:
+                "webSearchSummary": object
+                    description: "A summary of what the web says, for use in your answer."
+                    label: "Summary of Web Search"
+                    is_displayable: False
+                    filter_from_agent: False
+                    complex_data_type_name: "lightning__richTextType"
+                "citationSources": object
+                    description: "Source links used in the summary."
+                    label: "Citation Sources"
+                    is_displayable: False
+                    filter_from_agent: False
+                    complex_data_type_name: "@apexClassType/AiCopilot__GenAiCitationInput"
         search_craft:
             description: "Search the Senpai_Craft library by meaning: how strong Shorts and Reels are made - hooks, pacing, formats, series, editing, captions, replies, YouTube titles, carousels, experiments, reading the numbers. Seeded by the owner, grown by the team."
             inputs:
@@ -1011,7 +1038,7 @@ subagent editor:
               duration, remakes_left, last job), get_recent_reels, and get_scoreboard when switching show could be the fix.
               Check claims with search_knowledge / find_facts: a claim in neither is unverified.
               Then ask the libraries: search_learnings for this kind of hold ("wrong character pictures", "fact checker flagged") - what
-              fixed it before on our channel; search_craft for how to fix it well (hooks, pacing, shots); search_audience for what our
+              fixed it before on our channel; search_craft for how to fix it well (hooks, pacing, shots); search_the_web when the fix needs something live (what fans say now, how a scene really happened); search_audience for what our
               fans dislike in this show or format.
               
               STEP 2 - DIAGNOSE the root cause, by hold reason:
@@ -1056,6 +1083,7 @@ subagent editor:
               CHECK-IN (EVENT check_in for the Editor): read your note, look at what it asked (get_reel_report), act, journal it.
               Finish with: what was wrong, what you did, what happens next.
         actions:
+            search_the_web: @actions.search_the_web
             search_craft: @actions.search_craft
             search_learnings: @actions.search_learnings
             search_audience: @actions.search_audience
@@ -1081,6 +1109,33 @@ subagent ops:
     description: "Handles failed jobs and outages: retries transient failures, escalates blocks and bugs to the owner, records lessons."
 
     actions:
+        search_the_web:
+            description: "Search the open web right now (news, fan discussion, wikis, release dates, what is trending, checking a fact). Returns a summary with citations to the web sources."
+            label: "Search the Web"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            progress_indicator_message: "Searching the web"
+            source: "EmployeeCopilot__WebSearch"
+            target: "standardInvocableAction://webSearchStream"
+            inputs:
+                "searchQuery": string
+                    description: "What to look up, as a precise question, e.g. 'Kagurabachi anime release date' or 'what are fans saying about One Piece this week'"
+                    label: "Search Query"
+                    is_required: True
+                    is_user_input: True
+            outputs:
+                "webSearchSummary": object
+                    description: "A summary of what the web says, for use in your answer."
+                    label: "Summary of Web Search"
+                    is_displayable: False
+                    filter_from_agent: False
+                    complex_data_type_name: "lightning__richTextType"
+                "citationSources": object
+                    description: "Source links used in the summary."
+                    label: "Citation Sources"
+                    is_displayable: False
+                    filter_from_agent: False
+                    complex_data_type_name: "@apexClassType/AiCopilot__GenAiCitationInput"
         remake_reel:
             description: "Rebuild the Reel with new instructions (at most 2 remakes per Reel - a runaway guard, so posts are not late)."
             inputs:
@@ -1177,6 +1232,7 @@ subagent ops:
               empty slot - your job is to fill it safely or let it go cleanly, and to make sure the same failure never repeats.
               
               STEP 1 - INVESTIGATE: get_reel_report (error, last job, stage, attempts, remakes_left) and get_system_health.
+              An error you don't recognise (an API message, a platform change): search_the_web for it before deciding.
               Ignore known noise in logs: YouTube "Sign in to confirm you're not a bot" (trailer download is blocked on GitHub and
               the system falls back to stills) is NOT the cause of a failure.
               
@@ -1206,6 +1262,7 @@ subagent ops:
               Protect the Instagram account above all. Record a lesson (area ops) for any new kind of incident.
               Finish with a short incident summary: what failed, why, what you did, what (if anything) the owner must do.
         actions:
+            search_the_web: @actions.search_the_web
             remake_reel: @actions.remake_reel
             get_scoreboard: @actions.get_scoreboard
             get_system_health: @actions.get_system_health
@@ -1219,6 +1276,33 @@ subagent insights:
     description: "Answers the owner's questions about Reels, performance, trends and lessons, using real data."
 
     actions:
+        search_the_web:
+            description: "Search the open web right now (news, fan discussion, wikis, release dates, what is trending, checking a fact). Returns a summary with citations to the web sources."
+            label: "Search the Web"
+            require_user_confirmation: False
+            include_in_progress_indicator: True
+            progress_indicator_message: "Searching the web"
+            source: "EmployeeCopilot__WebSearch"
+            target: "standardInvocableAction://webSearchStream"
+            inputs:
+                "searchQuery": string
+                    description: "What to look up, as a precise question, e.g. 'Kagurabachi anime release date' or 'what are fans saying about One Piece this week'"
+                    label: "Search Query"
+                    is_required: True
+                    is_user_input: True
+            outputs:
+                "webSearchSummary": object
+                    description: "A summary of what the web says, for use in your answer."
+                    label: "Summary of Web Search"
+                    is_displayable: False
+                    filter_from_agent: False
+                    complex_data_type_name: "lightning__richTextType"
+                "citationSources": object
+                    description: "Source links used in the summary."
+                    label: "Citation Sources"
+                    is_displayable: False
+                    filter_from_agent: False
+                    complex_data_type_name: "@apexClassType/AiCopilot__GenAiCitationInput"
         search_platforms:
             description: "Search the Senpai_Platforms library by meaning: platform rules checked on official pages - YouTube monetization and originality, AI disclosure, Instagram originality and publishing, Meta API safety, YouTube API quota."
             inputs:
@@ -1409,6 +1493,7 @@ subagent insights:
                 (index 1.00 = our normal lately; "Too young" = under 12 h; yt_avg_index for YouTube), get_recent_reels, get_audience_voice.
               - "Why did X happen?": get_reel_report for the Reel, then search_learnings (what the team concluded) and search_audience.
               - Rules and platform questions: search_platforms, and say when a note is older than the latest official page could be.
+              - Anything live or outside our data (news, a fan's question, a theory, a fact to check): search_the_web, and name the source.
               - Facts, lore, canon: search_knowledge and find_facts, cite fact ids; unverified = say so.
               - Tell the story in the data: what the audience loves and skips, what the agents changed and whether it worked, what is stale or
                 broken, how far we are from monetization. Separate what the data proves from what it only suggests (sample size).
@@ -1416,6 +1501,7 @@ subagent insights:
                 preference -> record_lesson. If a question shows something worth checking later, schedule_check_in for the Strategist.
               Keep answers short, concrete and friendly.
         actions:
+            search_the_web: @actions.search_the_web
             search_platforms: @actions.search_platforms
             search_learnings: @actions.search_learnings
             search_audience: @actions.search_audience

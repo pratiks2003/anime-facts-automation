@@ -69,6 +69,8 @@ global with sharing class CommunityResource {
                     'ideas_added' => 0, 'budget_exhausted' => true, 'message' => e.getMessage() }));
                 return;
             }
+            List<String> researchLog = new List<String>();
+            out = withResearch(out, request, platform, fresh, researchLog);
             Id postId;
             Id contentId;
             if (platform == 'Instagram') {
@@ -112,6 +114,9 @@ global with sharing class CommunityResource {
             if (postId != null) {
                 update new Social_Post__c(Id = postId, Comments_Reviewed_At__c = Datetime.now());
             }
+            for (String line : researchLog) {
+                ShowrunnerSupport.log('Community', 'Checked the web for a reply', null, line, false, 'info');
+            }
             Integer ideas = TopicBacklog.add(out.get('topic_ideas'), 'Comments');
             res.statusCode = 200;
             res.responseBody = Blob.valueOf(JSON.serialize(new Map<String, Object>{ 'auto_reply' => autoReply, 'replies' => toPost, 'ideas_added' => ideas }));
@@ -119,5 +124,89 @@ global with sharing class CommunityResource {
             res.statusCode = 500;
             res.responseBody = Blob.valueOf(JSON.serialize(new Map<String, Object>{ 'error' => e.getTypeName() + ': ' + e.getMessage() }));
         }
+    }
+
+    public static final Integer MAX_RESEARCH = 3;
+    private static final Set<String> NO_RESEARCH = new Set<String>{ 'spam', 'unsafe', 'insult' };
+
+    /**
+     * Comments the Community Manager flagged with "research" (a question or claim the Reel does not settle): the agent
+     * searches the web (read only), then the Community Manager rewrites only those replies with the evidence.
+     * Any failure keeps the first drafts. Runs before any DML (the agent call is a callout).
+     */
+    @TestVisible
+    private static Map<String, Object> withResearch(Map<String, Object> out, Map<String, Object> request, String platform,
+                                                    List<Object> fresh, List<String> researchLog) {
+        if (!(out.get('replies') instanceof List<Object>)) {
+            return out;
+        }
+        Map<String, Map<String, Object>> commentById = new Map<String, Map<String, Object>>();
+        for (Object o : fresh) {
+            Map<String, Object> c = (Map<String, Object>) o;
+            commentById.put(String.valueOf(c.get('id')), c);
+        }
+        Object reel = request.get('reel');
+        String anime = reel instanceof Map<String, Object> ? String.valueOf(((Map<String, Object>) reel).get('anime')) : '';
+        List<Object> researched = new List<Object>();
+        for (Object o : (List<Object>) out.get('replies')) {
+            if (researched.size() >= MAX_RESEARCH || !(o instanceof Map<String, Object>)) {
+                continue;
+            }
+            Map<String, Object> r = (Map<String, Object>) o;
+            String query = r.get('research') == null ? '' : String.valueOf(r.get('research')).normalizeSpace().left(200);
+            Map<String, Object> comment = commentById.get(String.valueOf(r.get('comment_id')));
+            if (String.isBlank(query) || comment == null || NO_RESEARCH.contains(String.valueOf(r.get('category')))) {
+                continue;
+            }
+            String evidence;
+            try {
+                evidence = ShowrunnerEvents.ask(researchMessage(anime, String.valueOf(comment.get('text')), query));
+            } catch (Exception e) {
+                continue;
+            }
+            if (String.isBlank(evidence) || evidence.startsWith('Agent error')) {
+                continue;
+            }
+            Map<String, Object> withEvidence = comment.clone();
+            withEvidence.put('evidence', evidence.left(1200));
+            researched.add(withEvidence);
+            researchLog.add('Comment: ' + String.valueOf(comment.get('text')).left(200) + '\nSearched: ' + query + '\nFound: ' + evidence.left(600));
+        }
+        if (researched.isEmpty()) {
+            return out;
+        }
+        try {
+            Map<String, Object> second = PromptRunner.runJson(
+                'Insta_Community_Manager',
+                new Map<String, Object>{ 'reel' => reel, 'platform' => platform, 'comments' => researched }
+            );
+            Map<String, Object> better = new Map<String, Object>();
+            if (second.get('replies') instanceof List<Object>) {
+                for (Object o : (List<Object>) second.get('replies')) {
+                    Map<String, Object> r = (Map<String, Object>) o;
+                    if (r.get('reply') != null && String.isNotBlank(String.valueOf(r.get('reply')))) {
+                        better.put(String.valueOf(r.get('comment_id')), r);
+                    }
+                }
+            }
+            List<Object> merged = new List<Object>();
+            for (Object o : (List<Object>) out.get('replies')) {
+                Map<String, Object> r = (Map<String, Object>) o;
+                merged.add(better.containsKey(String.valueOf(r.get('comment_id'))) ? better.get(String.valueOf(r.get('comment_id'))) : r);
+            }
+            out.put('replies', merged);
+        } catch (Exception e) {
+            researchLog.add('Rewrite with evidence failed, kept the first drafts: ' + e.getMessage().left(200));
+        }
+        return out;
+    }
+
+    @TestVisible
+    private static String researchMessage(String anime, String comment, String query) {
+        return 'RESEARCH REQUEST for a fan comment reply, for the Insights subagent. Read only: do not update the playbook, '
+            + 'submit plans, run jobs, book check-ins, add knowledge or write the journal. A fan on our ' + anime
+            + ' Short wrote: "' + comment.left(500) + '". Use search_the_web once for: ' + query
+            + '. Answer in at most 3 short lines: the answer, how sure (confirmed / debated / fan theory) and the source site. '
+            + 'If the web has no clear answer, say "unclear".';
     }
 }

@@ -30,4 +30,88 @@ private class DataRetentionTest {
         Assert.isTrue(DataRetention.storage().containsKey('max_mb') || DataRetention.storage().containsKey('error'));
         Assert.areEqual(1, [SELECT COUNT() FROM CronTrigger WHERE CronJobDetail.Name = :DataRetention.JOB_NAME]);
     }
+
+    @IsTest
+    static void theCapHoldsWhateverTheAgentsDo() {
+        // fan ideas were growing 44 a day and almost never used: age alone never deleted them
+        List<Topic_Idea__c> ideas = new List<Topic_Idea__c>();
+        Integer keep = DataRetention.KEEP.get('Topic_Idea__c');
+        for (Integer i = 0; i < keep + 25; i++) {
+            ideas.add(new Topic_Idea__c(Name = 'idea ' + i, Status__c = 'New', Source__c = 'Comments', Votes__c = 0));
+        }
+        insert ideas;
+        Test.startTest();
+        Map<String, Integer> d = DataRetention.run(Datetime.now());
+        Test.stopTest();
+        Assert.areEqual(25, d.get('capped_topic_idea'), String.valueOf(d));
+        Assert.areEqual(keep, [SELECT COUNT() FROM Topic_Idea__c], 'the cap bounds the object no matter the age');
+    }
+
+    @IsTest
+    static void theCapNeverTakesAnOwnerItem() {
+        List<Agent_Activity__c> notes = new List<Agent_Activity__c>();
+        Integer keep = DataRetention.KEEP.get('Agent_Activity__c');
+        for (Integer i = 0; i < keep + 10; i++) {
+            notes.add(new Agent_Activity__c(Name = 'n' + i, Action__c = 'x', Needs_Owner__c = false));
+        }
+        notes.add(new Agent_Activity__c(Name = 'needs you', Action__c = 'Blocked', Needs_Owner__c = true));
+        insert notes;
+        Test.startTest();
+        DataRetention.run(Datetime.now());
+        Test.stopTest();
+        Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Needs_Owner__c = true AND Resolved__c = false],
+            'an unresolved owner item survives the cap');
+    }
+
+    @IsTest
+    static void workStillWaitingIsNeverDeleted() {
+        Datetime old = Datetime.now().addDays(-200);
+        Agent_Activity__c checkIn = new Agent_Activity__c(Name = 'c', Action__c = 'Check-in', Resolved__c = false);
+        Agent_Activity__c experiment = new Agent_Activity__c(Name = 'e', Action__c = 'Experiment ready', Resolved__c = false);
+        Agent_Activity__c craft = new Agent_Activity__c(Name = 'p', Action__c = 'Craft problem', Resolved__c = false);
+        Agent_Activity__c done = new Agent_Activity__c(Name = 'd', Action__c = 'Craft problem', Resolved__c = true);
+        insert new List<Agent_Activity__c>{ checkIn, experiment, craft, done };
+        for (Agent_Activity__c a : new List<Agent_Activity__c>{ checkIn, experiment, craft, done }) {
+            Test.setCreatedDate(a.Id, old);
+        }
+        // and enough routine notes to push the cap, so both rules are exercised at once
+        List<Agent_Activity__c> noise = new List<Agent_Activity__c>();
+        for (Integer i = 0; i < DataRetention.KEEP.get('Agent_Activity__c') + 20; i++) {
+            noise.add(new Agent_Activity__c(Name = 'n' + i, Action__c = 'routine', Resolved__c = true));
+        }
+        insert noise;
+        Test.startTest();
+        DataRetention.run(Datetime.now());
+        Test.stopTest();
+        Assert.areEqual(3, [SELECT COUNT() FROM Agent_Activity__c WHERE Id IN (:checkIn.Id, :experiment.Id, :craft.Id)],
+            'a booked check-in, an experiment to judge and an unfixed craft problem all survive');
+        Assert.areEqual(0, [SELECT COUNT() FROM Agent_Activity__c WHERE Id = :done.Id],
+            'the same note, once resolved, is history and goes');
+    }
+
+    @IsTest
+    static void theScoreboardKeepsItsThirtyDays() {
+        // the whole channel learns from 30 days of Reels and posts: the caps must not cut into that window
+        Assert.isTrue(DataRetention.KEEP.get('Anime_Content__c') >= 30 * Playbook.MAX_POSTS_PER_DAY,
+            'Reels: ' + DataRetention.KEEP.get('Anime_Content__c'));
+        Assert.isTrue(DataRetention.KEEP.get('Social_Post__c') >= 30 * Playbook.MAX_POSTS_PER_DAY,
+            'posts: ' + DataRetention.KEEP.get('Social_Post__c'));
+    }
+
+    @IsTest
+    static void theHourlyGuardOnlyActsWhenTheOrgIsNearlyFull() {
+        Test.startTest();
+        // a healthy org (this one, in a test context) is nowhere near 85%, so the guard must do nothing
+        Assert.isFalse(DataRetention.cleanIfUrgent(Datetime.now()), 'no cleanup until it is urgent');
+        Test.stopTest();
+        Assert.areEqual(0, [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Data cleanup']);
+    }
+
+    @IsTest
+    static void aCapOnSomethingBrokenDoesNotStopTheCleanup() {
+        Test.startTest();
+        Assert.areEqual(0, DataRetention.cap('Not_An_Object__c', 5, null));
+        Test.stopTest();
+        Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Data cleanup'], 'and it says so');
+    }
 }

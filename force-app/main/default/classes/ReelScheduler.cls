@@ -54,6 +54,12 @@ public with sharing class ReelScheduler implements Schedulable {
             ShowrunnerSupport.log('Strategist', 'Experiment watch error', null, e.getMessage(), false, 'warning');
         }
         try {
+            // a full org refuses new records, which would stop the channel posting: do not wait for tonight's cleanup
+            DataRetention.cleanIfUrgent(now);
+        } catch (Exception e) {
+            ShowrunnerSupport.log('Ops', 'Storage guard error', null, e.getMessage(), false, 'warning');
+        }
+        try {
             ResearchDispatch.maybe(now);  // fresh trends 1-2 h before each Reel slot
         } catch (Exception e) {
             ShowrunnerSupport.log('Ops', 'Research error', null, e.getMessage(), false, 'warning');

@@ -446,6 +446,18 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   "arms":[...]}` or `{"name":"yttitle"}` in the playbook `experiments`; `cover_style_for` then assigns arms from a hash of the
   Reel id (even fill, same Reel always the same arm). The Planner may still set `coverStyle` for one Reel, and with no test
   declared nothing changes. Judge on yt_avg_index - Instagram's signal weight is ~0.17. Agent v45.
+- **Storage is bounded now, not just pruned** (owner, 8 Dec: "we have something in place that won't fill the SF storage
+  right?"). The org was at 60% of 5 MB (~2,500 records at 2 KB each) with a nightly `DataRetention` that only had age
+  rules - and fan ideas were growing 44 a day with almost none ever used (428 "New", 1 "Used"), which fills the org in about
+  a month. `DataRetention.KEEP` now also caps how many of each object may exist at all (newest first), adding to ~1,370
+  records so a full steady state is near half the org. The nightly job reclaims ~557 records (~1 MB) on its next run, and
+  `DataRetention.cleanIfUrgent` runs from the hourly `ReelScheduler` above 85% so a runaway loop cannot fill it between
+  nights. The warning moved to 70% and now names the biggest uncapped object instead of suggesting shorter history.
+  **Nothing the team learns or acts from is cut:** Reels and posts are capped at 260 / 220, above the 30 days at 6 a day the
+  Scoreboard reads (asserted in a test against `Playbook.MAX_POSTS_PER_DAY`); lessons, strategy changes and the playbook
+  (which holds the journal) have no cap; and `KEEPS_ACTIVITY` exempts any agent note that is still work - owner items,
+  booked check-ins, experiments waiting to be judged, and unfixed craft problems. Everything durable also lives outside the
+  org (Data 360 libraries, facts in GitHub, this repo).
 - **Viewers can report a defect now** (owner, 8 Dec: "do the smart thing"). Three comments on the Bleach Shorts named three
   real faults, and the system had no way to carry any of them: the Community Manager's output was only `replies` and
   `topic_ideas`, so "u definitely butchered that name" became a witty reply and died there. No agent can hear a Reel and no

@@ -1,17 +1,59 @@
 /**
- * Keeps the 5 MB Developer Edition org from filling up (most records count 2 KB each).
- * Runs nightly at 01:20 IST. Keeps what the agents learn from; deletes routine history:
- *   Reels + posts older than 120 days, agent notes older than 30 days (never unresolved "Needs you" items),
- *   jobs older than 14 days, comment replies older than 30 days, AI usage older than 60 days,
- *   trend briefs beyond the newest 14, used / rejected fan ideas older than 30 days.
- * Lessons, playbook and strategy changes are kept. Facts live in Data 360 + GitHub; the org keeps recent ones only.
- * Also warns the owner (once a day) when storage passes 80%.
+ * Keeps the 5 MB Developer Edition org from filling up (most records count 2 KB each, so the whole org is about 2,500
+ * records). Runs nightly at 01:20 IST. Keeps what the agents learn from; deletes routine history.
+ *
+ * TWO RULES PER OBJECT, because age alone does not hold (8 Dec: the org sat at 60% with fan ideas growing 44 a day and
+ * almost never used, which fills it in about a month):
+ *   1. AGE - Reels + posts older than 120 days, agent notes older than 30 days (never unresolved "Needs you" items),
+ *      jobs older than 14 days, comment replies older than 30 days, AI usage older than 60 days, facts untouched for
+ *      30 days, used / rejected fan ideas older than 30 days.
+ *   2. A HARD CAP on how many of each may exist at all (KEEP below), newest first. This is what actually bounds the org:
+ *      however much the agents post, comment or collect, the record count cannot run away.
+ * NEVER DELETED, because the team learns or acts from them: lessons, the playbook (which holds the journal), strategy
+ * changes, shows and styles; and any agent note that is still work - an owner item, a booked check-in, an experiment
+ * waiting to be judged, a craft problem a viewer reported (KEEPS_ACTIVITY). Everything durable also lives outside the org:
+ * the four Data 360 libraries, facts in GitHub, and this repo.
+ * Warns the owner (once a day) when storage passes 70%.
  *
  * Schedule once:  DataRetention.schedule();
  */
 public with sharing class DataRetention implements Schedulable {
     public static final String JOB_NAME = 'InstaAgent Data Cleanup';
-    public static final Decimal WARN_AT = 0.8;
+    // 70%, not 80%: a Developer Edition org refuses new records when it fills, which would stop the channel posting,
+    // and at ~2,500 records total the last 30% is only a few days of history.
+    public static final Decimal WARN_AT = 0.7;
+
+    /**
+     * How many of each may exist at all, newest first. The budget adds up to well under the ~2,500 records the org holds,
+     * so there is always room for a day's work. Raise one only by lowering another.
+     */
+    public static final Map<String, Integer> KEEP = new Map<String, Integer>{
+        'Anime_Content__c' => 260,      // Reels: the scoreboard learns from 30 days, so a month at 6 a day plus the failures
+        'Social_Post__c' => 220,        // one per published Reel: must cover the same 30 days
+        'Agent_Activity__c' => 250,     // the team's notes: ~6 days at 39 a day (see KEEPS_ACTIVITY for what is never cut)
+        'Video_Job__c' => 100,          // plumbing, not learning
+        'Anime_Knowledge__c' => 180,    // facts: every one of them also lives in Data 360 and GitHub
+        'Comment_Reply__c' => 150,      // comments are the only sense we have for craft - keep them generous
+        'Topic_Idea__c' => 80,          // fan ideas: the Planner cannot use 428 of them, and only one was ever used
+        'AI_Usage__c' => 45,
+        'Reference_Reel__c' => 60,      // rival studies: one a day, so two months
+        'Performance_Review__c' => 30,
+        'Trend_Brief__c' => 14
+    };
+    // The caps add up to about 1,300 records - roughly half the org at its fullest, so a normal day always has room and
+    // the 70% warning means something without a cap is growing, which is worth looking at.
+
+    /** Above this, the hourly scheduler cleans up without waiting for the nightly job (a runaway loop fills 5 MB fast). */
+    public static final Decimal URGENT_AT = 0.85;
+
+    /**
+     * Agent notes that are still work, not history: anything the owner must see, a check-in the team booked for later, an
+     * experiment waiting to be judged, and a craft problem a viewer reported that nobody has fixed yet. Deleting one of
+     * these loses something the team was going to act on, so neither the age rule nor the cap may touch it.
+     */
+    public static final String KEEPS_ACTIVITY =
+        '(Needs_Owner__c = false OR Resolved__c = true) AND (Resolved__c = true OR Action__c NOT IN (\'Check-in\', '
+        + '\'Experiment ready\', \'Craft problem\'))';
 
     public void execute(SchedulableContext context) {
         run(Datetime.now());
@@ -20,20 +62,25 @@ public with sharing class DataRetention implements Schedulable {
     public static Map<String, Integer> run(Datetime now) {
         Map<String, Integer> deleted = new Map<String, Integer>();
         Date today = now.date();
+        Datetime cutoff = now.addDays(-30);  // bound in the agent-notes query below
         deleted.put('reels', purge([SELECT Id FROM Anime_Content__c WHERE CreatedDate < :now.addDays(-120) LIMIT 2000]));
         deleted.put('posts', purge([SELECT Id FROM Social_Post__c WHERE CreatedDate < :now.addDays(-120) LIMIT 2000]));
-        deleted.put('agent_notes', purge([SELECT Id FROM Agent_Activity__c WHERE CreatedDate < :now.addDays(-30)
-                                          AND (Needs_Owner__c = false OR Resolved__c = true) LIMIT 2000]));
+        deleted.put('agent_notes', purge(Database.query('SELECT Id FROM Agent_Activity__c WHERE CreatedDate < :cutoff AND '
+                                                        + KEEPS_ACTIVITY + ' LIMIT 2000')));
         deleted.put('jobs', purge([SELECT Id FROM Video_Job__c WHERE CreatedDate < :now.addDays(-14) LIMIT 2000]));
         deleted.put('comment_replies', purge([SELECT Id FROM Comment_Reply__c WHERE CreatedDate < :now.addDays(-30) LIMIT 2000]));
         deleted.put('ai_usage', purge([SELECT Id FROM AI_Usage__c WHERE Day__c < :today.addDays(-60) LIMIT 2000]));
         // facts: Data 360 + GitHub keep all of them; the org keeps only facts refreshed in the last 30 days (newest 300)
         deleted.put('facts', purge([SELECT Id FROM Anime_Knowledge__c WHERE LastModifiedDate < :now.addDays(-30) LIMIT 2000]));
         deleted.put('ideas', purge([SELECT Id FROM Topic_Idea__c WHERE Status__c IN ('Used', 'Rejected') AND CreatedDate < :now.addDays(-30) LIMIT 2000]));
-        List<Trend_Brief__c> briefs = [SELECT Id FROM Trend_Brief__c ORDER BY CreatedDate DESC LIMIT 500];
-        List<Trend_Brief__c> oldBriefs = new List<Trend_Brief__c>();
-        for (Integer i = 14; i < briefs.size(); i++) oldBriefs.add(briefs[i]);
-        deleted.put('trend_briefs', purge(oldBriefs));
+        // then the caps, so nothing can grow past its budget whatever the agents do
+        for (String objectName : KEEP.keySet()) {
+            Integer n = cap(objectName, KEEP.get(objectName),
+                objectName == 'Agent_Activity__c' ? KEEPS_ACTIVITY : null);
+            if (n > 0) {
+                deleted.put('capped_' + objectName.removeEnd('__c').toLowerCase(), n);
+            }
+        }
         Integer total = 0;
         for (Integer n : deleted.values()) total += n;
         Map<String, Object> st = storage();
@@ -43,6 +90,28 @@ public with sharing class DataRetention implements Schedulable {
         }
         warnIfFull(now, st);
         return deleted;
+    }
+
+    /** Deletes everything past the newest `keep` of one object. Returns how many went. */
+    @TestVisible
+    static Integer cap(String objectName, Integer keep, String extraWhere) {
+        try {
+            String soql = 'SELECT Id FROM ' + objectName
+                + (String.isBlank(extraWhere) ? '' : ' WHERE ' + extraWhere)
+                + ' ORDER BY CreatedDate DESC LIMIT ' + (keep + 2000);
+            List<SObject> rows = Database.query(soql);
+            if (rows.size() <= keep) {
+                return 0;
+            }
+            List<SObject> surplus = new List<SObject>();
+            for (Integer i = keep; i < rows.size(); i++) {
+                surplus.add(rows[i]);
+            }
+            return purge(surplus);
+        } catch (Exception e) {  // one object's problem must never stop the rest of the cleanup
+            ShowrunnerSupport.log('Ops', 'Data cleanup', null, 'Could not cap ' + objectName + ': ' + e.getMessage(), false, 'warning');
+            return 0;
+        }
     }
 
     static Integer purge(List<SObject> rows) {
@@ -73,8 +142,39 @@ public with sharing class DataRetention implements Schedulable {
         if (st.get('percent') == null || (Decimal) st.get('percent') < WARN_AT * 100) return;
         if ([SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Storage warning' AND CreatedDate >= :now.addHours(-24)] > 0) return;
         ShowrunnerSupport.log('Ops', 'Storage warning', null, 'Salesforce data storage is ' + st.get('percent') + '% full ('
-            + st.get('used_mb') + ' of ' + st.get('max_mb') + ' MB). The nightly cleanup is running; if this persists, '
-            + 'shorten the retention in DataRetention or ask for a fix before the org refuses new records.', true, 'warning');
+            + st.get('used_mb') + ' of ' + st.get('max_mb') + ' MB). Every object with a cap is already inside it, so '
+            + 'something without one is growing: ' + biggestUncapped() + '. Fix that rather than shortening history - '
+            + 'the org refuses new records when it fills, which stops the channel posting.', true, 'warning');
+    }
+
+    /** The object growing without a cap, for a warning that says what to do. */
+    static String biggestUncapped() {
+        List<String> names = new List<String>{ 'Agent_Lesson__c', 'Strategy_Change__c', 'Anime__c', 'Style__c',
+            'Agent_Playbook__c', 'Topic_Idea__c', 'Agent_Activity__c' };
+        String worst = 'nothing obvious - check Setup > Storage Usage';
+        Integer most = 0;
+        for (String name : names) {
+            try {
+                Integer n = Database.countQuery('SELECT COUNT() FROM ' + name);
+                if (n > most) {
+                    most = n;
+                    worst = name + ' has ' + n + ' records';
+                }
+            } catch (Exception ignored) {
+                continue;
+            }
+        }
+        return worst;
+    }
+
+    /** Hourly guard: clean up now if the org is nearly full, instead of waiting for tonight. */
+    public static Boolean cleanIfUrgent(Datetime now) {
+        Map<String, Object> st = storage();
+        if (st.get('percent') == null || (Decimal) st.get('percent') < URGENT_AT * 100) {
+            return false;
+        }
+        run(now);
+        return true;
     }
 
     public static void schedule() {

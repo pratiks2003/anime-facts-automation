@@ -6,9 +6,13 @@ const TABS = [{ id: 'live', label: 'Live' }, { id: 'reels', label: 'Reels' }, { 
 const STEPS = ['Plan', 'Write', 'Edit', 'Check', 'Decide', 'Post', 'Live'];
 const KIND_COLORS = { plan: '#a78bfa', script: '#a78bfa', music: '#22d3ee', shots: '#22d3ee', cover: '#22d3ee', qa: '#fbbf24', gate: '#fbbf24',
     publish: '#ff4d8d', growth: '#34d399', error: '#f87171', stage: '#6b7280' };
-const REEL_FILTERS = [{ id: 'all', label: 'All' }, { id: 'posted', label: 'Posted' }, { id: 'problems', label: 'Problems' }];
+const REEL_FILTERS = [{ id: 'all', label: 'All' }, { id: 'remade', label: 'Remade' }, { id: 'notposted', label: 'Not posted' }];
+const REEL_TEST = {
+    all: () => true,
+    remade: r => (r.remakes || 0) > 0,
+    notposted: r => r.status !== 'Published'
+};
 const ACTIVE = new Set(['Queued', 'Generating', 'Rendered', 'Approved', 'Publishing']);
-const PROBLEM = new Set(['Failed', 'Rejected', 'Held']);
 const AGENT_COLORS = { planner: '#ff4d8d', strategist: '#a78bfa', editor: '#22d3ee', ops: '#fbbf24', insights: '#34d399', showrunner: '#e5e7eb' };
 const TZ = 'Asia/Kolkata';
 const WORKS = [{ id: 'by_show', label: 'Shows' }, { id: 'by_format', label: 'Formats' }, { id: 'by_slot', label: 'Slots' }, { id: 'by_effect', label: 'Effects' }];
@@ -195,7 +199,12 @@ export default class SenpaiHq extends LightningElement {
         const out = [];
         (this.ov.inbox || []).forEach((i, n) => out.push({ key: 'i' + n, level: 'alert hot', title: i.title || i.action || 'Needs you', text: i.detail || i.details || '' }));
         const r = this.report;
-        if (r.failed_jobs_24h > 0) out.push({ key: 'f', level: 'alert warn', title: `${r.failed_jobs_24h} failed job(s) in 24 h`, text: 'Ops handles retries; see Activity.' });
+        // failures the team already fixed (the Reel posted) don't need the owner: they stay in that Reel's timeline
+        const fails = ((this.data && this.data.failures) || []).filter(f => f.reelStatus !== 'Published');
+        fails.forEach((f, n) => out.push({ key: 'f' + n, id: f.reel, level: 'alert warn tap',
+            title: `${f.reel || 'A job'}: ${String(f.type || 'job').toLowerCase()} failed ${ago(f.when)}`,
+            text: firstLine(f.error, 140) + (f.reel ? ' · Tap to see' : '') }));
+        if (!((this.data && this.data.failures) || []).length && r.failed_jobs_24h > 0) out.push({ key: 'f', level: 'alert warn', title: `${r.failed_jobs_24h} failed job(s) in 24 h`, text: 'Ops handles retries.' });
         if (r.metrics_hours_old > 8) out.push({ key: 'm', level: 'alert warn', title: 'Numbers are stale', text: `Last metrics read ${Math.round(r.metrics_hours_old)} h ago.` });
         if (this.data && !this.auto.automationEnabled) out.push({ key: 'a', level: 'alert hot', title: 'Autopilot is off', text: 'Nothing will be planned or posted.' });
         return out;
@@ -268,21 +277,27 @@ export default class SenpaiHq extends LightningElement {
     }
 
     // ---------------------------------------------------------------- reels history + one Reel's flow
-    get reelFilters() { return REEL_FILTERS.map(f => ({ ...f, cls: 'tab' + (f.id === this.reelFilter ? ' active' : '') })); }
+    get reelFilters() {
+        const reels = this.ov.reels || [];
+        return REEL_FILTERS.map(f => ({ ...f, text: `${f.label} ${reels.filter(REEL_TEST[f.id]).length}`,
+            cls: 'tab' + (f.id === this.reelFilter ? ' active' : '') }));
+    }
+    get reelFilterNote() {
+        if (this.reelFilter === 'remade') return 'The quality check sent these back at least once before posting.';
+        if (this.reelFilter === 'notposted') return 'Failed, skipped, held or still being made.';
+        return 'Last 30 Reels.';
+    }
     pickReelFilter(e) { this.reelFilter = e.currentTarget.dataset.id; }
     get reelList() {
         const yt = (this.data && this.data.youtube) || {};
-        return (this.ov.reels || []).filter(r => {
-            if (this.reelFilter === 'posted') return r.status === 'Published';
-            if (this.reelFilter === 'problems') return PROBLEM.has(r.status) || r.status === 'Failed' || (r.remakes || 0) > 0;
-            return true;
-        }).map(r => {
+        return (this.ov.reels || []).filter(REEL_TEST[this.reelFilter] || REEL_TEST.all).map(r => {
             const y = yt[r.id] || {};
             return {
                 key: r.id, id: r.id, show: r.show || '–', slot: r.slot, topic: firstLine(r.topic, 90) || 'Topic not picked yet', cover: r.cover,
                 status: statusLabel(r.status), sCls: statusCls(r.status),
                 when: ist(r.publishedAt || r.scheduledFor || r.createdDate, true),
-                nums: r.status === 'Published' ? `IG ${num(r.views)} · YT ${num(y.views)}` : (r.remakes ? r.remakes + ' remake(s)' : ''),
+                nums: r.status === 'Published' ? `IG ${num(r.views)} · YT ${num(y.views)}` : '',
+                remade: r.remakes ? (r.remakes === 1 ? '1 remake' : r.remakes + ' remakes') : null,
                 verdict: r.verdict, vCls: verdictCls(r.verdict)
             };
         });

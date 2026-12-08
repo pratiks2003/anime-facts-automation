@@ -23,6 +23,7 @@ public without sharing class HqController {
         try { out.put('youtube', youtube()); } catch (Exception e) { out.put('youtube', new Map<String, Object>()); }
         try { out.put('audienceHours', audienceHours()); } catch (Exception e) { out.put('audienceHours', new Map<String, Object>()); }
         try { out.put('prs', pullRequests()); } catch (Exception e) { out.put('prs', new Map<String, Object>()); }
+        try { out.put('failures', failures()); } catch (Exception e) { out.put('failures', new List<Object>()); }
         return out;
     }
 
@@ -83,6 +84,20 @@ public without sharing class HqController {
             return s;
         }
         return details.trim();
+    }
+
+    /** Jobs that failed in the last 24 h, with their Reel and what became of it (so the HQ can open that Reel's flow). */
+    public static List<Map<String, Object>> failures() {
+        List<Map<String, Object>> out = new List<Map<String, Object>>();
+        for (Video_Job__c j : [SELECT Job_Type__c, Error_Message__c, Stage__c, CreatedDate, Content__r.External_Id__c, Content__r.Status__c
+                               FROM Video_Job__c WHERE Status__c = 'Failed' AND CreatedDate = LAST_N_DAYS:1
+                               ORDER BY CreatedDate DESC LIMIT 5]) {
+            if (j.CreatedDate < Datetime.now().addHours(-24)) continue;
+            out.add(new Map<String, Object>{ 'reel' => j.Content__r == null ? null : clean(j.Content__r.External_Id__c, 40),
+                'reelStatus' => j.Content__r == null ? null : j.Content__r.Status__c, 'type' => clean(j.Job_Type__c, 40),
+                'error' => clean(String.isBlank(j.Error_Message__c) ? j.Stage__c : j.Error_Message__c, 300), 'when' => j.CreatedDate });
+        }
+        return out;
     }
 
     /** Open pull requests waiting for the owner (pipeline.pull_requests). Links only: approving happens on GitHub. */

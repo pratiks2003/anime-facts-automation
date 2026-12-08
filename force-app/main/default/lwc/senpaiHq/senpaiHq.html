@@ -32,7 +32,7 @@
                     <div class="card needs">
                         <div class="eyebrow">Needs you</div>
                         <template for:each={alerts} for:item="a">
-                            <div key={a.key} class={a.level}><b>{a.title}</b><span class="clamp">{a.text}</span></div>
+                            <div key={a.key} class={a.level} data-id={a.id} onclick={openFlow}><b>{a.title}</b><span class="clamp">{a.text}</span></div>
                         </template>
                         <template for:each={prs} for:item="p">
                             <div key={p.key} class="pr">
@@ -94,8 +94,9 @@
             <!-- ============================================================ REELS (history) -->
             <template lwc:if={isReels}>
                 <div class="tabs">
-                    <template for:each={reelFilters} for:item="f"><button key={f.id} class={f.cls} data-id={f.id} onclick={pickReelFilter}>{f.label}</button></template>
+                    <template for:each={reelFilters} for:item="f"><button key={f.id} class={f.cls} data-id={f.id} onclick={pickReelFilter}>{f.text}</button></template>
                 </div>
+                <div class="hint note">{reelFilterNote}</div>
                 <template lwc:if={hasReelList}>
                     <div class="card list">
                         <template for:each={reelList} for:item="r">
@@ -104,7 +105,7 @@
                                 <div class="rmain">
                                     <div class="show">{r.show}<em> · {r.slot}</em></div>
                                     <div class="rtopic">{r.topic}</div>
-                                    <div class="hint">{r.when}<template lwc:if={r.nums}> · {r.nums}</template></div>
+                                    <div class="hint">{r.when}<template lwc:if={r.nums}> · {r.nums}</template><template lwc:if={r.remade}> · <span class="warn-text">{r.remade}</span></template></div>
                                 </div>
                                 <div class="rside r"><span class={r.sCls}>{r.status}</span><span class="chev">›</span></div>
                             </div>

@@ -13,7 +13,12 @@ private class HqControllerTest {
             Value__c = '{"instagram":{"settled":{"peak_hours_ist":["21"]}},"state":{"snapshots":{}}}');
         insert new Agent_Playbook__c(Name = 'open_prs', Key__c = 'open_prs',
             Value__c = '{"open":[{"number":2,"title":"Copilot fix: replies","url":"https://github.com/o/r/pull/2","salesforce":true}]}');
+        Anime_Content__c reel = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'HQ-1'];
+        insert new Video_Job__c(Content__c = reel.Id, Job_Type__c = 'Generate', Status__c = 'Failed', Error_Message__c = 'render crashed');
         Map<String, Object> d = HqController.dashboard(1);
+        List<Map<String, Object>> fails = (List<Map<String, Object>>) d.get('failures');
+        Assert.areEqual(1, fails.size());
+        Assert.areEqual('HQ-1', fails[0].get('reel'));
         String hours = JSON.serialize(d.get('audienceHours'));
         Assert.isTrue(hours.contains('"21"') && !hours.contains('snapshots'), hours);
         Assert.isFalse(JSON.serialize(Playbook.data()).contains('snapshots'));

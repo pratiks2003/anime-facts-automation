@@ -2,8 +2,8 @@ import unittest
 from unittest import mock
 
 from pipeline.comments import record_posted
-from pipeline.writer import hide_quiz_answer, quiz_answer_names, quiz_clue_leaks
-from video.pronounce import candidate_names, is_ordinary_english
+from pipeline.writer import hide_quiz_answer, published_quiz_title, quiz_answer_names, quiz_clue_leaks
+from video.pronounce import candidate_names, is_ordinary_english, pronunciation_qa
 from video.tts import apply_pronunciations
 
 
@@ -32,12 +32,23 @@ class PronunciationFilterTest(unittest.TestCase):
 
     def test_the_shipped_list_no_longer_breaks_one_piece_or_tite_kubo(self):
         from video.tts import load_pronunciations
-
         respell = load_pronunciations()
         self.assertEqual(apply_pronunciations("One Piece is huge.", respell), "One Piece is huge.")
         spoken = apply_pronunciations("Tite Kubo designed Rukia Kuchiki.", respell)
         self.assertNotIn("Teet", spoken)
         self.assertIn("Koo-chee-kee", spoken)  # the real name is still respelled
+
+    def test_official_dub_name_qa_accepts_verified_names(self):
+        script = {"scenes": [{"narration": "Rukia Kuchiki is the answer. Koo-chee-kee is wrong here."}]}
+        respell = {"Rukia": "Roo-kee-ah", "Kuchiki": "Koo-chee-kee"}
+        self.assertEqual(pronunciation_qa(script, respell), [])
+
+    def test_official_dub_name_qa_holds_missing_and_invalid_names(self):
+        script = {"scenes": [{"narration": "Sosuke and Aizen revealed the answer."}]}
+        respell = {"Aizen": "Aizen"}
+        issues = pronunciation_qa(script, respell)
+        self.assertTrue(any("missing" in issue and "Sosuke" in issue for issue in issues), issues)
+        self.assertTrue(any("invalid" in issue for issue in issues), issues)
 
 
 def quiz(**over):
@@ -66,6 +77,19 @@ class QuizAnswerTest(unittest.TestCase):
         self.assertEqual(len(hidden), 2)
         self.assertEqual(script["title"], "Guess The Character")
         self.assertEqual(script["scenes"][0]["headline"], "GUESS THE CHARACTER")
+
+    def test_published_title_returns_the_safe_title(self):
+        script = quiz()
+        self.assertEqual(published_quiz_title(script), "Guess The Character")
+        self.assertEqual(script["title"], "Guess The Kuchiki")
+
+    def test_published_hook_text_is_also_scrubbed(self):
+        script = quiz()
+        script["direction"] = {"hooks": {"text": "GUESS THE KUCHIKI"}}
+        script["scenes"][0]["fx"] = [{"fx": "impact_text", "text": "GUESS THE KUCHIKI"}]
+        hide_quiz_answer(script)
+        self.assertEqual(script["direction"]["hooks"]["text"], "GUESS THE CHARACTER")
+        self.assertEqual(script["scenes"][0]["fx"][0]["text"], "GUESS THE CHARACTER")
 
     def test_the_answer_scene_keeps_the_name(self):
         script = quiz()

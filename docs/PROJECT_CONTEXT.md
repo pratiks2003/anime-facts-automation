@@ -499,6 +499,36 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   ours), and the fallbacks for when no agent answered. Three more notes went to the library:
   Senpai_Craft/art-direction, /drawn-or-fetched, and Senpai_Platforms/image-budget was rewritten to say the model is theirs.
 
+- **End-to-end scan, 8 Dec evening** (owner: "do a system check from end to end, don't use any memory, flag the
+  stuffs"). Live org, GitHub, Apex, Python and the last run's logs, all read fresh. Clean: no Apex drift between
+  repo and org, no secrets or personal data in the public repo, no failing workflows, all three platforms
+  publishing (Instagram, Facebook Reels, YouTube Shorts all confirmed in the run log), posting 3-5/day against the
+  6 cap, `pipeline.health` running daily inside metrics.yml and reporting healthy. Four real defects, all fixed:
+  (a) **The Showrunner's brief had no teeth.** It reached the Script Writer as a lesson and stopped there, so the
+  Creative Director - the agent that approves or rewrites - scored every script without knowing what it had been
+  asked for. A Reel briefed on "why Yami chose Asta for the Black Bulls" shipped about grimoires and devils; the
+  post-render check scored it 2/10 for three rounds and nothing downstream could act, because `direction_score` is
+  measured, logged, stored and shown on the dashboard but gates nothing. Adherence had quietly collapsed: 2, 4 and
+  3 on three of the last four Reels, against 7-9 before. The Director now receives `brief` and scores a `brief`
+  criterion, so its own existing rule (any criterion under 7 means rewrite) catches drift in seconds rather than
+  after a 15-minute render. No new threshold of ours: the judgment and the bar are the Director's.
+  (b) **The repair loop undid the originality fix as it ran.** Every "show this instead" note was inserted as
+  `{"source": "wiki"}`, so each QA round traded a drawn frame for a fetched one - and QA ran three rounds on
+  nearly every recent Reel. The editor's note is already a shot description, so it is drawn now; fetching is the
+  fallback.
+  (c) **Half the pictures went in unchecked.** `VisionChecker` parsed the model's answer once and returned "ok" on
+  failure. Three of six shots in the last Reel fell through on `JSONDecodeError`, and `max_tokens: 120` was
+  truncating the JSON that then failed to parse. Now three tries, 300 tokens, and a parser that tolerates the
+  prose and trailing commas an 11B vision model wraps around its verdict.
+  (d) **Owner alerts outlived their problem.** The Midday slot raised two "needs the owner" items, recovered half
+  an hour later and published at 7.9, and both were still in the queue a day on - nothing ever took them down. A
+  recovered slot clears them now; the notes stay, only the demand for attention goes.
+  Left as flags, not changed: the Carousel slot is "off" (the Strategist's call, and carousels were scoring 0),
+  and `SCRIPT_BAR = 8.0` / carousel `QA_BAR = 7` / `up_to_mark >= 7` are still numbers we picked rather than they
+  did - none overrules an agent, they only decide when to ask again. The 8 Dec baseline (Instagram 124-136 views,
+  reach at the 128-follower line, **0 shares on every Reel**; quality median 7.6; direction 6.8) is written into
+  Senpai_Learnings/baseline-8dec so the team can judge the change rather than take our word for it.
+
 - **A sweep for rules we wrote** (owner, 8 Dec: "check the whole code base and system, I want everything to be handled
   by agents, not something we wrote. No more mistakes now"). Yesterday's fix removed one hardcoded rule; this is the
   search for the rest of them. The test applied to every candidate: a FALLBACK (what runs when no agent decided) stays,

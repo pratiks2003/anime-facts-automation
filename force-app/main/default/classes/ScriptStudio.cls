@@ -318,6 +318,12 @@ public with sharing class ScriptStudio {
             'length_seconds' => request.get('length_seconds'),
             'script' => script
         };
+        // The Showrunner's brief went to the Writer and stopped there, so the Director approved scripts that had
+        // drifted off it: on 8 Dec a Reel briefed on "why Yami chose Asta" shipped about grimoires and devils, and
+        // the post-render check scored it 2/10 with nothing left that could act. The Director sees the brief now.
+        if (request.get('brief') != null && String.isNotBlank(String.valueOf(request.get('brief')))) {
+            req.put('brief', request.get('brief'));
+        }
         if (issues != null && !issues.isEmpty()) {
             req.put('issues', issues);
         }

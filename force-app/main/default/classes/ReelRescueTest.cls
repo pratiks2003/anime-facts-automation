@@ -128,4 +128,38 @@ private class ReelRescueTest {
         Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Rescue error'],
             'it says so and leaves the hourly net to try again');
     }
+
+    /**
+     * An alert that outlives its problem teaches the owner to ignore alerts. On 8 Dec the Midday slot raised two
+     * "needs the owner" items, recovered half an hour later and published at 7.9 - and both were still waiting in
+     * the queue the next day, because nothing ever took them down. Recovering the slot now clears them.
+     */
+    @IsTest
+    static void rescuingASlotStopsAskingTheOwnerAboutIt() {
+        Anime_Content__c c = new Anime_Content__c(Name = 'T', External_Id__c = 'R-STALE-1', Format__c = 'Fact',
+            Slot__c = 'Midday', Status__c = 'Failed', Approval_Status__c = 'Rejected', Hold_Reason__c = 'Skipped: out of remakes',
+            Error_Message__c = 'fact checker flagged it', Scheduled_For__c = Datetime.now().addMinutes(-10));
+        insert c;
+        insert new List<Agent_Activity__c>{
+            new Agent_Activity__c(Agent__c = 'Ops', Action__c = 'Craft problem', Reel__c = 'R-STALE-1',
+                Details__c = 'No remakes left.', Needs_Owner__c = true, Resolved__c = false, Severity__c = 'warning'),
+            new Agent_Activity__c(Agent__c = 'Editor', Action__c = 'Craft problem', Reel__c = 'R-STALE-1',
+                Details__c = 'Developer fix requested.', Needs_Owner__c = true, Resolved__c = false, Severity__c = 'warning'),
+            new Agent_Activity__c(Agent__c = 'Ops', Action__c = 'Craft problem', Reel__c = 'R-OTHER-9',
+                Details__c = 'A different slot, still broken.', Needs_Owner__c = true, Resolved__c = false, Severity__c = 'warning')
+        };
+
+        Test.startTest();
+        ReelRescue.rescueNow(new Set<Id>{ c.Id }, Datetime.now());
+        Test.stopTest();
+
+        Assert.areEqual(0, [SELECT COUNT() FROM Agent_Activity__c
+                            WHERE Reel__c = 'R-STALE-1' AND Needs_Owner__c = true AND Resolved__c = false],
+            'the slot recovered, so it should no longer be waiting on the owner');
+        Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c
+                            WHERE Reel__c = 'R-OTHER-9' AND Needs_Owner__c = true AND Resolved__c = false],
+            'another slot\'s open item must be left alone');
+        Assert.areEqual(2, [SELECT COUNT() FROM Agent_Activity__c WHERE Reel__c = 'R-STALE-1' AND Resolved__c = true],
+            'the notes themselves stay: they are still what happened');
+    }
 }

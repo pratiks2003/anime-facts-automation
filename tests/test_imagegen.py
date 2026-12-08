@@ -239,3 +239,37 @@ class NeuronLedgerTests(unittest.TestCase):
         value = json.loads(sf.writes[0][2]["Value__c"])
         self.assertEqual(value["neurons_left"], 5000)
         self.assertEqual(value["portraits_left"]["flux-1-schnell"], 5000 // 58)
+
+
+class VisionCheckDoesNotFailOpenTests(unittest.TestCase):
+    """An 11B vision model wraps its JSON in prose often enough that one parse is not a check. On 8 Dec three of
+    six shots in a Reel fell through to "basic checks only (vision unavailable: JSONDecodeError)" - half the
+    pictures went in unseen, and the final QA then found the wrong character on screen. Ask again instead."""
+
+    def test_prose_around_the_json_is_tolerated(self):
+        from video.official_art import _verdict
+
+        self.assertEqual(_verdict('Sure! Here it is: {"anime_art": true, "safe": true}'),
+                         {"anime_art": True, "safe": True})
+
+    def test_a_trailing_comma_does_not_wave_a_picture_through(self):
+        from video.official_art import _verdict
+
+        self.assertEqual(_verdict('{"anime_art": true, "safe": false,}'), {"anime_art": True, "safe": False})
+
+    def test_single_quotes_are_tolerated(self):
+        from video.official_art import _verdict
+
+        self.assertEqual(_verdict("{'anime_art': false}"), {"anime_art": False})
+
+    def test_no_json_at_all_is_still_no_verdict(self):
+        from video.official_art import _verdict
+
+        self.assertEqual(_verdict("I cannot help with that."), {})
+        self.assertEqual(_verdict(""), {})
+
+    def test_the_token_budget_fits_a_whole_verdict(self):
+        from video.official_art import MAX_TOKENS, VISION_TRIES
+
+        self.assertGreaterEqual(MAX_TOKENS, 200, "120 truncated the JSON, which guaranteed the parse failure")
+        self.assertGreaterEqual(VISION_TRIES, 2, "one failed parse must not wave a picture through")

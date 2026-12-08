@@ -233,6 +233,32 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
         scene_assets.append(asset)
 
     ai_pool = draw_extra_art(script, cache, generator, ai_budget, quota_hit, look, model)
+
+    def redraw(scene_index: int, description: str) -> bool:
+        """The editor asked for a different shot. Draw that, instead of hunting for someone else's picture of it.
+
+        Its "show this instead" note is already a shot description ("Asta inside his grimoire talking to Liebe"),
+        so it makes a better prompt than a search term. Before this, every repair round swapped a frame we drew
+        for one we fetched, which quietly undid the reason we started drawing. Fetching is now the fallback.
+        """
+        if generator is None or quota_hit or ai_budget <= 0 or not description:
+            return False
+        try:
+            path, used = generator.generate(build_prompt(description, script["anime"], look), cache,
+                                            seed=7000 + scene_index, prefer=model, character=True)
+        except (QuotaExceeded, BudgetExhausted) as exc:
+            log(f"redraw: {exc}; fetching instead")
+            return False
+        except ImageGenError as exc:
+            log(f"redraw: could not draw it ({exc}); fetching instead")
+            return False
+        while len(ai_pool) <= scene_index:
+            ai_pool.append([])
+        ai_pool[scene_index].insert(0, str(path))
+        log(f"redrew scene {scene_index + 1} as asked: {used.rsplit('/', 1)[-1]} - {description[:60]}")
+        return True
+
+    gather_media.redraw = redraw
     gather_media.neurons_spent = generator.spent if generator else 0  # for the day's ledger (pipeline.neuron_ledger)
 
     local = pick_music(script)
@@ -326,7 +352,8 @@ def picture_hashes(renderer) -> List[str]:
     return out
 
 
-def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, beats, repick, rounds: int = 2) -> dict:
+def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, beats, repick, rounds: int = 2,
+                  redraw=None) -> dict:
     """Visual QA agent: watch -> ban wrong shots -> re-pick -> watch again. Returns the report (+ final renderer)."""
     from .visual_qa import CloudflareVision, review
 
@@ -384,8 +411,10 @@ def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, bea
         for i, better in weak + [(i, better) for i, _, better in cheap]:
             shot = renderer.shots[i]
             if better:
-                plan = script["scenes"][scene_of(shot)].setdefault("shots", [])
-                plan.insert(0, {"subject": better, "scene": better, "source": "wiki"})
+                scene_index = scene_of(shot)
+                if not (redraw and redraw(scene_index, better)):  # drawing it is the first move, fetching the fallback
+                    plan = script["scenes"][scene_index].setdefault("shots", [])
+                    plan.insert(0, {"subject": better, "scene": better, "source": "wiki"})
             if shot.source:
                 result["bad_sources"].append(shot.source)
         for i, kind, _ in cheap:
@@ -587,7 +616,7 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         log(f"beat sync: {len(beats)} beats" if beats else "beat sync: off (no steady pulse)")
         renderer = CinematicRenderer(script, narration, style, shots, handle=channel.get("handle", ""), beats=beats)
         visual_qa = run_visual_qa(script, narration, style, renderer, gemini, channel, beats,
-                                  lambda banned: pick(banned))
+                                  lambda banned: pick(banned), redraw=getattr(gather_media, "redraw", None))
         renderer = visual_qa.pop("renderer", renderer)
     else:
         renderer = FrameRenderer(script, narration, handle=channel.get("handle", ""), sources_note=on_screen_sources,

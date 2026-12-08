@@ -5,6 +5,9 @@
 public with sharing class PromptRunner {
     @TestVisible
     private static Map<String, List<String>> mock;
+    /** Test only: every request JSON sent, keyed by template, so a test can assert what an agent was actually told. */
+    @TestVisible
+    private static Map<String, List<String>> sent = new Map<String, List<String>>();
     public static Integer calls = 0;
 
     public class PromptException extends Exception {
@@ -33,6 +36,10 @@ public with sharing class PromptRunner {
     private static String generate(String templateName, String requestJson) {
         calls++;
         if (Test.isRunningTest()) {
+            if (!sent.containsKey(templateName)) {
+                sent.put(templateName, new List<String>());
+            }
+            sent.get(templateName).add(requestJson);
             if (mock == null || !mock.containsKey(templateName) || mock.get(templateName).isEmpty()) {
                 throw new PromptException('No mock reply for ' + templateName);
             }

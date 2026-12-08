@@ -50,6 +50,7 @@ public with sharing class ShowrunnerStartSlotOver {
         ShowrunnerSupport.log('Editor-in-Chief', ReelRescue.ACTION, q.reelId,
             'Started the ' + c.Slot__c + ' slot over: ' + q.reason.abbreviate(900)
             + (String.isBlank(c.Topic__c) ? '' : ' (dropping "' + c.Topic__c.abbreviate(120) + '")'), false, 'info');
+        ReelRescue.closeOwnerItems(new Set<String>{ q.reelId });  // the slot is open again: stop asking the owner about it
         ShowrunnerEvents.planSlots(new List<Id>{ c.Id });
 
         r.outcome = 'The ' + c.Slot__c + ' slot is open again as ' + q.reelId + ' (nothing kept: no directive, no topic, '

@@ -23,6 +23,8 @@ ANILIST = "https://graphql.anilist.co"
 KITSU = "https://kitsu.io/api/edge/anime"
 UA = "anime-facts-automation/0.1"
 VISION_MODEL = "@cf/meta/llama-3.2-11b-vision-instruct"
+VISION_TRIES = 3   # one parse failure used to wave a picture through unchecked
+MAX_TOKENS = 300   # 120 truncated the JSON mid-verdict, which guaranteed the parse failure
 
 MEDIA_ART = """query ($search: String) { Media(search: $search, type: ANIME, isAdult: false) {
   id title { english romaji } coverImage { extraLarge color } bannerImage } }"""
@@ -164,6 +166,22 @@ def basic_checks(path: Path, kind: str) -> Optional[str]:
     return None
 
 
+def _verdict(text: str) -> dict:
+    """The JSON out of a vision model's answer, tolerating the prose and trailing commas it wraps around it."""
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end == -1:
+        return {}
+    blob = text[start:end + 1]
+    for candidate in (blob, re.sub(r",\s*([}\]])", r"\1", blob), re.sub(r"'", '"', blob)):
+        try:
+            out = json.loads(candidate)
+        except ValueError:
+            continue
+        if isinstance(out, dict) and out:
+            return out
+    return {}
+
+
 class VisionChecker:
     """Relevance + safety check with a Cloudflare vision model (free allocation)."""
 
@@ -203,14 +221,19 @@ class VisionChecker:
                     '{"anime_art": true/false (is it anime/manga artwork), "matches": true/false (plausibly official art for that subject), '
                     '"safe": true/false (no nudity, no sexualised poses, no gore), "mostly_text": true/false}')
         image_url = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
-        data = self._run({"messages": [{"role": "user", "content": [
-            {"type": "text", "text": question}, {"type": "image_url", "image_url": {"url": image_url}}]}],
-            "max_tokens": 120})
-        text = str((data.get("result") or {}).get("response") or "")
-        start, end = text.find("{"), text.rfind("}")
-        verdict = json.loads(text[start:end + 1]) if start != -1 and end != -1 else {}
+        # An 11B vision model returns prose around its JSON often enough that one parse is not a check at all:
+        # on 8 Dec three of six shots in a Reel fell through to "basic checks only" on JSONDecodeError, so half
+        # the pictures went in unseen. Ask again rather than wave them through; MAX_TOKENS fits the whole verdict.
+        verdict: dict = {}
+        for attempt in range(VISION_TRIES):
+            data = self._run({"messages": [{"role": "user", "content": [
+                {"type": "text", "text": question}, {"type": "image_url", "image_url": {"url": image_url}}]}],
+                "max_tokens": MAX_TOKENS, "temperature": 0 if attempt == 0 else 0.3})
+            verdict = _verdict(str((data.get("result") or {}).get("response") or ""))
+            if verdict:
+                break
         if not verdict:
-            raise RuntimeError("vision model gave no verdict")
+            raise RuntimeError(f"vision model gave no usable verdict in {VISION_TRIES} tries")
         if not verdict.get("safe", False):
             return False, "vision: not safe"
         if not verdict.get("anime_art", False):

@@ -107,6 +107,7 @@ public with sharing class ReelRescue {
         }
         if (!reset.isEmpty()) {
             update reset;
+            closeOwnerItems(reelIds);
             if (!Test.isRunningTest()) {
                 // Back to the Planner, not straight to the renderer: a rescued slot is a slot like any other, and the
                 // team decides what it becomes. planSlots renders the default plan anyway if no agent answers, so the
@@ -115,5 +116,26 @@ public with sharing class ReelRescue {
             }
         }
         return rescued;
+    }
+
+    /**
+     * Clears the "I need the owner" flag on items about a slot that has since recovered.
+     *
+     * Nothing used to take them down: on 8 Dec the Midday slot raised two ("no remakes left", "developer fix
+     * requested"), recovered half an hour later and published at 7.9 - and both were still sitting in the owner's
+     * queue the next day. An alert that outlives its problem teaches the owner to ignore alerts, which is the one
+     * thing a hands-off channel cannot afford. The note itself stays: it is still what happened, and the team
+     * learns from it. Only the demand for attention goes.
+     */
+    public static void closeOwnerItems(Set<String> reelIds) {
+        List<Agent_Activity__c> stale = [SELECT Id FROM Agent_Activity__c
+                                         WHERE Reel__c IN :reelIds AND Needs_Owner__c = true AND Resolved__c = false
+                                         LIMIT 200];
+        for (Agent_Activity__c a : stale) {
+            a.Resolved__c = true;
+        }
+        if (!stale.isEmpty()) {
+            update stale;
+        }
     }
 }

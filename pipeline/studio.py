@@ -93,12 +93,12 @@ def strategy(sf, content_id: str, scheduled_format: str, slot: str = "", anime_h
 
 def agent_script(sf, content_id: str, format_name: str, anime: str, facts: List[dict], context: str = "",
                  topic: str = "", lessons: Optional[List[str]] = None, angle: str = "",
-                 length_seconds: Optional[int] = None, style: Optional[dict] = None) -> dict:
+                 length_seconds: Optional[int] = None, style: Optional[dict] = None, brief: str = "") -> dict:
     """Return {"script", "quality", "production", "fact_check", "calls"} with a code-validated script."""
     payload = {
         "content_id": content_id, "format": format_name, "guide": FORMAT_GUIDE[format_name], "anime": anime,
         "context": context, "topic": topic, "lessons": lessons or [], "angle": angle,
-        "length_seconds": length_seconds, "style": style or {},
+        "length_seconds": length_seconds, "style": style or {}, "brief": brief,
         "facts": [{k: f.get(k) for k in ("id", "anime", "title", "content", "characters", "spoiler_level")} for f in facts],
     }
     result = sf.apex_post("insta/studio/script", payload)

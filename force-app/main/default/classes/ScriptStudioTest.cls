@@ -166,4 +166,59 @@ private class ScriptStudioTest {
         StudioReviseResource.run();
         Assert.areEqual(400, RestContext.response.statusCode);
     }
+
+    /**
+     * The Showrunner's brief used to reach the Script Writer and stop there, so the Creative Director - the one
+     * who approves or rewrites - judged every script without knowing what it had been asked for. On 8 Dec a Reel
+     * briefed on "why Yami chose Asta for the Black Bulls" shipped about grimoires and devils; the post-render
+     * check scored it 2/10 and nothing downstream could act on that. The Director sees the brief now.
+     */
+    @IsTest
+    static void theDirectorIsToldTheShowrunnersBrief() {
+        insert new Anime_Content__c(Name = 'T', External_Id__c = 'R-TEST-1', Format__c = 'Fact', Status__c = 'Generating');
+        PromptRunner.mock = new Map<String, List<String>>{
+            ScriptStudio.WRITER => new List<String>{ SCRIPT_V1 },
+            ScriptStudio.DIRECTOR => new List<String>{
+                '{"overall":9.0,"verdict":"approve","scores":{"hook":9,"brief":9},"notes":[],' + BRIEF + ',"revised_script":null}'
+            },
+            ScriptStudio.FACT_CHECKER => new List<String>{ '{"pass":true,"issues":[]}' },
+            ScriptStudio.CAPTION => new List<String>{ '{"caption":"c","hashtags":["#a"]}' },
+            ScriptStudio.VISUAL => new List<String>{ '{"scenes":[]}' }
+        };
+        Map<String, Object> req = request();
+        req.put('brief', 'Why Yami chose Asta for the Black Bulls at the Magic Knights entrance exam.');
+
+        Test.startTest();
+        ScriptStudio.run(req);
+        Test.stopTest();
+
+        List<String> toDirector = PromptRunner.sent.get(ScriptStudio.DIRECTOR);
+        Assert.isNotNull(toDirector, 'the Director was never asked');
+        Assert.isTrue(toDirector[0].contains('Yami chose Asta'),
+            'the Director must see the brief it is judging the script against: ' + toDirector[0]);
+    }
+
+    /** No brief (an ordinary slot nobody directed): nothing extra is sent, and the Director still works. */
+    @IsTest
+    static void noBriefSendsNoBrief() {
+        insert new Anime_Content__c(Name = 'T', External_Id__c = 'R-TEST-1', Format__c = 'Fact', Status__c = 'Generating');
+        PromptRunner.mock = new Map<String, List<String>>{
+            ScriptStudio.WRITER => new List<String>{ SCRIPT_V1 },
+            ScriptStudio.DIRECTOR => new List<String>{
+                '{"overall":9.0,"verdict":"approve","scores":{"hook":9},"notes":[],' + BRIEF + ',"revised_script":null}'
+            },
+            ScriptStudio.FACT_CHECKER => new List<String>{ '{"pass":true,"issues":[]}' },
+            ScriptStudio.CAPTION => new List<String>{ '{"caption":"c","hashtags":["#a"]}' },
+            ScriptStudio.VISUAL => new List<String>{ '{"scenes":[]}' }
+        };
+        Map<String, Object> req = request();
+        req.put('brief', '   ');
+
+        Test.startTest();
+        ScriptStudio.run(req);
+        Test.stopTest();
+
+        Assert.isFalse(PromptRunner.sent.get(ScriptStudio.DIRECTOR)[0].contains('"brief"'),
+            'a blank brief must not be sent as if it were direction');
+    }
 }

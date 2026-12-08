@@ -231,3 +231,59 @@ class VisualQAJudgesDrawnFramesFairlyTests(unittest.TestCase):
         from video.visual_qa import PROMPT
 
         self.assertNotIn("fan-wiki-style search phrase", PROMPT)
+
+
+class RepairDrawsRatherThanFetchesTests(unittest.TestCase):
+    """Every repair round used to swap a frame we drew for one we fetched: the editor's "show this instead" note
+    was inserted as {"source": "wiki"}. On 8 Dec the QA ran three rounds on every Reel, so the originality fix
+    was undoing itself in the same render that applied it. The editor's note is already a shot description, so
+    it makes a better prompt than a search term. Fetching stays as the fallback."""
+
+    WANTED = "Asta inside his grimoire talking to Liebe"
+
+    def _qa(self, redraw):
+        """One QA round that asks for a better shot on scene 1, then passes. Returns the script it left behind."""
+        from video import render as R
+        from video import visual_qa
+
+        out = script()
+        rounds = {"n": 0}
+        clean = {"bad": [], "weak": [], "cheap": [], "issues": [], "bad_sources": [], "edit_score": 9,
+                 "up_to_mark": True, "edit_notes": [], "summary": "ok", "on_screen": {}}
+
+        def review(*a, **k):
+            rounds["n"] += 1
+            if rounds["n"] > 1:
+                return clean
+            return {**clean, "weak": [(0, self.WANTED)], "edit_score": 5, "up_to_mark": False}
+
+        shot = type("Shot", (), {"start": 0.0, "source": None})()
+        renderer = type("R", (), {"shots": [shot]})()
+        narration = type("N", (), {"scenes": [type("S", (), {"start": 0.0, "end": 99.0})()]})()
+        old = visual_qa.review
+        visual_qa.review = review
+        try:
+            R.run_visual_qa(out, narration, {}, renderer, type("G", (), {"calls": 0})(), {}, [], lambda banned: [[]],
+                            rounds=1, redraw=redraw)
+        finally:
+            visual_qa.review = old
+        return out
+
+    @staticmethod
+    def _fetches(out):
+        return [sh for sh in (out["scenes"][0].get("shots") or []) if sh.get("source") == "wiki"]
+
+    def test_the_editors_note_is_drawn_when_we_can_draw(self):
+        asked = []
+        out = self._qa(lambda i, text: asked.append((i, text)) or True)
+        self.assertEqual(asked, [(0, self.WANTED)])
+        self.assertEqual(self._fetches(out), [], "drawing it must not also queue a fetch for it")
+
+    def test_fetching_is_still_the_fallback_when_drawing_is_not_possible(self):
+        out = self._qa(lambda i, text: False)
+        fetched = self._fetches(out)
+        self.assertTrue(fetched, "with no drawing available we must still go and fetch something")
+        self.assertEqual(fetched[0]["subject"], self.WANTED)
+
+    def test_no_redraw_at_all_behaves_as_before(self):
+        self.assertTrue(self._fetches(self._qa(None)))

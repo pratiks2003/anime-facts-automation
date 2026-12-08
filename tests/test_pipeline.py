@@ -560,3 +560,21 @@ class RenderReportTests(unittest.TestCase):
         self.assertEqual(r["pictures_rejected"], 2)
         import json
         json.dumps(r)  # must be storable
+
+
+class WordRangeTests(unittest.TestCase):
+    def test_follows_the_agents_length(self):
+        from video.script import word_range
+        self.assertEqual(word_range(None), (80, 300))
+        low, high = word_range(25)  # ~83 words
+        self.assertTrue(low <= 60 and high >= 100 and low >= 40)
+        self.assertEqual(word_range(10)[0], 40)  # sanity floor for broken output
+        self.assertEqual(word_range(200)[1], 300)
+
+    def test_short_reel_passes_when_agents_chose_short(self):
+        from video.script import validate_script
+        scenes = [{"role": "hook", "headline": "Quick quiz", "narration": " ".join(["word"] * 18), "image_prompt": "x"}] * 4
+        script = {"id": "R-1", "anime": "A", "mode": "fact", "title": "t", "scenes": scenes, "caption": "c", "hashtags": ["#a"]}
+        self.assertTrue(any("narration has 72 words" in e for e in validate_script(script)))  # default 80-300
+        script["length_seconds"] = 25
+        self.assertFalse(any("narration has" in e for e in validate_script(script)))

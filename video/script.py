@@ -24,7 +24,22 @@ from typing import List
 MODES = ("fact", "theory", "what_if", "ranking")
 ROLES = ("hook", "fact", "twist", "theory", "what_if", "rank", "outro")
 HEADLINE_MAX = 48
-MIN_WORDS, MAX_WORDS = 80, 300  # ~25-90 s (60 words let a 17 s Reel through) at the cinematic voice speed (x1.3 ~ 3.2 words/s)
+MIN_WORDS, MAX_WORDS = 80, 300  # default range when no length was chosen (~25-90 s at ~3.3 spoken words/s)
+WORDS_PER_SECOND = 3.3
+SANITY_MIN, SANITY_MAX = 40, 300  # only catches broken output; the agents own the length
+
+
+def word_range(length_seconds) -> tuple:
+    """Words the narration may have. When the agents chose a length, the script must match it (70-140% of
+    ~3.3 words per second); otherwise the default range applies."""
+    try:
+        seconds = float(length_seconds)
+    except (TypeError, ValueError):
+        return MIN_WORDS, MAX_WORDS
+    if seconds <= 0:
+        return MIN_WORDS, MAX_WORDS
+    target = seconds * WORDS_PER_SECOND
+    return max(SANITY_MIN, int(target * 0.7)), min(SANITY_MAX, int(target * 1.4 + 0.999))
 
 
 class ScriptError(ValueError):
@@ -78,8 +93,10 @@ def validate_script(script: dict) -> List[str]:
         if scene.get("role") == "theory" and script["mode"] != "theory":
             errors.append(f"{where}: theory scenes are only allowed in mode 'theory'")
 
-    if not MIN_WORDS <= words <= MAX_WORDS:
-        errors.append(f"narration has {words} words; keep it between {MIN_WORDS} and {MAX_WORDS}")
+    low, high = word_range(script.get("length_seconds"))
+    if not low <= words <= high:
+        asked = f" for the chosen {script['length_seconds']} s" if script.get("length_seconds") else ""
+        errors.append(f"narration has {words} words; keep it between {low} and {high}{asked}")
     hashtags = script["hashtags"]
     if not isinstance(hashtags, list) or not all(isinstance(h, str) and h.startswith("#") for h in hashtags):
         errors.append("hashtags must be a list of strings starting with '#'")

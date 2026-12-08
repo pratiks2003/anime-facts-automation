@@ -835,7 +835,8 @@ def generate(args, sf) -> int:
             from pipeline.studio import agent_script
 
             result = agent_script(sf, cid, args.format, plan.anime, plan.facts, plan.context, topic, lessons,
-                                  angle=angle, length_seconds=decision.get("length_seconds"), style=style)
+                                  angle=angle, length_seconds=decision.get("length_seconds") or style.get("target_seconds"),
+                                  style=style)  # the Planner's length lives in style.target_seconds
             script, source, quality = result["script"], "Agentforce", result
             log(f"agents: score {result['quality'].get('overall')} in {result.get('calls')} calls; facts pass={result['fact_check'].get('pass')}")
             better = script_gate(sf, cid, args.format, plan, script, result)

@@ -109,6 +109,8 @@ def agent_script(sf, content_id: str, format_name: str, anime: str, facts: List[
         if isinstance(raw, dict) and "scenes" not in raw and isinstance(raw.get("script"), dict):
             raw = {**{k: v for k, v in raw.items() if k != "script"}, **raw["script"]}
     script = normalise(raw, content_id, anime, format_name)
+    if length_seconds:
+        script["length_seconds"] = length_seconds  # the agents' chosen length: the word check follows it
     production = result.get("production") or {}
     if production.get("voice"):
         script["voice"] = production["voice"]
@@ -149,8 +151,8 @@ def agent_script(sf, content_id: str, format_name: str, anime: str, facts: List[
 
 def _revise_length(sf, content_id: str, format_name: str, anime: str, facts: List[dict], script: dict, error: str):
     """Ask the studio to fix only the narration length. Returns (script, result) or None."""
-    issue = (f"{error} (a hard code rule). Rewrite the narration to land inside that range - keep the facts, hook, "
-             "order and payoff; expand by adding the 'why it matters' beat to the thinnest scenes, never by padding.")
+    issue = (f"{error}. Rewrite the narration to land inside that range - keep the facts, hook, order and payoff; "
+             "when too short, add the 'why it matters' beat to the thinnest scenes, never padding; when too long, cut.")
     try:
         result = sf.apex_post("insta/studio/revise", {"content_id": content_id, "format": format_name, "anime": anime,
                                                       "facts": facts, "script": script, "issues": [issue]})
@@ -158,4 +160,7 @@ def _revise_length(sf, content_id: str, format_name: str, anime: str, facts: Lis
         return None
     if not isinstance(result, dict) or not isinstance(result.get("script"), dict):
         return None
-    return normalise(result["script"], content_id, anime, format_name), result
+    revised = normalise(result["script"], content_id, anime, format_name)
+    if script.get("length_seconds"):
+        revised["length_seconds"] = script["length_seconds"]
+    return revised, result

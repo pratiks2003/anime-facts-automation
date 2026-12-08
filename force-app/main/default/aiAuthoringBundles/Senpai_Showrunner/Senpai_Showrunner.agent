@@ -1034,6 +1034,17 @@ subagent editor:
                 outcome: string
                     description: "What happened"
             target: "apex://ShowrunnerReelDecision"
+        start_slot_over:
+            description: "Give up on this Reel and start its SLOT over: a new Reel for the same slot and time, planned from scratch with its own remake budget. For a Reel that cannot be saved while there is still time to post."
+            inputs:
+                reelId: string
+                    description: "External id of the Reel to give up on"
+                reason: string
+                    description: "Why this Reel cannot be saved, in one line"
+            outputs:
+                outcome: string
+                    description: "Whether the slot was started over, or why not"
+            target: "apex://ShowrunnerStartSlotOver"
         remake_reel:
             description: "Rebuild the Reel with new instructions (at most 2 remakes per Reel - a runaway guard, so posts are not late)."
             inputs:
@@ -1098,38 +1109,32 @@ subagent editor:
               fixed it before on our channel; search_craft for how to fix it well (hooks, pacing, shots); search_the_web when the fix needs something live (what fans say now, how a scene really happened); search_audience for what our
               fans dislike in this show or format.
               
-              STEP 2 - DIAGNOSE the root cause, by hold reason:
-              - Fact checker flagged / a wrong claim: the claim must go. Remake naming the exact claim to drop and what is true instead.
-              - Keep the Planner's show in every remake unless the show itself is the problem (exhausted facts, DROPPED, wrong
-                pictures for the show every time); a weak script or edit is fixed on the SAME show.
-              - Low edit score: wrong / repeated / generic shots, text cards, small framed pictures. Remake with exact shots
-                to replace, more full-screen art, a stronger hook; consider a show with better visuals if pictures were thin.
-              - Low direction score: the edit missed the brief; remake with precise effect / shot notes.
-              - Too short or mostly text cards: the material is thin - remake with a different show or format the
-                fact_inventory supports, not the same thin show again.
-              - "quality checker unavailable" (unchecked): judge from the director score, fact check and issues; if those are fine,
-                approve - an unchecked but sound Reel beats an empty slot.
-              - Posting limit: not a quality problem - do nothing; it posts automatically when the window opens.
-              - Carousel (slot Carousel, id ends in -CR): an image carousel, not a video - ignore video rules (duration, edit
-                effects, style). Slide QA problems (unreadable text, wrong-show picture, weak cover) are fixed by a remake brief
-                naming the slides to change. Cover/topic does not match the slides = the angle had no verified facts: check
-                find_facts and remake with a NEW topic the facts support (never "only use facts about X" when none exist).
+              STEP 2 - DIAGNOSE the root cause. A hold reason says what a checker SAW, not what to do about it - that part
+              is your judgement, from the report and the libraries. What the evidence means:
+              - quality score = the script against its own bar; direction score = how closely the edit followed the brief;
+                QA issues name real shots, durations and pictures; the fact check names the exact claims it could not verify.
+              - a claim that neither search_knowledge nor find_facts supports is unverified. It cannot go out as fact
+                (the owner's rule), whatever else you decide about the Reel.
+              - "quality checker unavailable" means nobody scored it, not that it is bad: the director score, fact check
+                and issues are all you have, and they may be enough.
+              - Posting limit is not a quality problem at all: it posts itself when the window opens.
+              - Carousel (slot Carousel, id ends in -CR) is an image carousel, not a video, so duration, effects and style
+                do not apply; its slides and its cover are what you are judging.
+              Look past the symptom: the same hold can mean a wording slip or an idea the facts will never support, and
+              those are not the same problem.
 
-              STEP 3 - ACT (always one of these, in this turn). Pick the remake MODE by hold reason - cheapest fix first:
-              - wrong / cheap / repeated pictures, wrong character on a shot, visual QA issues -> mode "reshoot" (same script and
-                voice, new pictures; name the scene numbers to fix in the notes; edits can target a scene number, e.g. {"4":["freeze"]}).
-              - too short / too long, weak script -> mode "rewrite" (same plan, new script).
-              - the show / angle has too little material (thin facts, no pictures) -> mode "replan" with a new show or topic.
+              STEP 3 - ACT in THIS turn. Your tools, and what each one actually costs, so the choice is yours:
+              - remake_reel mode "reshoot" - keeps the script and the voice, picks new pictures. No new writing, no new
+                narration. Name the scene numbers in the notes; edits can target a number, e.g. {"4":["freeze"]}.
+              - mode "rewrite" - keeps the plan and the verified facts, writes a new script.
+              - mode "replan" - a different Reel on the same slot: new show, topic or format.
+              - get_reel_report tells you how many remakes are left. The budget is a cost guard on one Reel, nothing more.
+              - start_slot_over - give up on this Reel and open the slot again as a fresh Reel with its own budget, for the
+                Planner to decide. Use it when this Reel cannot be saved and there is still time to post.
+              - decide_reel - approve what is good enough to post.
               The Planner's brief, hooks and share reason are kept automatically; your notes are added on top.
-              - remakes_left 2: a targeted remake_reel in the right mode, fixing the root cause.
-              - remakes_left 1: the SAFEST remake - if the show/material was the problem, switch to the evidence leader show and a
-                proven format; keep effects simple. Do not gamble the last remake on the same thin material.
-                If the SAME problem happened twice (e.g. wrong characters in a one-character Reel), the last remake must change
-                the angle (a broader topic on the same show) - never repeat the idea. Decide it yourself: the video pipeline
-                cannot follow "if X fails, then switch" instructions.
-              - remakes_left 0: decide_reel approve the current version - UNLESS a claim is factually wrong (not merely framed as a
-                theory); then do not approve, notify_owner as an FYI ("slot skipped: wrong claim X"), and the system skips it.
-              - A strong Reel held on a technicality: approve it.
+              An empty slot is a real cost, and so is a bad Reel: weigh them. Letting a slot go can be the right call -
+              make it deliberately, with the reason, and never because you ran out of remakes.
               Say only what you actually did: never write "I approved it" unless decide_reel returned "Approved".
               Your remake brief is a creative brief, not a wish: the exact claim to drop, the exact shots to replace, the new hook,
               the better angle, effects (get_editor_capabilities), and why it will perform. Never end with "next I will..." -
@@ -1158,6 +1163,7 @@ subagent editor:
             get_lessons: @actions.get_lessons
             decide_reel: @actions.decide_reel
             remake_reel: @actions.remake_reel
+            start_slot_over: @actions.start_slot_over
             record_lesson: @actions.record_lesson
             notify_owner: @actions.notify_owner
 
@@ -1193,6 +1199,17 @@ subagent ops:
                     is_displayable: False
                     filter_from_agent: False
                     complex_data_type_name: "@apexClassType/AiCopilot__GenAiCitationInput"
+        start_slot_over:
+            description: "Give up on this Reel and start its SLOT over: a new Reel for the same slot and time, planned from scratch with its own remake budget. For a Reel that cannot be saved while there is still time to post."
+            inputs:
+                reelId: string
+                    description: "External id of the Reel to give up on"
+                reason: string
+                    description: "Why this Reel cannot be saved, in one line"
+            outputs:
+                outcome: string
+                    description: "Whether the slot was started over, or why not"
+            target: "apex://ShowrunnerStartSlotOver"
         remake_reel:
             description: "Rebuild the Reel with new instructions (at most 2 remakes per Reel - a runaway guard, so posts are not late)."
             inputs:
@@ -1321,6 +1338,7 @@ subagent ops:
         actions:
             search_the_web: @actions.search_the_web
             remake_reel: @actions.remake_reel
+            start_slot_over: @actions.start_slot_over
             get_scoreboard: @actions.get_scoreboard
             get_system_health: @actions.get_system_health
             request_improvement: @actions.request_improvement

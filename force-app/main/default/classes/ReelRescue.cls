@@ -1,8 +1,9 @@
 /**
  * Owner rule: a failure never costs a post. How many posts and when is the agents' decision, but when a scheduled Reel
  * fails to build (Failed) or the code had to skip it (fact problem, no remakes left) and the agents did not act within
- * WAIT_MINUTES, the slot gets one fresh Reel: same row, no directive and no topic, so the pipeline picks another
- * interesting topic that the verified facts support. One rescue per slot; if the rescue fails too, the owner is told.
+ * WAIT_MINUTES, the slot gets one fresh Reel: same row, no directive and no topic, handed back to the Planner to decide
+ * what it becomes (and rendered with the default plan if no agent answers). One rescue per slot; if the rescue fails
+ * too, the owner is told. The agents can do this themselves, earlier and with a plan, through start_slot_over.
  * Agent decisions (an agent rejected a Reel, or chose not to plan a slot) are never overridden.
  */
 public with sharing class ReelRescue {
@@ -107,7 +108,10 @@ public with sharing class ReelRescue {
         if (!reset.isEmpty()) {
             update reset;
             if (!Test.isRunningTest()) {
-                System.enqueueJob(new ReelDispatchQueueable(rescued, ReelDispatchQueueable.GENERATE));
+                // Back to the Planner, not straight to the renderer: a rescued slot is a slot like any other, and the
+                // team decides what it becomes. planSlots renders the default plan anyway if no agent answers, so the
+                // guarantee (a failure never costs a post) does not depend on them being awake.
+                ShowrunnerEvents.planSlots(rescued);
             }
         }
         return rescued;

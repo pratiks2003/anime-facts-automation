@@ -57,8 +57,8 @@ public with sharing class ShowrunnerEvents {
                     String what = c.Slot__c == ReelSlotPlanner.CAROUSEL
                         ? ' (an IMAGE CAROUSEL post, not a video: 6-8 swipeable fact slides)' : '';
                     answer = disabled ? 'disabled' : ask('EVENT plan_due: Reel ' + c.External_Id__c + ' is the ' + c.Slot__c + ' slot' + what
-                        + ', posting at ' + c.Scheduled_For__c.format('HH:mm', InstaAgentConfig.TIMEZONE_ID) + ' IST (rotation suggests ' + c.Format__c
-                        + '). It goes to Instagram, Facebook and YouTube Shorts. Decide what this ' + (what == '' ? 'Reel' : 'carousel')
+                        + ', posting at ' + c.Scheduled_For__c.format('HH:mm', InstaAgentConfig.TIMEZONE_ID)
+                        + ' IST. It goes to Instagram, Facebook and YouTube Shorts. Decide what this ' + (what == '' ? 'Reel' : 'carousel')
                         + ' should be for the mission (people who love it, watch it to the end, share it, follow, and come back), '
                         + 'including its YouTube title and description and your prediction, then submit_plan in this turn.');
                 } catch (Exception e) {
@@ -146,8 +146,14 @@ public with sharing class ShowrunnerEvents {
             Boolean factProblem = (c.QA_Issues__c != null && c.QA_Issues__c.containsIgnoreCase('fact checker flagged'))
                 || (c.Render_Report__c != null && c.Render_Report__c.replace(' ', '').contains('"pass":false'));
             if (factProblem) {
+                // This version cannot go out - a claim is wrong and there are no remakes left to fix it. That is a
+                // verdict on the Reel, never on the slot: on 8 Dec this branch left the Midday slot dead on the board
+                // for an hour, until the hourly net happened to tick. The slot starts over in the same breath now.
                 update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected', Hold_Reason__c = 'Skipped: fact problem, no remakes left');
-                ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'No remakes left and the fact checker flagged it: skipped this slot.', true, 'info');
+                Boolean restarted = !ReelRescue.rescueNow(new Set<Id>{ c.Id }, Datetime.now()).isEmpty();
+                ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'No remakes left and the fact checker flagged it: this version cannot be posted. '
+                    + (restarted ? 'The slot has been started over and goes back to the Planner.' : 'The slot could not be started over (already restarted, or a job is still running).'),
+                    !restarted, 'info');
             } else {
                 update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Approved', Hold_Reason__c = null);
                 ShowrunnerSupport.log('Ops', 'Auto-approved', c.External_Id__c, 'No remakes left: posting the best version (owner rule: no empty slots).', false, 'info');

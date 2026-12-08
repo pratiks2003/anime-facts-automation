@@ -288,7 +288,7 @@ public with sharing class ScriptStudio {
                 break;
             }
             Map<String, Object> next = (Map<String, Object>) nested;
-            for (String key : new List<String>{ 'title', 'mood', 'caption', 'hashtags' }) {
+            for (String key : new List<String>{ 'title', 'mood', 'caption', 'hashtags', 'first_comment' }) {
                 if (!next.containsKey(key) && current.containsKey(key)) {
                     next.put(key, current.get(key));
                 }

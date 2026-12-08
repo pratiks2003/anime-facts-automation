@@ -446,6 +446,48 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   "arms":[...]}` or `{"name":"yttitle"}` in the playbook `experiments`; `cover_style_for` then assigns arms from a hash of the
   Reel id (even fill, same Reel always the same arm). The Planner may still set `coverStyle` for one Reel, and with no test
   declared nothing changes. Judge on yt_avg_index - Instagram's signal weight is ~0.17. Agent v45.
+- **A sweep for rules we wrote** (owner, 8 Dec: "check the whole code base and system, I want everything to be handled
+  by agents, not something we wrote. No more mistakes now"). Yesterday's fix removed one hardcoded rule; this is the
+  search for the rest of them. The test applied to every candidate: a FALLBACK (what runs when no agent decided) stays,
+  an OVERRIDE (code changing an answer an agent gave) goes, and a DEAD END (code refusing with no way forward) is a bug.
+  What went, and where it was hiding:
+  1. `Format_Rotation__mdt` - a weekly day x slot format calendar from November ("Monday morning is This Week's Drops",
+     "Saturday morning is Quiz"), 14 custom-metadata records. It survived the 7 Dec autonomy change because it was not
+     code. Deleted from the repo and the org; `ReelSlotPlanner` now writes a placeholder on the empty row and the
+     `plan_due` event no longer whispers "rotation suggests X".
+  2. `Insta_Creative_Strategist` (the prompt template) told the Strategist what each slot was FOR - "Morning: ALWAYS
+     today's hottest topic", "Midday: a deep dive", "Evening: variety and fun" - plus "the mode is decided by code,
+     obey it", a heat >= 8 threshold for breaking news, and "never the same format as either of the last 2 Reels". The
+     bundle was clean; this was invisible from it. Rewritten as evidence, not instructions.
+  3. `CreativeStrategist.chooseMode` rolled dice (TEST_RATE 0.35 / INVENT_RATE 0.15) to decide explore vs exploit, and
+     the class comment said so. Gone: the agent names the mode and code only declines one the style library cannot
+     carry. It now sees `styles_awaiting_trial`, `recent_modes` and the team's own `explore_share` instead.
+  4. `CreativeStrategist.validFormat` silently replaced the agent's format with the rotation's when it matched either
+     of the last 2 Reels, and `hot = slot == 'Morning'` gave one slot name its own behaviour. Both gone.
+  5. `run_reel.generate` did the same thing again on the Python side: `vary_format` over the agent's format, dropping
+     the Strategist's show when it matched the last Reel, and running the hot-topic picker on every Morning slot. All
+     three now run only when nobody decided the Reel - no directive and no Strategist answer.
+  6. `growth.FIRST_COMMENT` - eight canned comments, one per format, that we pinned under our own Reels in our own
+     voice. The Script Writer writes it now, about that Reel.
+  7. `media.FORMAT_MUSIC` decided the music search pool from the format name before anyone read the script, and the
+     Music Supervisor was told to "match music_direction first". The Creative Director's own `music_keywords`,
+     `music_mood` and `music_energy` lead now; the per-format shelf is the backstop for when it said nothing.
+  8. The Editor's instructions were two lookup tables of mine - "diagnose by hold reason" and "pick the mode by hold
+     reason", then a script for remakes_left 2 / 1 / 0. Replaced by what the evidence means and what each tool costs.
+  **The dead end, which is what actually cost a slot.** The last line of that table read: out of remakes and a wrong
+  claim -> do not approve, notify the owner, "and the system skips it". `ShowrunnerRemakeReel` refused with "Approve the
+  best version instead", which is the one thing forbidden when a claim is false; `submit_plan` only accepts a Queued
+  slot. So the Editor was cornered: skip. That is how R-20261208-MD died at 08:30 UTC, and it then sat on the board for
+  an hour until the hourly `ReelRescue` tick happened to catch it. Three changes: the refusal now names the real
+  options; a new action `start_slot_over` lets the team give up on a Reel and reopen its slot with a fresh budget; and
+  `finishOutOfRemakes` restarts the slot in the same transaction instead of leaving it dead. `ReelRescue` also hands a
+  rescued slot back to the Planner now rather than straight to the renderer (it still renders the default plan if no
+  agent answers, so the guarantee does not depend on them being awake). Agent v49.
+  **What deliberately stayed:** the posting ceiling (6 a day, 90 min apart) and the no-bursts rule - the owner's; truth,
+  no piracy, official clips only; the scoreboard's measurement definitions (winner >= 1.25, 12 h minimum age, n >= 6),
+  which are how we count, not what to make, and which the agents can read; cost guards (2 remakes per Reel, the AI
+  budget, data retention); and every headless fallback, because something has to run when no agent answers.
+
 - **The angle is the agents' call, and that is not written in our code** (owner, 8 Dec: "they could choose another topic
   if one script fails", then "I don't want this written hardcoded, the agent should know this and do the stuff").
   The Midday loop was never Agentforce reasoning: `ScriptStudio` is a fixed Apex sequence of prompt-template calls

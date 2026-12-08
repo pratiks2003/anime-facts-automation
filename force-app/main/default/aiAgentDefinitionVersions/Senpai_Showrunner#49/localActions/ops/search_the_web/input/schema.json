@@ -1,0 +1,16 @@
+{
+  "required" : [ "searchQuery" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "searchQuery" : {
+      "title" : "Search Query",
+      "description" : "What to look up, as a precise question, e.g. 'Kagurabachi anime release date' or 'what are fans saying about One Piece this week'",
+      "lightning:type" : "lightning__textType",
+      "einstein:description" : "Free-text string containing what the user wants to search for.",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType",
+  "lightning:textIndexed" : true
+}

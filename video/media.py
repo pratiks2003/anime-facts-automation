@@ -35,6 +35,7 @@ GENERIC_BLOCK = {
     "shonen jump", "shounen", "otaku", "comic con", "comiccon",
 }
 # What each format should sound like (used for search and given to the Music Supervisor).
+# Per-format search queries, used only when the Creative Director gave no music_keywords for this Reel (find_music).
 FORMAT_MUSIC = {
     "Who Would Win": ("epic orchestral battle, taiko drums, cinematic rock, or a dark phonk / trap edit beat", ["epic orchestral battle", "taiko drums", "cinematic action"]),
     "Ranking": ("epic orchestral or trailer build, phonk works for power rankings", ["epic orchestral", "cinematic build"]),
@@ -191,9 +192,11 @@ def find_music(client: Openverse, mood: str, seed: str, cache_dir: Path, min_sec
     """picker(candidates) -> openverse id, or None meaning "nothing fits" (Music Supervisor agent).
     Without a picker (or if it errors) a stable hash pick is used."""
     candidates = []
-    direction_queries = FORMAT_MUSIC.get(format_name, ("", []))[1]
-    queries = direction_queries + ([k.strip() for k in keywords.split(",") if k.strip()][:2] if keywords else []) \
-        + MOOD_QUERIES.get(mood, MOOD_QUERIES["default"])
+    # What the Creative Director asked for comes first: it was written for THIS Reel. FORMAT_MUSIC is a shelf of
+    # queries per format, and until 8 Dec it led - so the pool the Music Supervisor chose from was decided by the
+    # format name before anyone had seen the script. It is the backstop now, for when the Director said nothing.
+    wanted = [k.strip() for k in keywords.split(",") if k.strip()][:3] if keywords else []
+    queries = wanted + MOOD_QUERIES.get(mood, MOOD_QUERIES["default"]) + FORMAT_MUSIC.get(format_name, ("", []))[1]
     for query in queries:
         for r in client.search("audio", query, category="music"):
             if (r.get("duration") or 0) < min_seconds * 1000:

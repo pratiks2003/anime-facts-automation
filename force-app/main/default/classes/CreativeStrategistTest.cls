@@ -15,10 +15,9 @@ private class CreativeStrategistTest {
     @IsTest
     static void exploitPicksNamedStyleAndRecordsStrategy() {
         insert new Anime_Content__c(Name = 'T', External_Id__c = 'S-1', Format__c = 'Fact', Status__c = 'Generating');
-        CreativeStrategist.roll = 0.9; // exploit
         PromptRunner.mock = new Map<String, List<String>>{
             CreativeStrategist.TEMPLATE => new List<String>{
-                '{"format":"Backstory","angle":"the tragedy nobody noticed","style_name":"Cinematic Story","length_seconds":50,"reasoning":"stories retain"}'
+                '{"mode":"exploit","format":"Backstory","angle":"the tragedy nobody noticed","style_name":"Cinematic Story","length_seconds":50,"reasoning":"stories retain"}'
             }
         };
         Test.startTest();
@@ -35,24 +34,43 @@ private class CreativeStrategistTest {
     }
 
     @IsTest
-    static void unknownFormatFallsBackAndTestModeForcesTestingStyle() {
-        CreativeStrategist.roll = 0.1; // test
+    static void aFormatWeHaveNeverUsedIsTheAgentsToPick() {
         PromptRunner.mock = new Map<String, List<String>>{
-            CreativeStrategist.TEMPLATE => new List<String>{ '{"format":"Dance","style_name":"Cinematic Story"}' }
+            CreativeStrategist.TEMPLATE => new List<String>{ '{"mode":"exploit","format":"Dance Break","style_name":"Cinematic Story"}' }
+        };
+        // "Dance Break" is in no list of ours: formats are not fixed (owner, 8 Dec), so the agent's name stands.
+        Assert.areEqual('Dance Break', CreativeStrategist.decide(request(null)).get('format'));
+    }
+
+    @IsTest
+    static void testModeGivesAWaitingStyleItsTrial() {
+        PromptRunner.mock = new Map<String, List<String>>{
+            CreativeStrategist.TEMPLATE => new List<String>{ '{"mode":"test","format":"Fact","style_name":"Cinematic Story"}' }
         };
         Map<String, Object> d = CreativeStrategist.decide(request(null));
-        Assert.areEqual('Fact', d.get('format'));
         Assert.areEqual('test', d.get('mode'));
         Style__c s = [SELECT Status__c FROM Style__c WHERE Name = :(String) d.get('style_name')];
         Assert.areEqual('Testing', s.Status__c);
     }
 
     @IsTest
+    static void modeFallsBackOnlyWhenTheLibraryCannotCarryIt() {
+        List<Object> none = new List<Object>();
+        List<Object> waiting = new List<Object>{ new Map<String, Object>{ 'name' => 'X' } };
+        Assert.areEqual('test', CreativeStrategist.chosenMode(new Map<String, Object>{ 'mode' => 'test' }, waiting, 1));
+        Assert.areEqual('exploit', CreativeStrategist.chosenMode(new Map<String, Object>{ 'mode' => 'test' }, none, 1),
+            'nothing is waiting for a trial, so there is no trial to give');
+        Assert.areEqual('invent', CreativeStrategist.chosenMode(new Map<String, Object>{ 'mode' => 'invent' }, none, 0));
+        Assert.areEqual('exploit', CreativeStrategist.chosenMode(new Map<String, Object>{ 'mode' => 'invent' }, none, CreativeStrategist.MAX_TESTING),
+            'no room for another Testing style');
+        Assert.areEqual('exploit', CreativeStrategist.chosenMode(new Map<String, Object>(), waiting, 0), 'silence defaults, never overrides');
+    }
+
+    @IsTest
     static void inventCreatesTestingStyle() {
-        CreativeStrategist.roll = 0.4; // invent
         PromptRunner.mock = new Map<String, List<String>>{
             CreativeStrategist.TEMPLATE => new List<String>{
-                '{"format":"Fact","new_style":{"name":"Manga Panel Rush","why":"manga panels trend","spec":{"layout":"cinematic","image_interval":1.8,"grading":"none"}}}'
+                '{"mode":"invent","format":"Fact","new_style":{"name":"Manga Panel Rush","why":"manga panels trend","spec":{"layout":"cinematic","image_interval":1.8,"grading":"none"}}}'
             }
         };
         Map<String, Object> d = CreativeStrategist.decide(request(null));
@@ -88,9 +106,8 @@ private class CreativeStrategistTest {
 
     @IsTest
     static void restEndpointReturnsDecisionOrError() {
-        CreativeStrategist.roll = 0.9;
         PromptRunner.mock = new Map<String, List<String>>{
-            CreativeStrategist.TEMPLATE => new List<String>{ '{"format":"Fact","style_name":"Cinematic Story"}' }
+            CreativeStrategist.TEMPLATE => new List<String>{ '{"mode":"exploit","format":"Fact","style_name":"Cinematic Story"}' }
         };
         RestContext.request = new RestRequest();
         RestContext.response = new RestResponse();
@@ -102,33 +119,39 @@ private class CreativeStrategistTest {
     }
 
     @IsTest
-    static void formatIsDynamicButNeverRepeatsTheLastTwo() {
-        Map<String, Object> req = request('S-9');
-        Assert.areEqual('Backstory', CreativeStrategist.validFormat('Backstory', req), 'any allowed format');
-        Assert.areEqual('Fact', CreativeStrategist.validFormat('Dance', req), 'unknown -> rotation');
+    static void codeNeverOverrulesTheAgentsFormatForVariety() {
+        // Until 8 Dec, a format matching either of the last 2 Reels was silently swapped for the rotation's. Repeating
+        // a format that is earning is a judgement the agent makes from recent_reels; code cannot know it.
         insert new Anime_Content__c(Name = 'R', External_Id__c = 'P-1', Format__c = 'Backstory', Status__c = 'Published');
-        Assert.areEqual('Fact', CreativeStrategist.validFormat('Backstory', req), 'repeat of a recent format -> rotation');
+        PromptRunner.mock = new Map<String, List<String>>{
+            CreativeStrategist.TEMPLATE => new List<String>{ '{"mode":"exploit","format":"Backstory"}' }
+        };
+        Map<String, Object> evening = request(null);
+        evening.put('slot', 'Evening');
+        Assert.areEqual('Backstory', CreativeStrategist.decide(evening).get('format'), 'the agent repeats a format on purpose');
     }
 
     @IsTest
-    static void morningAndBreakingSkipTheVarietyRule() {
-        insert new Anime_Content__c(Name = 'R', External_Id__c = 'P-2', Format__c = 'Backstory', Status__c = 'Published');
-        CreativeStrategist.roll = 0.9;
+    static void noSlotNameChangesHowAReelIsDecided() {
+        // "Morning means the hottest topic" was a rule of ours, not the team's. Slot names are labels.
         PromptRunner.mock = new Map<String, List<String>>{
             CreativeStrategist.TEMPLATE => new List<String>{
-                '{"format":"Backstory","breaking":false,"hot_topic":{"topic":"Gear 5 returns","anime":"One Piece","heat":9}}',
-                '{"format":"Backstory","breaking":true,"hot_topic":{"topic":"Season 2 announced","anime":"Bocchi","heat":9}}',
-                '{"format":"Backstory","breaking":false}'
+                '{"mode":"exploit","format":"Backstory","breaking":false}',
+                '{"mode":"exploit","format":"Backstory","breaking":false}'
             }
         };
         Map<String, Object> morning = request(null);
         morning.put('slot', 'Morning');
-        Assert.areEqual('Backstory', CreativeStrategist.decide(morning).get('format'), 'morning hot topic: format follows the topic');
-        Map<String, Object> evening = request(null);
-        evening.put('slot', 'Evening');
-        Map<String, Object> d = CreativeStrategist.decide(evening);
-        Assert.areEqual('Backstory', d.get('format'), 'breaking news allowed');
-        Assert.isTrue((Boolean) d.get('breaking'));
-        Assert.areEqual('Fact', CreativeStrategist.decide(evening.clone()).get('format'), 'ordinary slot keeps variety');
+        Map<String, Object> night = request(null);
+        night.put('slot', 'Night');
+        Assert.areEqual(CreativeStrategist.decide(morning).get('format'), CreativeStrategist.decide(night).get('format'));
+    }
+
+    @IsTest
+    static void aFormatNameThePipelineCannotCarryFallsBack() {
+        Map<String, Object> req = request('S-9');
+        Assert.areEqual('Backstory', CreativeStrategist.allowedFormat('Backstory', req));
+        Assert.areEqual('Fact', CreativeStrategist.allowedFormat('', req), 'silence -> the slot record placeholder');
+        Assert.areEqual('Fact', CreativeStrategist.allowedFormat('{"inject": true}', req), 'not a format name');
     }
 }

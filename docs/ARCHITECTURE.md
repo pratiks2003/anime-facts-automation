@@ -12,7 +12,7 @@ InstaAgent publishes anime Reels to Instagram automatically, using only free tie
                           ▼
  Salesforce ── ReelScheduler (hourly :40) ── ReelSlotPlanner ── ReelDispatchQueueable ──► GitHub API
    │  Settings: automation, 2 Reels/day, auto-approve, dry run          (Named Credential GitHub_API)
-   │  Format_Rotation__mdt: weekday × slot → format                            │
+   │  (no format calendar: a slot's format is decided when the team plans it)  │
    │                                                                        reel.yml
    │◄──── REST upserts by external ID (OAuth client credentials, ───── pipeline/run_reel.py
    │      API-only integration user)                                         │
@@ -28,7 +28,8 @@ InstaAgent publishes anime Reels to Instagram automatically, using only free tie
 1. **Schedule.** `ReelScheduler` runs every hour at :40. When a slot falls within the next 60 minutes, `ReelSlotPlanner` creates the Reel for it.
    - Slots are 09:00 IST, plus 19:00 IST when "2 Reels per day" is on.
    - Each Reel gets a stable ID (`R-yyyyMMdd-AM/PM`), so a slot is never created twice.
-   - The format comes from `Format_Rotation__mdt`.
+   - The new row carries a placeholder format only. What the slot becomes is decided at plan time by the
+     Planner (`submit_plan`) or, if no agent answers, the Creative Strategist.
 2. **Dispatch.** `ReelDispatchQueueable` starts `reel.yml` with the Reel ID, a job correlation ID, the format and the switches.
 3. **Generate.** `pipeline.run_reel generate` reports each stage to Salesforce:
    - **Plan:** choose the anime and facts. News formats use live AniList data.

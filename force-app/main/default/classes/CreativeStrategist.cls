@@ -2,15 +2,16 @@
  * Creative Strategist agent: before a Reel is written it decides WHAT to make and HOW it should look:
  * format, angle, target length and a Style (pick an existing one, give a Testing style its trial, or invent one).
  *
- * Code owns the explore/exploit balance (so learning is guaranteed); the agent owns the creative call.
+ * Every one of those is the agent's call, including the explore/exploit balance. Code used to roll dice for the mode and
+ * to overrule the agent's format for "variety" - the owner's rule (8 Dec) is that we give the team the evidence and the
+ * goal, never the answer. So this class now gathers evidence (which styles are still waiting for a trial, how the last
+ * Reels were decided, the team's own explore_share, what we posted lately) and takes what the agent decides.
+ * Code only refuses what it can know is unusable (a malformed style spec, a format name the pipeline cannot carry).
  */
 public with sharing class CreativeStrategist {
     public static final String TEMPLATE = 'Insta_Creative_Strategist';
-    public static final Decimal TEST_RATE = 0.35;
-    public static final Decimal INVENT_RATE = 0.15;
+    /** Enough Testing styles in flight at once and none of them gets a fair trial; a capacity fact, not a strategy. */
     public static final Integer MAX_TESTING = 3;
-    @TestVisible
-    private static Decimal roll;
 
     /**
      * request: {content_id, slot, scheduled_format, formats:[{name, about}], anime_hint, topic_hint}
@@ -24,14 +25,27 @@ public with sharing class CreativeStrategist {
             System.debug(LoggingLevel.WARN, 'style stats refresh failed: ' + e.getMessage());
         }
         List<Style__c> styles = StyleLibrary.usable();
-        String mode = chooseMode(styles);
 
         List<Object> library = new List<Object>();
+        Integer testing = 0;
+        List<Object> awaitingTrial = new List<Object>();
         for (Style__c s : styles) {
             library.add(StyleLibrary.describe(s));
+            if (s.Status__c != 'Testing') {
+                continue;
+            }
+            testing++;
+            Integer done = s.Reels__c == null ? 0 : s.Reels__c.intValue();
+            if (done < StyleLibrary.TRIAL_REELS) {
+                awaitingTrial.add(new Map<String, Object>{ 'name' => s.Name, 'reels_so_far' => done,
+                    'reels_still_needed' => StyleLibrary.TRIAL_REELS - done, 'last_used' => s.Last_Used__c });
+            }
         }
         Map<String, Object> agentReq = new Map<String, Object>{
-            'mode' => mode,
+            'styles_awaiting_trial' => awaitingTrial,
+            'invent_room' => testing < MAX_TESTING,
+            'explore_share' => Playbook.getAll().get('explore_share'),
+            'recent_modes' => recentModes(),
             'slot' => request.get('slot'),
             'scheduled_format' => request.get('scheduled_format'),
             'formats' => request.get('formats'),
@@ -45,10 +59,10 @@ public with sharing class CreativeStrategist {
         };
         Map<String, Object> out = PromptRunner.runJson(TEMPLATE, agentReq);
 
+        String mode = chosenMode(out, awaitingTrial, testing);
         Style__c chosen = pickStyle(out, styles, mode);
-        Boolean hot = request.get('slot') == 'Morning' || out.get('breaking') == true;
         Map<String, Object> decision = new Map<String, Object>{
-            'format' => hot ? allowedFormat(out.get('format'), request) : validFormat(out.get('format'), request),
+            'format' => allowedFormat(out.get('format'), request),
             'hot_topic' => out.get('hot_topic'),
             'breaking' => out.get('breaking') == true,
             'angle' => out.get('angle'),
@@ -65,25 +79,36 @@ public with sharing class CreativeStrategist {
         return decision;
     }
 
-    /** exploit (best proven style) | test (give a Testing style its trial) | invent (new style). */
+    /**
+     * The mode the agent chose. Code does not pick it and does not second-guess it; it only declines a mode the library
+     * cannot actually carry right now (no style is waiting for a trial, or there is no room for another Testing style),
+     * and falls back to exploit when the agent named nothing - a default for silence, not an override.
+     */
     @TestVisible
-    private static String chooseMode(List<Style__c> styles) {
-        Decimal r = roll != null ? roll : Math.random();
-        Integer testing = 0;
-        Boolean needsTrial = false;
-        for (Style__c s : styles) {
-            if (s.Status__c == 'Testing') {
-                testing++;
-                needsTrial = needsTrial || s.Reels__c == null || s.Reels__c < StyleLibrary.TRIAL_REELS;
-            }
+    private static String chosenMode(Map<String, Object> out, List<Object> awaitingTrial, Integer testing) {
+        String wanted = out == null || out.get('mode') == null ? '' : String.valueOf(out.get('mode')).trim().toLowerCase();
+        if (wanted == 'test') {
+            return awaitingTrial.isEmpty() ? 'exploit' : 'test';
         }
-        if (needsTrial && r < TEST_RATE) {
-            return 'test';
-        }
-        if (testing < MAX_TESTING && r >= TEST_RATE && r < TEST_RATE + INVENT_RATE) {
-            return 'invent';
+        if (wanted == 'invent') {
+            return testing < MAX_TESTING ? 'invent' : 'exploit';
         }
         return 'exploit';
+    }
+
+    /** How the last Reels were decided, so the agent can see the real explore/exploit balance instead of guessing. */
+    private static List<String> recentModes() {
+        List<String> modes = new List<String>();
+        for (Anime_Content__c c : [
+            SELECT Strategy__c FROM Anime_Content__c
+            ORDER BY CreatedDate DESC LIMIT 12
+        ]) {
+            Object parsed = ShowrunnerSupport.parse(c.Strategy__c);
+            if (parsed instanceof Map<String, Object> && ((Map<String, Object>) parsed).get('mode') != null) {
+                modes.add(String.valueOf(((Map<String, Object>) parsed).get('mode')));
+            }
+        }
+        return modes;
     }
 
     private static Style__c pickStyle(Map<String, Object> out, List<Style__c> styles, String mode) {
@@ -129,46 +154,20 @@ public with sharing class CreativeStrategist {
         return styles[0];
     }
 
-    /** Hot Reels (morning / breaking news): any allowed format, the topic decides; no variety rule. */
+    /**
+     * The agent's format, whatever it is. Formats are not a fixed list (owner, 8 Dec) - a name we have never used is
+     * allowed and gets measured on the scoreboard like any other, the same rule submit_plan follows. Code only checks
+     * that the name is something the pipeline can carry, and falls back to the slot record's placeholder on silence.
+     * There is no variety rule here any more: whether repeating a format helps or bores the feed is the agent's read
+     * of recent_reels, not a thing code can know.
+     */
     @TestVisible
     private static String allowedFormat(Object proposed, Map<String, Object> request) {
-        if (proposed != null && request.get('formats') instanceof List<Object>) {
-            for (Object f : (List<Object>) request.get('formats')) {
-                Object name = f instanceof Map<String, Object> ? ((Map<String, Object>) f).get('name') : f;
-                if (String.valueOf(name) == String.valueOf(proposed)) {
-                    return String.valueOf(proposed);
-                }
-            }
+        String f = proposed == null ? '' : String.valueOf(proposed).trim();
+        if (f.length() > 0 && f.length() <= 40 && Pattern.matches('[A-Za-z0-9][A-Za-z0-9 \\-\'&/]*', f)) {
+            return f;
         }
         return (String) request.get('scheduled_format');
-    }
-
-    /** The agent's format if it is allowed and not one of the last 2 Reels' formats (variety); else the rotation's. */
-    @TestVisible
-    private static String validFormat(Object proposed, Map<String, Object> request) {
-        String scheduled = (String) request.get('scheduled_format');
-        if (proposed == null || !(request.get('formats') instanceof List<Object>)) {
-            return scheduled;
-        }
-        Boolean allowed = false;
-        for (Object f : (List<Object>) request.get('formats')) {
-            Object name = f instanceof Map<String, Object> ? ((Map<String, Object>) f).get('name') : f;
-            allowed = allowed || String.valueOf(name) == String.valueOf(proposed);
-        }
-        if (!allowed) {
-            return scheduled;
-        }
-        String contentId = (String) request.get('content_id');
-        for (Anime_Content__c c : [
-            SELECT Format__c FROM Anime_Content__c
-            WHERE Status__c IN ('Published', 'Rendered', 'Approved', 'Publishing') AND External_Id__c != :contentId
-            ORDER BY CreatedDate DESC LIMIT 2
-        ]) {
-            if (c.Format__c == String.valueOf(proposed)) {
-                return scheduled; // same format as one of the last 2 Reels: keep the feed varied
-            }
-        }
-        return String.valueOf(proposed);
     }
 
     private static List<Object> recentReels() {

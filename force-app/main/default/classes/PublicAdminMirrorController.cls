@@ -866,7 +866,6 @@ public without sharing class PublicAdminMirrorController {
     // ================================================================ helpers (all read-only)
 
     private static List<Map<String, Object>> upcomingSlots(Datetime now, InstaAgent_Settings__c s, Integer howMany) {
-        Map<String, String> rotation = ReelSlotPlanner.rotation();
         Map<String, String> slots = postingSlots(s);
         List<Map<String, Object>> result = new List<Map<String, Object>>();
         Date todayIst = Date.valueOf(now.format('yyyy-MM-dd', InstaAgentConfig.TIMEZONE_ID));
@@ -875,8 +874,8 @@ public without sharing class PublicAdminMirrorController {
             for (String slot : slots.keySet()) {
                 Datetime at = ReelSlotPlanner.istToGmt(todayIst.addDays(d), slots.get(slot));
                 if (at > now) {
-                    day.add(new Map<String, Object>{ 'slot' => slot, 'at' => at,
-                        'format' => rotation.get(at.format('EEE', InstaAgentConfig.TIMEZONE_ID) + '|' + slot) });
+                    // no format here any more: an empty slot has no format until the team plans it
+                    day.add(new Map<String, Object>{ 'slot' => slot, 'at' => at, 'format' => null });
                 }
             }
             for (Integer i = 1; i < day.size(); i++) {

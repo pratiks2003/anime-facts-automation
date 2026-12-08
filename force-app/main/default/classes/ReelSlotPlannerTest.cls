@@ -41,7 +41,7 @@ private class ReelSlotPlannerTest {
         Assert.areEqual(1, first.size());
         Assert.areEqual(0, second.size(), 'second run must not duplicate the slot');
         Anime_Content__c c = [SELECT Format__c, Status__c, Slot__c, Dry_Run__c FROM Anime_Content__c];
-        Assert.areEqual(ReelSlotPlanner.rotation().get('Wed|Morning'), c.Format__c);
+        Assert.areEqual('Fact', c.Format__c, 'a placeholder on the empty row; the team decides the format when it plans the slot');
         Assert.areEqual('Queued', c.Status__c);
         Assert.areEqual('Morning', c.Slot__c);
         Assert.isTrue(c.Dry_Run__c);
@@ -66,12 +66,18 @@ private class ReelSlotPlannerTest {
     }
 
     @IsTest
-    static void rotationCoversEveryDayAndSlot() {
-        Map<String, String> rotation = ReelSlotPlanner.rotation();
-        for (String day : new List<String>{ 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun' }) {
-            Assert.isNotNull(rotation.get(day + '|Morning'), day + ' morning');
-            Assert.isNotNull(rotation.get(day + '|Evening'), day + ' evening');
+    static void noWeekdayDecidesWhatASlotBecomes() {
+        // Format_Rotation__mdt used to answer "Monday morning -> This Week's Drops". It is gone (8 Dec): the same slot
+        // on different days starts identical, and what it becomes is decided from that day's evidence.
+        InstaAgentTestUtil.settings(true, true);
+        Set<String> formats = new Set<String>();
+        for (Integer d = 0; d < 7; d++) {
+            Datetime now = InstaAgentTestUtil.morningSlotGmt().addDays(d).addMinutes(-20);
+            for (Anime_Content__c c : ReelSlotPlanner.planDue(now)) {
+                formats.add([SELECT Format__c FROM Anime_Content__c WHERE Id = :c.Id].Format__c);
+            }
         }
+        Assert.areEqual(1, formats.size(), 'the day of the week changes nothing: ' + formats);
     }
 
     @IsTest

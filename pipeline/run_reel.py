@@ -618,11 +618,14 @@ def same_show(a: str, b: str) -> bool:
 
 
 def choose_hot_topic(sf, hot: Optional[dict], recent: List[dict], breaking: bool = False) -> Optional[dict]:
-    """Fallback only (the Showrunner's Planner normally decides each slot): views first, light variety.
-    - never the exact topic covered in the last 24 h (a repeat Reel earns nothing);
-    - a booming show (heat >= 8) may be covered again from a new angle, even back to back (max 2 per 24 h);
-    - otherwise prefer a different show from the previous Reel / last 24 h.
-    Falls through the brief's hot topics, then the cross-checked show ranking."""
+    """Pick a topic when NOBODY DECIDED THIS REEL - no Planner directive and no Strategist answer.
+
+    This is the last thing standing between an unplanned slot and an empty one, so it has to choose something, and
+    these are the crude rules it chooses by: skip a topic already covered in the last 24 h, let a booming show
+    (heat >= 8) come round again from a new angle but never three times in a day, otherwise prefer a different show.
+    They are not channel strategy and nothing else in the pipeline consults them - when an agent has decided, its
+    decision stands untouched. Falls through the brief's hot topics, then the cross-checked show ranking.
+    """
     last_show = recent[0]["anime"] if recent else ""
     shows_24h = [r["anime"] for r in recent if r["age_h"] <= 24]
     covered = [r["text"] for r in recent if r["age_h"] <= 24]
@@ -672,7 +675,7 @@ def uncovered_hot_topic(sf, hot: dict, covered: List[str]) -> Optional[dict]:
     return choose_hot_topic(sf, hot, recent)
 
 
-ALT_FORMATS = {  # when the planned format repeats the previous Reel's
+ALT_FORMATS = {  # a nearby format, for the headless fallback only (see vary_format)
     "Why It's Trending": ["Just Announced", "Hype Check"], "Just Announced": ["Why It's Trending", "Hype Check"],
     "Hype Check": ["Why It's Trending", "Just Announced"], "This Week's Drops": ["Why It's Trending", "Season Preview"],
     "Season Preview": ["Just Announced", "This Week's Drops"],
@@ -682,7 +685,13 @@ EVERGREEN_ORDER = ["Hidden Details", "Backstory", "Fact", "Fan Theory", "Who Wou
 
 
 def vary_format(fmt: str, last_format: str, seed: str = "") -> str:
-    """Never the same format twice in a row."""
+    """A different format from the last Reel's.
+
+    This is the FALLBACK's own choice and nothing else: it runs only when no agent decided this Reel - no Planner
+    directive and no Strategist answer - and the placeholder on the empty slot row would otherwise repeat yesterday.
+    It is never applied over a decision. Whether repeating a format helps or bores the feed depends on how that format
+    is performing and how hot the topic is, and the agents can see both; this code cannot.
+    """
     if not last_format or fmt != last_format:
         return fmt
     options = ALT_FORMATS.get(fmt) or [f for f in EVERGREEN_ORDER if f != fmt]
@@ -766,10 +775,10 @@ def music_picker_for(sf, script: dict, duration_hint: float = 40.0):
     state = {}
 
     def pick(candidates):
-        from video.media import FORMAT_MUSIC
-
-        brief = {"music_direction": FORMAT_MUSIC.get(script.get("format", ""), ("cinematic instrumental", []))[0],
-                 "music_mood": script.get("mood"), "music_keywords": script.get("music_keywords", ""),
+        # No music_direction any more: that was a genre per format, written by us, and the supervisor was told to match
+        # it before anything else - so a Quiz got "playful suspense" whatever the Quiz was about. What is left is what
+        # this Reel's own team decided: the Director's mood, keywords and energy.
+        brief = {"music_mood": script.get("mood"), "music_keywords": script.get("music_keywords", ""),
                  "music_energy": script.get("music_energy", ""), "format": script.get("format"), "video_seconds": duration_hint}
         result = sf.apex_post("insta/studio/music", {"brief": brief, "candidates": candidates})
         if not isinstance(result, dict) or "error" in result:
@@ -863,11 +872,12 @@ def generate(args, sf) -> int:
         lessons = directive_lessons(directive) + lessons
     hot_topic = decision.get("hot_topic") if isinstance(decision.get("hot_topic"), dict) else None
     history = recent_reels(sf, exclude=cid)
-    if hot_topic or args.slot == "Morning":  # enforced in code: topic, show and per-day variety
-        chosen = choose_hot_topic(sf, hot_topic, history, breaking=bool(decision.get("breaking")))
-        if chosen is not hot_topic:
-            angle = ""  # the strategist's angle was about a different topic
-        hot_topic = chosen
+    if not decision and not directive:
+        # Nobody decided this Reel (no Planner directive, no Strategist answer). Only then does code pick a topic,
+        # from the research brief. It used to run over the Strategist's topic too, on a variety rule of ours, and
+        # on every "Morning" slot because of what the slot was called.
+        hot_topic = choose_hot_topic(sf, None, history)
+        angle = ""
     if directive:  # the Showrunner's remake instructions are final
         hot_topic, angle = None, ""
         show = directive.get("show") or args.anime  # a remake that keeps the show may not repeat its name
@@ -877,13 +887,13 @@ def generate(args, sf) -> int:
         args.format = directive.get("format") or args.format
         anime_hint, topic = directive.get("show") or anime_hint, directive.get("topic") or topic
     last = history[0] if history else {}
-    if decision.get("anime") and not hot_topic and same_show(str(decision["anime"]), last.get("anime", "")):
-        log(f"strategist picked {decision['anime']} again right after the last Reel; letting the planner choose another show")
-        decision["anime"], angle = None, ""
-    new_format = args.format if directive.get("format") else vary_format(args.format, last.get("format", ""), cid)
-    if new_format != args.format:
-        log(f"format {args.format} repeats the previous Reel; using {new_format}")
-        args.format = new_format
+    # A show or a format repeated on purpose is a decision, not a mistake: the agents see recent_reels and the
+    # scoreboard, so covering a hot show twice can be exactly right. Code only breaks a repeat it chose itself.
+    if not decision and not directive:
+        new_format = vary_format(args.format, last.get("format", ""), cid)
+        if new_format != args.format:
+            log(f"nobody planned this Reel and the placeholder format repeats the last one; using {new_format}")
+            args.format = new_format
     if hot_topic and not args.anime and not args.topic and hot_topic.get("anime"):
         anime_hint, topic = str(hot_topic["anime"]), str(hot_topic.get("topic") or "")
         log(f"hot topic (heat {hot_topic.get('heat')}{', breaking' if decision.get('breaking') else ''}): "

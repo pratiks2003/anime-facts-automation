@@ -23,16 +23,6 @@ from typing import Dict, List, Optional
 
 MOOD_QUERIES = {"battle": "phonk", "hype": "hype", "epic": "epic", "emotional": "emotional", "mystery": "dark",
                 "playful": "funny", "news": "trending", "trailer": "cinematic trailer"}
-FIRST_COMMENT = {
-    "Who Would Win": "Who wins this one? 👇 Defend your pick",
-    "Ranking": "What's YOUR #1? 👇",
-    "Fan Theory": "Do you buy this theory? 👇 Yes or no",
-    "What If": "What would YOU change? 👇",
-    "Quiz": "How many did you get right? 👇 Be honest",
-    "Why It's Trending": "Are you watching this yet? 👇",
-    "Just Announced": "Hyped or worried? 👇",
-    "Hype Check": "Hyped or worried? 👇",
-}
 
 
 def log(msg: str) -> None:
@@ -160,11 +150,20 @@ def choose_trending(sf, mood, recent: List[str], seed: str) -> Optional[dict]:
 
 
 def first_comment(script: dict, fmt: str) -> str:
+    """The comment we pin under our own Reel.
+
+    The writer writes it, because it has to be about THIS Reel. Until 8 Dec this was a table of eight lines of mine,
+    one per format, so every Quiz we ever posted was followed by the same sentence in our own voice - the sort of thing
+    that makes a feed read as mass-produced. What is left below is only what to do when the writer said nothing.
+    """
+    written = str(script.get("first_comment") or "").strip()
+    if 12 <= len(written) <= 200:
+        return written
     outro = " ".join(sc.get("narration", "") for sc in script.get("scenes", []) if sc.get("role") == "outro")
     questions = re.findall(r"[^.!?]*\?", outro)
     if questions and 12 <= len(questions[-1].strip()) <= 120:
         return questions[-1].strip() + " 👇"
-    return FIRST_COMMENT.get(fmt, f"What's your favourite {script.get('anime', 'anime')} moment? 👇")
+    return f"What's your favourite {script.get('anime', 'anime')} moment? 👇"
 
 
 def search_caption(caption: str, anime: str) -> str:

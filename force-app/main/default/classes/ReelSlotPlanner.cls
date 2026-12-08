@@ -112,16 +112,16 @@ public with sharing class ReelSlotPlanner {
         for (Anime_Content__c c : [SELECT External_Id__c FROM Anime_Content__c WHERE External_Id__c IN :ids]) {
             existing.add(c.External_Id__c);
         }
-        Map<String, String> rotation = rotation();
         List<Anime_Content__c> created = new List<Anime_Content__c>();
         for (Slot s : slots) {
             if (existing.contains(s.externalId)) {
                 continue;
             }
-            String format = rotation.get(s.dayOfWeek + '|' + s.name);
-            if (format == null) {
-                format = s.name == CAROUSEL ? CAROUSEL_DEFAULT_FORMAT : 'Fact';
-            }
+            // A placeholder so the empty row has something in the field, never a suggestion. Until 8 Dec this came from
+            // Format_Rotation__mdt - a weekly day|slot calendar the owner never asked for ("Monday morning is This
+            // Week's Drops"), written in November and still quietly steering the team. What a slot becomes is decided
+            // at plan time, by the Planner or the Strategist, from what is happening that day.
+            String format = s.name == CAROUSEL ? CAROUSEL_DEFAULT_FORMAT : 'Fact';
             created.add(
                 new Anime_Content__c(
                     Name = format + ' · ' + s.scheduledFor.format('d MMM', InstaAgentConfig.TIMEZONE_ID) + ' ' + s.name,
@@ -146,15 +146,6 @@ public with sharing class ReelSlotPlanner {
             }
         }
         return inserted;
-    }
-
-    /** Day|Slot -> Format from Format_Rotation__mdt. */
-    public static Map<String, String> rotation() {
-        Map<String, String> result = new Map<String, String>();
-        for (Format_Rotation__mdt r : Format_Rotation__mdt.getAll().values()) {
-            result.put(r.Day_Of_Week__c + '|' + r.Slot__c, r.Format__c);
-        }
-        return result;
     }
 
     /** The GMT instant of HH:mm on `day` in India Standard Time. */

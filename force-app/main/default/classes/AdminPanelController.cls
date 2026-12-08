@@ -293,7 +293,6 @@ public with sharing class AdminPanelController {
 
     @TestVisible
     private static List<Map<String, Object>> upcomingSlots(Datetime now, InstaAgent_Settings__c s, Integer howMany) {
-        Map<String, String> rotation = ReelSlotPlanner.rotation();
         List<Map<String, Object>> result = new List<Map<String, Object>>();
         Date todayIst = Date.valueOf(now.format('yyyy-MM-dd', InstaAgentConfig.TIMEZONE_ID));
         for (Integer d = 0; d < 4 && result.size() < howMany; d++) {
@@ -306,7 +305,7 @@ public with sharing class AdminPanelController {
                         new Map<String, Object>{
                             'slot' => slot,
                             'at' => at,
-                            'format' => rotation.get(at.format('EEE', InstaAgentConfig.TIMEZONE_ID) + '|' + slot)
+                            'format' => null  // decided when the team plans the slot, not by a calendar
                         }
                     );
                 }

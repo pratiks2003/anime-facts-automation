@@ -473,3 +473,45 @@ class WidePictureTests(unittest.TestCase):
         self.assertEqual(small.size, (int(W * OVERSCAN), int(H * OVERSCAN)))  # too small to fill sharply: framed
         old = prepare(Image.new("RGB", (1920, 1080), (90, 60, 30)), "none", "framed")
         self.assertEqual(old.size, (int(W * OVERSCAN), int(H * OVERSCAN)))
+
+
+class CodeNeverOverrulesADecisionTests(unittest.TestCase):
+    """8 Dec, owner: "I want everything handled by agents, not something we wrote."
+
+    Several small rules of ours used to run AFTER an agent had decided and quietly change the answer: a format that
+    matched the previous Reel's was swapped out, a show the Strategist picked twice was dropped, and every slot named
+    "Morning" went through the hot-topic picker whatever the Strategist had said. These assert that the decision
+    reaches the renderer intact, and that the fallbacks still work when there is no decision at all.
+    """
+
+    def test_the_fallbacks_only_run_when_nobody_decided(self):
+        import inspect
+        from pipeline import run_reel
+
+        body = inspect.getsource(run_reel.generate)
+        for call in ("choose_hot_topic(", "vary_format("):
+            self.assertIn(call, body)
+            guard = body[: body.index(call)].rstrip().splitlines()[-8:]
+            self.assertTrue(
+                any("not decision and not directive" in line for line in guard),
+                f"{call} must be reachable only when no agent decided this Reel, found:\n" + "\n".join(guard),
+            )
+
+    def test_no_slot_name_changes_the_path_a_reel_takes(self):
+        import inspect
+        from pipeline import run_reel
+
+        body = inspect.getsource(run_reel.generate)
+        planning = body[: body.index("stage(\"Writing script")]
+        for slot in ("Morning", "Midday", "Evening", "Night"):
+            self.assertNotIn(
+                f'args.slot == "{slot}"', planning, f"the name of the {slot} slot must not decide anything"
+            )
+
+    def test_a_repeated_format_is_left_alone_when_it_was_chosen(self):
+        from pipeline.run_reel import vary_format
+
+        # the fallback's own choice still varies...
+        self.assertNotEqual(vary_format("Quiz", "Quiz", "seed"), "Quiz")
+        # ...and leaves anything else untouched
+        self.assertEqual(vary_format("Quiz", "Fact", "seed"), "Quiz")

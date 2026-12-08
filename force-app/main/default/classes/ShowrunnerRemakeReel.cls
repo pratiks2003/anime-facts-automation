@@ -37,7 +37,10 @@ public with sharing class ShowrunnerRemakeReel {
             return new List<Result>{ r };
         }
         if (done >= ShowrunnerSupport.MAX_REMAKES) {
-            r.outcome = 'Refused: ' + q.reelId + ' was already remade ' + done + ' times (limit ' + ShowrunnerSupport.MAX_REMAKES + '). Approve the best version instead.';
+            // Not a verdict on the slot, and never "approve it anyway": that cornered the Editor on 8 Dec, when the
+            // only Reel it had was one it must not approve (a wrong claim) and the only move left was to skip the slot.
+            r.outcome = 'Refused: ' + q.reelId + ' has used its ' + ShowrunnerSupport.MAX_REMAKES + ' remakes, so this Reel gets no more rebuilds. '
+                + 'It does not decide the slot: approve this version if it is good enough, or start_slot_over to plan a new Reel for the same slot.';
             return new List<Result>{ r };
         }
         Set<String> formats = new Set<String>();

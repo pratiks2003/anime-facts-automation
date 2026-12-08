@@ -472,6 +472,21 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   at 50% forever. Watch reach per Reel against 128 followers. Four notes went into the libraries
   (Senpai_Platforms/instagram-originality, /image-budget, Senpai_Craft/original-frames,
   Senpai_Learnings/reach-cliff-3dec) with the numbers and the dates, so the team can judge it and retire it if wrong.
+  **Then the owner asked the right question - "nothing is hardcoded right?" - and the audit of my own change found
+  two.** (a) `imagegen.STYLE` was one string, reachable by nothing, appended to every generated prompt. Harmless
+  while AI art was rare; now that every frame is drawn it WAS the channel's whole visual identity, permanently, and
+  one look on everything is the mass-produced feel we are trying to escape. Split: `FRAME_RULES` (9:16, no text or
+  logos - the editor cannot use a frame without them) stays in code and is declared as not theirs; the look is now
+  `art_direction` in the style spec, so the Strategist sets it, invents styles around it and the scoreboard judges
+  it like any other style key. (b) Worse, I had told the Writer it could ask for official key art when the fan must
+  recognise the character - and then had the code draw anyway. An instruction of ours the code ignores is worse than
+  no instruction. The Writer's explicit choice is now answered before we draw, and is not conditional on our budget.
+  Also fixed: the budget used to be spent front-to-back, so a short budget drew the opening richly and left the end
+  borrowed. It now takes every scene's first shot before any scene's second - the Director's own ranking, not ours.
+  Still ours, and said plainly rather than hidden: the image model (the agents cannot pick klein-9b for a hero shot;
+  there is no daily Neuron tracker yet, so a free model choice could fail renders mid-day), the frame rules, and the
+  fallbacks for when no agent answered. Two more notes went to the library: Senpai_Craft/art-direction and
+  /drawn-or-fetched.
 
 - **A sweep for rules we wrote** (owner, 8 Dec: "check the whole code base and system, I want everything to be handled
   by agents, not something we wrote. No more mistakes now"). Yesterday's fix removed one hardcoded rule; this is the

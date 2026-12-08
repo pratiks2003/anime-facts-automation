@@ -86,6 +86,7 @@
    ]
   },
   "defaults": {
+   "art_direction": "",
    "beat_punch": 0.6,
    "caption_mode": "chunk",
    "caption_size": 118,
@@ -161,6 +162,7 @@
    ]
   },
   "text": {
+   "art_direction": "max 300 chars. How the art we DRAW should look, in the words we send the image model - medium, shading, palette, lighting, composition. Every frame of a Reel is drawn, so this is the channel's visual identity: a style that looks like every other style is what makes a feed read as mass-produced. '' = the house look, which is 'high quality anime key visual illustration, cel shading, vibrant saturated colors, dramatic cinematic lighting, dynamic composition, detailed background'. These are always added for you and are not yours to change: vertical 9:16 framing, no text, no letters, no watermark, no logo, no speech bubbles.",
    "name": "max 40 chars",
    "watermark": "max 40 chars, '' for none"
   }

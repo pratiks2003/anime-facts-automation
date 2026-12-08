@@ -36,6 +36,10 @@ DEFAULT_STYLE: Dict[str, Any] = {
     "speed_lines": True,          # anime action lines on action words
     "voice_gender": "male",       # male (channel voice am_fenrir) | female (af_heart) - a test the scoreboard judges
     "landscape": "pan",           # pan (sharp wide pictures fill the screen and pan across) | framed (old floating look)
+    # How the art we DRAW should look, in the words we send the image model. Every frame of a Reel is drawn now, so
+    # this is the channel's visual identity - yours to set, invent around and let the scoreboard judge. Describe the
+    # look only (medium, shading, palette, lighting, composition); the frame rules are added for you.
+    "art_direction": "",          # "" = the house look (video/imagegen.DEFAULT_LOOK)
 }
 
 _CHOICES = {
@@ -84,11 +88,22 @@ def resolve_style(spec: Any) -> Dict[str, Any]:
             style[key] = bool(value)
         elif key in ("name", "watermark") and isinstance(value, str):
             style[key] = value.strip()[:40]
+        elif key == "art_direction" and isinstance(value, str):
+            style[key] = value.strip()[:300]
     return style
 
 
 def style_limits() -> Dict[str, Any]:
     """What an agent may put in a spec (sent to the Strategist / Style Analyst)."""
+    from .imagegen import DEFAULT_LOOK, FRAME_RULES
+
     return {"choices": {k: list(v) for k, v in _CHOICES.items()}, "ranges": {k: list(v) for k, v in _RANGES.items()},
-            "booleans": list(_BOOLS), "text": {"name": "max 40 chars", "watermark": "max 40 chars, '' for none"},
+            "booleans": list(_BOOLS),
+            "text": {"name": "max 40 chars", "watermark": "max 40 chars, '' for none",
+                     "art_direction": "max 300 chars. How the art we DRAW should look, in the words we send the image "
+                                      "model - medium, shading, palette, lighting, composition. Every frame of a Reel "
+                                      "is drawn, so this is the channel's visual identity: a style that looks like "
+                                      "every other style is what makes a feed read as mass-produced. '' = the house "
+                                      "look, which is '" + DEFAULT_LOOK + "'. These are always added for you and are "
+                                      "not yours to change: " + FRAME_RULES + "."},
             "defaults": DEFAULT_STYLE}

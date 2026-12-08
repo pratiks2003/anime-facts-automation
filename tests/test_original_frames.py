@@ -84,14 +84,24 @@ class DrawnBeatsFetchedTests(unittest.TestCase):
                               (body.index("for path in general:"), "AniList gallery")):
             self.assertLess(drawn, fetched, f"drawn frames must be tried before {what}")
 
-    def test_official_art_no_longer_skips_the_generator(self):
+    def test_the_writers_explicit_choice_is_honoured(self):
+        """Drawing is the default, not a rule: when the Writer asks for official art because the fan must recognise
+        the character, it gets it. An instruction of ours that the code then ignores is worse than none."""
         from video import render
 
         body = inspect.getsource(render.gather_media)
-        official = body.index('scene.get("image_source") == "official"')
-        guard = body[official:official + 260]
-        self.assertIn("quota_hit or not generator", guard,
-                      "fetched key art may only be used when we cannot draw")
+        asked = body.index('if images and scene.get("image_source") == "official":')
+        drew = body.index("if asset is None and generator")
+        self.assertLess(asked, drew, "an explicit request for official art must be answered before we draw")
+        self.assertNotIn("quota_hit", body[asked:drew], "the Writer's choice must not be conditional on our budget")
+
+    def test_drawing_is_what_happens_when_nobody_asked_for_anything_else(self):
+        from video import render
+
+        body = inspect.getsource(render.gather_media)
+        drew = body.index("if asset is None and generator")
+        fetched = body.index("if asset is None and images and queries:")
+        self.assertLess(drew, fetched, "with no explicit request, we draw before falling back to stock photos")
 
 
 class CarouselSlidesTests(unittest.TestCase):
@@ -103,7 +113,7 @@ class CarouselSlidesTests(unittest.TestCase):
         p = PicturePicker.__new__(PicturePicker)
         p.anime, p.cache, p.draw_budget, p.drawn, p.generator = "Bleach", Path("/tmp"), budget, 0, gen
         p.used, p.hashes = [], []
-        p.inspector, p._general, p.poster, p.sources = None, [], None, None
+        p.inspector, p._general, p.poster, p.sources, p.look = None, [], None, None, ""
         p._ok = lambda path, subject: True
         return p
 
@@ -130,3 +140,32 @@ class CarouselSlidesTests(unittest.TestCase):
         gen = FakeGenerator()
         self.assertIsNone(self.picker(0, gen)._draw("Rukia"))
         self.assertEqual(gen.calls, [])
+
+
+class ArtDirectionIsTheirsTests(unittest.TestCase):
+    """Since 8 Dec every frame we post is drawn, so one art-direction constant in code would be the whole channel's
+    look forever - and a feed where every frame looks identical is the mass-produced feel that costs reach."""
+
+    def test_the_look_is_a_style_key_the_agents_set(self):
+        from video.style import DEFAULT_STYLE, resolve_style, style_limits
+
+        self.assertIn("art_direction", DEFAULT_STYLE)
+        mine = "gritty 90s OVA cel animation, muted film grain"
+        self.assertEqual(resolve_style({"art_direction": mine})["art_direction"], mine)
+        self.assertIn("art_direction", style_limits()["text"], "the Strategist must be told it can set this")
+
+    def test_the_chosen_look_reaches_the_image_model(self):
+        from video.imagegen import DEFAULT_LOOK, build_prompt
+
+        mine = "stark monochrome ink wash"
+        self.assertIn(mine, build_prompt("Rukia", "Bleach", mine))
+        self.assertNotIn(DEFAULT_LOOK, build_prompt("Rukia", "Bleach", mine), "their look replaces ours, not adds to it")
+        self.assertIn(DEFAULT_LOOK, build_prompt("Rukia", "Bleach"), "silence falls back to the house look")
+
+    def test_frame_rules_are_not_theirs_to_drop(self):
+        from video.imagegen import FRAME_RULES, build_prompt
+
+        # a frame with a speech bubble or a logo is unusable whatever the art direction
+        for look in ("", "stark monochrome ink wash", "anything at all"):
+            for rule in FRAME_RULES.split(", "):
+                self.assertIn(rule, build_prompt("Rukia", "Bleach", look))

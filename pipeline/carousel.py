@@ -161,13 +161,14 @@ class PicturePicker:
     make to draw outright.
     """
 
-    def __init__(self, anime: str, cache: Path, avoid_hashes: List[str], draw_budget: int = 0):
+    def __init__(self, anime: str, cache: Path, avoid_hashes: List[str], draw_budget: int = 0, look: str = ""):
         from video.shots import ShotSources
 
         self.anime = anime
         self.cache = cache
         self.sources = ShotSources({"anime": anime}, cache)
         self.draw_budget = int(draw_budget or 0)
+        self.look = look  # the team's art direction, same as a Reel's (style spec art_direction)
         self.drawn = 0
         self.generator = None
         if self.draw_budget > 0:
@@ -224,7 +225,7 @@ class PicturePicker:
 
         try:
             path, model = self.generator.generate(
-                build_prompt(f"{subject}, portrait, dramatic anime key visual", self.anime),
+                build_prompt(f"{subject}, portrait", self.anime, self.look),
                 self.cache, seed=9000 + self.drawn, character=True)
         except QuotaExceeded as exc:
             log(f"{exc}; slides fall back to fetched pictures")
@@ -523,8 +524,10 @@ def generate(args, sf) -> int:
         from pipeline.run_reel import playbook_value
 
         slide_budget = playbook_value(sf, "ai_images_per_reel")
+        defaults = playbook_value(sf, "style_defaults")
         picker = PicturePicker(plan.anime, out / "cache", recent_pictures(sf),
-                               draw_budget=int(slide_budget) if isinstance(slide_budget, (int, float)) else 0)
+                               draw_budget=int(slide_budget) if isinstance(slide_budget, (int, float)) else 0,
+                               look=str(defaults.get("art_direction", "")) if isinstance(defaults, dict) else "")
     except Exception as exc:
         log(f"picture sources unavailable ({type(exc).__name__}: {str(exc)[:120]}); text-only slides")
         picker = None

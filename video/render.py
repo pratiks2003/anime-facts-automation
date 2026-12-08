@@ -173,7 +173,7 @@ def blocklist_terms():
 
 
 def gather_media(script: dict, cache: Path, images: bool, music: bool, music_picker=None, recent_music=(),
-                 ai_budget: int = 0):
+                 ai_budget: int = 0, look: str = ""):
     """Per-scene images and a music track from Openverse (local assets/music wins for music).
 
     Returns (scene_assets, local_music, music_asset, ai_pool). `ai_pool` is the extra drawn art for each scene,
@@ -196,15 +196,16 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
     for index, scene in enumerate(script["scenes"]):
         queries = scene.get("visual_queries") or []
         asset = None
-        # Drawn art first. "official" key art is the fallback now, not the shortcut past the generator: it is the
-        # most duplicated image on the internet for any show, and duplicates are what cost us our reach.
-        if images and scene.get("image_source") == "official" and (quota_hit or not generator
-                                                                   or not scene.get("image_prompt")):
+        # Drawing is the DEFAULT, not the rule. The Writer is told what the trade is - a drawn frame exists nowhere
+        # else, fetched key art is unmistakably the real character - and asks for "official" when recognising the
+        # character matters more than being new. When it asks, it gets it: an instruction of ours that the code then
+        # ignores is worse than no instruction at all.
+        if images and scene.get("image_source") == "official":
             asset = official_asset(scene, script, index, cache, vision)
         if asset is None and generator and scene.get("image_prompt") and not quota_hit:
             try:
                 started = time.time()
-                path, model = generator.generate(build_prompt(scene["image_prompt"], script["anime"]),
+                path, model = generator.generate(build_prompt(scene["image_prompt"], script["anime"], look),
                                                  cache, seed=1000 + index,
                                                  character=scene.get("image_style") == "character")
                 asset = MediaAsset("ai_image", str(path), scene["headline"], "", "AI-generated",
@@ -215,8 +216,8 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
                 log(f"warning: {exc}; falling back to licensed photos")
             except ImageGenError as exc:
                 log(f"warning: AI art failed for scene {index + 1} ({exc})")
-        if asset is None and images and scene.get("image_source") == "official":
-            asset = official_asset(scene, script, index, cache, vision)  # drawing failed: fetched art still beats nothing
+        if asset is None and images and scene.get("image_source") == "official" and (quota_hit or not generator):
+            asset = official_asset(scene, script, index, cache, vision)  # nothing to draw with: fetched art beats nothing
         if asset is None and images and queries:
             try:
                 asset = find_image(client, queries, cache, blocklist, used)
@@ -230,7 +231,7 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
                 log(f"no suitable image for {queries}; using typographic layout")
         scene_assets.append(asset)
 
-    ai_pool = draw_extra_art(script, cache, generator, ai_budget, quota_hit)
+    ai_pool = draw_extra_art(script, cache, generator, ai_budget, quota_hit, look)
 
     local = pick_music(script)
     music_asset: Optional[MediaAsset] = None
@@ -249,39 +250,50 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
     return scene_assets, local, music_asset, ai_pool
 
 
-def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit: bool) -> List[List[str]]:
+def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit: bool,
+                   look: str = "") -> List[List[str]]:
     """Draw more frames for the Reel, using the Director's own per-shot prompts.
 
     One drawn image per scene was never enough: a scene runs 2-3 shots, so nine of a Reel's ten frames still came
-    from a fan wiki. This spends the Reel's image budget on the shots the Director actually described, in order,
-    and stops the moment the budget or the daily allowance runs out - a half-drawn Reel is still far more original
-    than none, and a failed render is worse than either.
+    from a fan wiki. This spends the Reel's image budget on the shots the Director actually described and stops the
+    moment the budget or the daily allowance runs out - a half-drawn Reel is still far more original than none, and
+    a failed render is worse than either.
+
+    Order: every scene's first shot before any scene's second, and so on. When the budget is smaller than the Reel,
+    that order decides which frames get drawn, so it follows the Director's own ranking (shot 1 is what the scene is
+    about) instead of a priority of ours, and spreads drawn frames across the whole Reel rather than opening richly
+    and ending borrowed.
     """
     pool: List[List[str]] = [[] for _ in script["scenes"]]
     if not generator or budget <= 0 or quota_hit:
         return pool
     spent = 0
-    for index, scene in enumerate(script["scenes"]):
-        for shot in (scene.get("shots") or []):
+    scenes = script["scenes"]
+    for depth in range(max((len(sc.get("shots") or []) for sc in scenes), default=0)):
+        for index, scene in enumerate(scenes):
+            shots = scene.get("shots") or []
+            if depth >= len(shots):
+                continue
             if spent >= budget:
                 return pool
-            prompt = str(shot.get("prompt") or "").strip()
+            prompt = str(shots[depth].get("prompt") or "").strip()
             if not prompt:
                 continue
             try:
-                path, model = generator.generate(build_prompt(prompt, script["anime"]), cache,
-                                                 seed=5000 + index * 10 + len(pool[index]),
-                                                 character=bool(shot.get("subject")))
-                pool[index].append(str(path))
-                spent += 1
-                log(f"drew shot {index + 1}.{len(pool[index])}: {model.rsplit('/', 1)[-1]}")
+                path, model = generator.generate(build_prompt(prompt, script["anime"], look), cache,
+                                                 seed=5000 + index * 10 + depth,
+                                                 character=bool(shots[depth].get("subject")))
             except QuotaExceeded as exc:
-                log(f"warning: {exc}; {spent} extra frames drawn before the allowance ran out")
+                log(f"warning: {exc}; {spent} frame(s) drawn before the allowance ran out")
                 return pool
             except ImageGenError as exc:
-                log(f"warning: could not draw shot {index + 1} ({exc})")
+                log(f"warning: could not draw shot {index + 1}.{depth + 1} ({exc})")
+                continue
+            pool[index].append(str(path))
+            spent += 1
+            log(f"drew shot {index + 1}.{depth + 1}: {model.rsplit('/', 1)[-1]}")
     if spent:
-        log(f"drew {spent} extra frame(s) for this Reel")
+        log(f"drew {spent} frame(s) for this Reel")
     return pool
 
 
@@ -484,7 +496,8 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
 
     scene_assets, local_music, music_asset, ai_pool = gather_media(
         script, Path(out_root) / "_media_cache", images, music, music_picker, recent_music,
-        ai_budget=int(script.get("ai_images_per_reel", channel.get("ai_images_per_reel", 0)) or 0))
+        ai_budget=int(script.get("ai_images_per_reel", channel.get("ai_images_per_reel", 0)) or 0),
+        look=style.get("art_direction", ""))
     image_specs = [
         None if a is None else
         {"path": a.path, "layout": "poster", "background": a.source_url or None} if a.kind == "official_image" else

@@ -167,7 +167,7 @@ def set_thumbnail_from_url(video_id: str, cover_url: str, opener=urllib.request.
 
 
 def video_stats(video_ids, opener=urllib.request.urlopen) -> dict:
-    """{video_id: {"views", "likes", "comments"}} for our public Shorts. 1 quota unit per 50 ids. Raises on HTTP errors."""
+    """{video_id: {"views", "likes", "comments", "shares"}} for our public Shorts. 1 quota unit per 50 ids. Raises on HTTP errors."""
     ids = [v for v in dict.fromkeys(str(i).strip() for i in video_ids or []) if v]
     if not ids:
         return {}
@@ -188,7 +188,8 @@ def video_stats(video_ids, opener=urllib.request.urlopen) -> dict:
         for item in data.get("items") or []:
             st = item.get("statistics") or {}
             out[item.get("id")] = {k: int(st[f]) for k, f in (("views", "viewCount"), ("likes", "likeCount"),
-                                                                ("comments", "commentCount")) if str(st.get(f, "")).isdigit()}
+                                                                ("comments", "commentCount"), ("shares", "shareCount"))
+                                   if str(st.get(f, "")).isdigit()}
     return out
 
 

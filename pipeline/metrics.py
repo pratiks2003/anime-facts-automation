@@ -13,6 +13,16 @@ from integrations.instagram import InstagramAPIError, client_from_env
 from integrations.salesforce import SalesforceClient, now_iso
 
 
+def _published_at(value):
+    if not value:
+        return None
+    try:
+        d = datetime.fromisoformat(str(value).replace("Z", "+00:00").replace("+0000", "+00:00"))
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
 def review_comments(sf, ig, media_id: str, row: dict, stats: dict) -> None:
     """New comments -> Community Manager agent (reply drafts + topic ideas)."""
     try:
@@ -34,7 +44,9 @@ def sync(days: int = 30) -> dict:
         raise SystemExit("Salesforce is not configured (SF_DOMAIN / SF_CLIENT_ID / SF_CLIENT_SECRET)")
     ig = client_from_env()
     since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    posts = sf.query("SELECT Instagram_Media_Id__c, Comments__c, Comments_Reviewed_At__c, Content__r.Format__c, "
+    posts = sf.query("SELECT Instagram_Media_Id__c, Comments__c, Comments_Reviewed_At__c, Published_At__c, "
+                     "Views_24h__c, Reach_24h__c, Shares_24h__c, Saves_24h__c, Avg_Watch_Time_24h_Ms__c, Metrics_24h_At__c, "
+                     "Content__r.Format__c, "
                      "Content__r.Anime__r.Name, Content__r.Hook__c FROM Social_Post__c WHERE Status__c = 'Published' "
                      f"AND Published_At__c >= {since} ORDER BY Published_At__c DESC LIMIT 60")
     stats = {"posts": len(posts), "updated": 0, "insights": False, "errors": 0}
@@ -51,6 +63,13 @@ def sync(days: int = 30) -> dict:
             stats["insights"] = True
             fields.update({"Views__c": m.get("views"), "Reach__c": m.get("reach"), "Shares__c": m.get("shares"),
                            "Saves__c": m.get("saves"), "Avg_Watch_Time_Ms__c": m.get("avg_watch_ms")})
+            published = _published_at(row.get("Published_At__c"))
+            if published is not None and datetime.now(timezone.utc) - published >= timedelta(hours=24) and row.get("Metrics_24h_At__c") is None:
+                fields.update({
+                    "Views_24h__c": m.get("views"), "Reach_24h__c": m.get("reach"), "Shares_24h__c": m.get("shares"),
+                    "Saves_24h__c": m.get("saves"), "Avg_Watch_Time_24h_Ms__c": m.get("avg_watch_ms"),
+                    "Metrics_24h_At__c": now_iso(),
+                })
         sf.upsert("Social_Post__c", "Instagram_Media_Id__c", media_id, {k: v for k, v in fields.items() if v is not None})
         stats["updated"] += 1
         # comment replies are handled every 2 hours by pipeline.comments (comments.yml)
@@ -65,15 +84,39 @@ def sync_youtube(sf, days: int = 30, stats_fn=None) -> dict:
         if stats_fn is None:
             from integrations.youtube import video_stats as stats_fn
         since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        rows = sf.query("SELECT Id, YouTube_Video_Id__c, YouTube_Views__c FROM Anime_Content__c WHERE YouTube_Video_Id__c != null "
+        rows = sf.query("SELECT Id, YouTube_Video_Id__c, YouTube_Views__c, YouTube_Shares__c, "
+                        "YouTube_Likes__c, YouTube_Comments__c, YouTube_Views_24h__c, YouTube_Shares_24h__c, "
+                        "YouTube_Metrics_Updated_At__c, Scheduled_For__c, CreatedDate "
+                        "FROM Anime_Content__c WHERE YouTube_Video_Id__c != null "
                         f"AND CreatedDate >= {since} ORDER BY CreatedDate DESC LIMIT 200")
         out["youtube_reels"] = len(rows)
         if not rows:
             return out
         found = stats_fn([r["YouTube_Video_Id__c"] for r in rows])
-        records = [{"attributes": {"type": "Anime_Content__c"}, "id": r["Id"], "YouTube_Views__c": found[r["YouTube_Video_Id__c"]]["views"]}
-                   for r in rows if "views" in found.get(r["YouTube_Video_Id__c"], {})
-                   and found[r["YouTube_Video_Id__c"]]["views"] != r.get("YouTube_Views__c")]
+        records = []
+        now = datetime.now(timezone.utc)
+        for r in rows:
+            m = found.get(r["YouTube_Video_Id__c"]) or {}
+            record = {"attributes": {"type": "Anime_Content__c"}, "id": r["Id"]}
+            changed = False
+            for api_key, sf_field in (("views", "YouTube_Views__c"), ("shares", "YouTube_Shares__c"),
+                                      ("likes", "YouTube_Likes__c"), ("comments", "YouTube_Comments__c")):
+                if api_key in m and m[api_key] != r.get(sf_field):
+                    record[sf_field] = m[api_key]
+                    changed = True
+            if m and "YouTube_Metrics_Updated_At__c" in r:
+                record["YouTube_Metrics_Updated_At__c"] = now_iso()
+                changed = True
+            published = _published_at(r.get("Scheduled_For__c") or r.get("CreatedDate"))
+            if r.get("YouTube_Views_24h__c") is None and published is not None and now - published >= timedelta(hours=24):
+                if "views" in m:
+                    record["YouTube_Views_24h__c"] = m["views"]
+                    changed = True
+                if "shares" in m:
+                    record["YouTube_Shares_24h__c"] = m["shares"]
+                    changed = True
+            if changed:
+                records.append(record)
         for i in range(0, len(records), 200):
             sf.request("PATCH", "composite/sobjects", {"allOrNone": False, "records": records[i:i + 200]})
         out["youtube_updated"] = len(records)

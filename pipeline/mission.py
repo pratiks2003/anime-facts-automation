@@ -142,7 +142,8 @@ def instagram_daily(sf, today: date) -> List[dict]:
 
 
 def youtube_reels(sf) -> Dict[str, dict]:
-    rows = sf.query("SELECT Id, External_Id__c, YouTube_Video_Id__c, YouTube_Avg_View_Pct__c, YouTube_Avg_View_Seconds__c "
+    rows = sf.query("SELECT Id, External_Id__c, YouTube_Video_Id__c, YouTube_Shares__c, YouTube_Shares_24h__c, "
+                    "YouTube_Avg_View_Pct__c, YouTube_Avg_View_Seconds__c "
                     "FROM Anime_Content__c WHERE YouTube_Video_Id__c != null ORDER BY CreatedDate DESC LIMIT 200")
     return {r["YouTube_Video_Id__c"]: r for r in rows}
 
@@ -155,10 +156,15 @@ def write_retention(sf, videos: dict, reels: Dict[str, dict]) -> int:
         pct, secs = m.get("averageViewPercentage"), m.get("averageViewDuration")
         if not reel or (pct is None and secs is None):
             continue
-        if pct == reel.get("YouTube_Avg_View_Pct__c") and secs == reel.get("YouTube_Avg_View_Seconds__c"):
+        shares = m.get("shares")
+        if (pct == reel.get("YouTube_Avg_View_Pct__c") and secs == reel.get("YouTube_Avg_View_Seconds__c")
+                and shares == reel.get("YouTube_Shares__c")):
             continue
-        records.append({"attributes": {"type": "Anime_Content__c"}, "id": reel["Id"],
-                        "YouTube_Avg_View_Pct__c": pct, "YouTube_Avg_View_Seconds__c": secs})
+        record = {"attributes": {"type": "Anime_Content__c"}, "id": reel["Id"],
+                  "YouTube_Avg_View_Pct__c": pct, "YouTube_Avg_View_Seconds__c": secs}
+        if shares is not None:
+            record["YouTube_Shares__c"] = shares
+        records.append(record)
     for i in range(0, len(records), 200):
         sf.request("PATCH", "composite/sobjects", {"allOrNone": False, "records": records[i:i + 200]})
     return len(records)

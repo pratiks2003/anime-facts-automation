@@ -44,12 +44,12 @@ class YouTubeStatsTests(unittest.TestCase):
             self.assertEqual(q["key"], ["k"])
             self.assertNotIn("maxResults", q)
             self.assertIsNone(req.get_header("Authorization"))
-            items = [{"id": i, "statistics": {"viewCount": "12", "likeCount": "3", "commentCount": "1"}} for i in ids]
+            items = [{"id": i, "statistics": {"viewCount": "12", "likeCount": "3", "commentCount": "1", "shareCount": "4"}} for i in ids]
             return Resp(json.dumps({"items": items}).encode())
 
         out = video_stats([f"v{i}" for i in range(120)] + ["v1", ""], opener=opener)
         self.assertEqual(calls, [50, 50, 20])
-        self.assertEqual(out["v7"], {"views": 12, "likes": 3, "comments": 1})
+        self.assertEqual(out["v7"], {"views": 12, "likes": 3, "comments": 1, "shares": 4})
 
 
 class FakeSF:
@@ -81,6 +81,21 @@ class YouTubeMetricsTests(unittest.TestCase):
         method, path, payload = sf.requests[0]
         self.assertEqual((method, path), ("PATCH", "composite/sobjects"))
         self.assertEqual(payload["records"], [{"attributes": {"type": "Anime_Content__c"}, "id": "a1", "YouTube_Views__c": 50}])
+
+    def test_fresh_shares_and_exact_24h_snapshot_are_written(self):
+        from pipeline.metrics import sync_youtube
+        sf = FakeSF([{"Id": "a1", "YouTube_Video_Id__c": "y1", "YouTube_Views__c": 50,
+                      "YouTube_Shares__c": 1, "YouTube_Likes__c": 4, "YouTube_Comments__c": 2,
+                      "YouTube_Views_24h__c": None, "YouTube_Shares_24h__c": None,
+                      "YouTube_Metrics_Updated_At__c": None,
+                      "Scheduled_For__c": "2026-12-06T20:00:00.000+0000", "CreatedDate": "2026-12-06T20:00:00.000+0000"}])
+        out = sync_youtube(sf, stats_fn=lambda ids: {"y1": {"views": 50, "shares": 7, "likes": 8, "comments": 3}})
+        self.assertEqual(out["youtube_updated"], 1)
+        record = sf.requests[0][2]["records"][0]
+        self.assertEqual(record["YouTube_Shares__c"], 7)
+        self.assertEqual(record["YouTube_Likes__c"], 8)
+        self.assertEqual(record["YouTube_Comments__c"], 3)
+        self.assertEqual(record["YouTube_Shares_24h__c"], 7)
 
     def test_youtube_errors_never_raise(self):
         from pipeline.metrics import sync_youtube

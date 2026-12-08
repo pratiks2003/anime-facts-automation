@@ -6,21 +6,68 @@
  * Agent decisions (an agent rejected a Reel, or chose not to plan a slot) are never overridden.
  */
 public with sharing class ReelRescue {
+    /** How long the agents get to act on a dead slot themselves, while there is still time before it. */
     public static final Integer WAIT_MINUTES = 30;
+    /** Once the slot time has passed, waiting is pure loss: a few minutes to let any in-flight update settle. */
+    public static final Integer DUE_WAIT_MINUTES = 5;
+    /**
+     * A slot this close has no time to spare, so the trigger rescues it the moment it dies instead of waiting for the
+     * next hourly tick. 8 Dec: the Midday Reel was skipped at 14:00 for a 13:30 slot and the hourly net would not have
+     * moved until 15:10.
+     */
+    public static final Integer URGENT_WITHIN_MINUTES = 45;
     public static final Integer WITHIN_HOURS = 6;
     public static final String ACTION = 'Rescue';
 
     public static List<Id> run(Datetime now) {
-        List<Id> rescued = new List<Id>();
-        List<Anime_Content__c> lost = [
+        Datetime normalWait = now.addMinutes(-WAIT_MINUTES);
+        Datetime dueWait = now.addMinutes(-DUE_WAIT_MINUTES);
+        return rescue([
             SELECT Id, External_Id__c, Status__c, Hold_Reason__c, Error_Message__c, Topic__c
             FROM Anime_Content__c
             WHERE Slot__c != null AND Slot__c != 'Manual'
                 AND Scheduled_For__c >= :now.addHours(-WITHIN_HOURS) AND Hold_Reason__c != 'Skipped: rescue failed'
-                AND LastModifiedDate < :now.addMinutes(-WAIT_MINUTES)
+                AND (LastModifiedDate < :normalWait OR (Scheduled_For__c <= :now AND LastModifiedDate < :dueWait))
                 AND (Status__c = 'Failed' OR (Approval_Status__c = 'Rejected' AND Hold_Reason__c LIKE 'Skipped%'))
             LIMIT 3
-        ];
+        ], now);
+    }
+
+    /**
+     * The same rescue, with no wait, for Reels we have just watched die close to their slot (ReelRescueQueueable).
+     * Every other guard still applies: one rescue per slot, never over a running job, never an agent's own decision.
+     */
+    public static List<Id> rescueNow(Set<Id> ids, Datetime now) {
+        return rescue([
+            SELECT Id, External_Id__c, Status__c, Hold_Reason__c, Error_Message__c, Topic__c
+            FROM Anime_Content__c
+            WHERE Id IN :ids AND Slot__c != null AND Slot__c != 'Manual'
+                AND Scheduled_For__c >= :now.addHours(-WITHIN_HOURS) AND Hold_Reason__c != 'Skipped: rescue failed'
+                AND (Status__c = 'Failed' OR (Approval_Status__c = 'Rejected' AND Hold_Reason__c LIKE 'Skipped%'))
+            LIMIT 3
+        ], now);
+    }
+
+    /** True when this update is the moment a slot Reel died close enough to its slot to need rescuing at once. */
+    public static Boolean justLostAndUrgent(Anime_Content__c c, Anime_Content__c old, Datetime now) {
+        if (c.Slot__c == null || c.Slot__c == 'Manual' || c.Scheduled_For__c == null) {
+            return false;
+        }
+        if (c.Scheduled_For__c > now.addMinutes(URGENT_WITHIN_MINUTES) || c.Scheduled_For__c < now.addHours(-WITHIN_HOURS)) {
+            return false;  // still time for the agents to act themselves, or far too late to matter
+        }
+        Boolean dead = c.Status__c == 'Failed'
+            || (c.Approval_Status__c == 'Rejected' && c.Hold_Reason__c != null && c.Hold_Reason__c.startsWith('Skipped'));
+        if (!dead || c.Hold_Reason__c == 'Skipped: rescue failed') {
+            return false;
+        }
+        Boolean wasDead = old != null && (old.Status__c == 'Failed'
+            || (old.Approval_Status__c == 'Rejected' && old.Hold_Reason__c != null && old.Hold_Reason__c.startsWith('Skipped')));
+        return !wasDead;  // only the moment it changes, never on every later touch
+    }
+
+    static List<Id> rescue(List<Anime_Content__c> lost, Datetime now) {
+        List<Id> rescued = new List<Id>();
         if (lost.isEmpty()) {
             return rescued;
         }

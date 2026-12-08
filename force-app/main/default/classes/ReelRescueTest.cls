@@ -39,4 +39,93 @@ private class ReelRescueTest {
         reel('R-RESCUE-4', 'Failed', 'Pending', null);
         Assert.areEqual(0, ReelRescue.run(Datetime.now()).size(), 'agents get ' + ReelRescue.WAIT_MINUTES + ' min to act first');
     }
+
+    static Anime_Content__c slotReel(String id, Datetime at) {
+        Anime_Content__c c = new Anime_Content__c(Name = id, External_Id__c = id, Format__c = 'Fact', Slot__c = 'Midday',
+            Scheduled_For__c = at, Status__c = 'Rendered', Approval_Status__c = 'Pending');
+        insert c;
+        return c;
+    }
+
+    @IsTest
+    static void aSlotAlreadyDueIsNotLeftWaitingHalfAnHour() {
+        // 8 Dec: the Midday Reel was skipped at 14:00 for a 13:30 slot. Waiting 30 minutes past the slot buys nothing.
+        InstaAgentTestUtil.settings(true, true);
+        Anime_Content__c c = reel('R-RESCUE-DUE', 'Failed', 'Pending', null);  // slot was an hour ago
+        Datetime soon = Datetime.now().addMinutes(ReelRescue.DUE_WAIT_MINUTES + 1);
+        Assert.areEqual(1, ReelRescue.run(soon).size(), 'an overdue slot moves after the short wait');
+    }
+
+    @IsTest
+    static void aSlotStillHoursAwayKeepsTheFullWaitForTheAgents() {
+        InstaAgentTestUtil.settings(true, true);
+        Anime_Content__c c = slotReel('R-RESCUE-LATER', Datetime.now().addHours(2));
+        update new Anime_Content__c(Id = c.Id, Status__c = 'Failed');
+        Assert.areEqual(0, ReelRescue.run(Datetime.now().addMinutes(ReelRescue.DUE_WAIT_MINUTES + 1)).size(),
+            'the agents get their 30 minutes while there is still time');
+    }
+
+    @IsTest
+    static void theMomentItDiesIsRecognisedOnlyOnce() {
+        Datetime now = Datetime.now();
+        Anime_Content__c live = new Anime_Content__c(Slot__c = 'Midday', Scheduled_For__c = now.addMinutes(10),
+            Status__c = 'Rendered', Approval_Status__c = 'Pending');
+        Anime_Content__c dead = new Anime_Content__c(Slot__c = 'Midday', Scheduled_For__c = now.addMinutes(10),
+            Status__c = 'Rendered', Approval_Status__c = 'Rejected', Hold_Reason__c = 'Skipped: fact problem, no remakes left');
+        Assert.isTrue(ReelRescue.justLostAndUrgent(dead, live, now), 'it just died, and the slot is minutes away');
+        Assert.isFalse(ReelRescue.justLostAndUrgent(dead, dead, now), 'a later touch is not a new death');
+        Assert.isFalse(ReelRescue.justLostAndUrgent(live, live, now), 'a healthy Reel is not rescued');
+
+        Anime_Content__c agentCall = dead.clone(false, true);
+        agentCall.Hold_Reason__c = 'Showrunner: off-brand';
+        Assert.isFalse(ReelRescue.justLostAndUrgent(agentCall, live, now), 'an agent decision is never overridden');
+
+        Anime_Content__c farOff = dead.clone(false, true);
+        farOff.Scheduled_For__c = now.addHours(2);
+        Assert.isFalse(ReelRescue.justLostAndUrgent(farOff, live, now), 'there is still time: the agents go first');
+
+        Anime_Content__c manual = dead.clone(false, true);
+        manual.Slot__c = 'Manual';
+        Assert.isFalse(ReelRescue.justLostAndUrgent(manual, live, now), 'manual Reels are nobody\'s slot');
+
+        Anime_Content__c twice = dead.clone(false, true);
+        twice.Hold_Reason__c = 'Skipped: rescue failed';
+        Assert.isFalse(ReelRescue.justLostAndUrgent(twice, live, now), 'one rescue per slot');
+    }
+
+    @IsTest
+    static void aDeathNearTheSlotStartsTheReplacementAtOnce() {
+        InstaAgentTestUtil.settings(true, true);
+        Anime_Content__c c = slotReel('R-RESCUE-NOW', Datetime.now().addMinutes(10));
+        Test.startTest();
+        // exactly what the quality gate does when it runs out of remakes on a fact problem
+        update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
+            Hold_Reason__c = 'Skipped: fact problem, no remakes left');
+        Test.stopTest();
+        Anime_Content__c after = [SELECT Status__c, Approval_Status__c, Hold_Reason__c, Topic__c FROM Anime_Content__c WHERE Id = :c.Id];
+        Assert.areEqual('Queued', after.Status__c, 'no wait at all: the replacement is already queued');
+        Assert.areEqual('Pending', after.Approval_Status__c);
+        Assert.isNull(after.Hold_Reason__c);
+        Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = :ReelRescue.ACTION]);
+    }
+
+    @IsTest
+    static void everySlotHasRoomToRecoverBeforeItsTime() {
+        // three render attempts take about 50 minutes: the window must guarantee more than that, whatever the slot time.
+        // The scheduler ticks hourly, so the worst case is a slot picked up (LEAD_MINUTES - 60) minutes before it.
+        Assert.isTrue(ReelSlotPlanner.LEAD_MINUTES - 60 >= 60,
+            'guaranteed runway is only ' + (ReelSlotPlanner.LEAD_MINUTES - 60) + ' minutes');
+    }
+
+    @IsTest
+    static void theImmediateRescueNeverBreaksTheThingThatCalledIt() {
+        // a rescue that cannot run must not take the quality gate's own update down with it
+        ReelRescueQueueable.failOnPurpose = true;
+        Test.startTest();
+        new ReelRescueQueueable(new Set<Id>()).execute(null);
+        Test.stopTest();
+        ReelRescueQueueable.failOnPurpose = false;
+        Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Rescue error'],
+            'it says so and leaves the hourly net to try again');
+    }
 }

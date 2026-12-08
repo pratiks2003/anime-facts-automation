@@ -22,7 +22,10 @@ public with sharing class ShowrunnerEvents {
             if (newlyHeld) {
                 events.add('EVENT reel_held: Reel ' + c.External_Id__c + ' was rendered but held. Hold reason: ' + c.Hold_Reason__c);
             } else if (newlyFailed) {
-                events.add('EVENT reel_failed: Reel ' + c.External_Id__c + ' failed. Error: ' + String.valueOf(c.Error_Message__c).abbreviate(600));
+                // String.valueOf(null) is null in Apex, and the NPE used to roll back the very update marking it Failed -
+                // leaving the Reel stuck in Generating, where nothing rescues it and the slot is lost silently
+                String why = c.Error_Message__c == null ? 'not recorded' : c.Error_Message__c.abbreviate(600);
+                events.add('EVENT reel_failed: Reel ' + c.External_Id__c + ' failed. Error: ' + why);
             }
         }
         if (!events.isEmpty() && Limits.getQueueableJobs() < Limits.getLimitQueueableJobs()) {

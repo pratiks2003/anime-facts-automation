@@ -446,6 +446,23 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   "arms":[...]}` or `{"name":"yttitle"}` in the playbook `experiments`; `cover_style_for` then assigns arms from a hash of the
   Reel id (even fill, same Reel always the same arm). The Planner may still set `coverStyle` for one Reel, and with no test
   declared nothing changes. Judge on yt_avg_index - Instagram's signal weight is ~0.17. Agent v45.
+- **A slot can no longer be lost to slow reflexes** (owner, 8 Dec: the 13:30 Midday slot was skipped; "I told you this
+  should be bulletproof"). Three faults compounded, all now fixed:
+  1. *No runway.* `ReelSlotPlanner.LEAD_MINUTES` is a WINDOW, not a lead: the scheduler ticks hourly, so a slot was picked
+     up anywhere from 0 to 60 minutes ahead. The Midday Reel was created at 13:10 for a 13:30 slot, spent 50 minutes on
+     three fact-checker remakes (07:40 → 08:29 GMT) and died at 14:00. LEAD_MINUTES is now **135**, so the tick before the
+     window always lands at least 75 minutes out, whatever the slot time.
+  2. *The net was hourly.* `ReelRescue` only ran from the hourly tick and required 30 minutes of quiet, so the replacement
+     would not have started until 15:10. `AnimeContentTrigger` → `ReelTriggerHandler` now calls
+     `ReelRescue.justLostAndUrgent` and enqueues `ReelRescueQueueable` the moment a slot Reel dies within
+     `URGENT_WITHIN_MINUTES` (45) of its time - no wait at all. A `rescuing` static stops the trigger re-entering, and a
+     failed rescue only logs, never breaking the update that fired it. The hourly path keeps the 30-minute wait while the
+     slot is still ahead (the agents go first) and drops to `DUE_WAIT_MINUTES` (5) once the slot time has passed.
+  3. *A latent trigger bug.* `String.valueOf(null)` is null in Apex, so `ShowrunnerEvents.afterUpdate` threw an NPE on a
+     Reel that failed with no `Error_Message__c` - which rolled back the very update marking it Failed, leaving it stuck
+     in Generating where `ReelRescue` (which looks for Failed/Rejected) never saw it. Found by a new test, not in the wild.
+  Still the backstop: `ReelScheduler.timeOutStaleJobs` marks a Reel Failed after 75 minutes of GitHub silence, which now
+  trips the immediate rescue too.
 - **Storage is bounded now, not just pruned** (owner, 8 Dec: "we have something in place that won't fill the SF storage
   right?"). The org was at 60% of 5 MB (~2,500 records at 2 KB each) with a nightly `DataRetention` that only had age
   rules - and fan ideas were growing 44 a day with almost none ever used (428 "New", 1 "Used"), which fills the org in about

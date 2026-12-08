@@ -53,8 +53,16 @@ public with sharing class ReelSlotPlanner {
         }
         return Pattern.matches('([01][0-9]|2[0-3]):[0-5][0-9]', t) ? t : CAROUSEL_DEFAULT_TIME;
     }
-    /** Dispatch this long before the slot so the Reel is rendered and posted on time. */
-    public static final Integer LEAD_MINUTES = 60;
+    /**
+     * Dispatch this long before the slot so the Reel is rendered and posted on time.
+     *
+     * This is a WINDOW, not a lead: the scheduler ticks hourly, so a slot is picked up at the first tick inside the
+     * window and the real runway is anywhere from 0 to LEAD_MINUTES. At 60 it was luck. On 8 Dec the Midday Reel was
+     * created 20 minutes before its slot, used 50 of them on three fact-checker remakes, and the slot was lost.
+     * At 135 the tick before the window always lands at least 75 minutes out - enough for three render attempts and a
+     * rescue - whatever the slot time happens to be.
+     */
+    public static final Integer LEAD_MINUTES = 135;
     /** Missed slots younger than this are still produced (e.g. scheduler outage). */
     public static final Integer CATCH_UP_MINUTES = 180;
 

@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -126,8 +127,22 @@ def _api(token: str, path: str, params: dict, opener, body: Optional[dict] = Non
     req.add_header("Authorization", f"Bearer {token}")
     if body is not None:
         req.add_header("Content-Type", "application/json; charset=UTF-8")
-    with opener(req, timeout=30) as r:
-        return json.loads(r.read().decode())
+    try:
+        with opener(req, timeout=30) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as exc:
+        try:
+            payload = json.loads(exc.read().decode("utf-8", errors="replace"))
+        except json.JSONDecodeError:
+            payload = {}
+        error = payload.get("error") if isinstance(payload, dict) else {}
+        error = error if isinstance(error, dict) else {}
+        errors = error.get("errors")
+        errors = errors if isinstance(errors, list) else []
+        reason = errors[0].get("reason") if errors and isinstance(errors[0], dict) else error.get("status")
+        message = error.get("message") or exc.reason
+        detail = f"{reason}: {message}" if reason and reason != message else str(message)
+        raise RuntimeError(f"YouTube API HTTP {exc.code}: {detail}") from exc
 
 
 def my_channel_id(token: str, opener=urllib.request.urlopen) -> Optional[str]:

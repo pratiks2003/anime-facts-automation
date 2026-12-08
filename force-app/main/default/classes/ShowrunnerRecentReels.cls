@@ -44,8 +44,11 @@ public with sharing class ShowrunnerRecentReels {
         List<Map<String, Object>> rows = new List<Map<String, Object>>();
         for (Anime_Content__c c : [
             SELECT External_Id__c, CreatedDate, Slot__c, Anime__r.Name, Format__c, Topic__c, Status__c, Quality_Score__c, Performance_Index__c, Verdict__c,
-                YouTube_Views__c, YouTube_Video_Id__c, YouTube_Avg_View_Pct__c, YouTube_Avg_View_Seconds__c, YouTube_Index__c,
-                Hold_Reason__c, Showrunner_Directive__c, (SELECT Views__c, Reach__c, Shares__c, Saves__c, Avg_Watch_Time_Ms__c, Published_At__c, Metrics_Updated_At__c FROM Social_Posts__r LIMIT 1)
+                YouTube_Views__c, YouTube_Shares__c, YouTube_Video_Id__c, YouTube_Avg_View_Pct__c, YouTube_Avg_View_Seconds__c,
+                YouTube_Views_24h__c, YouTube_Shares_24h__c, YouTube_Metrics_Updated_At__c, YouTube_Index__c,
+                Hold_Reason__c, Showrunner_Directive__c, (SELECT Views__c, Reach__c, Shares__c, Saves__c, Avg_Watch_Time_Ms__c,
+                    Views_24h__c, Reach_24h__c, Shares_24h__c, Saves_24h__c, Avg_Watch_Time_24h_Ms__c,
+                    Published_At__c, Metrics_Updated_At__c, Metrics_24h_At__c FROM Social_Posts__r LIMIT 1)
             FROM Anime_Content__c ORDER BY CreatedDate DESC LIMIT :n
         ]) {
             Social_Post__c p = c.Social_Posts__r.isEmpty() ? null : c.Social_Posts__r[0];
@@ -56,8 +59,18 @@ public with sharing class ShowrunnerRecentReels {
                 'views' => p == null ? null : p.Views__c, 'reach' => p == null ? null : p.Reach__c,
                 'shares' => p == null ? null : p.Shares__c, 'saves' => p == null ? null : p.Saves__c,
                 'avg_watch_seconds' => p == null || p.Avg_Watch_Time_Ms__c == null ? null : p.Avg_Watch_Time_Ms__c / 1000,
+                'instagram_24h' => p == null ? null : new Map<String, Object>{
+                    'views' => p.Views_24h__c, 'reach' => p.Reach_24h__c, 'shares' => p.Shares_24h__c,
+                    'saves' => p.Saves_24h__c,
+                    'avg_watch_seconds' => p.Avg_Watch_Time_24h_Ms__c == null ? null : p.Avg_Watch_Time_24h_Ms__c / 1000,
+                    'captured_at' => p.Metrics_24h_At__c
+                },
                 'performance_index' => c.Performance_Index__c, 'verdict' => c.Verdict__c,
-                'youtube_views' => c.YouTube_Video_Id__c == null ? null : c.YouTube_Views__c, 'youtube_avg_view_pct' => c.YouTube_Avg_View_Pct__c, 'youtube_avg_view_seconds' => c.YouTube_Avg_View_Seconds__c, 'youtube_index' => c.YouTube_Index__c,
+                'youtube_views' => c.YouTube_Video_Id__c == null ? null : c.YouTube_Views__c,
+                'youtube_shares' => c.YouTube_Shares__c,
+                'youtube_avg_view_pct' => c.YouTube_Avg_View_Pct__c, 'youtube_avg_view_seconds' => c.YouTube_Avg_View_Seconds__c,
+                'youtube_views_24h' => c.YouTube_Views_24h__c, 'youtube_shares_24h' => c.YouTube_Shares_24h__c,
+                'youtube_metrics_updated_at' => c.YouTube_Metrics_Updated_At__c, 'youtube_index' => c.YouTube_Index__c,
                 'post_age_hours' => p == null || p.Published_At__c == null ? null : hours(p.Published_At__c),
                 'metrics_age_hours' => p == null || p.Metrics_Updated_At__c == null ? null : hours(p.Metrics_Updated_At__c),
                 'look' => look(c.Showrunner_Directive__c)

@@ -222,6 +222,12 @@
         <field>Anime_Content__c.YouTube_Views__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Anime_Content__c.YouTube_Shares__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Anime_Content__c.YouTube_Likes__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Anime_Content__c.YouTube_Comments__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Anime_Content__c.YouTube_Views_24h__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Anime_Content__c.YouTube_Shares_24h__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Anime_Content__c.YouTube_Metrics_Updated_At__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
         <field>Anime_Content__c.YouTube_Cover_Set__c</field>
@@ -792,6 +798,12 @@
         <field>Social_Post__c.Metrics_Updated_At__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Social_Post__c.Views_24h__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Social_Post__c.Reach_24h__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Social_Post__c.Shares_24h__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Social_Post__c.Saves_24h__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Social_Post__c.Avg_Watch_Time_24h_Ms__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Social_Post__c.Metrics_24h_At__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
         <field>Social_Post__c.Permalink__c</field>

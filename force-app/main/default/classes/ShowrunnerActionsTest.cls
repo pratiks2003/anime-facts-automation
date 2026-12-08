@@ -6,7 +6,8 @@ private class ShowrunnerActionsTest {
         insert new Anime_Content__c(Name = 'R1', External_Id__c = 'SR-1', Format__c = 'Quiz', Status__c = 'Rendered',
             Approval_Status__c = 'Pending', Hold_Reason__c = 'Quality score 7.5 is below the bar of 8',
             Render_Report__c = '{"visual_qa":{"edit_score":8,"issues":[]},"fact_check":{"pass":true}}',
-            Script_JSON__c = '{"scenes":[{"role":"hook","narration":"Hi"}]}', YouTube_Video_Id__c = 'yt123', YouTube_Views__c = 4321);
+            Script_JSON__c = '{"scenes":[{"role":"hook","narration":"Hi"}]}', YouTube_Video_Id__c = 'yt123',
+            YouTube_Views__c = 4321, YouTube_Shares__c = 12, YouTube_Views_24h__c = 4000, YouTube_Shares_24h__c = 10);
         insert new Anime_Content__c(Name = 'R2', External_Id__c = 'SR-2', Format__c = 'Fact', Status__c = 'Rendered',
             Approval_Status__c = 'Pending', Render_Report__c = '{"visual_qa":{"edit_score":5}}');
         insert new Trend_Brief__c(Name = 'b', Brief_Date__c = Date.today(), Summary__c = 's',
@@ -29,6 +30,7 @@ private class ShowrunnerActionsTest {
         q.reelId = 'SR-1';
         String report = ShowrunnerReelReport.run(new List<ShowrunnerReelReport.Request>{ q })[0].reportJson;
         Assert.isTrue(report.contains('remakes_left') && report.contains('edit_score') && report.contains('"youtube_views":4321'), report);
+        Assert.isTrue(report.contains('"youtube_shares":12') && report.contains('"youtube_views_24h":4000') && report.contains('"youtube_shares_24h":10'), report);
         Assert.isTrue(ShowrunnerTrends.run(new List<ShowrunnerTrends.Request>{ new ShowrunnerTrends.Request() })[0].trendsJson.contains('One Piece'));
         Assert.areEqual('[]', ShowrunnerLessons.run(new List<ShowrunnerLessons.Request>{ new ShowrunnerLessons.Request() })[0].lessonsJson);
     }

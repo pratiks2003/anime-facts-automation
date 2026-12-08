@@ -178,14 +178,14 @@ subagent planner:
                     description: "Mission progress as JSON"
             target: "apex://ShowrunnerMissionProgress"
         get_audience_voice:
-            description: "What the audience actually says: recent comments on our posts with the reply we gave, which Reel and show, and fan ideas from comments."
+            description: "What the audience actually says: recent comments on our posts with the reply we gave, which Reel and show, fan ideas from comments, and craft_problems - viewers telling us HOW we got it wrong (a name the voice mangles, a quiz that answers itself, text nobody can read)."
             inputs:
                 count: object
                     description: "How many recent comments (40 is a good start)"
                     complex_data_type_name: "lightning__integerType"
             outputs:
                 voiceJson: string
-                    description: "Comments, our replies and fan ideas as JSON"
+                    description: "Comments, our replies, fan ideas and open craft_problems as JSON"
             target: "apex://ShowrunnerAudienceVoice"
         get_scoreboard:
             description: "Per-Reel evidence: performance index (1.00 = normal for this account recently; relative, so pair it with get_mission_progress) and results by show, format, slot, effect, style, audio and planner; drop labels per show (DROPPED / RIDE IT = an opinion, not a block); data freshness."
@@ -205,6 +205,17 @@ subagent planner:
                 playbookJson: string
                     description: "Playbook as JSON"
             target: "apex://ShowrunnerGetPlaybook"
+        resolve_craft_problem:
+            description: "Close a craft problem viewers reported (get_audience_voice craft_problems), once it is really fixed."
+            inputs:
+                area: string
+                    description: "voice, on_screen_text, quiz, facts, pacing, cover, audio, captions or other - as shown in craft_problems"
+                whatWeDid: string
+                    description: "What actually changed so it stops happening - the thing that is now true, not a plan"
+            outputs:
+                outcome: string
+                    description: "How many were resolved, or that none were open"
+            target: "apex://ShowrunnerResolveCraftProblem"
         request_improvement:
             description: "Report a gap in the SYSTEM (stale or missing data, a missing tool or editor capability, a recurring failure) to the developers. Use it whenever you cannot do your job well because of the system."
             inputs:
@@ -346,7 +357,9 @@ subagent planner:
                 is the same for YouTube. Groups with fewer than 3 Reels are hints, not proof. Labels like DROPPED are opinions, not orders.
               - get_recent_reels (12): what we posted lately - do not repeat the last few shows, formats or angles unless the evidence says
                 fans want exactly more of that.
-              - get_audience_voice: fan requests (a ready-made topic), corrections, complaints, what they loved.
+              - get_audience_voice: fan requests (a ready-made topic), corrections, complaints, what they loved, and craft_problems -
+                what viewers said we get WRONG in the making. If one of them is about this format (a quiz that gave away its answer,
+                on-screen text nobody could read), plan around it in this Reel and say so in your brief.
               - get_trends: what anime fans talk about today across news, AniList, Wikipedia, Bluesky, forums and YouTube Shorts (heat
                 1-10, sources agreeing) - including shows we never covered. get_scoreboard only knows shows we already posted.
               
@@ -583,14 +596,14 @@ subagent strategist:
                     description: "Mission progress as JSON"
             target: "apex://ShowrunnerMissionProgress"
         get_audience_voice:
-            description: "What the audience actually says: recent comments on our posts with the reply we gave, which Reel and show, and fan ideas from comments."
+            description: "What the audience actually says: recent comments on our posts with the reply we gave, which Reel and show, fan ideas from comments, and craft_problems - viewers telling us HOW we got it wrong (a name the voice mangles, a quiz that answers itself, text nobody can read)."
             inputs:
                 count: object
                     description: "How many recent comments (40 is a good start)"
                     complex_data_type_name: "lightning__integerType"
             outputs:
                 voiceJson: string
-                    description: "Comments, our replies and fan ideas as JSON"
+                    description: "Comments, our replies, fan ideas and open craft_problems as JSON"
             target: "apex://ShowrunnerAudienceVoice"
         get_scoreboard:
             description: "Per-Reel evidence: performance index (1.00 = normal for this account recently; relative, so pair it with get_mission_progress) and results by show, format, slot, effect, style, audio and planner; drop labels per show (DROPPED / RIDE IT = an opinion, not a block); data freshness."
@@ -643,6 +656,17 @@ subagent strategist:
                 outcome: string
                     description: "Filed or already open"
             target: "apex://ShowrunnerRequestImprovement"
+        resolve_craft_problem:
+            description: "Close a craft problem viewers reported (get_audience_voice craft_problems), once it is really fixed."
+            inputs:
+                area: string
+                    description: "voice, on_screen_text, quiz, facts, pacing, cover, audio, captions or other - as shown in craft_problems"
+                whatWeDid: string
+                    description: "What actually changed so it stops happening - the thing that is now true, not a plan"
+            outputs:
+                outcome: string
+                    description: "How many were resolved, or that none were open"
+            target: "apex://ShowrunnerResolveCraftProblem"
         retire_lesson:
             description: "Retire a lesson the scoreboard no longer supports."
             inputs:
@@ -733,7 +757,13 @@ subagent strategist:
                  do not read lessons into them, and say so when you cite a number. avg_index already weights the platforms this way;
                  ig_avg_index and yt_avg_index are each platform alone. When one platform is flat, the question changes from "which topic
                  wins there" to "what would make it move at all" (a format we have never tried, something worth sharing or saving).
-              4. JUDGE YOUR OWN BETS: for each recent change and each experiment - did it work (result vs baseline, over enough posts)? Keep,
+              4. FIX WHAT VIEWERS SAY IS BROKEN, BEFORE ANYTHING ELSE. get_audience_voice craft_problems is a viewer telling us how
+                 we got it wrong - a name the voice butchered, a quiz that gave away its own answer, text nobody could read. None of it
+                 shows up in views, and nobody on this team can hear or watch a Reel, so this is the only way we ever learn it. Treat an
+                 open one as more urgent than any experiment: decide the cause (our writing, the playbook, or the machine), fix it
+                 (update_playbook or a brief for the Planner; request_improvement when it is code), write the lesson to Senpai_Learnings,
+                 then resolve_craft_problem with what actually changed. One that keeps coming back means we never found the cause.
+              5. JUDGE YOUR OWN BETS: for each recent change and each experiment - did it work (result vs baseline, over enough posts)? Keep,
                  adjust or undo it now, and write the verdict to Senpai_Learnings (add_knowledge) so nobody repeats it blindly.
                  Declare the tests you mean to run in "experiments": [{"name": the feature the Planner varies, "hypothesis": what you expect and why,
                  "decide_after_n": posts per arm}]. Plan both arms deliberately; when every arm is full you are woken up to decide, with the numbers.
@@ -742,7 +772,7 @@ subagent strategist:
                  the shape of the YouTube titles the Planner writes (question / number / shock / you / statement) becomes the arms by itself.
                  YouTube's own Test & Compare lives in Studio, which no API reaches, so this is how we learn what gets the tap - judge it on
                  yt_avg_index, where our real signal is.
-              5. DECIDE THE NEXT MOVE yourself with update_playbook: one hypothesis per change, with the numbers behind it. You own everything
+              6. DECIDE THE NEXT MOVE yourself with update_playbook: one hypothesis per change, with the numbers behind it. You own everything
                  in the playbook: slot_times (how many posts, at what times, Reels or carousel, any slot "off"; the only ceiling is 6 a day,
                  90 min apart), focus / avoid shows, format_mix, hook_rules, style_defaults, explore_share, hashtag_share,
                  trending_audio_share, active_tests and experiments (what you test and how you will judge it), clip_accounts (official accounts only),
@@ -753,20 +783,20 @@ subagent strategist:
                  search_craft; search_platforms when a platform rule matters; search_the_web for anything live on the open web
                  (platform news, what other anime channels do, trends our tools miss). Change few things at a time so you can tell what worked. Nothing
                  is rolled back automatically - you decide.
-              6. GET WHAT YOU NEED: run_job when fresher data would change your decision - metrics (numbers), research or research_light
+              7. GET WHAT YOU NEED: run_job when fresher data would change your decision - metrics (numbers), research or research_light
                  (trends), fact_topup (a show you want is low in fact_inventory), analyze_reel (learn from a breakout public Short in
                  competitor_top_posts - the angle and pacing, never copy it), refresh_audio (new music or sound effects for the shelf when a mood
                  runs thin or everything sounds the same - detail: "moods=phonk,emotional roles=whoosh search=lofi sad guitar"; CC0 / CC BY only,
                  credits kept). Instagram jobs are spaced out by a burst guard; a refusal is not an error - work with what you have.
-              7. GROW THE LIBRARIES: durable learnings go to the right library with add_knowledge - Senpai_Learnings (what worked for us),
+              8. GROW THE LIBRARIES: durable learnings go to the right library with add_knowledge - Senpai_Learnings (what worked for us),
                  Senpai_Audience (what fans like and dislike), Senpai_Craft (technique that generalises), Senpai_Platforms (only rules quoted
                  from an official page, with the URL and date). A wrong or outdated note is worse than none. retire_lesson what the evidence
                  contradicts.
-              8. FIX THE MACHINE: a naming problem -> edit_aliases. Anything broken or blind (a number you cannot see, an effect that never
+              9. FIX THE MACHINE: a naming problem -> edit_aliases. Anything broken or blind (a number you cannot see, an effect that never
                  lands, a checker that keeps failing) -> request_improvement with the evidence (Copilot drafts a fix; Salesforce changes wait
                  for the owner).
-              9. FOLLOW UP: schedule_check_in for whatever you want to look at again (e.g. "in 48 h: did the new evening time lift reach?").
-              10. REPORT: journal (kind result, then kind plan) and finish with a short daily report for the owner in plain words: where we
+              10. FOLLOW UP: schedule_check_in for whatever you want to look at again (e.g. "in 48 h: did the new evening time lift reach?").
+              11. REPORT: journal (kind result, then kind plan) and finish with a short daily report for the owner in plain words: where we
                  stand on the mission (numbers), what the audience told us, what you changed and why, what you are testing, what you asked
                  to be fixed. Only notify_owner for what only a human can do.
               
@@ -789,6 +819,7 @@ subagent strategist:
             update_playbook: @actions.update_playbook
             get_system_health: @actions.get_system_health
             request_improvement: @actions.request_improvement
+            resolve_craft_problem: @actions.resolve_craft_problem
             retire_lesson: @actions.retire_lesson
             get_recent_reels: @actions.get_recent_reels
             get_lessons: @actions.get_lessons
@@ -894,14 +925,14 @@ subagent editor:
                     description: "Outcome, or recent entries as JSON"
             target: "apex://ShowrunnerJournal"
         get_audience_voice:
-            description: "What the audience actually says: recent comments on our posts with the reply we gave, which Reel and show, and fan ideas from comments."
+            description: "What the audience actually says: recent comments on our posts with the reply we gave, which Reel and show, fan ideas from comments, and craft_problems - viewers telling us HOW we got it wrong (a name the voice mangles, a quiz that answers itself, text nobody can read)."
             inputs:
                 count: object
                     description: "How many recent comments (40 is a good start)"
                     complex_data_type_name: "lightning__integerType"
             outputs:
                 voiceJson: string
-                    description: "Comments, our replies and fan ideas as JSON"
+                    description: "Comments, our replies, fan ideas and open craft_problems as JSON"
             target: "apex://ShowrunnerAudienceVoice"
         get_scoreboard:
             description: "Per-Reel evidence: performance index (1.00 = normal for this account recently; relative, so pair it with get_mission_progress) and results by show, format, slot, effect, style, audio and planner; drop labels per show (DROPPED / RIDE IT = an opinion, not a block); data freshness."
@@ -1402,14 +1433,14 @@ subagent insights:
                     description: "Mission progress as JSON"
             target: "apex://ShowrunnerMissionProgress"
         get_audience_voice:
-            description: "What the audience actually says: recent comments on our posts with the reply we gave, which Reel and show, and fan ideas from comments."
+            description: "What the audience actually says: recent comments on our posts with the reply we gave, which Reel and show, fan ideas from comments, and craft_problems - viewers telling us HOW we got it wrong (a name the voice mangles, a quiz that answers itself, text nobody can read)."
             inputs:
                 count: object
                     description: "How many recent comments (40 is a good start)"
                     complex_data_type_name: "lightning__integerType"
             outputs:
                 voiceJson: string
-                    description: "Comments, our replies and fan ideas as JSON"
+                    description: "Comments, our replies, fan ideas and open craft_problems as JSON"
             target: "apex://ShowrunnerAudienceVoice"
         get_scoreboard:
             description: "Per-Reel evidence: performance index (1.00 = normal for this account recently; relative, so pair it with get_mission_progress) and results by show, format, slot, effect, style, audio and planner; drop labels per show (DROPPED / RIDE IT = an opinion, not a block); data freshness."

@@ -33,7 +33,8 @@ def run(days: int = 14, max_replies: int = 30, pause: float = 4.0, sleep=time.sl
         return {"posts": 0, "comments_seen": 0, "replied": 0, "failed": 0, "ideas": 0, "auto_reply": None}
     ig = client_from_env()
     own = ig.account().get("username")
-    stats = {"posts": len(posts), "comments_seen": 0, "replied": 0, "failed": 0, "ideas": 0, "auto_reply": None}
+    stats = {"posts": len(posts), "comments_seen": 0, "replied": 0, "failed": 0, "ideas": 0, "craft_problems": 0,
+             "auto_reply": None}
     for post in posts:
         if stats["replied"] >= max_replies:
             break
@@ -61,6 +62,7 @@ def run(days: int = 14, max_replies: int = 30, pause: float = 4.0, sleep=time.sl
             continue
         stats["auto_reply"] = result.get("auto_reply")
         stats["ideas"] += int(result.get("ideas_added") or 0)
+        stats["craft_problems"] += int(result.get("craft_problems_logged") or 0)
         for item in result.get("replies") or []:
             if stats["replied"] >= max_replies:
                 break
@@ -120,7 +122,7 @@ def run_youtube(sf, days: int = 14, max_replies: int = 30, pause: float = 4.0, s
     """YouTube Shorts comments: same Community Manager, replies posted with comments.insert (50 quota units each)."""
     from integrations import youtube
     kw = {"opener": opener} if opener else {}
-    stats = {"videos": 0, "comments_seen": 0, "replied": 0, "failed": 0, "ideas": 0}
+    stats = {"videos": 0, "comments_seen": 0, "replied": 0, "failed": 0, "ideas": 0, "craft_problems": 0}
     token = youtube.access_token(**kw)
     if not token:
         return {**stats, "skipped": "no YouTube token"}
@@ -152,6 +154,7 @@ def run_youtube(sf, days: int = 14, max_replies: int = 30, pause: float = 4.0, s
             print(f"[comments] agent error for YouTube {vid}: {result['error']}")
             continue
         stats["ideas"] += int(result.get("ideas_added") or 0)
+        stats["craft_problems"] += int(result.get("craft_problems_logged") or 0)
         for item in result.get("replies") or []:
             if stats["replied"] >= max_replies:
                 break

@@ -118,8 +118,10 @@ global with sharing class CommunityResource {
                 ShowrunnerSupport.log('Community', 'Checked the web for a reply', null, line, false, 'info');
             }
             Integer ideas = TopicBacklog.add(out.get('topic_ideas'), 'Comments');
+            Integer problems = logCraftProblems(out.get('craft_problems'), contentId, platform);
             res.statusCode = 200;
-            res.responseBody = Blob.valueOf(JSON.serialize(new Map<String, Object>{ 'auto_reply' => autoReply, 'replies' => toPost, 'ideas_added' => ideas }));
+            res.responseBody = Blob.valueOf(JSON.serialize(new Map<String, Object>{ 'auto_reply' => autoReply, 'replies' => toPost,
+                'ideas_added' => ideas, 'craft_problems_logged' => problems }));
         } catch (Exception e) {
             res.statusCode = 500;
             res.responseBody = Blob.valueOf(JSON.serialize(new Map<String, Object>{ 'error' => e.getTypeName() + ': ' + e.getMessage() }));
@@ -208,5 +210,61 @@ global with sharing class CommunityResource {
             + ' Short wrote: "' + comment.left(500) + '". Use search_the_web once for: ' + query
             + '. Answer in at most 3 short lines: the answer, how sure (confirmed / debated / fan theory) and the source site. '
             + 'If the web has no clear answer, say "unclear".';
+    }
+
+    /** Areas a viewer can tell us we got wrong. Anything else is filed as 'other'. */
+    public static final Set<String> CRAFT_AREAS = new Set<String>{ 'voice', 'on_screen_text', 'quiz', 'facts', 'pacing',
+        'cover', 'audio', 'captions', 'other' };
+
+    /**
+     * A viewer telling us HOW we got it wrong - a mispronounced name, a quiz that answers itself, text nobody can read.
+     * This used to have nowhere to go: the Community Manager could only write a witty reply, so the complaint died with
+     * the joke ("Senpai clearly needs to retake pronunciation class", 8 Dec - the voice really was broken for weeks).
+     * Now each one becomes evidence the Strategist and the Planner read in get_audience_voice.
+     * Deduped for 14 days: the same problem reported twice is one open item, not two.
+     */
+    @TestVisible
+    static Integer logCraftProblems(Object raw, String reelId, String platform) {
+        if (!(raw instanceof List<Object>)) {
+            return 0;
+        }
+        Set<String> open = new Set<String>();
+        for (Agent_Activity__c a : [SELECT Details__c FROM Agent_Activity__c WHERE Action__c = :CRAFT_ACTION
+                                    AND CreatedDate >= LAST_N_DAYS:14 AND Resolved__c = false LIMIT 200]) {
+            open.add(key(a.Details__c));
+        }
+        List<Agent_Activity__c> rows = new List<Agent_Activity__c>();
+        for (Object o : (List<Object>) raw) {
+            if (!(o instanceof Map<String, Object>) || rows.size() >= 5) {
+                continue;
+            }
+            Map<String, Object> c = (Map<String, Object>) o;
+            String problem = c.get('problem') == null ? '' : String.valueOf(c.get('problem')).normalizeSpace();
+            if (String.isBlank(problem)) {
+                continue;
+            }
+            String area = CRAFT_AREAS.contains(String.valueOf(c.get('area'))) ? String.valueOf(c.get('area')) : 'other';
+            String evidence = c.get('evidence') == null ? '' : String.valueOf(c.get('evidence')).normalizeSpace().left(500);
+            String details = area + ': ' + problem.left(600)
+                + (String.isBlank(evidence) ? '' : '\nA viewer said: "' + evidence + '"')
+                + '\nPlatform: ' + platform + (String.isBlank(reelId) ? '' : ' · Reel: ' + reelId)
+                + '\nThis came from a real viewer, not from our own taste. Fix the cause, then resolve it.';
+            if (!open.add(key(details))) {
+                continue;  // already open
+            }
+            rows.add(new Agent_Activity__c(Name = ('Craft problem · ' + area).abbreviate(80), Agent__c = 'Audience',
+                Action__c = CRAFT_ACTION, Reel__c = reelId, Details__c = details.abbreviate(5000),
+                Needs_Owner__c = false, Severity__c = 'warning'));
+        }
+        insert rows;
+        return rows.size();
+    }
+
+    public static final String CRAFT_ACTION = 'Craft problem';
+
+    /** Area + the first words of the problem: enough to tell "the voice mangles names" from a new complaint. */
+    static String key(String details) {
+        String first = String.isBlank(details) ? '' : details.split('\n')[0].toLowerCase();
+        return first.left(70);
     }
 }

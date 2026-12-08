@@ -35,8 +35,21 @@ public with sharing class ShowrunnerAudienceVoice {
             ideas.add(new Map<String, Object>{ 'idea' => t.Name, 'show' => t.Anime__c, 'format' => t.Format__c, 'source' => t.Source__c,
                 'status' => t.Status__c, 'votes' => t.Votes__c, 'when' => t.CreatedDate });
         }
+        // What viewers told us is WRONG with how we make them - the one kind of feedback no number of ours can show
+        List<Map<String, Object>> craft = new List<Map<String, Object>>();
+        for (Agent_Activity__c a : [SELECT CreatedDate, Details__c, Reel__c FROM Agent_Activity__c
+                                    WHERE Action__c = :CommunityResource.CRAFT_ACTION AND Resolved__c = false
+                                    ORDER BY CreatedDate DESC LIMIT 20]) {
+            craft.add(new Map<String, Object>{ 'when' => a.CreatedDate, 'reel' => a.Reel__c, 'problem' => a.Details__c });
+        }
         Result r = new Result();
         r.voiceJson = JSON.serialize(new Map<String, Object>{ 'comments' => comments, 'fan_ideas' => ideas,
+            'craft_problems' => craft,
+            'craft_problems_mean' => 'Viewers telling us how we got it wrong - a name the voice mangles, a quiz that answers '
+                + 'itself, text nobody can read. These outrank our own taste and they never show up in views: a Reel with a '
+                + 'butchered name still gets views, it just gets fewer of them for a reason nothing else can see. Fix the cause '
+                + '(ask for a code change with request_improvement if it is the machine, not the writing), say so in the journal, '
+                + 'and resolve it. An open one that keeps coming back is the most expensive thing on this list.',
             'note' => 'Instagram and YouTube comments. On YouTube, replies under our replies are included (in_reply_to); on Instagram only top-level comments are collected so far.' });
         return new List<Result>{ r };
     }

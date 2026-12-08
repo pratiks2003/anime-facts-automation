@@ -45,6 +45,10 @@
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>ShowrunnerResolveCraftProblem</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>ShowrunnerRetireLesson</apexClass>
         <enabled>true</enabled>
     </classAccesses>

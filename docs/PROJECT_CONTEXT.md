@@ -446,6 +446,26 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   "arms":[...]}` or `{"name":"yttitle"}` in the playbook `experiments`; `cover_style_for` then assigns arms from a hash of the
   Reel id (even fill, same Reel always the same arm). The Planner may still set `coverStyle` for one Reel, and with no test
   declared nothing changes. Judge on yt_avg_index - Instagram's signal weight is ~0.17. Agent v45.
+- **Viewers can report a defect now** (owner, 8 Dec: "do the smart thing"). Three comments on the Bleach Shorts named three
+  real faults, and the system had no way to carry any of them: the Community Manager's output was only `replies` and
+  `topic_ideas`, so "u definitely butchered that name" became a witty reply and died there. No agent can hear a Reel and no
+  number moves when the voice is wrong, so comments are the only sense we have for craft.
+  The template now also returns `craft_problems` (area, problem, evidence); `CommunityResource.logCraftProblems` writes each
+  as an `Agent_Activity__c` ('Craft problem', agent Audience, warning, deduped for 14 days while open);
+  `get_audience_voice` returns the open ones; and `resolve_craft_problem` (ShowrunnerResolveCraftProblem) closes one only
+  with what actually changed. The Strategist's step 4 is now "fix what viewers say is broken, before anything else" and the
+  Planner reads them too. Agent v46.
+- **What the viewers caught, and the fixes** (8 Dec):
+  - *Voice*: `video/pronounce.py` was respelling ordinary English words. "One Piece" was spoken "One Peese" and "Tite Kubo"
+    "Teet Koo-boh". New names are now checked against `assets/english_words.txt.gz` (Webster's Second, 1934 copyright
+    lapsed, 227k words) via `is_ordinary_english`, with `NAMES_ANYWAY` for names that are also dictionary words (asta,
+    maomao, sode, haki). `tools/prune_pronunciations.py` dropped the 55 bad entries; 79 real names remain.
+  - *Quiz*: "Guess The Kuchiki" answered itself. `writer.quiz_answer_names` reads the names out of the THE ANSWER scene
+    (minus the show name and English words); `quiz_clue_leaks` goes into the writer's revision round; `hide_quiz_answer`
+    scrubs the title and on-screen text as a last net in run_reel. Spoken clues are never silently reworded.
+  - *Replies*: every YouTube reply was recorded as Failed - they posted, but ids are ~49 chars and
+    `Instagram_Reply_Id__c` held 40. Widened to 120, relabelled "Reply ID", and `comments.record_posted` now records a live
+    reply as Posted even when the id will not fit. The 16 existing rows were corrected.
 - **Formats are open** (owner, 8 Dec: "learn outside our declared format"): `Format__c` is no longer a restricted picklist
   and ShowrunnerSubmitPlan accepts any short format name (<= 40 chars, letters/numbers/space/-/'/&//), telling the Planner
   "NEW FORMAT: we have never posted a ... before". Before this it silently dropped an unknown format. The daily rival study

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_8</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_9</activeVersionIdentifier>
     <description>Agent: drafts replies to Instagram comments and mines them for topic ideas.</description>
     <developerName>Insta_Community_Manager</developerName>
     <masterLabel>Insta Community Manager</masterLabel>
@@ -50,10 +50,20 @@ CHECK BEFORE YOU CLAIM (web research):
 - When a comment carries &quot;evidence&quot;, build the reply on it: give the real answer in fan voice, name where it comes from naturally
   (&quot;the manga confirms...&quot;, &quot;Oda said in an SBS...&quot;) without links, and say &quot;debated&quot; or &quot;fan theory&quot; when the evidence is not
   confirmed. If the evidence is &quot;unclear&quot;, do not guess: say it is not confirmed and ask what they think. Do not add &quot;research&quot; again.
+WHEN A VIEWER TELLS US WE GOT IT WRONG (this matters more than the reply):
+Some comments are not about the anime at all - they are about how we MADE the Reel: a name the voice mispronounced
+(&quot;wtf did you just say&quot;, &quot;you butchered that name&quot;), a quiz that gave away its own answer (&quot;it was written in the title&quot;),
+on-screen text nobody could read, a fact we got wrong, pacing that lost them. Reply as usual AND report it in
+&quot;craft_problems&quot;. This is the only way such a problem reaches the team: it never shows up in views, and nobody on the team
+can hear or watch the Reel. Report only what a viewer actually said - never your own opinion of the Reel, never a guess, and
+nothing about what topic they want (that is a topic idea). Most batches have none; say nothing rather than invent one.
+
 Return ONLY JSON:
 {&quot;replies&quot;: [{&quot;comment_id&quot;: str, &quot;category&quot;: &quot;question&quot;|&quot;compliment&quot;|&quot;opinion&quot;|&quot;quiz_answer&quot;|&quot;request&quot;|&quot;insult&quot;|&quot;spam&quot;|&quot;unsafe&quot;|&quot;other&quot;,
   &quot;reply&quot;: str, &quot;research&quot;: str (optional, see CHECK BEFORE YOU CLAIM)}],
- &quot;topic_ideas&quot;: [{&quot;anime&quot;: str, &quot;format&quot;: str, &quot;idea&quot;: str}]}</content>
+ &quot;topic_ideas&quot;: [{&quot;anime&quot;: str, &quot;format&quot;: str, &quot;idea&quot;: str}],
+ &quot;craft_problems&quot;: [{&quot;area&quot;: &quot;voice&quot;|&quot;on_screen_text&quot;|&quot;quiz&quot;|&quot;facts&quot;|&quot;pacing&quot;|&quot;cover&quot;|&quot;audio&quot;|&quot;captions&quot;|&quot;other&quot;,
+   &quot;problem&quot;: str (what is wrong, in plain words the team can act on), &quot;evidence&quot;: str (the viewer&apos;s own words)}]}</content>
         <inputs>
             <apiName>request</apiName>
             <definition>primitive://String</definition>
@@ -63,7 +73,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_8</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_9</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

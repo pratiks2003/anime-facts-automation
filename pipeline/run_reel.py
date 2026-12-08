@@ -384,10 +384,6 @@ def _revise_once(sf, cid: str, format_name: str, plan, script: dict, result: dic
     issues = []
     if not facts_ok:
         issues.append("fact checker flagged: " + fact_problems(result))
-        # the decision that matters is not "how do I word this" but "is this idea supportable at all" - and it is theirs
-        issues.append("THE ANGLE IS YOURS: if the verified facts do not support this claim, do not keep rewording it. "
-                      "Build the strongest Reel the facts DO support - another detail, character or question - and say "
-                      "what you changed in topic_note.")
     if score is not None and score < SCRIPT_BAR:
         issues.append(f"director score {score}/10 is below {SCRIPT_BAR}: " + "; ".join(map(str, (result.get("quality") or {}).get("notes") or []))[:400])
     log("script gate (before render): " + " | ".join(issues)[:300])

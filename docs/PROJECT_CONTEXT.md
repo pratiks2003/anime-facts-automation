@@ -446,22 +446,21 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   "arms":[...]}` or `{"name":"yttitle"}` in the playbook `experiments`; `cover_style_for` then assigns arms from a hash of the
   Reel id (even fill, same Reel always the same arm). The Planner may still set `coverStyle` for one Reel, and with no test
   declared nothing changes. Judge on yt_avg_index - Instagram's signal weight is ~0.17. Agent v45.
-- **The angle is the agents' call, not a rule of mine** (owner, 8 Dec: "I told you not to follow fixed guidelines, think
-  for themselves - they could choose another topic if one script fails"). The Midday loop was not Agentforce reasoning at
-  all: `ScriptStudio` is a fixed Apex sequence of prompt-template calls (Writer → Director → fact check → MAX_FACT_ROUNDS
-  repairs → one remake), and nothing in it ever asked whether the TOPIC should change. Three places forced the same idea:
-  1. `ScriptStudio.repairFacts` sent the Writer `previous_script` + "fix these notes", which reads as "defend that
-     sentence". The Writer already may drop an unsupportable idea and explain itself in `topic_note` - but only when
-     writing from scratch. It now gets `ANGLE_IS_YOURS` ahead of the issues: the claim will not clear, do not defend the
-     wording, build the strongest Reel the verified facts DO support and say what changed.
-  2. The Showrunner's Editor rules said, in my words, `fact checker flagged ... -> mode "rewrite" (same plan, new
-     script)` - a fixed answer for a judgement call. Now it reads the flag first: wording problem → rewrite; the facts do
-     not support the idea → `replan` with a topic they do support. `remake_reel` always could change show, topic and
-     format; it was simply told not to.
-  3. `run_reel.script_gate` passed only the issue text; it now carries the same permission to the revise call.
-  The lesson for me, not just them: when something goes wrong, check whether an instruction of mine removed the choice
-  before adding another retry. My first fix that day (FACT_TRIES = 3) was more hard-coded retries on the same doomed
-  topic. Agent v47.
+- **The angle is the agents' call, and that is not written in our code** (owner, 8 Dec: "they could choose another topic
+  if one script fails", then "I don't want this written hardcoded, the agent should know this and do the stuff").
+  The Midday loop was never Agentforce reasoning: `ScriptStudio` is a fixed Apex sequence of prompt-template calls
+  (Writer → Director → fact check → MAX_FACT_ROUNDS repairs → one remake) and nothing in it asked whether the TOPIC should
+  change. The Writer already may drop an idea the facts do not support and explain itself in `topic_note` - but the
+  fact-repair remake handed it `previous_script` + "fix these notes", which reads as "defend that sentence".
+  **The fix is the removal of a bias, not a new instruction:** that remake no longer passes `previous_script`, so it is a
+  fresh write from the same verified facts and the Writer's own standing rule applies. My first attempt added an
+  `ANGLE_IS_YOURS` constant to Apex and a wording/replan if-then to the Editor rules - the owner rejected both, rightly:
+  that is another fixed guideline. Removed. The Editor's rules no longer answer a fact-checker hold at all; `remake_reel`
+  always could change show, topic and format.
+  What the team knows instead lives where they read it: a Senpai_Learnings note under `fact-checker-holds` (how to tell a
+  wording problem from an unsupportable idea, with R-20261208-MD as the evidence), searchable by `search_learnings`,
+  which the Editor's step 2 already does. Knowledge in a library can be argued with and retired; a rule in Apex cannot.
+  Agent v48.
 - **A flagged script is never rendered** (owner, 8 Dec: "how are the Reels being rendered before checking the fact?").
   `script_gate` already fact-checked BEFORE rendering - but it tried exactly one revision and, if that did not fix it,
   rendered anyway. Post-render QA then flagged the same problem, the Showrunner ordered a remake, and the whole pipeline

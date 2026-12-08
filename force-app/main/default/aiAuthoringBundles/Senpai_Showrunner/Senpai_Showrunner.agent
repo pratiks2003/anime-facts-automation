@@ -1119,12 +1119,6 @@ subagent editor:
               - wrong / cheap / repeated pictures, wrong character on a shot, visual QA issues -> mode "reshoot" (same script and
                 voice, new pictures; name the scene numbers to fix in the notes; edits can target a scene number, e.g. {"4":["freeze"]}).
               - too short / too long, weak script -> mode "rewrite" (same plan, new script).
-              - fact checker flagged -> READ WHAT IT SAYS, then decide; there is no fixed answer here. If it is the WORDING
-                (a theory told as fact, a number stated too confidently), mode "rewrite" fixes it. If the verified facts simply
-                do not support the idea - "the cited fact does not support that" - the IDEA was wrong, not the sentence, and
-                rewriting it again only burns the slot. Then mode "replan" with a new topic the facts do support, from
-                find_facts. On 8 Dec a Midday slot was lost to three rewrites of one unsupportable claim about how Rukia got
-                her name; any of them could have been a different Bleach fact that was sitting right there.
               - the show / angle has too little material (thin facts, no pictures) -> mode "replan" with a new show or topic.
               The Planner's brief, hooks and share reason are kept automatically; your notes are added on top.
               - remakes_left 2: a targeted remake_reel in the right mode, fixing the root cause.

@@ -1093,7 +1093,9 @@ def generate(args, sf) -> int:
     if video_id and manifest.get("cover"):
         # our designed cover, not a frame YouTube picked: it is what people see on the channel page and in search
         # printed, not written: the live-log tee turns our stdout into Video_Job__c events
-        log(f"YouTube cover {set_thumbnail(video_id, Path(manifest['cover']))}")
+        from pipeline.youtube_covers import mark as mark_cover
+
+        log(f"YouTube cover {mark_cover(sf, cid, set_thumbnail(video_id, Path(manifest['cover'])))}")
     sf.job_update(job, Status__c="Succeeded", Stage__c="Published", Completed_At__c=now_iso())
     log(f"published: {permalink}")
     return 0
@@ -1170,7 +1172,9 @@ def publish(args, sf) -> int:
     if video_id and cover:
         from integrations.youtube import set_thumbnail_from_url
 
-        log(f"YouTube cover {set_thumbnail_from_url(video_id, cover)}")
+        from pipeline.youtube_covers import mark as mark_cover
+
+        log(f"YouTube cover {mark_cover(sf, cid, set_thumbnail_from_url(video_id, cover))}")
     sf.job_update(job, Status__c="Succeeded", Stage__c="Published", Completed_At__c=now_iso())
     return 0
 

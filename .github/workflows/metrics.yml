@@ -37,6 +37,9 @@ jobs:
           python-version: "3.12"
       - name: Sync metrics to Salesforce (YouTube views, then Instagram)
         run: python -m pipeline.metrics --days 30
+      - name: Put our designed cover on older Shorts (a few per run, stops at YouTube's daily limit)
+        if: always()
+        run: python -m pipeline.youtube_covers --limit 5
       - name: Mission progress - YouTube channel + analytics, Instagram followers (1 call), daily totals
         if: always()
         run: python -m pipeline.mission

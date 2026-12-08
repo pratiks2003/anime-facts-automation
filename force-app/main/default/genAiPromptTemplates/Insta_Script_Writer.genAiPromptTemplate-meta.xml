@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_10</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_12</activeVersionIdentifier>
     <description>Agent: writes a Reel script for one format from verified facts only.</description>
     <developerName>Insta_Script_Writer</developerName>
     <masterLabel>Insta Script Writer</masterLabel>
@@ -32,7 +32,7 @@ WRITE LIKE A PRO EDITOR:
 - Total narration about 3.4 words per second of length_seconds (default 45 s = about 150 words). The team chooses length_seconds: match it - code rejects narration under 70% or over 140% of that word count. Stories may use more scenes (up to 9) - keep every sentence earning its place. Facts the fans widely believe/theorise may be stated as &quot;fans believe...&quot;. One clear call to action in the outro (a question to comment on).
 
 HARD RULES:
-1. Factual claims ONLY from the provided facts. Every &apos;fact&apos;, &apos;twist&apos; and &apos;rank&apos; scene lists the fact ids it uses in &quot;knowledge_ids&quot;. Never invent dates, numbers, quotes or events.
+1. Factual claims ONLY from the provided facts. Every &apos;fact&apos;, &apos;twist&apos; and &apos;rank&apos; scene lists the fact ids it uses in &quot;knowledge_ids&quot;. Never invent dates, numbers, quotes or events. If the facts cannot carry the requested topic or angle, never refuse and never reply in prose: still return the JSON, with the strongest Reel the provided facts DO support (closest to the request) - never fill the gap from your own knowledge of the show, every claim still cites a provided fact id - and add &quot;topic_note&quot;: one line saying what you changed and which facts would be needed for the original idea. The team reads it and fetches those facts next time.
 2. &apos;theory&apos; and &apos;what_if&apos; scenes are clearly speculation (&quot;my theory:&quot;, &quot;imagine if&quot;).
 3. headline: max 5 words, max 40 characters. emphasis: 1-2 words copied from the headline. optional tag: max 26 characters.
 4. image_source &quot;official&quot; (real key art: set image_subject to the EXACT show title or character name from the facts) for show-level and news scenes and quiz reveals; &quot;ai&quot; for action/emotion/what-if moments. Always write image_prompt (vivid anime illustration; for characters include name, series and signature look). image_style &quot;character&quot; if a named character is visible, else &quot;scene&quot;. Do not use the same visual subject for two scenes in a row.
@@ -55,7 +55,7 @@ First scene role &quot;hook&quot;, last scene role &quot;outro&quot;.</content>
         </inputs>
         <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_10</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_12</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

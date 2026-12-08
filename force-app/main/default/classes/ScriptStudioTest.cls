@@ -52,6 +52,19 @@ private class ScriptStudioTest {
     }
 
     @IsTest
+    static void writerTopicNoteReachesTheTeam() {
+        PromptRunner.mock = new Map<String, List<String>>{
+            ScriptStudio.WRITER => new List<String>{ SCRIPT_V1.replaceFirst('\\{', '{"topic_note":"No Gin facts, so I used the Sanji facts",') },
+            ScriptStudio.DIRECTOR => new List<String>{ '{"overall":8.9,"verdict":"approve","scores":{"hook":9},"notes":["Strong"],' + BRIEF + ',"revised_script":null}' },
+            ScriptStudio.FACT_CHECKER => new List<String>{ '{"pass":true,"issues":[]}' },
+            ScriptStudio.CAPTION => new List<String>{ '{"caption":"c","hashtags":["#a","#b","#c","#d","#e"]}' },
+            ScriptStudio.VISUAL => new List<String>{ '{"scenes":[]}' }
+        };
+        ScriptStudio.Result r = ScriptStudio.run(request());
+        Assert.areEqual('Writer changed the topic: No Gin facts, so I used the Sanji facts', String.valueOf(r.notes[0]));
+    }
+
+    @IsTest
     static void restEndpointReturnsScriptAndValidatesInput() {
         PromptRunner.mock = new Map<String, List<String>>{
             ScriptStudio.WRITER => new List<String>{ SCRIPT_V1 },

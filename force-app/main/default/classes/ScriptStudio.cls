@@ -56,6 +56,8 @@ public with sharing class ScriptStudio {
             writerReq.putAll(guide);
         }
         r.script = unwrap(PromptRunner.runJson(WRITER, writerReq));
+        // The writer adapts a topic the facts can't carry and says so: keep that note for the team (get_reel_report).
+        Object topicNote = r.script == null ? null : r.script.get('topic_note');
 
         // Creative Director: score + brief; rewrite while the score is under the bar (bounded).
         Map<String, Object> verdict;
@@ -110,6 +112,9 @@ public with sharing class ScriptStudio {
             r.script.put('hashtags', caption.get('hashtags'));
         }
         directVisuals(request, r.script);
+        if (topicNote != null && String.isNotBlank(String.valueOf(topicNote))) {
+            r.notes.add(0, 'Writer changed the topic: ' + String.valueOf(topicNote).abbreviate(400));
+        }
         r.calls = PromptRunner.calls - startCalls;
         return r;
     }

@@ -304,6 +304,7 @@ public with sharing class ScriptStudio {
         Map<String, Object> req = new Map<String, Object>{
             'format' => request.get('format'),
             'facts' => request.get('facts'),
+            'length_seconds' => request.get('length_seconds'),
             'script' => script
         };
         if (issues != null && !issues.isEmpty()) {

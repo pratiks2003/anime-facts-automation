@@ -237,6 +237,40 @@ class StudioAndQATests(unittest.TestCase):
         with self.assertRaises(StudioError):
             agent_script(SF(), "R-1", "This Week's Drops", "Anime", self.facts())
 
+    def short_reply(self):
+        reply = self.studio_reply()
+        for scene in reply["script"]["scenes"]:
+            scene["narration"] = "Short line here, fans."
+        return reply
+
+    def test_agent_script_revises_once_when_only_length_misses(self):
+        from pipeline.studio import agent_script
+
+        calls = []
+
+        class SF:
+            def apex_post(s, path, payload):
+                calls.append(path)
+                if path == "insta/studio/script":
+                    return self.short_reply()
+                self.assertIn("narration has 12 words", payload["issues"][0])
+                return {"script": self.studio_reply()["script"], "quality": {"overall": 8.1}, "fact_check": {"pass": True}}
+
+        r = agent_script(SF(), "R-1", "This Week's Drops", "Anime", self.facts())
+        self.assertEqual(calls, ["insta/studio/script", "insta/studio/revise"])
+        self.assertEqual(r["quality"]["overall"], 8.1)
+        self.assertEqual(r["script"]["voice"], "bm_george")  # production brief kept from the first reply
+
+    def test_agent_script_length_revise_still_short_raises(self):
+        from pipeline.studio import StudioError, agent_script
+
+        class SF:
+            def apex_post(s, path, payload):
+                return self.short_reply()
+
+        with self.assertRaises(StudioError):
+            agent_script(SF(), "R-1", "This Week's Drops", "Anime", self.facts())
+
     def test_qa_review(self):
         from pipeline.run_reel import qa_review
 

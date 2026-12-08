@@ -127,7 +127,35 @@ def agent_script(sf, content_id: str, format_name: str, anime: str, facts: List[
     enforce_official_subjects(script, anime, facts)
     attach_citations(script, facts)
     errors = check_script(script, {f["id"] for f in facts})
+    if errors and all(e.startswith("narration has ") for e in errors):
+        # Only the length missed (models aim a little short on word counts): one revise round with the exact
+        # count, instead of throwing away a script that passed the Director and the Fact Checker.
+        revised = _revise_length(sf, content_id, format_name, anime, payload["facts"], script, errors[0])
+        if revised is not None:
+            revised_script, revised_result = revised
+            for key in ("voice", "speed", "mood", "music_energy", "music_keywords"):
+                if key in script and key not in revised_script:
+                    revised_script[key] = script[key]
+            enforce_official_subjects(revised_script, anime, facts)
+            attach_citations(revised_script, facts)
+            if not check_script(revised_script, {f["id"] for f in facts}):
+                result = {**result, **{k: v for k, v in revised_result.items() if k in ("quality", "fact_check")}}
+                script, errors = revised_script, []
     if errors:
         raise StudioError("studio script failed code rules: " + "; ".join(errors))
     result["script"] = script
     return result
+
+
+def _revise_length(sf, content_id: str, format_name: str, anime: str, facts: List[dict], script: dict, error: str):
+    """Ask the studio to fix only the narration length. Returns (script, result) or None."""
+    issue = (f"{error} (a hard code rule). Rewrite the narration to land inside that range - keep the facts, hook, "
+             "order and payoff; expand by adding the 'why it matters' beat to the thinnest scenes, never by padding.")
+    try:
+        result = sf.apex_post("insta/studio/revise", {"content_id": content_id, "format": format_name, "anime": anime,
+                                                      "facts": facts, "script": script, "issues": [issue]})
+    except Exception:
+        return None
+    if not isinstance(result, dict) or not isinstance(result.get("script"), dict):
+        return None
+    return normalise(result["script"], content_id, anime, format_name), result

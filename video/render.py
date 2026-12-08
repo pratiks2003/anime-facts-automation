@@ -21,7 +21,7 @@ from urllib.parse import urlparse
 
 import soundfile as sf
 
-from .imagegen import CloudflareImageGenerator, ImageGenError, QuotaExceeded, build_prompt
+from .imagegen import BudgetExhausted, CloudflareImageGenerator, ImageGenError, QuotaExceeded, build_prompt
 from .official_art import VisionChecker, character_art, show_art, verify_image
 from .media import MediaAsset, Openverse, build_blocklist, credits_text, find_image, find_music
 from .script import ScriptError, full_caption, knowledge_ids, load_script
@@ -173,7 +173,7 @@ def blocklist_terms():
 
 
 def gather_media(script: dict, cache: Path, images: bool, music: bool, music_picker=None, recent_music=(),
-                 ai_budget: int = 0, look: str = ""):
+                 ai_budget: int = 0, look: str = "", model: str = "", neurons_left: Optional[int] = None):
     """Per-scene images and a music track from Openverse (local assets/music wins for music).
 
     Returns (scene_assets, local_music, music_asset, ai_pool). `ai_pool` is the extra drawn art for each scene,
@@ -190,7 +190,7 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
     blocklist = build_blocklist(phrases + [script["anime"]], names)
     scene_assets: List[Optional[MediaAsset]] = []
     used: set = set()
-    generator = CloudflareImageGenerator.from_env() if images else None
+    generator = CloudflareImageGenerator.from_env(neurons_left=neurons_left) if images else None
     vision = VisionChecker.from_env() if images else None
     quota_hit = False
     for index, scene in enumerate(script["scenes"]):
@@ -205,13 +205,14 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
         if asset is None and generator and scene.get("image_prompt") and not quota_hit:
             try:
                 started = time.time()
-                path, model = generator.generate(build_prompt(scene["image_prompt"], script["anime"], look),
-                                                 cache, seed=1000 + index,
-                                                 character=scene.get("image_style") == "character")
+                path, used = generator.generate(build_prompt(scene["image_prompt"], script["anime"], look),
+                                                cache, seed=1000 + index, prefer=model,
+                                                character=scene.get("image_style") == "character")
+                model_used = used
                 asset = MediaAsset("ai_image", str(path), scene["headline"], "", "AI-generated",
-                                   "", model.rsplit("/", 1)[-1], f"ai-{index}")
-                log(f"AI art scene {index + 1}: {model.rsplit('/', 1)[-1]} ({time.time() - started:.1f}s)")
-            except QuotaExceeded as exc:
+                                   "", model_used.rsplit("/", 1)[-1], f"ai-{index}")
+                log(f"AI art scene {index + 1}: {model_used.rsplit('/', 1)[-1]} ({time.time() - started:.1f}s)")
+            except (QuotaExceeded, BudgetExhausted) as exc:
                 quota_hit = True
                 log(f"warning: {exc}; falling back to licensed photos")
             except ImageGenError as exc:
@@ -231,7 +232,8 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
                 log(f"no suitable image for {queries}; using typographic layout")
         scene_assets.append(asset)
 
-    ai_pool = draw_extra_art(script, cache, generator, ai_budget, quota_hit, look)
+    ai_pool = draw_extra_art(script, cache, generator, ai_budget, quota_hit, look, model)
+    gather_media.neurons_spent = generator.spent if generator else 0  # for the day's ledger (pipeline.neuron_ledger)
 
     local = pick_music(script)
     music_asset: Optional[MediaAsset] = None
@@ -251,7 +253,7 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
 
 
 def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit: bool,
-                   look: str = "") -> List[List[str]]:
+                   look: str = "", model: str = "") -> List[List[str]]:
     """Draw more frames for the Reel, using the Director's own per-shot prompts.
 
     One drawn image per scene was never enough: a scene runs 2-3 shots, so nine of a Reel's ten frames still came
@@ -280,10 +282,10 @@ def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit:
             if not prompt:
                 continue
             try:
-                path, model = generator.generate(build_prompt(prompt, script["anime"], look), cache,
-                                                 seed=5000 + index * 10 + depth,
-                                                 character=bool(shots[depth].get("subject")))
-            except QuotaExceeded as exc:
+                path, used = generator.generate(build_prompt(prompt, script["anime"], look), cache,
+                                                seed=5000 + index * 10 + depth, prefer=model,
+                                                character=bool(shots[depth].get("subject")))
+            except (QuotaExceeded, BudgetExhausted) as exc:
                 log(f"warning: {exc}; {spent} frame(s) drawn before the allowance ran out")
                 return pool
             except ImageGenError as exc:
@@ -291,7 +293,7 @@ def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit:
                 continue
             pool[index].append(str(path))
             spent += 1
-            log(f"drew shot {index + 1}.{depth + 1}: {model.rsplit('/', 1)[-1]}")
+            log(f"drew shot {index + 1}.{depth + 1}: {used.rsplit('/', 1)[-1]}")
     if spent:
         log(f"drew {spent} frame(s) for this Reel")
     return pool
@@ -497,7 +499,8 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
     scene_assets, local_music, music_asset, ai_pool = gather_media(
         script, Path(out_root) / "_media_cache", images, music, music_picker, recent_music,
         ai_budget=int(script.get("ai_images_per_reel", channel.get("ai_images_per_reel", 0)) or 0),
-        look=style.get("art_direction", ""))
+        look=style.get("art_direction", ""), model=style.get("image_model", ""),
+        neurons_left=script.get("neurons_left"))
     image_specs = [
         None if a is None else
         {"path": a.path, "layout": "poster", "background": a.source_url or None} if a.kind == "official_image" else
@@ -647,6 +650,7 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         "unverified_knowledge_ids": unverified,
         "missing_knowledge_ids": missing,
         "publishable": not errors and not unverified and not missing and bool(ids),
+        "neurons_spent": getattr(gather_media, "neurons_spent", 0),
         "music": music_asset.to_dict() if music_asset else (music.name if music else None),
         "images": [a.to_dict() if a else None for a in scene_assets],
         "voice": voice,

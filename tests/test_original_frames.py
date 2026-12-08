@@ -29,8 +29,8 @@ class FakeGenerator:
         self.calls = []
         self.fail_after, self.quota_after = fail_after, quota_after
 
-    def generate(self, prompt, cache, seed=7, character=False):
-        self.calls.append((prompt, seed, character))
+    def generate(self, prompt, cache, seed=7, character=False, prefer=""):
+        self.calls.append((prompt, seed, character, prefer))
         n = len(self.calls)
         if self.quota_after is not None and n > self.quota_after:
             raise QuotaExceeded("daily free allocation exhausted")
@@ -169,3 +169,33 @@ class ArtDirectionIsTheirsTests(unittest.TestCase):
         for look in ("", "stark monochrome ink wash", "anything at all"):
             for rule in FRAME_RULES.split(", "):
                 self.assertIn(rule, build_prompt("Rukia", "Bleach", look))
+
+
+class StyleCarriesTheModelTests(unittest.TestCase):
+    """The model the Creative Strategist names in the style spec has to reach the generator, or image_model is
+    a field that does nothing. draw_extra_art passes it as `prefer`; the budget in the generator may overrule it,
+    but nothing in the editor does."""
+
+    def test_the_styles_model_reaches_every_drawing(self):
+        gen = FakeGenerator()
+        with tempfile.TemporaryDirectory() as tmp:
+            draw_extra_art(script(), Path(tmp), gen, budget=2, quota_hit=False,
+                           look="watercolour", model="@cf/black-forest-labs/flux-2-dev")
+        self.assertTrue(gen.calls)
+        for prompt, _seed, _character, prefer in gen.calls:
+            self.assertEqual(prefer, "@cf/black-forest-labs/flux-2-dev")
+            self.assertIn("watercolour", prompt)
+
+    def test_no_chosen_model_leaves_the_generator_to_its_default(self):
+        gen = FakeGenerator()
+        with tempfile.TemporaryDirectory() as tmp:
+            draw_extra_art(script(), Path(tmp), gen, budget=1, quota_hit=False)
+        self.assertEqual(gen.calls[0][3], "")
+
+    def test_style_spec_accepts_a_real_model_and_refuses_a_made_up_one(self):
+        from video.imagegen import NEURONS
+        from video.style import resolve_style
+
+        good = sorted(NEURONS)[0]  # the team names it plainly; the full Cloudflare path is code's problem
+        self.assertTrue(resolve_style({"image_model": good}).get("image_model", "").endswith(good))
+        self.assertEqual(resolve_style({"image_model": "dall-e-9"}).get("image_model"), "")

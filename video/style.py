@@ -40,6 +40,11 @@ DEFAULT_STYLE: Dict[str, Any] = {
     # this is the channel's visual identity - yours to set, invent around and let the scoreboard judge. Describe the
     # look only (medium, shading, palette, lighting, composition); the frame rules are added for you.
     "art_direction": "",          # "" = the house look (video/imagegen.DEFAULT_LOOK)
+    # Which image model draws the frames. Quality against quantity, and it is a real trade: see
+    # image_budget_today in the playbook for how many portraits each one still buys today. Ask for an
+    # expensive one and you get it while the day can pay; once it cannot, we drop to the best we can
+    # afford and say so, rather than failing the Reel or spending the whole day on one frame.
+    "image_model": "",            # "" = flux-2-klein-4b (video/imagegen.DEFAULT_MODEL)
 }
 
 _CHOICES = {
@@ -90,16 +95,28 @@ def resolve_style(spec: Any) -> Dict[str, Any]:
             style[key] = value.strip()[:40]
         elif key == "art_direction" and isinstance(value, str):
             style[key] = value.strip()[:300]
+        elif key == "image_model" and isinstance(value, str):
+            from .imagegen import NEURONS
+
+            short = value.strip().rsplit("/", 1)[-1]
+            if short in NEURONS:  # a name we can actually run and price; anything else keeps the default
+                style[key] = f"@cf/black-forest-labs/{short}"
     return style
 
 
 def style_limits() -> Dict[str, Any]:
     """What an agent may put in a spec (sent to the Strategist / Style Analyst)."""
-    from .imagegen import DEFAULT_LOOK, FRAME_RULES
+    from .imagegen import DEFAULT_LOOK, DEFAULT_MODEL, FRAME_RULES, FREE_NEURONS_PER_DAY, NEURONS
 
     return {"choices": {k: list(v) for k, v in _CHOICES.items()}, "ranges": {k: list(v) for k, v in _RANGES.items()},
             "booleans": list(_BOOLS),
             "text": {"name": "max 40 chars", "watermark": "max 40 chars, '' for none",
+                     "image_model": "which model draws the frames: " + ", ".join(
+                         f"{m} (~{n} Neurons a portrait)" for m, n in sorted(NEURONS.items(), key=lambda kv: kv[1]))
+                     + ". '' = " + DEFAULT_MODEL.rsplit("/", 1)[-1] + ". The account shares "
+                     + str(FREE_NEURONS_PER_DAY) + " free Neurons a day (reset 00:00 UTC) across every Reel and "
+                     "carousel - get_playbook image_budget_today shows what is left. Named characters always use "
+                     "flux-1-schnell whatever you pick, because FLUX.2 refuses to draw recognisable ones.",
                      "art_direction": "max 300 chars. How the art we DRAW should look, in the words we send the image "
                                       "model - medium, shading, palette, lighting, composition. Every frame of a Reel "
                                       "is drawn, so this is the channel's visual identity: a style that looks like "

@@ -21,6 +21,7 @@ import base64
 import hashlib
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -43,6 +44,10 @@ SCHNELL_STEPS = 4  # FLUX.1 schnell is distilled for 1-4 steps; 8 doubled the Ne
 # Neurons per generated portrait, for budgeting (Cloudflare published prices, 8 Dec 2026).
 NEURONS = {"flux-2-klein-4b": 103, "flux-1-schnell": 58, "flux-2-klein-9b": 1364, "flux-2-dev": 591}
 FREE_NEURONS_PER_DAY = 10_000
+
+
+def log(msg: str) -> None:
+    print(f"[imagegen] {msg}", file=sys.stderr, flush=True)
 
 
 def cost(model: str) -> int:
@@ -70,6 +75,18 @@ class QuotaExceeded(ImageGenError):
     """Daily free Neuron allocation used up (requests are blocked, not billed)."""
 
 
+class BudgetExhausted(ImageGenError):
+    """Our own ledger says the day's Neurons are spent - we stop before Cloudflare has to refuse us."""
+
+
+def affordable_models(neurons_left: Optional[int]) -> List[str]:
+    """The models we can still pay for today, cheapest first. None = we do not know, so allow everything."""
+    models = sorted(NEURONS, key=NEURONS.get)
+    if neurons_left is None:
+        return [f"@cf/black-forest-labs/{m}" for m in models]
+    return [f"@cf/black-forest-labs/{m}" for m in models if NEURONS[m] <= neurons_left]
+
+
 def build_prompt(scene_prompt: str, anime: str, look: str = "") -> str:
     """The Director's shot, the show, the team's chosen look, and the rules that keep the frame usable."""
     return (f"{scene_prompt.strip().rstrip('.')}. Setting and art style inspired by the anime {anime}. "
@@ -89,7 +106,8 @@ def _multipart(fields: Dict[str, str]) -> Tuple[bytes, str]:
 
 class CloudflareImageGenerator:
     def __init__(self, account_id: str, api_token: str, model: str = DEFAULT_MODEL,
-                 opener: Callable = urllib.request.urlopen, sleep: Callable[[float], None] = time.sleep):
+                 opener: Callable = urllib.request.urlopen, sleep: Callable[[float], None] = time.sleep,
+                 neurons_left: Optional[int] = None):
         if not account_id or not api_token:
             raise ValueError("CF_ACCOUNT_ID and CF_API_TOKEN are required")
         self._account = account_id
@@ -97,13 +115,20 @@ class CloudflareImageGenerator:
         self.model = model
         self._opener = opener
         self._sleep = sleep
+        # What is left of the account's 10,000 free Neurons today (UTC), as the ledger in Salesforce last knew it.
+        # None means we have no ledger - then we simply try, and Cloudflare's own 429 stops us.
+        self.neurons_left = neurons_left
+        self.spent = 0
+
+    def can_afford(self, model: str) -> bool:
+        return self.neurons_left is None or cost(model) <= self.neurons_left - self.spent
 
     @classmethod
-    def from_env(cls) -> Optional["CloudflareImageGenerator"]:
+    def from_env(cls, neurons_left: Optional[int] = None) -> Optional["CloudflareImageGenerator"]:
         account, token = os.environ.get("CF_ACCOUNT_ID", ""), os.environ.get("CF_API_TOKEN", "")
         if not account or not token:
             return None
-        return cls(account, token, os.environ.get("CF_IMAGE_MODEL") or DEFAULT_MODEL)
+        return cls(account, token, os.environ.get("CF_IMAGE_MODEL") or DEFAULT_MODEL, neurons_left=neurons_left)
 
     def _request(self, model: str, prompt: str, size: Tuple[int, int], seed: int) -> bytes:
         short = model.rsplit("/", 1)[-1]
@@ -145,17 +170,32 @@ class CloudflareImageGenerator:
         raise ImageGenError("unreachable")
 
     def generate(self, prompt: str, cache_dir: Path, size: Tuple[int, int] = PORTRAIT, seed: int = 7,
-                 character: bool = False) -> Tuple[Path, str]:
+                 character: bool = False, prefer: str = "") -> Tuple[Path, str]:
         """Return (path to JPEG, model used). Cached by model+prompt+size+seed.
 
-        character=True: the scene shows anime characters -> FLUX.1 schnell first."""
+        `prefer` is the model the team asked for (style spec image_model). It is used when the day's Neurons can
+        still pay for it; when they cannot we drop to the best model we CAN pay for and say so in the log, rather
+        than failing the Reel or silently spending the day on one frame.
+        character=True: the scene shows anime characters -> FLUX.1 schnell first (FLUX.2 refuses recognisable ones).
+        """
         from io import BytesIO
 
         from PIL import Image
 
         errors: List[str] = []
-        order = CHARACTER_MODELS if character else [self.model] + [m for m in FALLBACK_MODELS if m != self.model]
-        for model in order:
+        wanted = prefer or self.model
+        order = CHARACTER_MODELS if character else [wanted] + [m for m in FALLBACK_MODELS if m != wanted]
+        affordable = [m for m in order if self.can_afford(m)]
+        if not affordable:
+            cheapest = affordable_models(self.neurons_left)
+            if not cheapest:
+                raise BudgetExhausted(
+                    f"today's Neurons are spent ({self.spent} used this run); drawing stops until 00:00 UTC")
+            affordable = [cheapest[0]]
+        if affordable[0] != order[0]:
+            log(f"{order[0].rsplit('/', 1)[-1]} costs {cost(order[0])} Neurons and we have "
+                f"{(self.neurons_left or 0) - self.spent} left today; drawing with {affordable[0].rsplit('/', 1)[-1]}")
+        for model in affordable:
             key = hashlib.sha1(f"{model}|{prompt}|{size}|{seed}".encode()).hexdigest()[:16]
             path = cache_dir / f"ai_{key}.jpg"
             if path.exists():
@@ -165,6 +205,7 @@ class CloudflareImageGenerator:
                 with Image.open(BytesIO(raw)) as im:
                     cache_dir.mkdir(parents=True, exist_ok=True)
                     im.convert("RGB").save(path, quality=93)
+                self.spent += cost(model)
                 return path, model
             except QuotaExceeded:
                 raise

@@ -990,6 +990,12 @@ def generate(args, sf) -> int:
                                "effects": {str(i + 1) + ":" + str(sc.get("role")): sc.get("fx")
                                            for i, sc in enumerate(script.get("scenes") or []) if sc.get("fx")},
                                "style": directive.get("style")}
+    from pipeline import neuron_ledger
+
+    left = neuron_ledger.left_today(sf)
+    if left is not None:
+        script["neurons_left"] = left
+        neuron_ledger.publish(sf, left)
     drawn = playbook_value(sf, "ai_images_per_reel")
     if isinstance(drawn, (int, float)) and drawn >= 0:
         script["ai_images_per_reel"] = int(drawn)
@@ -1022,6 +1028,15 @@ def generate(args, sf) -> int:
         manifest = render(str(script_path), str(OUTPUT), extra_records=plan.extra_records, music_picker=picker,
                           music=not trending_sound, recent_music=recent_music(sf),
                           avoid_pictures=recent_pictures(sf), cover_style=cover_style)
+        neurons_spent = manifest.get("neurons_spent", 0)
+        if neurons_spent:
+            # bank it now: a render that fails validation still spent the neurons
+            neuron_ledger.record(sf, neurons_spent)
+            log(f"drawing cost {neurons_spent} neurons")
+        if script.get("neurons_left") is not None:
+            # a re-render draws from what is left after the first one
+            script["neurons_left"] = max(0, script["neurons_left"] - manifest.get("neurons_spent", 0))
+            script_path.write_text(json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")
         errors = manifest["validation"]["errors"]
         if errors:
             raise RuntimeError("video failed validation: " + "; ".join(errors))

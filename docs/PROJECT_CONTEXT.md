@@ -483,10 +483,21 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   no instruction. The Writer's explicit choice is now answered before we draw, and is not conditional on our budget.
   Also fixed: the budget used to be spent front-to-back, so a short budget drew the opening richly and left the end
   borrowed. It now takes every scene's first shot before any scene's second - the Director's own ranking, not ours.
-  Still ours, and said plainly rather than hidden: the image model (the agents cannot pick klein-9b for a hero shot;
-  there is no daily Neuron tracker yet, so a free model choice could fail renders mid-day), the frame rules, and the
-  fallbacks for when no agent answered. Two more notes went to the library: Senpai_Craft/art-direction and
-  /drawn-or-fetched.
+  **The owner then asked "are we not defining which model to use?" - and we were.** I had kept the model in code and
+  justified it with "there is no Neuron tracker yet, it's the next thing I'd build", which is exactly the pattern
+  I had been told twice that day to drop. Built instead: `pipeline/neuron_ledger.py` keeps the day's Cloudflare
+  spend in `AI_Usage__c` under `"<UTC date>|neurons"` (every Reel runs on a fresh runner, so Salesforce is the only
+  place a running total can live), reset at 00:00 UTC like Cloudflare's own. Before each render `run_reel` reads
+  what is left and publishes it as the playbook key `image_budget_today` - Neurons left, plus how many portraits
+  that buys from each model - and after each render it banks the spend, including a render that failed validation.
+  `image_model` is now a style-spec key, so the Creative Strategist picks the model like any other style decision;
+  `generate(prefer=...)` honours it whenever the day can pay, and drops to the best affordable model (saying so in
+  the log) only when it cannot. `BudgetExhausted` stops us a step before Cloudflare has to refuse us. No ledger
+  reading means no budget rather than no drawing. Named characters still fall to flux-1-schnell, because FLUX.2
+  refuses recognisable ones - a platform fact, not our preference, and it is written in the limits they read.
+  Still ours, and said plainly rather than hidden: the frame rules, the per-day Neuron ceiling (Cloudflare's, not
+  ours), and the fallbacks for when no agent answered. Three more notes went to the library:
+  Senpai_Craft/art-direction, /drawn-or-fetched, and Senpai_Platforms/image-budget was rewritten to say the model is theirs.
 
 - **A sweep for rules we wrote** (owner, 8 Dec: "check the whole code base and system, I want everything to be handled
   by agents, not something we wrote. No more mistakes now"). Yesterday's fix removed one hardcoded rule; this is the

@@ -132,3 +132,110 @@ class ImageBudgetTests(unittest.TestCase):
 
         self.assertGreater(FREE_NEURONS_PER_DAY / cost(DEFAULT_MODEL), 60,
                            "the default must afford at least 60 images a day")
+
+
+class ModelIsTheTeamsChoiceTests(unittest.TestCase):
+    """8 Dec, owner: "are we not defining which model ot use ?" - we were. The style spec now carries
+    image_model, so the Creative Strategist picks it; code only declines what the day's Neurons cannot pay for,
+    and says so. That is a budget, not a rule: with Neurons to spare, whatever they ask for is what gets drawn."""
+
+    def test_the_teams_model_is_used_even_when_it_is_the_expensive_one(self):
+        from video.imagegen import FREE_NEURONS_PER_DAY
+
+        fake = FakeCF([{"result": {"image": png_b64()}, "success": True}])
+        g = CloudflareImageGenerator("acct", "SECRET", DEFAULT_MODEL, opener=fake, sleep=lambda s: None,
+                                     neurons_left=FREE_NEURONS_PER_DAY)
+        with tempfile.TemporaryDirectory() as tmp:
+            _, used = g.generate("a duel", Path(tmp), prefer="@cf/black-forest-labs/flux-2-klein-9b")
+        self.assertEqual(used, "@cf/black-forest-labs/flux-2-klein-9b")
+        self.assertEqual(g.spent, 1364)
+
+    def test_a_model_the_day_cannot_pay_for_drops_to_one_it_can(self):
+        fake = FakeCF([{"result": {"image": png_b64()}, "success": True}])
+        g = CloudflareImageGenerator("acct", "SECRET", DEFAULT_MODEL, opener=fake, sleep=lambda s: None,
+                                     neurons_left=200)
+        with tempfile.TemporaryDirectory() as tmp:
+            _, used = g.generate("a duel", Path(tmp), prefer="@cf/black-forest-labs/flux-2-klein-9b")
+        self.assertNotIn("klein-9b", used)
+        self.assertLessEqual(g.spent, 200)
+
+    def test_spending_the_day_stops_us_before_cloudflare_has_to(self):
+        from video.imagegen import BudgetExhausted
+
+        g = CloudflareImageGenerator("acct", "SECRET", DEFAULT_MODEL, opener=FakeCF([]), sleep=lambda s: None,
+                                     neurons_left=10)
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(BudgetExhausted):
+                g.generate("a duel", Path(tmp))
+
+    def test_no_ledger_means_no_budget_rather_than_no_drawing(self):
+        fake = FakeCF([{"result": {"image": png_b64()}, "success": True}])
+        g = CloudflareImageGenerator("acct", "SECRET", DEFAULT_MODEL, opener=fake, sleep=lambda s: None)
+        with tempfile.TemporaryDirectory() as tmp:
+            _, used = g.generate("a duel", Path(tmp), prefer="@cf/black-forest-labs/flux-2-klein-9b")
+        self.assertEqual(used, "@cf/black-forest-labs/flux-2-klein-9b")
+
+    def test_affordable_models_are_cheapest_first(self):
+        from video.imagegen import affordable_models, cost
+
+        models = affordable_models(600)
+        self.assertEqual(models, sorted(models, key=cost))
+        self.assertTrue(all(cost(m) <= 600 for m in models))
+        self.assertEqual(affordable_models(1), [])
+
+
+class NeuronLedgerTests(unittest.TestCase):
+    class FakeSF:
+        def __init__(self, used=None, broken=False):
+            self.used, self.broken, self.writes = used, broken, []
+
+        def query(self, soql):
+            if self.broken:
+                raise RuntimeError("no connection")
+            return [{"Calls__c": self.used}] if self.used is not None else []
+
+        def upsert(self, sobject, ext_field, ext_value, fields):
+            self.writes.append((sobject, ext_value, fields))
+
+    def test_the_day_starts_with_the_whole_free_allowance(self):
+        from pipeline import neuron_ledger
+        from video.imagegen import FREE_NEURONS_PER_DAY
+
+        self.assertEqual(neuron_ledger.left_today(self.FakeSF()), FREE_NEURONS_PER_DAY)
+
+    def test_what_earlier_reels_spent_comes_off_today(self):
+        from pipeline import neuron_ledger
+        from video.imagegen import FREE_NEURONS_PER_DAY
+
+        self.assertEqual(neuron_ledger.left_today(self.FakeSF(used=3000)), FREE_NEURONS_PER_DAY - 3000)
+
+    def test_an_unreadable_ledger_means_no_budget_not_no_drawing(self):
+        from pipeline import neuron_ledger
+
+        self.assertIsNone(neuron_ledger.left_today(self.FakeSF(broken=True)))
+
+    def test_recording_adds_to_the_running_total(self):
+        from pipeline import neuron_ledger
+
+        sf = self.FakeSF(used=500)
+        neuron_ledger.record(sf, 103)
+        self.assertEqual(sf.writes[0][1], neuron_ledger.key())
+        self.assertEqual(sf.writes[0][2]["Calls__c"], 603)
+
+    def test_a_ledger_we_cannot_write_never_fails_the_reel(self):
+        from pipeline import neuron_ledger
+
+        class Broken(self.FakeSF):
+            def upsert(self, *a, **k):
+                raise RuntimeError("write failed")
+
+        neuron_ledger.record(Broken(used=0), 103)  # must not raise
+
+    def test_the_budget_is_published_in_images_the_team_can_count(self):
+        from pipeline import neuron_ledger
+
+        sf = self.FakeSF()
+        neuron_ledger.publish(sf, 5000)
+        value = json.loads(sf.writes[0][2]["Value__c"])
+        self.assertEqual(value["neurons_left"], 5000)
+        self.assertEqual(value["portraits_left"]["flux-1-schnell"], 5000 // 58)

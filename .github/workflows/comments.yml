@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read   # HQ shows open pull requests (read-only)
 
 concurrency:
   group: comments
@@ -44,3 +45,8 @@ jobs:
           else
             python -m pipeline.comments --hours 2 --max-replies 20
           fi
+      - name: Show open pull requests on the Owner HQ page
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m pipeline.pull_requests

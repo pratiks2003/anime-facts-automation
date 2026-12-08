@@ -410,6 +410,12 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
     name and traces never show the model; proof = a fake name fails in preview. Test templates with `aiplatform.ModelsAPI`.
   - Speed: the script chain went from 13 calls / 68 s (GPT-4.1) to ~19 calls / 203 s, so Apex REST calls now wait 600 s
     (integrations/salesforce.py; data calls 180 s). tools/deploy_prompts.py now also treats a <primaryModel> change as new content.
+- **HQ "Waiting for you"** (8 Dec): open pull requests at the top of the HQ page with a "Review & approve" link to GitHub's
+  files view. No approve button on HQ itself: the page is public with no login. `pipeline/pull_requests.py` (1 read-only
+  GitHub call) writes data row `open_prs`; it runs as the last step of comments.yml (Salesforce-triggered, every 15 min-2 h).
+- **Reel length** belongs to the agents: video/script.py `word_range(length_seconds)` = 70-140% of ~3.3 words/s of the
+  Planner's length (style.target_seconds now reaches the writer); 40-300 words only catches broken output; default 80-300.
+  A script that misses only on length gets one `studio/revise` round before falling back.
 - **Copilot fix** may now change force-app/ (Salesforce). Those pull requests never merge themselves: they wait for the owner,
   who reviews and deploys. Python-only fixes still auto-merge when safe.
 

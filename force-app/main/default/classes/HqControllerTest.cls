@@ -11,6 +11,8 @@ private class HqControllerTest {
         ShowrunnerSupport.log('Planner', 'Submit Plan', 'HQ-1', '{"show":"One Piece","format":"Fact","topic":"Zoro","prediction":"2k","youtube":{"title":"Zoro lost"}}', false, 'info');
         insert new Agent_Playbook__c(Name = 'audience_hours', Key__c = 'audience_hours',
             Value__c = '{"instagram":{"settled":{"peak_hours_ist":["21"]}},"state":{"snapshots":{}}}');
+        insert new Agent_Playbook__c(Name = 'open_prs', Key__c = 'open_prs',
+            Value__c = '{"open":[{"number":2,"title":"Copilot fix: replies","url":"https://github.com/o/r/pull/2","salesforce":true}]}');
         Map<String, Object> d = HqController.dashboard(1);
         String hours = JSON.serialize(d.get('audienceHours'));
         Assert.isTrue(hours.contains('"21"') && !hours.contains('snapshots'), hours);
@@ -22,5 +24,6 @@ private class HqControllerTest {
         String act = JSON.serialize(d.get('activity'));
         Assert.isTrue(act.contains('Planned a Zoro Short.') && act.contains('Prediction: 2k') && act.contains('YouTube title: Zoro lost'), act);
         Assert.isTrue(JSON.serialize(d.get('youtube')).contains('"views":900'));
+        Assert.isTrue(JSON.serialize(d.get('prs')).contains('pull/2'), JSON.serialize(d.get('prs')));
     }
 }

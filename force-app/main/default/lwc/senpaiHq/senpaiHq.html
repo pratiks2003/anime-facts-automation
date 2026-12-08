@@ -31,6 +31,20 @@
                 </div>
             </template>
 
+            <!-- WAITING FOR YOU: open pull requests (approve on GitHub, where you are logged in) -->
+            <template lwc:if={hasPrs}>
+                <div class="card prs">
+                    <div class="eyebrow">Waiting for you · {prCount}</div>
+                    <template for:each={prs} for:item="p">
+                        <div key={p.key} class="pr">
+                            <div class="pr-text"><b>#{p.number} {p.title}</b><span>{p.meta}</span></div>
+                            <a class="pr-btn" href={p.url} target="_blank" rel="noopener noreferrer">{p.action}</a>
+                        </div>
+                    </template>
+                    <div class="hint">Opens GitHub: approve and merge there. This page has no login, so it can't approve by itself.</div>
+                </div>
+            </template>
+
             <!-- NOW -->
             <section data-sec="now">
                 <div class="hero card">

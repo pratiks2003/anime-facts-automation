@@ -22,6 +22,7 @@ public without sharing class HqController {
         try { out.put('activity', activity()); } catch (Exception e) { out.put('activity', new List<Object>()); }
         try { out.put('youtube', youtube()); } catch (Exception e) { out.put('youtube', new Map<String, Object>()); }
         try { out.put('audienceHours', audienceHours()); } catch (Exception e) { out.put('audienceHours', new Map<String, Object>()); }
+        try { out.put('prs', pullRequests()); } catch (Exception e) { out.put('prs', new Map<String, Object>()); }
         return out;
     }
 
@@ -82,6 +83,17 @@ public without sharing class HqController {
             return s;
         }
         return details.trim();
+    }
+
+    /** Open pull requests waiting for the owner (pipeline.pull_requests). Links only: approving happens on GitHub. */
+    public static Map<String, Object> pullRequests() {
+        for (Agent_Playbook__c row : [SELECT Value__c FROM Agent_Playbook__c WHERE Key__c = 'open_prs' LIMIT 1]) {
+            Object v = ShowrunnerSupport.parse(row.Value__c);
+            if (v instanceof Map<String, Object>) {
+                return (Map<String, Object>) v;
+            }
+        }
+        return new Map<String, Object>();
     }
 
     /** When the audience watches (pipeline.audience_hours), without the raw readings. */

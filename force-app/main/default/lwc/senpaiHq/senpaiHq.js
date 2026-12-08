@@ -104,6 +104,20 @@ export default class SenpaiHq extends LightningElement {
         return out;
     }
     get hasAlerts() { return this.alerts.length > 0; }
+    get prs() {
+        const open = ((this.data && this.data.prs) || {}).open || [];
+        return open.map(p => ({
+            key: 'pr' + p.number,
+            number: p.number,
+            title: String(p.title || '').replace(/^Copilot fix:\s*/i, ''),
+            url: p.url ? p.url + '/files' : '#',
+            action: p.draft ? 'View draft' : 'Review & approve',
+            meta: [p.salesforce ? 'Salesforce change: deploy after merging' : 'Code change',
+                p.opened ? 'opened ' + ago(p.opened) : ''].filter(Boolean).join(' · ')
+        }));
+    }
+    get hasPrs() { return this.prs.length > 0; }
+    get prCount() { return this.prs.length === 1 ? '1 pull request' : this.prs.length + ' pull requests'; }
 
     // ---------------------------------------------------------------- now
     get nextLine() {

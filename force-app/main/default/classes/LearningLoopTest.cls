@@ -214,4 +214,16 @@ private class LearningLoopTest {
         Test.stopTest();
         Assert.areEqual('Approved', [SELECT Approval_Status__c FROM Anime_Content__c WHERE Id = :c.Id].Approval_Status__c);
     }
+    @IsTest
+    static void agentsChooseWhoTheyStudy() {
+        InstaAgentTestUtil.settings(true, true);
+        Assert.areEqual('Refused: "not a handle!" is not a handle (letters, numbers, dot, underscore, dash).',
+            Playbook.change('watchlist', '["not a handle!"]', 'they post our kind of Reel', 'Strategist'));
+        Assert.isTrue(Playbook.change('watchlist', '["@AnimeRecaps","crunchyroll"]',
+            'AnimeRecaps outgrew its own normal 6x on hidden-detail Reels', 'Strategist').startsWith('Changed'));
+        Assert.areEqual(2, ((List<Object>) Playbook.getAll().get('watchlist')).size());
+        Assert.isTrue(Playbook.change('youtube_watchlist', '["@animetheoryvault","b","c","d","e","f","g","h","i","j","k"]',
+            'too many', 'Strategist').contains('at most 10'));
+    }
+
 }

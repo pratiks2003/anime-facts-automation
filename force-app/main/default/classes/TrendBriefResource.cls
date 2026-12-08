@@ -12,7 +12,9 @@ global with sharing class TrendBriefResource {
         res.addHeader('Content-Type', 'application/json');
         res.statusCode = 200;
         res.responseBody = Blob.valueOf(JSON.serialize(new Map<String, Object>{
-            'watchlist' => InstaAgentConfig.watchlist(), 'posting' => InstaAgentConfig.postingPolicy() }));
+            'watchlist' => InstaAgentConfig.watchlist(), 'posting' => InstaAgentConfig.postingPolicy(),
+            'playbook' => new Map<String, Object>{ 'watchlist' => Playbook.getAll().get('watchlist'),
+                                                  'youtube_watchlist' => Playbook.getAll().get('youtube_watchlist') } }));
     }
 
     @HttpPost

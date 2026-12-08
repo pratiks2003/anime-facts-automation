@@ -3,6 +3,7 @@
 import json
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
@@ -206,7 +207,67 @@ class Phase2Tests(unittest.TestCase):
         self.assertEqual(resolve_style({"voice_gender": "robot"})["voice_gender"], "male")
 
 
+NOW = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S%z")
+
+
 class CompetitorTests(unittest.TestCase):
+    def test_views_decide_a_breakout_when_meta_reports_them(self):
+        """We grow on views: a post that travelled far beats one the page's own followers merely liked."""
+        from research.run_research import breakouts
+
+        posts = [{"likes": 10, "comments": 0, "views": 1000, "at": NOW, "caption": "travelled"},
+                 {"likes": 500, "comments": 99, "views": 100, "at": NOW, "caption": "liked by regulars"},
+                 {"likes": 10, "comments": 0, "views": 90, "at": NOW, "caption": "normal"},
+                 {"likes": 10, "comments": 0, "views": 110, "at": NOW, "caption": "normal too"}]
+        page = breakouts({"username": "a", "posts": posts})
+        self.assertEqual(page["measured_on"], "views")
+        self.assertEqual(page["top_posts"][0]["caption"], "travelled")
+        self.assertGreater(page["top_posts"][0]["ratio"], 4)
+
+    def test_engagement_still_scores_when_views_are_hidden(self):
+        """Owners can hide views, and older media report none: the page must still be read."""
+        from research.run_research import breakouts
+
+        posts = [{"likes": 900, "comments": 10, "views": None, "at": NOW, "caption": "big"},
+                 {"likes": 10, "comments": 0, "views": None, "at": NOW, "caption": "small"},
+                 {"likes": 12, "comments": 1, "views": None, "at": NOW, "caption": "small too"}]
+        page = breakouts({"username": "a", "posts": posts})
+        self.assertEqual(page["measured_on"], "likes+comments")
+        self.assertEqual(page["top_posts"][0]["caption"], "big")
+
+    def test_discovery_retries_without_fields_meta_refuses(self):
+        """A field Meta rejects must not cost us the whole competitor read (we cannot test Meta calls locally)."""
+        from integrations.instagram import InstagramAPIError, InstagramClient
+
+        tried = []
+
+        class Client(InstagramClient):
+            def __init__(self):
+                pass
+
+            user_id = "1"
+
+            def _request(self, method, path, params=None, **kw):
+                tried.append(params["fields"])
+                if "view_count" in params["fields"]:
+                    raise InstagramAPIError("(#100) field view_count")
+                return {"business_discovery": {"username": "x", "followers_count": 5,
+                                               "media": {"data": [{"like_count": 3, "comments_count": 1}]}}}
+
+        page = Client().discover("x", posts=3)
+        self.assertEqual(len(tried), 2)
+        self.assertNotIn("view_count", tried[1])
+        self.assertFalse(page["has_views"])
+        self.assertEqual(page["posts"][0]["likes"], 3)
+
+    def test_agents_own_who_we_study(self):
+        """The watchlist is theirs: the playbook list wins, the owner's setting is only the fallback."""
+        from research.run_research import watchlist
+
+        self.assertEqual(watchlist(None, {"watchlist": ["ownerpage"], "playbook": {"watchlist": ["@TheirPick", "two"]}}),
+                         ["theirpick", "two"])
+        self.assertEqual(watchlist(None, {"watchlist": ["ownerpage"], "playbook": {"watchlist": []}}), ["ownerpage"])
+
     def test_only_breakouts_reach_the_planner(self):
         from research.run_research import competitor_top_posts
 

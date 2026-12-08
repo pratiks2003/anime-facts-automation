@@ -437,15 +437,35 @@ class InstagramClient:
             out.append({"id": c.get("id"), "text": c.get("text", ""), "likes": c.get("like_count", 0), "at": c.get("timestamp")})
         return out
 
+    # view_count is documented as "Available for Business Discovery API only" (IG Media reference). media_audio_type
+    # tells original audio from licensed. Both are dropped if Meta rejects them, so competitor research never dies for a field.
+    DISCOVERY_MEDIA = ["caption", "like_count", "comments_count", "timestamp", "media_product_type", "permalink",
+                       "view_count", "media_audio_type"]
+    DISCOVERY_MEDIA_MINIMAL = DISCOVERY_MEDIA[:6]
+
     def discover(self, username: str, posts: int = 25) -> dict:
-        """business_discovery: public profile + recent posts of another Business/Creator account (no video URLs)."""
-        fields = (f"business_discovery.username({username}){{username,followers_count,media_count,"
-                  f"media.limit({posts}){{caption,like_count,comments_count,timestamp,media_product_type,permalink}}}}")
-        data = self._request("GET", self.user_id, {"fields": fields}).get("business_discovery") or {}
+        """business_discovery: public profile + recent posts of another Business/Creator account (no video URLs).
+
+        Views and audio type are asked for first; if Meta refuses those fields the call is retried without them
+        (the owner can hide likes and views, and field availability has changed before).
+        """
+        data, used = {}, self.DISCOVERY_MEDIA
+        for media_fields in (self.DISCOVERY_MEDIA, self.DISCOVERY_MEDIA_MINIMAL):
+            fields = (f"business_discovery.username({username}){{username,followers_count,media_count,"
+                      f"media.limit({posts}){{{','.join(media_fields)}}}}}")
+            try:
+                data = self._request("GET", self.user_id, {"fields": fields}).get("business_discovery") or {}
+                used = media_fields
+                break
+            except InstagramAPIError:
+                if media_fields is self.DISCOVERY_MEDIA_MINIMAL:
+                    raise
         return {"username": data.get("username", username), "followers": data.get("followers_count"),
+                "has_views": "view_count" in used,
                 "posts": [{"caption": (m.get("caption") or "")[:400], "likes": m.get("like_count") or 0,
                            "comments": m.get("comments_count") or 0, "at": m.get("timestamp"),
-                           "type": m.get("media_product_type"), "permalink": m.get("permalink")}
+                           "type": m.get("media_product_type"), "permalink": m.get("permalink"),
+                           "views": m.get("view_count"), "audio": m.get("media_audio_type")}
                           for m in (data.get("media") or {}).get("data", [])]}
 
     def reply_to_comment(self, comment_id: str, message: str) -> str:

@@ -33,7 +33,9 @@ public with sharing class Playbook {
         'edit_aliases' => new List<String>{ '{}', 'Names the agents use -> what the editor understands, e.g. {"roles":{"backstory":"fact"},"effects":{"versus_split":"versus"}}. Targets must be real roles / effects (get_editor_capabilities). Fixes "unknown role / effect" feature requests without code.' },
         'active_tests' => new List<String>{ '["hashtags","voice"]', 'The experiments you are running now (names you choose; get_scoreboard tests measures hashtags, voice, length, hook and share).' },
         'hashtag_share' => new List<String>{ '0.5', 'Share of posts that keep hashtags (0-1); the rest post without (a test: compare by_hashtags on the scoreboard).' },
-        'trending_audio_share' => new List<String>{ '0.7', 'Share of Reels that get a licensed trending Instagram track (0-1); the rest keep library music so the scoreboard can compare.' }
+        'trending_audio_share' => new List<String>{ '0.7', 'Share of Reels that get a licensed trending Instagram track (0-1); the rest keep library music so the scoreboard can compare.' },
+        'watchlist' => new List<String>{ '[]', 'The Instagram pages you study (handles, no @, up to 20). Research reads their public posts every day and reports what beat their own normal (get_trends competitors). Add a page that is winning in our space, drop one that teaches us nothing - say why in the reason. Empty = the owner\'s original list.' },
+        'youtube_watchlist' => new List<String>{ '[]', 'YouTube channels you study (channel ids or @handles, up to 10). Research reports their recent Shorts and view counts - our strongest signal, since YouTube is where our views are.' }
     };
 
     public static Map<String, Object> getAll() {
@@ -168,6 +170,20 @@ public with sharing class Playbook {
                     String target = String.valueOf(aliases.get(alias));
                     if (part == 'roles' && !roles.contains(target)) return alias + ': "' + target + '" is not a role (' + String.join(new List<String>(roles), ', ') + ').';
                     if (part == 'effects' && !effects.isEmpty() && !effects.contains(target)) return alias + ': "' + target + '" is not an effect the editor has.';
+                }
+            }
+            return null;
+        }
+        if (key == 'watchlist' || key == 'youtube_watchlist') {
+            if (!(value instanceof List<Object>)) return key + ' must be a JSON list of handles, e.g. ["crunchyroll"].';
+            List<Object> items = (List<Object>) value;
+            Integer most = key == 'watchlist' ? 20 : 10;
+            if (items.size() > most) return key + ' takes at most ' + most + ' pages (research reads them every day).';
+            for (Object o : items) {
+                if (!(o instanceof String)) return key + ' items must be strings.';
+                String h = ((String) o).trim().removeStart('@');
+                if (h.length() < 2 || h.length() > 80 || !Pattern.matches('[A-Za-z0-9._-]+', h)) {
+                    return '"' + h + '" is not a handle (letters, numbers, dot, underscore, dash).';
                 }
             }
             return null;

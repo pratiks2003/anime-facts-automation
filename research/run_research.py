@@ -30,21 +30,32 @@ def log(msg: str) -> None:
     print(f"[research] {msg}", file=sys.stderr, flush=True)
 
 
-def watchlist(sf) -> List[str]:
+def watchlist(sf, brief: Optional[dict] = None) -> List[str]:
+    """Who we study. The agents' own list (playbook "watchlist") wins; the owner's setting is the fallback."""
     names: List[str] = []
     try:
-        config = sf.request("GET", "insta/research/brief", base="apexrest") or {}
-        names = [str(n).strip().lstrip("@").lower() for n in config.get("watchlist") or [] if str(n).strip()]
+        config = brief if brief is not None else (sf.request("GET", "insta/research/brief", base="apexrest") or {})
+        chosen = (config.get("playbook") or {}).get("watchlist") or []
+        names = [str(n).strip().lstrip("@").lower() for n in (chosen or config.get("watchlist") or []) if str(n).strip()]
     except Exception as exc:
         log(f"watchlist unavailable ({exc}); using defaults")
     return list(dict.fromkeys(names or DEFAULT_WATCHLIST))[:20]
 
 
 def breakouts(page: dict, days: int = 14) -> dict:
-    """Score each recent post vs the page's own median engagement (ratio >= 3 = breaking out)."""
+    """Score each recent post vs the page's own median (ratio >= 3 = breaking out).
+
+    Views decide when Meta gives them (business discovery returns view_count for Reels): we grow on views, and a
+    page's likes say more about its follower base than about how far a post travelled. Engagement is the fallback.
+    """
     posts = page.get("posts") or []
-    scores = [p["likes"] + 3 * p["comments"] for p in posts]
-    median = statistics.median(scores) if scores else 0
+    views = [p.get("views") for p in posts if isinstance(p.get("views"), (int, float)) and p.get("views") > 0]
+    on_views = len(views) >= max(3, len(posts) // 2)  # most posts must report views, or the median is meaningless
+    if on_views:
+        scores = [p.get("views") or 0 for p in posts]
+    else:
+        scores = [p["likes"] + 3 * p["comments"] for p in posts]
+    median = statistics.median([s for s in scores if s] or [0]) if scores else 0
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
     out = []
     for p, score in zip(posts, scores):
@@ -57,7 +68,7 @@ def breakouts(page: dict, days: int = 14) -> dict:
         out.append({**p, "ratio": round(score / median, 2) if median else None})
     out.sort(key=lambda p: p["ratio"] or 0, reverse=True)
     return {"username": page.get("username"), "followers": page.get("followers"), "median_engagement": median,
-            "top_posts": out[:5]}
+            "measured_on": "views" if on_views else "likes+comments", "top_posts": out[:5]}
 
 
 def watchlist_signals(ig, names: List[str]) -> tuple:
@@ -79,6 +90,7 @@ def competitor_top_posts(pages: List[dict], limit: int = 12) -> List[dict]:
                 continue
             caption = re.sub(r"\s+", " ", str(p.get("caption") or "")).strip()
             rows.append({"page": page.get("username"), "type": p.get("type"), "times_normal": p.get("ratio"),
+                         "measured_on": page.get("measured_on"), "views": p.get("views"), "audio": p.get("audio"),
                          "likes": p.get("likes"), "comments": p.get("comments"), "at": p.get("at"),
                          "hook": caption.split(". ")[0][:140], "permalink": p.get("permalink")})
     rows.sort(key=lambda r: r["times_normal"] or 0, reverse=True)

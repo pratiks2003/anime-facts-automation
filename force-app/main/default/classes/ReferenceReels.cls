@@ -84,19 +84,6 @@ public with sharing class ReferenceReels {
         if (out.get('hook_formula') != null) {
             lessons.add('- Hook formula: ' + out.get('hook_formula'));
         }
-        // What KIND of post it was, in the creator's own words - so the team learns formats we do not have, not only editing.
-        // Our Format field accepts any short name (owner, 8 Dec), so a type we have never made can simply be planned.
-        if (out.get('content_type') instanceof Map<String, Object>) {
-            Map<String, Object> kind = (Map<String, Object>) out.get('content_type');
-            String name = String.valueOf(kind.get('name'));
-            if (String.isNotBlank(name) && name != 'null') {
-                Boolean weDoIt = kind.get('we_do_this') == true;
-                lessons.add('- Content type: ' + name + (kind.get('how_it_works') == null ? '' : ' - ' + kind.get('how_it_works'))
-                    + (weDoIt ? ' (we make these too)' : ' (WE HAVE NEVER MADE THIS KIND OF POST'
-                        + (String.isBlank(String.valueOf(kind.get('worth_trying'))) || String.valueOf(kind.get('worth_trying')) == 'null'
-                           ? '' : ': ' + kind.get('worth_trying')) + ' - submit_plan accepts any format name)'));
-            }
-        }
         Style__c style;
         if (out.get('style') instanceof Map<String, Object>) {
             Map<String, Object> st = (Map<String, Object>) out.get('style');

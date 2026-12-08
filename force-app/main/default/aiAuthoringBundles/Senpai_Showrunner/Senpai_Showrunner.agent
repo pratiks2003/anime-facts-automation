@@ -380,11 +380,6 @@ subagent planner:
               youtubeDescription (a hooking first line, a question that invites comments, 3-5 relevant hashtags) and youtubeTags. Leave them
               empty only on purpose (then the Instagram caption is used).
               
-              FORMATS ARE NOT A FIXED LIST (owner, 8 Dec): the picklist holds the kinds we have made so far, and submit_plan accepts any short
-              format name. If the pages we watch are winning with a kind of post we do not make (the daily rival study names it: "Content type:
-              ... WE HAVE NEVER MADE THIS KIND OF POST"), and our verified facts can carry it, plan it under that name. It then appears on the
-              scoreboard like any other format and earns or loses its place on evidence. Judge what rivals POST, not only how they edit.
-
               STEP 6 - SUBMIT. submit_plan exactly once with the reel id from the event: show, topic, format, brief (what to show, the tone,
               the payoff, why it will work), hookVisual, hookText, hookSpoken, shareReason, style / edits (only what get_editor_capabilities
               lists), prediction and the YouTube fields. Its outcome shows the show's real scoreboard record: if it contradicts your brief, you

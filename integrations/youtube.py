@@ -16,7 +16,6 @@ import json
 import os
 import re
 import sys
-import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -86,78 +85,6 @@ def upload_short(video: Path, caption: str, anime: str = "", opener=urllib.reque
     except Exception as exc:
         log(f"YouTube upload skipped ({type(exc).__name__}: {str(exc)[:200]})")
         return None
-
-
-# thumbnails.set (docs checked 8 Dec 2026): POST the image as the raw body, videoId in the query, no JSON body.
-# "Uploads a custom video thumbnail to YouTube and sets it for a video, including YouTube Shorts." For a Short it must be
-# called only after processing finishes (processingDetails.processingStatus == "succeeded"), or it may not be applied.
-# Scopes accepted: youtube, youtubepartner, youtube.force-ssl, youtube.upload (we upload with youtube.upload).
-# A custom thumbnail needs a verified channel (youtube.com/verify); without it the API answers 403.
-THUMBNAIL_URL = "https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set"
-VERIFY_HINT = ("YouTube refused the cover (403). Custom thumbnails need a verified channel: open youtube.com/verify once "
-               "on the channel. Nothing else is affected - the Short is live with YouTube's own frame.")
-
-
-def processing_status(token: str, video_id: str, opener=urllib.request.urlopen) -> Optional[str]:
-    """"uploaded" / "processing" / "succeeded" / "failed" / "terminated", or None when it cannot be read."""
-    try:
-        data = _api(token, "videos", {"part": "processingDetails", "id": video_id}, opener)
-        items = data.get("items") or []
-        return ((items[0].get("processingDetails") or {}).get("processingStatus")) if items else None
-    except Exception:
-        return None
-
-
-def set_thumbnail(video_id: str, image=None, opener=urllib.request.urlopen, sleeper=time.sleep,
-                  tries: int = 6, wait: int = 20, image_bytes: Optional[bytes] = None) -> str:
-    """Set our designed cover as the Short's thumbnail. Returns "set", "skipped: ..." or "failed: ..." - never raises."""
-    try:
-        if image_bytes is None:
-            image = Path(image) if image else None
-            if not video_id or image is None or not image.is_file():
-                return "skipped: no cover"
-            image_bytes = image.read_bytes()
-        elif not video_id:
-            return "skipped: no cover"
-        token = access_token(opener)
-        if not token:
-            return "skipped: no YouTube token"
-        for attempt in range(tries):
-            status = processing_status(token, video_id, opener)
-            if status == "succeeded":
-                break
-            if status in ("failed", "terminated"):
-                return f"skipped: YouTube {status} processing the Short"
-            if attempt == tries - 1:
-                return f"failed: still {status or 'processing'} after {tries * wait}s - the cover was not applied"
-            sleeper(wait)
-        req = urllib.request.Request(f"{THUMBNAIL_URL}?videoId={urllib.parse.quote(video_id)}",
-                                     data=image_bytes, method="POST")
-        req.add_header("Authorization", f"Bearer {token}")
-        req.add_header("Content-Type", "image/jpeg")
-        with opener(req, timeout=120) as r:
-            r.read()
-        log(f"cover set on https://youtube.com/shorts/{video_id}")
-        return "set"
-    except urllib.error.HTTPError as exc:
-        if exc.code == 403:
-            log(VERIFY_HINT)
-            return "failed: not verified (403) - youtube.com/verify"
-        return f"failed: HTTP {exc.code}"
-    except Exception as exc:
-        return f"failed: {type(exc).__name__}: {str(exc)[:120]}"
-
-
-def set_thumbnail_from_url(video_id: str, cover_url: str, opener=urllib.request.urlopen, sleeper=time.sleep) -> str:
-    """Same, for the publish-an-approved-Reel path, where the cover only exists as a public URL (release asset)."""
-    try:
-        if not cover_url:
-            return "skipped: no cover"
-        with opener(urllib.request.Request(cover_url, headers={"User-Agent": "senpai-secrets"}), timeout=60) as r:
-            data = r.read()
-    except Exception as exc:
-        return f"failed: cover download {type(exc).__name__}"
-    return set_thumbnail(video_id, opener=opener, sleeper=sleeper, image_bytes=data)
 
 
 def video_stats(video_ids, opener=urllib.request.urlopen) -> dict:

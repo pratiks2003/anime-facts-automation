@@ -153,14 +153,30 @@ def build_caption(carousel: dict, anime: str) -> str:
 # ------------------------------------------------------------------ pictures
 
 class PicturePicker:
-    """Pictures for the slides from the same legal sources as Reels (fan wiki, AniList, official trailer stills),
-    checked by the Image Inspector and never reused from recent posts."""
+    """Pictures for the slides: art we DRAW first, then the fetched sources (fan wiki, AniList, official trailer
+    stills), checked by the Image Inspector and never reused from recent posts.
 
-    def __init__(self, anime: str, cache: Path, avoid_hashes: List[str]):
+    8 Dec 2026: carousels were the worst originality case we had - every slide a fetched screenshot with our text
+    on it - and they were the posts sitting at 0 views. A slide needs no footage, so it is the easiest thing we
+    make to draw outright.
+    """
+
+    def __init__(self, anime: str, cache: Path, avoid_hashes: List[str], draw_budget: int = 0):
         from video.shots import ShotSources
 
         self.anime = anime
+        self.cache = cache
         self.sources = ShotSources({"anime": anime}, cache)
+        self.draw_budget = int(draw_budget or 0)
+        self.drawn = 0
+        self.generator = None
+        if self.draw_budget > 0:
+            try:
+                from video.imagegen import CloudflareImageGenerator
+
+                self.generator = CloudflareImageGenerator.from_env()
+            except Exception as exc:
+                log(f"cannot draw slide art ({type(exc).__name__}); fetched pictures only")
         self.inspector = None
         try:
             from video.image_check import Inspector
@@ -200,9 +216,35 @@ class PicturePicker:
         self.hashes.append(format(dhash(img), "016x"))
         return True
 
+    def _draw(self, subject: str) -> Optional[str]:
+        """A slide picture drawn for this exact subject. None when we are out of budget, quota or luck."""
+        if not self.generator or self.drawn >= self.draw_budget or not subject:
+            return None
+        from video.imagegen import ImageGenError, QuotaExceeded, build_prompt
+
+        try:
+            path, model = self.generator.generate(
+                build_prompt(f"{subject}, portrait, dramatic anime key visual", self.anime),
+                self.cache, seed=9000 + self.drawn, character=True)
+        except QuotaExceeded as exc:
+            log(f"{exc}; slides fall back to fetched pictures")
+            self.draw_budget = 0
+            return None
+        except ImageGenError as exc:
+            log(f"could not draw {subject} ({exc})")
+            return None
+        self.drawn += 1
+        if self._ok(str(path), subject):
+            log(f"drew slide art for {subject} ({model.rsplit('/', 1)[-1]})")
+            return str(path)
+        return None
+
     def pick(self, subject: str = "") -> Optional[str]:
         """Best fresh picture of the subject, else of the show. Pictures already used are never picked again,
         so calling it again for a slide is a swap."""
+        drawn = self._draw(subject)
+        if drawn:
+            return drawn
         if subject:
             try:
                 for path in self.sources.for_subject(subject):
@@ -478,7 +520,11 @@ def generate(args, sf) -> int:
     stage("Designing slides")
     out = OUTPUT / cid
     try:
-        picker = PicturePicker(plan.anime, out / "cache", recent_pictures(sf))
+        from pipeline.run_reel import playbook_value
+
+        slide_budget = playbook_value(sf, "ai_images_per_reel")
+        picker = PicturePicker(plan.anime, out / "cache", recent_pictures(sf),
+                               draw_budget=int(slide_budget) if isinstance(slide_budget, (int, float)) else 0)
     except Exception as exc:
         log(f"picture sources unavailable ({type(exc).__name__}: {str(exc)[:120]}); text-only slides")
         picker = None

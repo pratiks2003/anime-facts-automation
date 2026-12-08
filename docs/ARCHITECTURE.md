@@ -35,6 +35,9 @@ InstaAgent publishes anime Reels to Instagram automatically, using only free tie
    - **Plan:** choose the anime and facts. News formats use live AniList data.
    - **Ingest:** new Wikipedia facts are kept only if their evidence quote is found in the page text.
    - **Write:** the LLM writes the script, which is checked in code (fact citations, labels, lengths, 5 hashtags).
+   - **Draw:** every shot the Director described is drawn with Cloudflare FLUX (`ai_images_per_reel`, default 10).
+     Fetched art (fan wiki, AniList, Google) is the fallback for when we cannot draw, not the default: Instagram
+     only recommends the first copy of a duplicated picture.
    - **Render** and run the Instagram spec checks.
    - **Upload** the cover and video preview.
 4. **Publish.**

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from video.imagegen import CloudflareImageGenerator, ImageGenError, QuotaExceeded, build_prompt
+from video.imagegen import DEFAULT_MODEL, SCHNELL_STEPS, CloudflareImageGenerator, ImageGenError, QuotaExceeded, build_prompt
 
 
 def png_b64():
@@ -44,7 +44,7 @@ class FakeCF:
         return Resp(json.dumps(out).encode())
 
 
-def gen(fake, model="@cf/black-forest-labs/flux-2-klein-9b"):
+def gen(fake, model=DEFAULT_MODEL):
     return CloudflareImageGenerator("acct", "SECRET", model, opener=fake, sleep=lambda s: None)
 
 
@@ -54,11 +54,11 @@ class ImageGenTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path, model = gen(fake).generate("a pirate", Path(tmp))
             self.assertTrue(path.exists())
-            self.assertEqual(model, "@cf/black-forest-labs/flux-2-klein-9b")
+            self.assertEqual(model, DEFAULT_MODEL)
             again, _ = gen(FakeCF([])).generate("a pirate", Path(tmp))  # served from cache, no request
             self.assertEqual(again, path)
         req = fake.requests[0]
-        self.assertTrue(req.full_url.endswith("/accounts/acct/ai/run/@cf/black-forest-labs/flux-2-klein-9b"))
+        self.assertTrue(req.full_url.endswith("/accounts/acct/ai/run/" + DEFAULT_MODEL))
         self.assertEqual(req.get_header("Authorization"), "Bearer SECRET")
         self.assertTrue(req.get_header("Content-type").startswith("multipart/form-data; boundary="))
         body = req.data.decode()
@@ -69,14 +69,14 @@ class ImageGenTests(unittest.TestCase):
         fake = FakeCF([{"result": {"image": png_b64()}, "success": True}])
         with tempfile.TemporaryDirectory() as tmp:
             gen(fake, "@cf/black-forest-labs/flux-1-schnell").generate("x", Path(tmp))
-        self.assertEqual(json.loads(fake.requests[0].data)["steps"], 8)
+        self.assertEqual(json.loads(fake.requests[0].data)["steps"], SCHNELL_STEPS)
 
     def test_falls_back_to_next_model(self):
         fake = FakeCF([http_error(400, '{"errors":[{"message":"bad input"}]}'),
                        {"result": {"image": png_b64()}, "success": True}])
         with tempfile.TemporaryDirectory() as tmp:
             _, model = gen(fake).generate("x", Path(tmp))
-        self.assertEqual(model, "@cf/black-forest-labs/flux-2-klein-4b")
+        self.assertEqual(model, "@cf/black-forest-labs/flux-1-schnell")
 
     def test_character_scenes_use_schnell_first(self):
         fake = FakeCF([{"result": {"image": png_b64()}, "success": True}])
@@ -89,7 +89,7 @@ class ImageGenTests(unittest.TestCase):
         fake = FakeCF([flagged, flagged, {"result": {"image": png_b64()}, "success": True}])
         with tempfile.TemporaryDirectory() as tmp:
             _, model = gen(fake).generate("x", Path(tmp))
-        self.assertEqual(model, "@cf/black-forest-labs/flux-1-schnell")
+        self.assertEqual(model, "@cf/black-forest-labs/flux-2-klein-9b", "the costly model is still there as a last resort")
 
     def test_quota_exceeded_stops_without_fallback(self):
         fake = FakeCF([http_error(429, '{"errors":[{"message":"you have used up your daily free allocation of 10,000 neurons"}]}')])
@@ -112,3 +112,23 @@ class ImageGenTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ImageBudgetTests(unittest.TestCase):
+    """8 Dec: the default model was flux-2-klein-9b, ~1,364 Neurons a portrait. One ten-shot Reel would have
+    spent 136% of the account's whole free day, so the pipeline fell back to fan-wiki screenshots nearly every
+    time - which is what cost us Instagram's recommendations. The default has to be a model we can afford."""
+
+    def test_a_full_reel_of_drawn_art_fits_the_free_day(self):
+        from video.imagegen import DEFAULT_MODEL, FREE_NEURONS_PER_DAY, cost
+
+        shots_per_reel, reels_per_day = 10, 6
+        day = cost(DEFAULT_MODEL) * shots_per_reel * reels_per_day
+        self.assertLess(day, FREE_NEURONS_PER_DAY,
+                        f"{DEFAULT_MODEL} costs {cost(DEFAULT_MODEL)}/image: {day} Neurons a day, over the free {FREE_NEURONS_PER_DAY}")
+
+    def test_the_expensive_model_is_never_the_default(self):
+        from video.imagegen import DEFAULT_MODEL, FREE_NEURONS_PER_DAY, cost
+
+        self.assertGreater(FREE_NEURONS_PER_DAY / cost(DEFAULT_MODEL), 60,
+                           "the default must afford at least 60 images a day")

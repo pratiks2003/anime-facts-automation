@@ -172,8 +172,19 @@ def blocklist_terms():
     return phrases, names
 
 
-def gather_media(script: dict, cache: Path, images: bool, music: bool, music_picker=None, recent_music=()):
-    """Per-scene images and a music track from Openverse (local assets/music wins for music)."""
+def gather_media(script: dict, cache: Path, images: bool, music: bool, music_picker=None, recent_music=(),
+                 ai_budget: int = 0):
+    """Per-scene images and a music track from Openverse (local assets/music wins for music).
+
+    Returns (scene_assets, local_music, music_asset, ai_pool). `ai_pool` is the extra drawn art for each scene,
+    beyond the one primary asset, so a Reel can be made of frames that exist nowhere else.
+
+    8 Dec 2026: art we DRAW now comes before art we FETCH. Instagram stopped recommending this account to
+    non-followers on 3 Dec (reach fell to our own follower count and stayed there), and their Original Content
+    Guidelines describe exactly that as the penalty for an account posting mostly unoriginal media. Every frame
+    we were publishing was a Fandom screenshot or a key visual that thousands of accounts had already posted.
+    `ai_budget` is how many images this Reel may draw (0 = just the one primary, as before).
+    """
     client = Openverse()
     phrases, names = blocklist_terms()
     blocklist = build_blocklist(phrases + [script["anime"]], names)
@@ -185,7 +196,10 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
     for index, scene in enumerate(script["scenes"]):
         queries = scene.get("visual_queries") or []
         asset = None
-        if images and scene.get("image_source") == "official":
+        # Drawn art first. "official" key art is the fallback now, not the shortcut past the generator: it is the
+        # most duplicated image on the internet for any show, and duplicates are what cost us our reach.
+        if images and scene.get("image_source") == "official" and (quota_hit or not generator
+                                                                   or not scene.get("image_prompt")):
             asset = official_asset(scene, script, index, cache, vision)
         if asset is None and generator and scene.get("image_prompt") and not quota_hit:
             try:
@@ -201,6 +215,8 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
                 log(f"warning: {exc}; falling back to licensed photos")
             except ImageGenError as exc:
                 log(f"warning: AI art failed for scene {index + 1} ({exc})")
+        if asset is None and images and scene.get("image_source") == "official":
+            asset = official_asset(scene, script, index, cache, vision)  # drawing failed: fetched art still beats nothing
         if asset is None and images and queries:
             try:
                 asset = find_image(client, queries, cache, blocklist, used)
@@ -213,6 +229,8 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
             else:
                 log(f"no suitable image for {queries}; using typographic layout")
         scene_assets.append(asset)
+
+    ai_pool = draw_extra_art(script, cache, generator, ai_budget, quota_hit)
 
     local = pick_music(script)
     music_asset: Optional[MediaAsset] = None
@@ -228,7 +246,43 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
                                      format_name=script.get("format", ""))
         except Exception as exc:
             log(f"warning: music search failed ({exc})")
-    return scene_assets, local, music_asset
+    return scene_assets, local, music_asset, ai_pool
+
+
+def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit: bool) -> List[List[str]]:
+    """Draw more frames for the Reel, using the Director's own per-shot prompts.
+
+    One drawn image per scene was never enough: a scene runs 2-3 shots, so nine of a Reel's ten frames still came
+    from a fan wiki. This spends the Reel's image budget on the shots the Director actually described, in order,
+    and stops the moment the budget or the daily allowance runs out - a half-drawn Reel is still far more original
+    than none, and a failed render is worse than either.
+    """
+    pool: List[List[str]] = [[] for _ in script["scenes"]]
+    if not generator or budget <= 0 or quota_hit:
+        return pool
+    spent = 0
+    for index, scene in enumerate(script["scenes"]):
+        for shot in (scene.get("shots") or []):
+            if spent >= budget:
+                return pool
+            prompt = str(shot.get("prompt") or "").strip()
+            if not prompt:
+                continue
+            try:
+                path, model = generator.generate(build_prompt(prompt, script["anime"]), cache,
+                                                 seed=5000 + index * 10 + len(pool[index]),
+                                                 character=bool(shot.get("subject")))
+                pool[index].append(str(path))
+                spent += 1
+                log(f"drew shot {index + 1}.{len(pool[index])}: {model.rsplit('/', 1)[-1]}")
+            except QuotaExceeded as exc:
+                log(f"warning: {exc}; {spent} extra frames drawn before the allowance ran out")
+                return pool
+            except ImageGenError as exc:
+                log(f"warning: could not draw shot {index + 1} ({exc})")
+    if spent:
+        log(f"drew {spent} extra frame(s) for this Reel")
+    return pool
 
 
 def reset(inspector):
@@ -428,7 +482,9 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
     (out / "timeline.json").write_text(json.dumps(narration.timeline_dict(), indent=2), encoding="utf-8")
     (out / "captions.srt").write_text(to_srt(narration.scenes), encoding="utf-8")
 
-    scene_assets, local_music, music_asset = gather_media(script, Path(out_root) / "_media_cache", images, music, music_picker, recent_music)
+    scene_assets, local_music, music_asset, ai_pool = gather_media(
+        script, Path(out_root) / "_media_cache", images, music, music_picker, recent_music,
+        ai_budget=int(script.get("ai_images_per_reel", channel.get("ai_images_per_reel", 0)) or 0))
     image_specs = [
         None if a is None else
         {"path": a.path, "layout": "poster", "background": a.source_url or None} if a.kind == "official_image" else
@@ -489,13 +545,14 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
             insp = inspector if first else reset(inspector)
             if gemini is not None:
                 pools = resolve_shots(script, narration, style, primary, cache, backup, extra_records, stock, inspector=insp,
-                                      clips=clips, banned=set(banned) | vetted_out, clip_scenes=clip_scenes, pool=3)
+                                      clips=clips, banned=set(banned) | vetted_out, clip_scenes=clip_scenes, pool=3,
+                                      ai_pool=ai_pool)
                 ranked = rank_pictures(script, pools, list(getattr(resolve_shots, "wanted", [])), gemini)
                 if ranked is not None:
                     return ranked
                 insp = reset(inspector)
             chosen = resolve_shots(script, narration, style, primary, cache, backup, extra_records, stock, inspector=insp,
-                                   clips=clips, banned=set(banned) | vetted_out, clip_scenes=clip_scenes)
+                                   clips=clips, banned=set(banned) | vetted_out, clip_scenes=clip_scenes, ai_pool=ai_pool)
             if gemini is not None:  # who is in each picture, checked BEFORE rendering
                 from .visual_qa import vet_pictures
 
@@ -567,7 +624,9 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         "effects_used": getattr(renderer, "fx_used", []),
         "caption": "\n\n".join(x for x in (
             full_caption(script),
-            AI_DISCLOSURE if any(a and a.kind == "ai_image" for a in scene_assets) else "",
+            # the pool counts too: most frames are drawn now, and the primary is not always one of them
+            AI_DISCLOSURE if (any(a and a.kind == "ai_image" for a in scene_assets)
+                              or any(ai_pool)) else "",
             OFFICIAL_ART_NOTE if any(a and a.kind == "official_image" for a in scene_assets) else "",
             credits_text([a for a in scene_assets if a and a.kind == "image"], music_asset)) if x),
         "knowledge_ids": ids,

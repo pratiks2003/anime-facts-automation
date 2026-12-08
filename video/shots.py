@@ -155,9 +155,15 @@ class ShotSources:
 def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[str]], cache: Path,
                   backup: List[str], extra_records: Optional[List[dict]] = None,
                   last_resort: List[str] = (), inspector=None, clips: Optional[List[str]] = None,
-                  banned: Optional[set] = None, clip_scenes: Optional[dict] = None, pool: int = 1) -> List[List[str]]:
+                  banned: Optional[set] = None, clip_scenes: Optional[dict] = None, pool: int = 1,
+                  ai_pool: Optional[List[List[str]]] = None) -> List[List[str]]:
     """Image paths per scene. Every picture is inspected before use and never repeated;
-    when a scene runs out of distinct good pictures it gets fewer, longer shots instead."""
+    when a scene runs out of distinct good pictures it gets fewer, longer shots instead.
+
+    `ai_pool` is art we drew for this Reel. It is tried right after the primary and before anything fetched,
+    because a drawn frame exists nowhere else, while a fan-wiki screenshot has been posted by thousands of
+    accounts - and Instagram only recommends the original of a duplicate. Drawn art still has to pass the
+    inspector: original and wrong is not better than fetched and right."""
     from .image_check import Inspector
 
     inspector = inspector or Inspector.create()
@@ -218,6 +224,11 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
             ai = Path(primary[i]).name.startswith("ai_")
             if take(primary[i], scene.get("image_subject", ""), "scene" if ai else "anime", scene.get("image_prompt", "")):
                 paths.append(primary[i])
+        for drawn in (ai_pool[i] if ai_pool and i < len(ai_pool) else []):
+            if len(paths) >= count:
+                break
+            if drawn not in paths and take(drawn, scene.get("image_subject", ""), "scene", scene.get("image_prompt", "")):
+                paths.append(drawn)
         last_scene = i == len(script["scenes"]) - 1
         available = clips_for(i, last_scene)
         clip_slots = min(len(available), round(count * ratio))

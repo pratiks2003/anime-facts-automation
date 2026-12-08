@@ -990,6 +990,10 @@ def generate(args, sf) -> int:
                                "effects": {str(i + 1) + ":" + str(sc.get("role")): sc.get("fx")
                                            for i, sc in enumerate(script.get("scenes") or []) if sc.get("fx")},
                                "style": directive.get("style")}
+    drawn = playbook_value(sf, "ai_images_per_reel")
+    if isinstance(drawn, (int, float)) and drawn >= 0:
+        script["ai_images_per_reel"] = int(drawn)
+        log(f"drawing up to {int(drawn)} frames for this Reel (playbook ai_images_per_reel)")
     try:  # official Instagram accounts the agents added as clip sources (playbook clip_accounts)
         rows = sf.query("SELECT Value__c FROM Agent_Playbook__c WHERE Key__c = 'clip_accounts' LIMIT 1") or []
         script["clip_accounts_extra"] = [str(h).lstrip("@") for h in json.loads(rows[0]["Value__c"])][:10] if rows else []

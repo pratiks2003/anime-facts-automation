@@ -446,6 +446,33 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   "arms":[...]}` or `{"name":"yttitle"}` in the playbook `experiments`; `cover_style_for` then assigns arms from a hash of the
   Reel id (even fill, same Reel always the same arm). The Planner may still set `coverStyle` for one Reel, and with no test
   declared nothing changes. Judge on yt_avg_index - Instagram's signal weight is ~0.17. Agent v45.
+- **We draw our own frames now** (owner, 8 Dec: "let's go all out", after asking what would make our Reels count as
+  original). On 3 Dec Instagram reach fell from ~1,100 a Reel to our own follower count (128) and stayed flat on every
+  Reel since - 114-162 views, 106-136 reach, identical enough to be account-level. That is precisely what Instagram's
+  Original Content Guidelines describe: an account posting mostly unoriginal media stops being recommended to
+  non-followers but keeps reaching its own. YouTube was untouched (Shorts still 600-1,200), so it was not the content
+  failing everywhere. Our Reels were a slideshow of Fandom screenshots and AniList key art with a zoom, a headline and
+  a TTS voice over the top - the most duplicated images on the internet for any show, and Instagram only recommends the
+  first copy of a duplicate.
+  **The cause was a budget bug, not a design choice.** `imagegen.DEFAULT_MODEL` was `flux-2-klein-9b` at ~1,364 Neurons
+  a portrait: one ten-shot Reel would have spent 136% of the account's whole free day, so generation silently lost and
+  wiki art won nearly every frame. Default is now `flux-2-klein-4b` (~103), which makes a fully drawn Reel cost ~1,030 -
+  about nine a day against a posting ceiling of six. schnell dropped from 8 steps to 4 (it is distilled for 1-4).
+  What changed: `gather_media` draws first and falls back to fetched key art only when it cannot draw; `draw_extra_art`
+  spends the Reel's budget on the Director's own per-shot prompts, so the whole Reel is drawn rather than one frame in
+  ten; `resolve_shots` takes an `ai_pool` tried before anything fetched (drawn art still has to pass the inspector -
+  original and wrong is not better than fetched and right); the carousel `PicturePicker` draws its slides too, which
+  were the worst case we had and the posts sitting at 0 views. Budget is `ai_images_per_reel` in the playbook (default
+  10), so the team owns it. Running out mid-Reel never fails a render - a half-drawn Reel ships.
+  **Checked, not assumed:** Gemini image models are "Not supported" on the free tier, so Cloudflare is the only free
+  source. Black Forest Labs claim no ownership of output and permit commercial use; we must not strip AI content
+  markings or present a drawn frame as a real photograph (the caption disclosure stays, and now fires on the pool too).
+  **This is a hypothesis under test, not a diagnosis.** Account Status still reads green, which I cannot reconcile from
+  official docs. Recovery is a 30-day MAJORITY test, so volume works against us: more half-original Reels hold the share
+  at 50% forever. Watch reach per Reel against 128 followers. Four notes went into the libraries
+  (Senpai_Platforms/instagram-originality, /image-budget, Senpai_Craft/original-frames,
+  Senpai_Learnings/reach-cliff-3dec) with the numbers and the dates, so the team can judge it and retire it if wrong.
+
 - **A sweep for rules we wrote** (owner, 8 Dec: "check the whole code base and system, I want everything to be handled
   by agents, not something we wrote. No more mistakes now"). Yesterday's fix removed one hardcoded rule; this is the
   search for the rest of them. The test applied to every candidate: a FALLBACK (what runs when no agent decided) stays,

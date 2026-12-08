@@ -5,10 +5,14 @@ billed, so this can never cost money. Env vars (GitHub Secrets in CI):
   CF_ACCOUNT_ID, CF_API_TOKEN   (token template "Workers AI": Read + Edit)
   CF_IMAGE_MODEL                optional, default below
 
-Approx cost per 768x1344 portrait (Cloudflare pricing page, 2026-11):
-  flux-2-klein-9b  ~1,370 Neurons  (best quality that fits ~7 images/day)
-  flux-2-klein-4b  ~100-160 Neurons
-  flux-1-schnell   ~60 Neurons, square only (no width/height)
+Cost per 768x1344 portrait, from Cloudflare's published Neuron prices (checked 8 Dec 2026). A portrait is
+3.94 tiles of 512x512 and 1.03 MP, and the free allowance is 10,000 Neurons a day for the whole account:
+  flux-2-klein-4b  ~103   (26.05 per output 512x512 tile)   -> ~97 images/day   DEFAULT
+  flux-1-schnell   ~58    (4.80/tile + 9.60/step at 4 steps, square only)
+  flux-2-klein-9b  ~1,364 (1363.64 for the first megapixel) -> ~7 images/day
+klein-9b was the default until 8 Dec, which is why AI art was rare: a single ten-shot Reel would have eaten
+136% of the day's whole allowance, so the pipeline fell back to fan-wiki screenshots almost every time.
+klein-4b makes a fully drawn Reel affordable: ~1,030 Neurons a Reel, about six Reels a day.
 """
 
 from __future__ import annotations
@@ -25,8 +29,8 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
 API = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}"
-DEFAULT_MODEL = "@cf/black-forest-labs/flux-2-klein-9b"
-FALLBACK_MODELS = ["@cf/black-forest-labs/flux-2-klein-4b", "@cf/black-forest-labs/flux-1-schnell"]
+DEFAULT_MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
+FALLBACK_MODELS = ["@cf/black-forest-labs/flux-1-schnell", "@cf/black-forest-labs/flux-2-klein-9b"]
 # Per-scene art style (channel owner's choice, 2026-11-24): scenes featuring anime
 # characters use FLUX.1 schnell, which draws them on-model (FLUX.2's output filter
 # rejects recognisable characters). Scenery/object scenes use FLUX.2 Klein for
@@ -34,6 +38,16 @@ FALLBACK_MODELS = ["@cf/black-forest-labs/flux-2-klein-4b", "@cf/black-forest-la
 CHARACTER_MODELS = ["@cf/black-forest-labs/flux-1-schnell", "@cf/black-forest-labs/flux-2-klein-4b"]
 MULTIPART_MODELS = {"flux-2-dev", "flux-2-klein-4b", "flux-2-klein-9b"}
 PORTRAIT = (768, 1344)  # 9:16-ish, multiples of 64
+SCHNELL_STEPS = 4  # FLUX.1 schnell is distilled for 1-4 steps; 8 doubled the Neuron cost for no visible gain
+
+# Neurons per generated portrait, for budgeting (Cloudflare published prices, 8 Dec 2026).
+NEURONS = {"flux-2-klein-4b": 103, "flux-1-schnell": 58, "flux-2-klein-9b": 1364, "flux-2-dev": 591}
+FREE_NEURONS_PER_DAY = 10_000
+
+
+def cost(model: str) -> int:
+    """Rough Neuron cost of one portrait from this model; a mid value when we have no published figure."""
+    return NEURONS.get(model.rsplit("/", 1)[-1], 150)
 
 STYLE = (
     "high quality anime key visual illustration, cel shading, vibrant saturated colors, "
@@ -90,7 +104,7 @@ class CloudflareImageGenerator:
             body, ctype = _multipart({"prompt": prompt, "width": str(size[0]), "height": str(size[1]),
                                       "seed": str(seed)})
         else:  # flux-1-schnell: JSON, square output, prompt + steps only
-            body, ctype = json.dumps({"prompt": prompt[:2048], "steps": 8}).encode(), "application/json"
+            body, ctype = json.dumps({"prompt": prompt[:2048], "steps": SCHNELL_STEPS}).encode(), "application/json"
         request = urllib.request.Request(url, data=body, method="POST")
         request.add_header("Authorization", f"Bearer {self._token}")
         request.add_header("Content-Type", ctype)

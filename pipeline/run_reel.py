@@ -1085,10 +1085,15 @@ def generate(args, sf) -> int:
     from integrations.facebook import cross_post_reel
 
     cross_post_reel(urls.get(f"{cid}.mp4"), manifest["caption"])  # off unless FB_PAGE_ID is configured
-    from integrations.youtube import upload_short
+    from integrations.youtube import set_thumbnail, upload_short
 
-    sf.record_youtube(cid, upload_short(Path(manifest["video"]), manifest["caption"], plan.anime,
-                                        youtube=showrunner_directive(sf, cid).get("youtube")))  # off unless YT_REFRESH_TOKEN is set
+    video_id = upload_short(Path(manifest["video"]), manifest["caption"], plan.anime,
+                            youtube=showrunner_directive(sf, cid).get("youtube"))  # off unless YT_REFRESH_TOKEN is set
+    sf.record_youtube(cid, video_id)
+    if video_id and manifest.get("cover"):
+        # our designed cover, not a frame YouTube picked: it is what people see on the channel page and in search
+        # printed, not written: the live-log tee turns our stdout into Video_Job__c events
+        log(f"YouTube cover {set_thumbnail(video_id, Path(manifest['cover']))}")
     sf.job_update(job, Status__c="Succeeded", Stage__c="Published", Completed_At__c=now_iso())
     log(f"published: {permalink}")
     return 0
@@ -1158,7 +1163,14 @@ def publish(args, sf) -> int:
     cross_post_reel(main_url, rows[0]["Caption__c"] or "")  # off unless FB_PAGE_ID is configured
     from integrations.youtube import upload_short
 
-    sf.record_youtube(cid, upload_short(video, rows[0]["Caption__c"] or "", youtube=showrunner_directive(sf, cid).get("youtube")))  # off unless YT_REFRESH_TOKEN is configured
+    video_id = upload_short(video, rows[0]["Caption__c"] or "",
+                            youtube=showrunner_directive(sf, cid).get("youtube"))  # off unless YT_REFRESH_TOKEN is configured
+    sf.record_youtube(cid, video_id)
+    cover = rows[0].get("Cover_URL__c")
+    if video_id and cover:
+        from integrations.youtube import set_thumbnail_from_url
+
+        log(f"YouTube cover {set_thumbnail_from_url(video_id, cover)}")
     sf.job_update(job, Status__c="Succeeded", Stage__c="Published", Completed_At__c=now_iso())
     return 0
 

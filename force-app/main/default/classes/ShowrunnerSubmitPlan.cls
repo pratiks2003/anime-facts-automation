@@ -60,9 +60,18 @@ public with sharing class ShowrunnerSubmitPlan {
             'show' => q.show == null ? null : q.show.trim(), 'topic' => q.topic, 'notes' => q.brief,
             'by' => 'Showrunner Planner', 'at' => Datetime.now()
         };
-        if (q.format != null && formats.contains(q.format.trim())) {
-            plan.put('format', q.format.trim());
-            c.Format__c = q.format.trim();
+        // Formats are not a fixed list (owner, 8 Dec): a format we have never used is allowed - the picklist is only
+        // the ones we know. A new one is recorded and measured on the scoreboard like any other.
+        String newFormat;
+        if (q.format != null && String.isNotBlank(q.format.trim())) {
+            String f = q.format.trim();
+            if (f.length() <= 40 && Pattern.matches('[A-Za-z0-9][A-Za-z0-9 \\-\'&/]*', f)) {
+                plan.put('format', f);
+                c.Format__c = f;
+                if (!formats.contains(f)) newFormat = f;
+            } else {
+                plan.put('format_refused', 'format must be a short name, up to 40 characters');
+            }
         }
         ShowrunnerEditorCapabilities.addEditing(plan, q.style, q.edits);
         Map<String, Object> hooks = new Map<String, Object>();
@@ -100,7 +109,9 @@ public with sharing class ShowrunnerSubmitPlan {
         r.outcome = 'Planned and rendering: ' + q.show + ' / ' + q.format + ' / ' + q.topic + '. Scoreboard fact check: '
             + (record == null ? q.show + ' has no scored Reels yet (this is an exploration slot)'
                : q.show + ' avg index ' + record.get('avg_index') + ' over ' + record.get('n') + ' Reels, status ' + record.get('status') + ', last verdicts (newest first) '
-                 + record.get('last_verdicts')) + '. Best shows on this account: ' + best() + '. ' + booked;
+                 + record.get('last_verdicts')) + '. Best shows on this account: ' + best() + '. '
+            + (newFormat == null ? '' : 'NEW FORMAT: we have never posted a "' + newFormat + '" before, so there is no record to compare it with - '
+               + 'say in the journal what made you try it and what would make it a keeper. ') + booked;
         return new List<Result>{ r };
     }
 

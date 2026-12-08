@@ -264,4 +264,39 @@ private class ShowrunnerActionsTest {
         String outcome = ShowrunnerSubmitPlan.run(new List<ShowrunnerSubmitPlan.Request>{ q })[0].outcome;
         Assert.isTrue(outcome.startsWith('Planned') && outcome.contains('DROPPED'), 'a dropped show is evidence, not a block: ' + outcome);
     }
+    @IsTest
+    static void aFormatWeHaveNeverPostedIsAllowed() {
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        InstaAgentTestUtil.settings(true, true);
+        insert new Anime_Content__c(Name = 'NF', External_Id__c = 'SR-NF', Format__c = 'Fact', Status__c = 'Queued', Approval_Status__c = 'Pending');
+        ShowrunnerSubmitPlan.Request q = new ShowrunnerSubmitPlan.Request();
+        q.reelId = 'SR-NF'; q.show = 'One Piece'; q.topic = 'Rank every Straw Hat bounty';
+        q.format = 'Tier List'; q.brief = 'rivals win with tier lists and we have never made one';
+
+        Test.startTest();
+        String outcome = ShowrunnerSubmitPlan.run(new List<ShowrunnerSubmitPlan.Request>{ q })[0].outcome;
+        Test.stopTest();
+
+        Assert.isTrue(outcome.contains('NEW FORMAT'), outcome);
+        Assert.areEqual('Tier List', [SELECT Format__c FROM Anime_Content__c WHERE External_Id__c = 'SR-NF'].Format__c);
+    }
+
+    @IsTest
+    static void aFormatNameMustStillBeAName() {
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        InstaAgentTestUtil.settings(true, true);
+        insert new Anime_Content__c(Name = 'BF', External_Id__c = 'SR-BF', Format__c = 'Fact', Status__c = 'Queued', Approval_Status__c = 'Pending');
+        ShowrunnerSubmitPlan.Request q = new ShowrunnerSubmitPlan.Request();
+        q.reelId = 'SR-BF'; q.show = 'One Piece'; q.topic = 't'; q.brief = 'b';
+        q.format = '{"not":"a format"}';
+
+        Test.startTest();
+        ShowrunnerSubmitPlan.run(new List<ShowrunnerSubmitPlan.Request>{ q });
+        Test.stopTest();
+
+        Anime_Content__c c = [SELECT Format__c, Showrunner_Directive__c FROM Anime_Content__c WHERE External_Id__c = 'SR-BF'];
+        Assert.areEqual('Fact', c.Format__c, 'junk never reaches the field');
+        Assert.isTrue(c.Showrunner_Directive__c.contains('format_refused'), c.Showrunner_Directive__c);
+    }
+
 }

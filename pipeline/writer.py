@@ -122,6 +122,26 @@ def quiz_answer_names(script: dict) -> List[str]:
     return names
 
 
+def published_quiz_title(script: dict) -> str:
+    """The safe title that should be used for a published Quiz.
+
+    This is separate from the answer reveal: the title shown by Instagram and in Salesforce
+    must never contain the character, family or clan name that the twist scene reveals.
+    """
+    title = str(script.get("title") or "").strip()
+    names = quiz_answer_names(script)
+    if not title or not names:
+        return title
+    import re
+    pattern = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in names) + r")(?:'s)?\b(?:\s+\b(?:"
+                         + "|".join(re.escape(n) for n in names) + r")(?:'s)?\b)*", re.IGNORECASE)
+    if not pattern.search(title):
+        return title
+    upper = title.isupper()
+    out = pattern.sub(QUIZ_STAND_IN.upper() if upper else QUIZ_STAND_IN, title)
+    return re.sub(r"\s{2,}", " ", out).strip()
+
+
 def hide_quiz_answer(script: dict) -> List[str]:
     """Takes the answer out of a quiz's title, on-screen hook and clues. Returns what it had to hide.
 
@@ -144,12 +164,22 @@ def hide_quiz_answer(script: dict) -> List[str]:
     if script.get("title") and pattern.search(str(script["title"])):
         hidden.append(f'title "{script["title"]}"')
         script["title"] = scrub(script["title"], upper=str(script["title"]).isupper())
+    direction = script.get("direction")
+    if isinstance(direction, dict):
+        hooks = direction.get("hooks")
+        if isinstance(hooks, dict) and hooks.get("text") and pattern.search(str(hooks["text"])):
+            hidden.append(f'published hook text "{hooks["text"]}"')
+            hooks["text"] = scrub(hooks["text"], upper=str(hooks["text"]).isupper())
     for i, sc in enumerate(script.get("scenes") or []):
         if sc.get("role") == "twist":
             break  # from the answer on, the name is the point
         if sc.get("headline") and pattern.search(str(sc["headline"])):
             hidden.append(f'scene {i + 1} text "{sc["headline"]}"')
             sc["headline"] = scrub(sc["headline"], upper=True)
+        for fx in sc.get("fx") or []:
+            if isinstance(fx, dict) and fx.get("text") and pattern.search(str(fx["text"])):
+                hidden.append(f'scene {i + 1} hook text "{fx["text"]}"')
+                fx["text"] = scrub(fx["text"], upper=str(fx["text"]).isupper())
     return hidden
 
 

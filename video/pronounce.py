@@ -91,6 +91,54 @@ def prune(data: Dict[str, Dict[str, str]]) -> Dict[str, str]:
     return dropped
 
 
+def pronunciation_qa(script: dict, respell: Dict[str, str] = None) -> List[str]:
+    """Pre-publish pronunciation QA: every named word needs a valid, dub-style pronunciation.
+
+    This is intentionally local: it validates the shipped pronunciation table and the names found
+    in the script. It never makes a network call or substitutes a guess as "verified".
+    """
+    if respell is None:
+        try:
+            data = json.loads(FILE.read_text(encoding="utf-8"))
+            respell = data.get("respell") or {}
+        except Exception:
+            respell = {}
+
+    text = " ".join(str(sc.get("narration") or "") for sc in script.get("scenes") or [])
+    known_names = set()
+    spoken_spellings = set()
+    for value in respell.values():
+        spoken_spellings.update(part.lower() for part in re.split(r"[- ]+", str(value).strip()) if part)
+    for word in re.findall(r"\b[A-Z][a-z]+(?:-[A-Z]?[a-z]+)?\b", text):
+        word_parts = {part.lower() for part in re.split(r"[- ]+", word)}
+        if (word in COMMON or is_ordinary_english(word) or len(word) < 3
+                or ("-" in word and bool(word_parts & spoken_spellings))):
+            continue
+        known_names.add(word)
+
+    missing = sorted(name for name in known_names if name.lower() not in {k.lower() for k in respell})
+    invalid = []
+    for name in known_names:
+        spoken = next((v for k, v in respell.items() if k.lower() == name.lower()), None)
+        if spoken is None:
+            continue
+        spoken = str(spoken).strip()
+        if not re.fullmatch(r"[A-Za-z][A-Za-z\- ]{1,40}", spoken) or spoken.lower() == name.lower():
+            invalid.append(name)
+
+    issues = []
+    if missing:
+        issues.append("pronunciation QA missing official-dub respelling: " + ", ".join(missing))
+    if invalid:
+        issues.append("pronunciation QA invalid phonetic respelling: " + ", ".join(sorted(invalid)))
+    return issues
+
+
+# Descriptive aliases keep this QA easy for callers and tests to find.
+official_audio_pronunciation_qa = pronunciation_qa
+audio_pronunciation_qa = pronunciation_qa
+
+
 def learn(script: dict, gemini) -> Dict[str, str]:
     """Adds respellings for new names; returns what was added. Never fails the render."""
     try:

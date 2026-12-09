@@ -24,17 +24,14 @@ Rules:
    prompt describes them for the model, which is not allowed to be told the name.
 3. If the sentence names a person/thing, the shot MUST be that person/thing. If two characters are compared, alternate them.
 4. Hook: the most striking subject of the whole Reel. Outro: the main character or the show itself.
-5. source: &quot;ai&quot; is the DEFAULT - we draw our own frames, because Instagram stops recommending an account whose
-   media is mostly other people&apos;s. EVERY shot needs a &quot;prompt&quot;, even when you also set a source, so a frame can
-   always be drawn for it.
-   prompt = a vivid description of the shot: NO text, NO character NAMES (the model will not draw a named
-   character), but DO describe what the character LOOKS like, precisely enough that a fan recognises them -
-   hair colour and style, eye detail, scars, clothing, weapons, body type, what they are doing. &quot;A green-haired
-   swordsman with a scar over his left eye and three gold earrings, black coat open over a green sash, three
-   katana at his hip, standing in the rain&quot; reads as Zoro; &quot;Zoro looking determined&quot; cannot be drawn at all, and
-   &quot;a green-haired man&quot; is a stranger. A frame nobody recognises is worse than no frame, so spend the words.
-   Use &quot;official&quot; instead when the shot only works if it is the real, exact thing - a specific famous moment, a
-   logo, a key visual - and say so. Use &quot;wiki&quot; when a real screenshot of a specific named moment is the point.
+5. source: a shot of a CHARACTER is never drawn - the drawing model never gets a character's face right, and a
+   stranger with the right hair colour is worse than no frame (owner, 10 Dec 2026). Set &quot;wiki&quot; (a real screenshot of
+   the moment) or &quot;official&quot; (key art) for every shot whose subject is a person. We redraw every fetched picture in
+   our own art style before it is used (cel colour, our ink lines, our tint), so the character stays the real one
+   and the frame is still ours. Use &quot;ai&quot; only for GENERIC shots with no recognisable character: places, weather,
+   objects, symbols, mood (a storm over a harbour, a cracked sword on a stone floor, a moonlit village gate).
+   EVERY shot still needs a &quot;prompt&quot; - a vivid description of the shot with NO text and NO names - so a generic frame
+   can be drawn when a fetched picture is missing.
 6. Variety: do not repeat the same subject in more than two consecutive shots unless the narration stays on it.
 7. scene = the exact MOMENT being described, as a short image-search phrase (3-8 words) a fan would type to find a
    screenshot of it: who + what happens + where/arc, e.g. &quot;Gecko Moria puts shadow into Oars Thriller Bark&quot;,

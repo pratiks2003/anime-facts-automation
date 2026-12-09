@@ -315,6 +315,24 @@ def shows_a_character(scene: dict, character_names: List[str]) -> bool:
                for term in match_terms(list(character_names)))
 
 
+def shot_shows_character(shot: dict, character_names: List[str]) -> bool:
+    """A single planned shot of a named character ("subject": "Yami Sukehiro"), even inside a scenery scene.
+
+    The scene check alone let the Director's "A tall muscular man with black hair..." shot of Yami be drawn in a
+    scene marked "scene". Places, objects, groups named with ordinary words ("Black Bulls squad base") still draw.
+    """
+    subject = str((shot or {}).get("subject") or "").strip()
+    if not subject:
+        return False
+    if shows_a_character({"image_subject": subject}, character_names):
+        return True
+    from .pronounce import COMMON, is_ordinary_english
+
+    names = [w for w in re.findall(r"\b[A-Z][a-z]+(?:[-'][A-Za-z]+)?\b", subject)
+             if w not in COMMON and not is_ordinary_english(w) and len(w) > 2]
+    return bool(names)
+
+
 def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit: bool,
                    look: str = "", model: str = "", character_names: List[str] = ()) -> List[List[str]]:
     """Draw more frames for the Reel, using the Director's own per-shot prompts.
@@ -344,8 +362,9 @@ def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit:
             prompt = str(shots[depth].get("prompt") or "").strip()
             if not prompt:
                 continue
-            if shows_a_character(scene, character_names):
-                # a character scene is fetched, never drawn: see shows_a_character
+            if shows_a_character(scene, character_names) or shot_shows_character(shots[depth], character_names):
+                # a character is fetched, never drawn - per scene AND per shot (owner, 10 Dec: "whatever it draws does
+                # not resemble the character, so use it when we need something generic")
                 continue
             if str(shots[depth].get("source") or "").lower() == "official":
                 # The Director asked for the real thing here, because the shot only works if it IS the real

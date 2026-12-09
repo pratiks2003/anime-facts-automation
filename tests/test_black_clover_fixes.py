@@ -59,3 +59,31 @@ class ShortOfPicturesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NoRepeatsTest(unittest.TestCase):
+    def test_the_second_ranked_picture_comes_before_any_repeat(self):
+        from video.picture_ranker import assign
+
+        scored = {0: [(9, "a.jpg"), (7, "b.jpg")], 1: [(8, "a.jpg"), (3, "bad.jpg")], 2: [(6, "ai_sky.jpg")]}
+        out = assign([["a.jpg", "b.jpg"], ["a.jpg", "bad.jpg"], ["ai_sky.jpg"]], [2, 1, 1], scored)
+        self.assertEqual(out[0], ["a.jpg", "b.jpg"])
+        flat = [p for row in out for p in row]
+        self.assertNotIn("bad.jpg", flat)
+        self.assertEqual(out[1], ["ai_sky.jpg"], "an unused drawn frame beats repeating a.jpg")
+
+
+class HouseArtTest(unittest.TestCase):
+    def test_fetched_pictures_change_and_keep_their_size_drawn_ones_are_ours(self):
+        from PIL import Image
+        import numpy as np
+        from video.house_style import is_line_art, is_ours, senpai
+
+        rng = np.random.default_rng(1)
+        img = Image.fromarray(rng.integers(0, 255, (300, 200, 3), dtype=np.uint8))
+        out = senpai(img)
+        self.assertEqual(out.size, img.size)
+        self.assertGreater(np.abs(np.asarray(out, float) - np.asarray(img, float)).mean(), 5)
+        self.assertTrue(is_ours("cache/ai_123.jpg"))
+        self.assertFalse(is_ours("cache/wiki_123.jpg"))
+        self.assertTrue(is_line_art(Image.new("RGB", (50, 50), (120, 120, 120))))

@@ -19,7 +19,9 @@ the same frame always comes out the same way, so a re-render never changes the l
 from __future__ import annotations
 
 import numpy as np
-from PIL import Image, ImageEnhance, ImageFilter
+from pathlib import Path
+
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 RGB = tuple
 
@@ -169,3 +171,68 @@ def apply(img: Image.Image, look: str) -> Image.Image:
     if look == "screentone":
         return screentone(img)
     return img
+
+# ------------------------------------------------------------------ the Senpai art style (fetched pictures)
+#
+# Owner, 10 Dec 2026: "the pictures we choose, we transform them into our own art style so that it is original to
+# us." AI drawing never gets a character's face right, so characters come from real art - and every fetched still is
+# redrawn in our style before it reaches the timeline: flatter cel-shaded colour, our ink lines, our two-tone tint and
+# a print texture. The character stays recognisable (the 9 Dec rule: never disfigure); the picture stops looking like
+# the copy everyone else posts. Drawn frames (ai_*.jpg) are already ours and clips are motion: neither is touched.
+# The agents' grade (style["grading"]) still goes on top. Whether a platform counts it as original is its call.
+
+SHADOW = np.array([26, 14, 52], dtype=np.float32)      # deep indigo
+HIGHLIGHT = np.array([255, 222, 236], dtype=np.float32)  # soft sakura pink
+INK_SENPAI = np.array([18, 10, 30], dtype=np.float32)
+WORK_SIDE = 1080  # stylised at reel resolution, not at the source's (fast, and the same line weight everywhere)
+
+
+def is_ours(path) -> bool:
+    """Frames we drew are already our art."""
+    return Path(str(path)).name.startswith("ai_")
+
+
+def _work_size(img: Image.Image) -> Image.Image:
+    side = max(img.size)
+    if side <= WORK_SIDE:
+        return img
+    k = WORK_SIDE / side
+    return img.resize((max(1, int(img.width * k)), max(1, int(img.height * k))), Image.LANCZOS)
+
+
+def is_line_art(img: Image.Image) -> bool:
+    """A manga page or sketch: almost no colour. It is ink already; flattening it again wipes out the lines."""
+    small = np.asarray(img.convert("RGB").resize((96, 96), Image.BILINEAR), dtype=np.float32)
+    sat = (small.max(axis=2) - small.min(axis=2)).mean()
+    return sat < 14
+
+
+def senpai(img: Image.Image, strength: float = 1.0) -> Image.Image:
+    """Our art style: cel-shaded colour + our ink lines + house two-tone tint + print texture.
+
+    Tuned on the 9 Dec Black Clover frames so a face keeps its features: a light median at reel resolution, a 32-colour
+    cel palette (24 lost the eyes), ink only on strong edges. Manga pages and sketches (is_line_art) are already ink -
+    they only get the tint and the texture. Returns a new RGB image the size of the input.
+    """
+    original_size = img.size
+    src = _work_size(img.convert("RGB"))
+    out = np.asarray(src, dtype=np.float32)
+    if not is_line_art(src):
+        flat = src.filter(ImageFilter.MedianFilter(3))
+        cel = flat.quantize(colors=32, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+        # cel colour, softened back toward the original so gradients in skin and hair do not band
+        out = np.asarray(cel, dtype=np.float32) * 0.85 + np.asarray(flat, dtype=np.float32) * 0.15
+        edges = np.asarray(ImageOps.grayscale(src).filter(ImageFilter.FIND_EDGES), dtype=np.float32) / 255.0
+        ink = np.clip((edges - 0.18) * 2.5, 0.0, 1.0)[..., None] * 0.7 * strength
+        out = out * (1 - ink) + INK_SENPAI * ink
+    lum = (out @ np.array([0.299, 0.587, 0.114], dtype=np.float32))[..., None] / 255.0
+    tint = SHADOW * (1 - lum) + HIGHLIGHT * lum
+    amount = (0.55 if is_line_art(src) else 0.2) * strength  # a manga page becomes our two inks: indigo on sakura paper
+    out = out * (1 - amount) + tint * amount
+    out = (out - 128.0) * (1 + 0.06 * strength) + 128.0
+    h, w = out.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    dots = ((np.sin(xx * 0.9) * np.sin(yy * 0.9)) > 0.6).astype(np.float32)[..., None]
+    out = out - dots * np.clip(0.6 - lum, 0, 1) * 22.0 * strength   # dot screen in the shadows only
+    result = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
+    return result.resize(original_size, Image.LANCZOS) if result.size != original_size else result

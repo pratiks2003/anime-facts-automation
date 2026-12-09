@@ -259,28 +259,42 @@ def subject_of(scenes: list, index: int) -> str:
 
 
 def assign(pools: List[List[str]], wanted: List[int], scored: Dict[int, List[Tuple[float, str]]]) -> List[List[str]]:
-    """Each scene: its clips, then its best stills (fit >= MIN_FIT, never used twice). A scene with no fitting still
-    reuses the best good picture of the Reel (not the one just shown) rather than showing a wrong character."""
+    """Each scene: its clips, then its best stills in rank order - if the 1st is used or fails, the 2nd, then the 3rd.
+
+    Never the same picture twice (owner, 10 Dec). When a scene runs short of fitting pictures it takes, in order:
+    an unused drawn frame from anywhere in the Reel (ours, generic - it fits any line), then fewer, longer shots.
+    Only a scene left with nothing at all reuses a picture, and never the one just shown.
+    """
+    from .house_style import is_ours
+
     used = set()
     out: List[List[str]] = []
     best_overall: List[Tuple[float, str]] = sorted((x for rows in scored.values() for x in rows if x[0] >= GOOD_FIT),
                                                    reverse=True)
+    drawn_spares = [p for _, p in best_overall if is_ours(p)]
     for si, pool in enumerate(pools):
         clips = [p for p in pool if is_clip(p)]
         need = max(1, wanted[si] if si < len(wanted) else 1)
         stills_needed = max(0, need - len(clips)) if clips else need
         picks = []
-        for fit, path in sorted(scored.get(si, []), reverse=True):
+        for fit, path in sorted(scored.get(si, []), reverse=True):  # 1st, 2nd, 3rd... by rank
             if len(picks) >= stills_needed:
                 break
             if fit >= MIN_FIT and path not in used:
                 picks.append(path)
                 used.add(path)
-        row = clips[:need] + picks
+        for path in drawn_spares:  # still short: our own generic drawn frames, never shown yet
+            if len(picks) >= stills_needed or (clips and picks):
+                break
+            if path not in used:
+                picks.append(path)
+                used.add(path)
+        row = clips[:need] + picks  # fewer pictures than shots = fewer, longer shots (the renderer never repeats)
         if not row:
             previous = out[-1][-1] if out and out[-1] else None
             reuse = [p for _, p in best_overall if p != previous]
             if reuse:
                 row = [reuse[si % len(reuse)]]
+                log(f"scene {si + 1}: nothing new fits; reusing one earlier picture")
         out.append(row)
     return out

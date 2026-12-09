@@ -164,8 +164,10 @@ class CinematicRenderer:
                 key = f"{path}|{style['grading']}|{style.get('landscape', 'pan')}"
                 if path and key not in cache:
                     try:
-                        cache[key] = prepare(ImageOps.exif_transpose(Image.open(path)).convert("RGB"), style["grading"],
-                                             style.get("landscape", "pan"))
+                        picture = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+                        if style.get("house_art", True) and not house_style.is_ours(path):
+                            picture = house_style.senpai(picture)  # every fetched still is redrawn in our style
+                        cache[key] = prepare(picture, style["grading"], style.get("landscape", "pan"))
                     except Exception:
                         path = None
                 img = cache.get(key) if path else prepare(self.fallback, style["grading"])

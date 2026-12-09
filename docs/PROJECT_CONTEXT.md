@@ -825,3 +825,10 @@ queue had never held a single Reel (four tries, four losses that day). It is rep
 - **No repeats:** Yami's origin went out 24 Nov, 1 Dec, 9 Dec on BC-012/016/018. The Planner now gets ALREADY COVERED (30
   days, by anime) instead of the last 12 posts; `run_reel.covered_before` raises `RepeatTopic` before rendering when the
   script shares 2+ facts with a Reel published in the last 30 days (agent instructions (6)).
+- **Pictures (10 Dec, owner):** drawn frames only for GENERIC shots - `render.shot_shows_character` skips any shot whose
+  subject names a character, on top of the scene check. Every fetched still is redrawn in our art style
+  (`house_style.senpai`: 32-colour cel shading, ink on strong edges, indigo/sakura tint, shadow dot screen; manga pages
+  only get the two-ink tint) in `CinematicRenderer` before frames are composed; drawn `ai_*` frames are untouched; the
+  agents' grade still applies on top. `picture_ranker.assign`: 1st, 2nd, 3rd ranked picture per scene, never a repeat;
+  short scenes take an unused drawn generic frame, then fewer, longer shots; a repeat only when a scene has nothing.
+  Writer + Visual Director templates: characters are "official"/"wiki", "ai" only for places/objects/mood.

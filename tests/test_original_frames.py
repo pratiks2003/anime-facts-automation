@@ -18,7 +18,7 @@ def script(shots_per_scene=2, scenes=3):
         "anime": "Bleach",
         "scenes": [
             {"role": "fact", "headline": "H", "narration": "n",
-             "shots": [{"subject": f"Rukia {i}", "prompt": f"rukia scene {i}.{j}"} for j in range(shots_per_scene)]}
+             "shots": [{"subject": f"the frozen courtyard {i}", "prompt": f"rukia scene {i}.{j}"} for j in range(shots_per_scene)]}
             for i in range(scenes)
         ],
     }
@@ -299,8 +299,8 @@ class DrawingDoesNotOverruleAnOfficialRequestTests(unittest.TestCase):
         gen = FakeGenerator()
         s = script()
         for scene in s["scenes"]:
-            scene["shots"] = [{"subject": "Zoro", "prompt": "a green-haired swordsman", "source": "ai"},
-                              {"subject": "Ushimaru", "prompt": "a stern samurai", "source": "official"}]
+            scene["shots"] = [{"subject": "a misty dojo", "prompt": "a green-haired swordsman", "source": "ai"},
+                              {"subject": "a temple gate", "prompt": "a stern samurai", "source": "official"}]
         with tempfile.TemporaryDirectory() as tmp:
             pool = draw_extra_art(s, Path(tmp), gen, budget=99, quota_hit=False)
         drawn = [p for prompt, *_ in gen.calls for p in [prompt]]
@@ -312,6 +312,18 @@ class DrawingDoesNotOverruleAnOfficialRequestTests(unittest.TestCase):
 
 class CharactersAreFetchedNotDrawnTests(unittest.TestCase):
     """Owner, 9 Dec: we draw characters badly, so Neurons go on what the models are good at."""
+
+    def test_a_shot_of_a_named_character_is_not_drawn_even_in_a_scenery_scene(self):
+        """Owner, 10 Dec: drawn characters never look like the character - draw only generic shots."""
+        gen = FakeGenerator()
+        s = script(shots_per_scene=2, scenes=1)
+        s["scenes"][0]["shots"] = [{"subject": "Yami Sukehiro", "prompt": "a tall man with black hair"},
+                                   {"subject": "a stormy harbour", "prompt": "waves crashing on a pier"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            draw_extra_art(s, Path(tmp), gen, budget=9, quota_hit=False)
+        drawn = [c[0] for c in gen.calls]
+        self.assertTrue(any("waves crashing" in p for p in drawn))
+        self.assertFalse(any("tall man" in p for p in drawn))
 
     def test_a_scene_marked_as_a_character_is_never_drawn(self):
         from video.render import shows_a_character

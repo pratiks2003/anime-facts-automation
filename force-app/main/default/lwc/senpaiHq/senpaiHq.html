@@ -363,7 +363,7 @@
                         <b>{player.title}</b>
                         <button class="link" type="button" onclick={closePlayer}>✕ Close</button>
                     </div>
-                    <video src={player.src} controls autoplay playsinline preload="auto"></video>
+                    <video controls autoplay playsinline preload="auto"><source src={player.src} type="video/mp4"/></video>
                     <div class="fine">{player.id} · if it doesn't start, tap ▶ · <a href={player.src} target="_blank" rel="noopener">open the file</a></div>
                 </div>
             </div>

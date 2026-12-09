@@ -146,3 +146,32 @@ class EveryShowGetsItsOwnPaletteTests(unittest.TestCase):
         from video.cinematic import sampled_accent
         self.assertIsNone(sampled_accent([]))
         self.assertIsNone(sampled_accent([["/no/such/file.jpg"]]))
+
+
+class FloorGradeTests(unittest.TestCase):
+    """Fetched frames get a little edit; drawn frames keep the team's choice."""
+
+    def test_an_all_fetched_reel_with_no_grade_gets_the_gentle_look(self):
+        from video.house_style import FLOOR, floor_grade
+
+        self.assertEqual(floor_grade("none", drew_anything=False), FLOOR)
+        self.assertEqual(floor_grade("", drew_anything=False), FLOOR)
+
+    def test_the_teams_own_grade_is_never_replaced(self):
+        from video.house_style import floor_grade
+
+        for chosen in ("dark", "vivid", "duotone", "screentone"):
+            self.assertEqual(floor_grade(chosen, drew_anything=False), chosen)
+
+    def test_a_reel_we_drew_may_be_left_ungraded_on_purpose(self):
+        from video.house_style import floor_grade
+
+        self.assertEqual(floor_grade("none", drew_anything=True), "none",
+                         "art we drew ourselves is already ours; a flat look can be a real choice there")
+
+    def test_the_floor_is_the_gentlest_house_look(self):
+        from video.house_style import FLOOR, LOOKS
+
+        self.assertIn(FLOOR, LOOKS)
+        self.assertEqual(FLOOR, "cinematic",
+                         "duotone and screentone push the art far enough to disfigure a face")

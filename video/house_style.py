@@ -141,6 +141,25 @@ def screentone(img: Image.Image, dot: int = 3, levels: int = 6) -> Image.Image:
     return _i(out)
 
 
+#: The gentlest house look. Used as the floor when every frame in a Reel was fetched rather than drawn:
+#: it keeps the anime's own colour and adds a film grade, so the Reel reads as one deliberate piece
+#: without pushing the art far enough to disfigure a face (owner, 9 Dec).
+FLOOR = "cinematic"
+
+
+def floor_grade(grading: str, drew_anything: bool) -> str:
+    """The grade to use, given what we had to work with.
+
+    A Reel built entirely from other people's pictures and then graded "none" is other people's pictures,
+    published. That is the one case where no treatment is the wrong answer - for how it looks, and for
+    YouTube's reused-content test, which asks whether we added anything. Anywhere else the team's choice
+    stands, including a deliberate "none" on a Reel we drew ourselves.
+    """
+    if drew_anything or grading not in ("", "none", None):
+        return grading
+    return FLOOR
+
+
 def apply(img: Image.Image, look: str) -> Image.Image:
     """Dispatch by the agents' style["grading"]. An unknown look returns the picture unchanged."""
     if look == "cinematic":

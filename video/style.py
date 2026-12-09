@@ -121,9 +121,18 @@ def style_limits() -> Dict[str, Any]:
                      "carousel - get_playbook image_budget_today shows what is left. Named characters always use "
                      "flux-1-schnell whatever you pick, because FLUX.2 refuses to draw recognisable ones.",
                      "art_direction": "max 300 chars. How the art we DRAW should look, in the words we send the image "
-                                      "model - medium, shading, palette, lighting, composition. Every frame of a Reel "
-                                      "is drawn, so this is the channel's visual identity: a style that looks like "
-                                      "every other style is what makes a feed read as mass-produced. '' = the house "
-                                      "look, which is '" + DEFAULT_LOOK + "'. These are always added for you and are "
-                                      "not yours to change: " + FRAME_RULES + "."},
+                                      "model - medium, shading, palette, lighting, composition. This is the channel's "
+                                      "visual identity: a style that looks like every other style is what makes a feed "
+                                      "read as mass-produced. It only reaches frames we draw, so on a day the Neuron "
+                                      "allocation is gone it reaches nothing - the render report says frames_drawn and "
+                                      "could_not_draw, and a low edit score on such a Reel is about the budget, not the "
+                                      "editing. '' = the house look, which is '" + DEFAULT_LOOK + "'. These are always "
+                                      "added for you and are not yours to change: " + FRAME_RULES + ".",
+                     "grading_note": "grading runs over EVERY picture - fetched frame, official clip and drawn shot "
+                                     "alike - so a Reel cannot end up in two visual languages. One floor you cannot "
+                                     "switch off: when a Reel is built entirely from fetched pictures, 'none' becomes "
+                                     "'cinematic', the gentlest house look. Other people's frames published untouched "
+                                     "are not ours; a light grade makes the Reel read as one piece without pushing the "
+                                     "art far enough to disfigure a face (owner, 9 Dec). Pick any other grade and it "
+                                     "stands, and on a Reel we drew ourselves 'none' stands too."},
             "defaults": DEFAULT_STYLE}

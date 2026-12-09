@@ -550,6 +550,15 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         ai_budget=int(script.get("ai_images_per_reel", channel.get("ai_images_per_reel", 0)) or 0),
         look=style.get("art_direction", ""), model=style.get("image_model", ""),
         neurons_left=script.get("neurons_left"))
+    # Nothing drawn and no grade means other people's frames going out untouched. The gentle house look
+    # is the floor in that case: enough to read as one piece of ours, not enough to disfigure a face.
+    from .house_style import floor_grade
+
+    graded = floor_grade(style.get("grading", ""), bool(getattr(gather_media, "drawn", 0)))
+    if graded != style.get("grading"):
+        log(f"every frame was fetched, not drawn: grading '{style.get('grading')}' -> '{graded}' so the Reel reads as ours")
+        style = dict(style, grading=graded)
+
     image_specs = [
         None if a is None else
         {"path": a.path, "layout": "poster", "background": a.source_url or None} if a.kind == "official_image" else

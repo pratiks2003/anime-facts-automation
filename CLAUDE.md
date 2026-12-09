@@ -1,6 +1,7 @@
 # CLAUDE.md: Senpai Secrets / InstaAgent
 
 **Read `docs/PROJECT_CONTEXT.md` first.** It has the full history, architecture, IDs, agents, runbooks and lessons.
+Then `docs/SESSION_HANDOFF.md`: where the last session stopped, what is half-done, and what the owner is still deciding.
 
 ## What this is
 An autonomous anime Reels channel (**@senpai.secrets.official**). Agentforce agents in the Salesforce org **InstaAgent** (CLI alias

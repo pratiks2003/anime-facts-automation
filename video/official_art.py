@@ -118,6 +118,28 @@ def official_instagram(links: list) -> list:
     return sorted(handles, key=lambda h: (bool(lang.search(h)), not h.endswith("_en")))[:3]
 
 
+_CAST: Dict[str, List[str]] = {}
+
+
+def character_names(anime: str, opener: Callable = urllib.request.urlopen) -> List[str]:
+    """The show's named cast, for deciding what we must fetch rather than draw. [] when we cannot tell."""
+    if not anime or anime == "Anime":
+        return []
+    if anime in _CAST:
+        return _CAST[anime]
+    names: List[str] = []
+    try:
+        for full, aliases, _ in anilist_gallery(anime, opener).get("characters", []):
+            for name in [full, *(aliases or [])]:
+                part = str(name or "").strip()
+                if len(part) >= 3 and part not in names:
+                    names.append(part)
+    except Exception:
+        names = []
+    _CAST[anime] = names[:60]
+    return _CAST[anime]
+
+
 def anilist_gallery(title: str, opener: Callable = urllib.request.urlopen) -> dict:
     """Image URLs for a show beyond the poster: episode screenshots, main-character portraits, trailer frame.
     {"episodes": [url], "characters": [(name, [aliases], url)], "trailer": url|None}"""

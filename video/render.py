@@ -22,7 +22,7 @@ from urllib.parse import urlparse
 import soundfile as sf
 
 from .imagegen import BudgetExhausted, CloudflareImageGenerator, ImageGenError, QuotaExceeded, build_prompt
-from .official_art import VisionChecker, character_art, show_art, verify_image
+from .official_art import VisionChecker, character_art, character_names, show_art, verify_image
 from .media import MediaAsset, Openverse, build_blocklist, credits_text, find_image, find_music
 from .script import ScriptError, full_caption, knowledge_ids, load_script
 from .sfx import SR as SFX_SR
@@ -190,6 +190,7 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
     blocklist = build_blocklist(phrases + [script["anime"]], names)
     scene_assets: List[Optional[MediaAsset]] = []
     used: set = set()
+    cast = character_names(script.get("anime") or "")
     generator = CloudflareImageGenerator.from_env(neurons_left=neurons_left) if images else None
     vision = VisionChecker.from_env() if images else None
     quota_hit = False
@@ -200,9 +201,10 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
         # else, fetched key art is unmistakably the real character - and asks for "official" when recognising the
         # character matters more than being new. When it asks, it gets it: an instruction of ours that the code then
         # ignores is worse than no instruction at all.
-        if images and scene.get("image_source") == "official":
+        if images and (scene.get("image_source") == "official" or shows_a_character(scene, cast)):
             asset = official_asset(scene, script, index, cache, vision)
-        if asset is None and generator and scene.get("image_prompt") and not quota_hit:
+        if asset is None and generator and scene.get("image_prompt") and not quota_hit \
+                and not shows_a_character(scene, cast):
             try:
                 started = time.time()
                 path, used = generator.generate(build_prompt(scene["image_prompt"], script["anime"], look),
@@ -232,7 +234,7 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
                 log(f"no suitable image for {queries}; using typographic layout")
         scene_assets.append(asset)
 
-    ai_pool = draw_extra_art(script, cache, generator, ai_budget, quota_hit, look, model)
+    ai_pool = draw_extra_art(script, cache, generator, ai_budget, quota_hit, look, model, cast)
 
     def redraw(scene_index: int, description: str) -> bool:
         """The editor asked for a different shot. Draw that, instead of hunting for someone else's picture of it.
@@ -242,6 +244,9 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
         for one we fetched, which quietly undid the reason we started drawing. Fetching is now the fallback.
         """
         if generator is None or quota_hit or ai_budget <= 0 or not description:
+            return False
+        if shows_a_character(script["scenes"][scene_index] if scene_index < len(script["scenes"]) else {}, cast):
+            log(f"redraw: scene {scene_index + 1} shows a character, so it is fetched rather than drawn")
             return False
         try:
             path, used = generator.generate(build_prompt(description, script["anime"], look), cache,
@@ -289,8 +294,24 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
     return scene_assets, local, music_asset, ai_pool
 
 
+def shows_a_character(scene: dict, character_names: List[str]) -> bool:
+    """Does this scene show a recognisable character?
+
+    Owner, 9 Dec: we draw characters badly - "generic Asta" with the wrong hair, the wrong grimoire,
+    a face a fan does not recognise - so characters come from real anime art and the models we pay
+    Neurons for are spent on what they are good at: places, objects, weather, mood, abstract shots.
+    A wrong Zoro is worse than a fetched Zoro; a drawn storm at sea is better than a fetched one.
+    """
+    if str(scene.get("image_style") or "").lower() == "character":
+        return True
+    subject = str(scene.get("image_subject") or "").lower()
+    if not subject:
+        return False
+    return any(name and name.lower() in subject for name in character_names)
+
+
 def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit: bool,
-                   look: str = "", model: str = "") -> List[List[str]]:
+                   look: str = "", model: str = "", character_names: List[str] = ()) -> List[List[str]]:
     """Draw more frames for the Reel, using the Director's own per-shot prompts.
 
     One drawn image per scene was never enough: a scene runs 2-3 shots, so nine of a Reel's ten frames still came
@@ -317,6 +338,9 @@ def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit:
                 return pool
             prompt = str(shots[depth].get("prompt") or "").strip()
             if not prompt:
+                continue
+            if shows_a_character(scene, character_names):
+                # a character scene is fetched, never drawn: see shows_a_character
                 continue
             if str(shots[depth].get("source") or "").lower() == "official":
                 # The Director asked for the real thing here, because the shot only works if it IS the real

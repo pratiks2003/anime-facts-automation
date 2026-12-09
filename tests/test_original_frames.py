@@ -85,12 +85,13 @@ class DrawnBeatsFetchedTests(unittest.TestCase):
             self.assertLess(drawn, fetched, f"drawn frames must be tried before {what}")
 
     def test_the_writers_explicit_choice_is_honoured(self):
-        """Drawing is the default, not a rule: when the Writer asks for official art because the fan must recognise
-        the character, it gets it. An instruction of ours that the code then ignores is worse than none."""
+        """When the Writer asks for official art because the fan must recognise the character, it gets it.
+        An instruction of ours that the code then ignores is worse than none. Since 9 Dec a character scene
+        gets it whether or not the Writer remembered to ask."""
         from video import render
 
         body = inspect.getsource(render.gather_media)
-        asked = body.index('if images and scene.get("image_source") == "official":')
+        asked = body.index('scene.get("image_source") == "official" or shows_a_character')
         drew = body.index("if asset is None and generator")
         self.assertLess(asked, drew, "an explicit request for official art must be answered before we draw")
         self.assertNotIn("quota_hit", body[asked:drew], "the Writer's choice must not be conditional on our budget")
@@ -307,3 +308,55 @@ class DrawingDoesNotOverruleAnOfficialRequestTests(unittest.TestCase):
         self.assertFalse(any("stern samurai" in p for p in drawn),
                          "the Director asked for official art here; drawing it overrules them and wastes Neurons")
         self.assertTrue(all(len(scene_pool) <= 1 for scene_pool in pool))
+
+
+class CharactersAreFetchedNotDrawnTests(unittest.TestCase):
+    """Owner, 9 Dec: we draw characters badly, so Neurons go on what the models are good at."""
+
+    def test_a_scene_marked_as_a_character_is_never_drawn(self):
+        from video.render import shows_a_character
+
+        self.assertTrue(shows_a_character({"image_style": "character"}, []))
+
+    def test_a_named_character_in_the_subject_is_recognised(self):
+        from video.render import shows_a_character
+
+        cast = ["Nico Robin", "Roronoa Zoro", "Monkey D. Luffy"]
+        self.assertTrue(shows_a_character({"image_subject": "Nico Robin reading a poneglyph"}, cast))
+        self.assertTrue(shows_a_character({"image_subject": "close-up of roronoa zoro"}, cast))
+
+    def test_places_objects_and_moods_are_still_drawn(self):
+        from video.render import shows_a_character
+
+        cast = ["Nico Robin", "Roronoa Zoro"]
+        for subject in ("the Thousand Sunny at sea", "a storm over Elbaf", "an empty kitchen at dawn", ""):
+            self.assertFalse(shows_a_character({"image_subject": subject}, cast), subject)
+
+    def test_no_cast_means_no_false_positives(self):
+        from video.render import shows_a_character
+
+        self.assertFalse(shows_a_character({"image_subject": "Nico Robin"}, []),
+                         "an AniList lookup that failed must not stop us drawing anything at all")
+
+    def test_character_scenes_are_skipped_when_drawing_extra_art(self):
+        from video.render import draw_extra_art
+
+        drawn = []
+
+        class Gen:
+            spent = 0
+
+            def generate(self, prompt, cache, seed=0, prefer="", character=False):
+                drawn.append(prompt)
+                return (f"/tmp/{len(drawn)}.png", "model")
+
+        script = {"anime": "One Piece", "scenes": [
+            {"image_subject": "Nico Robin", "shots": [{"prompt": "a woman with black hair"}]},
+            {"image_subject": "the Thousand Sunny at sea", "shots": [{"prompt": "a ship in a storm"}]},
+        ]}
+        pool = draw_extra_art(script, None, Gen(), budget=10, quota_hit=False,
+                              character_names=["Nico Robin"])
+        self.assertEqual(len(drawn), 1, "only the ship should have been drawn")
+        self.assertIn("ship", drawn[0])
+        self.assertEqual(pool[0], [], "the character scene gets real art instead")
+        self.assertEqual(len(pool[1]), 1)

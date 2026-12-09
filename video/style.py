@@ -120,7 +120,10 @@ def style_limits() -> Dict[str, Any]:
                      + str(FREE_NEURONS_PER_DAY) + " free Neurons a day (reset 00:00 UTC) across every Reel and "
                      "carousel - get_playbook image_budget_today shows what is left. Named characters always use "
                      "flux-1-schnell whatever you pick, because FLUX.2 refuses to draw recognisable ones.",
-                     "art_direction": "max 300 chars. How the art we DRAW should look, in the words we send the image "
+                     "art_direction": "max 300 chars. How the art we DRAW should look. Characters are NOT drawn - we "
+                                      "draw them badly, and a face a fan does not recognise costs more than a fetched "
+                                      "one, so any scene showing a named character gets real anime art and the Neurons "
+                                      "go on places, objects, weather and mood (owner, 9 Dec). Write this for those: "
                                       "model - medium, shading, palette, lighting, composition. This is the channel's "
                                       "visual identity: a style that looks like every other style is what makes a feed "
                                       "read as mass-produced. It only reaches frames we draw, so on a day the Neuron "

@@ -100,6 +100,39 @@ def apply_pronunciations(text: str, respell: dict) -> str:
     return split_doubled(text)  # after the dictionary, so an explicit respelling still wins
 
 
+LONG_VOWEL = re.compile(r"(?<=[iuɑɔoea])ː")
+
+
+def one_stress(phonemes: str) -> str:
+    """"ɹˈuːkˈiːˈɑː" -> "ɹˈukiɑ": a respelled name said as ONE word.
+
+    Kokoro reads each piece of a respelling ("Roo-kee-ah") as its own stressed word with long vowels, so names came
+    out slow and robotic next to the 1.1x narration around them: the Rukia Reel on 10 Dec. Keep the first stress of
+    each word, drop the rest, and shorten the long vowels: plain short vowels are how Japanese names are said anyway.
+    """
+    out = []
+    for word in phonemes.split(" "):
+        i = word.find("ˈ")
+        head, tail = (word[: i + 1], word[i + 1:]) if i >= 0 else ("", word)
+        out.append(head + LONG_VOWEL.sub("", tail.replace("ˈ", "").replace("ˌ", "")))
+    return " ".join(out)
+
+
+def kokoro_phonemes(text: str, respell: dict, phonemize) -> str:
+    """The sentence as Kokoro phonemes, with every respelled name smoothed into one natural word (see one_stress)."""
+    from video.pronounce import spoken_form
+
+    phonemes = phonemize(apply_pronunciations(text, respell))
+    for word, spoken in respell.items():
+        said = spoken_form(spoken)
+        if "-" not in said or not re.search(rf"\b{re.escape(word)}\b", text, re.IGNORECASE):
+            continue
+        piece = phonemize(split_doubled(said)).strip(" .")
+        if piece and piece in phonemes:
+            phonemes = phonemes.replace(piece, one_stress(piece))
+    return phonemes
+
+
 def speech_span(audio: np.ndarray, sr: int, threshold_ratio: float = 0.04) -> Tuple[int, int]:
     """First and last sample above an amplitude threshold (trims leading/trailing silence)."""
     if len(audio) == 0:
@@ -253,7 +286,13 @@ class Narrator:
     def synthesize(self, text: str, voice: str, speed: float) -> np.ndarray:
         if self.backend == "aura":
             return self.aura.synthesize(apply_pronunciations(text, self.respell), voice)
-        samples, sr = self._kokoro_engine().create(apply_pronunciations(text, self.respell), voice=voice, speed=speed, lang="en-us")
+        engine = self._kokoro_engine()
+        try:
+            phonemes = kokoro_phonemes(text, self.respell, lambda t: engine.tokenizer.phonemize(t, "en-us"))
+            samples, sr = engine.create(phonemes, voice=voice, speed=speed, is_phonemes=True)
+        except Exception as exc:  # never lose the narration over the smoothing
+            print(f"[tts] name smoothing skipped ({type(exc).__name__}: {str(exc)[:80]})")
+            samples, sr = engine.create(apply_pronunciations(text, self.respell), voice=voice, speed=speed, lang="en-us")
         if sr != SAMPLE_RATE:
             raise RuntimeError(f"unexpected Kokoro sample rate {sr}")
         return np.asarray(samples, dtype=np.float32)

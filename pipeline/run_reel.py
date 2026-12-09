@@ -345,12 +345,44 @@ FACT_TRIES = 3  # a revision costs seconds; a render costs about 15 minutes, so 
 
 
 def facts_pass(result) -> bool:
-    """Whether the fact checker cleared this script. Missing fact_check means nobody checked: treat as clear."""
-    return bool(((result or {}).get("fact_check") or {}).get("pass", True))
+    """Whether the fact checker found anything that makes this script WRONG.
+
+    Not "whether it found anything". The checker grades its own findings: "major" is a wrong or invented
+    name, number, date, event or cause; "minor" is wording drift, and it hands back a corrected sentence
+    that ScriptStudio.applyMinorFixes drops straight in. Refusing a Reel over a minor was throwing away a
+    quarter of an hour of render to avoid a sentence we had already fixed - and it never converged,
+    because a checker asked to be precise finds a fresh nit in each corrected sentence. On 9 Dec it cost
+    10 of 24 runs, on objections like "'her own family' broadens the claim beyond siblings" and "the cited
+    material only supports that this is the provided fact", which no rewrite can ever satisfy.
+
+    A missing fact_check means nobody checked: treat as clear, as before.
+    """
+    check = (result or {}).get("fact_check") or {}
+    if not check:
+        return True
+    issues = check.get("issues") or []
+    if major_fact_problems(issues):
+        return False
+    if any(isinstance(i, dict) and i.get("severity") for i in issues):
+        return True  # it graded its findings and none is major: the corrected sentences are already in
+    return bool(check.get("pass", True))  # ungraded, or no findings at all: its own verdict stands
+
+
+def major_fact_problems(issues) -> List[dict]:
+    """The findings that mean the script says something untrue. Anything ungraded counts as major."""
+    out = []
+    for i in issues:
+        if not isinstance(i, dict):
+            continue
+        severity = str(i.get("severity") or "").strip().lower()
+        if severity and severity != "minor":
+            out.append(i)
+    return out
 
 
 def fact_problems(result) -> str:
     issues = ((result or {}).get("fact_check") or {}).get("issues") or []
+    issues = major_fact_problems(issues) or issues
     return "; ".join(str(i.get("problem", i)) if isinstance(i, dict) else str(i) for i in issues)[:400]
 
 

@@ -216,8 +216,37 @@ public with sharing class ScriptStudio {
                 check = recheck;
             }
         }
-        r.factsPass = (Boolean) check.get('pass');
         r.factIssues = (List<Object>) check.get('issues');
+        // Not check.get('pass'): the checker sets that false for ANY finding, including the "minor" wording
+        // drift it just handed us a corrected sentence for, which applyMinorFixes has already dropped in. A
+        // checker told to be precise finds a fresh nit in each sentence it corrects, so the loop above could
+        // never converge and the Reel died after MAX_FACT_ROUNDS. What must stop a Reel is a script that says
+        // something untrue, which is what "major" means.
+        r.factsPass = !hasMajor((List<Object>) check.get('issues'), (Boolean) check.get('pass'));
+    }
+
+    /** Whether anything left makes the script WRONG. An ungraded finding counts as major; with no grades at
+     *  all, the checker's own verdict stands (an older Fact Checker version that sends no severities). */
+    @TestVisible
+    private static Boolean hasMajor(List<Object> issues, Boolean checkerPass) {
+        if (issues == null || issues.isEmpty()) {
+            return !(checkerPass == true);  // no findings at all: its own verdict stands
+        }
+        Boolean graded = false;
+        for (Object o : issues) {
+            if (!(o instanceof Map<String, Object>)) {
+                continue;
+            }
+            Object sev = ((Map<String, Object>) o).get('severity');
+            String severity = sev == null ? '' : String.valueOf(sev).trim().toLowerCase();
+            if (String.isNotBlank(severity)) {
+                graded = true;
+                if (severity != 'minor') {
+                    return true;
+                }
+            }
+        }
+        return graded ? false : !(checkerPass == true);
     }
 
     /** Applies "minor" fixes in place (exact sentence replacement); returns issues that still need the Director. */

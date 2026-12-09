@@ -4,6 +4,14 @@
  */
 public with sharing class ReelDispatchQueueable implements Queueable, Database.AllowsCallouts {
     public static final String GENERATE = 'Generate';
+    /**
+     * How many times one Reel may be built before we stop. Not a content rule and not the agents' to set:
+     * a runaway guard, like the posting limit. On 9 Dec Q-20261209-162519 reached GEN-10 because the
+     * Showrunner remade it on every hold while the Editor-in-Chief independently started the slot over -
+     * three restarts inside one minute, 10 of 24 runs that day failing. Both were doing their job; nobody
+     * was counting. Every Reel that scored 8 or 9 did it in one to four builds, so nothing good is lost.
+     */
+    public static final Integer MAX_BUILDS = 5;
     public static final String PUBLISH = 'Publish';
     public static final Map<String, String> WORKFLOWS = new Map<String, String>{ PUBLISH => 'publish.yml' };
 
@@ -23,13 +31,29 @@ public with sharing class ReelDispatchQueueable implements Queueable, Database.A
         InstaAgent_Settings__c settings = InstaAgentConfig.get();
         String workflow = jobType == GENERATE ? settings.Generate_Workflow__c : WORKFLOWS.get(jobType);
         List<Anime_Content__c> contents = [
-            SELECT Id, External_Id__c, Format__c, Slot__c, Topic__c, Anime__r.Name, Scheduled_For__c, Dry_Run__c, Attempts__c
+            SELECT Id, External_Id__c, Format__c, Slot__c, Topic__c, Anime__r.Name, Scheduled_For__c, Dry_Run__c, Attempts__c,
+                   Status__c, Approval_Status__c, Hold_Reason__c, Error_Message__c
             FROM Anime_Content__c
             WHERE Id IN :contentIds
         ];
         List<Video_Job__c> jobs = new List<Video_Job__c>();
+        List<Anime_Content__c> spent = new List<Anime_Content__c>();
         for (Anime_Content__c c : contents) {
             Integer attempt = (c.Attempts__c == null ? 0 : c.Attempts__c.intValue()) + 1;
+            if (jobType == GENERATE && attempt > MAX_BUILDS) {
+                // Every GENERATE in the org comes through here, so this is the one place a cap cannot be
+                // walked around by a caller that does not know about it.
+                c.Status__c = 'Failed';
+                c.Error_Message__c = 'Built ' + MAX_BUILDS + ' times without a Reel worth posting; stopping.';
+                c.Hold_Reason__c = 'Out of builds: this Reel was made ' + MAX_BUILDS + ' times and still was not '
+                    + 'good enough. Remaking it again will not help - plan a different topic, or fix what the '
+                    + 'Editor keeps objecting to.';
+                if (c.Slot__c == ReelQueue.SLOT) {
+                    c.Approval_Status__c = 'Rejected';  // a banked Reel has no deadline, so nothing else frees it
+                }
+                spent.add(c);
+                continue;
+            }
             String correlation = c.External_Id__c + '-' + jobType.left(3).toUpperCase() + '-' + attempt + '-' + String.valueOf(Datetime.now().getTime()).right(5);
             Video_Job__c job = new Video_Job__c(
                 Content__c = c.Id,
@@ -66,5 +90,8 @@ public with sharing class ReelDispatchQueueable implements Queueable, Database.A
         }
         insert jobs;
         update contents;
+        for (Anime_Content__c c : spent) {
+            ShowrunnerSupport.log('Ops', 'Out of builds', c.External_Id__c, c.Hold_Reason__c, true, 'warning');
+        }
     }
 }

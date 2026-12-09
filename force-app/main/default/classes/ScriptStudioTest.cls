@@ -227,4 +227,41 @@ private class ScriptStudioTest {
         Assert.isFalse(PromptRunner.sent.get(ScriptStudio.DIRECTOR)[0].contains('"brief"'),
             'a blank brief must not be sent as if it were direction');
     }
+
+    /**
+     * The Fact Checker sets pass=false for ANY finding, including the "minor" wording drift it hands back
+     * a corrected sentence for - which applyMinorFixes has already dropped in. A checker told to be precise
+     * finds a fresh nit in each sentence it corrects, so the repair loop could never converge.
+     */
+    @IsTest
+    static void onlyAWrongScriptFailsTheFactCheck() {
+        List<Object> minor = new List<Object>{
+            new Map<String, Object>{ 'severity' => 'minor', 'problem' => 'broadens the claim', 'fix' => 'siblings' }
+        };
+        Assert.isFalse(ScriptStudio.hasMajor(minor, false),
+                       'wording we have already corrected is not a reason to throw away a render');
+
+        List<Object> major = new List<Object>{
+            new Map<String, Object>{ 'severity' => 'major', 'problem' => 'no fact says this', 'fix' => '' }
+        };
+        Assert.isTrue(ScriptStudio.hasMajor(major, false), 'an invented claim is why this check exists');
+
+        List<Object> mixed = new List<Object>{ minor[0], major[0] };
+        Assert.isTrue(ScriptStudio.hasMajor(mixed, false), 'one major among minors is enough');
+
+        List<Object> unknown = new List<Object>{
+            new Map<String, Object>{ 'severity' => 'critical', 'problem' => 'contradicts itself' }
+        };
+        Assert.isTrue(ScriptStudio.hasMajor(unknown, false), 'a grade we do not know is not waved through');
+    }
+
+    @IsTest
+    static void acheckerThatGradesNothingStillDecidesForItself() {
+        List<Object> ungraded = new List<Object>{ new Map<String, Object>{ 'problem' => 'still wrong' } };
+        Assert.isTrue(ScriptStudio.hasMajor(ungraded, false), 'no grades: its own verdict stands');
+        Assert.isFalse(ScriptStudio.hasMajor(ungraded, true));
+        Assert.isTrue(ScriptStudio.hasMajor(new List<Object>(), false), 'no findings but a refusal is still a refusal');
+        Assert.isFalse(ScriptStudio.hasMajor(new List<Object>(), true));
+        Assert.isFalse(ScriptStudio.hasMajor(null, true));
+    }
 }

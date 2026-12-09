@@ -580,3 +580,61 @@ class TheTeamsShowChoiceSurvivesTests(unittest.TestCase):
         finally:
             planner.hot_news_plan, planner.news_facts = old_hot, old_news
         self.assertEqual(calls["roundup"], 1, "a show nobody can research must not fail the slot")
+
+
+class OnlyAWrongScriptIsRefusedTests(unittest.TestCase):
+    """The checker grades its own findings. Only "major" means the script says something untrue.
+
+    It used to set pass=false for ANY finding, including the "minor" wording drift it hands back a
+    corrected sentence for - which ScriptStudio.applyMinorFixes has already dropped in. That threw away a
+    quarter of an hour of render to avoid a sentence we had fixed, and it never converged: a checker told
+    to be precise finds a fresh nit in each sentence it corrects. On 9 Dec it cost 10 of 24 runs.
+    """
+
+    def test_wording_drift_with_a_fix_does_not_kill_the_render(self):
+        from pipeline.run_reel import facts_pass
+
+        drift = {"fact_check": {"pass": False, "issues": [
+            {"severity": "minor", "sentence": "her own family blamed her",
+             "problem": "'her own family' broadens the claim beyond siblings",
+             "fix": "her siblings blamed her"}]}}
+        self.assertTrue(facts_pass(drift))
+
+    def test_an_invented_claim_still_stops_everything(self):
+        from pipeline.run_reel import fact_problems, facts_pass
+
+        invented = {"fact_check": {"pass": False, "issues": [
+            {"severity": "major", "problem": "no cited fact says Oda based Robin on Mia Wallace", "fix": ""}]}}
+        self.assertFalse(facts_pass(invented), "an invented claim is the whole reason this check exists")
+        self.assertIn("Mia Wallace", fact_problems(invented))
+
+    def test_one_major_among_minors_is_enough(self):
+        from pipeline.run_reel import facts_pass
+
+        mixed = {"fact_check": {"pass": False, "issues": [
+            {"severity": "minor", "problem": "slight reframing", "fix": "fixed"},
+            {"severity": "major", "problem": "wrong date", "fix": ""},
+            {"severity": "minor", "problem": "rounding", "fix": "fixed"}]}}
+        self.assertFalse(facts_pass(mixed))
+
+    def test_the_reason_we_report_is_the_one_that_stopped_us(self):
+        from pipeline.run_reel import fact_problems
+
+        mixed = {"fact_check": {"pass": False, "issues": [
+            {"severity": "minor", "problem": "slight reframing", "fix": "fixed"},
+            {"severity": "major", "problem": "wrong date", "fix": ""}]}}
+        self.assertEqual(fact_problems(mixed), "wrong date", "naming the nit instead sent the team chasing it")
+
+    def test_a_checker_that_grades_nothing_still_decides_for_itself(self):
+        from pipeline.run_reel import facts_pass
+
+        self.assertFalse(facts_pass({"fact_check": {"pass": False, "issues": [{"problem": "still wrong"}]}}))
+        self.assertFalse(facts_pass({"fact_check": {"pass": False, "issues": []}}))
+        self.assertTrue(facts_pass({"fact_check": {"pass": True, "issues": []}}))
+
+    def test_an_unknown_grade_is_treated_as_serious(self):
+        from pipeline.run_reel import facts_pass
+
+        self.assertFalse(facts_pass({"fact_check": {"pass": False, "issues": [
+            {"severity": "critical", "problem": "contradicts itself"}]}}),
+            "a grade we do not recognise must not be waved through as if it were minor")

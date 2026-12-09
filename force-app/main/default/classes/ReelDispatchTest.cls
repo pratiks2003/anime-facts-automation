@@ -117,4 +117,63 @@ private class ReelDispatchTest {
         Test.stopTest();
         Assert.areEqual(1, [SELECT COUNT() FROM CronTrigger WHERE CronJobDetail.Name = :ReelScheduler.JOB_NAME]);
     }
+
+    /**
+     * A Reel that cannot be made well must stop being made. On 9 Dec Q-20261209-162519 reached GEN-10:
+     * the Showrunner remade it on every hold while the Editor-in-Chief independently started the slot
+     * over, three restarts inside one minute. Both were right; nobody was counting.
+     */
+    @IsTest
+    static void aReelIsNotBuiltForever() {
+        InstaAgentTestUtil.settings(true, false);
+        Anime_Content__c c = reel('Queued');
+        c.Attempts__c = ReelDispatchQueueable.MAX_BUILDS;
+        c.Slot__c = ReelQueue.SLOT;
+        update c;
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        Test.startTest();
+        ReelDispatchQueueable.run(new List<Id>{ c.Id }, ReelDispatchQueueable.GENERATE);
+        Test.stopTest();
+
+        Anime_Content__c after = [SELECT Status__c, Approval_Status__c, Hold_Reason__c, Attempts__c
+                                  FROM Anime_Content__c WHERE Id = :c.Id];
+        Assert.areEqual('Failed', after.Status__c);
+        Assert.areEqual('Rejected', after.Approval_Status__c, 'a banked Reel has no deadline to free it');
+        Assert.isTrue(after.Hold_Reason__c.contains('Out of builds'), after.Hold_Reason__c);
+        Assert.areEqual(ReelDispatchQueueable.MAX_BUILDS, after.Attempts__c, 'a refused build is not an attempt');
+        Assert.areEqual(0, [SELECT COUNT() FROM Video_Job__c], 'nothing was dispatched');
+        Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Out of builds'],
+                        'the team is told, not left guessing');
+    }
+
+    @IsTest
+    static void theLastAllowedBuildStillRuns() {
+        InstaAgentTestUtil.settings(true, false);
+        Anime_Content__c c = reel('Queued');
+        c.Attempts__c = ReelDispatchQueueable.MAX_BUILDS - 1;
+        update c;
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        Test.startTest();
+        ReelDispatchQueueable.run(new List<Id>{ c.Id }, ReelDispatchQueueable.GENERATE);
+        Test.stopTest();
+
+        Anime_Content__c after = [SELECT Status__c, Attempts__c FROM Anime_Content__c WHERE Id = :c.Id];
+        Assert.areEqual('Generating', after.Status__c);
+        Assert.areEqual(ReelDispatchQueueable.MAX_BUILDS, after.Attempts__c);
+    }
+
+    @IsTest
+    static void publishingIsNeverCappedByTheBuildLimit() {
+        InstaAgentTestUtil.settings(true, false);
+        Anime_Content__c c = reel('Rendered');
+        c.Attempts__c = ReelDispatchQueueable.MAX_BUILDS + 3;
+        update c;
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        Test.startTest();
+        ReelDispatchQueueable.run(new List<Id>{ c.Id }, ReelDispatchQueueable.PUBLISH);
+        Test.stopTest();
+
+        Assert.areEqual('Publishing', [SELECT Status__c FROM Anime_Content__c WHERE Id = :c.Id].Status__c,
+                        'a Reel that took many builds must still be allowed to post');
+    }
 }

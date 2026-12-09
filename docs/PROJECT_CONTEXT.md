@@ -90,6 +90,8 @@ Incident: the posting limit was found OFF on 28 Nov (a Settings save); it was sw
 - **InstaAgent Reel Scheduler** (hourly): stale-job timeouts, Scoreboard.refresh, Playbook.review (rollbacks), plan due slots,
   release posting-limit waits, **nudge undecided Reels** (40 min → re-wake Editor; 40 min later → post best version unless a
   fact problem), daily review at IST hour 23.
+- **InstaAgent Queue Release 05/15/25/35/45/55** (`ReelQueueRelease`, 6 jobs - Apex cron takes one integer minute, no lists):
+  publishes a banked Reel the moment its slot arrives, so the team's chosen minute is honoured to within ten.
 - **InstaAgent Comments :05/:20/:35/:50** (`CommentsScheduler`): "full" comment run every 2 h, "recent" every 15 min while a Reel is < 2 h old.
 - **InstaAgent Data Cleanup** (`DataRetention`, 01:20 IST).
 
@@ -718,9 +720,41 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
 - **Copilot fix** may now change force-app/ (Salesforce). Those pull requests never merge themselves: they wait for the owner,
   who reviews and deploys. Python-only fixes still auto-merge when safe.
 
+## 12d. 9 Dec 2026: the queue (Reels made ahead of time)
+
+The problem it solves: a slot Reel was born 135 minutes before it had to be live, and research, script,
+pictures, edit, fact check and up to two remakes all had to fit in that window. The window, not the idea,
+decided how good a Reel could be.
+
+- **`bank_reel`** (`ShowrunnerBankReel`, Planner action): same plan as `submit_plan` minus the reel id.
+  It creates `Q-yyyyMMdd-HHmmss` with `Slot__c = 'Queue'` and no `Scheduled_For__c`, and renders it.
+  Both actions share `ShowrunnerSubmitPlan.startPlan(request, reel, banked)`.
+- **Banked state**: `Slot__c='Queue'`, `Status__c='Rendered'`, `Approval_Status__c='Pending'`,
+  `Hold_Reason__c=null`, no scheduled time. It has been through the same quality gate as a slot Reel
+  (`pipeline/run_reel.bank_in_queue` runs after `gate_decision`); a gate hold leaves `Hold_Reason__c` set,
+  which keeps it out of the pool until the Editor decides. Nothing publishes it: every publish path needs
+  `Approved` or `Auto-Approved`.
+- **Drawing** (`ReelQueue.reserve`, from `ReelSlotPlanner.planDue`): when a slot comes due the best banked
+  Reel takes it - highest `Edit_Score__c`, then `Quality_Score__c`, oldest as tiebreak, i.e. our own QA
+  verdict, not a rule. It keeps its own external id and gains the slot, the slot's minute and the hold
+  "Waiting for its slot at HH:mm IST." `planDue` now treats a slot as taken by external id **or** by
+  (slot, scheduled minute), so it is never double-booked.
+- **Releasing** (`ReelQueue.release`, every 10 min): sets `Approved`, which is what `ReelTriggerHandler`
+  publishes on. A slot missed by more than `CATCH_UP_MINUTES` puts the Reel back in the bank rather than
+  posting at a time nobody chose. The post-mortem check-in is booked here, not at bank time.
+- **Limits**: `MAX_DEPTH = 12` (storage, not strategy - a full org refuses records and the channel stops),
+  `TTL_HOURS = 72` (`ReelQueue.expire` on the hourly tick: anime news goes stale).
+- **Safety nets taught about it**: `nudgeUndecidedReels` skips a Reel merely waiting for its slot, now
+  reaches banked Reels (which have no scheduled time), and for a banked Reel clears the hold instead of
+  approving - approving would publish it at a minute nobody chose.
+- **An empty queue changes nothing.** Slots are planned and rendered live exactly as before. How many to
+  bank, how often, and whether at all is the team's call; the planning evidence carries `ReelQueue.summary()`.
+
+---
+
 ## 13. Open items / ideas not built
 - Switch the Meta app to **Live** (fixes FB Reels visibility) - wait for a few calm days; Business Verification not required.
-- **Bench of backup Reels** for slots that fail after both remakes (partly done: ReelRescue makes one fresh Reel; out-of-remake Reels post the best version).
+- ~~**Bench of backup Reels**~~ - built 9 Dec as the queue (section 12d).
 - Local anime picture models (deepghs imgutils: text/cover detection, aesthetic, character match; RapidOCR text ratio): licences
   and CPU timings not checked yet. One contact-sheet Gemini storyboard call not built yet.
 

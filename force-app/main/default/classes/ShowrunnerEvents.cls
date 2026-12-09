@@ -93,6 +93,11 @@ public with sharing class ShowrunnerEvents {
             }
         } catch (Exception e) {
         }
+        try {
+            parts.add(ReelQueue.summary() + ' A banked Reel is made with no deadline, so research, pictures and the '
+                + 'edit get as long as they need - the 135-minute slot window is the only reason to rush.');
+        } catch (Exception e) {
+        }
         return parts.isEmpty() ? '' : '\n\n' + String.join(parts, '\n');
     }
 

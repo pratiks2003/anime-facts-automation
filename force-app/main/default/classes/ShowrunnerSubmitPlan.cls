@@ -54,17 +54,28 @@ public with sharing class ShowrunnerSubmitPlan {
             r.outcome = 'Refused: ' + q.reelId + ' is already ' + c.Status__c + '.';
             return new List<Result>{ r };
         }
+        r.outcome = startPlan(q, c, false);
+        return new List<Result>{ r };
+    }
+
+    /**
+     * Turn a plan into a rendering Reel. Shared by submit_plan (a slot that is due) and bank_reel
+     * (a Reel made ahead of time for the queue); `banked` is the only difference, and it only changes
+     * what is said back and when the post-mortem is booked - a banked Reel books its own when it posts.
+     * Returns what the agent is told.
+     */
+    public static String startPlan(Request q, Anime_Content__c c, Boolean banked) {
+        Result r = new Result();
         // A plan with no show is not a plan. The field is marked required on the invocable, but the
         // generated action schema carries required: [], so nothing ever told the model it had to
         // choose. A blank show used to pass straight through to the renderer, which then picked one
         // itself - from whichever show we happened to hold the most facts about. That is how an
         // underdog pick quietly became Black Clover. Ask again rather than decide for them.
         if (String.isBlank(q.show)) {
-            r.outcome = 'Refused: no show. Name the anime this Reel covers - any show, not only ones we have '
+            return 'Refused: no show. Name the anime this Reel covers - any show, not only ones we have '
                 + 'covered before (get_trends lists what is hot today including shows new to us, get_scoreboard '
                 + 'has our own record, search_the_web is live). If we hold few facts on it the pipeline researches '
-                + 'it before writing. Call submit_plan again with show set.';
-            return new List<Result>{ r };
+                + 'it before writing. Call it again with show set.';
         }
         // the evidence, from code (agents can misread it): the show's real record and the best alternative
         Map<String, Object> record = showRecord(q.show);
@@ -124,20 +135,25 @@ public with sharing class ShowrunnerSubmitPlan {
         }
         update c;
         System.enqueueJob(new ReelDispatchQueueable(new List<Id>{ c.Id }, ReelDispatchQueueable.GENERATE));
-        ShowrunnerSupport.log('Planner', 'Submit Plan', q.reelId, JSON.serialize(plan), false, 'info');
-        // the post-mortem: the Planner is woken a day after the slot to compare its prediction with what happened
-        Datetime slotAt = [SELECT Scheduled_For__c FROM Anime_Content__c WHERE Id = :c.Id].Scheduled_For__c;
-        Integer hours = slotAt == null ? 26 : Math.max(1, (Integer) ((slotAt.getTime() - Datetime.now().getTime()) / 3600000) + 26);
-        String booked = ShowrunnerCheckIn.book('Planner', hours, 'Post-mortem for ' + q.reelId + ': compare your prediction ('
-            + (String.isBlank(q.prediction) ? 'none given' : q.prediction.trim().abbreviate(300)) + ') with the real numbers on Instagram and YouTube '
-            + '(get_reel_report). Why was it right or wrong? Save what you learned (add_knowledge to Senpai_Learnings) and journal it.', q.reelId);
-        r.outcome = 'Planned and rendering: ' + q.show + ' / ' + q.format + ' / ' + q.topic + '. Scoreboard fact check: '
+        ShowrunnerSupport.log('Planner', banked ? 'Bank Reel' : 'Submit Plan', c.External_Id__c, JSON.serialize(plan), false, 'info');
+        // the post-mortem: the Planner is woken a day after the slot to compare its prediction with what happened.
+        // A banked Reel has no slot yet, so ReelQueue books it when the Reel is released into one.
+        String booked = '';
+        if (!banked) {
+            Datetime slotAt = [SELECT Scheduled_For__c FROM Anime_Content__c WHERE Id = :c.Id].Scheduled_For__c;
+            Integer hours = slotAt == null ? 26 : Math.max(1, (Integer) ((slotAt.getTime() - Datetime.now().getTime()) / 3600000) + 26);
+            booked = ShowrunnerCheckIn.book('Planner', hours, 'Post-mortem for ' + c.External_Id__c + ': compare your prediction ('
+                + (String.isBlank(q.prediction) ? 'none given' : q.prediction.trim().abbreviate(300)) + ') with the real numbers on Instagram and YouTube '
+                + '(get_reel_report). Why was it right or wrong? Save what you learned (add_knowledge to Senpai_Learnings) and journal it.', c.External_Id__c);
+        }
+        r.outcome = (banked ? 'Banked and rendering (it takes the next due slot unless you bank a better one): '
+                            : 'Planned and rendering: ') + q.show + ' / ' + q.format + ' / ' + q.topic + '. Scoreboard fact check: '
             + (record == null ? q.show + ' has no scored Reels yet (this is an exploration slot)'
                : q.show + ' avg index ' + record.get('avg_index') + ' over ' + record.get('n') + ' Reels, status ' + record.get('status') + ', last verdicts (newest first) '
                  + record.get('last_verdicts')) + '. Best shows on this account: ' + best() + '. '
             + (newFormat == null ? '' : 'NEW FORMAT: we have never posted a "' + newFormat + '" before, so there is no record to compare it with - '
                + 'say in the journal what made you try it and what would make it a keeper. ') + booked;
-        return new List<Result>{ r };
+        return r.outcome;
     }
 
     static Map<String, Object> showRecord(String show) {

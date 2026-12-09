@@ -566,6 +566,23 @@ def directive_lessons(directive: dict) -> List[str]:
     return out
 
 
+#: The slot name of a Reel made ahead of time: it renders and is banked, never posted (ReelQueue.cls).
+QUEUE_SLOT = "Queue"
+
+
+def bank_in_queue(sf, content_id: str, job_id: str) -> int:
+    """Put a finished Reel in the queue instead of publishing it.
+
+    It has been through the same quality gate as any slot Reel (a gate hold leaves Hold_Reason__c set
+    and returns earlier, which is what keeps a held Reel out of the pool). Rendered + Pending + no
+    hold is what ReelQueue reads as ready; the slot that draws it is what approves and publishes it.
+    """
+    sf.reel_update(content_id, Status__c="Rendered", Approval_Status__c="Pending", Hold_Reason__c=None)
+    sf.job_update(job_id, Status__c="Succeeded", Stage__c="Banked in the queue", Completed_At__c=now_iso())
+    log("banked: passed the gate and is waiting in the queue for a slot")
+    return 0
+
+
 def gate_decision(sf, content_id: str) -> tuple:
     """(hold, trial) read back after the Reel Quality Gate flow ran on our update."""
     if isinstance(sf, NullSalesforce):
@@ -1223,6 +1240,9 @@ def generate(args, sf) -> int:
         sf.job_update(job, Status__c="Succeeded", Stage__c="Held for review by the quality gate", Completed_At__c=now_iso())
         log("held for review by the Salesforce quality gate (the Showrunner agent takes it from here)")
         return 0
+    if args.slot == QUEUE_SLOT:
+        return bank_in_queue(sf, cid, job)
+
     if truthy(args.dry_run):
         sf.job_update(job, Status__c="Succeeded", Stage__c="Dry run complete", Completed_At__c=now_iso())
         log("dry run: passed the gate, not publishing")

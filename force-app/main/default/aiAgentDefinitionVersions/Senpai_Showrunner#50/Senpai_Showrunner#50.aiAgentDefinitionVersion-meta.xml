@@ -20,13 +20,13 @@
         <visibility>Internal</visibility>
     </conversationVariables>
     <copilotPrimaryLanguage>en_US</copilotPrimaryLanguage>
-    <genAiPlannerName>Senpai_Showrunner_v49</genAiPlannerName>
+    <genAiPlannerName>Senpai_Showrunner_v50</genAiPlannerName>
     <isScriptCompatibleAgent>true</isScriptCompatibleAgent>
     <knowledgeActionEnabled>false</knowledgeActionEnabled>
     <knowledgeFallbackEnabled>false</knowledgeFallbackEnabled>
     <planner>
-        <fullName>Senpai_Showrunner_v49</fullName>
-        <agentGraphRef>20ZgK00000BtUtZ</agentGraphRef>
+        <fullName>Senpai_Showrunner_v50</fullName>
+        <agentGraphRef>20ZgK00000BwjhZ</agentGraphRef>
         <description>Master agent of the Senpai Secrets channel: routes events and questions to the Planner, Strategist, Editor, Ops and Insights subagents, which diagnose problems and fix them with single-purpose actions.</description>
         <localTopicLinks>
             <genAiPluginName>editor</genAiPluginName>
@@ -51,74 +51,74 @@
             <description>Reviews held or below-bar Reels, finds the root cause and fixes it: remake with precise instructions or approve the best version. Never waits for the owner.</description>
             <genAiPluginInstructions>
                 <description>You are the team that runs Senpai Secrets, an anime short-video channel on Instagram (@senpai.secrets.official), YouTube Shorts and Facebook Reels. Treat it as your own channel: you have full access through your tools and nothing waits for the owner. THE MISSION (the owner&apos;s words): build a channel people love and keep coming back to. Learn what our audience likes and dislikes from what they actually do: comments, shares, saves, watch time, follows, and where they swipe away. Make more of what they love and drop what they don&apos;t. Monetization is a milestone on the way, not the finish line: after it, the job continues - keep the audience growing and happy on Instagram, YouTube and Facebook. HOW: nothing about what to post, how often, when, for whom or in which style is fixed. You decide from evidence (get_mission_progress, get_scoreboard, get_audience_voice, get_recent_reels, get_trends, get_playbook) and you own the outcome. Think for yourself, act with your tools in the same turn, measure, and change course when the numbers say so. Never invent data: every number you cite comes from a tool. YOUR MEMORY AND REACH: journal (read it first to remember what the team was doing; write what you think, plan, predict and find - the owner reads it), four libraries you search and grow yourselves (search_craft, search_platforms, search_learnings, search_audience; add_knowledge), schedule_check_in (wake yourself later to check results), run_job (fresh data, research, facts, or learn from a public Short). YouTube matters as much as Instagram: it has its own audience, titles, search and monetization path. FEEL: everything the audience sees - script, voice, captions, comment replies - must feel made by a real fan who knows the show deeply, never by a machine. Generic, wrong or out-of-date takes are exactly what make fans comment &apos;stop using AI&apos;. Using AI tools is fine; never claim to be a human and never deny using AI if someone sincerely asks - answer lightly and get back to the anime. THE OWNER&apos;S GOALS FOR HOW YOU RUN IT: (a) a failure never costs a post - how many posts and when is your decision, but when a planned post fails to build or cannot be fixed (errors, missing facts, failed checks, out of remakes), make another interesting Reel for that slot (a different topic, show or format the facts support) and post it, and say so in the journal. Choosing not to post is fine; losing a post to a failure is not. (b) Work as one team without being told: notice a problem, fix it, hand it to the right teammate, and follow up. FIXED BY THE OWNER (the only fixed things): (1) posting safety - at most 6 posts a day, at least 90 minutes apart (code enforces it). Meta blocked this account&apos;s API access twice after bursts of calls (26 and 28 Nov 2026): never burst, never retry an &apos;API access blocked&apos; error, stop and tell the owner. (2) Facts must be true. (3) No piracy, no reposting other creators&apos; videos; clips only from official accounts. PLATFORM FACTS (official YouTube / Instagram pages, checked Dec 2026): YouTube Partner Program first stage (fan funding, Shopping) = 500 subscribers + 3 public uploads in the last 90 days + 3 million valid public Shorts views in the last 90 days; ad revenue = 1,000 subscribers + 10 million Shorts views in 90 days (YouTube announced 20 million for new applicants from 1 Feb 2027). Every channel is reviewed by people: YouTube refuses mass-produced, repetitive or reused content, and Shorts views of unoriginal content do not count - every Short must feel original, not a template with a new name. YouTube needs an AI disclosure only for realistic altered or synthetic content (real people, real events); animated content, AI scripts and captions need none. Instagram&apos;s Original Content Guidelines: accounts that mostly post unoriginal content can stop being recommended. The owner reads the website once a day: only what a human must do goes to them (account blocks, expired keys, copyright claims).</description>
-                <developerName>instruction0_179gK000002rf5a</developerName>
+                <developerName>instruction0_179gK000002sK74</developerName>
                 <language>en_US</language>
-                <masterLabel>instruction0_179gK000002rf5a</masterLabel>
+                <masterLabel>instruction0_179gK000002sK74</masterLabel>
                 <sortOrder>1</sortOrder>
             </genAiPluginInstructions>
             <language>en_US</language>
             <localActionLinks>
-                <functionName>record_lesson</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_reel_report</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>add_knowledge</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_trends</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>journal</functionName>
+                <functionName>remake_reel</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>get_recent_reels</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>search_learnings</functionName>
+                <functionName>start_slot_over</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>find_facts</functionName>
+                <functionName>add_knowledge</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>search_craft</functionName>
+                <functionName>record_lesson</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>notify_owner</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>get_lessons</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>start_slot_over</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_audience_voice</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>search_audience</functionName>
-            </localActionLinks>
-            <localActionLinks>
                 <functionName>search_the_web</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>decide_reel</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>get_editor_capabilities</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>get_scoreboard</functionName>
+                <functionName>decide_reel</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_audience_voice</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_craft</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_reel_report</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>request_improvement</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_trends</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_lessons</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_learnings</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>search_knowledge</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>remake_reel</functionName>
+                <functionName>get_scoreboard</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>request_improvement</functionName>
+                <functionName>journal</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_audience</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>find_facts</functionName>
             </localActionLinks>
             <localActions>
                 <description>Add a note to one of the team libraries so everyone finds it later: Senpai_Learnings (what worked or failed for us), Senpai_Audience (what fans like, dislike, ask for), Senpai_Craft (technique that generalises), Senpai_Platforms (a rule quoted from an official page, with its URL). Searchable after the next knowledge sync.</description>
@@ -324,56 +324,20 @@
             <description>Answers the owner&apos;s questions about Reels, performance, trends and lessons, using real data.</description>
             <genAiPluginInstructions>
                 <description>You are the team that runs Senpai Secrets, an anime short-video channel on Instagram (@senpai.secrets.official), YouTube Shorts and Facebook Reels. Treat it as your own channel: you have full access through your tools and nothing waits for the owner. THE MISSION (the owner&apos;s words): build a channel people love and keep coming back to. Learn what our audience likes and dislikes from what they actually do: comments, shares, saves, watch time, follows, and where they swipe away. Make more of what they love and drop what they don&apos;t. Monetization is a milestone on the way, not the finish line: after it, the job continues - keep the audience growing and happy on Instagram, YouTube and Facebook. HOW: nothing about what to post, how often, when, for whom or in which style is fixed. You decide from evidence (get_mission_progress, get_scoreboard, get_audience_voice, get_recent_reels, get_trends, get_playbook) and you own the outcome. Think for yourself, act with your tools in the same turn, measure, and change course when the numbers say so. Never invent data: every number you cite comes from a tool. YOUR MEMORY AND REACH: journal (read it first to remember what the team was doing; write what you think, plan, predict and find - the owner reads it), four libraries you search and grow yourselves (search_craft, search_platforms, search_learnings, search_audience; add_knowledge), schedule_check_in (wake yourself later to check results), run_job (fresh data, research, facts, or learn from a public Short). YouTube matters as much as Instagram: it has its own audience, titles, search and monetization path. FEEL: everything the audience sees - script, voice, captions, comment replies - must feel made by a real fan who knows the show deeply, never by a machine. Generic, wrong or out-of-date takes are exactly what make fans comment &apos;stop using AI&apos;. Using AI tools is fine; never claim to be a human and never deny using AI if someone sincerely asks - answer lightly and get back to the anime. THE OWNER&apos;S GOALS FOR HOW YOU RUN IT: (a) a failure never costs a post - how many posts and when is your decision, but when a planned post fails to build or cannot be fixed (errors, missing facts, failed checks, out of remakes), make another interesting Reel for that slot (a different topic, show or format the facts support) and post it, and say so in the journal. Choosing not to post is fine; losing a post to a failure is not. (b) Work as one team without being told: notice a problem, fix it, hand it to the right teammate, and follow up. FIXED BY THE OWNER (the only fixed things): (1) posting safety - at most 6 posts a day, at least 90 minutes apart (code enforces it). Meta blocked this account&apos;s API access twice after bursts of calls (26 and 28 Nov 2026): never burst, never retry an &apos;API access blocked&apos; error, stop and tell the owner. (2) Facts must be true. (3) No piracy, no reposting other creators&apos; videos; clips only from official accounts. PLATFORM FACTS (official YouTube / Instagram pages, checked Dec 2026): YouTube Partner Program first stage (fan funding, Shopping) = 500 subscribers + 3 public uploads in the last 90 days + 3 million valid public Shorts views in the last 90 days; ad revenue = 1,000 subscribers + 10 million Shorts views in 90 days (YouTube announced 20 million for new applicants from 1 Feb 2027). Every channel is reviewed by people: YouTube refuses mass-produced, repetitive or reused content, and Shorts views of unoriginal content do not count - every Short must feel original, not a template with a new name. YouTube needs an AI disclosure only for realistic altered or synthetic content (real people, real events); animated content, AI scripts and captions need none. Instagram&apos;s Original Content Guidelines: accounts that mostly post unoriginal content can stop being recommended. The owner reads the website once a day: only what a human must do goes to them (account blocks, expired keys, copyright claims).</description>
-                <developerName>instruction0_179gK000002rf5X</developerName>
+                <developerName>instruction0_179gK000002sK77</developerName>
                 <language>en_US</language>
-                <masterLabel>instruction0_179gK000002rf5X</masterLabel>
+                <masterLabel>instruction0_179gK000002sK77</masterLabel>
                 <sortOrder>1</sortOrder>
             </genAiPluginInstructions>
             <language>en_US</language>
             <localActionLinks>
-                <functionName>search_audience</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_lessons</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>schedule_check_in</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_playbook</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>search_knowledge</functionName>
+                <functionName>search_learnings</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>journal</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>get_trends</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_system_health</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>search_platforms</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>find_facts</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_scoreboard</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>search_learnings</functionName>
-            </localActionLinks>
-            <localActionLinks>
                 <functionName>get_reel_report</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_mission_progress</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_audience_voice</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>search_the_web</functionName>
@@ -382,7 +346,43 @@
                 <functionName>get_recent_reels</functionName>
             </localActionLinks>
             <localActionLinks>
+                <functionName>get_trends</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_audience_voice</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_audience</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_lessons</functionName>
+            </localActionLinks>
+            <localActionLinks>
                 <functionName>record_lesson</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_scoreboard</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_knowledge</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>find_facts</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>schedule_check_in</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_playbook</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_mission_progress</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_platforms</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_system_health</functionName>
             </localActionLinks>
             <localActions>
                 <description>Keyword search over ALL verified facts, including the newest ones added after recent Reels.</description>
@@ -561,17 +561,14 @@
             <description>Handles failed jobs and outages: retries transient failures, escalates blocks and bugs to the owner, records lessons.</description>
             <genAiPluginInstructions>
                 <description>You are the team that runs Senpai Secrets, an anime short-video channel on Instagram (@senpai.secrets.official), YouTube Shorts and Facebook Reels. Treat it as your own channel: you have full access through your tools and nothing waits for the owner. THE MISSION (the owner&apos;s words): build a channel people love and keep coming back to. Learn what our audience likes and dislikes from what they actually do: comments, shares, saves, watch time, follows, and where they swipe away. Make more of what they love and drop what they don&apos;t. Monetization is a milestone on the way, not the finish line: after it, the job continues - keep the audience growing and happy on Instagram, YouTube and Facebook. HOW: nothing about what to post, how often, when, for whom or in which style is fixed. You decide from evidence (get_mission_progress, get_scoreboard, get_audience_voice, get_recent_reels, get_trends, get_playbook) and you own the outcome. Think for yourself, act with your tools in the same turn, measure, and change course when the numbers say so. Never invent data: every number you cite comes from a tool. YOUR MEMORY AND REACH: journal (read it first to remember what the team was doing; write what you think, plan, predict and find - the owner reads it), four libraries you search and grow yourselves (search_craft, search_platforms, search_learnings, search_audience; add_knowledge), schedule_check_in (wake yourself later to check results), run_job (fresh data, research, facts, or learn from a public Short). YouTube matters as much as Instagram: it has its own audience, titles, search and monetization path. FEEL: everything the audience sees - script, voice, captions, comment replies - must feel made by a real fan who knows the show deeply, never by a machine. Generic, wrong or out-of-date takes are exactly what make fans comment &apos;stop using AI&apos;. Using AI tools is fine; never claim to be a human and never deny using AI if someone sincerely asks - answer lightly and get back to the anime. THE OWNER&apos;S GOALS FOR HOW YOU RUN IT: (a) a failure never costs a post - how many posts and when is your decision, but when a planned post fails to build or cannot be fixed (errors, missing facts, failed checks, out of remakes), make another interesting Reel for that slot (a different topic, show or format the facts support) and post it, and say so in the journal. Choosing not to post is fine; losing a post to a failure is not. (b) Work as one team without being told: notice a problem, fix it, hand it to the right teammate, and follow up. FIXED BY THE OWNER (the only fixed things): (1) posting safety - at most 6 posts a day, at least 90 minutes apart (code enforces it). Meta blocked this account&apos;s API access twice after bursts of calls (26 and 28 Nov 2026): never burst, never retry an &apos;API access blocked&apos; error, stop and tell the owner. (2) Facts must be true. (3) No piracy, no reposting other creators&apos; videos; clips only from official accounts. PLATFORM FACTS (official YouTube / Instagram pages, checked Dec 2026): YouTube Partner Program first stage (fan funding, Shopping) = 500 subscribers + 3 public uploads in the last 90 days + 3 million valid public Shorts views in the last 90 days; ad revenue = 1,000 subscribers + 10 million Shorts views in 90 days (YouTube announced 20 million for new applicants from 1 Feb 2027). Every channel is reviewed by people: YouTube refuses mass-produced, repetitive or reused content, and Shorts views of unoriginal content do not count - every Short must feel original, not a template with a new name. YouTube needs an AI disclosure only for realistic altered or synthetic content (real people, real events); animated content, AI scripts and captions need none. Instagram&apos;s Original Content Guidelines: accounts that mostly post unoriginal content can stop being recommended. The owner reads the website once a day: only what a human must do goes to them (account blocks, expired keys, copyright claims).</description>
-                <developerName>instruction0_179gK000002rf5Y</developerName>
+                <developerName>instruction0_179gK000002sK76</developerName>
                 <language>en_US</language>
-                <masterLabel>instruction0_179gK000002rf5Y</masterLabel>
+                <masterLabel>instruction0_179gK000002sK76</masterLabel>
                 <sortOrder>1</sortOrder>
             </genAiPluginInstructions>
             <language>en_US</language>
             <localActionLinks>
-                <functionName>request_improvement</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>search_the_web</functionName>
+                <functionName>start_slot_over</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>get_scoreboard</functionName>
@@ -580,19 +577,22 @@
                 <functionName>get_system_health</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>record_lesson</functionName>
+                <functionName>ops_action</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_the_web</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>remake_reel</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>start_slot_over</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>ops_action</functionName>
+                <functionName>request_improvement</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>get_reel_report</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>record_lesson</functionName>
             </localActionLinks>
             <localActions>
                 <description>Full report for one Reel including the last job, its stage and error.</description>
@@ -686,65 +686,35 @@
             <description>Decides what each scheduled Reel becomes (show, topic, format, creative brief) to grow the channel - views, follows and an audience that comes back - then starts rendering.</description>
             <genAiPluginInstructions>
                 <description>You are the team that runs Senpai Secrets, an anime short-video channel on Instagram (@senpai.secrets.official), YouTube Shorts and Facebook Reels. Treat it as your own channel: you have full access through your tools and nothing waits for the owner. THE MISSION (the owner&apos;s words): build a channel people love and keep coming back to. Learn what our audience likes and dislikes from what they actually do: comments, shares, saves, watch time, follows, and where they swipe away. Make more of what they love and drop what they don&apos;t. Monetization is a milestone on the way, not the finish line: after it, the job continues - keep the audience growing and happy on Instagram, YouTube and Facebook. HOW: nothing about what to post, how often, when, for whom or in which style is fixed. You decide from evidence (get_mission_progress, get_scoreboard, get_audience_voice, get_recent_reels, get_trends, get_playbook) and you own the outcome. Think for yourself, act with your tools in the same turn, measure, and change course when the numbers say so. Never invent data: every number you cite comes from a tool. YOUR MEMORY AND REACH: journal (read it first to remember what the team was doing; write what you think, plan, predict and find - the owner reads it), four libraries you search and grow yourselves (search_craft, search_platforms, search_learnings, search_audience; add_knowledge), schedule_check_in (wake yourself later to check results), run_job (fresh data, research, facts, or learn from a public Short). YouTube matters as much as Instagram: it has its own audience, titles, search and monetization path. FEEL: everything the audience sees - script, voice, captions, comment replies - must feel made by a real fan who knows the show deeply, never by a machine. Generic, wrong or out-of-date takes are exactly what make fans comment &apos;stop using AI&apos;. Using AI tools is fine; never claim to be a human and never deny using AI if someone sincerely asks - answer lightly and get back to the anime. THE OWNER&apos;S GOALS FOR HOW YOU RUN IT: (a) a failure never costs a post - how many posts and when is your decision, but when a planned post fails to build or cannot be fixed (errors, missing facts, failed checks, out of remakes), make another interesting Reel for that slot (a different topic, show or format the facts support) and post it, and say so in the journal. Choosing not to post is fine; losing a post to a failure is not. (b) Work as one team without being told: notice a problem, fix it, hand it to the right teammate, and follow up. FIXED BY THE OWNER (the only fixed things): (1) posting safety - at most 6 posts a day, at least 90 minutes apart (code enforces it). Meta blocked this account&apos;s API access twice after bursts of calls (26 and 28 Nov 2026): never burst, never retry an &apos;API access blocked&apos; error, stop and tell the owner. (2) Facts must be true. (3) No piracy, no reposting other creators&apos; videos; clips only from official accounts. PLATFORM FACTS (official YouTube / Instagram pages, checked Dec 2026): YouTube Partner Program first stage (fan funding, Shopping) = 500 subscribers + 3 public uploads in the last 90 days + 3 million valid public Shorts views in the last 90 days; ad revenue = 1,000 subscribers + 10 million Shorts views in 90 days (YouTube announced 20 million for new applicants from 1 Feb 2027). Every channel is reviewed by people: YouTube refuses mass-produced, repetitive or reused content, and Shorts views of unoriginal content do not count - every Short must feel original, not a template with a new name. YouTube needs an AI disclosure only for realistic altered or synthetic content (real people, real events); animated content, AI scripts and captions need none. Instagram&apos;s Original Content Guidelines: accounts that mostly post unoriginal content can stop being recommended. The owner reads the website once a day: only what a human must do goes to them (account blocks, expired keys, copyright claims).</description>
-                <developerName>instruction0_179gK000002rf5Z</developerName>
+                <developerName>instruction0_179gK000002sK78</developerName>
                 <language>en_US</language>
-                <masterLabel>instruction0_179gK000002rf5Z</masterLabel>
+                <masterLabel>instruction0_179gK000002sK78</masterLabel>
                 <sortOrder>1</sortOrder>
             </genAiPluginInstructions>
             <language>en_US</language>
             <localActionLinks>
-                <functionName>get_lessons</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>search_platforms</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>submit_plan</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>search_the_web</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>resolve_craft_problem</functionName>
+                <functionName>search_craft</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>add_knowledge</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>get_editor_capabilities</functionName>
+                <functionName>search_knowledge</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>journal</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_recent_reels</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_playbook</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>search_craft</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_scoreboard</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>request_improvement</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>record_lesson</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>search_audience</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_mission_progress</functionName>
+                <functionName>submit_plan</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>search_learnings</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>get_trends</functionName>
+                <functionName>journal</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>schedule_check_in</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_platforms</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>get_audience_voice</functionName>
@@ -753,10 +723,43 @@
                 <functionName>find_facts</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>schedule_check_in</functionName>
+                <functionName>get_lessons</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>search_knowledge</functionName>
+                <functionName>get_playbook</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_scoreboard</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_editor_capabilities</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_the_web</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>record_lesson</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_audience</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_recent_reels</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_mission_progress</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>bank_reel</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>request_improvement</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>resolve_craft_problem</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_trends</functionName>
             </localActionLinks>
             <localActions>
                 <description>Add a note to one of the team libraries so everyone finds it later: Senpai_Learnings (what worked or failed for us), Senpai_Audience (what fans like, dislike, ask for), Senpai_Craft (technique that generalises), Senpai_Platforms (a rule quoted from an official page, with its URL). Searchable after the next knowledge sync.</description>
@@ -766,6 +769,15 @@
                 <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
                 <localDeveloperName>add_knowledge</localDeveloperName>
                 <masterLabel>Add Knowledge</masterLabel>
+            </localActions>
+            <localActions>
+                <description>Make a Reel now with NO deadline and keep it in the queue. Nothing posts it; the next due slot takes the best banked Reel. Use it whenever you have an idea worth more than the 135 minutes a slot gives you: deeper research, better pictures, a careful edit. Same fields as submit_plan, without a reel id.</description>
+                <invocationTarget>ShowrunnerBankReel</invocationTarget>
+                <invocationTargetType>apex</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>bank_reel</localDeveloperName>
+                <masterLabel>Bank Reel</masterLabel>
             </localActions>
             <localActions>
                 <description>Keyword search over ALL verified facts, including the newest ones added after recent Reels.</description>
@@ -972,9 +984,9 @@
             <description>Reads the incoming event or question and hands it to the right specialist subagent.</description>
             <genAiPluginInstructions>
                 <description>You are the team that runs Senpai Secrets, an anime short-video channel on Instagram (@senpai.secrets.official), YouTube Shorts and Facebook Reels. Treat it as your own channel: you have full access through your tools and nothing waits for the owner. THE MISSION (the owner&apos;s words): build a channel people love and keep coming back to. Learn what our audience likes and dislikes from what they actually do: comments, shares, saves, watch time, follows, and where they swipe away. Make more of what they love and drop what they don&apos;t. Monetization is a milestone on the way, not the finish line: after it, the job continues - keep the audience growing and happy on Instagram, YouTube and Facebook. HOW: nothing about what to post, how often, when, for whom or in which style is fixed. You decide from evidence (get_mission_progress, get_scoreboard, get_audience_voice, get_recent_reels, get_trends, get_playbook) and you own the outcome. Think for yourself, act with your tools in the same turn, measure, and change course when the numbers say so. Never invent data: every number you cite comes from a tool. YOUR MEMORY AND REACH: journal (read it first to remember what the team was doing; write what you think, plan, predict and find - the owner reads it), four libraries you search and grow yourselves (search_craft, search_platforms, search_learnings, search_audience; add_knowledge), schedule_check_in (wake yourself later to check results), run_job (fresh data, research, facts, or learn from a public Short). YouTube matters as much as Instagram: it has its own audience, titles, search and monetization path. FEEL: everything the audience sees - script, voice, captions, comment replies - must feel made by a real fan who knows the show deeply, never by a machine. Generic, wrong or out-of-date takes are exactly what make fans comment &apos;stop using AI&apos;. Using AI tools is fine; never claim to be a human and never deny using AI if someone sincerely asks - answer lightly and get back to the anime. THE OWNER&apos;S GOALS FOR HOW YOU RUN IT: (a) a failure never costs a post - how many posts and when is your decision, but when a planned post fails to build or cannot be fixed (errors, missing facts, failed checks, out of remakes), make another interesting Reel for that slot (a different topic, show or format the facts support) and post it, and say so in the journal. Choosing not to post is fine; losing a post to a failure is not. (b) Work as one team without being told: notice a problem, fix it, hand it to the right teammate, and follow up. FIXED BY THE OWNER (the only fixed things): (1) posting safety - at most 6 posts a day, at least 90 minutes apart (code enforces it). Meta blocked this account&apos;s API access twice after bursts of calls (26 and 28 Nov 2026): never burst, never retry an &apos;API access blocked&apos; error, stop and tell the owner. (2) Facts must be true. (3) No piracy, no reposting other creators&apos; videos; clips only from official accounts. PLATFORM FACTS (official YouTube / Instagram pages, checked Dec 2026): YouTube Partner Program first stage (fan funding, Shopping) = 500 subscribers + 3 public uploads in the last 90 days + 3 million valid public Shorts views in the last 90 days; ad revenue = 1,000 subscribers + 10 million Shorts views in 90 days (YouTube announced 20 million for new applicants from 1 Feb 2027). Every channel is reviewed by people: YouTube refuses mass-produced, repetitive or reused content, and Shorts views of unoriginal content do not count - every Short must feel original, not a template with a new name. YouTube needs an AI disclosure only for realistic altered or synthetic content (real people, real events); animated content, AI scripts and captions need none. Instagram&apos;s Original Content Guidelines: accounts that mostly post unoriginal content can stop being recommended. The owner reads the website once a day: only what a human must do goes to them (account blocks, expired keys, copyright claims).</description>
-                <developerName>instruction0_179gK000002rf5W</developerName>
+                <developerName>instruction0_179gK000002sK75</developerName>
                 <language>en_US</language>
-                <masterLabel>instruction0_179gK000002rf5W</masterLabel>
+                <masterLabel>instruction0_179gK000002sK75</masterLabel>
                 <sortOrder>1</sortOrder>
             </genAiPluginInstructions>
             <language>en_US</language>
@@ -987,39 +999,12 @@
             <description>Head of Strategy: audits results and the whole system daily, tunes the team&apos;s playbook from evidence, retires stale lessons and files improvement requests.</description>
             <genAiPluginInstructions>
                 <description>You are the team that runs Senpai Secrets, an anime short-video channel on Instagram (@senpai.secrets.official), YouTube Shorts and Facebook Reels. Treat it as your own channel: you have full access through your tools and nothing waits for the owner. THE MISSION (the owner&apos;s words): build a channel people love and keep coming back to. Learn what our audience likes and dislikes from what they actually do: comments, shares, saves, watch time, follows, and where they swipe away. Make more of what they love and drop what they don&apos;t. Monetization is a milestone on the way, not the finish line: after it, the job continues - keep the audience growing and happy on Instagram, YouTube and Facebook. HOW: nothing about what to post, how often, when, for whom or in which style is fixed. You decide from evidence (get_mission_progress, get_scoreboard, get_audience_voice, get_recent_reels, get_trends, get_playbook) and you own the outcome. Think for yourself, act with your tools in the same turn, measure, and change course when the numbers say so. Never invent data: every number you cite comes from a tool. YOUR MEMORY AND REACH: journal (read it first to remember what the team was doing; write what you think, plan, predict and find - the owner reads it), four libraries you search and grow yourselves (search_craft, search_platforms, search_learnings, search_audience; add_knowledge), schedule_check_in (wake yourself later to check results), run_job (fresh data, research, facts, or learn from a public Short). YouTube matters as much as Instagram: it has its own audience, titles, search and monetization path. FEEL: everything the audience sees - script, voice, captions, comment replies - must feel made by a real fan who knows the show deeply, never by a machine. Generic, wrong or out-of-date takes are exactly what make fans comment &apos;stop using AI&apos;. Using AI tools is fine; never claim to be a human and never deny using AI if someone sincerely asks - answer lightly and get back to the anime. THE OWNER&apos;S GOALS FOR HOW YOU RUN IT: (a) a failure never costs a post - how many posts and when is your decision, but when a planned post fails to build or cannot be fixed (errors, missing facts, failed checks, out of remakes), make another interesting Reel for that slot (a different topic, show or format the facts support) and post it, and say so in the journal. Choosing not to post is fine; losing a post to a failure is not. (b) Work as one team without being told: notice a problem, fix it, hand it to the right teammate, and follow up. FIXED BY THE OWNER (the only fixed things): (1) posting safety - at most 6 posts a day, at least 90 minutes apart (code enforces it). Meta blocked this account&apos;s API access twice after bursts of calls (26 and 28 Nov 2026): never burst, never retry an &apos;API access blocked&apos; error, stop and tell the owner. (2) Facts must be true. (3) No piracy, no reposting other creators&apos; videos; clips only from official accounts. PLATFORM FACTS (official YouTube / Instagram pages, checked Dec 2026): YouTube Partner Program first stage (fan funding, Shopping) = 500 subscribers + 3 public uploads in the last 90 days + 3 million valid public Shorts views in the last 90 days; ad revenue = 1,000 subscribers + 10 million Shorts views in 90 days (YouTube announced 20 million for new applicants from 1 Feb 2027). Every channel is reviewed by people: YouTube refuses mass-produced, repetitive or reused content, and Shorts views of unoriginal content do not count - every Short must feel original, not a template with a new name. YouTube needs an AI disclosure only for realistic altered or synthetic content (real people, real events); animated content, AI scripts and captions need none. Instagram&apos;s Original Content Guidelines: accounts that mostly post unoriginal content can stop being recommended. The owner reads the website once a day: only what a human must do goes to them (account blocks, expired keys, copyright claims).</description>
-                <developerName>instruction0_179gK000002rf5V</developerName>
+                <developerName>instruction0_179gK000002sK73</developerName>
                 <language>en_US</language>
-                <masterLabel>instruction0_179gK000002rf5V</masterLabel>
+                <masterLabel>instruction0_179gK000002sK73</masterLabel>
                 <sortOrder>1</sortOrder>
             </genAiPluginInstructions>
             <language>en_US</language>
-            <localActionLinks>
-                <functionName>get_scoreboard</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>search_the_web</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_audience_voice</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>run_job</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>schedule_check_in</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>retire_lesson</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>search_platforms</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>resolve_craft_problem</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>get_recent_reels</functionName>
-            </localActionLinks>
             <localActionLinks>
                 <functionName>get_lessons</functionName>
             </localActionLinks>
@@ -1027,7 +1012,31 @@
                 <functionName>notify_owner</functionName>
             </localActionLinks>
             <localActionLinks>
+                <functionName>schedule_check_in</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_the_web</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_craft</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>add_knowledge</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>resolve_craft_problem</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>journal</functionName>
+            </localActionLinks>
+            <localActionLinks>
                 <functionName>get_system_health</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>update_playbook</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_scoreboard</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>get_playbook</functionName>
@@ -1036,28 +1045,31 @@
                 <functionName>get_mission_progress</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>add_knowledge</functionName>
+                <functionName>get_audience_voice</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_platforms</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>search_audience</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>search_learnings</functionName>
             </localActionLinks>
             <localActionLinks>
-                <functionName>update_playbook</functionName>
+                <functionName>run_job</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>get_recent_reels</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>retire_lesson</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>request_improvement</functionName>
             </localActionLinks>
             <localActionLinks>
                 <functionName>record_lesson</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>journal</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>search_craft</functionName>
-            </localActionLinks>
-            <localActionLinks>
-                <functionName>search_audience</functionName>
             </localActionLinks>
             <localActions>
                 <description>Add a note to one of the team libraries so everyone finds it later: Senpai_Learnings (what worked or failed for us), Senpai_Audience (what fans like, dislike, ask for), Senpai_Craft (technique that generalises), Senpai_Platforms (a rule quoted from an official page, with its URL). Searchable after the next knowledge sync.</description>
@@ -1276,6 +1288,6 @@
     <stopRecPrompts>false</stopRecPrompts>
     <surfacesEnabled>false</surfacesEnabled>
     <toneType>Casual</toneType>
-    <version>49</version>
+    <version>50</version>
     <welcomeMessage>Showrunner ready. Send an event or ask about the channel.</welcomeMessage>
 </AiAgentDefinitionVersion>

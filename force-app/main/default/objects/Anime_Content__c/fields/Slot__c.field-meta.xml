@@ -40,6 +40,11 @@
                 <label>Carousel</label>
             </value>
             <value>
+                <fullName>Queue</fullName>
+                <default>false</default>
+                <label>Queue</label>
+            </value>
+            <value>
                 <fullName>Manual</fullName>
                 <default>false</default>
                 <label>Manual</label>

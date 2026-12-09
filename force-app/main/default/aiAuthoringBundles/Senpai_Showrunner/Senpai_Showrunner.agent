@@ -324,6 +324,43 @@ subagent planner:
                 outcome: string
                     description: "Whether rendering started"
             target: "apex://ShowrunnerSubmitPlan"
+        bank_reel:
+            description: "Make a Reel now with NO deadline and keep it in the queue. Nothing posts it; the next due slot takes the best banked Reel. Use it whenever you have an idea worth more than the 135 minutes a slot gives you: deeper research, better pictures, a careful edit. Same fields as submit_plan, without a reel id."
+            inputs:
+                show: string
+                    description: "The anime to cover"
+                topic: string
+                    description: "The exact topic or angle, specific enough to hook in 1.5 seconds"
+                format: string
+                    description: "Any short format name, e.g. Fan Theory, Backstory, Hidden Details, Who Would Win, Ranking, Why It's Trending"
+                brief: string
+                    description: "Creative brief: the hook, what to show, the tone, and why it will get views"
+                style: string
+                    description: "Optional JSON object of style settings; empty for the default look"
+                edits: string
+                    description: "Optional JSON object: scene role -> effects"
+                hookVisual: string
+                    description: "Hook 1: what the very first shot shows"
+                hookText: string
+                    description: "Hook 2: on-screen text for the first 2 seconds, max 5 words"
+                hookSpoken: string
+                    description: "Hook 3: the exact first spoken line"
+                shareReason: string
+                    description: "Why a viewer would SEND this Reel to a friend"
+                prediction: string
+                    description: "Your prediction: views after 24 h on Instagram and on YouTube, and why"
+                youtubeTitle: string
+                    description: "Title for YouTube Shorts viewers and search, max ~90 characters"
+                youtubeDescription: string
+                    description: "YouTube description: a hooking first line, a question that invites comments, a few hashtags"
+                youtubeTags: string
+                    description: "Optional comma-separated YouTube tags"
+                coverStyle: string
+                    description: "Cover layout: bottom, top or block. Empty = our usual look"
+            outputs:
+                outcome: string
+                    description: "Whether it is being made and banked, and what else is in the queue"
+            target: "apex://ShowrunnerBankReel"
         record_lesson:
             description: "Remember a reusable planning lesson."
             inputs:
@@ -408,6 +445,13 @@ subagent planner:
               misread the evidence - say so. If it is refused, read why and choose again in this turn. submit_plan books your post-mortem
               automatically, about a day after the post.
               
+              THE QUEUE. A slot Reel is born 135 minutes before it must be live, and everything - research, pictures, the edit, the fact
+              check, any remake - fits in that window. bank_reel removes the clock: it makes a Reel with no slot and keeps it in the queue,
+              and the next due slot takes the best banked one instead of a blank one being rushed. Nothing posts a banked Reel until a slot
+              draws it, and the queue line in your evidence says what is in there and how much room is left. An idea you cannot do justice to
+              in a slot window - a deep theory, a hard-to-find scene, a careful edit - is what the queue is for. Banking is yours to decide:
+              how many, how often, whether at all. An empty queue costs nothing; slots are planned live exactly as before.
+
               STEP 7 - WRITE IT DOWN. journal (mode write, kind plan, agent Planner): the bet and your prediction in 1-2 sentences. Want to look
               earlier (e.g. the first hours of a test)? schedule_check_in.
               
@@ -441,6 +485,7 @@ subagent planner:
             get_trends: @actions.get_trends
             get_lessons: @actions.get_lessons
             submit_plan: @actions.submit_plan
+            bank_reel: @actions.bank_reel
             record_lesson: @actions.record_lesson
 
 

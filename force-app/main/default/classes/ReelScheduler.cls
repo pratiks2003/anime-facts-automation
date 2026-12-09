@@ -39,6 +39,11 @@ public with sharing class ReelScheduler implements Schedulable {
         releasePostingLimitHolds(now);
         nudgeUndecidedReels(now);
         try {
+            ReelQueue.expire(now);  // the bank holds fresh Reels or none
+        } catch (Exception e) {
+            ShowrunnerSupport.log('Ops', 'Queue error', null, e.getMessage(), false, 'warning');
+        }
+        try {
             ReelRescue.run(now);  // a failure never costs a post: a fresh Reel for a slot lost to a failure
         } catch (Exception e) {
             ShowrunnerSupport.log('Ops', 'Rescue error', null, e.getMessage(), false, 'warning');
@@ -74,14 +79,16 @@ public with sharing class ReelScheduler implements Schedulable {
      * unless the fact checker flagged it (then it is skipped and the owner gets an FYI).
      */
     public static void nudgeUndecidedReels(Datetime now) {
-        List<Anime_Content__c> stuck = [SELECT Id, External_Id__c, Hold_Reason__c, Render_Report__c, QA_Issues__c FROM Anime_Content__c
+        List<Anime_Content__c> stuck = [SELECT Id, External_Id__c, Slot__c, Hold_Reason__c, Render_Report__c, QA_Issues__c FROM Anime_Content__c
                                         WHERE Status__c = 'Rendered' AND Approval_Status__c = 'Pending' AND Hold_Reason__c != null
                                         AND LastModifiedDate < :now.addMinutes(-UNDECIDED_MINUTES)
-                                        AND Slot__c != null AND Slot__c != 'Manual' AND Scheduled_For__c >= :now.addHours(-12)
-                                        LIMIT 5];  // only today's scheduled slots - never old test / manual Reels
+                                        AND Slot__c != null AND Slot__c != 'Manual'
+                                        AND (Scheduled_For__c >= :now.addHours(-12) OR Slot__c = :ReelQueue.SLOT)
+                                        LIMIT 5];  // today's scheduled slots and the bank - never old test / manual Reels
         List<String> wake = new List<String>();
         for (Anime_Content__c c : stuck) {
             if (c.Hold_Reason__c.startsWith('Posting limit')) continue;
+            if (c.Hold_Reason__c.startsWith(ReelQueue.WAITING)) continue;  // not undecided: its slot has not come yet
             Integer nudges = [SELECT COUNT() FROM Agent_Activity__c WHERE Reel__c = :c.External_Id__c AND Action__c = 'Nudge'];
             if (nudges == 0) {
                 ShowrunnerSupport.log('Ops', 'Nudge', c.External_Id__c, 'Held ' + UNDECIDED_MINUTES + '+ min without a decision; asking the Editor again.', false, 'info');
@@ -93,6 +100,11 @@ public with sharing class ReelScheduler implements Schedulable {
                 if (factProblem) {
                     update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected', Hold_Reason__c = 'Skipped: fact problem and no agent decision');
                     ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'No agent decision and the fact checker flagged it: skipped this slot.', true, 'info');
+                } else if (c.Slot__c == ReelQueue.SLOT) {
+                    // a banked Reel has no slot and no deadline: clearing the hold puts it in the pool,
+                    // where a slot will draw it. Approving it here would publish it at a random minute.
+                    update new Anime_Content__c(Id = c.Id, Hold_Reason__c = null);
+                    ShowrunnerSupport.log('Ops', 'Queue cleared', c.External_Id__c, 'No agent decision after a nudge: the banked Reel joins the pool as it is.', false, 'warning');
                 } else {
                     update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Approved', Hold_Reason__c = null);
                     ShowrunnerSupport.log('Ops', 'Auto-approved', c.External_Id__c, 'No agent decision after a nudge: posting the best version (owner rule: no holds).', false, 'warning');

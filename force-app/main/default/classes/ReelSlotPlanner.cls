@@ -105,17 +105,34 @@ public with sharing class ReelSlotPlanner {
             return new List<Anime_Content__c>();
         }
         Set<String> ids = new Set<String>();
+        List<Datetime> times = new List<Datetime>();
         for (Slot s : slots) {
             ids.add(s.externalId);
+            times.add(s.scheduledFor);
         }
+        // A slot is taken either by the blank Reel we create for it (R-yyyyMMdd-AM) or by a Reel drawn
+        // from the queue, which keeps its own id and is recognised by the slot and minute it now holds.
         Set<String> existing = new Set<String>();
-        for (Anime_Content__c c : [SELECT External_Id__c FROM Anime_Content__c WHERE External_Id__c IN :ids]) {
+        for (Anime_Content__c c : [SELECT External_Id__c, Slot__c, Scheduled_For__c FROM Anime_Content__c
+                                   WHERE External_Id__c IN :ids OR Scheduled_For__c IN :times]) {
             existing.add(c.External_Id__c);
+            if (c.Slot__c != null && c.Scheduled_For__c != null) {
+                existing.add(taken(c.Slot__c, c.Scheduled_For__c));
+            }
         }
         List<Anime_Content__c> created = new List<Anime_Content__c>();
         for (Slot s : slots) {
-            if (existing.contains(s.externalId)) {
+            if (existing.contains(s.externalId) || existing.contains(taken(s.name, s.scheduledFor))) {
                 continue;
+            }
+            // The queue first: a Reel the team already made, with all the time in the world, beats one
+            // rushed through this slot's window. Empty queue -> nothing changes, we make it from scratch.
+            if (s.name != CAROUSEL) {
+                Anime_Content__c banked = ReelQueue.reserve(s.name, s.scheduledFor);
+                if (banked != null) {
+                    existing.add(taken(s.name, s.scheduledFor));
+                    continue;
+                }
             }
             // A placeholder so the empty row has something in the field, never a suggestion. Until 8 Dec this came from
             // Format_Rotation__mdt - a weekly day|slot calendar the owner never asked for ("Monday morning is This
@@ -146,6 +163,11 @@ public with sharing class ReelSlotPlanner {
             }
         }
         return inserted;
+    }
+
+    /** The key that says a slot is spoken for, whatever Reel ended up holding it. */
+    static String taken(String slotName, Datetime at) {
+        return slotName + '@' + at.getTime();
     }
 
     /** The GMT instant of HH:mm on `day` in India Standard Time. */

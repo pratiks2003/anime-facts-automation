@@ -43,22 +43,52 @@ public with sharing class ReelQueue {
         return ready().size();
     }
 
-    /** One line for the agents: what is in the bank, best first. */
+    /**
+     * Everything with a foot in the bank, whatever state it is in, newest first. `ready()` is the subset a
+     * slot can actually draw; this is what the team needs to see. Reporting only the ready ones is what made
+     * bank_reel answer "Banked and rendering" and "QUEUE: empty" in the same breath (the Strategist filed it
+     * as a defect within the minute, and was right): a Reel still rendering is in the bank, not missing.
+     */
+    public static List<Anime_Content__c> all() {
+        return [SELECT Id, External_Id__c, Name, Topic__c, Format__c, Status__c, Approval_Status__c,
+                       Hold_Reason__c, Edit_Score__c, Quality_Score__c, CreatedDate
+                FROM Anime_Content__c
+                WHERE Slot__c = :SLOT AND Approval_Status__c != 'Rejected'
+                AND CreatedDate >= :Datetime.now().addHours(-TTL_HOURS)
+                ORDER BY CreatedDate DESC LIMIT 50];
+    }
+
+    /** What state a banked Reel is in, in the team's words. */
+    public static String stateOf(Anime_Content__c c) {
+        if (c.Status__c == 'Failed') return 'failed';
+        if (c.Status__c != 'Rendered') return 'rendering';
+        if (c.Hold_Reason__c != null) return 'held by the quality gate';
+        return 'ready';
+    }
+
+    /** What is in the bank and what state each one is in - ready, rendering, held or failed. */
     public static String summary() {
-        List<Anime_Content__c> pool = ready();
+        List<Anime_Content__c> pool = all();
         if (pool.isEmpty()) {
             return 'QUEUE: empty. Nothing is banked, so each slot is planned and rendered in its 135-minute window. '
                 + 'bank_reel makes a Reel with no deadline and keeps it here until a slot needs it.';
         }
+        Integer readyCount = 0;
         List<String> items = new List<String>();
         for (Anime_Content__c c : pool) {
-            if (items.size() >= 5) break;
-            items.add(c.External_Id__c + ' ' + (c.Format__c == null ? '?' : c.Format__c) + ' "'
-                + (c.Topic__c == null ? c.Name : c.Topic__c.abbreviate(60)) + '" edit '
-                + (c.Edit_Score__c == null ? '-' : String.valueOf(c.Edit_Score__c)));
+            String state = stateOf(c);
+            if (state == 'ready') readyCount++;
+            if (items.size() < 6) {
+                items.add(c.External_Id__c + ' ' + (c.Format__c == null ? '?' : c.Format__c) + ' "'
+                    + (c.Topic__c == null ? c.Name : c.Topic__c.abbreviate(50)) + '" - ' + state
+                    + (c.Edit_Score__c == null ? '' : ' (edit ' + c.Edit_Score__c + ')')
+                    + (state == 'held by the quality gate' ? ': ' + c.Hold_Reason__c.abbreviate(80) : ''));
+            }
         }
-        return 'QUEUE: ' + pool.size() + ' banked and ready (room for ' + Math.max(0, MAX_DEPTH - pool.size())
-            + ' more). Best first: ' + String.join(items, '; ') + '. The next due slot takes the top one unless you bank a better.';
+        return 'QUEUE: ' + pool.size() + ' in the bank, ' + readyCount + ' ready for a slot (room for '
+            + Math.max(0, MAX_DEPTH - pool.size()) + ' more). ' + String.join(items, '; ')
+            + '. Only a ready one can be drawn: a held one is waiting on the Editor, and nothing is drawn while it renders. '
+            + 'The next due slot takes the best ready Reel unless you bank a better.';
     }
 
     /**

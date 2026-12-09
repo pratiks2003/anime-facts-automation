@@ -101,10 +101,14 @@ public with sharing class ReelScheduler implements Schedulable {
                     update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected', Hold_Reason__c = 'Skipped: fact problem and no agent decision');
                     ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'No agent decision and the fact checker flagged it: skipped this slot.', true, 'info');
                 } else if (c.Slot__c == ReelQueue.SLOT) {
-                    // a banked Reel has no slot and no deadline: clearing the hold puts it in the pool,
-                    // where a slot will draw it. Approving it here would publish it at a random minute.
-                    update new Anime_Content__c(Id = c.Id, Hold_Reason__c = null);
-                    ShowrunnerSupport.log('Ops', 'Queue cleared', c.External_Id__c, 'No agent decision after a nudge: the banked Reel joins the pool as it is.', false, 'warning');
+                    // "Post the best version" exists because a held Reel costs a SLOT. A banked Reel costs
+                    // nothing - there is no deadline and no slot waiting - so the trade runs the other way:
+                    // a Reel nobody vouched for is dropped rather than quietly promoted into a slot. The
+                    // first banked Reel scored 4 on the edit; the old branch would have posted it at 19:00.
+                    update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
+                        Hold_Reason__c = 'Dropped from the queue: held by the quality gate and nobody decided after two asks.');
+                    ShowrunnerSupport.log('Ops', 'Queue dropped', c.External_Id__c,
+                        'Held and undecided after a nudge. The bank is for Reels we are glad to post, and an empty bank costs nothing: dropped.', false, 'warning');
                 } else {
                     update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Approved', Hold_Reason__c = null);
                     ShowrunnerSupport.log('Ops', 'Auto-approved', c.External_Id__c, 'No agent decision after a nudge: posting the best version (owner rule: no holds).', false, 'warning');

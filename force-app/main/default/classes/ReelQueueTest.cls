@@ -124,7 +124,7 @@ private class ReelQueueTest {
     }
 
     @IsTest
-    static void aHeldBankedReelJoinsThePoolRatherThanPosting() {
+    static void aHeldBankedReelNobodyDecidedOnIsDropped() {
         InstaAgentTestUtil.settings(true, false);
         Anime_Content__c held = banked(4.0);
         held.Hold_Reason__c = 'QA issues: the hook is weak';
@@ -134,8 +134,10 @@ private class ReelQueueTest {
         ReelScheduler.nudgeUndecidedReels(Datetime.now().addHours(2));
 
         Anime_Content__c after = [SELECT Approval_Status__c, Hold_Reason__c FROM Anime_Content__c WHERE Id = :held.Id];
-        Assert.areEqual('Pending', after.Approval_Status__c, 'approving it would publish it at a minute nobody chose');
-        Assert.isNull(after.Hold_Reason__c, 'the hold is cleared, so a slot can draw it');
+        Assert.areEqual('Rejected', after.Approval_Status__c,
+            'a banked Reel costs no slot, so a Reel nobody vouched for is dropped rather than promoted');
+        Assert.isTrue(after.Hold_Reason__c.startsWith('Dropped from the queue'), after.Hold_Reason__c);
+        Assert.areEqual(0, ReelQueue.depth());
     }
 
     @IsTest
@@ -204,7 +206,7 @@ private class ReelQueueTest {
         Assert.isTrue(ReelQueue.summary().contains('empty'), ReelQueue.summary());
         banked(8.5);
         String s = ReelQueue.summary();
-        Assert.isTrue(s.contains('1 banked'), s);
+        Assert.isTrue(s.contains('1 in the bank, 1 ready'), s);
         Assert.isTrue(s.contains('Zoro never got lost'), s);
     }
 
@@ -233,5 +235,28 @@ private class ReelQueueTest {
         for (CronTrigger ct : [SELECT CronExpression FROM CronTrigger WHERE Id IN :jobIds]) expressions.add(ct.CronExpression);
         Assert.isTrue(expressions.contains('0 05 * * * ?'), String.valueOf(expressions));
         Assert.isTrue(expressions.contains('0 55 * * * ?'), String.valueOf(expressions));
+    }
+
+    @IsTest
+    static void aReelStillRenderingIsInTheBankNotMissing() {
+        InstaAgentTestUtil.settings(true, false);
+        Anime_Content__c making = banked(null);
+        making.Status__c = 'Generating';
+        update making;
+        String s = ReelQueue.summary();
+        Assert.isTrue(s.contains('1 in the bank, 0 ready'), s);
+        Assert.isTrue(s.contains('rendering'), s);
+        Assert.areEqual(0, ReelQueue.depth(), 'a slot cannot draw a Reel that is not finished');
+    }
+
+    @IsTest
+    static void theSummaryNamesWhyAHeldReelCannotBeDrawn() {
+        InstaAgentTestUtil.settings(true, false);
+        Anime_Content__c held = banked(4.0);
+        held.Hold_Reason__c = 'The edit scored 4 against a bar of 8';
+        update held;
+        String s = ReelQueue.summary();
+        Assert.isTrue(s.contains('held by the quality gate'), s);
+        Assert.isTrue(s.contains('1 in the bank, 0 ready'), s);
     }
 }

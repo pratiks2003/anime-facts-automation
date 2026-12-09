@@ -110,13 +110,33 @@ def is_keyword(word: str, index: int, emphasis: set) -> bool:
     return index > 0 and bare[0].isupper() and bare.lower() not in STOPWORDS  # proper nouns
 
 
+def sampled_accent(scene_images: List[List[str]], look_at: int = 4):
+    """The dominant colour of this Reel's own pictures, or None if we cannot tell.
+
+    Lets a show with no entry in THEMES still get a palette that belongs to it, instead of
+    the one purple default every unlisted show shared.
+    """
+    paths = [p for shots in scene_images for p in shots if p and not is_clip(p)][:look_at]
+    picks = []
+    for path in paths:
+        try:
+            with Image.open(path) as im:
+                picks.append(house_style.accent_from(im.convert("RGB"), fallback=None))
+        except Exception:
+            continue
+    picks = [p for p in picks if p]
+    if not picks:
+        return None
+    return tuple(sum(c[i] for c in picks) // len(picks) for i in range(3))
+
+
 class CinematicRenderer:
     def __init__(self, script: dict, narration: Narration, style: dict, scene_images: List[List[str]],
                  handle: str = "", beats: Optional[List[float]] = None):
         """scene_images: for every scene, the ordered list of image paths for its shots."""
         self.script, self.narration, self.style = script, narration, style
         self.scene_images = scene_images
-        self.theme = theme_for(script["anime"])
+        self.theme = theme_for(script["anime"], sampled_accent(scene_images))
         self.duration = narration.duration
         self.handle = handle
         self.rng = random.Random(script.get("id", "reel"))

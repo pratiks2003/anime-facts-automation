@@ -66,6 +66,25 @@ private class ShowrunnerActionsTest {
     }
 
     @IsTest
+    static void aPlanWithoutAShowIsSentBackRatherThanGuessed() {
+        // The invocable marks show required, but the generated action schema carries required: [],
+        // so nothing told the model it had to choose. A blank show reached the renderer, which then
+        // picked whichever anime our fact library covered best - how an underdog pick became Black Clover.
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        insert new Anime_Content__c(Name = 'R9', External_Id__c = 'SR-9', Format__c = 'Fact', Status__c = 'Queued', Approval_Status__c = 'Pending');
+        ShowrunnerSubmitPlan.Request q = new ShowrunnerSubmitPlan.Request();
+        q.reelId = 'SR-9'; q.show = '   '; q.topic = 'something'; q.format = 'Fact'; q.brief = 'brief';
+        Test.startTest();
+        String outcome = ShowrunnerSubmitPlan.run(new List<ShowrunnerSubmitPlan.Request>{ q })[0].outcome;
+        Test.stopTest();
+        Assert.isTrue(outcome.startsWith('Refused'), outcome);
+        Assert.isTrue(outcome.contains('get_trends'), 'the refusal must say how to choose: ' + outcome);
+        Anime_Content__c c = [SELECT Status__c, Showrunner_Directive__c FROM Anime_Content__c WHERE External_Id__c = 'SR-9'];
+        Assert.areEqual('Queued', c.Status__c, 'a refused plan must leave the slot open');
+        Assert.isNull(c.Showrunner_Directive__c);
+    }
+
+    @IsTest
     static void dueSlotsGoToThePlannerWithFallback() {
         Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
         Anime_Content__c c = new Anime_Content__c(Name = 'R4', External_Id__c = 'SR-4', Format__c = 'Quiz', Status__c = 'Queued',

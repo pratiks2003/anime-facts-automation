@@ -54,6 +54,18 @@ public with sharing class ShowrunnerSubmitPlan {
             r.outcome = 'Refused: ' + q.reelId + ' is already ' + c.Status__c + '.';
             return new List<Result>{ r };
         }
+        // A plan with no show is not a plan. The field is marked required on the invocable, but the
+        // generated action schema carries required: [], so nothing ever told the model it had to
+        // choose. A blank show used to pass straight through to the renderer, which then picked one
+        // itself - from whichever show we happened to hold the most facts about. That is how an
+        // underdog pick quietly became Black Clover. Ask again rather than decide for them.
+        if (String.isBlank(q.show)) {
+            r.outcome = 'Refused: no show. Name the anime this Reel covers - any show, not only ones we have '
+                + 'covered before (get_trends lists what is hot today including shows new to us, get_scoreboard '
+                + 'has our own record, search_the_web is live). If we hold few facts on it the pipeline researches '
+                + 'it before writing. Call submit_plan again with show set.';
+            return new List<Result>{ r };
+        }
         // the evidence, from code (agents can misread it): the show's real record and the best alternative
         Map<String, Object> record = showRecord(q.show);
         // no refusal on DROPPED: the label is evidence for the agent, the call is the agent's (owner, 7 Dec)

@@ -82,8 +82,31 @@ def mix(a: RGB, b: RGB, t: float) -> RGB:
     return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))  # type: ignore[return-value]
 
 
-def theme_for(anime: str) -> Theme:
-    return THEMES.get(anime, THEMES["_default"])
+def theme_from_accent(accent: RGB) -> Theme:
+    """Build a whole palette around one colour, so any show gets a look of its own."""
+    r, g, b = (max(c, 1) for c in accent)
+    peak = max(r, g, b)
+    bright = tuple(min(255, int(c * 255 / peak)) for c in (r, g, b))        # the show's colour, full strength
+    bg_top = tuple(int(c * 0.17) + o for c, o in zip(bright, (6, 4, 14)))   # a dark ground tinted by it
+    bg_bottom = tuple(int(c * 0.05) + o for c, o in zip(bright, (3, 2, 7)))
+    glow = tuple(int(c * 0.55) + 20 for c in bright)
+    accent2 = (bright[2], bright[0], bright[1])                              # a rotated hue for the second accent
+    return Theme(bg_top, bg_bottom, glow, bright, accent2)
+
+
+def theme_for(anime: str, accent: Optional[RGB] = None) -> Theme:
+    """The Reel's palette.
+
+    An explicit entry in THEMES wins, then a colour sampled from the Reel's own pictures,
+    then the default. Sampling exists because the table only ever covered two shows: every
+    other Reel - Black Clover, Bleach, and even "Naruto: Shippuden", whose key did not match
+    the "Naruto" entry - wore the same purple default that nobody chose.
+    """
+    if anime in THEMES:
+        return THEMES[anime]
+    if accent:
+        return theme_from_accent(accent)
+    return THEMES["_default"]
 
 
 # ---------------------------------------------------------------- backgrounds

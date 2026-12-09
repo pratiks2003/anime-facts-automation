@@ -193,10 +193,14 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
         # instead of switching to another show - the topic is the point of this Reel
         print(f"[planner] only {len(facts)} verified facts for {entry['name']}; telling the hot topic as news")
         return hot_news_plan("Why It's Trending", hot_topic, opener)
-    if len(facts) < 3 and anime_hint and not hot_anime:
-        # The team chose this show; we simply have not learned much about it yet. Research it, rather than
-        # quietly making a Reel about a show we happen to know better - which is what used to happen, and is
-        # why an underdog show could never actually get covered however often they picked one.
+    if len(facts) < 3 and not hot_anime:
+        # We simply have not learned much about this show yet. Research it, rather than quietly making a
+        # Reel about a show we happen to know better - which is what used to happen, and is why an underdog
+        # show could never actually get covered however often it came up.
+        #
+        # This used to require anime_hint, so it only protected a show an agent had named. A show that came
+        # up through trending was left to the swap below and became whichever show our fact library covered
+        # best - in practice One Piece, Black Clover or Bleach. Trending picks deserve the same research.
         try:
             print(f"[planner] only {len(facts)} verified facts for {entry['name']}; using live sourced facts instead "
                   f"of switching shows")
@@ -205,8 +209,9 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
         except Exception as exc:
             print(f"[planner] no live facts for {entry['name']!r} ({type(exc).__name__}); falling back")
     if len(facts) < 3 and (not anime_hint or not strict_anime):
-        # Couldn't learn enough about the trending / suggested pick: fall back to the best-covered show we know.
-        # (Only an anime the owner asked for explicitly is strict.)
+        # Last resort, and only after live research above has already failed: fall back to the
+        # best-covered show we know, so a slot is never lost. (Only an anime the owner asked for
+        # explicitly is strict.)
         known = sorted(store.metadata, key=lambda e: -len(usable_facts(store, e["name"], recent_ids, format_name, "")))
         for alt in known:
             alt_facts = usable_facts(store, alt["name"], recent_ids, format_name, "")

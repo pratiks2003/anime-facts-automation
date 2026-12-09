@@ -117,3 +117,32 @@ class TheQualityGateMustSeeTheVisualVerdictTests(unittest.TestCase):
     def test_nonsense_is_blank_rather_than_an_error(self):
         from pipeline.run_reel import edit_score
         self.assertIsNone(edit_score({"visual_qa": {"edit_score": "n/a"}}))
+
+
+class EveryShowGetsItsOwnPaletteTests(unittest.TestCase):
+    """THEMES listed two shows. Everything else - Black Clover, Bleach, and even
+    "Naruto: Shippuden", whose key never matched the "Naruto" entry - shared one purple
+    default that no agent chose and none could override."""
+
+    def test_a_listed_show_keeps_its_palette(self):
+        from video.visuals import theme_for, THEMES
+        self.assertEqual(theme_for("One Piece"), THEMES["One Piece"])
+
+    def test_an_unlisted_show_uses_its_own_pictures(self):
+        from video.visuals import theme_for, THEMES
+        theme = theme_for("Black Clover", (70, 190, 120))
+        self.assertNotEqual(theme, THEMES["_default"])
+        self.assertGreater(theme.accent[1], theme.accent[2], "a green sample should give a green accent")
+
+    def test_shippuden_no_longer_falls_to_the_default(self):
+        from video.visuals import theme_for, THEMES
+        self.assertNotEqual(theme_for("Naruto: Shippuden", (255, 140, 26)), THEMES["_default"])
+
+    def test_without_a_sample_the_default_still_applies(self):
+        from video.visuals import theme_for, THEMES
+        self.assertEqual(theme_for("Some Show We Cannot Sample"), THEMES["_default"])
+
+    def test_no_pictures_means_no_accent_rather_than_a_crash(self):
+        from video.cinematic import sampled_accent
+        self.assertIsNone(sampled_accent([]))
+        self.assertIsNone(sampled_accent([["/no/such/file.jpg"]]))

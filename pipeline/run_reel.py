@@ -486,6 +486,58 @@ def drop_repeated_sentences(script: dict) -> List[str]:
     return dropped
 
 
+AUX = r"(?:do|does|did|is|are|was|were|would|could|should|can|will|have|has|had)(?:n't)?"
+SUBJECT = r"(?:you|he|she|they|it|we|i|this|that|these|those|the|a|an|anyone|anybody|someone|your|his|her|their|our)"
+# "Which Black Bull do you think...", "Why does it...", "Who would win...": a wh-word, at most three words that are not a
+# subject, then a helper verb - the order of a question. "How he did it is unknown." and "When Ichigo arrived,
+# everything changed." are statements and do not match.
+WH_QUESTION = re.compile(rf"^(?:which|what|who|whose|why|how|where|when)\b(?:\s+(?!{SUBJECT}\b)[\w'-]+){{0,3}}?\s+{AUX}\b",
+                         re.IGNORECASE)
+AUX_QUESTION = re.compile(rf"^{AUX}\s+{SUBJECT}\b", re.IGNORECASE)  # "Do you...", "Would he...", "Is this..."
+
+
+def is_question(sentence: str) -> bool:
+    return bool(WH_QUESTION.match(sentence) or AUX_QUESTION.match(sentence))
+
+
+CONTRACTIONS = [  # (said, written): only forms that are never wrong mid-sentence
+    (r"\bdo not\b", "don't"), (r"\bdoes not\b", "doesn't"), (r"\bdid not\b", "didn't"), (r"\bis not\b", "isn't"),
+    (r"\bare not\b", "aren't"), (r"\bwas not\b", "wasn't"), (r"\bwere not\b", "weren't"), (r"\bcannot\b", "can't"),
+    (r"\bcould not\b", "couldn't"), (r"\bwould not\b", "wouldn't"), (r"\bshould not\b", "shouldn't"),
+    (r"\bwill not\b", "won't"), (r"\bhas not\b", "hasn't"), (r"\bhave not\b", "haven't"),
+    (r"\b(that|it|there|here|what|who) is (?=[a-z])", r"\1's "),
+]
+
+
+def speakable(script: dict) -> List[str]:
+    """Punctuation the narrator can act on, and contractions people actually say. Returns what changed.
+
+    The voice reads the narration exactly as written: a question that ends in a full stop is read flat as a
+    statement, and "Rukia does not rush" sounds like a robot. Both were in every Reel of 9-10 Dec ("Which Black
+    Bull do you think Yami understood most."). Captions show the narration too, so they get the same fix.
+    Emphasis does not need a 'not': "does not" -> "doesn't" never changes a fact.
+    """
+    from video.tts import split_sentences
+
+    changes: List[str] = []
+    for scene in script.get("scenes") or []:
+        before = str(scene.get("narration") or "")
+        out = []
+        for sentence in split_sentences(before):
+            fixed = sentence
+            for pattern, written in CONTRACTIONS:
+                fixed = re.sub(pattern, lambda m, w=written: m.expand(w) if m.group(0)[:1].islower()
+                               else m.expand(w)[:1].upper() + m.expand(w)[1:], fixed, flags=re.IGNORECASE)
+            if fixed.endswith(".") and not fixed.endswith("..") and is_question(fixed):
+                fixed = fixed[:-1] + "?"
+            out.append(fixed)
+        after = " ".join(out)
+        if after != before:
+            scene["narration"] = after
+            changes.append(after)
+    return changes
+
+
 MIN_WORDS = 4  # "Portgas D." is a fragment our sentence splitter made, not a line anyone said twice
 
 
@@ -1312,6 +1364,8 @@ def generate(args, sf) -> int:
     dropped = drop_repeated_sentences(script)
     for line in dropped:
         log(f"dropped a repeated line before rendering: {line!r}")
+    for line in speakable(script):
+        log(f"made a line easier to say: {line!r}")
     try:  # real names in everything seen or read aloud; how to SAY them lives in the pronunciation table
         from video.pronounce import adopt, restore_names
 

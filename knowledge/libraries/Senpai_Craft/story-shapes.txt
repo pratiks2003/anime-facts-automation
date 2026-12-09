@@ -1,0 +1,53 @@
+# Story shapes: how a Reel can be built
+
+A Reel that is always hook -> fact -> fact -> twist -> outro reads as a formula, and viewers feel it within a few
+posts. Pick the shape that fits the facts you actually have, and vary it from Reel to Reel. Length follows the
+material: a shape with 3 strong facts makes a tight 15-25 second Reel, and that is better than a padded 45.
+
+## Cold open (start mid-scene)
+Drop the viewer into the moment, explain after.
+"A shipwrecked teenager crawls onto a beach in a kingdom that doesn't know his name. Years later, he runs its
+strangest squad."
+
+## Myth vs truth
+State what most fans believe, then the fact that corrects it.
+"Most fans think Rukia's blade is just pretty. Soul Society literally ranks it the most beautiful zanpakuto - and its
+attacks are called dances."
+
+## The one detail nobody noticed
+Build the whole Reel around a single surprising fact, shown from two or three angles. Good when there is one great
+fact and little else - keep it short.
+
+## Countdown / ranking
+Three to five items, strongest last (or strongest first, then "but number one..."). Needs one fact per item; with
+fewer facts, choose another shape.
+
+## Mini-story with a turn
+Setup, rising stakes, a turn that changes how you see the setup. Use the role "twist" only for that turn, and only
+when the fact really changes the picture. "He was harsh but also a mentor" is not a turn.
+
+## Question-led
+Open with a question the viewer can't answer yet; each scene is a clue; the last line answers it.
+"Why would the most feared captain in Clover pick the people nobody wanted?"
+
+## Two sides / versus
+Two characters, choices or theories side by side; the viewer picks in the comments. The closing question writes
+itself and is specific to this Reel.
+
+# Reference: the same facts, padded vs tight
+
+Padded (9 Dec, Black Clover, ~45 s): "Before Yami led the Black Bulls, he arrived in Clover from the Land of the
+Sun. That makes the Black Bulls hit a little different. He came from the Land of the Sun..." - the same fact twice,
+filler lines, a "twist" that surprises nobody, and a closing question that fits any Reel.
+
+Tight (~20 s, same facts, cold open): "The man who built the Black Bulls wasn't even from Clover. Yami washed up
+there as a shipwrecked teenager. Nobody knew his name. So when he made his own squad, he went looking for the people
+everyone else threw away. He's harsh, and he'll push you past your limits. An outsider, building a home for
+outsiders. Who in the Black Bulls reminds him most of himself?"
+
+# Choosing a topic (evidence for the Planner)
+
+On 9-10 Dec, Reels briefed on one or two facts (the Rukia Reel was briefed "BLE-033 only") came back padded and
+repetitive, and both scored as weak edits. The strongest scripts had at least three distinct facts and one that
+would surprise a fan. When a topic is thin, a shorter Reel, a different topic, or fetching more facts first all beat
+stretching it.

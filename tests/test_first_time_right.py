@@ -78,7 +78,7 @@ class HardOnlyHoldTests(unittest.TestCase):
         self.assertTrue(any(i.startswith("visual QA") for i in issues))
         self.assertTrue(any("fact checker flagged" in i for i in issues))
         short = self.manifest()
-        short["validation"]["summary"]["duration"] = 17
+        short["validation"]["summary"]["duration"] = 9  # under the 12 s floor (length follows the material, 10 Dec)
         self.assertTrue(any("too short" in i for i in qa_review(short, {"scenes": []}, {})))
 
 

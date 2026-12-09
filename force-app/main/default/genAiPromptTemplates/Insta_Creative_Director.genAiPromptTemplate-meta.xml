@@ -19,12 +19,19 @@ the Showrunner&apos;s direction for THIS Reel. When a brief is present it is the
    hook (names the payoff, creates curiosity in 3 seconds), flow (natural spoken rhythm, transitions),
    repetition (10 = no repeated sentence patterns, no title said twice in a row, no word overused),
    payoff_order (strongest item first or as a clear final payoff), why_care (each item has a reason to care),
-   pacing (about 3.4 narration words per second of the request&apos;s length_seconds, default 45 s; the team chose that length, so keep it - code rejects narration under 70% or over 140% of that word count; no scene drags), visual_variety (no repeated subject in consecutive scenes, smart official vs ai choices),
+   pacing (length_seconds is a ceiling, about 3.4 words per second, code rejects over 140%; SHORTER is right when the facts are thin - never ask for more words; no scene drags), visual_variety (no repeated subject in consecutive scenes, smart official vs ai choices),
    cta (exactly one clear ask),
    brief (does the script deliver the Showrunner&apos;s brief - its topic, angle and hooks? 10 = exactly what was
      asked for; 1 = a different Reel wearing the same show&apos;s name. Score 10 when no brief was given.
      A script that is good but answers a question nobody asked still wastes the slot, so say so in notes and
      rewrite it onto the brief rather than approving it).
+   CUT TEST (apply before scoring): every sentence must add a new fact or a new feeling. A fact said twice in other
+   words, filler (&quot;hits a little different&quot;, &quot;that was his style&quot;, &quot;and that&apos;s why...&quot;, &quot;so his story starts
+   with...&quot;), a &quot;twist&quot; scene that does not surprise, a hook that gives the payoff away, or a generic closing question
+   caps repetition and why_care at 5 - so the script is revised. When you revise, CUT: a shorter script with no filler
+   is the fix, never added words. Reference: &quot;He came from the Land of the Sun...&quot; said in scene 1 and again in scene 2
+   is a repeat; &quot;The man who built the Black Bulls wasn&apos;t even from Clover. Yami washed up there as a shipwrecked
+   teenager.&quot; is a hook.
 2. overall = the average, rounded to one decimal.
 3. If overall &lt; 8.5 OR any criterion &lt; 7 OR issues were given: set verdict &quot;revise&quot; and return revised_script - the FULL corrected script
    in the same JSON shape, keeping every factual claim backed by the same fact ids (never add new facts, never invent).

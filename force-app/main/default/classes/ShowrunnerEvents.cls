@@ -92,6 +92,9 @@ public with sharing class ShowrunnerEvents {
                     + 'these). Older stories, every one we ever posted: search_learnings "already covered <show>" (the pipeline blocks '
                     + 'a script on the same facts as any Reel from the last 365 days): ' + String.join(covered, '; '));
             }
+            parts.add('MATERIAL (evidence, 9-10 Dec): Reels briefed on one or two facts came back padded and repetitive; the '
+                + 'strongest scripts had 3+ distinct facts and one that surprises a fan. Length now follows the material, so a '
+                + 'thin topic makes a short Reel - or pick a richer one, or fetch facts first. Shapes: search_craft "story shapes".');
         } catch (Exception e) {
         }
         try {

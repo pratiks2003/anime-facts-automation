@@ -153,7 +153,7 @@ def agent_script(sf, content_id: str, format_name: str, anime: str, facts: List[
 def _revise_length(sf, content_id: str, format_name: str, anime: str, facts: List[dict], script: dict, error: str):
     """Ask the studio to fix only the narration length. Returns (script, result) or None."""
     issue = (f"{error}. Rewrite the narration to land inside that range - keep the facts, hook, order and payoff; "
-             "when too short, add the 'why it matters' beat to the thinnest scenes, never padding; when too long, cut.")
+             "it is only ever too long now (the length is a ceiling): cut the weakest lines, never pad.")
     try:
         result = sf.apex_post("insta/studio/revise", {"content_id": content_id, "format": format_name, "anime": anime,
                                                       "facts": facts, "script": script, "issues": [issue]})

@@ -30,8 +30,9 @@ SANITY_MIN, SANITY_MAX = 40, 300  # only catches broken output; the agents own t
 
 
 def word_range(length_seconds) -> tuple:
-    """Words the narration may have. When the agents chose a length, the script must match it (70-140% of
-    ~3.3 words per second); otherwise the default range applies."""
+    """Words the narration may have. When the agents chose a length it is a CEILING (up to 140% of ~3.3 words per
+    second); there is no minimum beyond the sanity floor. 10 Dec: a 70% floor forced the writer to pad thin topics
+    (the Yami Reel said "Land of the Sun" twice and "that was his style"); a tight 20 s beats a padded 45 s."""
     try:
         seconds = float(length_seconds)
     except (TypeError, ValueError):
@@ -39,7 +40,7 @@ def word_range(length_seconds) -> tuple:
     if seconds <= 0:
         return MIN_WORDS, MAX_WORDS
     target = seconds * WORDS_PER_SECOND
-    return max(SANITY_MIN, int(target * 0.7)), min(SANITY_MAX, int(target * 1.4 + 0.999))
+    return SANITY_MIN, min(SANITY_MAX, int(target * 1.4 + 0.999))
 
 
 class ScriptError(ValueError):

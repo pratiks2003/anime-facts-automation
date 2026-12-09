@@ -403,7 +403,7 @@ def qa_review(manifest: dict, script: dict, quality: dict) -> List[str]:
     duration = manifest["validation"]["summary"].get("duration") or 0
     if duration > 50:
         issues.append(f"too long ({duration:.0f}s; target 28-45s)")
-    if duration < 20:
+    if duration < 12:  # 10 Dec: length follows the material; a tight 15-20 s Reel is right when the facts are thin
         issues.append(f"too short ({duration:.0f}s)")
     images = manifest.get("images") or []
     planned = [sc for sc in script["scenes"] if sc.get("image_source") == "official"]

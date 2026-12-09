@@ -180,6 +180,22 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Overgeared",
+      "aliases": [
+        "Tempal - Item no Chikara",
+        "Tempal: Item no Chikara",
+        "Temppal",
+        "โอเวอร์เกียร์",
+        "템빨"
+      ],
+      "anilist_id": 212888,
+      "knowledge_file": "overgeared.jsonl",
+      "id_prefix": "OVE",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

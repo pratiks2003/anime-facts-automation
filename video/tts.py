@@ -76,11 +76,25 @@ def load_pronunciations(path: Path = PRONUNCIATIONS_FILE) -> dict:
     return json.loads(path.read_text(encoding="utf-8")).get("respell", {})
 
 
+DOUBLED = re.compile(r"\b([A-Za-z]{2,})-\1\b", re.IGNORECASE)
+
+
+def split_doubled(text: str) -> str:
+    """"Love-Love" -> "Love Love". Audio only; the caption keeps the hyphen.
+
+    Every Devil Fruit in One Piece is named this way - Gum-Gum, Flame-Flame, Love-Love, Flower-Flower,
+    Chop-Chop, Rumble-Rumble - and Kokoro reads the hyphenated form as one mangled word: the Hancock Reel
+    on 9 Dec said "lu lu fruit" out loud. Respelling them one at a time means every new Fruit costs a Reel
+    to discover, so handle the shape instead of the words.
+    """
+    return DOUBLED.sub(lambda m: f"{m.group(1)} {m.group(1)}", text)
+
+
 def apply_pronunciations(text: str, respell: dict) -> str:
     """Replace hard names with phonetic spellings (affects audio only, never captions)."""
     for word, spoken in respell.items():
         text = re.sub(rf"\b{re.escape(word)}\b", spoken, text, flags=re.IGNORECASE)
-    return text
+    return split_doubled(text)  # after the dictionary, so an explicit respelling still wins
 
 
 def speech_span(audio: np.ndarray, sr: int, threshold_ratio: float = 0.04) -> Tuple[int, int]:

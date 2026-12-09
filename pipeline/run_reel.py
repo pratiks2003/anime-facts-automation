@@ -16,10 +16,11 @@ import json
 from datetime import datetime, timedelta, timezone
 import time
 import os
+import re
 import sys
 import traceback
 from pathlib import Path
-from typing import List, Optional, Set
+from typing import Dict, List, Optional, Set
 
 from integrations.salesforce import NullSalesforce, SalesforceClient, now_iso
 
@@ -342,6 +343,75 @@ def repair_after_qa(sf, cid: str, format_name: str, plan, script: dict, manifest
 
 SCRIPT_BAR = 8.0
 FACT_TRIES = 3  # a revision costs seconds; a render costs about 15 minutes, so keep trying on the words
+
+
+def say_key(sentence: str) -> str:
+    """What a viewer actually hears, for comparison: words only, lowercase, no punctuation."""
+    return " ".join(re.findall(r"[a-z0-9]+", sentence.lower()))
+
+
+def drop_repeated_sentences(script: dict) -> List[str]:
+    """Remove a sentence the Reel already said. Returns what was dropped.
+
+    Nothing checked this anywhere, and it needs no model - two sentences either read the same or they do
+    not. On 9 Dec the Hancock Reel said, in one breath: "Her Love-Love Fruit lets her turn anyone charmed
+    by her into stone. Her Love-Love Fruit lets her turn those charmed by her into stone." Making a minor
+    fact-check note non-blocking was right, but it also retired the full rewrite that used to sweep this
+    kind of thing up, and the Director scored the script above the bar with the repeat still in it.
+
+    Only whole sentences, only exact word-for-word repeats, and never the last one a scene has left.
+    """
+    from video.tts import split_sentences
+
+    said: List[tuple] = []
+    dropped: List[str] = []
+    for scene in script.get("scenes") or []:
+        sentences = split_sentences(str(scene.get("narration") or ""))
+        kept = []
+        for sentence in sentences:
+            words = say_key(sentence).split()
+            if len(words) >= MIN_WORDS and any(same_line(words, sentence, *earlier) for earlier in said):
+                dropped.append(sentence)
+                continue
+            if words:
+                said.append((words, sentence))
+            kept.append(sentence)
+        if kept and len(kept) != len(sentences):
+            scene["narration"] = " ".join(kept)
+    return dropped
+
+
+MIN_WORDS = 4  # "Portgas D." is a fragment our sentence splitter made, not a line anyone said twice
+
+
+def same_line(a: List[str], a_text: str, b: List[str], b_text: str) -> bool:
+    """Would a viewer hear these as the same sentence?
+
+    Word-for-word repeats count. A single swapped word counts only when the swapped words are both
+    lowercase in the original: "...lets her turn ANYONE charmed by her into stone" against the same line
+    with "THOSE" is one line said twice, but "Portgas D. ACE died at Marineford" against the same line with
+    "SABO" is two different facts and the swapped word is the entire point. Dropping a repeat is a tidy-up;
+    dropping a fact is a lie, so anything carrying a name or a number is left alone.
+    """
+    if a == b:
+        return True
+    if len(a) != len(b):
+        return False
+    swaps = [(x, y) for x, y in zip(a, b) if x != y]
+    if len(swaps) != 1:
+        return False
+    x, y = swaps[0]
+    if x.isdigit() or y.isdigit():
+        return False
+    # Capitalised in the original means a name, a place or a title. Sentence-initial counts too: our splitter
+    # breaks "Portgas D. Ace died..." at the abbreviation, so a name can end up first in its own fragment, and
+    # being too careful here only keeps a line we could have tidied.
+    return not (is_name(x, a_text) or is_name(y, b_text))
+
+
+def is_name(word: str, text: str) -> bool:
+    """Does this word appear capitalised in the sentence as written?"""
+    return bool(re.search(rf"\b{re.escape(word.capitalize())}\b", text))
 
 
 def facts_pass(result) -> bool:
@@ -1099,6 +1169,9 @@ def generate(args, sf) -> int:
     if editor_requests:
         report_feature_requests(sf, cid, editor_requests)
     trending_sound = False  # the owner wants zero manual steps: always render with library music
+    dropped = drop_repeated_sentences(script)
+    for line in dropped:
+        log(f"dropped a repeated line before rendering: {line!r}")
     OUTPUT.mkdir(exist_ok=True)
     script_path = OUTPUT / f"{cid}.script.json"
     script_path.write_text(json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")

@@ -137,6 +137,17 @@ def hot_news_plan(format_name: str, hot_topic: dict, opener: Callable) -> Plan:
                 extra_records=news["facts"], media=news["media"])
 
 
+def live_plan(format_name: str, anime: str, topic: str, opener: Callable) -> Plan:
+    """Live, sourced facts for one show from AniList, for when our own library cannot carry the team's choice.
+
+    Our library is 194 facts across seven big shounen. The team is meant to pick whatever they think will work -
+    an underdog show, something breaking, a title nobody has covered - and AniList knows every show there is.
+    Without this, their choice quietly became someone else's.
+    """
+    return hot_news_plan(format_name, {"anime": anime, "topic": topic or anime, "headline": topic or "", "heat": 0},
+                         opener)
+
+
 def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", recent_ids: Optional[Set[str]] = None,
               recent_anime: Optional[List[str]] = None, slot_seed: str = "", store: Optional[KnowledgeStore] = None,
               opener: Callable = urllib.request.urlopen, strict_anime: bool = True,
@@ -146,6 +157,15 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
     if hot_anime and format_name in NEWS_FORMATS:
         return hot_news_plan(format_name, hot_topic, opener)
     if format_name in NEWS_FORMATS:
+        if anime_hint:
+            # The team named the show. A news format used to throw that away and fetch a general trending
+            # roundup, so the angle they wrote it for had no facts behind it: on 9 Dec a Reel angled at
+            # "why Chopper matters to live-action season 2" was planned from One Piece award-nomination facts,
+            # and the checker refused it three rewrites running. Their show is the point of the Reel.
+            try:
+                return live_plan(format_name, anime_hint, topic, opener)
+            except Exception as exc:
+                print(f"[planner] no live facts for {anime_hint!r} ({type(exc).__name__}); using the general roundup")
         news = news_facts(format_name, opener)
         if not news["facts"]:
             raise RuntimeError(f"AniList returned nothing for {format_name}")
@@ -173,6 +193,17 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
         # instead of switching to another show - the topic is the point of this Reel
         print(f"[planner] only {len(facts)} verified facts for {entry['name']}; telling the hot topic as news")
         return hot_news_plan("Why It's Trending", hot_topic, opener)
+    if len(facts) < 3 and anime_hint and not hot_anime:
+        # The team chose this show; we simply have not learned much about it yet. Research it, rather than
+        # quietly making a Reel about a show we happen to know better - which is what used to happen, and is
+        # why an underdog show could never actually get covered however often they picked one.
+        try:
+            print(f"[planner] only {len(facts)} verified facts for {entry['name']}; using live sourced facts instead "
+                  f"of switching shows")
+            return live_plan(format_name if format_name in NEWS_FORMATS else "Why It's Trending",
+                             entry["name"], topic, opener)
+        except Exception as exc:
+            print(f"[planner] no live facts for {entry['name']!r} ({type(exc).__name__}); falling back")
     if len(facts) < 3 and (not anime_hint or not strict_anime):
         # Couldn't learn enough about the trending / suggested pick: fall back to the best-covered show we know.
         # (Only an anime the owner asked for explicitly is strict.)

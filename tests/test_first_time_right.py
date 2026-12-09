@@ -515,3 +515,68 @@ class CodeNeverOverrulesADecisionTests(unittest.TestCase):
         self.assertNotEqual(vary_format("Quiz", "Quiz", "seed"), "Quiz")
         # ...and leaves anything else untouched
         self.assertEqual(vary_format("Quiz", "Fact", "seed"), "Quiz")
+
+
+class TheTeamsShowChoiceSurvivesTests(unittest.TestCase):
+    """9 Dec, owner: an end-to-end test should have found the gaps in the SCENARIOS, not just the code. This is
+    the one that bit us. The Strategist angled a Reel at "why Chopper matters to live-action One Piece season 2";
+    the planner threw the show away, fetched a general trending roundup, and the fact checker refused the script
+    three rewrites running - the slot was lost without a frame being rendered.
+
+    Two places dropped their choice: a news format ignored anime_hint entirely, and a show our 194-fact library
+    barely covers was silently swapped for a better-covered one. Both mattered for the same reason: the team is
+    meant to be able to pick an underdog show, and AniList knows every show there is."""
+
+    @staticmethod
+    def _planner():
+        from pipeline import planner
+
+        calls = {"live": [], "roundup": 0, "switched": 0}
+
+        def fake_hot_news_plan(format_name, hot_topic, opener=None):
+            calls["live"].append((format_name, hot_topic.get("anime"), hot_topic.get("topic")))
+            return planner.Plan(format_name, str(hot_topic.get("anime")), None,
+                                [{"id": "L1", "content": "live"}], "live context")
+
+        def fake_news_facts(format_name, opener=None):
+            calls["roundup"] += 1
+            return {"facts": [{"id": "N1"}], "shows": ["Something Else"], "headline_context": "", "media": [{}]}
+
+        return planner, calls, fake_hot_news_plan, fake_news_facts
+
+    def test_a_news_format_keeps_the_show_the_team_named(self):
+        planner, calls, hot, news = self._planner()
+        old_hot, old_news = planner.hot_news_plan, planner.news_facts
+        planner.hot_news_plan, planner.news_facts = hot, news
+        try:
+            plan = planner.plan_reel(None, "Why It's Trending", anime_hint="Fool Night",
+                                     topic="the underdog nobody is talking about")
+        finally:
+            planner.hot_news_plan, planner.news_facts = old_hot, old_news
+        self.assertEqual(calls["roundup"], 0, "their show must not be replaced by a general roundup")
+        self.assertEqual(calls["live"][0][1], "Fool Night")
+        self.assertEqual(plan.anime, "Fool Night")
+
+    def test_a_news_format_still_falls_back_when_nobody_named_a_show(self):
+        planner, calls, hot, news = self._planner()
+        old_hot, old_news = planner.hot_news_plan, planner.news_facts
+        planner.hot_news_plan, planner.news_facts = hot, news
+        try:
+            planner.plan_reel(None, "Why It's Trending")
+        finally:
+            planner.hot_news_plan, planner.news_facts = old_hot, old_news
+        self.assertEqual(calls["roundup"], 1, "with no show named, the general roundup is still right")
+
+    def test_a_show_anilist_does_not_know_still_falls_back(self):
+        planner, calls, _, news = self._planner()
+
+        def explodes(*a, **k):
+            raise RuntimeError("AniList has no show matching 'Not An Anime'")
+
+        old_hot, old_news = planner.hot_news_plan, planner.news_facts
+        planner.hot_news_plan, planner.news_facts = explodes, news
+        try:
+            planner.plan_reel(None, "Why It's Trending", anime_hint="Not An Anime")
+        finally:
+            planner.hot_news_plan, planner.news_facts = old_hot, old_news
+        self.assertEqual(calls["roundup"], 1, "a show nobody can research must not fail the slot")

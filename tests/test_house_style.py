@@ -87,3 +87,33 @@ class TheInkIsSampledNotLookedUpTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TheQualityGateMustSeeTheVisualVerdictTests(unittest.TestCase):
+    """9 Dec: the checker scored a Reel 5.0 with up_to_mark false and it posted anyway.
+
+    The score lived only inside Render_Report__c - a LongTextArea the gate cannot read -
+    so the Flow's hold rule never had anything to test.
+    """
+
+    def test_a_low_score_reaches_the_field(self):
+        from pipeline.run_reel import edit_score
+        self.assertEqual(edit_score({"visual_qa": {"edit_score": 5.0, "up_to_mark": False}}), 5.0)
+
+    def test_a_good_score_reaches_the_field(self):
+        from pipeline.run_reel import edit_score
+        self.assertEqual(edit_score({"visual_qa": {"edit_score": 8.5, "up_to_mark": True}}), 8.5)
+
+    def test_not_up_to_mark_without_a_number_still_fails(self):
+        from pipeline.run_reel import edit_score
+        self.assertEqual(edit_score({"visual_qa": {"up_to_mark": False}}), 0.0)
+
+    def test_a_checker_that_did_not_run_leaves_it_blank(self):
+        """Blank, not zero: a Reel nobody judged must not be held as though it failed."""
+        from pipeline.run_reel import edit_score
+        self.assertIsNone(edit_score({"visual_qa": {"status": "skipped"}}))
+        self.assertIsNone(edit_score({}))
+
+    def test_nonsense_is_blank_rather_than_an_error(self):
+        from pipeline.run_reel import edit_score
+        self.assertIsNone(edit_score({"visual_qa": {"edit_score": "n/a"}}))

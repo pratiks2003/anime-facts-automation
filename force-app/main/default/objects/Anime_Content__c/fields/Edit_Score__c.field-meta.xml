@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Edit_Score__c</fullName>
+    <description>Visual quality checker's score for the finished edit (0-10). Until 9 Dec this lived only inside Render_Report__c, where the quality gate could not read it: a Reel scored 5.0 with up_to_mark false was auto-approved and posted.</description>
+    <label>Edit Score</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>1</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

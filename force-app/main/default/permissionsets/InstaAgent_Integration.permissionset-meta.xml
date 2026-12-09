@@ -846,6 +846,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Anime_Content__c.Edit_Score__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Anime_Content__c.Quality_Score__c</field>
         <readable>true</readable>
     </fieldPermissions>

@@ -82,7 +82,7 @@
     <formulas>
         <name>HoldReason</name>
         <dataType>String</dataType>
-        <expression>IF(NOT(ISBLANK({!$Record.QA_Issues__c})), &quot;QA issues: &quot; &amp; LEFT({!$Record.QA_Issues__c}, 200), &quot;Quality score &quot; &amp; TEXT({!$Record.Quality_Score__c}) &amp; &quot; is below the bar of &quot; &amp; TEXT({!$Setup.InstaAgent_Settings__c.Quality_Threshold__c}))</expression>
+        <expression>IF(NOT(ISBLANK({!$Record.QA_Issues__c})), &quot;QA issues: &quot; &amp; LEFT({!$Record.QA_Issues__c}, 200), IF(AND(NOT(ISBLANK({!$Record.Edit_Score__c})), {!$Record.Edit_Score__c} &lt; {!$Setup.InstaAgent_Settings__c.Quality_Threshold__c}), &quot;The edit scored &quot; &amp; TEXT({!$Record.Edit_Score__c}) &amp; &quot; against a bar of &quot; &amp; TEXT({!$Setup.InstaAgent_Settings__c.Quality_Threshold__c}) &amp; &quot;: remake it or approve your best version.&quot;, &quot;Quality score &quot; &amp; TEXT({!$Record.Quality_Score__c}) &amp; &quot; is below the bar of &quot; &amp; TEXT({!$Setup.InstaAgent_Settings__c.Quality_Threshold__c})))</expression>
     </formulas>
     <formulas>
         <name>TrialCandidate</name>
@@ -97,7 +97,7 @@
     <formulas>
         <name>NeedsHold</name>
         <dataType>Boolean</dataType>
-        <expression>AND(ISPICKVAL({!$Record.Approval_Status__c}, &quot;Auto-Approved&quot;), NOT(ISBLANK({!$Record.QA_Issues__c})))</expression>
+        <expression>AND(ISPICKVAL({!$Record.Approval_Status__c}, &quot;Auto-Approved&quot;), OR(NOT(ISBLANK({!$Record.QA_Issues__c})), AND(NOT(ISBLANK({!$Record.Quality_Score__c})), {!$Record.Quality_Score__c} &lt; {!$Setup.InstaAgent_Settings__c.Quality_Threshold__c}), AND(NOT(ISBLANK({!$Record.Edit_Score__c})), {!$Record.Edit_Score__c} &lt; {!$Setup.InstaAgent_Settings__c.Quality_Threshold__c})))</expression>
     </formulas>
     <interviewLabel>Reel Quality Gate {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Reel Quality Gate</label>

@@ -724,6 +724,23 @@ def report_feature_requests(sf, cid: str, requests: List[str]) -> None:
         log(f"could not log feature requests ({type(exc).__name__})")
 
 
+def edit_score(manifest: dict) -> Optional[float]:
+    """The visual checker's score for the finished edit, for the quality gate to read.
+
+    None when the checker did not run (it must not then look like a zero and hold a Reel
+    nobody judged). A checker that ran and said "not up to mark" without a number is
+    treated as a fail, because that verdict is the whole point of asking it.
+    """
+    visual = (manifest.get("visual_qa") or {}) if isinstance(manifest.get("visual_qa"), dict) else {}
+    score = visual.get("edit_score")
+    if score is None:
+        return 0.0 if visual.get("up_to_mark") is False else None
+    try:
+        return float(score)
+    except (TypeError, ValueError):
+        return None
+
+
 def render_report(manifest: dict, quality: dict, qa_issues: List[str]) -> dict:
     """What happened in this render, for the Showrunner agents (stored on the Reel)."""
     visual = dict(manifest.get("visual_qa") or {})
@@ -1155,6 +1172,10 @@ def generate(args, sf) -> int:
         "Cover_URL__c": urls.get(f"{cid}.jpg"), "Video_URL__c": urls.get(f"{cid}.mp4"),
         "Duration_Seconds__c": manifest["validation"]["summary"].get("duration"), "Status__c": "Rendered",
         "Error_Message__c": None, "Script_Source__c": source, "Music_Choice__c": music_choice, "QA_Issues__c": "\n".join(qa_issues)[:2000] or None,
+        # The visual checker's verdict as a FIELD, not only inside the report. Until 9 Dec it
+        # lived in Render_Report__c alone - a LongTextArea the quality gate cannot read - so a
+        # Reel the checker scored 5.0 and marked up_to_mark false was auto-approved and posted.
+        "Edit_Score__c": edit_score(manifest),
         "Render_Report__c": json.dumps(dict(render_report(manifest, quality, qa_issues),
                                             trending_audio=dict(trending, video_url=urls.get(f"{cid}-voice.mp4")) if trending else None),
                                        ensure_ascii=False)[:131000],

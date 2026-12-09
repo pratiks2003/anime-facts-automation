@@ -39,9 +39,12 @@ class PronunciationFilterTest(unittest.TestCase):
         self.assertIn("Koo-chee-kee", spoken)  # the real name is still respelled
 
     def test_official_dub_name_qa_accepts_verified_names(self):
-        script = {"scenes": [{"narration": "Rukia Kuchiki is the answer. Koo-chee-kee is wrong here."}]}
+        script = {"scenes": [{"narration": "Rukia Kuchiki is the answer."}]}
         respell = {"Rukia": "Roo-kee-ah", "Kuchiki": "Koo-chee-kee"}
         self.assertEqual(pronunciation_qa(script, respell), [])
+        # a respelling typed into the narration is shown in captions and misread by the voice (Yami, 9 Dec)
+        script = {"scenes": [{"narration": "Rukia Koo-chee-kee is the answer."}]}
+        self.assertTrue(pronunciation_qa(script, respell))
 
     def test_official_dub_name_qa_holds_missing_and_invalid_names(self):
         script = {"scenes": [{"narration": "Sosuke and Aizen revealed the answer."}]}

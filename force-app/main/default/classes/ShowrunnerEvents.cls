@@ -73,14 +73,23 @@ public with sharing class ShowrunnerEvents {
             // evidence is a help, never a blocker: a Planner with no numbers still plans
         }
         try {
-            List<String> just = new List<String>();
+            // 30 days, grouped by anime: on 9 Dec "the 12 last posts" (2-3 days) let Yami's origin through a third time
+            // in two weeks (24 Nov, 1 Dec, 9 Dec, same three facts).
+            Map<String, List<String>> byShow = new Map<String, List<String>>();
             for (Anime_Content__c c : [SELECT Anime__r.Name, Topic__c FROM Anime_Content__c
-                                       WHERE Status__c = 'Published' AND Slot__c != null
-                                       ORDER BY CreatedDate DESC LIMIT 12]) {
-                just.add((c.Anime__r == null ? '?' : c.Anime__r.Name) + ' - ' + String.valueOf(c.Topic__c).abbreviate(100));
+                                       WHERE Status__c = 'Published' AND Slot__c != null AND Topic__c != null
+                                       AND CreatedDate = LAST_N_DAYS:30
+                                       ORDER BY CreatedDate DESC LIMIT 80]) {
+                String show = c.Anime__r == null ? '?' : c.Anime__r.Name;
+                if (!byShow.containsKey(show)) byShow.put(show, new List<String>());
+                byShow.get(show).add(String.valueOf(c.Topic__c).abbreviate(70));
             }
-            if (!just.isEmpty()) {
-                parts.add('JUST POSTED (do not repeat these): ' + String.join(just, '; '));
+            List<String> covered = new List<String>();
+            for (String show : byShow.keySet()) covered.add(show + ': ' + String.join(byShow.get(show), ' | '));
+            if (!covered.isEmpty()) {
+                parts.add('ALREADY COVERED in the last 30 days, newest first (a repeat is the same story or the same facts '
+                    + 'under a new title; fans notice, and the pipeline stops a script built on the same facts as one of '
+                    + 'these): ' + String.join(covered, '; '));
             }
         } catch (Exception e) {
         }

@@ -7,4 +7,13 @@
   correct a fan about newer canon you cannot confirm - be curious ("wait, which chapter?").
 - Voice: Kokoro / Aura synthetic voices at about 1.1x speed, dub-style pronunciations in assets/pronunciations.json; voice
   gender is a test arm (style voice_gender) - the scoreboard by_style compares.
+- Names: every script, plan, note, headline and caption uses the real spelling (Yami). How a name is said lives only in
+  assets/pronunciations.json, lower case with hyphenated syllables (Yah-mee), applied to the voice only. Never put a
+  respelling or stress capitals in the narration: captions copy the narration, and the voice reads capitals as letters
+  (9 Dec 2026: "Y-A-H mee" on the Black Clover Reel after a remake note said "check pronunciation"). Code now restores real
+  names in scripts and flags a respelling left in the narration. A name said wrong: request_improvement with the name, the
+  dub pronunciation in lower-case syllables and the Reel id.
+- No repeats: a Reel on the same story or the same facts as one posted in the last 30 days is a repeat, whatever the title.
+  The planner evidence lists ALREADY COVERED by anime; the pipeline refuses a script that shares two or more facts with a
+  recent post, before anything is drawn.
 - Captions: line 1 must work before "more" and add something new (not a copy of the hook); end with one easy question.

@@ -92,8 +92,11 @@ def split_doubled(text: str) -> str:
 
 def apply_pronunciations(text: str, respell: dict) -> str:
     """Replace hard names with phonetic spellings (affects audio only, never captions)."""
+    from video.pronounce import spoken_form
+
     for word, spoken in respell.items():
-        text = re.sub(rf"\b{re.escape(word)}\b", spoken, text, flags=re.IGNORECASE)
+        said = spoken_form(spoken)
+        text = re.sub(rf"\b{re.escape(word)}\b", lambda _m, said=said: said, text, flags=re.IGNORECASE)
     return split_doubled(text)  # after the dictionary, so an explicit respelling still wins
 
 

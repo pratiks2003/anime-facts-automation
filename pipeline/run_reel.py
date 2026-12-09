@@ -167,6 +167,45 @@ class TrialNotAvailable(RuntimeError):
     pass
 
 
+REPEAT_DAYS = 30
+
+
+class RepeatTopic(RuntimeError):
+    """The script stands on the same facts as a Reel we posted recently: a repeat under a new title. Raised before
+    any picture is drawn (9 Dec: Yami's origin went out a third time in two weeks on BC-012/016/018)."""
+
+
+def covered_before(sf, cid: str, knowledge_ids, days: int = REPEAT_DAYS) -> Optional[dict]:
+    """The recent posted Reel this script would repeat (two or more of the same facts), or None."""
+    ids = {str(k).strip() for k in knowledge_ids or [] if str(k).strip()}
+    if len(ids) < 2 or isinstance(sf, NullSalesforce):
+        return None
+    try:
+        rows = sf.query("SELECT External_Id__c, Topic__c, Knowledge_Ids__c, CreatedDate FROM Anime_Content__c "
+                        f"WHERE Status__c = 'Published' AND CreatedDate = LAST_N_DAYS:{int(days)} "
+                        f"AND External_Id__c != {soql_str(cid)} AND Knowledge_Ids__c != null "
+                        "ORDER BY CreatedDate DESC LIMIT 200") or []
+    except Exception as exc:
+        log(f"warning: repeat check unavailable ({exc})")
+        return None
+    for r in rows:
+        theirs = {k.strip() for k in (r.get("Knowledge_Ids__c") or "").split(",") if k.strip()}
+        shared = ids & theirs
+        if len(shared) >= 2:
+            return {"id": r.get("External_Id__c"), "topic": r.get("Topic__c"), "date": str(r.get("CreatedDate") or "")[:10],
+                    "shared": sorted(shared)}
+    return None
+
+
+def script_fact_ids(script: dict) -> List[str]:
+    out: List[str] = []
+    for sc in script.get("scenes") or []:
+        for k in sc.get("knowledge_ids") or []:
+            if k not in out:
+                out.append(k)
+    return out
+
+
 class FactCheckRefused(RuntimeError):
     """The fact checker will not clear this script, so there is nothing worth rendering.
 
@@ -1249,9 +1288,21 @@ def generate(args, sf) -> int:
     if editor_requests:
         report_feature_requests(sf, cid, editor_requests)
     trending_sound = False  # the owner wants zero manual steps: always render with library music
+    repeat = covered_before(sf, cid, script_fact_ids(script))  # before any picture is drawn or second is rendered
+    if repeat:
+        raise RepeatTopic(f"this script repeats {repeat['id']} \"{repeat['topic']}\" (posted {repeat['date']}, same facts "
+                          f"{', '.join(repeat['shared'])}), so it was not rendered. Choose another story.")
     dropped = drop_repeated_sentences(script)
     for line in dropped:
         log(f"dropped a repeated line before rendering: {line!r}")
+    try:  # real names in everything seen or read aloud; how to SAY them lives in the pronunciation table
+        from video.pronounce import adopt, restore_names
+
+        adopt(script)
+        for change in restore_names(script):
+            log(f"put the real name back in the script: {change}")
+    except Exception as exc:
+        log(f"name check skipped ({type(exc).__name__})")
     OUTPUT.mkdir(exist_ok=True)
     script_path = OUTPUT / f"{cid}.script.json"
     script_path.write_text(json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")

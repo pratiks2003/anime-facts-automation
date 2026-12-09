@@ -42,3 +42,29 @@ class PostingSwitchesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RepeatTopicTest(unittest.TestCase):
+    class Sf:
+        def __init__(self, rows):
+            self.rows = rows
+
+        def query(self, soql):
+            self.soql = soql
+            return self.rows
+
+    def test_same_facts_as_a_recent_reel_is_a_repeat(self):
+        sf = self.Sf([{"External_Id__c": "R-20261201-MD", "Topic__c": "Black Bulls: Rejects to Heroes",
+                       "Knowledge_Ids__c": "BC-018,BC-016,BC-012", "CreatedDate": "2026-12-01T07:40:10.000+0000"}])
+        hit = run_reel.covered_before(sf, "Q-1", ["BC-012", "BC-016", "BC-099"])
+        self.assertEqual(hit["id"], "R-20261201-MD")
+        self.assertEqual(hit["shared"], ["BC-012", "BC-016"])
+        self.assertIn("LAST_N_DAYS:30", sf.soql)
+
+    def test_one_shared_fact_is_not_a_repeat(self):
+        sf = self.Sf([{"External_Id__c": "R-1", "Topic__c": "x", "Knowledge_Ids__c": "BC-012,BC-020"}])
+        self.assertIsNone(run_reel.covered_before(sf, "Q-1", ["BC-012", "BC-030"]))
+
+    def test_script_fact_ids_in_order(self):
+        script = {"scenes": [{"knowledge_ids": ["A", "B"]}, {"knowledge_ids": ["B", "C"]}, {}]}
+        self.assertEqual(run_reel.script_fact_ids(script), ["A", "B", "C"])

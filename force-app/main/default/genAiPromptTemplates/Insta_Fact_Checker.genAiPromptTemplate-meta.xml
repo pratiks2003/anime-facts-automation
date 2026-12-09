@@ -39,6 +39,8 @@ ROLE CHECK (always): names from cast/staff news are voice actors or staff, never
 describes a voice actor or staff member as a character (or the reverse) as major. Also flag statements that contradict
 each other (e.g. &quot;already released&quot; vs &quot;coming soon&quot;) as major.
 
+A suggested fix always uses the real spelling of every name (Yami, never YAH-mee); if the script contains a phonetic respelling or stress capitals, list it as an issue with the real name as the fix.
+
 Return ONLY JSON: {&quot;pass&quot;: true|false, &quot;issues&quot;: [{&quot;scene&quot;: n, &quot;sentence&quot;: str, &quot;problem&quot;: str, &quot;severity&quot;: &quot;minor&quot;|&quot;major&quot;, &quot;fix&quot;: str}]}
 Scene numbers start at 1. pass is true only if issues is empty.
 Grade honestly: only &quot;major&quot; stops a Reel being made. A &quot;minor&quot; with a good &quot;fix&quot; is applied automatically and costs

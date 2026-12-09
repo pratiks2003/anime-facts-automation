@@ -34,7 +34,7 @@ That's It's Don't Can't Won't Here's Let's""".split())
 
 PROMPT = """You are the voice director of an English anime dub. For each name below (from a Reel about {anime}), write how
 an English dub voice actor pronounces it, as a simple phonetic respelling an English text-to-speech voice will read
-correctly: syllables separated by hyphens, English letters only (e.g. Luffy -> Loo-fee, Asta -> Ah-stah,
+correctly: syllables separated by hyphens, English letters only, lower case (no stress capitals: the voice spells them out) (e.g. Luffy -> Loo-fee, Asta -> Ah-stah,
 Sukuna -> Soo-koo-nah). Skip ordinary English words and names a TTS already reads correctly.
 Names: {names}
 Return ONLY JSON: {{"respell": {{"Name": "Re-spell-ing"}}}}"""
@@ -69,6 +69,99 @@ def is_ordinary_english(word: str) -> bool:
     # plurals and possessives of ordinary words ("Pirates", "Dragon's")
     base = w.rstrip("'s") if w.endswith("'s") else (w[:-1] if w.endswith("s") else w)
     return len(base) > 2 and base in words and base not in NAMES_ANYWAY
+
+
+RESPELL_SHAPE = re.compile(r"[A-Za-z][A-Za-z\- ]{1,40}")
+TEXT_FIELDS = ("narration", "headline", "caption", "hook", "text")
+
+
+def spoken_form(spoken: str) -> str:
+    """"YAH-mee" -> "Yah-mee", "san-der-SOH-nee-uh" -> "San-der-soh-nee-uh".
+
+    Stress capitals look helpful to a person but a text-to-speech voice reads a capitalised syllable as an acronym and
+    spells it out: the Black Clover Reel on 9 Dec said "Y-A-H mee" for Yami. Only the first letter stays capitalised.
+    """
+    words = [w.lower() for w in str(spoken).strip().split()]
+    return " ".join(w[:1].upper() + w[1:] for w in words if w)
+
+
+def _spoken_pattern(spoken: str) -> re.Pattern:
+    parts = [re.escape(p) for p in re.split(r"[- ]+", spoken.strip()) if p]
+    return re.compile(r"(?<![A-Za-z])" + r"[- ]?".join(parts) + r"(?![A-Za-z])", re.IGNORECASE)
+
+
+def script_respellings(script: dict) -> Dict[str, str]:
+    """The writer's own "pronunciation" map (name -> how to say it), cleaned. Bad entries are dropped."""
+    out = {}
+    raw = script.get("pronunciation")
+    if not isinstance(raw, dict):
+        return out
+    for name, spoken in raw.items():
+        name, spoken = str(name).strip(), spoken_form(spoken)
+        if name and RESPELL_SHAPE.fullmatch(spoken) and spoken.lower() != name.lower() and not is_ordinary_english(name):
+            out[name] = spoken
+    return out
+
+
+def restore_names(script: dict, respell: Dict[str, str] = None) -> List[str]:
+    """Puts real names back wherever a respelling was written into the text people see or the voice reads.
+
+    How a name is SAID belongs in the pronunciation table (audio only); the narration, headlines and captions always
+    carry the real spelling. A writer told to "check pronunciation" typed "YAH-mee" into the narration on 9 Dec:
+    the caption showed YAH-MEE and the voice spelled out Y-A-H. Returns what was changed.
+    """
+    if respell is None:
+        try:
+            respell = json.loads(FILE.read_text(encoding="utf-8")).get("respell") or {}
+        except Exception:
+            respell = {}
+    pairs = dict(respell)
+    pairs.update(script_respellings(script))
+    # also the raw (uncleaned) map, so "YAH-mee" is caught exactly as it was written
+    if isinstance(script.get("pronunciation"), dict):
+        for name, spoken in script["pronunciation"].items():
+            pairs.setdefault(str(name).strip(), str(spoken))
+    changed = []
+
+    def fix(text: str) -> str:
+        for name, spoken in pairs.items():
+            spoken = str(spoken).strip()
+            if not name or not spoken or spoken.lower() == name.lower() or not re.search(r"[- ]", spoken):
+                continue  # a one-word "respelling" could be a real word: leave it
+            new = _spoken_pattern(spoken).sub(name, text)
+            if new != text:
+                changed.append(f"{spoken} -> {name}")
+                text = new
+        return text
+
+    for scene in script.get("scenes") or []:
+        for key in TEXT_FIELDS:
+            if isinstance(scene.get(key), str):
+                scene[key] = fix(scene[key])
+    for key in ("title", "hook", "cover_text"):
+        if isinstance(script.get(key), str):
+            script[key] = fix(script[key])
+    return changed
+
+
+def adopt(script: dict) -> Dict[str, str]:
+    """Keeps the writer's pronunciation map for names the table does not know yet (the table wins otherwise)."""
+    try:
+        new = script_respellings(script)
+        if not new:
+            return {}
+        data = json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else {"respell": {}}
+        known = data.setdefault("respell", {})
+        lower = {k.lower() for k in known}
+        added = {k: v for k, v in new.items() if k.lower() not in lower}
+        if added:
+            known.update(added)
+            FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            log(f"kept the writer's pronunciations: {added}")
+        return added
+    except Exception as exc:
+        log(f"writer pronunciations skipped ({type(exc).__name__})")
+        return {}
 
 
 def candidate_names(script: dict, known: Dict[str, str]) -> List[str]:
@@ -127,6 +220,10 @@ def pronunciation_qa(script: dict, respell: Dict[str, str] = None) -> List[str]:
             invalid.append(name)
 
     issues = []
+    for name, spoken in respell.items():
+        spoken = str(spoken).strip()
+        if re.search(r"[- ]", spoken) and spoken.lower() != name.lower() and _spoken_pattern(spoken).search(text):
+            issues.append(f"narration says the respelling {spoken!r} instead of the name {name!r}: write the real name")
     if missing:
         issues.append("pronunciation QA missing official-dub respelling: " + ", ".join(missing))
     if invalid:
@@ -150,7 +247,7 @@ def learn(script: dict, gemini) -> Dict[str, str]:
         result = gemini.json([{"text": PROMPT.format(anime=script.get("anime", ""), names=", ".join(names))}]) or {}
         added = {}
         for name, spoken in (result.get("respell") or {}).items():
-            spoken = str(spoken).strip()
+            spoken = spoken_form(spoken)
             if (name in names and not is_ordinary_english(name)
                     and re.fullmatch(r"[A-Za-z][A-Za-z\- ]{1,40}", spoken) and spoken.lower() != name.lower()):
                 known[name] = spoken

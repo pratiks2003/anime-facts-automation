@@ -813,3 +813,15 @@ queue had never held a single Reel (four tries, four losses that day). It is rep
 - Midday 13:30 IST is 03:00 US East - Strategist may move it once slot evidence exists.
 - Audience-hours (`online_followers`) is not in Meta's current metric list → may never return data (needs 100+ followers anyway).
 - Clip sources for shows without official accounts (Black Clover, Fool Night) stay limited by design (legal sources only).
+
+### 10 Dec: names said right, no repeats (agent v52)
+- **Names:** the Black Clover Reel (9 Dec) showed "YAH-MEE" and the voice said "Y-A-H mee": a remake note asked to "check
+  pronunciation", the writer typed the respelling into the narration, captions copy narration, and Kokoro spells capitals.
+  Now `video/pronounce.py`: `restore_names` puts real names back in narration/headlines/title before rendering;
+  `adopt` keeps the writer's optional `pronunciation` map for new names; `spoken_form` lower-cases every respelling (the
+  table was normalised too, e.g. Sandersonia); `pronunciation_qa` flags a respelling left in narration. Writer + fact-checker
+  templates and agent instructions (5) say: real spelling everywhere, pronunciation only in the table, report a wrong name
+  with request_improvement.
+- **No repeats:** Yami's origin went out 24 Nov, 1 Dec, 9 Dec on BC-012/016/018. The Planner now gets ALREADY COVERED (30
+  days, by anime) instead of the last 12 posts; `run_reel.covered_before` raises `RepeatTopic` before rendering when the
+  script shares 2+ facts with a Reel published in the last 30 days (agent instructions (6)).

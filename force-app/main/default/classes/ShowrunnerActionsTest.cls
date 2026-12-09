@@ -74,7 +74,7 @@ private class ShowrunnerActionsTest {
         Test.startTest();
         String ev = ShowrunnerEvents.planningEvidence();
         Test.stopTest();
-        Assert.isTrue(ev.contains('JUST POSTED'), 'the Planner must be told what not to repeat: ' + ev);
+        Assert.isTrue(ev.contains('ALREADY COVERED') && ev.contains('Zoro and the Kuina promise'), 'the Planner must be told what not to repeat: ' + ev);
         Assert.isTrue(ev.contains('Zoro'), ev);
     }
 

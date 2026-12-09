@@ -259,4 +259,48 @@ private class ReelQueueTest {
         Assert.isTrue(s.contains('held by the quality gate'), s);
         Assert.isTrue(s.contains('1 in the bank, 0 ready'), s);
     }
+
+    @IsTest
+    static void aBankedReelCanBeReplannedWithoutCrashing() {
+        // Its Scheduled_For__c is null by design, and formatting that null threw before the Planner was ever
+        // asked: the restarted Reel came back "Agent unavailable: Attempt to de-reference a null object".
+        InstaAgentTestUtil.settings(true, false);
+        Anime_Content__c bank = banked(null);
+        bank.Status__c = 'Queued';
+        update bank;
+
+        Anime_Content__c row = [SELECT External_Id__c, Slot__c, Scheduled_For__c, Format__c FROM Anime_Content__c WHERE Id = :bank.Id];
+        String prompt = ShowrunnerEvents.planPrompt(row, '');
+
+        Assert.isTrue(prompt.contains('QUEUE: no slot and no deadline'), prompt);
+        Assert.isTrue(prompt.contains('submit_plan'), prompt);
+    }
+
+    @IsTest
+    static void anUnplannedBankedReelIsDroppedRatherThanRenderedAnyway() {
+        InstaAgentTestUtil.settings(true, false);
+        Anime_Content__c bank = banked(null);
+        bank.Status__c = 'Queued';
+        bank.Showrunner_Directive__c = null;
+        update bank;
+
+        Test.startTest();
+        System.enqueueJob(new ShowrunnerEvents.Plan(new List<Id>{ bank.Id }));
+        Test.stopTest();
+
+        Anime_Content__c after = [SELECT Approval_Status__c, Hold_Reason__c FROM Anime_Content__c WHERE Id = :bank.Id];
+        Assert.areEqual('Rejected', after.Approval_Status__c,
+            'a banked Reel has no slot to save, so rendering it unplanned only spends Neurons');
+        Assert.isTrue(after.Hold_Reason__c.contains('no plan was submitted'), after.Hold_Reason__c);
+    }
+
+    @IsTest
+    static void aSlotReelIsStillToldItsPostingTime() {
+        InstaAgentTestUtil.settings(true, false);
+        Anime_Content__c slot = new Anime_Content__c(Name = 'slot', External_Id__c = 'R-20261125-AM', Format__c = 'Fact',
+            Slot__c = 'Morning', Scheduled_For__c = InstaAgentTestUtil.morningSlotGmt(), Status__c = 'Queued', Approval_Status__c = 'Pending');
+        insert slot;
+        String prompt = ShowrunnerEvents.planPrompt([SELECT External_Id__c, Slot__c, Scheduled_For__c, Format__c FROM Anime_Content__c WHERE Id = :slot.Id], '');
+        Assert.isTrue(prompt.contains('is the Morning slot, posting at 09:00 IST'), prompt);
+    }
 }

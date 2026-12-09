@@ -101,6 +101,30 @@ public with sharing class ShowrunnerEvents {
         return parts.isEmpty() ? '' : '\n\n' + String.join(parts, '\n');
     }
 
+    /**
+     * What the Planner is asked when a Reel needs a plan.
+     *
+     * A banked Reel has no slot and no Scheduled_For__c, and formatting that null time threw before the agent
+     * was ever asked: the first restarted queue Reel came back "Agent unavailable: Attempt to de-reference a
+     * null object" and rendered the default plan with no topic at all.
+     */
+    @TestVisible
+    static String planPrompt(Anime_Content__c c, String evidence) {
+        String what = c.Slot__c == ReelSlotPlanner.CAROUSEL
+            ? ' (an IMAGE CAROUSEL post, not a video: 6-8 swipeable fact slides)' : '';
+        String intro = c.Slot__c == ReelQueue.SLOT
+            ? ' is for the QUEUE: no slot and no deadline. It posts when a due slot draws it, so take the time to '
+              + 'make it properly - research it, pick pictures that fit, and only submit a plan our verified facts support.'
+            : ' is the ' + c.Slot__c + ' slot' + what
+              + (c.Scheduled_For__c == null ? '.' : ', posting at '
+                 + c.Scheduled_For__c.format('HH:mm', InstaAgentConfig.TIMEZONE_ID) + ' IST.');
+        return 'EVENT plan_due: Reel ' + c.External_Id__c + intro
+            + ' It goes to Instagram, Facebook and YouTube Shorts. Decide what this ' + (what == '' ? 'Reel' : 'carousel')
+            + ' should be for the mission (people who love it, watch it to the end, share it, follow, and come back), '
+            + 'including its YouTube title and description and your prediction, then submit_plan in this turn.'
+            + evidence;
+    }
+
     public class Plan implements Queueable, Database.AllowsCallouts {
         private final List<Id> ids;
 
@@ -115,14 +139,7 @@ public with sharing class ShowrunnerEvents {
             for (Anime_Content__c c : [SELECT Id, External_Id__c, Slot__c, Scheduled_For__c, Format__c FROM Anime_Content__c WHERE Id IN :ids]) {
                 String answer;
                 try {
-                    String what = c.Slot__c == ReelSlotPlanner.CAROUSEL
-                        ? ' (an IMAGE CAROUSEL post, not a video: 6-8 swipeable fact slides)' : '';
-                    answer = disabled ? 'disabled' : ask('EVENT plan_due: Reel ' + c.External_Id__c + ' is the ' + c.Slot__c + ' slot' + what
-                        + ', posting at ' + c.Scheduled_For__c.format('HH:mm', InstaAgentConfig.TIMEZONE_ID)
-                        + ' IST. It goes to Instagram, Facebook and YouTube Shorts. Decide what this ' + (what == '' ? 'Reel' : 'carousel')
-                        + ' should be for the mission (people who love it, watch it to the end, share it, follow, and come back), '
-                        + 'including its YouTube title and description and your prediction, then submit_plan in this turn.'
-                        + evidence);
+                    answer = disabled ? 'disabled' : ask(planPrompt(c, evidence));
                 } catch (Exception e) {
                     answer = 'Agent unavailable: ' + e.getMessage();
                 }
@@ -132,12 +149,32 @@ public with sharing class ShowrunnerEvents {
                     fallback.add(c.Id);
                 }
             }
-            if (!fallback.isEmpty() && !Test.isRunningTest()) {  // never miss a slot because the agent was busy
-                System.enqueueJob(new ReelDispatchQueueable(fallback, ReelDispatchQueueable.GENERATE));
+            // "Never miss a slot because the agent was busy" is why an unplanned Reel renders anyway. A banked
+            // Reel has no slot to miss, so the same fallback just spends Neurons on a Reel nobody chose - which
+            // is exactly what it did: topic null, the default plan, a second render of a Reel already held.
+            List<Anime_Content__c> unplanned = new List<Anime_Content__c>();
+            List<Id> slotsToRender = new List<Id>();
+            for (Anime_Content__c c : [SELECT Id, External_Id__c, Slot__c FROM Anime_Content__c WHERE Id IN :fallback]) {
+                if (c.Slot__c == ReelQueue.SLOT) {
+                    unplanned.add(new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
+                        Hold_Reason__c = 'Dropped from the queue: no plan was submitted, and a banked Reel has no slot to save.'));
+                } else {
+                    slotsToRender.add(c.Id);
+                }
+            }
+            if (!unplanned.isEmpty()) {
+                update unplanned;
+            }
+            if (!slotsToRender.isEmpty() && !Test.isRunningTest()) {
+                System.enqueueJob(new ReelDispatchQueueable(slotsToRender, ReelDispatchQueueable.GENERATE));
             }
             for (String reelId : answers.keySet()) {
-                ShowrunnerSupport.log('Planner', 'Handled event', reelId, 'EVENT plan_due ' + reelId + '\n\nShowrunner: ' + answers.get(reelId)
-                    + (fallback.isEmpty() ? '' : '\n(No plan submitted for some slots: rendered with the default plan.)'), false, 'info');
+                String note = slotsToRender.isEmpty() ? '' : '\n(No plan submitted for some slots: rendered with the default plan.)';
+                if (!unplanned.isEmpty()) {
+                    note += '\n(No plan submitted for a banked Reel: dropped from the queue rather than rendered unplanned.)';
+                }
+                ShowrunnerSupport.log('Planner', 'Handled event', reelId, 'EVENT plan_due ' + reelId + '\n\nShowrunner: '
+                    + answers.get(reelId) + note, false, 'info');
             }
             AiBudget.flush();
         }

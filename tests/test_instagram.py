@@ -248,3 +248,25 @@ class CommentTests(unittest.TestCase):
         self.assertEqual(graph.calls[0][2]["message"], "Zoro Reel loading 👀")
         with self.assertRaises(ValueError):
             client(FakeGraph([])).reply_to_comment("c1", "   ")
+
+
+class MissingTokenTests(unittest.TestCase):
+    """A missing token must be skippable, or one expired token takes every render down with it."""
+
+    def test_it_is_an_ordinary_exception(self):
+        from integrations.instagram import NoInstagramToken
+
+        self.assertTrue(issubclass(NoInstagramToken, Exception))
+        self.assertFalse(issubclass(NoInstagramToken, SystemExit),
+                         "SystemExit is a BaseException: every 'except Exception' guard lets it through")
+
+    def test_the_clip_search_carries_on_without_instagram(self):
+        import os
+        from unittest import mock
+
+        from video.clips import instagram_sources
+
+        with mock.patch.dict(os.environ, {"IG_ACCESS_TOKEN": ""}, clear=False):
+            with mock.patch("integrations.instagram.load_env_file"):
+                self.assertEqual(instagram_sources(["One Piece"], ["onepiece_staff"]), [],
+                                 "no token means no clips, never a dead render")

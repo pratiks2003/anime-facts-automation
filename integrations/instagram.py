@@ -506,11 +506,22 @@ def load_env_file(path: Path) -> None:
             os.environ.setdefault(key.strip(), value)
 
 
+class NoInstagramToken(RuntimeError):
+    """No IG_ACCESS_TOKEN. A plain error, not SystemExit.
+
+    It used to be `raise SystemExit`, which reads fine at a command line and is a trap everywhere else:
+    SystemExit inherits from BaseException, not Exception, so every `except Exception` written to make
+    Instagram optional let it straight through and killed the process. video/clips.py has exactly that
+    guard around the clip search, so a render that only wanted to look for official clips died instead
+    of carrying on without them - which is what a render would do the first time the token expired.
+    """
+
+
 def client_from_env() -> InstagramClient:
     load_env_file(Path(__file__).resolve().parent.parent / ".env")
     token = os.environ.get("IG_ACCESS_TOKEN", "")
     if not token:
-        raise SystemExit("IG_ACCESS_TOKEN is not set (add it to .env locally or GitHub Secrets in CI)")
+        raise NoInstagramToken("IG_ACCESS_TOKEN is not set (add it to .env locally or GitHub Secrets in CI)")
     return InstagramClient(
         token,
         user_id=os.environ.get("IG_USER_ID") or None,
@@ -536,7 +547,11 @@ def main(argv=None) -> int:
     r.add_argument("--out", default=".ig_token.new")
     args = parser.parse_args(argv)
 
-    client = client_from_env()
+    try:  # at a command line a missing token is still a clean one-line exit, not a traceback
+        client = client_from_env()
+    except NoInstagramToken as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     try:
         if args.command == "check":
             account = client.account()

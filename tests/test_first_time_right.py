@@ -173,6 +173,80 @@ class NeverRenderAFlaggedScriptTests(unittest.TestCase):
             self.assertIsNone(run_reel.script_gate(sf, "R", "Fact", self.plan, self.script,
                                                    {"quality": {"overall": 7.2}, "fact_check": {"pass": True}}))
 
+    def test_revision_feedback_keeps_the_exact_sentence_and_its_cited_source(self):
+        from pipeline import run_reel
+
+        script = {"scenes": [
+            {"role": "fact", "narration": "She kept her hand in the drawer.", "knowledge_ids": ["BL-1"]},
+            {"role": "fact", "narration": "Noelle controls her sleep schedule.", "knowledge_ids": ["BL-2"]},
+        ]}
+        facts = [
+            {"id": "BL-1", "title": "A sourced claim", "content": "She kept the key in the drawer.",
+             "source_url": "https://example.test/one"},
+            {"id": "BL-2", "title": "Another claim", "content": "She controls her sleep schedule.",
+             "source_url": "https://example.test/two"},
+        ]
+        result = {"fact_check": {"issues": [
+            {"scene": 2, "sentence": "Noelle controls her sleep schedule.", "problem": "unsupported wording",
+             "severity": "major", "fix": "Noelle sets her sleep schedule."},
+        ]}}
+
+        sf = mock.Mock()
+        sf.apex_post.return_value = {"script": script, "quality": {"overall": 8.0},
+                                     "fact_check": {"pass": False, "issues": result["fact_check"]["issues"]}}
+        plan = SimpleNamespace(anime="Black Clover", facts=facts)
+        with mock.patch("pipeline.writer.normalise", side_effect=lambda s, *a: s), \
+                mock.patch("pipeline.writer.check_script", return_value=[]):
+            run_reel._revise_once(sf, "Q-1", "Fact", plan, script, result)
+
+        payload = sf.apex_post.call_args.args[1]
+        finding = payload["issues"][0]["findings"][0]
+        self.assertEqual(finding["sentence"], "Noelle controls her sleep schedule.")
+        self.assertEqual(finding["cited_facts"], [{
+            "id": "BL-2", "title": "Another claim", "content": "She controls her sleep schedule.",
+            "source_url": "https://example.test/two",
+        }])
+        self.assertEqual(payload["facts"][1]["source_url"], "https://example.test/two")
+
+    def test_a_major_finding_cannot_be_overridden_by_a_pass_flag_on_a_rewrite(self):
+        from pipeline import run_reel
+
+        sf = mock.Mock()
+        sf.apex_post.return_value = {
+            "script": dict(self.script), "quality": {"overall": 8.2},
+            "fact_check": {"pass": True, "issues": [{"severity": "major", "problem": "unsupported title"}]},
+        }
+        weak = {"quality": {"overall": 7.2}, "fact_check": {"pass": True}}
+        with mock.patch("pipeline.writer.normalise", side_effect=lambda s, *a: s), \
+                mock.patch("pipeline.writer.check_script", return_value=[]):
+            out = run_reel._revise_once(sf, "R", "Fact", self.plan, self.script, weak)
+
+        self.assertIsNone(out, "a contradictory pass flag must not make an explicitly major issue safe")
+
+    def test_fact_refusal_replaces_stale_script_and_report(self):
+        from pipeline.run_reel import record_fact_refusal
+
+        sf = mock.Mock()
+        plan = SimpleNamespace(anime="Black Clover", facts=[
+            {"id": "BC-1", "title": "Sleep schedule", "content": "Noelle controls her sleep schedule.",
+             "source_url": "https://example.test/noelle"},
+        ])
+        script = {"title": "Noelle's schedule", "scenes": [
+            {"role": "fact", "narration": "Noelle controls her sleep schedule.", "knowledge_ids": ["BC-1"]},
+        ]}
+        quality = {"quality": {"overall": 8.1}, "fact_check": {"pass": False, "issues": [
+            {"scene": 1, "sentence": "Noelle controls her sleep schedule.", "problem": "unsupported claim",
+             "severity": "major", "fix": ""},
+        ]}}
+
+        record_fact_refusal(sf, "Q-1", script, quality, plan)
+        fields = sf.reel_update.call_args.kwargs
+        report = json.loads(fields["Render_Report__c"])
+        self.assertEqual(json.loads(fields["Script_JSON__c"])["title"], "Noelle's schedule")
+        self.assertEqual(report["run_status"], "fact_check_refused")
+        self.assertEqual(report["fact_feedback"][0]["cited_facts"][0]["id"], "BC-1")
+        self.assertNotIn("Robin", fields["Render_Report__c"])
+
 
 class PictureRuleTests(unittest.TestCase):
     def test_wiki_skips_covers_and_chapter_pages(self):

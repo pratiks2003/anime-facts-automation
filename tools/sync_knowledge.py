@@ -13,6 +13,14 @@
 3. The agents' own libraries (knowledge/libraries/<Library>/): Senpai_Craft, Senpai_Platforms, Senpai_Learnings and
    Senpai_Audience. Each gets its seed .txt files plus the agents' notes from Agent_Lesson__c (add_knowledge /
    record_lesson), one file per topic. Lessons without a library go to Senpai_Learnings. Retired notes drop out.
+
+4. The notes outlive the org. The 5 MB org cannot keep every note for years, so the daily knowledge job copies them into
+   knowledge/libraries/<Library>/notes.jsonl in this repo (--archive-notes), pushes, and only then tells Salesforce
+   which notes are safe (--mark-archived). The nightly DataRetention job deletes old notes only up to that point, and
+   the libraries are always built from the archive plus the live notes, so a note deleted from the org stays searchable.
+
+  python -m tools.sync_knowledge --archive-notes --stamp-file out.txt   # write the archive, save the safe-up-to time
+  python -m tools.sync_knowledge --mark-archived 2026-12-10T08:00:00Z   # after the push: tell Salesforce
 """
 
 from __future__ import annotations
@@ -214,9 +222,68 @@ def library_documents(name: str, notes: List[dict], root: Path = LIBRARIES_DIR) 
     return docs
 
 
+NOTE_FIELDS = ["Id", "CreatedDate", "Library__c", "Topic__c", "Area__c", "Lesson__c", "Recorded_By__c", "Source_Reel__c"]
+ARCHIVE_FILE = "notes.jsonl"
+
+
 def agent_notes(sf) -> List[dict]:
-    return sf.query("SELECT Library__c, Topic__c, Area__c, Lesson__c, Recorded_By__c, Source_Reel__c, CreatedDate "
+    return sf.query(f"SELECT {', '.join(NOTE_FIELDS)} "
                     "FROM Agent_Lesson__c WHERE Active__c = true ORDER BY CreatedDate ASC LIMIT 2000") or []
+
+
+def retired_note_ids(sf) -> set:
+    return {r["Id"] for r in (sf.query("SELECT Id FROM Agent_Lesson__c WHERE Active__c = false LIMIT 2000") or [])}
+
+
+def note_library(note: dict) -> str:
+    return note.get("Library__c") or "Senpai_Learnings"
+
+
+def archived_notes(root: Path = LIBRARIES_DIR) -> List[dict]:
+    """Every note saved in the repo, all libraries, oldest first."""
+    rows = []
+    for f in sorted(root.glob(f"*/{ARCHIVE_FILE}")):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rows.append(json.loads(line))
+    return sorted(rows, key=lambda r: r.get("CreatedDate") or "")
+
+
+def all_notes(live: List[dict], root: Path = LIBRARIES_DIR) -> List[dict]:
+    """Archive + live notes, one per Id (the live copy wins), oldest first."""
+    by_id = {r.get("Id") or f"a{i}": r for i, r in enumerate(archived_notes(root))}
+    for r in live:
+        by_id[r.get("Id") or f"l{len(by_id)}"] = r
+    return sorted(by_id.values(), key=lambda r: r.get("CreatedDate") or "")
+
+
+def archive_notes(live: List[dict], retired: set, root: Path = LIBRARIES_DIR) -> str:
+    """Add the live notes to each library's notes.jsonl and drop retired ones. Returns the newest CreatedDate now saved
+    (every live note up to it is in the archive), or "" when there are none."""
+    newest = ""
+    libraries = {note_library(n) for n in live} | {f.parent.name for f in root.glob(f"*/{ARCHIVE_FILE}")}
+    for name in sorted(libraries):
+        path = root / name / ARCHIVE_FILE
+        rows = {}
+        if path.exists():
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    r = json.loads(line)
+                    rows[r["Id"]] = r
+        for n in live:
+            if note_library(n) == name and n.get("Id") and (n.get("Lesson__c") or "").strip():
+                rows[n["Id"]] = {k: n.get(k) for k in NOTE_FIELDS}
+        for rid in retired:
+            rows.pop(rid, None)
+        text = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n"
+                       for r in sorted(rows.values(), key=lambda r: (r.get("CreatedDate") or "", r["Id"])))
+        if rows or path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
+                path.write_text(text, encoding="utf-8")
+    for n in live:
+        newest = max(newest, n.get("CreatedDate") or "")
+    return newest
 
 
 def sync_library(lib: "Library", name: str, docs: Dict[str, bytes], dry_run: bool = False) -> None:
@@ -244,7 +311,7 @@ def sync_agent_libraries(sf, dry_run: bool = False, opener: Callable = urllib.re
         notes = []
     for name, library_id in library_ids().items():
         try:
-            sync_library(Library(sf, library_id, opener), name, library_documents(name, notes), dry_run)
+            sync_library(Library(sf, library_id, opener), name, library_documents(name, all_notes(notes)), dry_run)
         except Exception as exc:
             log(f"{name}: library sync failed ({str(exc)[:160]})")
 
@@ -253,7 +320,24 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--cli", action="store_true", help="use the logged-in sf CLI (admin) instead of env credentials")
+    ap.add_argument("--archive-notes", action="store_true", help="only copy the agents' notes into the repo archive")
+    ap.add_argument("--stamp-file", help="with --archive-notes: write the safe-up-to time here")
+    ap.add_argument("--mark-archived", metavar="TIME", help="tell Salesforce every note up to TIME is in the repo")
     args = ap.parse_args(argv)
+    if args.archive_notes or args.mark_archived:
+        sf = CliSalesforce() if args.cli else SalesforceClient.from_env()
+        if sf is None:
+            log("Salesforce credentials missing; notes not archived")
+            return 0
+        if args.mark_archived:
+            sf.request("POST", "insta/ops/notes-archived", {"through": args.mark_archived}, attempts=2, base="apexrest")
+            log(f"Salesforce told: notes up to {args.mark_archived} are in the repo")
+            return 0
+        through = archive_notes(agent_notes(sf), retired_note_ids(sf))
+        log(f"notes archived up to {through or '-'}")
+        if args.stamp_file:
+            Path(args.stamp_file).write_text(through, encoding="utf-8")
+        return 0
     records = load_knowledge()
     docs = build_documents(records)
     sf = CliSalesforce() if args.cli else SalesforceClient.from_env()

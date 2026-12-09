@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Notes_Archived_Through__c</fullName>
+    <label>Notes Archived Through</label>
+    <description>Every agent note (Agent_Lesson__c) created up to this time is saved in the GitHub repo (knowledge/libraries/*/notes.jsonl). The nightly DataRetention job deletes old notes only up to here.</description>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

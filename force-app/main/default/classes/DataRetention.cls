@@ -9,8 +9,10 @@
  *      30 days, used / rejected fan ideas older than 30 days.
  *   2. A HARD CAP on how many of each may exist at all (KEEP below), newest first. This is what actually bounds the org:
  *      however much the agents post, comment or collect, the record count cannot run away.
- * NEVER DELETED, because the team learns or acts from them: lessons, the playbook (which holds the journal), strategy
- * changes, shows and styles; and any agent note that is still work - an owner item, a booked check-in, an experiment
+ * Agent notes (lessons) are trimmed to the newest LESSONS_KEEP only after GitHub has saved them (see trimNotes), and strategy
+ * changes are capped (judged ones go after 60 days); the agents read only the newest ones and search the rest in the libraries.
+ * NEVER DELETED, because the team learns or acts from them: the playbook (which holds the journal), shows and styles,
+ * active strategy changes inside the cap; and any agent activity that is still work - an owner item, a booked check-in, an experiment
  * waiting to be judged, a craft problem a viewer reported (KEEPS_ACTIVITY). Everything durable also lives outside the org:
  * the four Data 360 libraries, facts in GitHub, and this repo.
  * Warns the owner (once a day) when storage passes 70%.
@@ -38,8 +40,17 @@ public with sharing class DataRetention implements Schedulable {
         'AI_Usage__c' => 45,
         'Reference_Reel__c' => 60,      // rival studies: one a day, so two months
         'Performance_Review__c' => 30,
-        'Trend_Brief__c' => 14
+        'Trend_Brief__c' => 14,
+        'Strategy_Change__c' => 120     // the agents read the newest 10-20; judged ones also go after 60 days
     };
+
+    /**
+     * Agent notes (Agent_Lesson__c) the org keeps, newest first. Older ones are deleted ONLY once the GitHub knowledge job
+     * has saved them in the repo (InstaAgent_Settings__c.Notes_Archived_Through__c, set by NotesArchivedResource): the
+     * libraries are rebuilt from that copy, so the agents can still search every note. If the archive job ever stops,
+     * nothing is deleted and the 70% warning says so. 10 Dec: notes grew ~100 a week with no limit - full in months.
+     */
+    public static final Integer LESSONS_KEEP = 150;
     // The caps add up to about 1,300 records - roughly half the org at its fullest, so a normal day always has room and
     // the 70% warning means something without a cap is growing, which is worth looking at.
 
@@ -73,6 +84,9 @@ public with sharing class DataRetention implements Schedulable {
         // facts: Data 360 + GitHub keep all of them; the org keeps only facts refreshed in the last 30 days (newest 300)
         deleted.put('facts', purge([SELECT Id FROM Anime_Knowledge__c WHERE LastModifiedDate < :now.addDays(-30) LIMIT 2000]));
         deleted.put('ideas', purge([SELECT Id FROM Topic_Idea__c WHERE Status__c IN ('Used', 'Rejected') AND CreatedDate < :now.addDays(-30) LIMIT 2000]));
+        deleted.put('strategy_changes', purge([SELECT Id FROM Strategy_Change__c WHERE Status__c != 'Active' AND CreatedDate < :now.addDays(-60) LIMIT 2000]));
+        deleted.put('retired_notes', purge([SELECT Id FROM Agent_Lesson__c WHERE Active__c = false AND CreatedDate < :cutoff LIMIT 2000]));
+        deleted.put('archived_notes', trimNotes());
         // then the caps, so nothing can grow past its budget whatever the agents do
         for (String objectName : KEEP.keySet()) {
             Integer n = cap(objectName, KEEP.get(objectName),
@@ -90,6 +104,21 @@ public with sharing class DataRetention implements Schedulable {
         }
         warnIfFull(now, st);
         return deleted;
+    }
+
+    /** Active notes past the newest LESSONS_KEEP, but only those already saved in the repo. */
+    @TestVisible
+    static Integer trimNotes() {
+        InstaAgent_Settings__c s = InstaAgent_Settings__c.getOrgDefaults();
+        Datetime through = s == null ? null : s.Notes_Archived_Through__c;
+        if (through == null) return 0;
+        List<Agent_Lesson__c> rows = [SELECT Id, CreatedDate FROM Agent_Lesson__c WHERE Active__c = true
+                                      ORDER BY CreatedDate DESC LIMIT :(LESSONS_KEEP + 2000)];
+        List<Agent_Lesson__c> surplus = new List<Agent_Lesson__c>();
+        for (Integer i = LESSONS_KEEP; i < rows.size(); i++) {
+            if (rows[i].CreatedDate <= through) surplus.add(rows[i]);
+        }
+        return purge(surplus);
     }
 
     /** Deletes everything past the newest `keep` of one object. Returns how many went. */

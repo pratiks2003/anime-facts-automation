@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write  # the agents' notes are saved in the repo (knowledge/libraries/*/notes.jsonl) before the org lets them go
 
 concurrency:
   group: knowledge
@@ -30,5 +30,24 @@ jobs:
           python-version: "3.12"
       - name: Install the knowledge loader dependency
         run: pip install "$(grep '^rank-bm25' requirements.txt)"
+      - name: Save the agents' notes in the repo
+        id: archive
+        continue-on-error: true
+        run: |
+          python -m tools.sync_knowledge --archive-notes --stamp-file "$RUNNER_TEMP/through.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add knowledge/libraries/
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Save the agents' notes (archive)"
+            pushed=false
+            for i in 1 2 3; do git pull --rebase -q && git push -q && pushed=true && break || sleep 5; done
+            [ "$pushed" = true ] || { echo "push failed: Salesforce is not told, so no note is deleted"; exit 1; }
+          fi
+          echo "through=$(cat "$RUNNER_TEMP/through.txt" 2>/dev/null)" >> "$GITHUB_OUTPUT"
+      - name: Tell Salesforce which notes are safe to let go
+        if: steps.archive.outcome == 'success' && steps.archive.outputs.through != ''
+        continue-on-error: true
+        run: python -m tools.sync_knowledge --mark-archived "${{ steps.archive.outputs.through }}"
       - name: Sync knowledge/*.jsonl to the Data Cloud library
         run: python -m tools.sync_knowledge

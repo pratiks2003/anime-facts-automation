@@ -114,4 +114,37 @@ private class DataRetentionTest {
         Test.stopTest();
         Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Data cleanup'], 'and it says so');
     }
+
+    @IsTest
+    static void notesGoOnlyAfterGitHubSavedThem() {
+        InstaAgentTestUtil.settings(true, true);
+        Integer keep = DataRetention.LESSONS_KEEP;
+        List<Agent_Lesson__c> notes = new List<Agent_Lesson__c>();
+        for (Integer i = 0; i < keep + 10; i++) notes.add(new Agent_Lesson__c(Name = 'n' + i, Lesson__c = 'lesson ' + i, Active__c = true));
+        insert notes;
+        for (Integer i = 0; i < 10; i++) Test.setCreatedDate(notes[i].Id, Datetime.now().addDays(-40));
+        Agent_Lesson__c retired = new Agent_Lesson__c(Name = 'r', Lesson__c = 'old idea', Active__c = false);
+        insert retired;
+        Test.setCreatedDate(retired.Id, Datetime.now().addDays(-40));
+
+        Assert.areEqual(0, DataRetention.trimNotes(), 'nothing saved in the repo yet: nothing deleted');
+        Assert.areEqual('refused: a time in the future', NotesArchivedResource.mark(Datetime.now().addDays(1).formatGmt('yyyy-MM-dd\'T\'HH:mm:ss\'Z\'')));
+        NotesArchivedResource.mark(Datetime.now().addDays(-30).formatGmt('yyyy-MM-dd\'T\'HH:mm:ss\'Z\''));
+        Map<String, Integer> d = DataRetention.run(Datetime.now());
+        Assert.areEqual(10, d.get('archived_notes'), 'the old, saved notes past the cap go');
+        Assert.areEqual(1, d.get('retired_notes'));
+        Assert.areEqual(keep, [SELECT COUNT() FROM Agent_Lesson__c]);
+    }
+
+    @IsTest
+    static void judgedStrategyChangesAgeOut() {
+        Strategy_Change__c judged = new Strategy_Change__c(Name = 'j', Status__c = 'Kept');
+        Strategy_Change__c live = new Strategy_Change__c(Name = 'a', Status__c = 'Active');
+        insert new List<Strategy_Change__c>{ judged, live };
+        Test.setCreatedDate(judged.Id, Datetime.now().addDays(-90));
+        Test.setCreatedDate(live.Id, Datetime.now().addDays(-90));
+        Map<String, Integer> d = DataRetention.run(Datetime.now());
+        Assert.areEqual(1, d.get('strategy_changes'));
+        Assert.areEqual(1, [SELECT COUNT() FROM Strategy_Change__c WHERE Id = :live.Id], 'an active change is still work');
+    }
 }

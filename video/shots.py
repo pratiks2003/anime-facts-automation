@@ -85,8 +85,12 @@ def name_matches(subject: str, name: str, aliases: List[str] = ()) -> bool:
 class ShotSources:
     """Candidate pictures for a subject, best source first, downloaded lazily."""
 
-    def __init__(self, script: dict, cache: Path):
+    def __init__(self, script: dict, cache: Path, widen: int = 1):
         self.anime, self.cache = script["anime"], cache
+        # How many fetched pictures to ask each source for, as a multiple of the usual. Normally a Reel is
+        # part drawn and part fetched; when drawing is unavailable the fetched pictures have to carry every
+        # shot, and asking for the same number as before is what makes the Editor repeat shots 1, 2 and 3.
+        self.widen = max(1, int(widen or 1))
         entry = anime_entry(self.anime)
         self.wiki = None
         self.gallery: dict = {"episodes": [], "characters": [], "trailer": None}
@@ -115,7 +119,7 @@ class ShotSources:
     def for_subject(self, subject: str) -> Iterator[str]:
         if self.wiki and subject:
             if subject not in self._wiki:
-                self._wiki[subject] = [str(x) for x in self.wiki.images(subject, self.cache, limit=8)]
+                self._wiki[subject] = [str(x) for x in self.wiki.images(subject, self.cache, limit=8 * self.widen)]
             yield from self._wiki[subject]
         for name, aliases, url in self.gallery["characters"]:
             if subject and name_matches(subject, name, aliases):
@@ -128,10 +132,10 @@ class ShotSources:
         if not scene:
             return
         if self.wiki:
-            yield from (str(x) for x in self.wiki.scene_images(scene, self.cache, limit=5))
+            yield from (str(x) for x in self.wiki.scene_images(scene, self.cache, limit=5 * self.widen))
         if self.google:
             query = f"{self.anime} {scene} anime screenshot"
-            yield from (str(x) for x in self.google.images(query, self.cache, limit=3))
+            yield from (str(x) for x in self.google.images(query, self.cache, limit=3 * self.widen))
 
     def general(self) -> Iterator[str]:
         """Pictures of the show itself: official-trailer stills, episode screenshots, main characters."""
@@ -167,7 +171,13 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
     from .image_check import Inspector
 
     inspector = inspector or Inspector.create()
-    sources = ShotSources(script, cache)
+    # Nothing drawn means every shot must come from a fetched picture, so go and get more of them. On 9 Dec
+    # the Evening Reel was built with Cloudflare's day already spent: 0 frames drawn, the same narrow fetch as
+    # always, and the Editor scored it 4 for "heavily relying on repeating shots 1, 2, and 3".
+    drew_something = any(paths for paths in (ai_pool or []))
+    sources = ShotSources(script, cache, widen=1 if drew_something else 2)
+    if not drew_something:
+        log("nothing could be drawn for this Reel: fetching twice as many pictures so shots are not repeated")
     reel_characters: List[str] = []  # everyone this Reel talks about: variety for hook/outro shots
     all_narration = " ".join(sc.get("narration", "") for sc in script["scenes"])
     for scene in script["scenes"]:

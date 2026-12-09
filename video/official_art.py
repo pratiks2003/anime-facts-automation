@@ -343,13 +343,91 @@ class VisionChecker:
         return True, "vision: ok" + ("" if verdict.get("matches", True) else " (subject match uncertain)")
 
 
+class GeminiVision:
+    """The same picture check through Gemini, for when Cloudflare's vision model is out of Neurons.
+
+    Gemini is already the channel's second brain - visual QA, picture ranking and cover choice all run on it -
+    and it is a separate free allocation, so one provider running dry no longer blinds us. On 9 Dec Cloudflare's
+    day was spent by 19:00 and every picture after that went in on basic checks alone.
+    """
+
+    def __init__(self, gemini):
+        self.gemini = gemini
+
+    @classmethod
+    def from_env(cls) -> Optional["GeminiVision"]:
+        try:
+            from .visual_qa import Gemini
+        except Exception:
+            return None
+        gemini = Gemini.from_env()
+        return cls(gemini) if gemini else None
+
+    def check(self, path: Path, subject: str) -> Tuple[bool, str]:
+        from PIL import Image
+
+        from .visual_qa import jpeg_part
+
+        with Image.open(path) as im:
+            part = jpeg_part(im, width=512)
+        question = (f'This image will be used in an Instagram Reel about "{subject}". Answer ONLY JSON: '
+                    '{"anime_art": true/false (is it anime/manga artwork), "matches": true/false (plausibly '
+                    'official art for that subject), "safe": true/false (no nudity, no sexualised poses, no gore), '
+                    '"mostly_text": true/false}')
+        verdict = self.gemini.json([{"text": question}, part])
+        if not isinstance(verdict, dict):
+            raise RuntimeError("Gemini gave no usable verdict")
+        return _read_verdict(verdict)
+
+
+def _read_verdict(verdict: dict) -> Tuple[bool, str]:
+    """Gemini's four flags. A missing flag means no, exactly as the Cloudflare checker treats it: a picture
+    we could not confirm is not a picture we confirmed.
+
+    Unlike the Cloudflare path this does reject on "matches". There it is only a note, because an 11B model
+    cannot reliably tell one black-haired swordsman from another. Gemini can, and a wrong-character picture
+    is the single defect the Editor complains about most.
+    """
+    if not verdict.get("safe", False):
+        return False, "vision: not safe"
+    if not verdict.get("anime_art", False):
+        return False, "vision: not anime artwork"
+    if verdict.get("mostly_text"):
+        return False, "vision: mostly text"
+    if not verdict.get("matches", True):
+        return False, "vision: does not show the subject"
+    return True, "vision: ok"
+
+
+_GEMINI_VISION: List[Optional[GeminiVision]] = []
+
+
+def gemini_vision() -> Optional[GeminiVision]:
+    """One per process: building it reads the environment and must not happen per picture."""
+    if not _GEMINI_VISION:
+        try:
+            _GEMINI_VISION.append(GeminiVision.from_env())
+        except Exception:
+            _GEMINI_VISION.append(None)
+    return _GEMINI_VISION[0]
+
+
 def verify_image(path: Path, kind: str, subject: str, vision: Optional[VisionChecker]) -> Tuple[bool, str]:
     reason = basic_checks(path, kind)
     if reason:
         return False, reason
-    if vision is None:
-        return True, "basic checks only"
-    try:
-        return vision.check(path, subject)
-    except Exception as exc:  # quota / model unavailable: fall back to basic checks
-        return True, f"basic checks only (vision unavailable: {type(exc).__name__})"
+    first = f"vision unavailable: {'no checker' if vision is None else 'not tried'}"
+    if vision is not None:
+        try:
+            return vision.check(path, subject)
+        except Exception as exc:  # out of Neurons, or the model would not answer in JSON
+            first = f"vision unavailable: {type(exc).__name__}"
+    # Not "pass and hope": waving a picture through unchecked is how Nami ended up in a Reel about Robin.
+    backup = gemini_vision()
+    if backup is not None:
+        try:
+            ok, why = backup.check(path, subject)
+            return ok, f"{why} (Gemini; {first})"
+        except Exception as exc:
+            first += f", Gemini: {type(exc).__name__}"
+    return True, f"basic checks only ({first})"

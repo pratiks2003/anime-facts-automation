@@ -41,6 +41,9 @@
                     </div>
                 </section>
 
+                <template lwc:if={postNowId}>
+                    <div class="card info-card">⏳ {postNowId} is queued to post within 10 minutes (your pick).</div>
+                </template>
                 <template lwc:if={dryRun}>
                     <div class="card warn-card">Dry run is ON: Reels are made but never posted.</div>
                 </template>
@@ -206,6 +209,7 @@
                         <span class="dot d-held"></span>{heldCount} with the Editor
                     </div>
                     <div class="bar big"><span style={bankFill}></span></div>
+                    <template lwc:if={isAdmin}><p class="fine">Tap "Post now" on a ready Reel to post it as an extra post, outside the schedule.</p></template>
                     <p class="fine">One Reel per anime. The heartbeat (every 10 min) builds up to {bank.maxBuilding} at a time until there are {bank.target}. A Reel older than {bank.ttlHours} h is dropped and replaced. Tap a Reel for details.</p>
                 </section>
                 <div class="grid">
@@ -230,6 +234,15 @@
                                     </template>
                                     <template lwc:if={b.scoreText}>
                                         <div class="tile-score">{b.scoreText}</div>
+                                    </template>
+                                    <template lwc:if={b.canPost}>
+                                        <button class="btn go small" data-id={b.id} onclick={postNow} disabled={busy}>▶ Post now</button>
+                                    </template>
+                                    <template lwc:if={b.queued}>
+                                        <div class="queued">⏳ Posting within 10 min</div>
+                                        <template lwc:if={isAdmin}>
+                                            <button class="link" onclick={cancelPostNow}>Cancel</button>
+                                        </template>
                                     </template>
                                     <template lwc:if={b.open}>
                                         <div class="tile-more">

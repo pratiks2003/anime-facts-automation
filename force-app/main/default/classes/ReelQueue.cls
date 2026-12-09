@@ -146,7 +146,7 @@ public with sharing class ReelQueue {
         }
         step = 'post';
         try {
-            serveSlots(now);
+            if (serveOwnerPick(now) == null) serveSlots(now);  // one post per beat: the owner's pick goes first
             ReelScheduler.releasePostingLimitHolds(now);  // a Reel that waited on the 90-minute gap goes out within ten
         } catch (Exception e) {
             heartbeatError(step, e);
@@ -207,6 +207,35 @@ public with sharing class ReelQueue {
             return pick;
         }
         return null;
+    }
+
+    /**
+     * The Reel the owner tapped "Post now" on (HQ page): posted on this beat as an extra post, outside the slots.
+     * The page cannot start the publish itself (the site guest cannot call GitHub); this job runs as a real user.
+     * The posting limit still applies in the publish step. Returns the Reel, or null.
+     */
+    public static Anime_Content__c serveOwnerPick(Datetime now) {
+        InstaAgent_Settings__c s = InstaAgent_Settings__c.getOrgDefaults();
+        if (s == null || s.Id == null || String.isBlank(s.Post_Now_Reel__c)) return null;
+        String ext = s.Post_Now_Reel__c;
+        update new InstaAgent_Settings__c(Id = s.Id, Post_Now_Reel__c = null);
+        List<Anime_Content__c> pick = [SELECT Id, External_Id__c FROM Anime_Content__c
+                                       WHERE External_Id__c = :ext AND Slot__c = :SLOT AND Status__c = 'Rendered'
+                                       AND Approval_Status__c = 'Pending' LIMIT 1];
+        if (pick.isEmpty() || !postingOn()) {
+            ShowrunnerSupport.log('Ops', 'Owner pick', ext, 'The owner asked to post ' + ext + ' now, but it is no longer '
+                + 'ready in the bank' + (postingOn() ? '' : ' (posting is off on every platform)') + '. Nothing posted.', false, 'warning');
+            return null;
+        }
+        Anime_Content__c c = pick[0];
+        c.Slot__c = 'Manual';
+        c.Scheduled_For__c = now;
+        c.Approval_Status__c = 'Approved';  // ReelTriggerHandler publishes on this
+        c.Hold_Reason__c = null;
+        update c;
+        ShowrunnerSupport.log('Ops', 'Bank posted', ext, 'The owner chose ' + ext + ' on the HQ page: posting it now, as an '
+            + 'extra post outside the slots. ' + summary(), false, 'info');
+        return c;
     }
 
     /** False when the owner switched off posting on every platform (HQ page). */

@@ -4,6 +4,8 @@ import doLogin from '@salesforce/apex/SenpaiControlRoom.login';
 import doSwitch from '@salesforce/apex/SenpaiControlRoom.setSwitch';
 import doAll from '@salesforce/apex/SenpaiControlRoom.setAllPosting';
 import doPassword from '@salesforce/apex/SenpaiControlRoom.changePassword';
+import doPostNow from '@salesforce/apex/SenpaiControlRoom.postNow';
+import doCancelPostNow from '@salesforce/apex/SenpaiControlRoom.cancelPostNow';
 
 const TOKEN_KEY = 'senpaiHqToken';
 const POLL_MS = 20000;
@@ -313,6 +315,8 @@ export default class SenpaiHq extends LightningElement {
                 topicText: b.topic || (b.state === 'being made' ? 'The Planner is picking the topic' : ''),
                 stageText: b.state === 'being made' ? (b.stage || (b.status === 'Queued' ? 'Waiting to start' : b.status)) : null,
                 scoreText: b.edit != null ? `Edit score ${Number(b.edit).toFixed(1)}/10` : b.quality != null ? `Script score ${Number(b.quality).toFixed(1)}/10` : null,
+                canPost: this.isAdmin && b.state === 'ready' && !this.postNowId,
+                queued: this.postNowId === b.id,
                 age: inMins(b.ageMin) + ' old',
                 expires: b.expiresInMin > 0 ? 'drops in ' + inMins(b.expiresInMin) : 'expiring',
                 hasCover: !!b.cover
@@ -337,6 +341,20 @@ export default class SenpaiHq extends LightningElement {
         const b = this.bank;
         const pct = Math.min(100, Math.round((((b.items || []).length) / (b.target || 7)) * 100));
         return `width:${pct}%`;
+    }
+    get postNowId() {
+        return this.data && this.data.switches ? this.data.switches.postNow : null;
+    }
+    async postNow(e) {
+        e.stopPropagation();
+        const id = e.currentTarget.dataset.id;
+        // eslint-disable-next-line no-alert
+        if (!window.confirm(`Post ${id} now? It goes out within 10 minutes (the 90-minute gap and 6-a-day limit still apply).`)) return;
+        await this.act(() => doPostNow({ token: this.token, reelId: id }), 'Queued: posts within 10 minutes');
+    }
+    async cancelPostNow(e) {
+        e.stopPropagation();
+        await this.act(() => doCancelPostNow({ token: this.token }), 'Post now cancelled');
     }
     get readyCount() { return this.bank.ready || 0; }
     get buildingCount() { return this.bank.building || 0; }

@@ -196,20 +196,11 @@ class CinematicRenderer:
         self.font = font("Anton-Regular.ttf", int(style["caption_size"]))
         # stable 2-3 word phrases: a phrase appears, stays while it is spoken, then the next one replaces it
         self.chunks: List[Tuple[float, float, List[int]]] = []
-        group: List[int] = []
-        for i, (w, _) in enumerate(self.words):
-            prev = self.words[i - 1][0] if i else None
-            gap = prev is not None and w.start - prev.end > 0.35
-            text_len = len(" ".join(self.words[k][0].text for k in group + [i]))
-            if group and (len(group) >= 3 or text_len > 18 or gap):
-                self.chunks.append((self.words[group[0]][0].start, self.words[group[-1]][0].end, group))
-                group = []
-            group.append(i)
-            if re.search(r"[.!?,;:]$", w.text):
-                self.chunks.append((self.words[group[0]][0].start, self.words[group[-1]][0].end, group))
-                group = []
-        if group:
-            self.chunks.append((self.words[group[0]][0].start, self.words[group[-1]][0].end, group))
+        from .tts import group_words
+
+        spoken = [w for w, _ in self.words]
+        for group in group_words(spoken, max_words=3, max_chars=18, gap=0.35):
+            self.chunks.append((spoken[group[0]].start, spoken[group[-1]].end, group))
         self.punch_beats = (beats or [])[::2] if style.get("beat_punch", 0) < 0.8 else list(beats or [])
         self.shake_times = sorted({round(w.start, 2) for w, key in self.words if key} |
                                   {round(sc.start, 2) for sc in narration.scenes[1:]})

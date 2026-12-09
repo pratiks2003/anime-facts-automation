@@ -283,6 +283,16 @@ def wait_for_posting_window(sf, sleep=time.sleep, policy: Optional[dict] = None)
             sleep(wait + 5)
 
 
+def without_music_credit(caption: str) -> str:
+    """The caption minus our "Music: <track> by <artist> (CC BY ...)" line.
+
+    9 Dec: the Black Clover Reel went out on Instagram with the trending track "Moments Emotional" attached by
+    Instagram, under a caption crediting our library track "Everyone" - which was not in that cut at all.
+    """
+    lines = [ln for ln in (caption or "").split("\n") if not ln.strip().startswith("Music:")]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
 def publish_to_instagram(video: Path, caption: str, thumb_offset_ms: int, video_url: Optional[str] = None,
                          trial: bool = False, cover_url: Optional[str] = None, audio: Optional[dict] = None,
                          audio_video_url: Optional[str] = None) -> tuple:
@@ -302,8 +312,8 @@ def publish_to_instagram(video: Path, caption: str, thumb_offset_ms: int, video_
         return getattr(exc, "code", None) == 200 or "access blocked" in str(exc).lower()
 
     if audio and audio_video_url:
-        try:
-            result = ig.publish_reel(caption, video_url=audio_video_url, publish=True, audio=audio, **extra)
+        try:  # this cut carries Instagram's track, not our library music: its credit line would be false
+            result = ig.publish_reel(without_music_credit(caption), video_url=audio_video_url, publish=True, audio=audio, **extra)
             if result.published and result.media_id:
                 return result.media_id, result.permalink, True
         except (InstagramAPIError, ContainerError) as exc:
@@ -385,6 +395,12 @@ def qa_review(manifest: dict, script: dict, quality: dict) -> List[str]:
     fact_check = (quality or {}).get("fact_check") or {}
     if fact_check and not fact_check.get("pass", True):
         issues.append("fact checker flagged: " + "; ".join(str(i.get("problem", i)) for i in fact_check.get("issues", []))[:300])
+    short = manifest.get("scenes_short_of_pictures") or []
+    if short and manifest.get("could_not_draw"):
+        # 9 Dec Black Clover: nothing could be drawn (the day's budget was gone) and two scenes had too few fitting
+        # pictures, so earlier shots came back and a wrong character opened the Reel. Hold it for the Editor.
+        issues.append(f"pictures: scene(s) {', '.join(str(n) for n in short)} had too few fitting pictures and nothing "
+                      "could be drawn today, so shots repeat or miss the line (reshoot tomorrow or let it go)")
     try:
         from video.pronounce import pronunciation_qa
         issues.extend(pronunciation_qa(script))

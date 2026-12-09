@@ -82,6 +82,35 @@ public without sharing class SenpaiControlRoom {
         return state(token);
     }
 
+    /** Queue a ready bank Reel to post on the next heartbeat (within ten minutes). */
+    @AuraEnabled
+    public static Map<String, Object> postNow(String token, String reelId) {
+        requireAdmin(token);
+        List<Anime_Content__c> c = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = :reelId AND Slot__c = :ReelQueue.SLOT
+                                    AND Status__c = 'Rendered' AND Approval_Status__c = 'Pending' AND Hold_Reason__c = null LIMIT 1];
+        if (String.isBlank(reelId) || c.isEmpty()) {
+            throw error('That Reel is not ready in the bank.');
+        }
+        InstaAgent_Settings__c s = settings();
+        if (s.Post_Instagram__c == false && s.Post_YouTube__c == false && s.Post_Facebook__c == false) {
+            throw error('Posting is off on every platform. Turn one on first.');
+        }
+        s.Post_Now_Reel__c = reelId;
+        upsert s;
+        note('Owner pick', 'The owner chose ' + reelId + ' to post now (HQ page).', 'info');
+        return state(token);
+    }
+
+    /** Take back a "Post now" that has not gone out yet. */
+    @AuraEnabled
+    public static Map<String, Object> cancelPostNow(String token) {
+        requireAdmin(token);
+        InstaAgent_Settings__c s = settings();
+        s.Post_Now_Reel__c = null;
+        upsert s;
+        return state(token);
+    }
+
     @AuraEnabled
     public static Map<String, Object> changePassword(String token, String newPassword) {
         requireAdmin(token);
@@ -188,7 +217,8 @@ public without sharing class SenpaiControlRoom {
             'youtube' => s.Post_YouTube__c != false,
             'facebook' => s.Post_Facebook__c != false,
             'comments' => s.Auto_Reply_Comments__c != false,
-            'dryRun' => s.Dry_Run__c == true
+            'dryRun' => s.Dry_Run__c == true,
+            'postNow' => s.Post_Now_Reel__c
         };
     }
 

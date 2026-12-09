@@ -300,22 +300,46 @@ class Narrator:
         return Narration(audio * (0.9 / peak), sr, timings)
 
 
-def caption_chunks(words: List[Word], max_words: int = 3, max_chars: int = 18) -> List[List[Word]]:
-    """Group words into short caption chunks, breaking after punctuation."""
-    chunks: List[List[Word]] = []
-    current: List[Word] = []
-    for word in words:
-        too_long = current and len(" ".join(w.text for w in current + [word])) > max_chars
-        if current and (len(current) >= max_words or too_long):
-            chunks.append(current)
-            current = []
-        current.append(word)
-        if re.search(r"[.!?,;:]$", word.text):
-            chunks.append(current)
+WEAK_END = set("""a an the of to in on at as by for from with into onto over and but or nor than that his her their its
+my your our""".split())
+
+
+def group_words(words: List[Word], max_words: int = 3, max_chars: int = 18, gap: Optional[float] = None) -> List[List[int]]:
+    """Caption phrases as word indices: short, broken after punctuation or a pause, and never ending on a small word.
+
+    The 9 Dec Black Clover Reel flashed "LAND OF THE", "A LITTLE", "ACTED AS A": a phrase that ends on "the" or "a"
+    says nothing on its own. When a break would land after such a word, that word starts the next phrase instead
+    ("FROM THE LAND" / "OF THE SUN").
+    """
+    groups: List[List[int]] = []
+    current: List[int] = []
+
+    def text(idx: List[int]) -> str:
+        return " ".join(words[k].text for k in idx)
+
+    def weak(k: int) -> bool:
+        return re.sub(r"[^a-z']", "", words[k].text.lower()) in WEAK_END
+
+    for i, w in enumerate(words):
+        paused = gap is not None and current and w.start - words[current[-1]].end > gap
+        if current and (paused or len(current) >= max_words or len(text(current + [i])) > max_chars):
+            carry: List[int] = []
+            while not paused and len(current) > 2 and weak(current[-1]):  # never leaves one word alone
+                carry.insert(0, current.pop())
+            groups.append(current)
+            current = carry
+        current.append(i)
+        if re.search(r"[.!?,;:]$", w.text):
+            groups.append(current)
             current = []
     if current:
-        chunks.append(current)
-    return chunks
+        groups.append(current)
+    return groups
+
+
+def caption_chunks(words: List[Word], max_words: int = 3, max_chars: int = 18) -> List[List[Word]]:
+    """Group words into short caption chunks, breaking after punctuation (see group_words)."""
+    return [[words[k] for k in g] for g in group_words(words, max_words, max_chars)]
 
 
 def to_srt(scenes: List[SceneTiming]) -> str:

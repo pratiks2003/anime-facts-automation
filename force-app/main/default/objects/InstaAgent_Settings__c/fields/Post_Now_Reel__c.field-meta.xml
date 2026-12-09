@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Post_Now_Reel__c</fullName>
+    <label>Post Now Reel</label>
+    <description>A bank Reel the owner tapped "Post now" on (HQ page). The next bank heartbeat posts it and clears this.</description>
+    <length>40</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+</CustomField>

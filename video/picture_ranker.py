@@ -35,6 +35,9 @@ Every picture is a candidate for ONE scene (given in the list). For EVERY pictur
 - "fit": 0-10, how well it fits ITS scene's sentence: 9-10 = exactly the character / moment named; 6-8 = right
   character or clearly related; 3-5 = generic but harmless (no wrong main character); 0-2 = WRONG character for a
   sentence about someone else, another show, live action, unsafe.
+  When the sentence names a character, a picture whose main character is ANYONE ELSE is 0-2 - even a teammate from
+  the same squad or show (a Reel about Yami opened on Zora Ideale for 8 seconds). Look at the face, hair and outfit;
+  if you are not sure it is the named character, say "unknown character" and score it 3.
 - "cheap": "cover" (book / volume / magazine cover, poster with big title), "text" (mostly text), "repeat" (same art
   as another candidate), "lowres" or null.
 Scenes:
@@ -214,6 +217,8 @@ def rank_pictures(script: dict, pools: List[List[str]], wanted: List[int], gemin
         if shows and "unknown" not in shows.lower():
             mem.save(hashes.get(path), shows, script.get("anime", ""))
         subject = subject_of(scenes, si)
+        if wrong_character(scenes[si] if si < len(scenes) else {}, subject, shows):
+            fit = min(fit, 2.0)
         if fit < MIN_FIT and path:  # remembered: never offered again for this subject (or at all, for covers)
             reason = f"cover / text: {shows}" if cheap in ("cover", "text") else f"ranked {fit:.0f}/10 for this scene - shows {shows}"
             rejects().add(path, reason, subject=subject, shows=shows, anime=script.get("anime", ""), h=hashes.get(path))
@@ -222,6 +227,29 @@ def rank_pictures(script: dict, pools: List[List[str]], wanted: List[int], gemin
     log("ranked " + str(len(items)) + " pictures: " + ", ".join(
         f"scene {i + 1} best {max((f for f, _ in scored.get(i, [])), default=0):.0f}" for i in range(len(pools))))
     return chosen
+
+
+NAME = re.compile(r"\b[A-Z][a-z]+(?:[-'][A-Za-z]+)?\b")
+
+
+def _name_tokens(text: str) -> set:
+    from .pronounce import COMMON, is_ordinary_english
+
+    return {w.lower() for w in NAME.findall(text or "") if w not in COMMON and not is_ordinary_english(w) and len(w) > 2}
+
+
+def wrong_character(scene: dict, subject: str, shows: str) -> bool:
+    """Code backstop for the checker: the line names a character and the picture shows a different, named one.
+
+    Only for character scenes, and only when the checker named who it sees: "Zora Ideale" over "Before Yami led the
+    Black Bulls" is wrong; "Yami Sukehiro", "the Black Bulls" or "unknown character" are not judged here.
+    """
+    if not shows or "unknown" in shows.lower() or scene.get("image_style") == "scene":
+        return False
+    seen = _name_tokens(shows)
+    wanted = _name_tokens(str(scene.get("narration") or "")) | _name_tokens(subject)
+    named_in_line = _name_tokens(str(scene.get("narration") or ""))
+    return bool(seen and named_in_line and not (seen & wanted))
 
 
 def subject_of(scenes: list, index: int) -> str:

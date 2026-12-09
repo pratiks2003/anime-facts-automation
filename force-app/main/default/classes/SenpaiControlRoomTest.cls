@@ -177,4 +177,48 @@ private class SenpaiControlRoomTest {
         }
         Assert.isFalse(InstaAgent_Settings__c.getOrgDefaults().Post_YouTube__c);
     }
+
+    @IsTest
+    static void postNowSendsAReadyBankReelOnTheNextBeat() {
+        String token = loggedIn();
+        Anime_Content__c ready = ReelQueue.newReel(Datetime.now(), InstaAgentConfig.get());
+        ready.Status__c = 'Rendered';
+        Anime_Content__c making = ReelQueue.newReel(Datetime.now().addSeconds(3), InstaAgentConfig.get());
+        insert new List<Anime_Content__c>{ ready, making };
+        try {
+            SenpaiControlRoom.postNow(token, making.External_Id__c);
+            Assert.fail('not ready');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(e.getMessage().contains('not ready'));
+        }
+        Map<String, Object> s = SenpaiControlRoom.postNow(token, ready.External_Id__c);
+        Assert.areEqual(ready.External_Id__c, ((Map<String, Object>) s.get('switches')).get('postNow'));
+        Test.startTest();
+        Anime_Content__c posted = ReelQueue.serveOwnerPick(Datetime.now());
+        Test.stopTest();
+        Assert.areEqual(ready.Id, posted.Id);
+        Anime_Content__c after = [SELECT Slot__c, Approval_Status__c FROM Anime_Content__c WHERE Id = :ready.Id];
+        Assert.areEqual('Manual', after.Slot__c);
+        Assert.areEqual('Approved', after.Approval_Status__c);
+        Assert.isNull(InstaAgent_Settings__c.getOrgDefaults().Post_Now_Reel__c, 'one tap, one post');
+        Assert.isNull(ReelQueue.serveOwnerPick(Datetime.now()));
+    }
+
+    @IsTest
+    static void postNowCanBeTakenBackAndRefusesWhenPostingIsOff() {
+        String token = loggedIn();
+        Anime_Content__c ready = ReelQueue.newReel(Datetime.now(), InstaAgentConfig.get());
+        ready.Status__c = 'Rendered';
+        insert ready;
+        SenpaiControlRoom.postNow(token, ready.External_Id__c);
+        SenpaiControlRoom.cancelPostNow(token);
+        Assert.isNull(InstaAgent_Settings__c.getOrgDefaults().Post_Now_Reel__c);
+        SenpaiControlRoom.setAllPosting(token, false);
+        try {
+            SenpaiControlRoom.postNow(token, ready.External_Id__c);
+            Assert.fail('posting off');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(e.getMessage().contains('Posting is off'));
+        }
+    }
 }

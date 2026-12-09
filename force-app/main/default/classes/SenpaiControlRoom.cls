@@ -458,6 +458,19 @@ public without sharing class SenpaiControlRoom {
                 }
             }
         }
+        Integer unseen = 0;
+        try {
+            for (Anime_Content__c c : [SELECT QA_Issues__c FROM Anime_Content__c WHERE Status__c IN ('Rendered', 'Queued', 'Generating')
+                                       AND Approval_Status__c = 'Pending' AND CreatedDate = LAST_N_DAYS:3 LIMIT 50]) {
+                if (ReelRecheck.waitingForChecker(c.QA_Issues__c)) unseen++;
+            }
+        } catch (Exception e) {
+        }
+        if (unseen > 0) {
+            if (level == 'good') level = 'warn';
+            issues.add(unseen + ' Reel(s) are waiting for the quality checker (Gemini was busy). They are checked again '
+                + 'automatically and never posted unchecked.');
+        }
         if (bank != null && bank.get('ready') == 0 && level == 'good') {
             level = 'warn';
             issues.add('No Reel is ready yet; ' + bank.get('building') + ' being made.');

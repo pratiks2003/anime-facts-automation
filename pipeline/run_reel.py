@@ -494,17 +494,34 @@ def script_gate(sf, cid: str, format_name: str, plan, script: dict, result: dict
     fact checker had already flagged, 50 minutes to arrive at "skipped".
     Returns (script, quality) when a revision is better, else None (the best version is kept).
     """
-    best = _revise_once(sf, cid, format_name, plan, script, result)
-    tries = 1
-    while best is not None and not facts_pass(best[1]) and tries < FACT_TRIES:
-        again = _revise_once(sf, cid, format_name, plan, best[0], best[1])
-        tries += 1
-        if again is None:
+    # Owner, 9 Dec: before anything is drawn or rendered, the script must already be the one we would post - facts
+    # clear AND the Director's score at the same bar the quality gate holds a finished Reel to. A revision that does
+    # not help is simply tried again from the best version so far; a rewrite costs seconds, a held render 15 minutes.
+    current, changed = (script, result), False
+    for _ in range(FACT_TRIES):
+        if script_ready(current[1]):
             break
-        best = again
-    if best is not None and not facts_pass(best[1]):
-        log(f"script gate: facts still flagged after {tries} revisions")
-    return best
+        nxt = _revise_once(sf, cid, format_name, plan, current[0], current[1])
+        if nxt is not None:
+            current, changed = nxt, True
+    if not script_ready(current[1]):
+        log(f"script gate: still short after {FACT_TRIES} revisions (score {script_score(current[1])}, "
+            f"facts pass={facts_pass(current[1])})")
+    return current if changed else None
+
+
+def script_score(result: dict) -> Optional[float]:
+    try:
+        score = (result.get("quality") or {}).get("overall")
+        return float(score) if score is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+def script_ready(result: dict) -> bool:
+    """Facts clear and the Director at or above the bar (an unscored script counts as ready: nobody judged it)."""
+    score = script_score(result)
+    return facts_pass(result) and (score is None or score >= SCRIPT_BAR)
 
 
 def _revise_once(sf, cid: str, format_name: str, plan, script: dict, result: dict):
@@ -1180,6 +1197,7 @@ def generate(args, sf) -> int:
         first = script["scenes"][0].setdefault("fx", [])
         if not any((f.get("fx") if isinstance(f, dict) else f) == "impact_text" for f in first):
             first.insert(0, {"fx": "impact_text", "text": str(hooks["text"])[:40]})
+    script["quality_bar"] = SCRIPT_BAR  # the picture check works to the same bar the gate holds the finished Reel to
     if directive:  # the quality checker (Gemini) judges the Reel against this direction too
         script["direction"] = {"brief": str(directive.get("notes") or "")[:900], "topic": directive.get("topic"),
                                "hooks": hooks or None, "share_reason": directive.get("share_reason"),
@@ -1348,6 +1366,10 @@ def generate(args, sf) -> int:
         # lived in Render_Report__c alone - a LongTextArea the quality gate cannot read - so a
         # Reel the checker scored 5.0 and marked up_to_mark false was auto-approved and posted.
         "Edit_Score__c": edit_score(manifest),
+        # The score of the script this Reel actually uses. Each studio revision records its own score on the Reel,
+        # including a revision the gate then threw away - so a Reel shipped its 8.2 script carrying the rejected
+        # rewrite's 7.2, and the quality gate held it for a score it never had.
+        **({"Quality_Score__c": script_score(quality)} if script_score(quality) is not None else {}),
         "Render_Report__c": json.dumps(dict(render_report(manifest, quality, qa_issues),
                                             trending_audio=dict(trending, video_url=urls.get(f"{cid}-voice.mp4")) if trending else None),
                                        ensure_ascii=False)[:131000],

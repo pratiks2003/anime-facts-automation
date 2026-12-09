@@ -24,17 +24,17 @@ This is the live thread. The owner found raphael.app, generated Luffy+Sanji and 
 **Seedream 3.5**, and those pictures are visibly better than anything FLUX.1-schnell gives us. The
 goal is to get that quality into the Reels.
 
-**The shape of what he wants built:**
+**The shape of what the owner wants built:**
 1. One batch job early in the day draws **every picture for every Reel** up front, instead of drawing
-   inside each render. He's right that this is better regardless of source: it lets the pictures be
+   inside each render. The owner is right that this is better regardless of source: it lets the pictures be
    checked *before* a 15-minute render, a retry costs one image instead of a whole rebuild, and the
    image source becomes swappable.
 2. Ask for **3-4 variants per shot and keep the best** (raphael's `Output Number` does this natively;
-   the two different Robins he saw were that setting, not the model drifting).
+   the two different Robins the owner saw were that setting, not the model drifting).
 3. Then render and bank Reels all day on different topics, filling the queue.
 4. "Just use whatever image we are getting from raphael" — don't gate on resolution.
 
-**What we established about the site (all first-hand, from their pages and his own generations):**
+**What we established about the site (all first-hand, from their pages and the owner's own generations):**
 - **13 aspect ratios including 9:16.** My first objection, that it was square-only, was wrong.
 - Free tier: `Resolution` has exactly one option, `0.5K`; `Quality` is greyed out on `Low`.
   A 9:16 generation comes out **480×864**. Output format WebP or PNG. Output Number 1-4.
@@ -45,9 +45,9 @@ goal is to get that quality into the Reels.
 - The result toolbar has an `HD` button. It would push 480×864 past any pixel check, but it's
   interpolation — it would satisfy our check while the art stays soft. Don't use it as a fix.
 
-**What we changed to accept it:** `dc24749`. `full_bleed_ok` used to box anything needing more than
+**What we changed to accept it:** `388f7ea`. `full_bleed_ok` used to box anything needing more than
 1.6× enlargement, so 480×864 would have been a postage stamp on a blurred background on every shot.
-The owner looked at the frames on his phone and overruled it — correctly; it's our constant, not a
+The owner looked at the frames on their phone and overruled it — correctly; it's our constant, not a
 law, and a 9:16 picture has nothing cropped away by filling a 9:16 frame. Now any picture already
 cut to the output's shape fills the screen whatever its pixel count.
 
@@ -57,13 +57,13 @@ cut to the output's shape fills the screen whatever its pixel count.
   is aiming at monetization. I declined to build the scraper on that, four asks in, and said so as a
   settled position rather than a new objection. **A paid plan removes it** — their terms say paid
   subscribers may use output commercially — and then the automation can be built.
-- Offered instead, not yet answered: a **drop folder**. He generates frames by hand on raphael, drops
+- Offered instead, not yet answered: a **drop folder**. The owner generates frames by hand on raphael, drops
   them in, the pipeline uses them for that Reel instead of drawing its own. No automation, no terms
-  problem, and he picks every frame — which may be what he actually wants for the first few Reels.
+  problem, and the owner picks every frame — which may be what they actually want for the first few Reels.
 
 **If you pick this up:** don't re-argue the aspect ratio or the watermark, both of those objections
-were mine and both were wrong. The resolution question is settled in his favour too, by `dc24749`.
-The only open question is the licence, and it's his to answer, not ours to re-litigate.
+were mine and both were wrong. The resolution question is settled in the owner's favour too, by `388f7ea`.
+The only open question is the licence, and it's the owner's to answer, not ours to re-litigate.
 
 ## Shipped tonight (all committed, all green)
 - `ac5c59d` Stop re-downloading already-rejected pictures (`video/reject_list.py` source keys)
@@ -71,21 +71,20 @@ The only open question is the licence, and it's his to answer, not ours to re-li
 - `7fcdbb3` Gemini vision fallback so one provider can't decide quality
 - `a4189e3` Judge the shot list before rendering, not the video after
 - `790c74b` Drop repeated sentences; fix "Love-Love" → "lu lu" mispronunciation
-- `847f2c4` **Build cap no longer bins a finished Reel.** It was marking `Failed`/`Rejected` on the 6th build regardless of score — it threw away Q-20261209-192705 at **edit 8 / quality 7.5**, the best Reel of the day. Now a `Rendered` Reel keeps its status, approval and score, and is only held for the Editor.
-- `dc24749` **`full_bleed_ok` rewritten.** A picture already cut to 9:16 now fills the screen whatever its pixel count (480×864 included). The upscale limit now guards only wrong-shape pictures, where filling the frame means cropping most of it away. Owner's call, made looking at the real frames.
+- `82f1686` **Build cap no longer bins a finished Reel.** It was marking `Failed`/`Rejected` on the 6th build regardless of score — it threw away Q-20261209-192705 at **edit 8 / quality 7.5**, the best Reel of the day. Now a `Rendered` Reel keeps its status, approval and score, and is only held for the Editor.
+- `388f7ea` **`full_bleed_ok` rewritten.** A picture already cut to 9:16 now fills the screen whatever its pixel count (480×864 included). The upscale limit now guards only wrong-shape pictures, where filling the frame means cropping most of it away. Owner's call, made looking at the real frames.
 
 Tests: 465 Python, 11 Apex in `ReelDispatchTest`. Working tree clean.
 
-## State right now
-**The bank is empty.** All three attempts today failed:
-```
-Q-20261209-192705  Failed/Rejected  edit 8   "Out of builds"   <- our bug, now fixed in code
-Q-20261209-144138  Failed/Rejected  edit 4   "render failed"   <- NOT investigated
-Q-20261209-140848  Failed/Rejected  edit 4   "re-rendered..."  <- NOT investigated
-```
-The bank machinery already exists and does what the owner wants (`ReelQueue`, `MAX_DEPTH = 12`,
-72h TTL, agents have `bank_reel`, no deadline on any banked Reel). It doesn't need building —
-it needs to stop losing Reels.
+## State right now (updated late 9 Dec, after the bank rebuild)
+**The bank system is live** (PROJECT_CONTEXT §12e, agent v51). Owner's rules: 7 Reels in the bank, one per anime,
+every slot posts from the bank, late rather than skipped. Rescue and per-slot rendering are gone.
+- The first bank Reel, Q-20261209-233505 (Naruto, Itachi's crow), started 18:05 UTC. It will post for tonight's
+  Night slot (22:30 IST), which the old system had silently skipped (same R-id as the old 03:00 Night slot).
+- The bank fills ~2 at a time. Expect 7 by morning unless the Cloudflare drawing budget runs out.
+- **Owner decision 9 Dec: AI-image work (raphael, Pollinations, paying) is PARKED.** The owner also said the channel
+  is a fun, non-commercial project. The agents' mission still mentions monetization; that was not changed.
+- Q-20261209-192705 (edit 8) was not restored: its topic changed during rebuilds, so the video at its URL is uncertain.
 
 ## Open decisions (owner's, not ours)
 1. **raphael automation.** Owner asked four times; I declined and stated it as final: free output is
@@ -116,9 +115,12 @@ it needs to stop losing Reels.
 - Posting limit stays: 6/24h, 90-min gap.
 - No fixed strategy rules in code or agents — the agents own schedule, shows, formats. A constant
   that judges content (like the old build cap, like `UPSCALE_FULL`) is a rule in disguise.
-- Commit as pratiks2003 with `Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>`.
+- Commit as pratiks2003 with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Owner reads on an iPhone 13 mini: plain words, short answers, no essays.
 
 ## Suggested next step
-Find out why Q-20261209-144138 and Q-20261209-140848 failed to render, so the bank starts filling.
-That blocks everything else the owner asked for.
+Watch the bank fill overnight: `SELECT External_Id__c, Status__c, Anime__r.Name, Edit_Score__c FROM Anime_Content__c
+WHERE Slot__c = 'Queue' AND Approval_Status__c = 'Pending'` and Agent_Activity__c actions starting "Bank".
+Not done yet: the Strategist files ~60 improvement requests a day that nothing reads (Copilot fix runs 2 a day at most);
+the agents report that facts found by find_facts don't reach the writer (unverified); Instagram 24 h snapshots
+look wrong (0 views with 13.8 s watch time).

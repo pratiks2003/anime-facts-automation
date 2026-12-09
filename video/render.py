@@ -401,7 +401,7 @@ def picture_hashes(renderer) -> List[str]:
     return out
 
 
-def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, beats, repick, rounds: int = 2,
+def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, beats, repick, rounds: int = 3,
                   redraw=None) -> dict:
     """Visual QA agent: watch -> ban wrong shots -> re-pick -> watch again. Returns the report (+ final renderer)."""
     from .visual_qa import CloudflareVision, review
@@ -436,14 +436,15 @@ def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, bea
                   "rounds": attempt + 1, "fixed": fixed, "fixed_issues": report.get("fixed_issues", []) + report.get("issues", [])
                   if attempt else []}
         # weak shots: when the edit is below 8/10, act on the editor's "show this instead" suggestions
+        bar = float(script.get("quality_bar") or 8)
         weak = [(i, better) for i, better in result.get("weak", []) if i not in result["bad"]]
-        if result["edit_score"] is not None and result["edit_score"] >= 8:
+        if result["edit_score"] is not None and result["edit_score"] >= bar:
             weak = []
         # cheap shots (covers, repeats, filler; framed pictures when the edit is below 8) are swapped in this run -
         # the old way held the whole Reel for "edit 6/10: covers..." and paid for a full remake
         taken = {i for i, _ in weak} | set(result["bad"])
         cheap = [(i, kind, better) for i, kind, better, _ in result.get("cheap", [])
-                 if i not in taken and (kind != "framed" or (result["edit_score"] or 0) < 8)]
+                 if i not in taken and (kind != "framed" or (result["edit_score"] or 0) < bar)]
         from .visual_qa import remember, scene_subject
 
         def scene_of(shot) -> int:

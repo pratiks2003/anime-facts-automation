@@ -752,6 +752,41 @@ decided how good a Reel could be.
 
 ---
 
+## 12e. 9 Dec 2026 (night): every Reel comes from the bank (agent v51)
+
+Owner: "I just want a bank which keeps filling with Reels about different anime topics; when the slot comes we post
+any of the Reels. The rescue was a retry mechanism for the old system - I want a complete new system." The 12d
+queue had never held a single Reel (four tries, four losses that day). It is replaced, not patched.
+
+- **Owner's three numbers (code, not agents):** keep **7** Reels in the bank (`ReelQueue.TARGET`), **one per anime**
+  (`ReelQueue.duplicateShow`, enforced in submit_plan, bank_reel and the pipeline's own pick), and **a slot is never
+  skipped**: with nothing ready it posts late, as soon as a Reel is (`LATE_HOURS` = 12 is the outer limit).
+- **The loop** = `ReelQueue.heartbeat`, from the ten-minute `ReelQueueRelease` jobs (:05/:15/.../:55):
+  `expire` (failed or > 72 h -> Rejected) -> `serveSlots` (oldest unserved Reel slot in the last 12 h takes a ready
+  Reel: sets Slot__c / Scheduled_For__c / Approved -> trigger -> publish.yml; one per run; a Reel about to expire
+  goes first, else best edit score) -> `releasePostingLimitHolds` -> `fill` (below 7 and < 2 being made: insert a
+  `Q-` Reel and send the Planner "EVENT plan_due ... for the BANK" with the anime already in it; no plan -> made
+  anyway, pipeline picks; a bank Reel still Queued 20 min with no job is started by `unstick`).
+- A slot is "served" when any non-rejected, non-failed Reel holds (Slot__c, Scheduled_For__c). A failed publish
+  frees it and the next run sends another Reel. There is no rescue.
+- **Removed:** ReelRescue, ReelRescueQueueable, the urgent trigger rescue, Reel slot records (`planDue` now makes
+  only the Carousel), start_slot_over (the class stays as a stub that answers "Retired": old inactive agent
+  versions reference it and Salesforce refuses to delete it).
+- **Fixed on the way:** decide_reel approve on a bank Reel published it at once (now: ready in the bank); duplicate
+  reel_held/reel_failed events each woke the agent and each remade the Reel (Wake now skips a Reel already being
+  rebuilt or no longer in that state; remake_reel refuses while one is building); a rewrite/replan kept the old
+  Script_JSON / Render_Report / scores, so agents read Naruto scenes on a One Piece Reel (now cleared); the old
+  Night slot moved 03:00 -> 22:30 kept the same `R-yyyyMMdd-NT` id, so tonight's slot was silently skipped.
+- **Before the render (owner, 9 Dec: "before the Reel gets rendered we know what it is about, the final script, the
+  direction, which image is on which line, and all the checks"):** most of this already existed - plan -> script
+  studio (Writer, Director with the brief, fact check) -> shot list with a drawing prompt per line -> picture vet /
+  rank -> frame-by-frame visual QA on the in-memory renderer with swaps, all before the video is encoded. The gaps
+  were convergence: `script_gate` now revises until facts clear AND the Director >= `SCRIPT_BAR` (8 = the gate's
+  `Quality_Threshold__c`), up to 3 tries; the picture QA works to the same bar (`script["quality_bar"]`) for 3
+  rounds instead of 2; and `Quality_Score__c` is written from the script actually used - each studio revision
+  recorded its own score, so a Reel could ship its 8.2 script carrying a discarded rewrite's 7.2 and be held.
+- Clean-up: 4 stale owner items resolved; 24 published Reels had "Pending" + an old hold, set Approved.
+
 ## 13. Open items / ideas not built
 - Switch the Meta app to **Live** (fixes FB Reels visibility) - wait for a few calm days; Business Verification not required.
 - ~~**Bench of backup Reels**~~ - built 9 Dec as the queue (section 12d).

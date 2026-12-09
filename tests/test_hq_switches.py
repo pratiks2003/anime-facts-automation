@@ -59,7 +59,22 @@ class RepeatTopicTest(unittest.TestCase):
         hit = run_reel.covered_before(sf, "Q-1", ["BC-012", "BC-016", "BC-099"])
         self.assertEqual(hit["id"], "R-20261201-MD")
         self.assertEqual(hit["shared"], ["BC-012", "BC-016"])
-        self.assertIn("LAST_N_DAYS:30", sf.soql)
+        self.assertIn(f"LAST_N_DAYS:{run_reel.REPEAT_DAYS}", sf.soql)
+
+    def test_the_repo_ledger_remembers_after_the_org_forgot(self):
+        import json, tempfile
+        from datetime import datetime, timezone
+        from pathlib import Path
+
+        ledger = Path(tempfile.mkdtemp()) / "covered.jsonl"
+        recent = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        ledger.write_text(json.dumps({"id": "R-OLD", "date": recent, "show": "Black Clover", "topic": "Yami's origin",
+                                      "facts": ["BC-012", "BC-016"]}) + "\n" +
+                          json.dumps({"id": "R-ANCIENT", "date": "2020-01-01", "show": "Naruto", "topic": "x",
+                                      "facts": ["NA-1", "NA-2"]}) + "\n")
+        hit = run_reel.covered_before(self.Sf([]), "Q-1", ["BC-012", "BC-016"], ledger_path=ledger)
+        self.assertEqual(hit["id"], "R-OLD")
+        self.assertIsNone(run_reel.covered_before(self.Sf([]), "Q-1", ["NA-1", "NA-2"], ledger_path=ledger))  # past a year
 
     def test_one_shared_fact_is_not_a_repeat(self):
         sf = self.Sf([{"External_Id__c": "R-1", "Topic__c": "x", "Knowledge_Ids__c": "BC-012,BC-020"}])

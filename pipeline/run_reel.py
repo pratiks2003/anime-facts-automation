@@ -167,7 +167,23 @@ class TrialNotAvailable(RuntimeError):
     pass
 
 
-REPEAT_DAYS = 30
+# A year: the owner wants no story told twice (10 Dec). Salesforce keeps Reels ~120 days, so the long memory is the
+# repo ledger knowledge/covered.jsonl, which the daily knowledge job fills from every published Reel.
+REPEAT_DAYS = 365
+COVERED_FILE = Path(__file__).resolve().parent.parent / "knowledge" / "covered.jsonl"
+
+
+def covered_ledger(path: Path = COVERED_FILE) -> List[dict]:
+    """Every Reel we ever published, from the repo: {id, date, show, topic, facts}."""
+    if not path.exists():
+        return []
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            continue
+    return rows
 
 
 class RepeatTopic(RuntimeError):
@@ -175,25 +191,35 @@ class RepeatTopic(RuntimeError):
     any picture is drawn (9 Dec: Yami's origin went out a third time in two weeks on BC-012/016/018)."""
 
 
-def covered_before(sf, cid: str, knowledge_ids, days: int = REPEAT_DAYS) -> Optional[dict]:
-    """The recent posted Reel this script would repeat (two or more of the same facts), or None."""
+def covered_before(sf, cid: str, knowledge_ids, days: int = REPEAT_DAYS, ledger_path: Path = COVERED_FILE) -> Optional[dict]:
+    """The posted Reel this script would repeat (two or more of the same facts) within `days`, or None.
+
+    Reads Salesforce (live, newest) and the repo ledger (every Reel ever published, long after the org let it go)."""
     ids = {str(k).strip() for k in knowledge_ids or [] if str(k).strip()}
-    if len(ids) < 2 or isinstance(sf, NullSalesforce):
+    if len(ids) < 2:
         return None
-    try:
-        rows = sf.query("SELECT External_Id__c, Topic__c, Knowledge_Ids__c, CreatedDate FROM Anime_Content__c "
-                        f"WHERE Status__c = 'Published' AND CreatedDate = LAST_N_DAYS:{int(days)} "
-                        f"AND External_Id__c != {soql_str(cid)} AND Knowledge_Ids__c != null "
-                        "ORDER BY CreatedDate DESC LIMIT 200") or []
-    except Exception as exc:
-        log(f"warning: repeat check unavailable ({exc})")
-        return None
-    for r in rows:
-        theirs = {k.strip() for k in (r.get("Knowledge_Ids__c") or "").split(",") if k.strip()}
+    candidates: List[dict] = []
+    if not isinstance(sf, NullSalesforce):
+        try:
+            for r in sf.query("SELECT External_Id__c, Topic__c, Knowledge_Ids__c, CreatedDate FROM Anime_Content__c "
+                              f"WHERE Status__c = 'Published' AND CreatedDate = LAST_N_DAYS:{int(days)} "
+                              f"AND External_Id__c != {soql_str(cid)} AND Knowledge_Ids__c != null "
+                              "ORDER BY CreatedDate DESC LIMIT 500") or []:
+                candidates.append({"id": r.get("External_Id__c"), "topic": r.get("Topic__c"),
+                                   "date": str(r.get("CreatedDate") or "")[:10], "facts": r.get("Knowledge_Ids__c") or ""})
+        except Exception as exc:
+            log(f"warning: repeat check could not read Salesforce ({exc}); using the repo ledger")
+    since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
+    seen = {c["id"] for c in candidates}
+    for r in reversed(covered_ledger(ledger_path)):
+        if r.get("id") not in seen and r.get("id") != cid and str(r.get("date") or "") >= since:
+            candidates.append(r)
+    for r in candidates:
+        facts = r.get("facts") or ""
+        theirs = {k.strip() for k in (facts.split(",") if isinstance(facts, str) else facts) if str(k).strip()}
         shared = ids & theirs
         if len(shared) >= 2:
-            return {"id": r.get("External_Id__c"), "topic": r.get("Topic__c"), "date": str(r.get("CreatedDate") or "")[:10],
-                    "shared": sorted(shared)}
+            return {"id": r.get("id"), "topic": r.get("topic"), "date": r.get("date"), "shared": sorted(shared)}
     return None
 
 

@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Callable, Dict, Optional
+from typing import List, Callable, Dict, Optional
 
 API = "https://api.github.com"
 UPLOADS = "https://uploads.github.com"
@@ -107,13 +107,30 @@ class ReleaseStore:
             dest.write_bytes(resp.read())
         return dest
 
-    def prune(self, keep_days: int = 45) -> int:
+    # GitHub allows at most 1,000 assets in one release (docs.github.com, "About releases"; total size is unlimited).
+    # At ~22 files a day, and 60 on a day the bank builds hard, age alone (45 days) would pass 1,000 within weeks and
+    # every later upload would fail. So the newest MAX_ASSETS stay whatever the age: about two weeks on the busiest days,
+    # far more than the bank (48 h) or the HQ page needs. 10 Dec 2026.
+    MAX_ASSETS = 600
+
+    def assets(self, release_id: int) -> List[dict]:
+        """Every asset of the release, page by page (the release object itself may not list them all)."""
+        out: List[dict] = []
+        for page in range(1, 20):
+            batch = self._req("GET", f"{API}/repos/{self.repo}/releases/{release_id}/assets?per_page=100&page={page}") or []
+            out += batch
+            if len(batch) < 100:
+                break
+        return out
+
+    def prune(self, keep_days: int = 45, max_assets: int = MAX_ASSETS) -> int:
         rel = self.release()
         cutoff = datetime.now(timezone.utc) - timedelta(days=keep_days)
+        found = sorted(self.assets(rel["id"]), key=lambda a: a["created_at"], reverse=True)  # newest first
         removed = 0
-        for a in rel.get("assets", []):
+        for i, a in enumerate(found):
             created = datetime.fromisoformat(a["created_at"].replace("Z", "+00:00"))
-            if created < cutoff:
+            if created < cutoff or i >= max_assets:
                 self._req("DELETE", f"{API}/repos/{self.repo}/releases/assets/{a['id']}")
                 removed += 1
         return removed

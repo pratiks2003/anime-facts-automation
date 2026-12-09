@@ -89,7 +89,8 @@ public with sharing class ShowrunnerEvents {
             if (!covered.isEmpty()) {
                 parts.add('ALREADY COVERED in the last 30 days, newest first (a repeat is the same story or the same facts '
                     + 'under a new title; fans notice, and the pipeline stops a script built on the same facts as one of '
-                    + 'these): ' + String.join(covered, '; '));
+                    + 'these). Older stories, every one we ever posted: search_learnings "already covered <show>" (the pipeline blocks '
+                    + 'a script on the same facts as any Reel from the last 365 days): ' + String.join(covered, '; '));
             }
         } catch (Exception e) {
         }

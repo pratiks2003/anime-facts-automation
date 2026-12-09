@@ -45,5 +45,19 @@ class NotesArchiveTest(unittest.TestCase):
         self.assertEqual(json.loads(before.splitlines()[0])["Id"], "a0X1")
 
 
+class CoveredLedgerTest(unittest.TestCase):
+    def test_published_reels_are_added_once(self):
+        from tools.sync_knowledge import archive_covered, covered_document
+
+        path = Path(tempfile.mkdtemp()) / "covered.jsonl"
+        rows = [{"External_Id__c": "R-1", "CreatedDate": "2026-12-01T07:40:10.000+0000", "Anime__r": {"Name": "Black Clover"},
+                 "Topic__c": "Yami's origin", "Knowledge_Ids__c": "BC-012,BC-016"}]
+        self.assertEqual(archive_covered(rows, path), 1)
+        self.assertEqual(archive_covered(rows, path), 0)
+        doc = covered_document(path).decode()
+        self.assertIn("## Black Clover - already covered", doc)
+        self.assertIn("2026-12-01: Yami's origin (facts BC-012, BC-016)", doc)
+
+
 if __name__ == "__main__":
     unittest.main()

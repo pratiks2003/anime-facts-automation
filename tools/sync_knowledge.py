@@ -208,6 +208,8 @@ def slug(text: str) -> str:
 def library_documents(name: str, notes: List[dict], root: Path = LIBRARIES_DIR) -> Dict[str, bytes]:
     """Seed files of one library + its agent notes (one "agent-notes-<topic>.txt" per topic)."""
     docs = {f.name: f.read_bytes() for f in sorted((root / name).glob("*.txt"))}
+    if name == "Senpai_Learnings" and root == LIBRARIES_DIR and COVERED_FILE.exists():
+        docs["covered-topics.txt"] = covered_document()
     by_topic = defaultdict(list)
     for n in notes:
         lib = n.get("Library__c") or "Senpai_Learnings"
@@ -256,6 +258,62 @@ def all_notes(live: List[dict], root: Path = LIBRARIES_DIR) -> List[dict]:
     for r in live:
         by_id[r.get("Id") or f"l{len(by_id)}"] = r
     return sorted(by_id.values(), key=lambda r: r.get("CreatedDate") or "")
+
+
+COVERED_FILE = ROOT / "knowledge" / "covered.jsonl"
+
+
+def published_reels(sf) -> List[dict]:
+    return sf.query("SELECT External_Id__c, CreatedDate, Anime__r.Name, Topic__c, Knowledge_Ids__c FROM Anime_Content__c "
+                    "WHERE Status__c = 'Published' AND Topic__c != null ORDER BY CreatedDate ASC LIMIT 2000") or []
+
+
+def archive_covered(rows: List[dict], path: Path = COVERED_FILE) -> int:
+    """Add every published Reel to the repo ledger knowledge/covered.jsonl (never removed). Returns how many were new.
+
+    The repeat check and the Planner's memory must outlive the org, which keeps Reels only ~120 days."""
+    known = set()
+    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+    for line in lines:
+        try:
+            known.add(json.loads(line)["id"])
+        except (ValueError, KeyError):
+            pass
+    new = []
+    for r in rows:
+        rid = r.get("External_Id__c")
+        if not rid or rid in known:
+            continue
+        known.add(rid)
+        new.append(json.dumps({"id": rid, "date": str(r.get("CreatedDate") or "")[:10],
+                               "show": ((r.get("Anime__r") or {}).get("Name")) or "", "topic": r.get("Topic__c") or "",
+                               "facts": [k.strip() for k in (r.get("Knowledge_Ids__c") or "").split(",") if k.strip()]},
+                              ensure_ascii=False, sort_keys=True))
+    if new:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as f:
+            f.write("".join(n + "\n" for n in new))
+    return len(new)
+
+
+def covered_document(path: Path = COVERED_FILE) -> bytes:
+    """Senpai_Learnings/covered-topics.txt: every story we already told, by show, newest first, so the Planner's
+    search finds it long after the 30-day list in its brief."""
+    by_show = defaultdict(list)
+    for line in (path.read_text(encoding="utf-8").splitlines() if path.exists() else []):
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        by_show[r.get("show") or "?"].append(r)
+    out = ["# Stories we already told (every published Reel)", "",
+           "A new Reel must not retell one of these: not the same story, not the same facts under a new title.", ""]
+    for show in sorted(by_show):
+        out += [f"## {show} - already covered"]
+        for r in sorted(by_show[show], key=lambda r: r.get("date") or "", reverse=True):
+            out.append(f"- {r.get('date')}: {r.get('topic')} (facts {', '.join(r.get('facts') or []) or '-'})")
+        out.append("")
+    return "\n".join(out).encode("utf-8")
 
 
 def archive_notes(live: List[dict], retired: set, root: Path = LIBRARIES_DIR) -> str:
@@ -336,6 +394,10 @@ def main(argv=None) -> int:
             return 0
         through = archive_notes(agent_notes(sf), retired_note_ids(sf))
         log(f"notes archived up to {through or '-'}")
+        try:
+            log(f"{archive_covered(published_reels(sf))} published Reel(s) added to knowledge/covered.jsonl")
+        except Exception as exc:
+            log(f"covered ledger not updated ({str(exc)[:120]})")
         if args.stamp_file:
             Path(args.stamp_file).write_text(through, encoding="utf-8")
         return 0

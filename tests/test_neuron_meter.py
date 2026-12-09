@@ -91,3 +91,44 @@ class DrainingHandsOverTheWholeRunTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExhaustedAllocationTests(unittest.TestCase):
+    """Cloudflare's "no" beats our own arithmetic."""
+
+    class FakeSF:
+        def __init__(self, counted):
+            self.counted = counted
+            self.written = {}
+
+        def query(self, q):
+            return [{"Calls__c": self.counted}]
+
+        def upsert(self, obj, key_field, key, fields):
+            self.written = fields
+
+    def test_the_day_is_recorded_as_spent_when_cloudflare_refuses(self):
+        from pipeline import neuron_ledger
+        from video.imagegen import FREE_NEURONS_PER_DAY
+
+        sf = self.FakeSF(3161)  # what we had counted on 9 Dec while every draw was refused
+        neuron_ledger.mark_exhausted(sf)
+        self.assertEqual(sf.written.get("Calls__c"), FREE_NEURONS_PER_DAY)
+        self.assertEqual(neuron_ledger.left_today(self.FakeSF(FREE_NEURONS_PER_DAY)), 0)
+
+    def test_an_already_spent_day_is_not_rewritten(self):
+        from pipeline import neuron_ledger
+        from video.imagegen import FREE_NEURONS_PER_DAY
+
+        sf = self.FakeSF(FREE_NEURONS_PER_DAY)
+        neuron_ledger.mark_exhausted(sf)
+        self.assertEqual(sf.written, {}, "nothing to say: the ledger already knows")
+
+    def test_a_write_failure_never_breaks_the_render(self):
+        from pipeline import neuron_ledger
+
+        class Broken(self.FakeSF):
+            def upsert(self, *a, **k):
+                raise RuntimeError("write failed")
+
+        neuron_ledger.mark_exhausted(Broken(10))  # must not raise

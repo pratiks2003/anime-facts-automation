@@ -772,6 +772,8 @@ def render_report(manifest: dict, quality: dict, qa_issues: List[str]) -> dict:
         "qa_issues": qa_issues,
         "duration_seconds": (manifest.get("validation") or {}).get("summary", {}).get("duration"),
         "shots_per_scene": manifest.get("shots"),
+        "frames_drawn": manifest.get("frames_drawn"),
+        "could_not_draw": manifest.get("could_not_draw"),
         "pictures_rejected": len(manifest.get("image_rejections") or []),
         "rejection_examples": (manifest.get("image_rejections") or [])[:5],
         "cover": manifest.get("designed_cover"),
@@ -1091,6 +1093,10 @@ def generate(args, sf) -> int:
         if neurons_spent:
             # bank it now: a render that fails validation still spent the neurons
             neuron_ledger.record(sf, neurons_spent)
+        if manifest.get("could_not_draw"):
+            # Cloudflare refused on the grounds that today's allocation is gone. Whatever our own sum says,
+            # nothing more can be drawn today, and the team must be told that rather than a number.
+            neuron_ledger.mark_exhausted(sf)
         if script.get("neurons_left") is not None:
             # a re-render draws from what is left after the first one
             script["neurons_left"] = max(0, script["neurons_left"] - neurons_spent)

@@ -55,3 +55,24 @@ class BankInQueueTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DrawReportingTests(unittest.TestCase):
+    """A Reel made entirely of fetched pictures must say so, not look like bad editing."""
+
+    def test_the_report_carries_what_we_drew_and_whether_we_could(self):
+        from pipeline.run_reel import render_report
+
+        manifest = {"frames_drawn": 0, "could_not_draw": True, "visual_qa": {"edit_score": 4.0},
+                    "validation": {"summary": {"duration": 32.4}}}
+        report = render_report(manifest, {}, [])
+        self.assertEqual(report["frames_drawn"], 0)
+        self.assertTrue(report["could_not_draw"],
+                        "an edit score of 4 means something different when nothing could be drawn")
+
+    def test_a_normal_render_reports_what_it_drew(self):
+        from pipeline.run_reel import render_report
+
+        report = render_report({"frames_drawn": 9, "could_not_draw": False, "validation": {"summary": {}}}, {}, [])
+        self.assertEqual(report["frames_drawn"], 9)
+        self.assertFalse(report["could_not_draw"])

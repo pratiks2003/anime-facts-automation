@@ -71,6 +71,27 @@ def record(sf, neurons: int) -> None:
             f"the ledger will undercount today")
 
 
+def mark_exhausted(sf) -> None:
+    """Cloudflare refused to draw because the day's free allocation is gone: believe it over our own count.
+
+    Our total is a sum of what we think each call cost. Cloudflare's is the one that decides whether a frame
+    gets drawn. On 9 Dec ours said 3,161 of 10,000 with 6,839 left while every image call came back "daily
+    free allocation exhausted", so the agents kept writing art direction for frames that could not be drawn
+    and the Editor kept ordering remakes of an edit that could not improve. When the two disagree, the day
+    is over: record it as spent, so what the team is shown matches what they can actually do.
+    """
+    try:
+        before = spent_today(sf) or 0
+        if before >= FREE_NEURONS_PER_DAY:
+            return
+        sf.upsert("AI_Usage__c", "Key__c", key(), {"Day__c": utc_day(), "Category__c": CATEGORY,
+                                                   "Calls__c": FREE_NEURONS_PER_DAY})
+        log(f"Cloudflare says the day's allocation is gone (we had counted {before}); "
+            f"recording the day as spent so the budget shown is the real one")
+    except Exception as exc:
+        log(f"could not record the exhausted allocation ({type(exc).__name__})")
+
+
 def publish(sf, left: Optional[int]) -> None:
     """Show the team what is left, so the model choice is theirs to make with real numbers, not a guess."""
     if left is None:

@@ -247,6 +247,7 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
             path, used = generator.generate(build_prompt(description, script["anime"], look), cache,
                                             seed=7000 + scene_index, prefer=model)
         except (QuotaExceeded, BudgetExhausted) as exc:
+            gather_media.quota_hit = True
             log(f"redraw: {exc}; fetching instead")
             return False
         except ImageGenError as exc:
@@ -255,9 +256,17 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
         while len(ai_pool) <= scene_index:
             ai_pool.append([])
         ai_pool[scene_index].insert(0, str(path))
+        gather_media.drawn = getattr(gather_media, "drawn", 0) + 1
         log(f"redrew scene {scene_index + 1} as asked: {used.rsplit('/', 1)[-1]} - {description[:60]}")
         return True
 
+    # Cloudflare telling us the day's allocation is gone is the single most important thing about a
+    # render - nothing can be drawn, so every frame is someone else's picture and the art direction the
+    # team wrote is unreachable. Until now it was a log line in a GitHub runner and nothing else: the
+    # agents were still being told they had thousands of Neurons, and the Editor kept ordering remakes
+    # of an edit that could not improve. It leaves here with the render.
+    gather_media.quota_hit = quota_hit
+    gather_media.drawn = sum(1 for a in scene_assets if a is not None and a.kind == "ai_image") + sum(len(x) for x in ai_pool)
     gather_media.redraw = redraw
     # The generator, not a number: redraws happen later, during the visual QA pass, and reading .spent here
     # recorded only the first pass - 8 Dec's five redraws went on the card and never reached the ledger.
@@ -691,6 +700,11 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         "missing_knowledge_ids": missing,
         "publishable": not errors and not unverified and not missing and bool(ids),
         "neurons_spent": getattr(getattr(gather_media, "generator", None), "spent", 0),
+        # How much of this Reel we actually drew, and whether we were allowed to draw at all. A Reel made
+        # entirely of fetched pictures cannot follow the team's art direction and will score badly on the
+        # edit, which is a fact about the day's budget, not about the editing.
+        "frames_drawn": getattr(gather_media, "drawn", 0),
+        "could_not_draw": bool(getattr(gather_media, "quota_hit", False)),
         "music": music_asset.to_dict() if music_asset else (music.name if music else None),
         "images": [a.to_dict() if a else None for a in scene_assets],
         "voice": voice,

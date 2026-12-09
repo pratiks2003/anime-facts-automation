@@ -499,6 +499,33 @@ automatic picture-swap round for bad slides) → slides uploaded as release asse
   ours), and the fallbacks for when no agent answered. Three more notes went to the library:
   Senpai_Craft/art-direction, /drawn-or-fetched, and Senpai_Platforms/image-budget was rewritten to say the model is theirs.
 
+- **Watched the first drawn Reel frame by frame, 9 Dec** (owner: "check the frames, the thing doesn't look like
+  Zoro"). They were right, and the Reel showed four separate defects of ours stacked on each other.
+  (a) **It was barely drawn at all.** The Visual Director was still briefed for the old world - `"wiki"` was the
+  default source and `"ai"` was "only for abstract ideas no wiki page can show" - so it emitted wiki subjects with
+  no `prompt`, `draw_extra_art` found nothing to draw, and the Reel was mostly fetched screenshots. The same
+  mistake as the QA brief: the pipeline changed and the agent that plans the shots was left on the old
+  instructions. Drawing is the default now and every shot carries a prompt.
+  (b) **The one drawn Zoro was a generic green-haired man** - no scar, no earrings, no swords. The brief said
+  prompts must have NO character names (true: FLUX refuses them) and then said nothing about what to write
+  instead. It now says to describe them. Verified against the live template: it returned "short spiky green hair,
+  a long scar over his left closed eye, three gold earrings in his left ear, green haramaki sash, three katana at
+  his waist", and chose `"official"` by itself for Shimotsuki Ushimaru, where the resemblance is the point.
+  (c) **Every drawn frame was shown in a box.** 768x1344 needs 1.657x to cover the overscanned canvas and the
+  renderer frames anything over 1.6x. Eight of ten shots came out "framed", which caps the edit score at 6 by the
+  editor's own rule - we were paying to draw art and then shrinking it onto a blur. 896x1600 needs 1.40x. Neuron
+  prices are computed from Cloudflare's published per-tile rates now, so they follow the size instead of going
+  stale: klein-4b 142, schnell 65, four Reels of ten frames plus redraws about 7,000 of the free 10,000.
+  (d) **The ledger had never recorded anything.** Salesforce rejects an upsert repeating the external id in the
+  body, and `record()` logged only the exception type, so the message was invisible. It also read the spend before
+  the redraws ran. Both fixed, 8 Dec's 470 backfilled.
+  Also: naming a character needed the weakest model, describing one does not, so the chosen model gets its chance;
+  and an explicit `"official"` is no longer drawn over now that every shot has a prompt.
+  **Not built, deliberately:** FLUX.2 image-to-image with an official portrait as reference would solve likeness
+  properly, and Cloudflare's pricing page charges "per input 512x512 tile", which implies it exists. But the field
+  name and encoding are undocumented on every model page and schema, so it stays unbuilt until Cloudflare
+  documents it or we can test it against the account. Owner's rule: never from memory, never on a guess.
+
 - **End-to-end scan, 8 Dec evening** (owner: "do a system check from end to end, don't use any memory, flag the
   stuffs"). Live org, GitHub, Apex, Python and the last run's logs, all read fresh. Clean: no Apex drift between
   repo and org, no secrets or personal data in the public repo, no failing workflows, all three platforms

@@ -986,7 +986,7 @@ def edit_score(manifest: dict) -> Optional[float]:
         return None
 
 
-def render_report(manifest: dict, quality: dict, qa_issues: List[str]) -> dict:
+def render_report(manifest: dict, quality: dict, qa_issues: List[str], assets: dict = None) -> dict:
     """What happened in this render, for the Showrunner agents (stored on the Reel)."""
     visual = dict(manifest.get("visual_qa") or {})
     visual.pop("renderer", None)
@@ -1000,6 +1000,7 @@ def render_report(manifest: dict, quality: dict, qa_issues: List[str]) -> dict:
         "qa_issues": qa_issues,
         "duration_seconds": (manifest.get("validation") or {}).get("summary", {}).get("duration"),
         "shots_per_scene": manifest.get("shots"),
+        "final_shots": manifest.get("final_shots") or [],
         "frames_drawn": manifest.get("frames_drawn"),
         "could_not_draw": manifest.get("could_not_draw"),
         "pictures_rejected": len(manifest.get("image_rejections") or []),
@@ -1007,6 +1008,10 @@ def render_report(manifest: dict, quality: dict, qa_issues: List[str]) -> dict:
         "scenes_short_of_pictures": manifest.get("scenes_short_of_pictures"),
         "rejection_examples": (manifest.get("image_rejections") or [])[:5],
         "cover": manifest.get("designed_cover"),
+        "video_asset": manifest.get("video"),
+        "cover_asset": manifest.get("cover"),
+        "manifest_asset": manifest.get("manifest"),
+        "final_assets": dict(manifest.get("final_assets") or {}, **({"public": dict(assets)} if assets else {})),
         "effects_used": manifest.get("effects_used"),
         "music": (manifest.get("music") or {}).get("title") if isinstance(manifest.get("music"), dict) else manifest.get("music"),
     }
@@ -1458,7 +1463,10 @@ def generate(args, sf) -> int:
         # including a revision the gate then threw away - so a Reel shipped its 8.2 script carrying the rejected
         # rewrite's 7.2, and the quality gate held it for a score it never had.
         **({"Quality_Score__c": script_score(quality)} if script_score(quality) is not None else {}),
-        "Render_Report__c": json.dumps(dict(render_report(manifest, quality, qa_issues),
+        "Render_Report__c": json.dumps(dict(render_report(manifest, quality, qa_issues,
+                                                           {"video": urls.get(f"{cid}.mp4"),
+                                                            "cover": urls.get(f"{cid}.jpg"),
+                                                            "voice": urls.get(f"{cid}-voice.mp4")}),
                                             trending_audio=dict(trending, video_url=urls.get(f"{cid}-voice.mp4")) if trending else None),
                                        ensure_ascii=False)[:131000],
     }

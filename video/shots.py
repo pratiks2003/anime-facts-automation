@@ -344,5 +344,6 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
     resolve_shots.rejections = rejections
     resolve_shots.wanted = wanted
     resolve_shots.boxed = boxed_total
+    resolve_shots.boxed_paths = {x for row in result for x in row if boxed.get(x)}
     resolve_shots.short_scenes = short
     return result

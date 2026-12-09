@@ -35,4 +35,41 @@ private class PromptRunnerTest {
         Assert.areEqual(1, u.Calls__c);
         Assert.areEqual(1, u.Failures__c);
     }
+
+    /**
+     * An LLM drops a quote now and then. Asking once and giving up cost us the whole agent team: on 9 Dec the
+     * Script Writer returned malformed JSON, ScriptStudio threw, and the Reel was written by the fallback writer
+     * with no Director score, no brief check and no shot list. Two of five runs that day lost the team this way.
+     */
+    @IsTest
+    static void aMalformedReplyIsAskedAgainRatherThanLosingTheAgent() {
+        PromptRunner.mock = new Map<String, List<String>>{
+            'Insta_Script_Writer' => new List<String>{
+                '{"title": "Broken" "scenes": []}',          // missing comma: unusable
+                '{"title":"Good","scenes":[{"role":"hook"}]}'
+            }
+        };
+
+        Test.startTest();
+        Map<String, Object> out = PromptRunner.runJson('Insta_Script_Writer', new Map<String, Object>{ 'a' => 1 });
+        Test.stopTest();
+
+        Assert.areEqual('Good', out.get('title'), 'the second ask should have been used');
+    }
+
+    @IsTest
+    static void anAgentThatNeverReturnsJsonStillFails() {
+        PromptRunner.mock = new Map<String, List<String>>{
+            'Insta_Script_Writer' => new List<String>{ '{"a" 1}', '{"a" 2}', '{"a" 3}' }
+        };
+
+        Test.startTest();
+        try {
+            PromptRunner.runJson('Insta_Script_Writer', new Map<String, Object>{ 'a' => 1 });
+            Assert.fail('should have given up after ' + PromptRunner.JSON_TRIES + ' tries');
+        } catch (PromptRunner.PromptException e) {
+            Assert.isTrue(e.getMessage().contains('invalid JSON'), e.getMessage());
+        }
+        Test.stopTest();
+    }
 }

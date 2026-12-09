@@ -948,6 +948,19 @@ def generate(args, sf) -> int:
                 script, quality = better
         except Exception as exc:
             log(f"Agentforce studio unavailable ({type(exc).__name__}: {str(exc)[:200]})")
+            # Say so where the team can see it. Falling back to the single-pass writer means this Reel had no
+            # Creative Director score, no brief check and no Visual Director shot list - so it is assembled from
+            # fetched pictures rather than drawn ones. It used to be one line in a log nobody reads.
+            try:
+                sf.request("POST", "sobjects/Agent_Activity__c", {
+                    "Agent__c": "Ops", "Action__c": "Craft problem", "Reel__c": cid, "Needs_Owner__c": False,
+                    "Severity__c": "warning",
+                    "Details__c": ("The agent studio could not be reached for this Reel, so it was written by the "
+                                   "fallback writer alone: no Director score, no brief check, no shot list, and the "
+                                   "frames were fetched rather than drawn. "
+                                   f"Cause: {type(exc).__name__}: {str(exc)[:1200]}")[:5000]})
+            except Exception:
+                pass
     if script is not None and not facts_pass(quality):
         # Outside the try above on purpose: this must not fall through to another writer and render anyway.
         # Failing here costs a minute and the slot is rescued at once on another topic; rendering it costs 15 and ends

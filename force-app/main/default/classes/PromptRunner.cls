@@ -13,9 +13,28 @@ public with sharing class PromptRunner {
     public class PromptException extends Exception {
     }
 
+    /** How many times one agent is asked again when its reply is not valid JSON. */
+    public static final Integer JSON_TRIES = 3;
+
     public static Map<String, Object> runJson(String templateName, Map<String, Object> request) {
-        String text = run(templateName, JSON.serialize(request));
-        return parseJson(text, templateName);
+        // An LLM drops a quote or a colon now and then. Asking once and giving up cost us the whole agent team:
+        // on 9 Dec the Script Writer returned malformed JSON, ScriptStudio threw, and the pipeline fell back to a
+        // single-pass writer - no Creative Director score, no brief check, no Visual Director shot list, so the
+        // Reel was assembled from fetched pictures and nobody was told. Two of five runs that day lost the team
+        // this way. A bad reply is a reason to ask again, not to run the channel without its agents.
+        String requestJson = JSON.serialize(request);
+        PromptException last;
+        for (Integer attempt = 0; attempt < JSON_TRIES; attempt++) {
+            String text = run(templateName, requestJson);
+            try {
+                return parseJson(text, templateName);
+            } catch (PromptException e) {
+                last = e;
+                System.debug(LoggingLevel.WARN, templateName + ': unusable reply on try ' + (attempt + 1)
+                    + ' of ' + JSON_TRIES + ' - ' + e.getMessage());
+            }
+        }
+        throw last;
     }
 
     public static String run(String templateName, String requestJson) {

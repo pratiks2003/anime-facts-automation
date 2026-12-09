@@ -98,7 +98,13 @@ private class ScriptStudioTest {
 
     @IsTest
     static void agentFailureSurfacesAs500() {
-        PromptRunner.mock = new Map<String, List<String>>{ ScriptStudio.WRITER => new List<String>{ 'not json at all' } };
+        // One unusable reply is retried now (PromptRunner.JSON_TRIES), because losing the whole agent team to a
+        // dropped quote is worse than asking again. It is a 500 only once the writer cannot do it at all.
+        List<String> junk = new List<String>();
+        for (Integer i = 0; i < PromptRunner.JSON_TRIES; i++) {
+            junk.add('not json at all');
+        }
+        PromptRunner.mock = new Map<String, List<String>>{ ScriptStudio.WRITER => junk };
         RestContext.response = new RestResponse();
         RestContext.request = new RestRequest();
         RestContext.request.requestBody = Blob.valueOf(JSON.serialize(request()));

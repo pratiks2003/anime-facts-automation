@@ -505,6 +505,38 @@ def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, bea
     return report
 
 
+def final_shot_inventory(renderer, narration) -> dict:
+    """Describe the shots and layouts that are in the renderer which actually encoded the Reel."""
+    boxed_paths = set(getattr(resolve_shots, "boxed_paths", set()) or ())
+    per_scene = [0] * len(narration.scenes)
+    final_shots = []
+    for i, shot in enumerate(renderer.shots):
+        scene_index = next((k for k, scene in enumerate(narration.scenes)
+                            if scene.start <= shot.start < scene.end + 0.01),
+                           len(narration.scenes) - 1)
+        if 0 <= scene_index < len(per_scene):
+            per_scene[scene_index] += 1
+        source = str(shot.source or "")
+        if not source:
+            layout = "none"
+        elif Path(source).is_dir():
+            layout = "clip"
+        else:
+            layout = "boxed" if source in boxed_paths else "full_bleed"
+        final_shots.append({
+            "shot": i + 1,
+            "scene": scene_index + 1 if scene_index >= 0 else None,
+            "source": source,
+            "kind": "clip" if layout == "clip" else "picture",
+            "layout": layout,
+        })
+    return {
+        "shots": per_scene,
+        "shots_boxed": sum(1 for shot in final_shots if shot["layout"] == "boxed"),
+        "final_shots": final_shots,
+    }
+
+
 def gather_clips(script: dict, cache: Path, style: dict, inspector, accounts) -> List[str]:
     """Short anime video clips (official trailer / official accounts' Reels about this show), inspected."""
     from .clips import find_clips
@@ -736,12 +768,21 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
     log(f"encode done in {time.time() - t1:.1f}s")
 
     errors, warnings, summary = validate_video(str(out / "video.mp4"))
+    final_shots = final_shot_inventory(renderer, narration)
     manifest = {
         "id": script["id"],
         "anime": script["anime"],
         "mode": script["mode"],
         "video": str(out / "video.mp4"),
         "cover": str(out / "cover.jpg"),
+        "manifest": str(out / "manifest.json"),
+        "final_assets": {
+            "video": str(out / "video.mp4"),
+            "cover": str(out / "cover.jpg"),
+            "manifest": str(out / "manifest.json"),
+            "timeline": str(out / "timeline.json"),
+            "captions": str(out / "captions.srt"),
+        },
         "thumb_offset_ms": int(thumb_t * 1000),
         "designed_cover": cover_info,
         "effects_used": getattr(renderer, "fx_used", []),
@@ -765,7 +806,7 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         "could_not_draw": bool(getattr(gather_media, "quota_hit", False)),
         # Known from the shot list before a frame is rendered, and both are things the Editor marks a Reel
         # down for. Put them where the agents read, not only in a CI log nobody opens.
-        "shots_boxed": getattr(resolve_shots, "boxed", 0),
+        "shots_boxed": final_shots["shots_boxed"],
         "scenes_short_of_pictures": getattr(resolve_shots, "short_scenes", []),
         "music": music_asset.to_dict() if music_asset else (music.name if music else None),
         "images": [a.to_dict() if a else None for a in scene_assets],
@@ -774,7 +815,8 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         "image_rejections": image_rejections,
         "picture_hashes": picture_hashes(renderer) if cinematic else [],
         "visual_qa": visual_qa,
-        "shots": [len(row) for row in shots] if cinematic else None,
+        "shots": final_shots["shots"] if cinematic else None,
+        "final_shots": final_shots["final_shots"] if cinematic else [],
         "validation": {"errors": errors, "warnings": warnings, "summary": summary},
         "render_seconds": round(time.time() - t0, 1),
     }

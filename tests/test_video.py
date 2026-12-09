@@ -240,6 +240,28 @@ class CinematicRendererTests(unittest.TestCase):
             self.assertTrue(dict((w.text, k) for w, k in r.words)["Luffy"] is False)  # first word isn't "proper noun" coloured
             self.assertTrue(dict((w.text, k) for w, k in r.words)["swim"])
 
+    def test_final_inventory_counts_only_the_shots_that_will_be_encoded(self):
+        from types import SimpleNamespace
+        from video.render import final_shot_inventory
+        from video.shots import resolve_shots
+        from video.tts import Narration
+
+        scenes = [SceneTiming(0, "hook", "One", 0.0, 3.0, []),
+                  SceneTiming(1, "outro", "Two", 3.0, 6.0, [])]
+        narration = Narration(audio=np.zeros(6 * 24000), sample_rate=24000, scenes=scenes)
+        renderer = SimpleNamespace(shots=[
+            SimpleNamespace(start=0.5, source="/tmp/boxed.jpg"),
+            SimpleNamespace(start=3.5, source="/tmp/full.jpg"),
+        ])
+        resolve_shots.boxed_paths = {"/tmp/boxed.jpg"}
+        try:
+            inventory = final_shot_inventory(renderer, narration)
+        finally:
+            resolve_shots.boxed_paths = set()
+        self.assertEqual(inventory["shots"], [1, 1])
+        self.assertEqual(inventory["shots_boxed"], 1)
+        self.assertEqual([s["layout"] for s in inventory["final_shots"]], ["boxed", "full_bleed"])
+
 
 class AudioLibraryTests(unittest.TestCase):
     INDEX = {"music": [

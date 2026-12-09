@@ -76,3 +76,22 @@ class DrawReportingTests(unittest.TestCase):
         report = render_report({"frames_drawn": 9, "could_not_draw": False, "validation": {"summary": {}}}, {}, [])
         self.assertEqual(report["frames_drawn"], 9)
         self.assertFalse(report["could_not_draw"])
+
+    def test_the_report_exposes_the_final_public_assets(self):
+        from pipeline.run_reel import render_report
+
+        manifest = {
+            "video": "/tmp/output/video.mp4",
+            "cover": "/tmp/output/cover.jpg",
+            "manifest": "/tmp/output/manifest.json",
+            "final_shots": [{"shot": 1, "layout": "full_bleed", "source": "/tmp/a.jpg"}],
+            "shots": [1],
+            "shots_boxed": 0,
+        }
+        report = render_report(manifest, {}, [], {"video": "https://example.org/final.mp4",
+                                                   "cover": "https://example.org/cover.jpg"})
+        self.assertEqual(report["final_assets"]["public"]["video"], "https://example.org/final.mp4")
+        self.assertEqual(report["video_asset"], "/tmp/output/video.mp4")
+        self.assertEqual(report["shots_per_scene"], [1])
+        self.assertEqual(report["shots_boxed"], 0)
+        self.assertEqual(report["final_shots"][0]["layout"], "full_bleed")

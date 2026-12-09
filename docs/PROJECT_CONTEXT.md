@@ -71,7 +71,10 @@ Older v1 architecture notes: `docs/ARCHITECTURE.md` (partly outdated - slots, wr
   - External Client App **InstaAgent_Knowledge_Sync** (client credentials, **runs as the owner**, API scope only) - used ONLY by the
     Data 360 library sync step (GitHub secrets `SF_KB_CLIENT_ID/SECRET`).
 - **Named Credential** `GitHub_API` (Apex → GitHub workflow dispatch). `GitHub_Repository__c` in settings.
-- **Storage:** 5 MB data (most records = 2 KB). Nightly `DataRetention` keeps it ~1-2.5 MB (see §9).
+- **Storage:** 5 MB data (most records = 2 KB). Nightly `DataRetention` keeps it ~1-2.5 MB (see §9). Since 10 Dec every
+  growing object is bounded: agent notes are saved to `knowledge/libraries/*/notes.jsonl` by the daily knowledge job, which then
+  sets `Notes_Archived_Through__c` (NotesArchivedResource); only notes up to that point past the newest 150 are deleted, and the
+  libraries are built from archive + live notes. Strategy changes: judged ones go after 60 days, cap 120. Playbook is a fixed key set.
 
 ### Settings (`InstaAgent_Settings__c`, custom setting)
 Automation_Enabled, Dry_Run (false = live), Auto_Approve, Two/Three_Reels_Per_Day, slot times

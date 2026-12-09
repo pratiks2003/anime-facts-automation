@@ -753,8 +753,9 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
     sfx_track = None
     if cinematic:
         events = audio_library.sfx_events(scene_starts, roles, [sh.start for sh in renderer.shots], duration, style)
-        sfx_track = audio_library.build_sfx_track(duration, events, script["id"], Path(out_root) / "_media_cache" / "audio", SFX_SR)
-        log(f"sfx: {len(events)} library effects ({style['sfx_density']})" if sfx_track is not None else "sfx: synthesized")
+        sfx_track = audio_library.build_sfx_track(duration, events, script["id"], Path(out_root) / "_media_cache" / "audio", SFX_SR,
+                                                  style=style)
+        log(f"sfx: {len(events)} library effects ({style.get('sfx_palette', 'cinematic')}, {style['sfx_density']})" if sfx_track is not None else "sfx: synthesized")
     sf.write(out / "sfx.wav", sfx_track if sfx_track is not None else build_sfx_track(duration, scene_starts, roles), SFX_SR)
     music = local_music or (Path(music_asset.path) if music_asset else None)
     log(f"mixing audio (music: {music_asset.credit() if music_asset else (music.name if music else 'none')})")

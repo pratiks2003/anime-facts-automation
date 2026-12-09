@@ -27,6 +27,7 @@ DEFAULT_STYLE: Dict[str, Any] = {
     "voice_speed": 1.1,           # Kokoro speed (1.1 ~ 185 words/min: clear and human; owner asked for slower reading)
     "music_gain_db": -7.0,        # music bed relative to the voice in pauses (reference Reels sit ~ -7 dB)
     "sfx_density": "medium",      # low | medium | high
+    "sfx_palette": "cinematic",   # cinematic | epic | mystery | emotional | playful | off (video/audio_library.SOUND_GUIDE)
     "outro_cta": True,
     "target_seconds": 45,
     "clip_ratio": 0.5,            # share of shots that are short anime video clips (when clips are available)
@@ -58,6 +59,7 @@ _CHOICES = {
                 "pop_art", "vhs", "bloom", "noir", "sunset", "ink_wash"),
     "transition": ("cut", "flash", "glitch"),
     "sfx_density": ("low", "medium", "high"),
+    "sfx_palette": ("cinematic", "epic", "mystery", "emotional", "playful", "off"),
     "voice_gender": ("male", "female"),
     "landscape": ("pan", "framed"),
 }
@@ -145,10 +147,20 @@ def style_limits() -> Dict[str, Any]:
                                      "art far enough to disfigure a face (owner, 9 Dec). Pick any other grade and it "
                                      "stands, and on a Reel we drew ourselves 'none' stands too."},
             "looks": house_looks(),
+            "sounds": sound_palettes(),
+            "sfx_palette": "The sound effects for this Reel. You cannot hear them, so 'sounds' says what each palette "
+                           "sounds like. Match the story's feel: a sparkle chime under a death scene, or a boxing punch "
+                           "under a quiet secret, is what makes a Reel feel cheap. sfx_density sets how many cuts get one.",
             "scene_looks": "Optional: a different look for some scenes, as {role or scene number: look}, e.g. "
                            "{\"hook\": \"neon\", \"3\": \"noir\", \"outro\": \"bloom\"}. Everything else uses "
                            "'grading'. One or two accents read as deliberate; a new look every scene reads as random.",
             "defaults": DEFAULT_STYLE}
+
+
+def sound_palettes() -> Dict[str, str]:
+    from .audio_library import SOUND_GUIDE
+
+    return dict(SOUND_GUIDE)
 
 
 def house_looks() -> Dict[str, str]:

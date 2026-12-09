@@ -284,12 +284,30 @@ class AudioLibraryTests(unittest.TestCase):
     def test_sfx_events_follow_density(self):
         from video.audio_library import sfx_events
         shots = [0.0, 2.5, 5.0, 7.5, 10.0, 12.5]
-        low = sfx_events([0.0, 5.0, 10.0], ["hook", "fact", "outro"], shots, 15.0, {"sfx_density": "low", "transition": "glitch"})
-        high = sfx_events([0.0, 5.0, 10.0], ["hook", "fact", "outro"], shots, 15.0, {"sfx_density": "high", "transition": "glitch"})
+        low = sfx_events([0.0, 5.0, 10.0], ["hook", "fact", "outro"], shots, 15.0, {"sfx_density": "low"})
+        high = sfx_events([0.0, 5.0, 10.0], ["hook", "fact", "outro"], shots, 15.0, {"sfx_density": "high"})
         self.assertGreater(len(high), len(low))
-        self.assertIn("glitch", [r for _, r, _ in high])
-        self.assertIn("riser", [r for _, r, _ in low])
         self.assertEqual(low[0][1], "boom")
+
+    def test_no_sparkle_unless_playful(self):
+        # 10 Dec: every Reel ended its twist on a riser + "Sparkling Star" chime; the owner found it irritating
+        from video.audio_library import sfx_events
+        scenes, roles = [0.0, 5.0, 10.0, 15.0], ["hook", "fact", "twist", "outro"]
+        for palette in ["cinematic", "epic", "mystery", "emotional", "off"]:
+            ev = [r for _, r, _ in sfx_events(scenes, roles, scenes, 20.0, {"sfx_palette": palette})]
+            self.assertNotIn("sparkle", ev, palette)
+        cinematic = [r for _, r, _ in sfx_events(scenes, roles, scenes, 20.0, {})]
+        self.assertIn("swell", cinematic)
+        self.assertIn("reveal", cinematic)
+        self.assertEqual(sfx_events(scenes, roles, scenes, 20.0, {"sfx_palette": "off"}), [])
+
+    def test_palette_keeps_cartoon_clips_out(self):
+        from video.audio_library import pool
+        by_role = {"whoosh": [{"title": "Cartoony whooshes"}, {"title": "Deep Whoosh #1"}],
+                   "impact": [{"title": "PUNCH-BOXING-01.wav"}, {"title": "Soft Cinematic Impact"}]}
+        from video.audio_library import PALETTES
+        self.assertEqual([e["title"] for e in pool(by_role, "whoosh", PALETTES["cinematic"]["avoid"])], ["Deep Whoosh #1"])
+        self.assertEqual([e["title"] for e in pool(by_role, "reveal", PALETTES["cinematic"]["avoid"])], ["Soft Cinematic Impact"])
 
     def test_snap_to_beats(self):
         from video.audio_library import snap_to_beats

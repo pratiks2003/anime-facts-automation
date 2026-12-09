@@ -87,6 +87,14 @@
     "medium",
     "high"
    ],
+   "sfx_palette": [
+    "cinematic",
+    "epic",
+    "mystery",
+    "emotional",
+    "playful",
+    "off"
+   ],
    "transition": [
     "cut",
     "flash",
@@ -117,6 +125,7 @@
    "parallax": 0.0,
    "scene_looks": {},
    "sfx_density": "medium",
+   "sfx_palette": "cinematic",
    "shake": 0.5,
    "show_brand": false,
    "show_headline": false,
@@ -193,6 +202,15 @@
    ]
   },
   "scene_looks": "Optional: a different look for some scenes, as {role or scene number: look}, e.g. {\"hook\": \"neon\", \"3\": \"noir\", \"outro\": \"bloom\"}. Everything else uses 'grading'. One or two accents read as deliberate; a new look every scene reads as random.",
+  "sfx_palette": "The sound effects for this Reel. You cannot hear them, so 'sounds' says what each palette sounds like. Match the story's feel: a sparkle chime under a death scene, or a boxing punch under a quiet secret, is what makes a Reel feel cheap. sfx_density sets how many cuts get one.",
+  "sounds": {
+   "cinematic": "Film-trailer feel, the default. A deep sub boom opens; soft air whooshes on scene changes; a reverse-cymbal swell rises for a second into the twist and lands on a big reverberant cinematic hit. No chimes, no cartoon sounds. Fits lore, reveals, facts, most Reels.",
+   "emotional": "Almost silent so the voice and music carry it. Soft wind between scenes and a gentle swell into the twist, no hits at all. Fits deaths, sacrifices, farewells, bittersweet backstories.",
+   "epic": "Battle energy. Taiko drum hits and booms, sword swishes on cuts, a dark tension riser into the twist that lands on a taiko + boom. Fits fights, power-ups, rankings, hype moments.",
+   "mystery": "Quiet and uneasy. A low boom, wind gusts between scenes, a heartbeat that builds before the twist, then one low reveal hit. Fits villains, secrets, dark theories, horror.",
+   "off": "No sound effects, only voice and music.",
+   "playful": "Light and bouncy. Cartoon whooshes, glitch blips, a ding on each rank, a sparkle chime at the end. Fits comedy, cute characters, gags. Wrong for anything serious."
+  },
   "text": {
    "art_direction": "max 300 chars. How the art we DRAW should look. Characters are NOT drawn - we draw them badly, and a face a fan does not recognise costs more than a fetched one, so any scene showing a named character gets real anime art and the Neurons go on places, objects, weather and mood (owner, 9 Dec). Write this for those: model - medium, shading, palette, lighting, composition. This is the channel's visual identity: a style that looks like every other style is what makes a feed read as mass-produced. It only reaches frames we draw, so on a day the Neuron allocation is gone it reaches nothing - the render report says frames_drawn and could_not_draw, and a low edit score on such a Reel is about the budget, not the editing. '' = the house look, which is 'high quality anime key visual illustration, cel shading, vibrant saturated colors, dramatic cinematic lighting, dynamic composition, detailed background'. These are always added for you and are not yours to change: vertical 9:16 framing, no text, no letters, no watermark, no logo, no speech bubbles.",
    "grading_note": "grading runs over EVERY picture - fetched frame, official clip and drawn shot alike - so a Reel cannot end up in two visual languages. One floor you cannot switch off: when a Reel is built entirely from fetched pictures, 'none' becomes 'cinematic', the gentlest house look. Other people's frames published untouched are not ours; a light grade makes the Reel read as one piece without pushing the art far enough to disfigure a face (owner, 9 Dec). Pick any other grade and it stands, and on a Reel we drew ourselves 'none' stands too.",

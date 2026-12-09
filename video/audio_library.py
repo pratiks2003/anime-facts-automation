@@ -2,8 +2,8 @@
 
 - Music: per-mood CC BY / CC0 tracks. The Music Supervisor agent picks among candidates that fit the
   format; tracks used in recent Reels are excluded so the channel never sounds the same twice in a row.
-- SFX: CC0 effects per role (whoosh, glitch, impact, boom, riser, drop, sparkle, ding), placed on the
-  actual shot changes with a density chosen by the style.
+- SFX: CC0 effects per role (whoosh, impact, boom, reveal, swell, taiko, sword, wind, heartbeat, riser, glitch, ding,
+  sparkle...), placed on the actual shot changes in the sound palette the agents chose (PALETTES / SOUND_GUIDE).
 - Beats: a light numpy beat tracker so shot changes can land on the music's beat.
 """
 
@@ -128,7 +128,46 @@ def pick_music(format_name: str, mood: str, seed: str, cache: Path, recent: Sequ
 # ------------------------------------------------------------------ SFX
 
 DENSITY_EVERY = {"low": 0, "medium": 2, "high": 1}  # a cut effect on every Nth shot change (0 = scene changes only)
-CUT_ROLES = {"glitch": "glitch", "flash": "whoosh", "cut": "whoosh"}
+
+# SOUND PALETTES. The agents pick one per Reel (style "sfx_palette"); they cannot hear, so SOUND_GUIDE says in words what
+# each sounds like. Until 10 Dec every Reel ended its twist with the same riser and a "Sparkling Star" chime whatever the
+# story, and boxing punches and cartoon whooshes turned up in serious Reels: the owner called it irritating. Each palette
+# names the library role for each moment; "avoid" keeps clips whose titles do not fit that feel out of its pools.
+_PLAYFUL_WORDS = ["cartoon", "sparkl", "shimmer", "twinkle", "ding", "bell", "correct", "glass", "inhale", "boing", "pop"]
+PALETTES: Dict[str, dict] = {
+    "cinematic": {"open": [("boom", 0.75), ("reveal", 0.45)], "scene": ("whoosh", 0.4), "cut": ("whoosh", 0.22),
+                  "twist_pre": ("swell", 0.35, 1.0), "twist": [("reveal", 0.6)], "rank": [("reveal", 0.5)],
+                  "outro": [], "avoid": _PLAYFUL_WORDS + ["punch", "boxing", "glitch"]},
+    "epic": {"open": [("taiko", 0.9), ("boom", 0.55)], "scene": ("whoosh", 0.5), "cut": ("sword", 0.3),
+             "twist_pre": ("tension", 0.4, 1.5), "twist": [("taiko", 0.8), ("boom", 0.45)], "rank": [("impact", 0.6)],
+             "outro": [("boom", 0.45)], "avoid": _PLAYFUL_WORDS},
+    "mystery": {"open": [("boom", 0.65)], "scene": ("wind", 0.32), "cut": None,
+                "twist_pre": ("heartbeat", 0.45, 1.8), "twist": [("reveal", 0.5)], "rank": [("reveal", 0.45)],
+                "outro": [], "avoid": _PLAYFUL_WORDS + ["punch", "boxing", "glitch", "energy"]},
+    "emotional": {"open": [], "scene": ("wind", 0.22), "cut": None, "twist_pre": ("swell", 0.3, 1.2), "twist": [],
+                  "rank": [], "outro": [], "avoid": _PLAYFUL_WORDS + ["punch", "boxing", "glitch", "hit", "boom", "energy"]},
+    "playful": {"open": [("boom", 0.8), ("impact", 0.5)], "scene": ("whoosh", 0.55), "cut": ("glitch", 0.35),
+                "twist_pre": ("riser", 0.4, 1.2), "twist": [("impact", 0.55)], "rank": [("ding", 0.5)],
+                "outro": [("sparkle", 0.4)], "avoid": []},
+    "off": {"open": [], "scene": None, "cut": None, "twist_pre": None, "twist": [], "rank": [], "outro": [], "avoid": []},
+}
+SOUND_GUIDE: Dict[str, str] = {
+    "cinematic": "Film-trailer feel, the default. A deep sub boom opens; soft air whooshes on scene changes; a reverse-"
+                 "cymbal swell rises for a second into the twist and lands on a big reverberant cinematic hit. No chimes, "
+                 "no cartoon sounds. Fits lore, reveals, facts, most Reels.",
+    "epic": "Battle energy. Taiko drum hits and booms, sword swishes on cuts, a dark tension riser into the twist that "
+            "lands on a taiko + boom. Fits fights, power-ups, rankings, hype moments.",
+    "mystery": "Quiet and uneasy. A low boom, wind gusts between scenes, a heartbeat that builds before the twist, then "
+               "one low reveal hit. Fits villains, secrets, dark theories, horror.",
+    "emotional": "Almost silent so the voice and music carry it. Soft wind between scenes and a gentle swell into the "
+                 "twist, no hits at all. Fits deaths, sacrifices, farewells, bittersweet backstories.",
+    "playful": "Light and bouncy. Cartoon whooshes, glitch blips, a ding on each rank, a sparkle chime at the end. Fits "
+               "comedy, cute characters, gags. Wrong for anything serious.",
+    "off": "No sound effects, only voice and music.",
+}
+# A role the library has no clips for yet borrows the nearest one.
+ROLE_FALLBACK = {"reveal": ["impact", "boom"], "swell": ["riser"], "tension": ["riser"], "taiko": ["boom", "impact"],
+                 "sword": ["whoosh"], "wind": ["whoosh"], "heartbeat": ["boom"]}
 
 
 def decode(path: Path, sr: int) -> np.ndarray:
@@ -137,32 +176,49 @@ def decode(path: Path, sr: int) -> np.ndarray:
     return np.frombuffer(raw, dtype=np.float32).copy()
 
 
+def palette_of(style: dict) -> dict:
+    return PALETTES.get(str(style.get("sfx_palette") or "cinematic"), PALETTES["cinematic"])
+
+
 def sfx_events(scene_starts: List[float], roles: List[str], shot_starts: List[float], total: float,
                style: dict) -> List[tuple]:
-    """[(time, role, gain)] for the whole Reel."""
+    """[(time, role, gain)] for the whole Reel, in the Reel's sound palette."""
+    pal = palette_of(style)
     events = []
     if scene_starts:
-        events.append((0.0, "boom", 0.9))
-        events.append((0.02, "impact", 0.6))
+        events += [(0.0 if i == 0 else 0.02, role, gain) for i, (role, gain) in enumerate(pal["open"])]
     every = DENSITY_EVERY.get(style.get("sfx_density", "medium"), 2)
-    cut = CUT_ROLES.get(style.get("transition", "glitch"), "whoosh")
     scene_set = {round(s, 2) for s in scene_starts[1:]}
     for i, t in enumerate(shot_starts[1:], start=1):
         if round(t, 2) in scene_set:
-            events.append((max(0.0, t - 0.08), "whoosh", 0.55))
-        elif every and i % every == 0:
-            events.append((max(0.0, t - 0.03), cut, 0.35))
+            if pal["scene"]:
+                events.append((max(0.0, t - 0.08), *pal["scene"]))
+        elif pal["cut"] and every and i % every == 0:
+            events.append((max(0.0, t - 0.03), *pal["cut"]))
     for start, role in zip(scene_starts, roles):
-        if role in ("rank", "twist"):
-            events.append((start + 0.05, "impact", 0.55))
-        if role == "outro":
-            events.append((max(0.0, start - 1.2), "riser", 0.4))
-            events.append((start, "sparkle", 0.45))
+        if role == "twist":
+            if pal["twist_pre"]:
+                pre_role, gain, lead = pal["twist_pre"]
+                events.append((max(0.0, start - lead), pre_role, gain))
+            events += [(start + 0.05, r, g) for r, g in pal["twist"]]
+        elif role == "rank":
+            events += [(start + 0.05, r, g) for r, g in pal["rank"]]
+        elif role == "outro":
+            events += [(start, r, g) for r, g in pal["outro"]]
     return sorted(e for e in events if e[0] < total - 0.2)
 
 
+def pool(by_role: Dict[str, List[dict]], role: str, avoid: List[str]) -> List[dict]:
+    """Clips for a role that fit the palette, falling back to the nearest role the library has."""
+    for r in [role] + ROLE_FALLBACK.get(role, []):
+        fits = [e for e in by_role.get(r, []) if not any(w in (e.get("title") or "").lower() for w in avoid)]
+        if fits:
+            return fits
+    return []
+
+
 def build_sfx_track(total: float, events: List[tuple], seed: str, cache: Path, sr: int = 48000,
-                    index: Optional[dict] = None) -> Optional[np.ndarray]:
+                    index: Optional[dict] = None, style: Optional[dict] = None) -> Optional[np.ndarray]:
     """Mix library SFX at the event times; None if the library is unavailable (caller falls back to synth SFX)."""
     index = index if index is not None else load_index()
     by_role: Dict[str, List[dict]] = {}
@@ -170,6 +226,7 @@ def build_sfx_track(total: float, events: List[tuple], seed: str, cache: Path, s
         by_role.setdefault(e["key"], []).append(e)
     if not by_role:
         return None
+    avoid = palette_of(style or {})["avoid"]
     rng = random.Random(seed)
     tag = index.get("sfx_release", "sfx-library")
     clips: Dict[str, np.ndarray] = {}
@@ -177,7 +234,7 @@ def build_sfx_track(total: float, events: List[tuple], seed: str, cache: Path, s
     placed = 0
     last_variant: Dict[str, str] = {}
     for t, role, gain in events:
-        options = by_role.get(role) or by_role.get("whoosh") or []
+        options = pool(by_role, role, avoid)
         if not options:
             continue
         choices = [o for o in options if o["file"] != last_variant.get(role)] or options

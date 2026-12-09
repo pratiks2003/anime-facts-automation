@@ -58,6 +58,14 @@ SFX_QUERIES = {
     "sparkle": ["sparkle", "magic shimmer", "twinkle"],
     "glitch": ["glitch", "digital glitch"],
     "ding": ["ding", "correct answer", "bell notification"],
+    # 10 Dec: the cinematic / epic / mystery / emotional palettes (video/audio_library.PALETTES)
+    "reveal": ["cinematic hit reverb", "trailer hit", "dramatic hit"],
+    "swell": ["reverse cymbal", "cymbal swell", "reverse swell"],
+    "tension": ["tension riser dark", "suspense riser", "horror riser"],
+    "taiko": ["taiko", "taiko drum hit", "japanese drum"],
+    "sword": ["sword swing", "katana", "sword whoosh"],
+    "wind": ["wind gust", "wind whoosh", "soft wind"],
+    "heartbeat": ["heartbeat", "heart beat slow"],
 }
 
 

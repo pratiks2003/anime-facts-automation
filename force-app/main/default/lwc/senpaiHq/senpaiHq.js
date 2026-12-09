@@ -75,6 +75,7 @@ export default class SenpaiHq extends LightningElement {
     tab = 'now';
     token;
     showLogin = false;
+    player = null;
     showPassword = false;
     loginError;
     busy = false;
@@ -371,6 +372,14 @@ export default class SenpaiHq extends LightningElement {
     get readyCount() { return this.bank.ready || 0; }
     get buildingCount() { return this.bank.building || 0; }
     get heldCount() { return this.bank.held || 0; }
+    watch(e) {
+        e.stopPropagation();
+        const b = (this.bank.items || []).find((x) => x.id === e.currentTarget.dataset.id);
+        if (b && b.video) this.player = { src: b.video, id: b.id, title: b.show || b.id };
+    }
+    closePlayer() {
+        this.player = null;
+    }
     toggleTile(e) {
         const id = e.currentTarget.dataset.id;
         if (!id) return;

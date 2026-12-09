@@ -241,6 +241,9 @@
                                     <template lwc:if={b.scoreText}>
                                         <div class="tile-score">{b.scoreText}</div>
                                     </template>
+                                    <template lwc:if={b.video}>
+                                        <button class="btn small" data-id={b.id} onclick={watch}>👀 Watch</button>
+                                    </template>
                                     <template lwc:if={b.canPost}>
                                         <button class="btn go small" data-id={b.id} onclick={postNow} disabled={busy}>▶ Post now</button>
                                     </template>
@@ -258,7 +261,6 @@
                                             <div>{b.id} · {b.format}</div>
                                             <div>{b.age} · {b.expires}</div>
                                             <template lwc:if={b.hold}><div class="hold">{b.hold}</div></template>
-                                            <template lwc:if={b.video}><a href={b.video} target="_blank" rel="noopener">▶ Watch it</a></template>
                                             <template lwc:if={b.run}><a href={b.run} target="_blank" rel="noopener">GitHub run ↗</a></template>
                                         </div>
                                     </template>
@@ -350,6 +352,20 @@
                     <button class="btn go" type="submit" disabled={busy}>Save</button>
                     <button class="link" type="button" onclick={closeLogin}>Cancel</button>
                 </form>
+            </div>
+        </template>
+
+        <!-- video player -->
+        <template lwc:if={player}>
+            <div class="modal player-modal" onclick={closePlayer}>
+                <div class="player" onclick={stop}>
+                    <div class="player-top">
+                        <b>{player.title}</b>
+                        <button class="link" type="button" onclick={closePlayer}>✕ Close</button>
+                    </div>
+                    <video src={player.src} controls autoplay playsinline preload="auto"></video>
+                    <div class="fine">{player.id} · if it doesn't start, tap ▶ · <a href={player.src} target="_blank" rel="noopener">open the file</a></div>
+                </div>
             </div>
         </template>
 

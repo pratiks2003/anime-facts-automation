@@ -281,7 +281,7 @@ public without sharing class SenpaiControlRoom {
                 'run' => j == null ? null : j.Run_URL__c,
                 'hold' => clean(c.Hold_Reason__c, 300), 'edit' => c.Edit_Score__c, 'quality' => c.Quality_Score__c,
                 'ageMin' => ageMin, 'expiresInMin' => ReelQueue.TTL_HOURS * 60 - ageMin,
-                'cover' => c.Cover_URL__c, 'video' => st == 'ready' ? c.Video_URL__c : null
+                'cover' => c.Cover_URL__c, 'video' => (st == 'ready' || st == 'held') ? c.Video_URL__c : null
             });
         }
         return new Map<String, Object>{ 'items' => items, 'target' => ReelQueue.TARGET, 'ready' => readyCount,

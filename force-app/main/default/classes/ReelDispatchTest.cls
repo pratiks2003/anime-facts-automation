@@ -147,6 +147,31 @@ private class ReelDispatchTest {
     }
 
     @IsTest
+    static void aFinishedReelIsNotThrownAwayWhenTheBuildsRunOut() {
+        // Q-20261209-192705, 9 Dec: edit 8, quality 7.5, the best Reel of the day, binned by the cap with
+        // "without a Reel worth posting". The cap exists to stop building, not to judge what is already built.
+        InstaAgentTestUtil.settings(true, false);
+        Anime_Content__c c = reel('Rendered');
+        c.Attempts__c = ReelDispatchQueueable.MAX_BUILDS;
+        c.Slot__c = ReelQueue.SLOT;
+        c.Approval_Status__c = 'Pending';
+        c.Edit_Score__c = 8;
+        update c;
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        Test.startTest();
+        ReelDispatchQueueable.run(new List<Id>{ c.Id }, ReelDispatchQueueable.GENERATE);
+        Test.stopTest();
+
+        Anime_Content__c after = [SELECT Status__c, Approval_Status__c, Hold_Reason__c, Edit_Score__c
+                                  FROM Anime_Content__c WHERE Id = :c.Id];
+        Assert.areEqual('Rendered', after.Status__c, 'the Reel that was already made is kept');
+        Assert.areEqual('Pending', after.Approval_Status__c, 'the Editor still decides, the cap does not');
+        Assert.areEqual(8, after.Edit_Score__c, 'its score is untouched');
+        Assert.isTrue(after.Hold_Reason__c.contains('Out of builds'), after.Hold_Reason__c);
+        Assert.areEqual(0, [SELECT COUNT() FROM Video_Job__c], 'but no sixth build is started');
+    }
+
+    @IsTest
     static void theLastAllowedBuildStillRuns() {
         InstaAgentTestUtil.settings(true, false);
         Anime_Content__c c = reel('Queued');

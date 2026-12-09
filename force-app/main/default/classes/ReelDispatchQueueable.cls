@@ -43,13 +43,25 @@ public with sharing class ReelDispatchQueueable implements Queueable, Database.A
             if (jobType == GENERATE && attempt > MAX_BUILDS) {
                 // Every GENERATE in the org comes through here, so this is the one place a cap cannot be
                 // walked around by a caller that does not know about it.
-                c.Status__c = 'Failed';
-                c.Error_Message__c = 'Built ' + MAX_BUILDS + ' times without a Reel worth posting; stopping.';
-                c.Hold_Reason__c = 'Out of builds: this Reel was made ' + MAX_BUILDS + ' times and still was not '
-                    + 'good enough. Remaking it again will not help - plan a different topic, or fix what the '
-                    + 'Editor keeps objecting to.';
-                if (c.Slot__c == ReelQueue.SLOT) {
-                    c.Approval_Status__c = 'Rejected';  // a banked Reel has no deadline, so nothing else frees it
+                //
+                // The cap stops more BUILDING. It does not judge what is already built, and on 9 Dec the first
+                // version of it did: Q-20261209-192705 was sitting at edit 8 / quality 7.5 - the best Reel of
+                // the day - when a sixth build was asked for, and the cap threw it away with "without a Reel
+                // worth posting". An 8 is worth posting. Whether a finished Reel is good enough is the Editor's
+                // call, never a constant in this class, so a Reel that has already rendered is kept exactly as
+                // it is and only held from the pool; the hold is what brings the Editor to it.
+                if (c.Status__c == 'Rendered') {
+                    c.Hold_Reason__c = 'Out of builds: made ' + MAX_BUILDS + ' times, so no more remakes. The Reel '
+                        + 'from the best build is kept as it is - decide whether to post it or plan a different topic.';
+                } else {
+                    c.Status__c = 'Failed';
+                    c.Error_Message__c = 'Built ' + MAX_BUILDS + ' times without finishing a Reel; stopping.';
+                    c.Hold_Reason__c = 'Out of builds: this Reel was made ' + MAX_BUILDS + ' times and never '
+                        + 'finished. Remaking it again will not help - plan a different topic, or fix what the '
+                        + 'Editor keeps objecting to.';
+                    if (c.Slot__c == ReelQueue.SLOT) {
+                        c.Approval_Status__c = 'Rejected';  // a banked Reel has no deadline, so nothing else frees it
+                    }
                 }
                 spent.add(c);
                 continue;

@@ -1964,6 +1964,516 @@
         "ping",
         "ring"
       ]
+    },
+    {
+      "file": "sfx_swell_3b264188d6.mp3",
+      "kind": "sfx",
+      "key": "swell",
+      "id": "1349736d-511d-4dfe-8caf-ccc8006725cf",
+      "title": "cymbal-reversed-glassy-resonance.wav",
+      "creator": "burnttoys",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/burnttoys/sounds/9523",
+      "provider": "freesound",
+      "duration": 3.2,
+      "tags": [
+        "crash",
+        "cymbal",
+        "glass",
+        "reverse"
+      ]
+    },
+    {
+      "file": "sfx_swell_0c2c8f4386.mp3",
+      "kind": "sfx",
+      "key": "swell",
+      "id": "16cb6afc-853e-4546-a842-8e391ce56e1f",
+      "title": "reverse cymbal.wav",
+      "creator": "John Rayson",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/John%20Rayson/sounds/23127",
+      "provider": "freesound",
+      "duration": 2.0,
+      "tags": [
+        "cymbal",
+        "reverb",
+        "reverse"
+      ]
+    },
+    {
+      "file": "sfx_swell_62b7641279.mp3",
+      "kind": "sfx",
+      "key": "swell",
+      "id": "8ea16107-3dee-45ec-b716-75dcbc031001",
+      "title": "Rpeople_RevCrash2.wav",
+      "creator": "rhythmpeople",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/rhythmpeople/sounds/165154",
+      "provider": "freesound",
+      "duration": 3.1,
+      "tags": [
+        "cymbal",
+        "reversed-crash",
+        "rpeople"
+      ]
+    },
+    {
+      "file": "sfx_swell_f01ccbc084.mp3",
+      "kind": "sfx",
+      "key": "swell",
+      "id": "2ee8ca85-49f9-4bd1-b00b-bef8ea897593",
+      "title": "reverse fx 9.wav",
+      "creator": "neezen.",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/neezen./sounds/503799",
+      "provider": "freesound",
+      "duration": 1.8,
+      "tags": [
+        "reverse",
+        "fx",
+        "uplifter",
+        "swell",
+        "up",
+        "sweep",
+        "build",
+        "buildup"
+      ]
+    },
+    {
+      "file": "sfx_swell_b209ac527c.mp3",
+      "kind": "sfx",
+      "key": "swell",
+      "id": "0ba440ef-7967-4c80-b4f5-deca28f4b99d",
+      "title": "minecraft blaze swell.wav",
+      "creator": "neezen.",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/neezen./sounds/503797",
+      "provider": "freesound",
+      "duration": 3.7,
+      "tags": [
+        "build",
+        "buildup",
+        "dark",
+        "deep",
+        "fx",
+        "minecraft",
+        "reverse",
+        "riser"
+      ]
+    },
+    {
+      "file": "sfx_sword_ba33d15cfa.mp3",
+      "kind": "sfx",
+      "key": "sword",
+      "id": "518ead89-8e89-4614-b954-bb7a844f3c42",
+      "title": "Fast Sword Swing Sound",
+      "creator": "qubodup",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/qubodup/sounds/60004",
+      "provider": "freesound",
+      "duration": 0.4,
+      "tags": [
+        "air",
+        "attack",
+        "bamboo",
+        "cut",
+        "domain",
+        "flup",
+        "h2",
+        "luft"
+      ]
+    },
+    {
+      "file": "sfx_sword_6a4d0d0fa4.mp3",
+      "kind": "sfx",
+      "key": "sword",
+      "id": "33a3919d-44f3-4d79-9004-75a988ddbdcb",
+      "title": "Sword Swings",
+      "creator": "SamsterBirdies",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/SamsterBirdies/sounds/353708",
+      "provider": "freesound",
+      "duration": 1.7,
+      "tags": [
+        "clash",
+        "smash",
+        "swing",
+        "sword",
+        "swords"
+      ]
+    },
+    {
+      "file": "sfx_sword_c1dc7384e3.mp3",
+      "kind": "sfx",
+      "key": "sword",
+      "id": "e99218f4-5d92-456d-ab99-a3b6600e99a5",
+      "title": "Knife/sword swing",
+      "creator": "spycrah",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/spycrah/sounds/471097",
+      "provider": "freesound",
+      "duration": 3.9,
+      "tags": [
+        "air",
+        "attack",
+        "cut",
+        "flup",
+        "foley",
+        "knife",
+        "luft",
+        "movie"
+      ]
+    },
+    {
+      "file": "sfx_sword_c6e3771df5.mp3",
+      "kind": "sfx",
+      "key": "sword",
+      "id": "33f8dae7-1c6c-49c8-ab72-d1efa075bb8e",
+      "title": "Weapon, Sword, Metal sword, Swing, fast, impact",
+      "creator": "julianmateo_",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/julianmateo_/sounds/522701",
+      "provider": "freesound",
+      "duration": 1.6,
+      "tags": [
+        "Handle",
+        "Swing",
+        "Sword",
+        "Weapon"
+      ]
+    },
+    {
+      "file": "sfx_sword_964cc5ce4d.mp3",
+      "kind": "sfx",
+      "key": "sword",
+      "id": "eebb19d2-c9f1-4820-8ce7-f0afd5053bbe",
+      "title": "Unsheathing a Katana Sword Blade SFX",
+      "creator": "Soup_UnderScore",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/Soup_UnderScore/sounds/708027",
+      "provider": "freesound",
+      "duration": 4.5,
+      "tags": [
+        "OWI",
+        "blade",
+        "glide",
+        "knife",
+        "knight",
+        "martialarts",
+        "medieval",
+        "metal"
+      ]
+    },
+    {
+      "file": "sfx_tension_31db492016.mp3",
+      "kind": "sfx",
+      "key": "tension",
+      "id": "7549f802-9b46-40c2-8960-3895e29b72bb",
+      "title": "Metallic Horror Riser FX.wav",
+      "creator": "eldiariosonoro_",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/eldiariosonoro_/sounds/545798",
+      "provider": "freesound",
+      "duration": 4.2,
+      "tags": [
+        "Cinematic",
+        "Effect",
+        "FX",
+        "Horror",
+        "Metallic",
+        "Riser",
+        "SFX",
+        "Thriller"
+      ]
+    },
+    {
+      "file": "sfx_heartbeat_dd9e224b6d.mp3",
+      "kind": "sfx",
+      "key": "heartbeat",
+      "id": "b61439e8-6806-443d-b29e-bd3ce812fc20",
+      "title": "Four Heartbeats HQ_BeatSmith.wav",
+      "creator": "Lunardrive",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/Lunardrive/sounds/22416",
+      "provider": "freesound",
+      "duration": 3.6,
+      "tags": [
+        "beat",
+        "blood",
+        "body",
+        "environmental-sounds-research",
+        "heart",
+        "heartbeat",
+        "human"
+      ]
+    },
+    {
+      "file": "sfx_heartbeat_39d34c42e4.mp3",
+      "kind": "sfx",
+      "key": "heartbeat",
+      "id": "f17a90d0-ffe0-4a17-a938-81aef5c70225",
+      "title": "Single Heartbeat Clean HQ_BeatSmith.wav",
+      "creator": "Lunardrive",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/Lunardrive/sounds/22440",
+      "provider": "freesound",
+      "duration": 0.7,
+      "tags": [
+        "beat",
+        "body",
+        "heart",
+        "heartbeat",
+        "human"
+      ]
+    },
+    {
+      "file": "sfx_heartbeat_3e7c3d2a24.mp3",
+      "kind": "sfx",
+      "key": "heartbeat",
+      "id": "ab34832f-b3d7-4001-afd5-249c7ec82f72",
+      "title": "Human Heartbeat (60 BPM)",
+      "creator": "FenrirFangs",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/FenrirFangs/sounds/213181",
+      "provider": "freesound",
+      "duration": 5.2,
+      "tags": [
+        "heart",
+        "heart-beat",
+        "heartbeat",
+        "human",
+        "stethoscope"
+      ]
+    },
+    {
+      "file": "sfx_heartbeat_383e19cc5f.mp3",
+      "kind": "sfx",
+      "key": "heartbeat",
+      "id": "95973822-14a7-4cc1-a593-a6f6f38f76b2",
+      "title": "Single Heartbeat HQ_BeatSmith.wav",
+      "creator": "Lunardrive",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/Lunardrive/sounds/22417",
+      "provider": "freesound",
+      "duration": 0.9,
+      "tags": [
+        "beat",
+        "blood",
+        "body",
+        "heart",
+        "heartbeat",
+        "human"
+      ]
+    },
+    {
+      "file": "sfx_heartbeat_33a2b1281f.mp3",
+      "kind": "sfx",
+      "key": "heartbeat",
+      "id": "1e4e76b3-a0d3-4f3a-bad6-f3c4f343988e",
+      "title": "Heavy Heartbeat",
+      "creator": "MickBoere",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/MickBoere/sounds/276578",
+      "provider": "freesound",
+      "duration": 1.2,
+      "tags": [
+        "beat",
+        "blood",
+        "heart",
+        "heart-beat",
+        "heartbeat",
+        "heavy",
+        "pounding"
+      ]
+    },
+    {
+      "file": "sfx_wind_9241327e88.mp3",
+      "kind": "sfx",
+      "key": "wind",
+      "id": "72f441df-45a6-493d-bd7d-1fbea6c9a30b",
+      "title": "Wind gust",
+      "creator": "wintuh",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/wintuh/sounds/471854",
+      "provider": "freesound",
+      "duration": 5.4,
+      "tags": [
+        "foley",
+        "gust",
+        "nature",
+        "wind"
+      ]
+    },
+    {
+      "file": "sfx_wind_246717aa07.mp3",
+      "kind": "sfx",
+      "key": "wind",
+      "id": "c13b364e-9ee9-40a5-a8f7-2ee14af565d3",
+      "title": "swosh-08.flac - 'stick cutting air'",
+      "creator": "qubodup",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/qubodup/sounds/59995",
+      "provider": "freesound",
+      "duration": 0.3,
+      "tags": [
+        "fast",
+        "fizz",
+        "fizzle",
+        "flog",
+        "flup",
+        "frizzle",
+        "hiss",
+        "lash"
+      ]
+    },
+    {
+      "file": "sfx_taiko_96c6ffd6e4.mp3",
+      "kind": "sfx",
+      "key": "taiko",
+      "id": "c8e13902-605a-40ab-9376-61af6b564217",
+      "title": "taiko tom 4",
+      "creator": "Logicogonist",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/Logicogonist/sounds/801857",
+      "provider": "freesound",
+      "duration": 0.3,
+      "tags": [
+        "Asia",
+        "China",
+        "Japan",
+        "bass",
+        "basskick",
+        "beat",
+        "cylindrical",
+        "dance"
+      ]
+    },
+    {
+      "file": "sfx_taiko_be03e213a4.mp3",
+      "kind": "sfx",
+      "key": "taiko",
+      "id": "659df26a-6776-4a8f-a068-e1d4ddda393f",
+      "title": "taiko tom 1 long",
+      "creator": "Logicogonist",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/Logicogonist/sounds/801829",
+      "provider": "freesound",
+      "duration": 0.4,
+      "tags": [
+        "Japan",
+        "bass",
+        "cylindrical",
+        "drum",
+        "drums",
+        "floor-1",
+        "percussion",
+        "taiko"
+      ]
+    },
+    {
+      "file": "sfx_taiko_0613844b8a.mp3",
+      "kind": "sfx",
+      "key": "taiko",
+      "id": "cb0f67aa-10e5-41c1-816c-9134a02b7e9a",
+      "title": "taiko tom 3",
+      "creator": "Logicogonist",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/Logicogonist/sounds/801832",
+      "provider": "freesound",
+      "duration": 0.2,
+      "tags": [
+        "Asia",
+        "China",
+        "Japan",
+        "bass",
+        "beat",
+        "cylindrical",
+        "dance",
+        "drum"
+      ]
+    },
+    {
+      "file": "sfx_reveal_fbb60ce5d1.mp3",
+      "kind": "sfx",
+      "key": "reveal",
+      "id": "699e9033-9153-4f26-9292-786c9e633d5c",
+      "title": "[Ambient Hits] Ambient Hit",
+      "creator": "waveplaySFX",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/waveplaySFX/sounds/529139",
+      "provider": "freesound",
+      "duration": 4.0,
+      "tags": [
+        "Ambient",
+        "Hit",
+        "ambiance",
+        "ambiant",
+        "ambience",
+        "ambient",
+        "atmosphere",
+        "atmospheric"
+      ]
+    },
+    {
+      "file": "sfx_reveal_1daa778f89.mp3",
+      "kind": "sfx",
+      "key": "reveal",
+      "id": "b9cadb61-d72c-441a-97e1-33a35998e5cb",
+      "title": "Reverse Dramatic Bass Hit",
+      "creator": "snakebarney",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/snakebarney/sounds/138124",
+      "provider": "freesound",
+      "duration": 4.8,
+      "tags": [
+        "dramatic",
+        "hit",
+        "reverse"
+      ]
+    },
+    {
+      "file": "sfx_reveal_5a7167a274.mp3",
+      "kind": "sfx",
+      "key": "reveal",
+      "id": "5b1d4043-2062-4d54-bcf2-f5baf5097b87",
+      "title": "Piano Cord.wav",
+      "creator": "ecfike",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/ecfike/sounds/183500",
+      "provider": "freesound",
+      "duration": 1.7,
+      "tags": [
+        "classic",
+        "classical",
+        "cord",
+        "drama",
+        "dramatic",
+        "hit",
+        "mystery",
+        "piano"
+      ]
+    },
+    {
+      "file": "sfx_reveal_ac461f0b33.mp3",
+      "kind": "sfx",
+      "key": "reveal",
+      "id": "9199161c-fa94-4c38-9e4e-19800af4411d",
+      "title": "SFX Thrilling Build-Up and Hit 4 (Made at Paradise AIR).wav",
+      "creator": "RutgerMuller",
+      "license": "CC0",
+      "source_url": "https://freesound.org/people/RutgerMuller/sounds/367667",
+      "provider": "freesound",
+      "duration": 3.8,
+      "tags": [
+        "SFX",
+        "action",
+        "appearing",
+        "approaching",
+        "build-up",
+        "buildup",
+        "cinema",
+        "cinematic"
+      ]
     }
   ]
 }

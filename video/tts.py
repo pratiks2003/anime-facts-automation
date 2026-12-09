@@ -16,6 +16,8 @@ from typing import List, Optional, Tuple
 
 import numpy as np
 
+from . import neuron_meter
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MODEL_DIR = PROJECT_ROOT / "models"
 MODEL_FILE = MODEL_DIR / "kokoro-v1.0.onnx"
@@ -196,6 +198,11 @@ class AuraVoice:
                                               "User-Agent": "anime-facts-automation/0.1"})
         with self._opener(req, timeout=90) as resp:
             raw = resp.read()
+        # Aura is billed per character and is the single dearest thing in a Reel: a 30-second
+        # narration costs roughly 2,200 Neurons, more than every drawn frame put together.
+        # Kokoro renders the same words on the runner for nothing, so this has to be visible
+        # to the agents as a trade rather than disappear into the day's budget.
+        neuron_meter.charge_speech(AURA_MODEL, text)
         audio, sr = sf.read(io.BytesIO(raw), dtype="float32")
         if audio.ndim > 1:
             audio = audio.mean(axis=1)

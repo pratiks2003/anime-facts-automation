@@ -23,6 +23,8 @@ import urllib.request
 from io import BytesIO
 from typing import List, Optional
 
+from . import neuron_meter
+
 MODELS = ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"]
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 SECRET_RE = re.compile(r"(EAA[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})")
@@ -265,6 +267,7 @@ class CloudflareVision:
             self.calls += 1
             with self.opener(req, timeout=90) as resp:
                 answer = (json.loads(resp.read().decode()).get("result") or {}).get("response")
+            neuron_meter.charge_vision(self.MODEL, str(answer or ""))
             if isinstance(answer, dict):  # Workers AI often returns the JSON already parsed
                 return answer
             text = str(answer or "")

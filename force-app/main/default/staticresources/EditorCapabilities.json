@@ -60,7 +60,10 @@
    "grading": [
     "none",
     "dark",
-    "vivid"
+    "vivid",
+    "cinematic",
+    "duotone",
+    "screentone"
    ],
    "landscape": [
     "pan",

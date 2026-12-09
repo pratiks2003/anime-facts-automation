@@ -14,7 +14,7 @@ from typing import Dict, List, Optional, Tuple
 
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
-from . import motion
+from . import house_style, motion
 from .editing import COLORS, scene_fx
 from .clips import clip_frames, is_clip
 from .tts import Narration, Word
@@ -41,6 +41,14 @@ class Shot:
 
 
 def grade(img: Image.Image, mode: str) -> Image.Image:
+    # The house looks run here, and ONLY here, because every picture in a Reel passes
+    # through grade() - a frame fetched from a wiki, a frame cut from an official clip,
+    # and a shot we drew ourselves. Putting the look at the one shared funnel is what
+    # makes "standard clips mixed in inconsistently with AI shots" impossible rather
+    # than merely unlikely. They bring their own contrast and vignette, so they return
+    # before the plain-grade vignette below.
+    if mode in house_style.LOOKS:
+        return house_style.apply(img, mode)
     if mode == "dark":
         img = ImageEnhance.Contrast(img).enhance(1.18)
         img = ImageEnhance.Brightness(img).enhance(0.78)

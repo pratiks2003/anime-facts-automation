@@ -19,6 +19,8 @@ from io import BytesIO
 from pathlib import Path
 from typing import Callable, Dict, Optional, Tuple
 
+from . import neuron_meter
+
 ANILIST = "https://graphql.anilist.co"
 KITSU = "https://kitsu.io/api/edge/anime"
 UA = "anime-facts-automation/0.1"
@@ -200,7 +202,11 @@ class VisionChecker:
         req = urllib.request.Request(self._url, data=json.dumps(body).encode(), method="POST",
                                      headers={"Authorization": f"Bearer {self._token}", "Content-Type": "application/json", "User-Agent": UA})
         with self._opener(req, timeout=90) as resp:
-            return json.loads(resp.read().decode())
+            out = json.loads(resp.read().decode())
+        # One Reel can run dozens of these: 43 pictures were inspected and rejected on
+        # 9 Dec alone. Small each, not small together, and none of it was being counted.
+        neuron_meter.charge_vision(VISION_MODEL, str((out.get("result") or {}).get("response") or ""))
+        return out
 
     def check(self, path: Path, subject: str) -> Tuple[bool, str]:
         """(ok, reason). Raises on API problems so callers can fall back to basic checks."""

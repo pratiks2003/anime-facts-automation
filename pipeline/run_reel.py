@@ -1011,6 +1011,7 @@ def generate(args, sf) -> int:
         if hidden:
             log(f"Guess Who: the answer was given away in {len(hidden)} place(s), now hidden - {'; '.join(hidden)}")
     from pipeline import neuron_ledger
+    from video import neuron_meter
 
     left = neuron_ledger.left_today(sf)
     if left is not None:
@@ -1048,14 +1049,17 @@ def generate(args, sf) -> int:
         manifest = render(str(script_path), str(OUTPUT), extra_records=plan.extra_records, music_picker=picker,
                           music=not trending_sound, recent_music=recent_music(sf),
                           avoid_pictures=recent_pictures(sf), cover_style=cover_style)
-        neurons_spent = manifest.get("neurons_spent", 0)
+        # Everything Cloudflare charged us this attempt - drawn frames, the voice, every
+        # vision check and every LLM call - not just the pictures. Metering only the
+        # pictures is what told the agents they had 7,000 Neurons left on 9 Dec when the
+        # day was already spent, and left three shots silently fetched instead of drawn.
+        neurons_spent = neuron_meter.drain()
         if neurons_spent:
             # bank it now: a render that fails validation still spent the neurons
             neuron_ledger.record(sf, neurons_spent)
-            log(f"drawing cost {neurons_spent} neurons")
         if script.get("neurons_left") is not None:
             # a re-render draws from what is left after the first one
-            script["neurons_left"] = max(0, script["neurons_left"] - manifest.get("neurons_spent", 0))
+            script["neurons_left"] = max(0, script["neurons_left"] - neurons_spent)
             script_path.write_text(json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")
         errors = manifest["validation"]["errors"]
         if errors:

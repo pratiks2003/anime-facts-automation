@@ -15,6 +15,8 @@ import urllib.error
 import urllib.request
 from typing import Callable, Dict, List, Optional
 
+from video import neuron_meter
+
 ENDPOINT = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions"
 DEFAULT_MODEL = "@cf/openai/gpt-oss-120b"
 FALLBACK_MODELS = ["@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/mistralai/mistral-small-3.1-24b-instruct"]
@@ -68,8 +70,17 @@ class LLM:
                 with self._opener(req, timeout=180) as resp:
                     data = json.loads(resp.read().decode())
                 usage = data.get("usage") or {}
-                self.neurons_used += float(usage.get("neurons") or 0)
                 content = data["choices"][0]["message"].get("content") or ""
+                # Cloudflare reports the real Neuron cost for chat completions, so prefer it
+                # over our rate table. Until 9 Dec this number was added up and then thrown
+                # away: nothing ever wrote it to the day's ledger, so the agents' image
+                # budget silently ran out mid-Reel.
+                reported = float(usage.get("neurons") or 0)
+                self.neurons_used += reported
+                if reported:
+                    neuron_meter.charge_reported(reported)
+                else:
+                    neuron_meter.charge_text(model, json.dumps(messages), content, usage)
                 if not content.strip():
                     raise LLMError(f"{model}: empty reply")
                 return content

@@ -50,7 +50,10 @@ DEFAULT_STYLE: Dict[str, Any] = {
 _CHOICES = {
     "layout": ("cinematic", "classic"),
     "caption_mode": ("chunk", "none"),
-    "grading": ("none", "dark", "vivid"),
+    # none/dark/vivid are plain grades. cinematic/duotone/screentone are the house looks
+    # (video/house_style.py): they run over EVERY picture - fetched frame, official clip
+    # and drawn shot alike - so a Reel cannot end up in two visual languages.
+    "grading": ("none", "dark", "vivid", "cinematic", "duotone", "screentone"),
     "transition": ("cut", "flash", "glitch"),
     "sfx_density": ("low", "medium", "high"),
     "voice_gender": ("male", "female"),

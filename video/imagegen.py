@@ -29,6 +29,8 @@ import uuid
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
+from . import neuron_meter
+
 API = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}"
 DEFAULT_MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
 FALLBACK_MODELS = ["@cf/black-forest-labs/flux-1-schnell", "@cf/black-forest-labs/flux-2-klein-9b"]
@@ -237,6 +239,7 @@ class CloudflareImageGenerator:
                     cache_dir.mkdir(parents=True, exist_ok=True)
                     im.convert("RGB").save(path, quality=93)
                 self.spent += cost(model)
+                neuron_meter.charge_image(cost(model))  # same total as voice, vision and text
                 return path, model
             except QuotaExceeded:
                 raise

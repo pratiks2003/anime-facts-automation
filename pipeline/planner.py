@@ -83,10 +83,18 @@ def choose_anime(store: KnowledgeStore, recent_anime: List[str], hint: str, slot
 
 
 def usable_facts(store: KnowledgeStore, anime: str, recent_ids: Set[str], format_name: str, topic: str) -> List[dict]:
+    """The verified facts the writer gets, best for the topic first.
+
+    Facts used by recent Reels are skipped only when nobody chose a topic (then they are a variety guard). When the team
+    did choose one, the facts that carry it are the point: on 9 Dec the Planner planned Itachi's crow from NAR-011/013/015,
+    the writer never received them (an earlier build of the same Reel had used them), and the fact checker refused the
+    script three rewrites running for claims the facts would have supported.
+    """
     limit = SPOILER_RANK[MAX_SPOILER]
+    skip = set() if topic else set(recent_ids)
     facts = [r for r in store.facts_for(anime)
              if r["verified"] and r["canon_status"] != "theory" and SPOILER_RANK[r["spoiler_level"]] <= limit
-             and r["id"] not in recent_ids]
+             and r["id"] not in skip]
     prefs = CATEGORY_PREFS.get(format_name, set())
     if topic:
         rag = AnimeRAG(records=facts) if facts else None

@@ -38,6 +38,27 @@ def review_comments(sf, ig, media_id: str, row: dict, stats: dict) -> None:
         print(f"[metrics] comment review skipped for {media_id}: {exc}")
 
 
+#: A "24 h" number is only taken between 24 and this many hours after the post. Metrics runs three times a day (the
+#: longest gap is 13 h), so every post gets one chance. Before 9 Dec there was no upper limit, and the first run of the
+#: feature stamped every post from the last five days with its lifetime total, labelled "24 h".
+SNAPSHOT_MAX_HOURS = 38
+
+
+def snapshot_due(published, now, already_taken: bool) -> bool:
+    """True when this run should take the post's 24-hour snapshot."""
+    if already_taken or published is None:
+        return False
+    age = now - published
+    return timedelta(hours=24) <= age <= timedelta(hours=SNAPSHOT_MAX_HOURS)
+
+
+def complete_insights(m: dict) -> bool:
+    """Instagram sometimes answers with views 0 and reach 0 next to a real watch time; that is not a number to freeze."""
+    if (m.get("avg_watch_ms") or 0) > 0 and not m.get("views") and not m.get("reach"):
+        return False
+    return True
+
+
 def sync(days: int = 30) -> dict:
     sf = SalesforceClient.from_env()
     if sf is None:
@@ -64,7 +85,8 @@ def sync(days: int = 30) -> dict:
             fields.update({"Views__c": m.get("views"), "Reach__c": m.get("reach"), "Shares__c": m.get("shares"),
                            "Saves__c": m.get("saves"), "Avg_Watch_Time_Ms__c": m.get("avg_watch_ms")})
             published = _published_at(row.get("Published_At__c"))
-            if published is not None and datetime.now(timezone.utc) - published >= timedelta(hours=24) and row.get("Metrics_24h_At__c") is None:
+            if snapshot_due(published, datetime.now(timezone.utc), row.get("Metrics_24h_At__c") is not None) \
+                    and complete_insights(m):
                 fields.update({
                     "Views_24h__c": m.get("views"), "Reach_24h__c": m.get("reach"), "Shares_24h__c": m.get("shares"),
                     "Saves_24h__c": m.get("saves"), "Avg_Watch_Time_24h_Ms__c": m.get("avg_watch_ms"),
@@ -108,7 +130,7 @@ def sync_youtube(sf, days: int = 30, stats_fn=None) -> dict:
                 record["YouTube_Metrics_Updated_At__c"] = now_iso()
                 changed = True
             published = _published_at(r.get("Scheduled_For__c") or r.get("CreatedDate"))
-            if r.get("YouTube_Views_24h__c") is None and published is not None and now - published >= timedelta(hours=24):
+            if snapshot_due(published, now, r.get("YouTube_Views_24h__c") is not None):
                 if "views" in m:
                     record["YouTube_Views_24h__c"] = m["views"]
                     changed = True

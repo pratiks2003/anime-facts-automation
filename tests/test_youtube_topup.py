@@ -83,12 +83,14 @@ class YouTubeMetricsTests(unittest.TestCase):
         self.assertEqual(payload["records"], [{"attributes": {"type": "Anime_Content__c"}, "id": "a1", "YouTube_Views__c": 50}])
 
     def test_fresh_shares_and_exact_24h_snapshot_are_written(self):
+        from datetime import datetime, timedelta, timezone
         from pipeline.metrics import sync_youtube
+        day_old = (datetime.now(timezone.utc) - timedelta(hours=30)).strftime("%Y-%m-%dT%H:%M:%S.000+0000")
         sf = FakeSF([{"Id": "a1", "YouTube_Video_Id__c": "y1", "YouTube_Views__c": 50,
                       "YouTube_Shares__c": 1, "YouTube_Likes__c": 4, "YouTube_Comments__c": 2,
                       "YouTube_Views_24h__c": None, "YouTube_Shares_24h__c": None,
                       "YouTube_Metrics_Updated_At__c": None,
-                      "Scheduled_For__c": "2026-12-06T20:00:00.000+0000", "CreatedDate": "2026-12-06T20:00:00.000+0000"}])
+                      "Scheduled_For__c": day_old, "CreatedDate": day_old}])
         out = sync_youtube(sf, stats_fn=lambda ids: {"y1": {"views": 50, "shares": 7, "likes": 8, "comments": 3}})
         self.assertEqual(out["youtube_updated"], 1)
         record = sf.requests[0][2]["records"][0]
@@ -96,6 +98,17 @@ class YouTubeMetricsTests(unittest.TestCase):
         self.assertEqual(record["YouTube_Likes__c"], 8)
         self.assertEqual(record["YouTube_Comments__c"], 3)
         self.assertEqual(record["YouTube_Shares_24h__c"], 7)
+
+    def test_a_24h_number_is_only_taken_near_24h(self):
+        from datetime import datetime, timedelta, timezone
+        from pipeline.metrics import complete_insights, snapshot_due
+        now = datetime.now(timezone.utc)
+        self.assertFalse(snapshot_due(now - timedelta(hours=20), now, False), "too young")
+        self.assertTrue(snapshot_due(now - timedelta(hours=30), now, False))
+        self.assertFalse(snapshot_due(now - timedelta(hours=70), now, False), "a lifetime total is not a 24 h number")
+        self.assertFalse(snapshot_due(now - timedelta(hours=30), now, True), "taken once")
+        self.assertFalse(complete_insights({"views": 0, "reach": 0, "avg_watch_ms": 13834}))
+        self.assertTrue(complete_insights({"views": 136, "reach": 123, "avg_watch_ms": 14234}))
 
     def test_youtube_errors_never_raise(self):
         from pipeline.metrics import sync_youtube

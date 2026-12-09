@@ -38,6 +38,11 @@ public with sharing class ReelScheduler implements Schedulable {
         releasePostingLimitHolds(now);
         nudgeUndecidedReels(now);
         try {
+            CopilotFixDispatch.sendMostReported(now);  // the problem the agents report most goes to Copilot next
+        } catch (Exception e) {
+            ShowrunnerSupport.log('Ops', 'Copilot triage error', null, e.getMessage(), false, 'warning');
+        }
+        try {
             RivalStudy.run(now);  // one rival post a day is measured, and its lessons reach the Planner
         } catch (Exception e) {
             ShowrunnerSupport.log('Insights', 'Rival study error', null, e.getMessage(), false, 'warning');

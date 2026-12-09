@@ -30,4 +30,46 @@ private class CopilotFixDispatchTest {
         }
         Assert.areEqual(1, failed);
     }
+
+    @IsTest
+    static void aRepeatIsAddedToTheOpenRequestNotFiledAgain() {
+        InstaAgentTestUtil.settings(true, true);
+        for (Integer i = 0; i < CopilotFixDispatch.MAX_PER_DAY; i++) {
+            insert new Agent_Activity__c(Name = 'x' + i, Agent__c = 'Ops', Action__c = 'Copilot fix started', Severity__c = 'info');
+        }
+        ShowrunnerRequestImprovement.Request q = new ShowrunnerRequestImprovement.Request();
+        q.title = 'Verified crow facts missing from writer context'; q.details = 'NAR-011 found but not given to the writer';
+        ShowrunnerRequestImprovement.run(new List<ShowrunnerRequestImprovement.Request>{ q });
+        q.title = 'Writer context missing verified facts'; q.details = 'again';
+        String outcome = ShowrunnerRequestImprovement.run(new List<ShowrunnerRequestImprovement.Request>{ q })[0].outcome;
+        Assert.isTrue(outcome.startsWith('Already open'), outcome);
+        List<Agent_Activity__c> open = [SELECT Details__c FROM Agent_Activity__c WHERE Action__c = 'Improvement request'];
+        Assert.areEqual(1, open.size());
+        Assert.areEqual(2, ShowrunnerRequestImprovement.reports(open[0]));
+    }
+
+    @IsTest
+    static void theMostReportedRequestGoesToCopilotNext() {
+        InstaAgentTestUtil.settings(true, true);
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        Agent_Activity__c once = new Agent_Activity__c(Name = 'Rare thing', Agent__c = 'Strategist', Action__c = 'Improvement request', Details__c = 'a');
+        Agent_Activity__c often = new Agent_Activity__c(Name = 'Common thing', Agent__c = 'Strategist', Action__c = 'Improvement request',
+            Details__c = 'b' + ShowrunnerRequestImprovement.AGAIN + 'x' + ShowrunnerRequestImprovement.AGAIN + 'y');
+        insert new List<Agent_Activity__c>{ once, often };
+        Test.startTest();
+        Id sent = CopilotFixDispatch.sendMostReported(Datetime.now());
+        Test.stopTest();
+        Assert.areEqual(often.Id, sent);
+        Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Copilot fix started' AND Reel__c = :String.valueOf(often.Id)]);
+    }
+
+    @IsTest
+    static void openDuplicatesAreFoldedTogether() {
+        insert new List<Agent_Activity__c>{
+            new Agent_Activity__c(Name = 'Instagram 24h snapshot wrong', Agent__c = 'Strategist', Action__c = 'Improvement request', Details__c = '1'),
+            new Agent_Activity__c(Name = 'Wrong Instagram 24h snapshot values', Agent__c = 'Strategist', Action__c = 'Improvement request', Details__c = '2'),
+            new Agent_Activity__c(Name = 'Bank empty', Agent__c = 'Strategist', Action__c = 'Improvement request', Details__c = '3') };
+        Assert.areEqual(1, ShowrunnerRequestImprovement.mergeOpen());
+        Assert.areEqual(2, [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Improvement request' AND Resolved__c = false]);
+    }
 }

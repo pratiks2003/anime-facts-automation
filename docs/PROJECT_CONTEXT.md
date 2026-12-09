@@ -786,6 +786,16 @@ queue had never held a single Reel (four tries, four losses that day). It is rep
   rounds instead of 2; and `Quality_Score__c` is written from the script actually used - each studio revision
   recorded its own score, so a Reel could ship its 8.2 script carrying a discarded rewrite's 7.2 and be held.
 - Clean-up: 4 stale owner items resolved; 24 published Reels had "Pending" + an old hold, set Approved.
+- **Improvement requests** (same night): a repeat of an open request (3+ shared title words, or half of them) is added
+  to it as another report instead of filed again; the Copilot cap counts the last 24 h (it counted yesterday AND
+  today, so 8 Dec's two fixes blocked all of 9 Dec); the hourly tick sends Copilot the most-reported open request
+  not yet sent (`CopilotFixDispatch.sendMostReported`, request id in the log's Reel__c). 94 open -> 28 folded, 13
+  closed as fixed tonight, 53 open.
+- **Facts reach the writer:** `usable_facts` withholds facts used by recent Reels only when nobody chose a topic, and
+  `recent_usage` leaves out the Reel's own earlier builds (the Itachi-crow Reel lost NAR-011/013/015 this way).
+- **24 h numbers:** taken only 24-38 h after the post (`metrics.snapshot_due`) and never frozen at 0 views with a
+  real watch time. 54 Instagram "24 h" values written days late by the feature's first run were cleared to unknown.
+  YouTube 24 h values have no timestamp, so old wrong ones could not be told apart and were left.
 
 ## 13. Open items / ideas not built
 - Switch the Meta app to **Live** (fixes FB Reels visibility) - wait for a few calm days; Business Verification not required.

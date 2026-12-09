@@ -130,6 +130,12 @@ class PlannerAndNewsTests(unittest.TestCase):
         self.assertNotIn("NAR-105", ids)  # used recently
         self.assertEqual(ids, {"NAR-101"})
 
+    def test_a_chosen_topic_keeps_the_facts_recent_reels_used(self):
+        store = KnowledgeStore(FIXTURES)
+        facts = usable_facts(store, "Naruto", recent_ids={"NAR-105"}, format_name="Backstory", topic="anything")
+        self.assertIn("NAR-105", {f["id"] for f in facts},
+                      "the team chose the topic; the facts that carry it must reach the writer")
+
     def test_media_facts_are_valid_records(self):
         media = {"id": 1, "title": {"english": "Test Show", "romaji": "Tesuto"}, "siteUrl": "https://anilist.co/anime/1",
                  "popularity": 123456, "averageScore": 82, "status": "RELEASING", "genres": ["Action"],

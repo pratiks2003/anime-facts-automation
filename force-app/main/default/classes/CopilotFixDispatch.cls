@@ -19,11 +19,44 @@ public with sharing class CopilotFixDispatch implements Queueable, Database.Allo
 
     /** Returns true when a Copilot fix was queued for this request. */
     public static Boolean maybe(Id activityId, String title, String details) {
-        if ([SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Copilot fix started' AND CreatedDate = LAST_N_DAYS:1] >= MAX_PER_DAY) {
+        if (!allowanceLeft(Datetime.now()) || Limits.getQueueableJobs() >= Limits.getLimitQueueableJobs()) {
             return false;
         }
         System.enqueueJob(new CopilotFixDispatch(activityId, title, details));
         return true;
+    }
+
+    /**
+     * MAX_PER_DAY in the last 24 hours. It used to count LAST_N_DAYS:1, which is yesterday AND today: two fixes late on
+     * 8 Dec used up all of 9 Dec, and none of that day's ~60 requests reached Copilot.
+     */
+    public static Boolean allowanceLeft(Datetime now) {
+        return [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Copilot fix started'
+                AND CreatedDate >= :now.addHours(-24)] < MAX_PER_DAY;
+    }
+
+    /**
+     * Hourly (ReelScheduler): when allowance is left, send Copilot the open request reported most often that it has not
+     * worked on yet - the problem the agents keep hitting, not whichever happened to be filed first. Returns its id.
+     */
+    public static Id sendMostReported(Datetime now) {
+        if (!allowanceLeft(now)) return null;
+        Set<String> sent = new Set<String>();
+        for (Agent_Activity__c a : [SELECT Reel__c FROM Agent_Activity__c WHERE Action__c = 'Copilot fix started'
+                                    AND Reel__c != null AND CreatedDate = LAST_N_DAYS:30]) {
+            sent.add(a.Reel__c);
+        }
+        Agent_Activity__c best = null;
+        Integer bestReports = 0;
+        for (Agent_Activity__c a : [SELECT Id, Name, Details__c FROM Agent_Activity__c
+                                    WHERE Action__c = :ShowrunnerRequestImprovement.ACTION AND Resolved__c = false
+                                    ORDER BY CreatedDate ASC LIMIT 300]) {
+            if (sent.contains(String.valueOf(a.Id))) continue;
+            Integer n = ShowrunnerRequestImprovement.reports(a);
+            if (n > bestReports) { best = a; bestReports = n; }
+        }
+        if (best == null || !maybe(best.Id, best.Name, (best.Details__c == null ? '' : best.Details__c))) return null;
+        return best.Id;
     }
 
     public void execute(QueueableContext context) {
@@ -35,6 +68,7 @@ public with sharing class CopilotFixDispatch implements Queueable, Database.Allo
         } catch (Exception e) {
             outcome = 'Could not start the Copilot fix for "' + title + '": ' + e.getMessage();
         }
-        ShowrunnerSupport.log('Ops', 'Copilot fix started', null, outcome, false, 'info');
+        // the request id goes in Reel__c so sendMostReported never sends the same request twice
+        ShowrunnerSupport.log('Ops', 'Copilot fix started', activityId == null ? null : String.valueOf(activityId), outcome, false, 'info');
     }
 }

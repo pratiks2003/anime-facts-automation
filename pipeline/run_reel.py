@@ -52,13 +52,15 @@ def salesforce():
     return client
 
 
-def recent_usage(sf) -> tuple:
-    """(knowledge ids used in recent Reels, anime names of recent Reels) from Salesforce."""
+def recent_usage(sf, exclude: str = "") -> tuple:
+    """(knowledge ids used in recent Reels, anime names of recent Reels) from Salesforce, leaving out `exclude` - a
+    Reel's own earlier builds are not "another Reel" whose facts it must avoid."""
     if isinstance(sf, NullSalesforce):
         return set(), []
     try:
         rows = sf.query("SELECT Knowledge_Ids__c, Anime__r.Name FROM Anime_Content__c "
                         "WHERE Status__c IN ('Rendered','Approved','Publishing','Published') "
+                        f"AND External_Id__c != {soql_str(exclude)} "
                         "ORDER BY Scheduled_For__c DESC NULLS LAST LIMIT 20")
     except Exception as exc:
         log(f"warning: could not read recent Reels ({exc})")
@@ -1020,7 +1022,7 @@ def generate(args, sf) -> int:
     except ValueError:
         cloudflare = None
     llm = ChainLLM([None if isinstance(sf, NullSalesforce) else AgentforceLLM(sf), cloudflare])
-    recent_ids, recent_anime = recent_usage(sf)
+    recent_ids, recent_anime = recent_usage(sf, exclude=cid)
     anime_hint, topic = args.anime or "", args.topic or ""
     in_bank = bank_shows(sf, exclude=cid) if args.slot == QUEUE_SLOT else []
     if in_bank:

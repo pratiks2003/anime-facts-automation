@@ -260,7 +260,7 @@ def all_notes(live: List[dict], root: Path = LIBRARIES_DIR) -> List[dict]:
     return sorted(by_id.values(), key=lambda r: r.get("CreatedDate") or "")
 
 
-COVERED_FILE = ROOT / "knowledge" / "covered.jsonl"
+COVERED_FILE = ROOT / "knowledge" / "ledger" / "covered.jsonl"
 
 
 def published_reels(sf) -> List[dict]:
@@ -269,7 +269,7 @@ def published_reels(sf) -> List[dict]:
 
 
 def archive_covered(rows: List[dict], path: Path = COVERED_FILE) -> int:
-    """Add every published Reel to the repo ledger knowledge/covered.jsonl (never removed). Returns how many were new.
+    """Add every published Reel to the repo ledger knowledge/ledger/covered.jsonl (never removed). Returns how many were new.
 
     The repeat check and the Planner's memory must outlive the org, which keeps Reels only ~120 days."""
     known = set()
@@ -395,7 +395,7 @@ def main(argv=None) -> int:
         through = archive_notes(agent_notes(sf), retired_note_ids(sf))
         log(f"notes archived up to {through or '-'}")
         try:
-            log(f"{archive_covered(published_reels(sf))} published Reel(s) added to knowledge/covered.jsonl")
+            log(f"{archive_covered(published_reels(sf))} published Reel(s) added to knowledge/ledger/covered.jsonl")
         except Exception as exc:
             log(f"covered ledger not updated ({str(exc)[:120]})")
         if args.stamp_file:

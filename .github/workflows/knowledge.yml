@@ -37,7 +37,7 @@ jobs:
           python -m tools.sync_knowledge --archive-notes --stamp-file "$RUNNER_TEMP/through.txt"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add knowledge/libraries/ knowledge/covered.jsonl
+          git add knowledge/libraries/ knowledge/ledger/covered.jsonl
           if ! git diff --cached --quiet; then
             git commit -q -m "Save the agents' notes (archive)"
             pushed=false

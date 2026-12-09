@@ -168,9 +168,9 @@ class TrialNotAvailable(RuntimeError):
 
 
 # A year: the owner wants no story told twice (10 Dec). Salesforce keeps Reels ~120 days, so the long memory is the
-# repo ledger knowledge/covered.jsonl, which the daily knowledge job fills from every published Reel.
+# repo ledger knowledge/ledger/covered.jsonl, which the daily knowledge job fills from every published Reel.
 REPEAT_DAYS = 365
-COVERED_FILE = Path(__file__).resolve().parent.parent / "knowledge" / "covered.jsonl"
+COVERED_FILE = Path(__file__).resolve().parent.parent / "knowledge" / "ledger" / "covered.jsonl"
 
 
 def covered_ledger(path: Path = COVERED_FILE) -> List[dict]:

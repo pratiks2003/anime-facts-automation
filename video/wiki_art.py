@@ -51,6 +51,21 @@ def slug_candidates(anime: str, aliases: List[str] = ()) -> List[str]:
     return out[:6]
 
 
+def dead_sources() -> set:
+    """Pictures already judged wrong for every Reel: never worth fetching again."""
+    try:
+        from .reject_list import shared
+
+        return shared().dead_sources()
+    except Exception:
+        return set()
+
+
+def cache_key(url: str) -> str:
+    """The name a downloaded picture gets, and so the name the reject list remembers it by."""
+    return f"wiki_{hashlib.sha1(url.encode()).hexdigest()[:16]}"
+
+
 class FandomWiki:
     def __init__(self, subdomain: str, opener: Callable = urllib.request.urlopen):
         self.subdomain = subdomain
@@ -157,11 +172,12 @@ class FandomWiki:
             s += 0.5 if c["height"] >= c["width"] else 0  # portrait suits 9:16
             return s
 
+        dead = dead_sources()
         out: List[Path] = []
         for c in sorted(candidates, key=score, reverse=True):
             if len(out) >= limit:
                 break
-            if c["url"] in exclude:
+            if c["url"] in exclude or cache_key(c["url"]) in dead:
                 continue
             path = self._download(c["url"], cache)
             if path:
@@ -193,11 +209,12 @@ class FandomWiki:
                 # the page ABOUT this topic (e.g. "Elbaph" for "Elbaf mural"): its pictures are on-topic even when
                 # file names don't repeat the words (spelling variants, translations)
                 scored.append((0.1 + size, c))
+        dead = dead_sources()
         out: List[Path] = []
         for _, c in sorted(scored, key=lambda x: x[0], reverse=True):
             if len(out) >= limit:
                 break
-            if c["url"] in exclude:
+            if c["url"] in exclude or cache_key(c["url"]) in dead:
                 continue
             path = self._download(c["url"], cache)
             if path and path not in out:
@@ -208,7 +225,7 @@ class FandomWiki:
         from PIL import Image, ImageOps
 
         cache.mkdir(parents=True, exist_ok=True)
-        path = cache / f"wiki_{hashlib.sha1(url.encode()).hexdigest()[:16]}.jpg"
+        path = cache / f"{cache_key(url)}.jpg"
         if path.exists():
             return path
         try:

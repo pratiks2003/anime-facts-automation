@@ -18,7 +18,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Set
 
 ROOT = Path(__file__).resolve().parent.parent / "assets" / "rejected_pictures"
 MATCH_BITS = 6  # dHash Hamming distance that still counts as the same picture
@@ -52,6 +52,23 @@ def fingerprint(path) -> Optional[int]:
             return dhash(im.convert("RGB"))
     except Exception:
         return None
+
+
+SOURCE_STEM = re.compile(r"(wiki|google|official)_[0-9a-f]{8,}$")
+
+
+def source_key(path) -> str:
+    """Where a cached picture came from, as its file name encodes it: wiki_<sha1(url)[:16]>.
+
+    The dHash cannot do this job: it needs the very bytes we are trying not to fetch. On 9 Dec the same
+    six wiki covers were downloaded, decoded and CLIP-scored four and five times each, across different
+    Reels, every one of them already on this list. Keeping the key lets the fetcher skip the URL instead.
+    """
+    try:
+        stem = Path(path).stem
+    except Exception:
+        return ""
+    return stem if stem and SOURCE_STEM.fullmatch(stem) else ""
 
 
 def scope_for(reason: str, subject: str = "") -> str:
@@ -105,12 +122,43 @@ class RejectList:
             return None  # already remembered
         entry = {"h": format(h, "016x"), "scope": scope, "reason": str(reason)[:120], "shows": norm(shows)[:40],
                  "anime": str(anime)[:60]}
+        src = source_key(path)
+        if src:
+            entry["src"] = src
+        self._write(entry)
+        log(f"remembered ({scope}): {entry['reason']}" + (f" - shows {entry['shows']}" if entry["shows"] else ""))
+        return entry
+
+    def _write(self, entry: dict) -> None:
+        entry = {k: v for k, v in entry.items() if not k.startswith("_")}
         self.root.mkdir(parents=True, exist_ok=True)
         with self.run_file.open("a", encoding="utf-8") as f:
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
-        self.entries.append(dict(entry, _h=h))
-        log(f"remembered ({scope}): {entry['reason']}" + (f" - shows {entry['shows']}" if entry["shows"] else ""))
-        return entry
+        self.entries.append(dict(entry, _h=int(entry["h"], 16)))
+
+    def dead_sources(self) -> Set[str]:
+        """Cache keys of pictures that are wrong for every Reel. The fetcher skips these URLs entirely.
+
+        Only "global" rejections: a picture that merely showed the wrong person is still right for that
+        person's own scenes, so its URL must stay fetchable.
+        """
+        return {e["src"] for e in self.entries if e.get("src") and e["scope"] == "global"}
+
+    def note_source(self, h: Optional[int], path) -> None:
+        """Remember where an already-known bad picture came from, so it is never downloaded again.
+
+        Entries written before this existed have no source, and a picture we recognise by hash never
+        reaches add(). Without this the list only learns from pictures it has not seen before - which are
+        exactly the ones that were not costing us anything.
+        """
+        src = source_key(path)
+        if h is None or not src or src in self.dead_sources():
+            return
+        for e in self.entries:
+            if e["scope"] == "global" and not e.get("src") and hamming(h, e["_h"]) <= MATCH_BITS:
+                # not add(): that refuses anything already remembered, which is every picture we get here
+                self._write(dict(e, src=src, h=format(h, "016x")))
+                return
 
 
 _SHARED: Dict[str, RejectList] = {}

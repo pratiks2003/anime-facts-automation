@@ -217,6 +217,7 @@ class Inspector:
 
         remembered = shared().blocked(h, subject)
         if remembered:
+            shared().note_source(h, path)  # so the fetcher can skip the URL next time, not just the bytes
             return self._reject(f"rejected before: {remembered}", h=h)
         if any(hamming(h, s) <= 6 for s in self.seen):
             return self._reject("duplicate of a picture already used", h=h)

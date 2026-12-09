@@ -60,11 +60,15 @@ def record(sf, neurons: int) -> None:
         return
     try:
         before = spent_today(sf) or 0
-        sf.upsert("AI_Usage__c", "Key__c", key(), {"Key__c": key(), "Day__c": utc_day(), "Category__c": CATEGORY,
+        # Key__c is the external id in the URL: Salesforce rejects the upsert if it is in the body as well
+        # ("The Key__c field should not be specified in the sobject data"), which is what silently lost the
+        # whole of 8 Dec's spend. Everything else goes in the body.
+        sf.upsert("AI_Usage__c", "Key__c", key(), {"Day__c": utc_day(), "Category__c": CATEGORY,
                                                    "Calls__c": before + int(neurons)})
         log(f"recorded {neurons} Neurons ({before + int(neurons)} today)")
     except Exception as exc:
-        log(f"could not record {neurons} Neurons ({type(exc).__name__}); the ledger will undercount today")
+        log(f"could not record {neurons} Neurons ({type(exc).__name__}: {str(exc)[:200]}); "
+            f"the ledger will undercount today")
 
 
 def publish(sf, left: Optional[int]) -> None:

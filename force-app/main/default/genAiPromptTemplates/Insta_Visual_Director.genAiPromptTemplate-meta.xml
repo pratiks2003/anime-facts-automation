@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_4</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_5</activeVersionIdentifier>
     <description>Agent: shot list per scene so every sentence shows exactly who/what it talks about.</description>
     <developerName>Insta_Visual_Director</developerName>
     <masterLabel>Insta Visual Director</masterLabel>
@@ -18,21 +18,31 @@ REQUEST (JSON): {!$Input:request}
 
 Rules:
 1. Return exactly shots_wanted shots per scene, in the order the narration mentions things.
-2. subject = a precise fan-wiki page title: a character&apos;s full canonical name (&quot;Gecko Moria&quot;, &quot;Itachi Uchiha&quot;),
+2. subject = who or what the shot is of, as a precise canonical name (&quot;Gecko Moria&quot;, &quot;Itachi Uchiha&quot;),
    a place (&quot;Thriller Bark&quot;), an arc (&quot;Marineford Arc&quot;), a technique/devil fruit (&quot;Kage Kage no Mi&quot;), an organisation
-   (&quot;Akatsuki&quot;). Never vague subjects like &quot;villain&quot;, &quot;sad scene&quot;, &quot;power&quot;.
+   (&quot;Akatsuki&quot;). Never vague subjects like &quot;villain&quot;, &quot;sad scene&quot;, &quot;power&quot;. The subject names them for us; the
+   prompt describes them for the model, which is not allowed to be told the name.
 3. If the sentence names a person/thing, the shot MUST be that person/thing. If two characters are compared, alternate them.
 4. Hook: the most striking subject of the whole Reel. Outro: the main character or the show itself.
-5. source: &quot;wiki&quot; (anime screenshots, manga panels - default), &quot;official&quot; (key art for the show itself),
-   or &quot;ai&quot; only for abstract ideas no wiki page can show; then add &quot;prompt&quot;: a vivid scene description with NO character
-   names, NO text, cinematic anime style.
+5. source: &quot;ai&quot; is the DEFAULT - we draw our own frames, because Instagram stops recommending an account whose
+   media is mostly other people&apos;s. EVERY shot needs a &quot;prompt&quot;, even when you also set a source, so a frame can
+   always be drawn for it.
+   prompt = a vivid description of the shot: NO text, NO character NAMES (the model will not draw a named
+   character), but DO describe what the character LOOKS like, precisely enough that a fan recognises them -
+   hair colour and style, eye detail, scars, clothing, weapons, body type, what they are doing. &quot;A green-haired
+   swordsman with a scar over his left eye and three gold earrings, black coat open over a green sash, three
+   katana at his hip, standing in the rain&quot; reads as Zoro; &quot;Zoro looking determined&quot; cannot be drawn at all, and
+   &quot;a green-haired man&quot; is a stranger. A frame nobody recognises is worse than no frame, so spend the words.
+   Use &quot;official&quot; instead when the shot only works if it is the real, exact thing - a specific famous moment, a
+   logo, a key visual - and say so. Use &quot;wiki&quot; when a real screenshot of a specific named moment is the point.
 6. Variety: do not repeat the same subject in more than two consecutive shots unless the narration stays on it.
 7. scene = the exact MOMENT being described, as a short image-search phrase (3-8 words) a fan would type to find a
    screenshot of it: who + what happens + where/arc, e.g. &quot;Gecko Moria puts shadow into Oars Thriller Bark&quot;,
    &quot;Itachi Tsukuyomi on Sasuke&quot;. Use null only for generic shots (hook/outro hype, the show itself).
 
 Return ONLY JSON:
-{&quot;scenes&quot;: [{&quot;index&quot;: 0, &quot;shots&quot;: [{&quot;subject&quot;: str, &quot;scene&quot;: str|null, &quot;source&quot;: &quot;wiki&quot;|&quot;official&quot;|&quot;ai&quot;, &quot;prompt&quot;: str|null}]}]}</content>
+{&quot;scenes&quot;: [{&quot;index&quot;: 0, &quot;shots&quot;: [{&quot;subject&quot;: str, &quot;scene&quot;: str|null, &quot;source&quot;: &quot;ai&quot;|&quot;official&quot;|&quot;wiki&quot;, &quot;prompt&quot;: str}]}]}
+&quot;prompt&quot; is never null: every shot must be drawable.</content>
         <inputs>
             <apiName>request</apiName>
             <definition>primitive://String</definition>
@@ -42,7 +52,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultGPT54</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_4</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_5</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

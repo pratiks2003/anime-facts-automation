@@ -245,7 +245,7 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
             return False
         try:
             path, used = generator.generate(build_prompt(description, script["anime"], look), cache,
-                                            seed=7000 + scene_index, prefer=model, character=True)
+                                            seed=7000 + scene_index, prefer=model)
         except (QuotaExceeded, BudgetExhausted) as exc:
             log(f"redraw: {exc}; fetching instead")
             return False
@@ -259,7 +259,9 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
         return True
 
     gather_media.redraw = redraw
-    gather_media.neurons_spent = generator.spent if generator else 0  # for the day's ledger (pipeline.neuron_ledger)
+    # The generator, not a number: redraws happen later, during the visual QA pass, and reading .spent here
+    # recorded only the first pass - 8 Dec's five redraws went on the card and never reached the ledger.
+    gather_media.generator = generator
 
     local = pick_music(script)
     music_asset: Optional[MediaAsset] = None
@@ -308,9 +310,12 @@ def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit:
             if not prompt:
                 continue
             try:
+                # `character` used to be set whenever the shot had a subject, which forced the weakest model.
+                # The Visual Director now describes people by appearance instead of naming them (FLUX.2 refuses
+                # names, not descriptions), so the chosen model gets its chance and the fallback chain catches a
+                # refusal. Naming a character is what needed schnell; describing one does not.
                 path, used = generator.generate(build_prompt(prompt, script["anime"], look), cache,
-                                                seed=5000 + index * 10 + depth, prefer=model,
-                                                character=bool(shots[depth].get("subject")))
+                                                seed=5000 + index * 10 + depth, prefer=model)
             except (QuotaExceeded, BudgetExhausted) as exc:
                 log(f"warning: {exc}; {spent} frame(s) drawn before the allowance ran out")
                 return pool
@@ -679,7 +684,7 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         "unverified_knowledge_ids": unverified,
         "missing_knowledge_ids": missing,
         "publishable": not errors and not unverified and not missing and bool(ids),
-        "neurons_spent": getattr(gather_media, "neurons_spent", 0),
+        "neurons_spent": getattr(getattr(gather_media, "generator", None), "spent", 0),
         "music": music_asset.to_dict() if music_asset else (music.name if music else None),
         "images": [a.to_dict() if a else None for a in scene_assets],
         "voice": voice,

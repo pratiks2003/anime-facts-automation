@@ -38,12 +38,43 @@ FALLBACK_MODELS = ["@cf/black-forest-labs/flux-1-schnell", "@cf/black-forest-lab
 # native 9:16 portrait output.
 CHARACTER_MODELS = ["@cf/black-forest-labs/flux-1-schnell", "@cf/black-forest-labs/flux-2-klein-4b"]
 MULTIPART_MODELS = {"flux-2-dev", "flux-2-klein-4b", "flux-2-klein-9b"}
-PORTRAIT = (768, 1344)  # 9:16-ish, multiples of 64
+# 9:16-ish, multiples of 64. 768x1344 was 4% too small: the renderer needs 1.6x upscale at most to show a picture
+# full-screen, and 768x1344 needed 1.657x, so every frame we drew was demoted to a small picture on a blurred
+# background. On 9 Dec eight of ten shots came out "framed", which caps the edit score at 6 by the editor's own
+# rule - we were paying to draw art and then showing it in a box. 896x1600 needs 1.40x and fills the frame.
+PORTRAIT = (896, 1600)
 SCHNELL_STEPS = 4  # FLUX.1 schnell is distilled for 1-4 steps; 8 doubled the Neuron cost for no visible gain
 
-# Neurons per generated portrait, for budgeting (Cloudflare published prices, 8 Dec 2026).
-NEURONS = {"flux-2-klein-4b": 103, "flux-1-schnell": 58, "flux-2-klein-9b": 1364, "flux-2-dev": 591}
 FREE_NEURONS_PER_DAY = 10_000
+
+# Cloudflare's published image prices, read from developers.cloudflare.com/workers-ai/platform/pricing/ on
+# 9 Dec 2026. Kept as the rates themselves rather than as totals, so the cost of a frame follows PORTRAIT instead
+# of going stale the moment we change the size - which is exactly how the old numbers would have lied today.
+_TILE = 512 * 512
+_RATES = {           # per 512x512 output tile, and per step where the model charges for steps
+    "flux-1-schnell":   {"tile": 4.80, "step": 9.60, "steps": SCHNELL_STEPS},
+    "flux-2-klein-4b":  {"tile": 26.05},
+    "flux-2-dev":       {"tile": 37.50, "per_step": True, "steps": 4},
+    "flux-2-klein-9b":  {"mp_first": 1363.64, "mp_rest": 181.82},  # this one is priced by megapixel, not by tile
+}
+
+
+def _price(model: str, size: Tuple[int, int] = PORTRAIT) -> int:
+    rate = _RATES.get(model)
+    if not rate:
+        return 150  # a model we have no published price for: assume mid, and let the ledger correct us
+    pixels = size[0] * size[1]
+    if "mp_first" in rate:
+        megapixels = pixels / 1_000_000
+        return round(rate["mp_first"] + max(0.0, megapixels - 1.0) * rate["mp_rest"])
+    tiles = pixels / _TILE
+    if rate.get("per_step"):
+        return round(rate["tile"] * tiles * rate["steps"])
+    return round(rate["tile"] * tiles + rate.get("step", 0) * rate.get("steps", 0))
+
+
+# Neurons per generated portrait at the size we actually draw.
+NEURONS = {model: _price(model) for model in _RATES}
 
 
 def log(msg: str) -> None:

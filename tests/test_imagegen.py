@@ -62,8 +62,10 @@ class ImageGenTests(unittest.TestCase):
         self.assertEqual(req.get_header("Authorization"), "Bearer SECRET")
         self.assertTrue(req.get_header("Content-type").startswith("multipart/form-data; boundary="))
         body = req.data.decode()
-        self.assertIn('name="width"\r\n\r\n768', body)
-        self.assertIn('name="height"\r\n\r\n1344', body)
+        from video.imagegen import PORTRAIT
+
+        self.assertIn(f'name="width"\r\n\r\n{PORTRAIT[0]}', body)
+        self.assertIn(f'name="height"\r\n\r\n{PORTRAIT[1]}', body)
 
     def test_schnell_uses_json(self):
         fake = FakeCF([{"result": {"image": png_b64()}, "success": True}])
@@ -140,7 +142,7 @@ class ModelIsTheTeamsChoiceTests(unittest.TestCase):
     and says so. That is a budget, not a rule: with Neurons to spare, whatever they ask for is what gets drawn."""
 
     def test_the_teams_model_is_used_even_when_it_is_the_expensive_one(self):
-        from video.imagegen import FREE_NEURONS_PER_DAY
+        from video.imagegen import FREE_NEURONS_PER_DAY, cost
 
         fake = FakeCF([{"result": {"image": png_b64()}, "success": True}])
         g = CloudflareImageGenerator("acct", "SECRET", DEFAULT_MODEL, opener=fake, sleep=lambda s: None,
@@ -148,7 +150,7 @@ class ModelIsTheTeamsChoiceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             _, used = g.generate("a duel", Path(tmp), prefer="@cf/black-forest-labs/flux-2-klein-9b")
         self.assertEqual(used, "@cf/black-forest-labs/flux-2-klein-9b")
-        self.assertEqual(g.spent, 1364)
+        self.assertEqual(g.spent, cost("@cf/black-forest-labs/flux-2-klein-9b"))
 
     def test_a_model_the_day_cannot_pay_for_drops_to_one_it_can(self):
         fake = FakeCF([{"result": {"image": png_b64()}, "success": True}])
@@ -238,7 +240,9 @@ class NeuronLedgerTests(unittest.TestCase):
         neuron_ledger.publish(sf, 5000)
         value = json.loads(sf.writes[0][2]["Value__c"])
         self.assertEqual(value["neurons_left"], 5000)
-        self.assertEqual(value["portraits_left"]["flux-1-schnell"], 5000 // 58)
+        from video.imagegen import cost
+
+        self.assertEqual(value["portraits_left"]["flux-1-schnell"], 5000 // cost("flux-1-schnell"))
 
 
 class VisionCheckDoesNotFailOpenTests(unittest.TestCase):
@@ -273,3 +277,43 @@ class VisionCheckDoesNotFailOpenTests(unittest.TestCase):
 
         self.assertGreaterEqual(MAX_TOKENS, 200, "120 truncated the JSON, which guaranteed the parse failure")
         self.assertGreaterEqual(VISION_TRIES, 2, "one failed parse must not wave a picture through")
+
+
+class DrawnFramesMustFillTheScreenTests(unittest.TestCase):
+    """9 Dec: 768x1344 needed a 1.657x upscale to cover the overscanned 9:16 canvas, and the renderer frames
+    anything over 1.6x - a small picture on a blurred background. Eight of ten shots in that Reel came out
+    "framed", which caps the edit score at 6 by the editor's own rule. We were paying to draw art and then
+    showing it in a box. Whatever size we draw at has to clear the renderer's own bar."""
+
+    def test_a_drawn_frame_is_never_shown_in_a_box(self):
+        from video.cinematic import OVERSCAN, H, W
+        from video.imagegen import PORTRAIT
+
+        width, height = PORTRAIT
+        canvas = (int(W * OVERSCAN), int(H * OVERSCAN))
+        needed = max(canvas[0] / width, canvas[1] / height)
+        self.assertLessEqual(needed, 1.6,
+                             f"{width}x{height} needs {needed:.3f}x to cover {canvas}; over 1.6 means every drawn "
+                             f"frame is demoted to a small framed picture")
+
+    def test_it_is_portrait_enough_to_be_a_reel_frame(self):
+        from video.imagegen import PORTRAIT
+
+        ratio = PORTRAIT[0] / PORTRAIT[1]
+        self.assertLess(ratio, 0.6, "a Reel frame is 9:16-ish")
+        self.assertEqual(PORTRAIT[0] % 64, 0, "FLUX wants multiples of 64")
+        self.assertEqual(PORTRAIT[1] % 64, 0, "FLUX wants multiples of 64")
+
+    def test_a_full_day_of_reels_still_fits_the_free_allowance(self):
+        from video.imagegen import DEFAULT_MODEL, FREE_NEURONS_PER_DAY, cost
+
+        shots, redraws, reels = 10, 5, 4
+        day = reels * (shots * cost(DEFAULT_MODEL) + redraws * cost("flux-1-schnell"))
+        self.assertLess(day, FREE_NEURONS_PER_DAY,
+                        f"drawing a day of Reels at {cost(DEFAULT_MODEL)}/frame costs {day} Neurons")
+
+    def test_prices_follow_the_size_we_actually_draw(self):
+        from video.imagegen import _price
+
+        small, large = _price("flux-2-klein-4b", (512, 512)), _price("flux-2-klein-4b", (1024, 1024))
+        self.assertAlmostEqual(large / small, 4.0, delta=0.1, msg="tile pricing is per 512x512 tile")

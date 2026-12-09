@@ -157,7 +157,8 @@ class CliSalesforce:
         self.org = org
 
     def request(self, method, path, payload=None, attempts=1, base="data", version="v64.0"):
-        cmd = ["sf", "api", "request", "rest", f"/services/data/{version}/{path}", "--method", method, "-o", self.org]
+        prefix = "/services/apexrest" if base == "apexrest" else f"/services/data/{version}"
+        cmd = ["sf", "api", "request", "rest", f"{prefix}/{path}", "--method", method, "-o", self.org]
         body = None
         if payload is not None:
             body = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)

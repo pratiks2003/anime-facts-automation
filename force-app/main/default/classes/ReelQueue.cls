@@ -151,20 +151,37 @@ public with sharing class ReelQueue {
         update changed;
     }
 
-    /** Banked Reels past their shelf life are dropped, so the bank never fills with stale news. */
+    /**
+     * Clear the bank of Reels no slot will ever take: ones past their shelf life, and ones whose render
+     * failed. Without this a failed bank sat at Failed/Pending forever - `ready()` skips it because it is
+     * not Rendered and the old expire() only looked at Rendered ones, so it was invisible to both while
+     * still filling a place in the bank and showing up in the team's summary as a Reel they have.
+     */
     public static void expire(Datetime now) {
-        List<Anime_Content__c> stale = [SELECT Id, External_Id__c FROM Anime_Content__c
-                                        WHERE Slot__c = :SLOT AND Status__c = 'Rendered' AND Approval_Status__c = 'Pending'
-                                        AND CreatedDate < :now.addHours(-TTL_HOURS) LIMIT 20];
-        if (stale.isEmpty()) {
+        Map<Id, Anime_Content__c> drop = new Map<Id, Anime_Content__c>();
+        List<Anime_Content__c> banked = [SELECT Id, External_Id__c, Status__c, CreatedDate FROM Anime_Content__c
+                                         WHERE Slot__c = :SLOT AND Approval_Status__c = 'Pending' LIMIT 50];
+        Set<Id> busy = new Set<Id>();
+        for (Video_Job__c j : [SELECT Content__c FROM Video_Job__c
+                               WHERE Content__c IN :banked AND Status__c IN ('Dispatched', 'Running')]) {
+            busy.add(j.Content__c);  // a remake is in flight: it is not finished failing yet
+        }
+        for (Anime_Content__c c : banked) {
+            if (busy.contains(c.Id)) continue;
+            if (c.CreatedDate < now.addHours(-TTL_HOURS)) {
+                drop.put(c.Id, new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
+                    Hold_Reason__c = 'Expired in the queue after ' + TTL_HOURS + ' hours without a slot.'));
+            } else if (c.Status__c == 'Failed') {
+                // nothing is at stake: a banked Reel holds no slot, so there is nothing to rescue
+                drop.put(c.Id, new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
+                    Hold_Reason__c = 'Dropped from the queue: the render failed and a banked Reel has no slot to save.'));
+            }
+        }
+        if (drop.isEmpty()) {
             return;
         }
-        for (Anime_Content__c c : stale) {
-            c.Approval_Status__c = 'Rejected';
-            c.Hold_Reason__c = 'Expired in the queue after ' + TTL_HOURS + ' hours without a slot.';
-        }
-        update stale;
-        ShowrunnerSupport.log('Ops', 'Queue expired', null, stale.size() + ' banked Reel(s) passed '
-            + TTL_HOURS + ' hours and were dropped.', false, 'info');
+        update drop.values();
+        ShowrunnerSupport.log('Ops', 'Queue cleared', null, drop.size() + ' Reel(s) left the bank: stale or failed. '
+            + summary(), false, 'info');
     }
 }

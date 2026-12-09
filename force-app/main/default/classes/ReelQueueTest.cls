@@ -303,4 +303,34 @@ private class ReelQueueTest {
         String prompt = ShowrunnerEvents.planPrompt([SELECT External_Id__c, Slot__c, Scheduled_For__c, Format__c FROM Anime_Content__c WHERE Id = :slot.Id], '');
         Assert.isTrue(prompt.contains('is the Morning slot, posting at 09:00 IST'), prompt);
     }
+
+    @IsTest
+    static void aFailedBankIsClearedOutRatherThanLingering() {
+        InstaAgentTestUtil.settings(true, false);
+        Anime_Content__c dead = banked(null);
+        dead.Status__c = 'Failed';
+        update dead;
+
+        ReelQueue.expire(Datetime.now());
+
+        Anime_Content__c after = [SELECT Approval_Status__c, Hold_Reason__c FROM Anime_Content__c WHERE Id = :dead.Id];
+        Assert.areEqual('Rejected', after.Approval_Status__c,
+            'ready() skips it for not being Rendered, so nothing else would ever notice it');
+        Assert.isTrue(after.Hold_Reason__c.contains('no slot to save'), after.Hold_Reason__c);
+    }
+
+    @IsTest
+    static void aRemakeInFlightIsLeftAlone() {
+        InstaAgentTestUtil.settings(true, false);
+        Anime_Content__c dead = banked(null);
+        dead.Status__c = 'Failed';
+        update dead;
+        insert new Video_Job__c(Content__c = dead.Id, Job_Type__c = 'Generate',
+            Correlation_Id__c = 'J-' + Crypto.getRandomInteger(), Status__c = 'Running');
+
+        ReelQueue.expire(Datetime.now());
+
+        Assert.areEqual('Pending', [SELECT Approval_Status__c FROM Anime_Content__c WHERE Id = :dead.Id].Approval_Status__c,
+            'it is not finished failing yet');
+    }
 }

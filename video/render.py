@@ -743,6 +743,10 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         # edit, which is a fact about the day's budget, not about the editing.
         "frames_drawn": getattr(gather_media, "drawn", 0),
         "could_not_draw": bool(getattr(gather_media, "quota_hit", False)),
+        # Known from the shot list before a frame is rendered, and both are things the Editor marks a Reel
+        # down for. Put them where the agents read, not only in a CI log nobody opens.
+        "shots_boxed": getattr(resolve_shots, "boxed", 0),
+        "scenes_short_of_pictures": getattr(resolve_shots, "short_scenes", []),
         "music": music_asset.to_dict() if music_asset else (music.name if music else None),
         "images": [a.to_dict() if a else None for a in scene_assets],
         "voice": voice,

@@ -129,3 +129,50 @@ class FetchWiderWhenNothingIsDrawnTests(unittest.TestCase):
         list(src.for_scene("Yami cuts through space"))
         self.assertEqual(src.wiki.images.call_args.kwargs["limit"], 8)
         self.assertEqual(src.wiki.scene_images.call_args.kwargs["limit"], 5)
+
+
+class KnownBeforeRenderingTests(unittest.TestCase):
+    """What makes an edit look cheap is visible in the shot list, before a frame is rendered.
+
+    Verdict.full_bleed has always said whether a picture can fill a 9:16 frame or must be boxed on a blurred
+    copy of itself. Nothing read it: shots were taken in pool order, so a landscape picture was used because
+    it arrived first, and "framed layouts make the edit look cheap" was discovered after a 15-minute render.
+    """
+
+    def order(self, paths, boxed):
+        head = paths[:1]
+        return head + sorted(paths[1:], key=lambda x: boxed.get(x, False))
+
+    def test_a_full_frame_picture_goes_before_a_boxed_one(self):
+        got = self.order(["primary.jpg", "wide.jpg", "tall.jpg"],
+                         {"wide.jpg": True, "tall.jpg": False})
+        self.assertEqual(got, ["primary.jpg", "tall.jpg", "wide.jpg"])
+
+    def test_the_writers_primary_shot_keeps_its_place(self):
+        got = self.order(["boxed-primary.jpg", "tall.jpg"], {"boxed-primary.jpg": True, "tall.jpg": False})
+        self.assertEqual(got[0], "boxed-primary.jpg", "the Writer chose the primary; we do not demote it")
+
+    def test_nothing_moves_when_every_picture_fills_the_frame(self):
+        paths = ["a.jpg", "b.jpg", "c.jpg", "d.jpg"]
+        self.assertEqual(self.order(paths, {p: False for p in paths}), paths)
+
+    def test_order_is_kept_among_equals(self):
+        paths = ["p.jpg", "a.jpg", "b.jpg", "c.jpg"]
+        got = self.order(paths, {"a.jpg": True, "b.jpg": False, "c.jpg": True})
+        self.assertEqual(got, ["p.jpg", "b.jpg", "a.jpg", "c.jpg"], "a stable sort keeps the source ranking")
+
+    def test_the_report_carries_both_warnings_to_the_agents(self):
+        from pipeline.run_reel import render_report
+
+        report = render_report({"shots_boxed": 7, "scenes_short_of_pictures": [2, 4], "image_rejections": []},
+                               {"overall": 8.2}, [])
+        self.assertEqual(report["shots_boxed"], 7, "the agents must see this without opening a CI log")
+        self.assertEqual(report["scenes_short_of_pictures"], [2, 4])
+
+    def test_a_clean_render_reports_no_warnings(self):
+        from pipeline.run_reel import render_report
+
+        report = render_report({"shots_boxed": 0, "scenes_short_of_pictures": [], "image_rejections": []},
+                               {"overall": 9.0}, [])
+        self.assertEqual(report["shots_boxed"], 0)
+        self.assertEqual(report["scenes_short_of_pictures"], [])

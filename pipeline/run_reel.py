@@ -807,6 +807,8 @@ def render_report(manifest: dict, quality: dict, qa_issues: List[str]) -> dict:
         "frames_drawn": manifest.get("frames_drawn"),
         "could_not_draw": manifest.get("could_not_draw"),
         "pictures_rejected": len(manifest.get("image_rejections") or []),
+        "shots_boxed": manifest.get("shots_boxed"),
+        "scenes_short_of_pictures": manifest.get("scenes_short_of_pictures"),
         "rejection_examples": (manifest.get("image_rejections") or [])[:5],
         "cover": manifest.get("designed_cover"),
         "effects_used": manifest.get("effects_used"),

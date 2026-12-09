@@ -201,6 +201,7 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
     bad_paths: set = set()
 
     small: List[str] = []  # tiny pictures (e.g. 230px portraits): only if nothing better is left
+    boxed: dict = {}  # path -> must be shown framed on a blurred background rather than filling the frame
 
     def take(path: Optional[str], subject: str, expect: str = "anime", description: str = "") -> bool:
         if not path or path in bad_paths or path in small or path in banned:
@@ -215,6 +216,12 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
         except Exception:
             pass
         verdict = inspector.inspect(Path(path), subject, expect, description)
+        if verdict.ok:
+            # Already computed for every picture and, until now, thrown away: Verdict.full_bleed says whether
+            # this can fill a 9:16 frame or must be boxed on a blurred copy of itself. Shots were taken in pool
+            # order, so a landscape picture got used because it arrived first, and "framed layouts make the edit
+            # look cheap" became the Editor's most repeated note - discovered only after a 15-minute render.
+            boxed[path] = not verdict.full_bleed
         if not verdict.ok:
             bad_paths.add(path)
         if not verdict.ok and "duplicate" not in verdict.reason:
@@ -309,12 +316,33 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
             reuse = [p for p in earlier if p != previous and p not in banned] or earlier
             if reuse:
                 paths.append(reuse[i % len(reuse)])
+        # A picture that fills the frame goes before one that can only be boxed on a blurred copy of itself.
+        # Stable, so everything else keeps its order, and the primary shot keeps its place: the Writer chose it.
+        # This changes nothing when every picture is full-bleed; it only stops a boxed one being used ahead of a
+        # good one because it happened to come first out of the pool.
+        head = paths[:1]
+        rest = sorted(paths[1:], key=lambda x: boxed.get(x, False))
+        paths = head + rest
         result.append(paths)
         n_clips = sum(1 for x in paths if Path(x).is_dir())
-        log(f"scene {i + 1}: {len(paths)} distinct shot(s) ({count} wanted, {n_clips} clips)")
+        n_boxed = sum(1 for x in paths if boxed.get(x))
+        log(f"scene {i + 1}: {len(paths)} distinct shot(s) ({count} wanted, {n_clips} clips"
+            + (f", {n_boxed} boxed" if n_boxed else "") + ")")
     log(f"image inspector: {inspector.accepted} accepted, {len(rejections)} rejected")
     for r in rejections[:12]:
         log(f"  rejected {r}")
+    # Said BEFORE the render, not discovered after it. These two are exactly what the Editor keeps marking a
+    # Reel down for, and both are knowable from the shot list alone - no video needed to see them.
+    shots_total = sum(len(row) for row in result)
+    boxed_total = sum(1 for row in result for x in row if boxed.get(x))
+    short = [i + 1 for i, (row, want) in enumerate(zip(result, wanted)) if len(row) < want]
+    if boxed_total:
+        log(f"warning: {boxed_total} of {shots_total} shots cannot fill the frame and will be boxed on a "
+            f"blurred background - the edit will read as cheap")
+    if short:
+        log(f"warning: scenes {short} have fewer pictures than shots, so earlier pictures come back on screen")
     resolve_shots.rejections = rejections
     resolve_shots.wanted = wanted
+    resolve_shots.boxed = boxed_total
+    resolve_shots.short_scenes = short
     return result

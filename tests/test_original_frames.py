@@ -360,3 +360,135 @@ class CharactersAreFetchedNotDrawnTests(unittest.TestCase):
         self.assertIn("ship", drawn[0])
         self.assertEqual(pool[0], [], "the character scene gets real art instead")
         self.assertEqual(len(pool[1]), 1)
+
+
+class CastSourcesTests(unittest.TestCase):
+    """One source for the cast is one outage away from drawing every character again."""
+
+    def setUp(self):
+        from video import official_art
+
+        official_art._CAST.clear()
+
+    def _sources(self, **by_label):
+        from video import official_art
+
+        def fake(label):
+            def go(anime, opener):
+                value = by_label.get(label)
+                if isinstance(value, Exception):
+                    raise value
+                return value or []
+            return go
+
+        return tuple((label, fake(label)) for label in ("AniList", "fan wiki", "MyAnimeList"))
+
+    def test_the_sources_are_merged_not_raced(self):
+        from unittest import mock
+
+        from video import official_art
+
+        with mock.patch.object(official_art, "CAST_SOURCES",
+                               self._sources(**{"AniList": ["Nico Robin"], "fan wiki": ["Jinbe"],
+                                                "MyAnimeList": ["Franky"]})):
+            names = official_art.character_names("One Piece")
+        self.assertEqual(sorted(names), ["Franky", "Jinbe", "Nico Robin"],
+                         "a show AniList knows three characters for often has a wiki with ninety")
+
+    def test_a_dead_source_does_not_empty_the_cast(self):
+        from unittest import mock
+
+        from video import official_art
+
+        with mock.patch.object(official_art, "CAST_SOURCES",
+                               self._sources(**{"AniList": RuntimeError("AniList down"),
+                                                "fan wiki": ["Asta", "Yuno"], "MyAnimeList": []})):
+            names = official_art.character_names("Black Clover")
+        self.assertEqual(sorted(names), ["Asta", "Yuno"])
+
+    def test_every_source_failing_is_survivable(self):
+        from unittest import mock
+
+        from video import official_art
+
+        with mock.patch.object(official_art, "CAST_SOURCES",
+                               self._sources(**{k: RuntimeError("down") for k in
+                                                ("AniList", "fan wiki", "MyAnimeList")})):
+            self.assertEqual(official_art.character_names("Some Show"), [],
+                             "an empty cast must not stop the render; it only stops the character rule")
+
+    def test_the_answer_is_cached_per_show(self):
+        from unittest import mock
+
+        from video import official_art
+
+        calls = []
+
+        def counting(anime, opener):
+            calls.append(anime)
+            return ["Monkey D. Luffy"]
+
+        with mock.patch.object(official_art, "CAST_SOURCES", (("AniList", counting),)):
+            official_art.character_names("One Piece")
+            official_art.character_names("One Piece")
+        self.assertEqual(len(calls), 1, "every scene asks; the network must be asked once")
+
+
+class CastNoiseTests(unittest.TestCase):
+    """AniList lists "Straw" and "Straw Hat" as names for Luffy. A hat is not a character."""
+
+    def setUp(self):
+        from video import official_art
+
+        official_art._CAST.clear()
+
+    def test_the_alias_list_never_becomes_the_cast(self):
+        """Asking AniList for full names only is what keeps "Straw" out, rather than filtering it later."""
+        import inspect
+
+        from video import official_art
+
+        body = inspect.getsource(official_art._anilist_cast)
+        self.assertIn("for full, _aliases, _url in", body)
+        self.assertNotIn("aliases or []", body, "the alias list is where the noise lives")
+
+    def test_a_reading_in_brackets_is_stripped(self):
+        from unittest import mock
+
+        from video import official_art
+
+        with mock.patch.object(official_art, "CAST_SOURCES",
+                               (("AniList", lambda a, o: ["Mugi (麦)", "Nico Robin"]),)):
+            names = official_art.character_names("One Piece")
+        self.assertIn("Mugi", names)
+        self.assertNotIn("Mugi (麦)", names)
+
+    def test_the_handle_fans_use_is_matched_as_well_as_the_full_name(self):
+        from video.official_art import match_terms
+        from video.render import shows_a_character
+
+        # AniList really returns these in this order, family name last
+        cast = ["Luffy Monkey", "Zoro Roronoa", "Robin Nico", "Toshirou Kamiya"]
+        for handle in ("Luffy", "Zoro", "Robin", "Toshirou", "Kamiya"):
+            self.assertIn(handle, match_terms(cast), "either half of a name may be the one fans use")
+        self.assertTrue(shows_a_character({"image_subject": "Zoro at the helm"}, cast))
+        self.assertTrue(shows_a_character({"image_subject": "Luffy close-up"}, cast))
+        self.assertTrue(shows_a_character({"image_subject": "Luffy holding his straw hat"}, cast))
+        self.assertFalse(shows_a_character({"image_subject": "the straw hat resting on the deck"}, cast),
+                         "the hat on its own is an object, and an object is ours to draw")
+
+    def test_names_shorter_than_four_letters_are_left_out(self):
+        from video.official_art import match_terms
+
+        terms = match_terms(["Portgas D. Ace"])
+        self.assertNotIn("Ace", terms,
+                         "three letters inside ordinary prose costs more than the one scene it catches")
+        self.assertIn("Portgas D. Ace", terms)
+
+    def test_a_name_inside_another_word_is_not_a_match(self):
+        from video.render import shows_a_character
+
+        cast = ["Portgas D. Ace", "Ivy Blackwood"]
+        self.assertFalse(shows_a_character({"image_subject": "a palace at sunset"}, cast))
+        self.assertFalse(shows_a_character({"image_subject": "ivy-covered stone walls"}, cast))
+        self.assertTrue(shows_a_character({"image_subject": "Blackwood smiling"}, cast))

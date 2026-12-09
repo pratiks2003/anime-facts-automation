@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import time
@@ -307,7 +308,11 @@ def shows_a_character(scene: dict, character_names: List[str]) -> bool:
     subject = str(scene.get("image_subject") or "").lower()
     if not subject:
         return False
-    return any(name and name.lower() in subject for name in character_names)
+    # Word boundaries, not substrings: "Ace" must not match "a palace", "Ivy" must not match "ivy-covered".
+    from .official_art import match_terms
+
+    return any(re.search(rf"(?<![\w-]){re.escape(term.lower())}(?![\w-])", subject)
+               for term in match_terms(list(character_names)))
 
 
 def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit: bool,

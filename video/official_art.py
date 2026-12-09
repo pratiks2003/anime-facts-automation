@@ -17,9 +17,15 @@ import urllib.parse
 import urllib.request
 from io import BytesIO
 from pathlib import Path
-from typing import Callable, Dict, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 from . import neuron_meter
+
+
+def log(msg: str) -> None:
+    import sys
+
+    print(f"[art] {msg}", file=sys.stderr, flush=True)
 
 ANILIST = "https://graphql.anilist.co"
 KITSU = "https://kitsu.io/api/edge/anime"
@@ -119,24 +125,90 @@ def official_instagram(links: list) -> list:
 
 
 _CAST: Dict[str, List[str]] = {}
+#: MyAnimeList through Jikan: public, no key, 60 requests a minute (docs.api.jikan.moe).
+JIKAN = "https://api.jikan.moe/v4"
+
+
+def _anilist_cast(anime: str, opener: Callable) -> List[str]:
+    # Full names only. AniList's alias list is where the noise lives: "Straw", "Straw Hat" and "Mugi"
+    # are all listed as names for Luffy, and a scene about the hat itself would then count as a
+    # character scene and never be drawn.
+    return [full for full, _aliases, _url in anilist_gallery(anime, opener).get("characters", [])]
+
+
+def _wiki_cast(anime: str, opener: Callable) -> List[str]:
+    from .wiki_art import FandomWiki
+
+    wiki = FandomWiki.for_anime(anime, opener=opener)
+    return wiki.cast() if wiki else []
+
+
+def _jikan_cast(anime: str, opener: Callable) -> List[str]:
+    found = json.loads(_get(f"{JIKAN}/anime?q={urllib.parse.quote(anime)}&limit=1", opener).decode("utf-8", "replace"))
+    rows = found.get("data") or []
+    if not rows:
+        return []
+    mal_id = rows[0].get("mal_id")
+    cast = json.loads(_get(f"{JIKAN}/anime/{int(mal_id)}/characters", opener).decode("utf-8", "replace"))
+    return [str(((row.get("character") or {}).get("name") or "")) for row in (cast.get("data") or [])]
+
+
+#: In order of how well each knows a show, and how fast it answers. They are merged, not raced: a show
+#: AniList has three characters for often has a fan wiki with ninety, and vice versa for a new season.
+CAST_SOURCES = (("AniList", _anilist_cast), ("fan wiki", _wiki_cast), ("MyAnimeList", _jikan_cast))
+
+
+def match_terms(names: List[str]) -> List[str]:
+    """What to look for in a scene's subject: the full name and every word of it worth matching.
+
+    A writer types "Luffy close-up", not "Monkey D. Luffy". Which word that is cannot be assumed from
+    the position: AniList returns "Luffy Monkey" and "Robin Nico" (family name last), fan wikis return
+    "Toshirou Kamiya" (family name last too, but the given name is the handle), and a rule that picked
+    either end got "Monkey" and "Nico" - a common noun and the wrong half of the name.
+
+    So every word of four letters or more counts. The error this risks is a scene being fetched when it
+    could have been drawn, which costs us one drawn frame. The error it avoids is drawing a character
+    badly, which is the whole reason the rule exists. Three-letter words stay out: "Ace" matches too
+    much ordinary prose to be worth the one scene it would catch.
+    """
+    terms: List[str] = []
+    for name in names:
+        for term in [name, *name.split()]:
+            cleaned = term.strip(".,")
+            if len(cleaned) >= 4 and cleaned not in terms:
+                terms.append(cleaned)
+    return terms
 
 
 def character_names(anime: str, opener: Callable = urllib.request.urlopen) -> List[str]:
-    """The show's named cast, for deciding what we must fetch rather than draw. [] when we cannot tell."""
+    """The show's named cast, for deciding what we must fetch rather than draw.
+
+    Everything hangs off this list: a character we do not know the name of is a character we will draw
+    badly. One source is one outage or one obscure show away from an empty cast, which silently turns
+    the whole rule off - so three free ones are merged, and any that answers is enough.
+
+    A name like "Nami" is three characters long and common enough to match things it should not, so
+    one-word names shorter than four letters are kept only when another source agrees on them.
+    """
     if not anime or anime == "Anime":
         return []
     if anime in _CAST:
         return _CAST[anime]
     names: List[str] = []
-    try:
-        for full, aliases, _ in anilist_gallery(anime, opener).get("characters", []):
-            for name in [full, *(aliases or [])]:
-                part = str(name or "").strip()
-                if len(part) >= 3 and part not in names:
-                    names.append(part)
-    except Exception:
-        names = []
-    _CAST[anime] = names[:60]
+    for label, source in CAST_SOURCES:
+        try:
+            found = source(anime, opener)
+        except Exception as exc:
+            log(f"cast from {label} unavailable ({type(exc).__name__})")
+            continue
+        for name in found:
+            part = re.sub(r"\s+", " ", re.sub(r"\s*[(（].*$", "", str(name or ""))).strip()
+            if len(part) >= 3 and part not in names:
+                names.append(part)
+        if len(names) >= 80:
+            break
+    _CAST[anime] = names[:120]
+    log(f"cast for {anime}: {len(_CAST[anime])} names")
     return _CAST[anime]
 
 

@@ -75,6 +75,28 @@ class FandomWiki:
         _WIKI_CACHE[key] = None
         return None
 
+    def cast(self, limit: int = 120) -> List[str]:
+        """Character names from the wiki's own Characters category.
+
+        A fan wiki exists for shows AniList barely covers, and its category is maintained by people who
+        watch the show. Page titles carry disambiguators the wiki needs and we do not ("Zoro (Live
+        Action)", "Nami/Gallery"), so those are trimmed back to the name.
+        """
+        names: List[str] = []
+        for category in ("Category:Characters", "Category:Anime Characters", "Category:Main Characters"):
+            try:
+                data = self._q(action="query", list="categorymembers", cmtitle=category,
+                               cmlimit=str(min(500, limit)), cmnamespace="0")
+            except Exception:
+                continue
+            for member in (data.get("query") or {}).get("categorymembers") or []:
+                title = re.sub(r"\s*\(.*?\)\s*$", "", str(member.get("title") or "")).split("/")[0].strip()
+                if len(title) >= 3 and title not in names:
+                    names.append(title)
+            if len(names) >= limit:
+                break
+        return names[:limit]
+
     def _q(self, **params) -> dict:
         params.setdefault("format", "json")
         return _get_json(f"{self.api}?{urllib.parse.urlencode(params)}", self.opener)

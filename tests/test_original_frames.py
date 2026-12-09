@@ -287,3 +287,23 @@ class RepairDrawsRatherThanFetchesTests(unittest.TestCase):
 
     def test_no_redraw_at_all_behaves_as_before(self):
         self.assertTrue(self._fetches(self._qa(None)))
+
+
+class DrawingDoesNotOverruleAnOfficialRequestTests(unittest.TestCase):
+    """Every shot carries a prompt now, so "draw anything with a prompt" would quietly draw over the shots the
+    Visual Director deliberately marked "official" - the ones that only work if they are the real thing, like a
+    specific famous moment or a real person's likeness. It asked; we listen, and the Neurons go elsewhere."""
+
+    def test_an_official_shot_is_left_for_the_fetcher(self):
+        gen = FakeGenerator()
+        s = script()
+        for scene in s["scenes"]:
+            scene["shots"] = [{"subject": "Zoro", "prompt": "a green-haired swordsman", "source": "ai"},
+                              {"subject": "Ushimaru", "prompt": "a stern samurai", "source": "official"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            pool = draw_extra_art(s, Path(tmp), gen, budget=99, quota_hit=False)
+        drawn = [p for prompt, *_ in gen.calls for p in [prompt]]
+        self.assertTrue(any("green-haired swordsman" in p for p in drawn))
+        self.assertFalse(any("stern samurai" in p for p in drawn),
+                         "the Director asked for official art here; drawing it overrules them and wastes Neurons")
+        self.assertTrue(all(len(scene_pool) <= 1 for scene_pool in pool))

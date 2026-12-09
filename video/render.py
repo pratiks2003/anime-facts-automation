@@ -309,6 +309,12 @@ def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit:
             prompt = str(shots[depth].get("prompt") or "").strip()
             if not prompt:
                 continue
+            if str(shots[depth].get("source") or "").lower() == "official":
+                # The Director asked for the real thing here, because the shot only works if it IS the real
+                # thing. Drawing it anyway would spend Neurons to overrule a choice an agent made on purpose,
+                # and leave the fetched slot unfilled. Every shot carries a prompt now, so without this the
+                # explicit "official" would mean nothing at all.
+                continue
             try:
                 # `character` used to be set whenever the shot had a subject, which forced the weakest model.
                 # The Visual Director now describes people by appearance instead of naming them (FLUX.2 refuses

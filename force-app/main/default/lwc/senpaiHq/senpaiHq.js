@@ -101,10 +101,12 @@ export default class SenpaiHq extends LightningElement {
             if (!document.hidden) this.load();
         };
         document.addEventListener('visibilitychange', this.visible);
+        this.clock = setInterval(() => { this.nowMs = Date.now(); }, 5000);
     }
 
     disconnectedCallback() {
         clearInterval(this.timer);
+        clearInterval(this.clock);
         document.removeEventListener('visibilitychange', this.visible);
     }
 
@@ -439,6 +441,23 @@ export default class SenpaiHq extends LightningElement {
             text: h.known === false ? 'Heartbeat: waiting for its first beat (every 10 min)'
                 : h.jobs > 0 ? `Heartbeat every 10 min · last ${ago(h.last, this.nowMs)} · next about ${ist(h.next)} IST`
                 : `Heartbeat stopped · last beat ${ago(h.last, this.nowMs)}`
+        };
+    }
+
+    /** The heartbeat jobs run at :05, :15 … :55 every hour (ReelQueueRelease); Salesforce may start one a minute late. */
+    get nextBeat() {
+        const h = (this.data && this.data.heartbeat) || {};
+        const t = new Date(this.nowMs);
+        t.setSeconds(0, 0);
+        do { t.setMinutes(t.getMinutes() + 1); } while (t.getMinutes() % 10 !== 5);
+        const secs = Math.max(0, Math.round((t.getTime() - this.nowMs) / 1000));
+        const m = Math.floor(secs / 60);
+        const stopped = h.known !== false && !(h.jobs > 0);
+        return {
+            time: ist(t),
+            inText: stopped ? 'heartbeat stopped' : secs < 60 ? 'in under a minute' : `in ${m} min`,
+            last: h.last ? `last ${ago(h.last, this.nowMs)}` : 'no beat yet',
+            cls: stopped ? 'stat beat red-stat' : 'stat beat'
         };
     }
 

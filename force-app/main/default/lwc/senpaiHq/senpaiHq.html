@@ -73,6 +73,11 @@
                         <div class="stat-n">{limit.used}/{limit.max}</div>
                         <div class="stat-l">posts in 24 h</div>
                     </div>
+                    <div class={nextBeat.cls}>
+                        <div class="stat-n">{nextBeat.time}</div>
+                        <div class="stat-l">next heartbeat · {nextBeat.inText}</div>
+                        <div class="stat-l">{nextBeat.last}</div>
+                    </div>
                 </section>
 
                 <!-- controls -->
@@ -210,6 +215,7 @@
                     </div>
                     <div class="bar big"><span style={bankFill}></span></div>
                     <template lwc:if={isAdmin}><p class="fine">Post now: goes out right away, outside the schedule and the posting limit. Remove: throws a Reel away and frees its place.</p></template>
+                    <p class="fine"><b>Next heartbeat {nextBeat.time} IST ({nextBeat.inText})</b> · {nextBeat.last}</p>
                     <p class="fine">One Reel per anime. The heartbeat (every 10 min) builds up to {bank.maxBuilding} at a time until there are {bank.target}. A Reel older than {bank.ttlHours} h is dropped and replaced. Tap a Reel for details.</p>
                 </section>
                 <div class="grid">

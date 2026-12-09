@@ -48,7 +48,8 @@ BAD_LABELS = {  # kind -> prompts (probabilities are summed per kind)
     "sketch": ["a rough pencil sketch", "an unfinished storyboard or animation key-frame drawing", "messy line art scribbles"],
     "nsfw": ["explicit sexual or nude content"],
 }
-UPSCALE_FULL = 1.6  # a picture may be enlarged at most this much when shown full-screen
+UPSCALE_FULL = 1.6  # how far a picture that must ALSO be cropped may be enlarged to fill the frame
+PORTRAIT_TOLERANCE = 0.12  # how far off the output's shape a picture may be and still count as cut to fit
 
 
 def log(msg: str) -> None:
@@ -69,9 +70,22 @@ def hamming(a: int, b: int) -> int:
 
 
 def full_bleed_ok(width: int, height: int, out_w: int = 1080, out_h: int = 1920) -> bool:
-    """Can it fill a 9:16 frame (cover) without being enlarged more than UPSCALE_FULL?"""
-    scale = max(out_w / width, out_h / height)
-    return scale <= UPSCALE_FULL
+    """Should it fill the frame, rather than sit boxed on a blurred background?
+
+    A picture already cut to the output's shape loses nothing by filling it: there is no crop, only
+    enlargement. An enlarged frame beats a postage stamp on a blurred background every time - the blurred
+    box is what held eight of ten shots to edit 6 on 9 Dec, and the channel owner, looking at the actual
+    pictures on a phone, called it: a 9:16 frame fills a Reel whatever its pixel count.
+
+    So the upscale limit now guards only the case it was written for - a picture of the WRONG shape, where
+    filling the frame means cutting most of it away. A 16:9 wiki still gets boxed instead of cropped to a
+    sliver. technical() already refuses anything under 200px on its short side.
+    """
+    want = out_w / out_h
+    have = width / height
+    if abs(have - want) <= want * PORTRAIT_TOLERANCE:
+        return True
+    return max(out_w / width, out_h / height) <= UPSCALE_FULL
 
 
 def technical(img: Image.Image) -> Optional[str]:

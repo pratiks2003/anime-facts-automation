@@ -318,6 +318,21 @@ class ImageInspectorTests(unittest.TestCase):
         self.assertTrue(full_bleed_ok(1080, 1920))
         self.assertFalse(full_bleed_ok(230, 345))
 
+    def test_a_picture_already_cut_to_the_frame_fills_it_however_small(self):
+        """The blurred box held eight of ten shots to edit 6 on 9 Dec. A 9:16 picture has nothing cropped
+        away by filling the screen, so its pixel count no longer decides - the owner looked at a 480x864
+        frame on a phone and called it, and enlarging beats a postage stamp."""
+        from video.image_check import full_bleed_ok
+        for w, h in [(480, 864), (720, 1280), (896, 1600), (1080, 1920), (540, 960)]:
+            self.assertTrue(full_bleed_ok(w, h), f"{w}x{h} is the output's own shape")
+
+    def test_a_picture_of_the_wrong_shape_is_still_boxed_rather_than_cropped_to_a_sliver(self):
+        """The upscale limit still guards the case it was written for: filling the frame with a landscape
+        picture means cutting most of it away, which is worse than showing all of it small."""
+        from video.image_check import full_bleed_ok
+        for w, h in [(1600, 900), (1024, 768), (800, 800), (540, 1260)]:
+            self.assertFalse(full_bleed_ok(w, h), f"{w}x{h} would have to be cropped to fit")
+
     def test_name_matches(self):
         from video.shots import name_matches
         self.assertTrue(name_matches("Monkey D. Luffy", "Luffy Monkey"))

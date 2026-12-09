@@ -832,3 +832,12 @@ queue had never held a single Reel (four tries, four losses that day). It is rep
   agents' grade still applies on top. `picture_ranker.assign`: 1st, 2nd, 3rd ranked picture per scene, never a repeat;
   short scenes take an unused drawn generic frame, then fewer, longer shots; a repeat only when a scene has nothing.
   Writer + Visual Director templates: characters are "official"/"wiki", "ai" only for places/objects/mood.
+- **Looks arsenal (10 Dec, agent v53):** 15 looks in `house_style.LOOKS` (+ none/dark/vivid): cinematic, duotone,
+  screentone, neon, pencil, watercolor, pop_art, vhs, bloom, noir, sunset, ink_wash. `LOOK_GUIDE` describes each in words
+  (agents cannot see pictures) and what it suits; it is in EditorCapabilities (style.looks), agent instructions (7) and
+  Senpai_Craft/picture-looks.txt. `style.scene_looks` = {role or scene number: look} for accents.
+- **HQ bank buttons:** Remove (`SenpaiControlRoom.removeFromBank`: Rejected + "Removed by the owner on the HQ page";
+  `ReelGuard` before-update trigger keeps it rejected when a still-running job finishes). Post now publishes
+  `Owner_Post_Now__e`; `OwnerPostNowTrigger` runs as the admin user (PlatformEventSubscriberConfig, git-ignored because it
+  names the admin username - redeploy it from this Mac) and approves the Reel at once as Slot 'Manual'; the publish step
+  skips the posting limit for Slot 'Manual' (owner: "post now means post now"). Heartbeat fallback via Post_Now_Reel__c.

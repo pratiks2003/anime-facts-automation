@@ -792,6 +792,7 @@ def directive_lessons(directive: dict) -> List[str]:
 
 #: The slot name of a Reel made ahead of time: it renders and is banked, never posted (ReelQueue.cls).
 QUEUE_SLOT = "Queue"
+OWNER_PICK_SLOT = "Manual"  # a bank Reel the owner tapped "Post now" on (HQ page): posts at once, no posting limit
 
 
 def bank_in_queue(sf, content_id: str, job_id: str) -> int:
@@ -1593,8 +1594,11 @@ def publish(args, sf) -> int:
         sf.reel_update(cid, Status__c="Rendered", Error_Message__c="Dry run: approved but not posted.")
         sf.job_update(job, Status__c="Succeeded", Stage__c="Dry run complete", Completed_At__c=now_iso())
         return 0
-    try:  # owner-approved posts still respect the posting limit - held (not failed) when over it
-        wait_for_posting_window(sf, policy=policy)
+    try:  # the posting limit holds (not fails) every post - except the owner's own "Post now" (owner, 10 Dec)
+        if rows[0].get("Slot__c") == OWNER_PICK_SLOT:
+            log("the owner's Post now: posting at once, outside the 90-minute gap and the daily limit")
+        else:
+            wait_for_posting_window(sf, policy=policy)
     except SpacingHold as exc:
         reason = f"Posting limit: {exc}. Posts automatically when the window opens."
         sf.reel_update(cid, Status__c="Rendered", Approval_Status__c="Pending", Hold_Reason__c=reason)

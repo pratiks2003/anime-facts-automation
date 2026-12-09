@@ -217,14 +217,30 @@ public with sharing class ReelQueue {
     public static Anime_Content__c serveOwnerPick(Datetime now) {
         InstaAgent_Settings__c s = InstaAgent_Settings__c.getOrgDefaults();
         if (s == null || s.Id == null || String.isBlank(s.Post_Now_Reel__c)) return null;
-        String ext = s.Post_Now_Reel__c;
-        update new InstaAgent_Settings__c(Id = s.Id, Post_Now_Reel__c = null);
+        return serveOwnerPick(now, s.Post_Now_Reel__c);
+    }
+
+    /**
+     * Post `ext` now. Called at once by OwnerPostNowTrigger (a platform event the HQ page publishes; the trigger runs as
+     * the admin user, so it may start the GitHub publish the site guest cannot), and by the heartbeat as a fallback.
+     * The owner's pick ignores the posting limit (owner, 10 Dec: "post now means post now") - see run_reel.publish.
+     */
+    public static Anime_Content__c serveOwnerPick(Datetime now, String ext) {
+        if (String.isBlank(ext)) return null;
+        InstaAgent_Settings__c s = InstaAgent_Settings__c.getOrgDefaults();
+        if (s != null && s.Id != null && s.Post_Now_Reel__c == ext) {
+            update new InstaAgent_Settings__c(Id = s.Id, Post_Now_Reel__c = null);
+        }
         List<Anime_Content__c> pick = [SELECT Id, External_Id__c FROM Anime_Content__c
                                        WHERE External_Id__c = :ext AND Slot__c = :SLOT AND Status__c = 'Rendered'
                                        AND Approval_Status__c = 'Pending' LIMIT 1];
         if (pick.isEmpty() || !postingOn()) {
-            ShowrunnerSupport.log('Ops', 'Owner pick', ext, 'The owner asked to post ' + ext + ' now, but it is no longer '
-                + 'ready in the bank' + (postingOn() ? '' : ' (posting is off on every platform)') + '. Nothing posted.', false, 'warning');
+            Boolean alreadyGoing = [SELECT COUNT() FROM Anime_Content__c WHERE External_Id__c = :ext AND Slot__c = 'Manual'] > 0;
+            if (!alreadyGoing) {
+                ShowrunnerSupport.log('Ops', 'Owner pick', ext, 'The owner asked to post ' + ext + ' now, but it is no '
+                    + 'longer ready in the bank' + (postingOn() ? '' : ' (posting is off on every platform)') + '. Nothing posted.',
+                    false, 'warning');
+            }
             return null;
         }
         Anime_Content__c c = pick[0];
@@ -234,7 +250,7 @@ public with sharing class ReelQueue {
         c.Hold_Reason__c = null;
         update c;
         ShowrunnerSupport.log('Ops', 'Bank posted', ext, 'The owner chose ' + ext + ' on the HQ page: posting it now, as an '
-            + 'extra post outside the slots. ' + summary(), false, 'info');
+            + 'extra post outside the slots and the posting limit. ' + summary(), false, 'info');
         return c;
     }
 

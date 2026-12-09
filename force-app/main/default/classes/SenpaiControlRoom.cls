@@ -95,9 +95,34 @@ public without sharing class SenpaiControlRoom {
         if (s.Post_Instagram__c == false && s.Post_YouTube__c == false && s.Post_Facebook__c == false) {
             throw error('Posting is off on every platform. Turn one on first.');
         }
-        s.Post_Now_Reel__c = reelId;
+        s.Post_Now_Reel__c = reelId;  // the heartbeat's fallback, if the event below is ever lost
         upsert s;
+        EventBus.publish(new Owner_Post_Now__e(Reel_Id__c = reelId));  // posts at once (OwnerPostNowTrigger)
         note('Owner pick', 'The owner chose ' + reelId + ' to post now (HQ page).', 'info');
+        return state(token);
+    }
+
+    public static final String REMOVED = 'Removed by the owner on the HQ page';
+
+    /**
+     * Throw a Reel out of the bank (ready, held or still being made). Its place frees up at once and the next heartbeat
+     * starts a replacement. A Reel still rendering stays out: ReelGuard keeps it Rejected when the pipeline finishes.
+     */
+    @AuraEnabled
+    public static Map<String, Object> removeFromBank(String token, String reelId) {
+        requireAdmin(token);
+        List<Anime_Content__c> c = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = :reelId AND Slot__c = :ReelQueue.SLOT
+                                    AND Approval_Status__c = 'Pending' LIMIT 1];
+        if (String.isBlank(reelId) || c.isEmpty()) {
+            throw error('That Reel is not in the bank any more.');
+        }
+        update new Anime_Content__c(Id = c[0].Id, Approval_Status__c = 'Rejected', Hold_Reason__c = REMOVED);
+        InstaAgent_Settings__c s = settings();
+        if (s.Post_Now_Reel__c == reelId) {
+            s.Post_Now_Reel__c = null;
+            upsert s;
+        }
+        note('Owner removed', 'The owner removed ' + reelId + ' from the bank (HQ page). The bank makes a replacement.', 'info');
         return state(token);
     }
 
@@ -359,7 +384,7 @@ public without sharing class SenpaiControlRoom {
         Datetime last, next;
         Integer jobs = 0;
         for (CronTrigger t : [SELECT PreviousFireTime, NextFireTime FROM CronTrigger
-                              WHERE CronJobDetail.Name LIKE 'ReelQueueRelease%' AND State IN ('WAITING', 'ACQUIRED', 'EXECUTING')]) {
+                              WHERE CronJobDetail.Name LIKE 'InstaAgent Queue Release%' AND State IN ('WAITING', 'ACQUIRED', 'EXECUTING')]) {
             jobs++;
             if (t.PreviousFireTime != null && (last == null || t.PreviousFireTime > last)) last = t.PreviousFireTime;
             if (t.NextFireTime != null && (next == null || t.NextFireTime < next)) next = t.NextFireTime;

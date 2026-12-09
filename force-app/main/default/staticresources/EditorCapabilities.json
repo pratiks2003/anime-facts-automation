@@ -63,7 +63,16 @@
     "vivid",
     "cinematic",
     "duotone",
-    "screentone"
+    "screentone",
+    "neon",
+    "pencil",
+    "watercolor",
+    "pop_art",
+    "vhs",
+    "bloom",
+    "noir",
+    "sunset",
+    "ink_wash"
    ],
    "landscape": [
     "pan",
@@ -106,6 +115,7 @@
    "name": "Cinematic Story",
    "outro_cta": true,
    "parallax": 0.0,
+   "scene_looks": {},
    "sfx_density": "medium",
    "shake": 0.5,
    "show_brand": false,
@@ -118,6 +128,23 @@
    "voice_gender": "male",
    "voice_speed": 1.1,
    "watermark": "SENPAI SECRETS"
+  },
+  "looks": {
+   "bloom": "Bright areas glow softly, colours a little richer. Dreamy and hopeful; suits victories, friendship, romance, endings.",
+   "cinematic": "Film grade: teal shadows, warm highlights, grain, vignette; real colours kept. Safe default for any story or backstory.",
+   "dark": "Darker, more contrast, slightly richer colour, vignette. Suits tension, villains, night scenes, serious lore.",
+   "duotone": "The whole frame in one ink colour taken from the picture, dark navy to cream. Bold and graphic; suits a single-character focus, quotes, a poster-like hook.",
+   "ink_wash": "Four grey ink tones on old paper, like a brush painting. Suits samurai/historical shows, legends, ancient lore, calm wisdom.",
+   "neon": "Frame darkened, every outline glows pink with a cyan core, like a neon sign. Very loud; suits a hook, a reveal, a power moment, a cyber/futuristic show. Detail inside faces is lost - use for a beat, not a Reel.",
+   "noir": "High-contrast black and white where only strong reds keep their colour (eyes, blood, red cloaks). Suits villains, betrayals, deaths, Sharingan/red-eyed characters, dark twists.",
+   "none": "The picture as it is. Use only for frames we drew ourselves.",
+   "pencil": "A graphite sketch on warm paper, no colour. Suits origins, memories, 'how it was drawn', author/creator facts, early-concept talk.",
+   "pop_art": "Six bold flat colours, comic-book dots, thick black outlines. Suits comedy, gag facts, hype lists, 'did you know' fun. Busy - keep captions short.",
+   "screentone": "Black-and-white manga page with fine dot shading. Suits manga-vs-anime facts, chapter talk, 'in the manga...' scenes. Colour gone.",
+   "sunset": "Warm purple shadows and orange highlights, golden hour. Suits farewells, last episodes, nostalgia, a hero's final moment.",
+   "vhs": "Old videotape: red/blue edges split, scanlines, noise. Suits nostalgia, 90s/2000s anime, 'this aired in 2002', retro facts, glitchy horror.",
+   "vivid": "Brighter, punchier colour. Suits hype, power-ups, rankings, happy or funny moments.",
+   "watercolor": "Soft painted colour with gentle outlines and paper grain. Suits emotional, gentle, healing or slice-of-life moments, a sad backstory told softly."
   },
   "ranges": {
    "beat_punch": [
@@ -165,6 +192,7 @@
     1.15
    ]
   },
+  "scene_looks": "Optional: a different look for some scenes, as {role or scene number: look}, e.g. {\"hook\": \"neon\", \"3\": \"noir\", \"outro\": \"bloom\"}. Everything else uses 'grading'. One or two accents read as deliberate; a new look every scene reads as random.",
   "text": {
    "art_direction": "max 300 chars. How the art we DRAW should look. Characters are NOT drawn - we draw them badly, and a face a fan does not recognise costs more than a fetched one, so any scene showing a named character gets real anime art and the Neurons go on places, objects, weather and mood (owner, 9 Dec). Write this for those: model - medium, shading, palette, lighting, composition. This is the channel's visual identity: a style that looks like every other style is what makes a feed read as mass-produced. It only reaches frames we draw, so on a day the Neuron allocation is gone it reaches nothing - the render report says frames_drawn and could_not_draw, and a low edit score on such a Reel is about the budget, not the editing. '' = the house look, which is 'high quality anime key visual illustration, cel shading, vibrant saturated colors, dramatic cinematic lighting, dynamic composition, detailed background'. These are always added for you and are not yours to change: vertical 9:16 framing, no text, no letters, no watermark, no logo, no speech bubbles.",
    "grading_note": "grading runs over EVERY picture - fetched frame, official clip and drawn shot alike - so a Reel cannot end up in two visual languages. One floor you cannot switch off: when a Reel is built entirely from fetched pictures, 'none' becomes 'cinematic', the gentlest house look. Other people's frames published untouched are not ours; a light grade makes the Reel read as one piece without pushing the art far enough to disfigure a face (owner, 9 Dec). Pick any other grade and it stands, and on a Reel we drew ourselves 'none' stands too.",

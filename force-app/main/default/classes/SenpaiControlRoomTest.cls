@@ -193,15 +193,13 @@ private class SenpaiControlRoomTest {
         }
         Map<String, Object> s = SenpaiControlRoom.postNow(token, ready.External_Id__c);
         Assert.areEqual(ready.External_Id__c, ((Map<String, Object>) s.get('switches')).get('postNow'));
-        Test.startTest();
-        Anime_Content__c posted = ReelQueue.serveOwnerPick(Datetime.now());
-        Test.stopTest();
-        Assert.areEqual(ready.Id, posted.Id);
+        Test.getEventBus().deliver();  // the platform event posts it at once, no heartbeat needed
+        Assert.isNull(ReelQueue.serveOwnerPick(Datetime.now()), 'already gone: the heartbeat finds nothing to do');
         Anime_Content__c after = [SELECT Slot__c, Approval_Status__c FROM Anime_Content__c WHERE Id = :ready.Id];
         Assert.areEqual('Manual', after.Slot__c);
         Assert.areEqual('Approved', after.Approval_Status__c);
         Assert.isNull(InstaAgent_Settings__c.getOrgDefaults().Post_Now_Reel__c, 'one tap, one post');
-        Assert.isNull(ReelQueue.serveOwnerPick(Datetime.now()));
+        Assert.areEqual(0, [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Owner pick' AND Severity__c = 'warning']);
     }
 
     @IsTest
@@ -220,5 +218,42 @@ private class SenpaiControlRoomTest {
         } catch (AuraHandledException e) {
             Assert.isTrue(e.getMessage().contains('Posting is off'));
         }
+    }
+
+    @IsTest
+    static void removeEmptiesTheBankPlaceAndARemovedReelStaysOut() {
+        String token = loggedIn();
+        Anime_Content__c making = ReelQueue.newReel(Datetime.now(), InstaAgentConfig.get());
+        making.Status__c = 'Generating';
+        insert making;
+        Map<String, Object> s = SenpaiControlRoom.removeFromBank(token, making.External_Id__c);
+        Assert.areEqual(0, ((List<Object>) ((Map<String, Object>) s.get('bank')).get('items')).size());
+        // the GitHub job finishes afterwards and tries to bank it
+        update new Anime_Content__c(Id = making.Id, Status__c = 'Rendered', Approval_Status__c = 'Pending', Hold_Reason__c = null);
+        Anime_Content__c after = [SELECT Status__c, Approval_Status__c, Hold_Reason__c FROM Anime_Content__c WHERE Id = :making.Id];
+        Assert.areEqual('Rejected', after.Approval_Status__c);
+        Assert.areEqual(SenpaiControlRoom.REMOVED, after.Hold_Reason__c);
+        Assert.areEqual('Rendered', after.Status__c);
+        try {
+            SenpaiControlRoom.removeFromBank(token, making.External_Id__c);
+            Assert.fail('already gone');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(e.getMessage().contains('not in the bank'));
+        }
+    }
+
+    @IsTest
+    static void theSiteGuestCanRemoveAReel() {
+        List<User> guests = [SELECT Id FROM User WHERE UserType = 'Guest' AND IsActive = true
+                             AND Id IN (SELECT AssigneeId FROM PermissionSetAssignment WHERE PermissionSet.Name = 'InstaAgent_Public') LIMIT 1];
+        if (guests.isEmpty()) return;
+        String token = loggedIn();
+        Anime_Content__c ready = ReelQueue.newReel(Datetime.now(), InstaAgentConfig.get());
+        ready.Status__c = 'Rendered';
+        insert ready;
+        System.runAs(guests[0]) {
+            SenpaiControlRoom.removeFromBank(token, ready.External_Id__c);
+        }
+        Assert.areEqual('Rejected', [SELECT Approval_Status__c FROM Anime_Content__c WHERE Id = :ready.Id].Approval_Status__c);
     }
 }

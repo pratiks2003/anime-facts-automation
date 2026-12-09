@@ -6,6 +6,7 @@ import doAll from '@salesforce/apex/SenpaiControlRoom.setAllPosting';
 import doPassword from '@salesforce/apex/SenpaiControlRoom.changePassword';
 import doPostNow from '@salesforce/apex/SenpaiControlRoom.postNow';
 import doCancelPostNow from '@salesforce/apex/SenpaiControlRoom.cancelPostNow';
+import doRemove from '@salesforce/apex/SenpaiControlRoom.removeFromBank';
 
 const TOKEN_KEY = 'senpaiHqToken';
 const POLL_MS = 20000;
@@ -316,6 +317,7 @@ export default class SenpaiHq extends LightningElement {
                 stageText: b.state === 'being made' ? (b.stage || (b.status === 'Queued' ? 'Waiting to start' : b.status)) : null,
                 scoreText: b.edit != null ? `Edit score ${Number(b.edit).toFixed(1)}/10` : b.quality != null ? `Script score ${Number(b.quality).toFixed(1)}/10` : null,
                 canPost: this.isAdmin && b.state === 'ready' && !this.postNowId,
+                canRemove: this.isAdmin && this.postNowId !== b.id,
                 queued: this.postNowId === b.id,
                 age: inMins(b.ageMin) + ' old',
                 expires: b.expiresInMin > 0 ? 'drops in ' + inMins(b.expiresInMin) : 'expiring',
@@ -349,8 +351,16 @@ export default class SenpaiHq extends LightningElement {
         e.stopPropagation();
         const id = e.currentTarget.dataset.id;
         // eslint-disable-next-line no-alert
-        if (!window.confirm(`Post ${id} now? It goes out within 10 minutes (the 90-minute gap and 6-a-day limit still apply).`)) return;
-        await this.act(() => doPostNow({ token: this.token, reelId: id }), 'Queued: posts within 10 minutes');
+        if (!window.confirm(`Post ${id} now? It goes out right away on every platform that is switched on.`)) return;
+        await this.act(() => doPostNow({ token: this.token, reelId: id }), 'Posting now');
+    }
+    async removeReel(e) {
+        e.stopPropagation();
+        const id = e.currentTarget.dataset.id;
+        // eslint-disable-next-line no-alert
+        if (!window.confirm(`Remove ${id} from the bank? It is thrown away and the bank starts a new Reel in its place.`)) return;
+        this.openTile = null;
+        await this.act(() => doRemove({ token: this.token, reelId: id }), 'Removed: a new Reel takes its place');
     }
     async cancelPostNow(e) {
         e.stopPropagation();

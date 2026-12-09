@@ -1,0 +1,24 @@
+# Picture looks - what each one looks like and when it suits (10 Dec 2026)
+
+Every fetched picture is first redrawn in the Senpai house art style (cel-shaded colour, our ink lines, an indigo and
+sakura tint, a print texture in the shadows; manga pages become indigo on sakura paper). Drawn frames stay as drawn.
+Then style.grading puts one look over the whole Reel; style.scene_looks can give a scene its own look, by role or
+scene number, e.g. {"hook": "neon", "3": "noir", "outro": "bloom"}. One or two accents read as deliberate;
+a new look every scene reads as random. Tested on real Black Clover frames: faces stay recognisable in every look;
+pencil, ink_wash, noir and screentone drop colour, so a character known by hair colour is harder to spot.
+
+- none: The picture as it is. Use only for frames we drew ourselves.
+- dark: Darker, more contrast, slightly richer colour, vignette. Suits tension, villains, night scenes, serious lore.
+- vivid: Brighter, punchier colour. Suits hype, power-ups, rankings, happy or funny moments.
+- cinematic: Film grade: teal shadows, warm highlights, grain, vignette; real colours kept. Safe default for any story or backstory.
+- duotone: The whole frame in one ink colour taken from the picture, dark navy to cream. Bold and graphic; suits a single-character focus, quotes, a poster-like hook.
+- screentone: Black-and-white manga page with fine dot shading. Suits manga-vs-anime facts, chapter talk, 'in the manga...' scenes. Colour gone.
+- neon: Frame darkened, every outline glows pink with a cyan core, like a neon sign. Very loud; suits a hook, a reveal, a power moment, a cyber/futuristic show. Detail inside faces is lost - use for a beat, not a Reel.
+- pencil: A graphite sketch on warm paper, no colour. Suits origins, memories, 'how it was drawn', author/creator facts, early-concept talk.
+- watercolor: Soft painted colour with gentle outlines and paper grain. Suits emotional, gentle, healing or slice-of-life moments, a sad backstory told softly.
+- pop_art: Six bold flat colours, comic-book dots, thick black outlines. Suits comedy, gag facts, hype lists, 'did you know' fun. Busy - keep captions short.
+- vhs: Old videotape: red/blue edges split, scanlines, noise. Suits nostalgia, 90s/2000s anime, 'this aired in 2002', retro facts, glitchy horror.
+- bloom: Bright areas glow softly, colours a little richer. Dreamy and hopeful; suits victories, friendship, romance, endings.
+- noir: High-contrast black and white where only strong reds keep their colour (eyes, blood, red cloaks). Suits villains, betrayals, deaths, Sharingan/red-eyed characters, dark twists.
+- sunset: Warm purple shadows and orange highlights, golden hour. Suits farewells, last episodes, nostalgia, a hero's final moment.
+- ink_wash: Four grey ink tones on old paper, like a brush painting. Suits samurai/historical shows, legends, ancient lore, calm wisdom.

@@ -169,7 +169,7 @@ class StyleSpecTests(unittest.TestCase):
     def test_defaults_and_clamps(self):
         from video.style import DEFAULT_STYLE, resolve_style
         self.assertEqual(resolve_style(None), DEFAULT_STYLE)
-        s = resolve_style({"image_interval": 0.1, "voice_speed": "9", "grading": "neon", "motion": -3,
+        s = resolve_style({"image_interval": 0.1, "voice_speed": "9", "grading": "sparkle", "motion": -3,
                            "keyword_color": 0, "watermark": "x" * 99, "unknown": 1})
         self.assertEqual(s["image_interval"], 1.2)
         self.assertEqual(s["voice_speed"], 1.15)  # owner: slower, human reading

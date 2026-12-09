@@ -45,6 +45,7 @@ DEFAULT_STYLE: Dict[str, Any] = {
     # expensive one and you get it while the day can pay; once it cannot, we drop to the best we can
     # afford and say so, rather than failing the Reel or spending the whole day on one frame.
     "image_model": "",            # "" = flux-2-klein-4b (video/imagegen.DEFAULT_MODEL)
+    "scene_looks": {},            # role or scene number -> a look for just those scenes (overrides grading there)
 }
 
 _CHOICES = {
@@ -53,7 +54,8 @@ _CHOICES = {
     # none/dark/vivid are plain grades. cinematic/duotone/screentone are the house looks
     # (video/house_style.py): they run over EVERY picture - fetched frame, official clip
     # and drawn shot alike - so a Reel cannot end up in two visual languages.
-    "grading": ("none", "dark", "vivid", "cinematic", "duotone", "screentone"),
+    "grading": ("none", "dark", "vivid", "cinematic", "duotone", "screentone", "neon", "pencil", "watercolor",
+                "pop_art", "vhs", "bloom", "noir", "sunset", "ink_wash"),
     "transition": ("cut", "flash", "glitch"),
     "sfx_density": ("low", "medium", "high"),
     "voice_gender": ("male", "female"),
@@ -96,6 +98,10 @@ def resolve_style(spec: Any) -> Dict[str, Any]:
             style[key] = bool(value)
         elif key in ("name", "watermark") and isinstance(value, str):
             style[key] = value.strip()[:40]
+        elif key == "scene_looks" and isinstance(value, dict):
+            # a different look for some scenes: {"hook": "neon", "3": "noir"} (role or scene number -> look)
+            style[key] = {str(k).strip().lower().replace("scene_", ""): v for k, v in value.items()
+                          if v in _CHOICES["grading"]}
         elif key == "art_direction" and isinstance(value, str):
             style[key] = value.strip()[:300]
         elif key == "image_model" and isinstance(value, str):
@@ -138,4 +144,14 @@ def style_limits() -> Dict[str, Any]:
                                      "are not ours; a light grade makes the Reel read as one piece without pushing the "
                                      "art far enough to disfigure a face (owner, 9 Dec). Pick any other grade and it "
                                      "stands, and on a Reel we drew ourselves 'none' stands too."},
+            "looks": house_looks(),
+            "scene_looks": "Optional: a different look for some scenes, as {role or scene number: look}, e.g. "
+                           "{\"hook\": \"neon\", \"3\": \"noir\", \"outro\": \"bloom\"}. Everything else uses "
+                           "'grading'. One or two accents read as deliberate; a new look every scene reads as random.",
             "defaults": DEFAULT_STYLE}
+
+
+def house_looks() -> Dict[str, str]:
+    from .house_style import LOOK_GUIDE
+
+    return dict(LOOK_GUIDE)

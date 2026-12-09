@@ -27,7 +27,8 @@ RGB = tuple
 
 #: Looks an agent may pick through style["grading"]. "dark"/"vivid"/"none" stay in
 #: cinematic.grade() as the plain grades; these are the house transforms.
-LOOKS = ("cinematic", "duotone", "screentone")
+LOOKS = ("cinematic", "duotone", "screentone", "neon", "pencil", "watercolor", "pop_art", "vhs", "bloom", "noir",
+         "sunset", "ink_wash")
 
 PAPER: RGB = (250, 244, 230)
 INK: RGB = (26, 22, 34)
@@ -162,15 +163,134 @@ def floor_grade(grading: str, drew_anything: bool) -> str:
     return FLOOR
 
 
+# ------------------------------------------------------------------ more looks (owner, 10 Dec: "keep all in the arsenal")
+
+def neon(img: Image.Image) -> Image.Image:
+    """Dark frame, glowing pink outline with a cyan core on every edge."""
+    e = ImageOps.grayscale(img).filter(ImageFilter.FIND_EDGES).filter(ImageFilter.MaxFilter(3))
+    glow = ImageOps.colorize(e, (0, 0, 0), (255, 60, 200)).filter(ImageFilter.GaussianBlur(3))
+    base = ImageEnhance.Brightness(img.convert("RGB")).enhance(0.45)
+    core = ImageOps.colorize(e, (0, 0, 0), (120, 230, 255))
+    return _i(np.clip(_f(base) + _f(glow) + _f(core), 0, 255))
+
+
+def pencil(img: Image.Image) -> Image.Image:
+    """Graphite sketch on warm paper (colour dropped)."""
+    g = ImageOps.grayscale(img)
+    a = np.asarray(g, np.float32)
+    b = np.asarray(ImageOps.invert(g).filter(ImageFilter.GaussianBlur(8)), np.float32)
+    dodge = np.clip(a * 255 / np.maximum(255 - b, 1), 0, 255)
+    return _i(dodge[..., None] / 255 * np.array([248, 242, 228], np.float32))
+
+
+def watercolor(img: Image.Image) -> Image.Image:
+    """Soft painted colour, gentle outlines, paper grain."""
+    soft = ImageEnhance.Color(img.convert("RGB").filter(ImageFilter.MedianFilter(7)).filter(ImageFilter.SMOOTH_MORE)).enhance(1.25)
+    e = np.asarray(ImageOps.grayscale(img).filter(ImageFilter.FIND_EDGES), np.float32)[..., None] / 255
+    a = _f(soft) * (1 - e * 0.5)
+    return _i(_grain(a * 0.92 + 20, 7.0, seed=3))
+
+
+def pop_art(img: Image.Image) -> Image.Image:
+    """Six bold flat colours, comic-book dots in the shadows, black outlines."""
+    q = ImageEnhance.Color(img.convert("RGB")).enhance(1.8).quantize(colors=6, dither=Image.Dither.NONE).convert("RGB")
+    a = _f(q)
+    h, w = a.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    dots = ((np.sin(xx * 0.5) * np.sin(yy * 0.5)) > 0.3)[..., None]
+    lum = a.mean(2, keepdims=True) / 255
+    a = np.where(dots & (lum < 0.55), a * 0.6, a)
+    e = np.asarray(ImageOps.grayscale(img).filter(ImageFilter.FIND_EDGES), np.float32)[..., None] / 255
+    return _i(a * (1 - np.clip((e - 0.15) * 3, 0, 1)))
+
+
+def vhs(img: Image.Image) -> Image.Image:
+    """Old tape: red/blue colour split, scanlines, noise."""
+    a = _f(img)
+    out = a.copy()
+    out[..., 0] = np.roll(a[..., 0], 6, axis=1)
+    out[..., 2] = np.roll(a[..., 2], -6, axis=1)
+    lines = (np.arange(a.shape[0]) % 4 == 0)[:, None, None] * 18
+    return _i(_grain(out - lines, 6.0, seed=5))
+
+
+def bloom(img: Image.Image) -> Image.Image:
+    """Bright areas glow softly; colours a little richer. Dreamy, hopeful."""
+    im = img.convert("RGB")
+    bright = im.point(lambda v: 255 if v > 190 else int(v * 0.2)).filter(ImageFilter.GaussianBlur(18))
+    a, b = _f(im), _f(ImageEnhance.Brightness(bright).enhance(0.8))
+    screen = 255 - (255 - a) * (255 - b) / 255
+    return ImageEnhance.Color(_i(screen)).enhance(1.15)
+
+
+def noir(img: Image.Image) -> Image.Image:
+    """High-contrast black and white; only strong reds keep their colour (eyes, blood, cloaks)."""
+    im = img.convert("RGB")
+    g = ImageEnhance.Contrast(ImageOps.autocontrast(ImageOps.grayscale(im), cutoff=2)).enhance(1.5)
+    a, src = _f(g.convert("RGB")), _f(im)
+    red = src[..., 0] > src[..., 1] + 50
+    a[red] = src[red]
+    return _i(_vignette(a * 0.9, 0.35))
+
+
+def sunset(img: Image.Image) -> Image.Image:
+    """Warm purple shadows, orange highlights: golden-hour nostalgia."""
+    a = _f(img)
+    lum = a.mean(2, keepdims=True) / 255
+    tint = np.array([60, 20, 90], np.float32) * (1 - lum) + np.array([255, 170, 90], np.float32) * lum
+    return _i(a * 0.7 + tint * 0.3)
+
+
+def ink_wash(img: Image.Image) -> Image.Image:
+    """Four grey ink tones on old paper, like a brush painting (colour dropped)."""
+    g = ImageOps.grayscale(img.filter(ImageFilter.MedianFilter(5)))
+    a = np.asarray(g.quantize(colors=4).convert("L"), np.float32)[..., None] / 255
+    ink, paper = np.array([20, 24, 40], np.float32), np.array([236, 228, 210], np.float32)
+    out = ink + (paper - ink) * a
+    e = np.asarray(ImageOps.grayscale(img).filter(ImageFilter.FIND_EDGES), np.float32)[..., None] / 255
+    return _i(out * (1 - np.clip((e - 0.2) * 3, 0, 0.8)))
+
+
+#: What each look looks like, in words, and what it suits - the agents cannot see pictures, so this is how they choose.
+#: Tested on real frames (10 Dec). Faces stay recognisable in all of them; pencil, ink_wash, noir and screentone drop
+#: colour, so a character known by hair colour is harder to spot.
+LOOK_GUIDE = {
+    "none": "The picture as it is. Use only for frames we drew ourselves.",
+    "dark": "Darker, more contrast, slightly richer colour, vignette. Suits tension, villains, night scenes, serious lore.",
+    "vivid": "Brighter, punchier colour. Suits hype, power-ups, rankings, happy or funny moments.",
+    "cinematic": "Film grade: teal shadows, warm highlights, grain, vignette; real colours kept. Safe default for any "
+                 "story or backstory.",
+    "duotone": "The whole frame in one ink colour taken from the picture, dark navy to cream. Bold and graphic; suits a "
+               "single-character focus, quotes, a poster-like hook.",
+    "screentone": "Black-and-white manga page with fine dot shading. Suits manga-vs-anime facts, chapter talk, "
+                  "'in the manga...' scenes. Colour gone.",
+    "neon": "Frame darkened, every outline glows pink with a cyan core, like a neon sign. Very loud; suits a hook, a "
+            "reveal, a power moment, a cyber/futuristic show. Detail inside faces is lost - use for a beat, not a Reel.",
+    "pencil": "A graphite sketch on warm paper, no colour. Suits origins, memories, 'how it was drawn', author/creator "
+              "facts, early-concept talk.",
+    "watercolor": "Soft painted colour with gentle outlines and paper grain. Suits emotional, gentle, healing or "
+                  "slice-of-life moments, a sad backstory told softly.",
+    "pop_art": "Six bold flat colours, comic-book dots, thick black outlines. Suits comedy, gag facts, hype lists, "
+               "'did you know' fun. Busy - keep captions short.",
+    "vhs": "Old videotape: red/blue edges split, scanlines, noise. Suits nostalgia, 90s/2000s anime, 'this aired in "
+           "2002', retro facts, glitchy horror.",
+    "bloom": "Bright areas glow softly, colours a little richer. Dreamy and hopeful; suits victories, friendship, "
+             "romance, endings.",
+    "noir": "High-contrast black and white where only strong reds keep their colour (eyes, blood, red cloaks). Suits "
+            "villains, betrayals, deaths, Sharingan/red-eyed characters, dark twists.",
+    "sunset": "Warm purple shadows and orange highlights, golden hour. Suits farewells, last episodes, nostalgia, "
+              "a hero's final moment.",
+    "ink_wash": "Four grey ink tones on old paper, like a brush painting. Suits samurai/historical shows, legends, "
+                "ancient lore, calm wisdom.",
+}
+
+
 def apply(img: Image.Image, look: str) -> Image.Image:
-    """Dispatch by the agents' style["grading"]. An unknown look returns the picture unchanged."""
-    if look == "cinematic":
-        return cinematic(img)
-    if look == "duotone":
-        return duotone(img)
-    if look == "screentone":
-        return screentone(img)
-    return img
+    """Dispatch by the agents' style["grading"] (or style["scene_looks"]). An unknown look returns it unchanged."""
+    fn = {"cinematic": cinematic, "duotone": duotone, "screentone": screentone, "neon": neon, "pencil": pencil,
+          "watercolor": watercolor, "pop_art": pop_art, "vhs": vhs, "bloom": bloom, "noir": noir, "sunset": sunset,
+          "ink_wash": ink_wash}.get(look)
+    return fn(img) if fn else img
 
 # ------------------------------------------------------------------ the Senpai art style (fetched pictures)
 #

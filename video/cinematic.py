@@ -146,7 +146,9 @@ class CinematicRenderer:
         cache: Dict[str, Image.Image] = {}
         layer_cache: Dict[str, Optional[Tuple[Image.Image, Image.Image]]] = {}
         interval = style["image_interval"]
+        looks = style.get("scene_looks") or {}
         for si, (scene, paths) in enumerate(zip(narration.scenes, scene_images)):
+            look = looks.get(str(si + 1)) or looks.get(str(getattr(scene, "role", "") or "").lower()) or style["grading"]
             length = max(0.5, scene.end - scene.start)
             count = max(1, round(length / interval))
             if paths:
@@ -161,16 +163,16 @@ class CinematicRenderer:
                         self.shots.append(Shot(start, end, None, True, (0.0, 0.0), clip=frames, source=path, scene=si))
                         continue
                     path = None
-                key = f"{path}|{style['grading']}|{style.get('landscape', 'pan')}"
+                key = f"{path}|{look}|{style.get('landscape', 'pan')}"
                 if path and key not in cache:
                     try:
                         picture = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
                         if style.get("house_art", True) and not house_style.is_ours(path):
                             picture = house_style.senpai(picture)  # every fetched still is redrawn in our style
-                        cache[key] = prepare(picture, style["grading"], style.get("landscape", "pan"))
+                        cache[key] = prepare(picture, look, style.get("landscape", "pan"))
                     except Exception:
                         path = None
-                img = cache.get(key) if path else prepare(self.fallback, style["grading"])
+                img = cache.get(key) if path else prepare(self.fallback, look)
                 layers = None
                 if path and style.get("parallax", 0) > 0:
                     if key not in layer_cache:

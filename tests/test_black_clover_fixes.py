@@ -87,3 +87,28 @@ class HouseArtTest(unittest.TestCase):
         self.assertTrue(is_ours("cache/ai_123.jpg"))
         self.assertFalse(is_ours("cache/wiki_123.jpg"))
         self.assertTrue(is_line_art(Image.new("RGB", (50, 50), (120, 120, 120))))
+
+
+class LooksArsenalTest(unittest.TestCase):
+    def test_every_look_runs_keeps_the_size_and_is_described_for_the_agents(self):
+        from PIL import Image
+        import numpy as np
+        from video import house_style as hs
+        from video.style import _CHOICES, style_limits
+
+        img = Image.fromarray(np.random.default_rng(2).integers(0, 255, (160, 90, 3), dtype=np.uint8))
+        for look in hs.LOOKS:
+            out = hs.apply(img, look)
+            self.assertEqual(out.size, img.size, look)
+            self.assertIn(look, hs.LOOK_GUIDE, look)
+            self.assertIn(look, _CHOICES["grading"], look)
+        self.assertEqual(set(style_limits()["looks"]), set(hs.LOOK_GUIDE))
+
+    def test_scene_looks_keep_only_real_looks(self):
+        from video.style import resolve_style
+
+        style = resolve_style({"grading": "cinematic", "scene_looks": {"hook": "neon", "scene_3": "noir", "4": "sparkle"}})
+        self.assertEqual(style["scene_looks"], {"hook": "neon", "3": "noir"})
+
+    def test_the_owners_pick_skips_the_posting_limit(self):
+        self.assertEqual(run_reel.OWNER_PICK_SLOT, "Manual")

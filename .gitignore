@@ -67,3 +67,6 @@ force-app/main/default/sites/
 # reference material (not ours to publish)
 Video-*.mp4
 reference/
+
+# Names the org admin user: deployed from this machine, never pushed (public repo)
+force-app/main/default/platformEventSubscriberConfigs/

@@ -19,4 +19,13 @@
     <description>Guest user of the public Senpai Secrets site: may call HqController, PublicAdminMirrorController, PublicSiteController (read-only) and SenpaiControlRoom (read-only, plus the owner's switches behind the HQ login). No object access.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>InstaAgent Public Site Guest</label>
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>false</allowDelete>
+        <allowEdit>false</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Owner_Post_Now__e</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
 </PermissionSet>

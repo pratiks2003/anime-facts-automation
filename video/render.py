@@ -505,6 +505,14 @@ def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, bea
     return report
 
 
+def _gemini_calls() -> int:
+    """Every Gemini request this run (picture checks, ranking, clip editor, visual QA...): the free quota is per day, so
+    the render report shows what each Reel spends."""
+    from .visual_qa import Gemini
+
+    return Gemini.total_calls
+
+
 def final_shot_inventory(renderer, narration) -> dict:
     """Describe the shots and layouts that are in the renderer which actually encoded the Reel."""
     boxed_paths = set(getattr(resolve_shots, "boxed_paths", set()) or ())
@@ -816,6 +824,7 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         "image_rejections": image_rejections,
         "picture_hashes": picture_hashes(renderer) if cinematic else [],
         "visual_qa": visual_qa,
+        "gemini_calls": _gemini_calls(),
         "shots": final_shots["shots"] if cinematic else None,
         "final_shots": final_shots["final_shots"] if cinematic else [],
         "validation": {"errors": errors, "warnings": warnings, "summary": summary},

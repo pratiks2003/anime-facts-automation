@@ -27,6 +27,12 @@ public with sharing class ShowrunnerReelDecision {
                 r.outcome = 'Refused: only rendered Reels can be approved (status ' + c.Status__c + ').';
                 return new List<Result>{ r };
             }
+            if (ReelRecheck.waitingForChecker(c.QA_Issues__c)) {
+                r.outcome = 'Refused: the quality checker has not seen ' + q.reelId + ' (it was unavailable when it was made), and '
+                    + 'the owner\'s rule is never to post unchecked. It is sent back to the checker automatically; nothing to do. '
+                    + 'If it also has a real problem, remake it.';
+                return new List<Result>{ r };
+            }
             String concern = qualityBlocker(c);
             if (c.Slot__c == ReelQueue.SLOT) {
                 // A bank Reel is posted by its slot, not by approval: approving it straight to publish would put it

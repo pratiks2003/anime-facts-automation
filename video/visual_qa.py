@@ -25,7 +25,13 @@ from typing import List, Optional
 
 from . import neuron_meter
 
-MODELS = ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"]
+# Tried in order; a model that answers 429 (its free quota is used up) or 404 is skipped for the rest of the run.
+# Free-tier quotas reset at midnight Pacific and apply per project (ai.google.dev/gemini-api/docs/rate-limits, checked
+# 10 Dec 2026). On 10 Dec gemini-3.7-flash answered 429 while 3.6-flash, 3.5-flash and 3.1-flash-lite answered, so the
+# longer list keeps the checker alive after the first models run dry. (GitHub Models, the other free option, was retired
+# on 30 Jul 2026: docs.github.com/en/github-models.)
+MODELS = ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-flash-lite-latest",
+          "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.1-flash-lite"]
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 SECRET_RE = re.compile(r"(EAA[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})")
 
@@ -82,10 +88,17 @@ def log(msg: str) -> None:
 
 
 class Gemini:
+    total_calls = 0      # every Gemini request this run, across all instances (shown in the render report)
+    down = False         # set when a call found every model busy: later calls make one quick pass, no long waits
+
     def __init__(self, key: str, opener=urllib.request.urlopen):
         self.key, self.opener = key, opener
         self.calls = 0
         self.exhausted: set = set()  # models that answered 429 (free quota used up): skip for this run
+
+    def ping(self) -> bool:
+        """Can the checker answer right now? One tiny request (used before re-rendering a Reel just to re-check it)."""
+        return self.json([{"text": 'Reply with exactly {"ok": true}'}], rounds=1) is not None
 
     @classmethod
     def from_env(cls) -> Optional["Gemini"]:
@@ -97,15 +110,19 @@ class Gemini:
         safe = [{"text": SECRET_RE.sub("[redacted]", p["text"])} if "text" in p else p for p in parts]
         body = json.dumps({"contents": [{"parts": safe}],
                            "generationConfig": {"response_mime_type": "application/json", "temperature": temperature}}).encode()
+        if Gemini.down:
+            rounds = 1  # earlier this run every model was busy: one quick pass instead of minutes of back-off
         for attempt in range(rounds):
             for model in [m for m in MODELS if m not in self.exhausted]:
                 req = urllib.request.Request(API.format(model=model), data=body,
                                              headers={"Content-Type": "application/json", "x-goog-api-key": self.key})
                 try:
                     self.calls += 1
+                    Gemini.total_calls += 1
                     with self.opener(req, timeout=120) as resp:
                         out = json.loads(resp.read().decode())
                     text = out["candidates"][0]["content"]["parts"][-1]["text"]
+                    Gemini.down = False
                     return json.loads(text[text.find("{"): text.rfind("}") + 1])
                 except urllib.error.HTTPError as exc:
                     if exc.code in (429, 404):
@@ -120,6 +137,7 @@ class Gemini:
                 break
             time.sleep(15 * (attempt + 1))
         log("all Gemini models busy or unavailable; skipping visual QA")
+        Gemini.down = True
         return None
 
 

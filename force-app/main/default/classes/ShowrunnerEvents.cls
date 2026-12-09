@@ -17,7 +17,8 @@ public with sharing class ShowrunnerEvents {
             Anime_Content__c old = oldMap.get(c.Id);
             Boolean ownHold = c.Hold_Reason__c != null && c.Hold_Reason__c.startsWith('Showrunner:');
             Boolean newlyHeld = c.Status__c == 'Rendered' && c.Approval_Status__c == 'Pending' && c.Hold_Reason__c != null
-                && !ownHold && c.Hold_Reason__c != old.Hold_Reason__c;
+                && !ownHold && c.Hold_Reason__c != old.Hold_Reason__c
+                && !ReelRecheck.onlyChecker(c.QA_Issues__c);  // nothing to fix: ReelRecheck asks the checker again
             Boolean newlyFailed = c.Status__c == 'Failed' && old.Status__c != 'Failed';
             if (newlyHeld) {
                 events.add('EVENT reel_held: Reel ' + c.External_Id__c + ' was rendered but held. Hold reason: ' + c.Hold_Reason__c);
@@ -267,6 +268,13 @@ public with sharing class ShowrunnerEvents {
                                    AND Approval_Status__c = 'Pending' AND Hold_Reason__c != null]) {
             if (c.Hold_Reason__c.startsWith('Posting limit') || c.Hold_Reason__c.startsWith('Showrunner:')) continue;
             if (c.Remakes__c == null || c.Remakes__c < ShowrunnerSupport.MAX_REMAKES) continue;
+            if (ReelRecheck.waitingForChecker(c.QA_Issues__c)) {  // never post a Reel the checker has not seen
+                if (!ReelRecheck.onlyChecker(c.QA_Issues__c)) {  // other problems too and no remakes left: let it go
+                    update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
+                        Hold_Reason__c = 'Dropped: the quality checker never saw it, other problems, no remakes left');
+                }
+                continue;  // only the checker was missing: ReelRecheck asks it again
+            }
             Boolean factProblem = (c.QA_Issues__c != null && c.QA_Issues__c.containsIgnoreCase('fact checker flagged'))
                 || (c.Render_Report__c != null && c.Render_Report__c.replace(' ', '').contains('"pass":false'));
             if (factProblem) {

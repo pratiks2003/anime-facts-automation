@@ -395,6 +395,28 @@ def voice_only_cut(manifest: dict) -> Optional[Path]:
 
 
 UNCHECKED = "quality checker (Gemini) unavailable: held for review instead of posting unchecked"
+# A Reel held ONLY because the checker was down is sent back by Salesforce (ReelRecheck, on the bank heartbeat) with
+# directive mode "recheck": same script and shots, rendered again so the checker can look. Never posted unchecked.
+RECHECK = "recheck"
+
+
+def checker_available() -> bool:
+    """One tiny Gemini request. True when there is no key (then nothing is held as unchecked anyway)."""
+    from video.visual_qa import Gemini
+
+    gemini = Gemini.from_env()
+    return gemini is None or gemini.ping()
+
+
+def checker_still_down(sf, cid: str, job: str, directive: dict) -> int:
+    """The checker is still unavailable: put the Reel back exactly as it was (held, same video) without rendering, so a
+    re-check costs one request instead of a whole render. Salesforce tries again later."""
+    hold = str(directive.get("held_reason") or ("QA issues: " + UNCHECKED))[:1000]
+    sf.reel_update(cid, Status__c="Rendered", Approval_Status__c="Pending", Hold_Reason__c=hold)
+    sf.job_update(job, Status__c="Succeeded", Stage__c="Checker still unavailable: Salesforce will try again later",
+                  Completed_At__c=now_iso())
+    log("re-check: the quality checker is still unavailable; the Reel stays held as it was (no render)")
+    return 0
 
 
 def qa_review(manifest: dict, script: dict, quality: dict) -> List[str]:
@@ -794,8 +816,8 @@ def _revise_once(sf, cid: str, format_name: str, plan, script: dict, result: dic
     return (candidate, revised) if keep else None
 
 
-def previous_script(sf, cid: str) -> Optional[dict]:
-    """The script this Reel was last rendered with (for a reshoot)."""
+def previous_script(sf, cid: str, keep_shots: bool = False) -> Optional[dict]:
+    """The script this Reel was last rendered with (for a reshoot, or unchanged for a re-check)."""
     try:
         rows = sf.query(f"SELECT Script_JSON__c FROM Anime_Content__c WHERE External_Id__c = {soql_str(cid)} LIMIT 1") or []
         script = json.loads(rows[0]["Script_JSON__c"]) if rows and rows[0].get("Script_JSON__c") else None
@@ -803,6 +825,8 @@ def previous_script(sf, cid: str) -> Optional[dict]:
         return None
     if not isinstance(script, dict) or not script.get("scenes"):
         return None
+    if keep_shots:
+        return script
     for scene in script["scenes"]:  # the old shot choices are exactly what the Editor wants replaced
         scene.pop("shots", None)
     script.pop("picture_hashes", None)
@@ -1149,6 +1173,7 @@ def render_report(manifest: dict, quality: dict, qa_issues: List[str], assets: d
         "qa_issues": qa_issues,
         "duration_seconds": (manifest.get("validation") or {}).get("summary", {}).get("duration"),
         "shots_per_scene": manifest.get("shots"),
+        "gemini_calls": manifest.get("gemini_calls"),
         "final_shots": manifest.get("final_shots") or [],
         "frames_drawn": manifest.get("frames_drawn"),
         "could_not_draw": manifest.get("could_not_draw"),
@@ -1166,11 +1191,13 @@ def render_report(manifest: dict, quality: dict, qa_issues: List[str], assets: d
     }
 
 
-def recent_pictures(sf, limit: int = 10) -> List[str]:
-    """Picture fingerprints used by the last Reels (stored in their Script_JSON__c)."""
+def recent_pictures(sf, limit: int = 10, exclude: str = "") -> List[str]:
+    """Picture fingerprints used by the last Reels (stored in their Script_JSON__c). `exclude`: a Reel whose own pictures
+    may come back (a re-check renders the same Reel again; it must not avoid its own pictures)."""
     try:
+        skip = f"AND External_Id__c != {soql_str(exclude)} " if exclude else ""
         rows = sf.query("SELECT Script_JSON__c FROM Anime_Content__c WHERE Script_JSON__c != null AND Status__c IN "
-                        f"('Published', 'Rendered', 'Approved') ORDER BY CreatedDate DESC LIMIT {int(limit)}") or []
+                        f"('Published', 'Rendered', 'Approved') {skip}ORDER BY CreatedDate DESC LIMIT {int(limit)}") or []
     except Exception:
         return []
     out: List[str] = []
@@ -1257,6 +1284,8 @@ def generate(args, sf) -> int:
         log(f"already in the bank (one Reel per anime): {', '.join(in_bank)}")
 
     directive = showrunner_directive(sf, cid)
+    if directive.get("mode") == RECHECK and not checker_available():
+        return checker_still_down(sf, cid, job, directive)
     if directive:  # a remake ordered by the Showrunner agent: its instructions win over the usual planning
         args.anime = directive.get("show") or args.anime
         args.topic = directive.get("topic") or args.topic
@@ -1357,6 +1386,11 @@ def generate(args, sf) -> int:
 
     stage("Writing script (agents)")
     script, source, quality = None, None, {}
+    if directive.get("mode") == RECHECK:  # held only because the checker was down: same script and shots, check again
+        script = previous_script(sf, cid, keep_shots=True)
+        if script:
+            source = "Template"
+            log("re-check: same script and shots as before; rendering again so the quality checker can look at it")
     if directive.get("mode") == "reshoot":  # Editor's targeted fix: same script and voice, new pictures only
         script = previous_script(sf, cid)
         if script:
@@ -1499,7 +1533,7 @@ def generate(args, sf) -> int:
         # a trending sound is added by hand in the Instagram app, so the export carries voice + SFX only
         manifest = render(str(script_path), str(OUTPUT), extra_records=plan.extra_records, music_picker=picker,
                           music=not trending_sound, recent_music=recent_music(sf),
-                          avoid_pictures=recent_pictures(sf), cover_style=cover_style)
+                          avoid_pictures=recent_pictures(sf, exclude=cid if directive.get("mode") == RECHECK else ""), cover_style=cover_style)
         # Everything Cloudflare charged us this attempt - drawn frames, the voice, every
         # vision check and every LLM call - not just the pictures. Metering only the
         # pictures is what told the agents they had 7,000 Neurons left on 9 Dec when the

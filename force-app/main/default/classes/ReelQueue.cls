@@ -151,6 +151,12 @@ public with sharing class ReelQueue {
         } catch (Exception e) {
             heartbeatError(step, e);
         }
+        step = 'recheck';
+        try {  // a Reel held only because the quality checker was down gets looked at again (never posted unchecked)
+            ReelRecheck.run(now);
+        } catch (Exception e) {
+            heartbeatError(step, e);
+        }
         step = 'fill';
         try {
             fill(now);

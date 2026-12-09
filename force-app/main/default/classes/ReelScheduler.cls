@@ -83,11 +83,21 @@ public with sharing class ReelScheduler implements Schedulable {
         for (Anime_Content__c c : stuck) {
             if (c.Hold_Reason__c.startsWith('Posting limit')) continue;
             if (c.Hold_Reason__c.startsWith(ReelQueue.WAITING)) continue;  // not undecided: its slot has not come yet
+            // never seen by the quality checker: keeping it as ready would post it unchecked (owner rule: never).
+            // Only that wrong with it -> ReelRecheck sends it back to the checker. A real problem too -> the Editor is
+            // nudged as usual, and if it still does nothing the Reel is dropped so the bank makes another.
+            Boolean unseen = ReelRecheck.waitingForChecker(c.QA_Issues__c);
+            if (unseen && ReelRecheck.onlyChecker(c.QA_Issues__c)) continue;
             Integer nudges = [SELECT COUNT() FROM Agent_Activity__c WHERE Reel__c = :c.External_Id__c AND Action__c = 'Nudge'];
             if (nudges == 0) {
                 ShowrunnerSupport.log('Ops', 'Nudge', c.External_Id__c, 'Held ' + UNDECIDED_MINUTES + '+ min without a decision; asking the Editor again.', false, 'info');
                 wake.add('EVENT reel_held: Reel ' + c.External_Id__c + ' is STILL waiting for your decision (held ' + UNDECIDED_MINUTES
                     + '+ min). Hold reason: ' + c.Hold_Reason__c + ' Decide now: call remake_reel with your brief, or decide_reel approve.');
+            } else if (unseen) {
+                update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
+                    Hold_Reason__c = 'Dropped: the quality checker never saw it and it has other problems nobody fixed');
+                ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'Undecided after a nudge, never seen by the quality '
+                    + 'checker and with other problems: dropped instead of posting unchecked. The bank makes another.', false, 'info');
             } else {
                 Boolean factProblem = (c.QA_Issues__c != null && c.QA_Issues__c.containsIgnoreCase('fact checker flagged'))
                     || (c.Render_Report__c != null && c.Render_Report__c.replace(' ', '').contains('"pass":false'));

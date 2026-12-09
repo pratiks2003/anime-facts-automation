@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Checker_Retries__c</fullName>
+    <description>How many times the bank heartbeat sent this Reel back for the quality checker after it was held only because the checker was unavailable (ReelRecheck). Does not count as a remake.</description>
+    <label>Checker Retries</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <precision>3</precision>
+    <scale>0</scale>
+</CustomField>

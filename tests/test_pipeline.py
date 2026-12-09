@@ -539,6 +539,34 @@ class VarietyRulesTests(unittest.TestCase):
         mild = dict(hot, heat=6)
         self.assertIsNone(choose_hot_topic(self._sf({}), mild, recent, breaking=False))
 
+    def test_an_anime_already_in_the_bank_is_never_picked(self):
+        from pipeline.run_reel import choose_hot_topic
+        brief = {"hot_topics": [
+            {"topic": "Gear 5 animation in the new episode", "anime": "ONE PIECE", "heat": 9},
+            {"topic": "Kaiju No. 8 season 3 date", "anime": "Kaiju No. 8", "heat": 7}]}
+        got = choose_hot_topic(self._sf(brief), None, [], avoid=["One Piece"])
+        self.assertEqual(got["anime"], "Kaiju No. 8", "owner: one Reel per anime in the bank")
+
+    def test_choose_anime_never_picks_a_bank_anime(self):
+        from pipeline import planner
+        store = type("Store", (), {"metadata": [{"name": "One Piece", "active": True}, {"name": "Bleach", "active": True}]})()
+
+        def offline(*a, **k):
+            raise OSError("no network in tests")
+
+        for seed in ("a", "b", "c", "d"):
+            got = planner.choose_anime(store, [], "", seed, opener=offline, avoid=["One Piece"])
+            self.assertEqual(got["name"], "Bleach")
+
+    def test_bank_shows_reads_the_linked_show_or_the_plan(self):
+        import json as _json
+        from pipeline.run_reel import bank_shows
+        rows = [{"External_Id__c": "Q-1", "Anime__r": {"Name": "Bleach"}},
+                {"External_Id__c": "Q-2", "Anime__r": None, "Showrunner_Directive__c": _json.dumps({"show": "Dandadan"})},
+                {"External_Id__c": "Q-3", "Anime__r": {"Name": "Naruto"}}]
+        sf = type("SF", (), {"query": lambda self, q: rows})()
+        self.assertEqual(bank_shows(sf, exclude="Q-3"), ["Bleach", "Dandadan"])
+
     def test_format_never_repeats(self):
         from pipeline.run_reel import vary_format
         self.assertEqual(vary_format("Quiz", "Fact"), "Quiz")

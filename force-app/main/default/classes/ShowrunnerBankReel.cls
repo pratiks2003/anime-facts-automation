@@ -64,7 +64,13 @@ public with sharing class ShowrunnerBankReel {
     public static List<Result> run(List<Request> requests) {
         Request q = requests[0];
         Result r = new Result();
-        Integer depth = ReelQueue.depth();
+        String dup = ReelQueue.duplicateShow(q.show, null);
+        if (dup != null) {
+            r.outcome = 'Refused: the bank already has a Reel on ' + dup + ' (one Reel per anime - owner\'s rule). Choose a '
+                + 'different anime. In the bank now: ' + String.join(ReelQueue.shows(null), ', ') + '.';
+            return new List<Result>{ r };
+        }
+        Integer depth = ReelQueue.all().size();
         if (depth >= ReelQueue.MAX_DEPTH) {
             r.outcome = 'Refused: the queue already holds ' + depth + ' Reels, which is the ceiling (' + ReelQueue.MAX_DEPTH
                 + '). It is a storage limit, not a judgement on the idea. The next due slots will draw these down; bank again then, '
@@ -75,16 +81,7 @@ public with sharing class ShowrunnerBankReel {
             r.outcome = 'Refused: automation is switched off, so nothing can be rendered right now.';
             return new List<Result>{ r };
         }
-        Datetime now = Datetime.now();
-        Anime_Content__c c = new Anime_Content__c(
-            Name = 'Bank · ' + now.format('d MMM HH:mm', InstaAgentConfig.TIMEZONE_ID),
-            External_Id__c = 'Q-' + now.format('yyyyMMdd-HHmmss', InstaAgentConfig.TIMEZONE_ID),
-            Format__c = 'Fact',
-            Slot__c = ReelQueue.SLOT,
-            Status__c = 'Queued',
-            Approval_Status__c = 'Pending',
-            Dry_Run__c = InstaAgentConfig.get().Dry_Run__c
-        );
+        Anime_Content__c c = ReelQueue.newReel(Datetime.now(), InstaAgentConfig.get());
         insert c;
         // startPlan re-reads nothing: it fills in the plan, dispatches the render and reports back.
         r.outcome = ShowrunnerSubmitPlan.startPlan(asPlan(q), c, true) + ' Reel id ' + c.External_Id__c

@@ -1,36 +1,52 @@
 /**
- * The queue: Reels made ahead of time, kept until a slot needs one.
+ * The bank: every Reel is made ahead of time, kept here, and posted when a slot comes.
  *
- * Until now a Reel was born 135 minutes before it had to be live, and everything - research, the
- * script, the pictures, the edit, the fact check, two possible remakes - had to fit in that window.
- * The window, not the idea, decided how good the Reel could be. The queue breaks that link: the team
- * can make a Reel whenever it has something worth making, as carefully as it likes, and bank it.
- * When a slot comes due the best banked Reel takes it instead of a blank one being rushed through.
+ * Owner, 9 Dec 2026: "I just want a bank which keeps filling with Reels about different anime topics; when the
+ * slot comes we post any of the Reels." Three numbers are the owner's, not the agents': keep TARGET Reels in the
+ * bank, never two on the same anime, and never skip a slot - if the bank is empty when a slot comes, that slot
+ * posts late, the moment a Reel is ready. What each Reel is about stays the agents' call.
  *
- * It is a buffer, not a schedule. Nothing here decides what to make, how often, or when to post -
- * the team banks what it wants with bank_reel, and an empty queue means the channel behaves exactly
- * as it did before: the slot is planned and rendered live.
+ * The whole loop, all from the ten-minute heartbeat (ReelQueueRelease):
+ *   expire()     - drop Reels that failed or went stale, so they stop taking a place.
+ *   serveSlots() - a slot whose time has come takes a ready Reel and publishes it (late if it has to wait).
+ *   fill()       - below TARGET, start one more Reel: the Planner plans it, or the pipeline picks a topic itself.
+ * There is no rescue and no retry: a Reel that fails is dropped and fill() makes another.
  *
- * A banked Reel is: Slot__c = 'Queue', Status__c = 'Rendered', Approval_Status__c = 'Pending',
- * Hold_Reason__c = null, Scheduled_For__c = null. It has already been through the quality gate
- * (the gate's own hold leaves Hold_Reason__c set, which keeps it out of the pool until the Editor
- * decides). Nothing publishes it, because every publish path needs 'Approved' or 'Auto-Approved'.
+ * A Reel in the bank: Slot__c = 'Queue', Scheduled_For__c = null, Approval_Status__c = 'Pending'.
+ * Ready = Status__c 'Rendered' with no Hold_Reason__c. A hold means the quality gate wants the Editor first.
+ * Nothing publishes a bank Reel except serveSlots(), which gives it a slot and approves it.
  */
 public with sharing class ReelQueue {
     public static final String SLOT = 'Queue';
 
+    /** Owner, 9 Dec: keep seven Reels in the bank (ready, being made, or waiting on the Editor). */
+    public static final Integer TARGET = 7;
+
     /** Storage ceiling, not a content rule: a full org refuses new records and the channel stops. */
     public static final Integer MAX_DEPTH = 12;
 
-    /** A banked Reel older than this is dropped unrendered-fresh: anime news goes stale fast. */
+    /** A bank Reel older than this is dropped: anime news goes stale fast. */
     public static final Integer TTL_HOURS = 72;
 
-    /** Hold text on a Reel that has a slot and is waiting for its minute to arrive. */
+    /** How many Reels may be built at once. GitHub runs them side by side; more would race for the day's drawing budget. */
+    public static final Integer MAX_BUILDING = 2;
+
+    /** How long a slot keeps waiting for a Reel before it is given up (owner: post late rather than skip). */
+    public static final Integer LATE_HOURS = 12;
+
+    /** A Reel this close to its shelf life goes out first, so a Reel we paid for is not thrown away. */
+    public static final Integer EXPIRING_HOURS = 12;
+
+    /** A Reel the Planner was asked about but has not planned yet; after this long the pipeline plans it itself. */
+    public static final Integer PLAN_WAIT_MINUTES = 20;
+
+    /** Kept for anything still reading it; a bank Reel no longer waits with a hold. */
     public static final String WAITING = 'Waiting for its slot';
 
-    /** Banked and ready to take a slot: best first (the team's own QA verdict decides), oldest as tiebreak. */
+    /** Ready to post: best first (our own QA verdict), oldest as tiebreak. */
     public static List<Anime_Content__c> ready() {
-        return [SELECT Id, External_Id__c, Name, Topic__c, Format__c, Edit_Score__c, Quality_Score__c, CreatedDate
+        return [SELECT Id, External_Id__c, Name, Topic__c, Format__c, Edit_Score__c, Quality_Score__c, CreatedDate,
+                       Anime__r.Name
                 FROM Anime_Content__c
                 WHERE Slot__c = :SLOT AND Status__c = 'Rendered' AND Approval_Status__c = 'Pending'
                 AND Hold_Reason__c = null AND CreatedDate >= :Datetime.now().addHours(-TTL_HOURS)
@@ -38,125 +54,237 @@ public with sharing class ReelQueue {
                 LIMIT :MAX_DEPTH];
     }
 
-    /** How many Reels are banked and ready right now. */
+    /** How many Reels are ready to post right now. */
     public static Integer depth() {
         return ready().size();
     }
 
-    /**
-     * Everything with a foot in the bank, whatever state it is in, newest first. `ready()` is the subset a
-     * slot can actually draw; this is what the team needs to see. Reporting only the ready ones is what made
-     * bank_reel answer "Banked and rendering" and "QUEUE: empty" in the same breath (the Strategist filed it
-     * as a defect within the minute, and was right): a Reel still rendering is in the bank, not missing.
-     */
+    /** Everything in the bank that is still alive: ready, being made, or held for the Editor. Newest first. */
     public static List<Anime_Content__c> all() {
         return [SELECT Id, External_Id__c, Name, Topic__c, Format__c, Status__c, Approval_Status__c,
-                       Hold_Reason__c, Edit_Score__c, Quality_Score__c, CreatedDate
+                       Hold_Reason__c, Edit_Score__c, Quality_Score__c, CreatedDate, Showrunner_Directive__c, Anime__r.Name
                 FROM Anime_Content__c
-                WHERE Slot__c = :SLOT AND Approval_Status__c != 'Rejected'
+                WHERE Slot__c = :SLOT AND Approval_Status__c = 'Pending' AND Status__c != 'Failed'
                 AND CreatedDate >= :Datetime.now().addHours(-TTL_HOURS)
                 ORDER BY CreatedDate DESC LIMIT 50];
     }
 
-    /** What state a banked Reel is in, in the team's words. */
+    /** What state a bank Reel is in, in the team's words. */
     public static String stateOf(Anime_Content__c c) {
         if (c.Status__c == 'Failed') return 'failed';
-        if (c.Status__c != 'Rendered') return 'rendering';
-        if (c.Hold_Reason__c != null) return 'held by the quality gate';
+        if (c.Status__c != 'Rendered') return 'being made';
+        if (c.Hold_Reason__c != null) return 'held for the Editor';
         return 'ready';
     }
 
-    /** What is in the bank and what state each one is in - ready, rendering, held or failed. */
+    /** The anime a bank Reel covers: the linked show, else the show in its plan. */
+    public static String showOf(Anime_Content__c c) {
+        if (c.Anime__r != null && String.isNotBlank(c.Anime__r.Name)) return c.Anime__r.Name;
+        Object plan = ShowrunnerSupport.parse(c.Showrunner_Directive__c);
+        if (plan instanceof Map<String, Object>) {
+            Object show = ((Map<String, Object>) plan).get('show');
+            if (show != null && String.isNotBlank(String.valueOf(show))) return String.valueOf(show).trim();
+        }
+        return null;
+    }
+
+    /** The anime already in the bank (owner: one Reel per anime), leaving out `exceptId`. */
+    public static List<String> shows(Id exceptId) {
+        List<String> out = new List<String>();
+        for (Anime_Content__c c : all()) {
+            if (c.Id == exceptId) continue;
+            String show = showOf(c);
+            if (show != null && !out.contains(show)) out.add(show);
+        }
+        return out;
+    }
+
+    /** The bank show `show` would repeat, or null. Loose on purpose: "Bleach" and "Bleach: Thousand-Year Blood War" are one anime. */
+    public static String duplicateShow(String show, Id exceptId) {
+        if (String.isBlank(show)) return null;
+        String a = show.trim().toLowerCase();
+        for (String s : shows(exceptId)) {
+            String b = s.toLowerCase();
+            if (a == b || a.contains(b) || b.contains(a)) return s;
+        }
+        return null;
+    }
+
+    /** What is in the bank, for the agents. */
     public static String summary() {
         List<Anime_Content__c> pool = all();
         if (pool.isEmpty()) {
-            return 'QUEUE: empty. Nothing is banked, so each slot is planned and rendered in its 135-minute window. '
-                + 'bank_reel makes a Reel with no deadline and keeps it here until a slot needs it.';
+            return 'BANK: empty. Every slot posts from the bank, so the next slot waits until a Reel is ready.';
         }
         Integer readyCount = 0;
         List<String> items = new List<String>();
         for (Anime_Content__c c : pool) {
             String state = stateOf(c);
             if (state == 'ready') readyCount++;
-            if (items.size() < 6) {
-                items.add(c.External_Id__c + ' ' + (c.Format__c == null ? '?' : c.Format__c) + ' "'
-                    + (c.Topic__c == null ? c.Name : c.Topic__c.abbreviate(50)) + '" - ' + state
-                    + (c.Edit_Score__c == null ? '' : ' (edit ' + c.Edit_Score__c + ')')
-                    + (state == 'held by the quality gate' ? ': ' + c.Hold_Reason__c.abbreviate(80) : ''));
-            }
+            items.add(c.External_Id__c + ' ' + (showOf(c) == null ? '?' : showOf(c)) + ' / '
+                + (c.Format__c == null ? '?' : c.Format__c) + ' "' + (c.Topic__c == null ? '(not planned yet)' : c.Topic__c.abbreviate(50))
+                + '" - ' + state + (c.Edit_Score__c == null ? '' : ' (edit ' + c.Edit_Score__c + ')'));
         }
-        return 'QUEUE: ' + pool.size() + ' in the bank, ' + readyCount + ' ready for a slot (room for '
-            + Math.max(0, MAX_DEPTH - pool.size()) + ' more). ' + String.join(items, '; ')
-            + '. Only a ready one can be drawn: a held one is waiting on the Editor, and nothing is drawn while it renders. '
-            + 'The next due slot takes the best ready Reel unless you bank a better.';
+        return 'BANK: ' + pool.size() + ' of ' + TARGET + ', ' + readyCount + ' ready to post. ' + String.join(items, '; ')
+            + '. Each slot posts a ready Reel; one Reel per anime in the bank.';
     }
 
+    /** The ten-minute loop (ReelQueueRelease). Each step is independent: one failing never stops the others. */
+    public static void heartbeat(Datetime now) {
+        String step = 'expire';
+        try {
+            expire(now);
+        } catch (Exception e) {
+            heartbeatError(step, e);
+        }
+        step = 'post';
+        try {
+            serveSlots(now);
+            ReelScheduler.releasePostingLimitHolds(now);  // a Reel that waited on the 90-minute gap goes out within ten
+        } catch (Exception e) {
+            heartbeatError(step, e);
+        }
+        step = 'fill';
+        try {
+            fill(now);
+        } catch (Exception e) {
+            heartbeatError(step, e);
+        }
+    }
+
+    @TestVisible
+    static void heartbeatError(String step, Exception e) {
+        ShowrunnerSupport.log('Ops', 'Bank error', null, step + ': ' + e.getMessage(), false, 'warning');
+    }
+
+    // ------------------------------------------------------------------------------------------------ serve
+
     /**
-     * Give the best banked Reel this slot, to publish when the slot's minute arrives.
-     * Returns null when the bank is empty, and the caller creates a blank slot Reel as before.
+     * Post a ready Reel for the oldest slot that has come and has no Reel yet. One per run: the next run (ten
+     * minutes later) takes the next slot, which keeps two late slots from going out back to back. With an empty
+     * bank the slot simply waits - it is still unserved on the next run - until LATE_HOURS have passed.
      */
-    public static Anime_Content__c reserve(String slotName, Datetime scheduledFor) {
-        List<Anime_Content__c> pool = ready();
-        if (pool.isEmpty()) {
+    public static Anime_Content__c serveSlots(Datetime now) {
+        List<ReelSlotPlanner.Slot> due = ReelSlotPlanner.reelSlotsBetween(now.addHours(-LATE_HOURS), now, InstaAgentConfig.get());
+        if (due.isEmpty()) {
             return null;
         }
-        Anime_Content__c pick = pool[0];
-        pick.Slot__c = slotName;
-        pick.Scheduled_For__c = scheduledFor;
-        pick.Hold_Reason__c = WAITING + ' at ' + scheduledFor.format('HH:mm', InstaAgentConfig.TIMEZONE_ID) + ' IST.';
-        update pick;
-        ShowrunnerSupport.log('Ops', 'Queue reserved', pick.External_Id__c,
-            'Banked Reel takes the ' + slotName + ' slot (' + pick.Hold_Reason__c + ') instead of one being made from scratch. '
-            + (pool.size() - 1) + ' left in the bank.', false, 'info');
-        return pick;
-    }
-
-    /**
-     * Publish the Reels whose slot has arrived. Approving a Rendered Reel is what ReelTriggerHandler
-     * publishes on, so this is the whole act: set it Approved and the dispatch follows.
-     */
-    public static void release(Datetime now) {
-        List<Anime_Content__c> due = [SELECT Id, External_Id__c, Slot__c, Scheduled_For__c FROM Anime_Content__c
-                                      WHERE Status__c = 'Rendered' AND Approval_Status__c = 'Pending'
-                                      AND Hold_Reason__c LIKE :(WAITING + '%') AND Scheduled_For__c <= :now
-                                      ORDER BY Scheduled_For__c ASC LIMIT 5];
-        if (due.isEmpty()) {
-            return;
+        List<Datetime> times = new List<Datetime>();
+        for (ReelSlotPlanner.Slot s : due) times.add(s.scheduledFor);
+        Set<String> served = new Set<String>();
+        for (Anime_Content__c c : [SELECT Slot__c, Scheduled_For__c FROM Anime_Content__c
+                                   WHERE Scheduled_For__c IN :times AND Approval_Status__c != 'Rejected'
+                                   AND Status__c != 'Failed']) {
+            served.add(c.Slot__c + '@' + c.Scheduled_For__c.getTime());
         }
-        Datetime tooLate = now.addMinutes(-ReelSlotPlanner.CATCH_UP_MINUTES);
-        List<Anime_Content__c> changed = new List<Anime_Content__c>();
-        for (Anime_Content__c c : due) {
-            if (c.Scheduled_For__c < tooLate) {
-                // the slot came and went while we were down: post it at a random hour, or put it back in the bank
-                // for the next slot? Back in the bank. The time of day was the team's choice, not an accident.
-                c.Slot__c = SLOT;
-                c.Scheduled_For__c = null;
-                c.Hold_Reason__c = null;
-                ShowrunnerSupport.log('Ops', 'Queue returned', c.External_Id__c,
-                    'Its slot passed more than ' + ReelSlotPlanner.CATCH_UP_MINUTES + ' minutes ago, so it goes back in the bank '
-                    + 'rather than posting at the wrong time.', false, 'info');
-            } else {
-                c.Approval_Status__c = 'Approved';
-                c.Hold_Reason__c = null;
-                ShowrunnerSupport.log('Ops', 'Queue released', c.External_Id__c,
-                    'Its ' + c.Slot__c + ' slot is here: publishing the banked Reel.', false, 'info');
-                // the post-mortem waits for the post, not the plan: a banked Reel is written days early
-                ShowrunnerCheckIn.book('Planner', 26, 'Post-mortem for ' + c.External_Id__c + ' (banked, posted in the '
-                    + c.Slot__c + ' slot): compare the prediction you made when you banked it with the real numbers '
-                    + '(get_reel_report). Was the extra time worth it? Save what you learned (add_knowledge to '
-                    + 'Senpai_Learnings) and journal it.', c.External_Id__c);
+        for (ReelSlotPlanner.Slot s : due) {  // oldest first
+            if (served.contains(s.name + '@' + s.scheduledFor.getTime())) continue;
+            Anime_Content__c pick = choose(ready(), now);
+            if (pick == null) {
+                waitingNote(s, now);
+                return null;
             }
-            changed.add(c);
+            pick.Slot__c = s.name;
+            pick.Scheduled_For__c = s.scheduledFor;
+            pick.Approval_Status__c = 'Approved';  // ReelTriggerHandler publishes on this (the posting limit still applies)
+            pick.Hold_Reason__c = null;
+            update pick;
+            Long late = (now.getTime() - s.scheduledFor.getTime()) / 60000;
+            ShowrunnerSupport.log('Ops', 'Bank posted', pick.External_Id__c,
+                'The ' + s.name + ' slot (' + s.scheduledFor.format('HH:mm', InstaAgentConfig.TIMEZONE_ID) + ' IST) posts '
+                + pick.External_Id__c + (late > 15 ? ', ' + late + ' minutes late' : '') + '. ' + summary(), false, 'info');
+            ShowrunnerCheckIn.book('Planner', 26, 'Post-mortem for ' + pick.External_Id__c + ' (posted in the ' + s.name
+                + ' slot from the bank): compare the prediction in its plan with the real numbers (get_reel_report). '
+                + 'Save what you learned (add_knowledge to Senpai_Learnings) and journal it.', pick.External_Id__c);
+            return pick;
         }
-        update changed;
+        return null;
+    }
+
+    /** Any ready Reel will do (owner); one about to expire goes first, otherwise the best. */
+    @TestVisible
+    static Anime_Content__c choose(List<Anime_Content__c> pool, Datetime now) {
+        if (pool.isEmpty()) return null;
+        Datetime expiring = now.addHours(EXPIRING_HOURS - TTL_HOURS);
+        for (Anime_Content__c c : pool) {
+            if (c.CreatedDate < expiring) return c;
+        }
+        return pool[0];
+    }
+
+    /** One note per late slot, not one every ten minutes. */
+    static void waitingNote(ReelSlotPlanner.Slot s, Datetime now) {
+        String key = s.name + ' ' + s.scheduledFor.format('yyyy-MM-dd HH:mm', InstaAgentConfig.TIMEZONE_ID);
+        for (Agent_Activity__c a : [SELECT Details__c FROM Agent_Activity__c WHERE Action__c = 'Bank empty'
+                                    AND CreatedDate >= :Datetime.now().addHours(-LATE_HOURS) LIMIT 50]) {
+            if (a.Details__c != null && a.Details__c.contains(key)) return;  // (Details__c is long text: no SOQL filter)
+        }
+        ShowrunnerSupport.log('Ops', 'Bank empty', null, 'Slot ' + key + ' IST has come and the bank has no ready Reel. '
+            + 'It posts the moment one is ready. ' + summary(), false, 'warning');
+    }
+
+    // ------------------------------------------------------------------------------------------------- fill
+
+    /**
+     * Below TARGET and fewer than MAX_BUILDING being made: start one more. The Planner is asked what it should be
+     * (with the anime already in the bank); if it has not planned it within PLAN_WAIT_MINUTES, ShowrunnerEvents.Plan
+     * renders it anyway and the pipeline picks a topic itself, avoiding the bank's anime. Returns the new Reel or null.
+     */
+    public static Anime_Content__c fill(Datetime now) {
+        InstaAgent_Settings__c settings = InstaAgentConfig.get();
+        if (!settings.Automation_Enabled__c) return null;
+        if (unstick(now)) return null;  // one queueable per run: the stuck Reel goes first
+        List<Anime_Content__c> pool = all();
+        if (pool.size() >= TARGET) return null;
+        Integer building = 0;
+        for (Anime_Content__c c : pool) {
+            if (c.Status__c == 'Queued' || c.Status__c == 'Generating' || c.Status__c == 'Planned') building++;
+        }
+        if (building >= MAX_BUILDING) return null;
+        if (Limits.getQueueableJobs() >= Limits.getLimitQueueableJobs()) return null;  // next run, ten minutes on
+        Anime_Content__c c = newReel(now, settings);
+        insert c;
+        ShowrunnerEvents.planSlots(new List<Id>{ c.Id });
+        ShowrunnerSupport.log('Ops', 'Bank fill', c.External_Id__c, 'The bank has ' + pool.size() + ' of ' + TARGET
+            + ': starting one more. The Planner chooses what it is.', false, 'info');
+        return c;
     }
 
     /**
-     * Clear the bank of Reels no slot will ever take: ones past their shelf life, and ones whose render
-     * failed. Without this a failed bank sat at Failed/Pending forever - `ready()` skips it because it is
-     * not Rendered and the old expire() only looked at Rendered ones, so it was invisible to both while
-     * still filling a place in the bank and showing up in the team's summary as a Reel they have.
+     * A bank Reel still Queued PLAN_WAIT_MINUTES after it was created or last changed, with no job running, never got
+     * started: the Planner's call failed before it could fall back, or a dispatch was lost. Left alone it would count as
+     * "being made" forever and stall the bank. Start it; the pipeline plans it if nobody did. True when one was started.
      */
+    @TestVisible
+    static Boolean unstick(Datetime now) {
+        List<Anime_Content__c> stuck = [SELECT Id, External_Id__c FROM Anime_Content__c
+                                        WHERE Slot__c = :SLOT AND Status__c IN ('Queued', 'Planned') AND Approval_Status__c = 'Pending'
+                                        AND LastModifiedDate < :now.addMinutes(-PLAN_WAIT_MINUTES)
+                                        AND Id NOT IN (SELECT Content__c FROM Video_Job__c WHERE Status__c IN ('Dispatched', 'Running'))
+                                        ORDER BY CreatedDate ASC LIMIT 1];
+        if (stuck.isEmpty() || Limits.getQueueableJobs() >= Limits.getLimitQueueableJobs()) return false;
+        System.enqueueJob(new ReelDispatchQueueable(new List<Id>{ stuck[0].Id }, ReelDispatchQueueable.GENERATE));
+        ShowrunnerSupport.log('Ops', 'Bank fill', stuck[0].External_Id__c, 'Waited ' + PLAN_WAIT_MINUTES
+            + ' minutes without starting: making it now (the pipeline picks the topic if it has no plan).', false, 'info');
+        return true;
+    }
+
+    /** A new, unplanned bank Reel. */
+    public static Anime_Content__c newReel(Datetime now, InstaAgent_Settings__c settings) {
+        return new Anime_Content__c(
+            Name = 'Bank · ' + now.format('d MMM HH:mm', InstaAgentConfig.TIMEZONE_ID),
+            External_Id__c = 'Q-' + now.format('yyyyMMdd-HHmmss', InstaAgentConfig.TIMEZONE_ID),
+            Format__c = 'Fact',
+            Slot__c = SLOT,
+            Status__c = 'Queued',
+            Approval_Status__c = 'Pending',
+            Dry_Run__c = settings.Dry_Run__c
+        );
+    }
+
+    // ----------------------------------------------------------------------------------------------- expire
+
+    /** Drop bank Reels no slot will take: past their shelf life, or failed. fill() replaces them. */
     public static void expire(Datetime now) {
         Map<Id, Anime_Content__c> drop = new Map<Id, Anime_Content__c>();
         List<Anime_Content__c> banked = [SELECT Id, External_Id__c, Status__c, CreatedDate FROM Anime_Content__c
@@ -164,24 +292,23 @@ public with sharing class ReelQueue {
         Set<Id> busy = new Set<Id>();
         for (Video_Job__c j : [SELECT Content__c FROM Video_Job__c
                                WHERE Content__c IN :banked AND Status__c IN ('Dispatched', 'Running')]) {
-            busy.add(j.Content__c);  // a remake is in flight: it is not finished failing yet
+            busy.add(j.Content__c);
         }
         for (Anime_Content__c c : banked) {
             if (busy.contains(c.Id)) continue;
             if (c.CreatedDate < now.addHours(-TTL_HOURS)) {
                 drop.put(c.Id, new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
-                    Hold_Reason__c = 'Expired in the queue after ' + TTL_HOURS + ' hours without a slot.'));
+                    Hold_Reason__c = 'Expired in the bank after ' + TTL_HOURS + ' hours.'));
             } else if (c.Status__c == 'Failed') {
-                // nothing is at stake: a banked Reel holds no slot, so there is nothing to rescue
                 drop.put(c.Id, new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
-                    Hold_Reason__c = 'Dropped from the queue: the render failed and a banked Reel has no slot to save.'));
+                    Hold_Reason__c = 'Dropped from the bank: it failed. The bank makes another.'));
             }
         }
         if (drop.isEmpty()) {
             return;
         }
         update drop.values();
-        ShowrunnerSupport.log('Ops', 'Queue cleared', null, drop.size() + ' Reel(s) left the bank: stale or failed. '
+        ShowrunnerSupport.log('Ops', 'Bank cleared', null, drop.size() + ' Reel(s) left the bank (stale or failed). '
             + summary(), false, 'info');
     }
 }

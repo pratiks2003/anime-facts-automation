@@ -113,7 +113,7 @@ private class ShowrunnerActionsTest {
         ShowrunnerEvents.planSlots(new List<Id>{ c.Id });
         Test.stopTest();
         String details = [SELECT Details__c FROM Agent_Activity__c WHERE Action__c = 'Handled event' LIMIT 1].Details__c;
-        Assert.isTrue(details.contains('plan_due') && details.contains('default plan'), details);
+        Assert.isTrue(details.contains('plan_due') && details.contains('made anyway'), details);
     }
 
     @IsTest
@@ -143,44 +143,50 @@ private class ShowrunnerActionsTest {
         update new Anime_Content__c(Id = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'SR-1'].Id, Remakes__c = 2, Status__c = 'Rendered');
         String refusal = ShowrunnerRemakeReel.run(new List<ShowrunnerRemakeReel.Request>{ q })[0].outcome;
         Assert.isTrue(refusal.startsWith('Refused'), refusal);
-        // The budget is spent on this Reel, not on the slot: never corner the Editor into approving a bad Reel.
-        Assert.isTrue(refusal.contains('start_slot_over'), refusal);
+        // The budget is spent on this Reel: never corner the Editor into approving a bad one - the bank makes another.
+        Assert.isTrue(refusal.contains('bank makes another'), refusal);
         Assert.isFalse(refusal.contains('Approve the best version instead'), refusal);
     }
 
     @IsTest
-    static void aSpentReelNeverEndsTheSlot() {
+    static void aReelBeingBuiltIsNotRemadeTwice() {
         Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
-        Anime_Content__c c = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'SR-1'];
-        update new Anime_Content__c(Id = c.Id, Remakes__c = 2, Slot__c = 'Midday', Topic__c = 'a claim we could not verify',
-            Scheduled_For__c = Datetime.now().addMinutes(20), Hold_Reason__c = 'fact checker flagged', Showrunner_Directive__c = '{"show":"X"}');
-        ShowrunnerStartSlotOver.Request q = new ShowrunnerStartSlotOver.Request();
-        q.reelId = 'SR-1'; q.reason = 'the only angle left is one the facts do not support';
-        Test.startTest();
-        String outcome = ShowrunnerStartSlotOver.run(new List<ShowrunnerStartSlotOver.Request>{ q })[0].outcome;
-        Test.stopTest();
-        Assert.isTrue(outcome.contains('open again'), outcome);
-        Anime_Content__c after = [SELECT Status__c, Remakes__c, Topic__c, Hold_Reason__c, Showrunner_Directive__c
-                                  FROM Anime_Content__c WHERE External_Id__c = 'SR-1'];
-        Assert.areEqual('Queued', after.Status__c);
-        Assert.areEqual(0, after.Remakes__c, 'the new Reel gets its own budget');
-        Assert.areEqual(null, after.Topic__c, 'nothing of the dead idea is kept');
-        Assert.areEqual(null, after.Showrunner_Directive__c);
-        Assert.areEqual(null, after.Hold_Reason__c);
+        update new Anime_Content__c(Id = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'SR-1'].Id, Status__c = 'Generating');
+        ShowrunnerRemakeReel.Request q = new ShowrunnerRemakeReel.Request();
+        q.reelId = 'SR-1'; q.notes = 'swap the hook';
+        String outcome = ShowrunnerRemakeReel.run(new List<ShowrunnerRemakeReel.Request>{ q })[0].outcome;
+        Assert.isTrue(outcome.contains('already being built'), outcome);
     }
 
     @IsTest
-    static void startingOverIsRefusedWhenItCannotHelp() {
-        ShowrunnerStartSlotOver.Request q = new ShowrunnerStartSlotOver.Request();
-        q.reelId = 'SR-1'; q.reason = 'x';
-        update new Anime_Content__c(Id = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'SR-1'].Id, Status__c = 'Published');
-        Assert.isTrue(ShowrunnerStartSlotOver.run(new List<ShowrunnerStartSlotOver.Request>{ q })[0].outcome.contains('already published'));
-        update new Anime_Content__c(Id = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'SR-1'].Id, Status__c = 'Rendered', Slot__c = 'Midday');
-        q.reason = '';
-        Assert.isTrue(ShowrunnerStartSlotOver.run(new List<ShowrunnerStartSlotOver.Request>{ q })[0].outcome.contains('say why'));
-        q.reason = 'cannot be saved';
-        insert new Video_Job__c(Content__c = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'SR-1'].Id, Status__c = 'Running');
-        Assert.isTrue(ShowrunnerStartSlotOver.run(new List<ShowrunnerStartSlotOver.Request>{ q })[0].outcome.contains('still building'));
+    static void aRewriteForgetsTheOldScriptAndChecks() {
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        update new Anime_Content__c(Id = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'SR-1'].Id, Status__c = 'Rendered',
+            Script_JSON__c = '{"scenes":[{"text":"old"}]}', Render_Report__c = '{"old":true}', QA_Issues__c = 'old', Edit_Score__c = 4);
+        ShowrunnerRemakeReel.Request q = new ShowrunnerRemakeReel.Request();
+        q.reelId = 'SR-1'; q.notes = 'new angle'; q.show = 'One Piece'; q.topic = 'Shanks';
+        Test.startTest();
+        ShowrunnerRemakeReel.run(new List<ShowrunnerRemakeReel.Request>{ q });
+        Test.stopTest();
+        Anime_Content__c c = [SELECT Script_JSON__c, Render_Report__c, QA_Issues__c, Edit_Score__c FROM Anime_Content__c WHERE External_Id__c = 'SR-1'];
+        Assert.isNull(c.Script_JSON__c);
+        Assert.isNull(c.Render_Report__c);
+        Assert.isNull(c.QA_Issues__c);
+        Assert.isNull(c.Edit_Score__c);
+    }
+
+    @IsTest
+    static void approvingABankReelKeepsItInTheBank() {
+        Anime_Content__c c = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'SR-1'];
+        update new Anime_Content__c(Id = c.Id, Slot__c = ReelQueue.SLOT, Status__c = 'Rendered', Approval_Status__c = 'Pending',
+            Hold_Reason__c = 'Quality score 7.2 is below the bar of 8', Scheduled_For__c = null);
+        ShowrunnerReelDecision.Request q = new ShowrunnerReelDecision.Request();
+        q.reelId = 'SR-1'; q.decision = 'approve'; q.reason = 'good enough';
+        String outcome = ShowrunnerReelDecision.run(new List<ShowrunnerReelDecision.Request>{ q })[0].outcome;
+        Assert.isTrue(outcome.contains('ready in the bank'), outcome);
+        Anime_Content__c after = [SELECT Approval_Status__c, Hold_Reason__c FROM Anime_Content__c WHERE Id = :c.Id];
+        Assert.areEqual('Pending', after.Approval_Status__c, 'a bank Reel is posted by its slot, never straight away');
+        Assert.isNull(after.Hold_Reason__c);
     }
 
     @IsTest
@@ -273,7 +279,7 @@ private class ShowrunnerActionsTest {
     }
 
     @IsTest
-    static void outOfRemakesEndsTheReelButNeverTheSlot() {
+    static void outOfRemakesPostsTheBestOrDropsAWrongClaim() {
         insert new List<Anime_Content__c>{
             new Anime_Content__c(Name = 'R3', External_Id__c = 'SR-3', Format__c = 'Fact', Status__c = 'Rendered', Approval_Status__c = 'Pending',
                 Hold_Reason__c = 'QA issues: visual QA: shot 2 wrong', Remakes__c = 2, Render_Report__c = '{"fact_check": {"pass": true}}'),
@@ -293,14 +299,9 @@ private class ShowrunnerActionsTest {
             status.put(c.External_Id__c, c.Approval_Status__c);
         }
         Assert.areEqual('Approved', status.get('SR-3'), 'no remakes left: best version posts');
-        // SR-4 (report written with spaces) had a wrong claim and no remakes left: that version is never posted, and
-        // the slot does not sit dead waiting for the hourly net - the same transaction starts it over on the same row.
-        Anime_Content__c reopened = [SELECT Status__c, Approval_Status__c, Remakes__c, Hold_Reason__c
-                                     FROM Anime_Content__c WHERE External_Id__c = 'SR-4'];
-        Assert.areEqual('Queued', reopened.Status__c, 'a wrong claim kills the Reel, never the slot');
-        Assert.areEqual('Pending', reopened.Approval_Status__c);
-        Assert.areEqual(0, reopened.Remakes__c, 'the fresh Reel gets its own remake budget');
-        Assert.areEqual(null, reopened.Hold_Reason__c);
+        // SR-4 (report written with spaces) had a wrong claim and no remakes left: that version is never posted.
+        // The bank makes another Reel; nothing restarts this one.
+        Assert.areEqual('Rejected', status.get('SR-4'), 'a wrong claim is never posted');
         Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Reel__c = 'SR-4' AND Action__c = 'Skipped Reel'],
             'the version that was thrown away is still on the record');
         Assert.areEqual('Pending', status.get('SR-5'), 'a remake is still possible: the Editor decides');

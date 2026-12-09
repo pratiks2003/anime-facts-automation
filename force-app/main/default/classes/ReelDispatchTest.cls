@@ -72,16 +72,14 @@ private class ReelDispatchTest {
     }
 
     @IsTest
-    static void schedulerTickPlansAndDispatches() {
+    static void theHourlyTickNoLongerMakesSlotReels() {
         InstaAgentTestUtil.settings(true, true);
         Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
         Test.startTest();
         ReelScheduler.tick(InstaAgentTestUtil.morningSlotGmt().addMinutes(-20));
         Test.stopTest();
-        Anime_Content__c c = [SELECT External_Id__c, Status__c FROM Anime_Content__c];
-        Assert.areEqual('R-20261125-AM', c.External_Id__c);
-        Assert.areEqual('Queued', c.Status__c); // the Showrunner's Planner decides it first (fallback: default plan)
-        Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Agent__c = 'Planner' AND Reel__c = 'R-20261125-AM']);
+        Assert.areEqual(0, [SELECT COUNT() FROM Anime_Content__c WHERE External_Id__c = 'R-20261125-AM'],
+            'every Reel comes from the bank (ReelQueue); the hourly tick only runs the carousel slot');
     }
 
     @IsTest

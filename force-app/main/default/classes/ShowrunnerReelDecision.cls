@@ -27,9 +27,19 @@ public with sharing class ShowrunnerReelDecision {
                 r.outcome = 'Refused: only rendered Reels can be approved (status ' + c.Status__c + ').';
                 return new List<Result>{ r };
             }
+            String concern = qualityBlocker(c);
+            if (c.Slot__c == ReelQueue.SLOT) {
+                // A bank Reel is posted by its slot, not by approval: approving it straight to publish would put it
+                // out at once, at a minute no slot chose. Approve = it is good enough, so it waits in the bank as ready.
+                c.Hold_Reason__c = null;
+                update c;
+                ShowrunnerSupport.log('Showrunner', 'Approve Reel', q.reelId, q.reason, false, 'info');
+                r.outcome = 'Approved: ' + q.reelId + ' is ready in the bank and posts at the next slot.'
+                    + (concern == null ? '' : ' (Note: ' + concern + ' You chose to keep it anyway.)');
+                return new List<Result>{ r };
+            }
             c.Approval_Status__c = 'Approved';
             c.Hold_Reason__c = null;
-            String concern = qualityBlocker(c);
             update c; // trigger -> publish workflow (which enforces the posting limit)
             ShowrunnerSupport.log('Showrunner', 'Approve Reel', q.reelId, q.reason, false, 'info');
             r.outcome = 'Approved: ' + q.reelId + ' goes to the publish queue.'

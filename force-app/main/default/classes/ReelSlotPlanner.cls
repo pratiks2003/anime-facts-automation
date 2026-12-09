@@ -1,7 +1,7 @@
 /**
- * Decides which Reel slots are due and creates their Anime_Content__c records.
- * Idempotent: every slot has a stable External_Id__c (R-yyyyMMdd-AM/PM), so running
- * the planner twice never creates a second Reel for the same slot.
+ * The posting schedule: which slots the agents set (playbook slot_times) and when they fall.
+ * Reel slots are served from the bank (ReelQueue.serveSlots); only the carousel still gets its own record here,
+ * with a stable External_Id__c (R-yyyyMMdd-CR) so running twice never creates a second one.
  */
 public with sharing class ReelSlotPlanner {
     public static final String MORNING = 'Morning';
@@ -81,14 +81,35 @@ public with sharing class ReelSlotPlanner {
 
     /** Slots (today and tomorrow, IST) whose time falls inside [now - catch-up, now + lead]. */
     public static List<Slot> dueSlots(Datetime now, InstaAgent_Settings__c settings) {
+        return slotsIn(postingSlots(settings), now.addMinutes(-CATCH_UP_MINUTES), now.addMinutes(LEAD_MINUTES));
+    }
+
+    /**
+     * The Reel slots (not the carousel) whose time falls in [fromTime, toTime], oldest first. ReelQueue.serveSlots
+     * posts a bank Reel for each one as it comes.
+     */
+    public static List<Slot> reelSlotsBetween(Datetime fromTime, Datetime toTime, InstaAgent_Settings__c settings) {
+        List<Slot> out = slotsIn(enabledSlots(settings), fromTime, toTime);
+        // oldest first: a late slot is served before a newer one
+        for (Integer i = 1; i < out.size(); i++) {
+            Slot key = out[i];
+            Integer j = i - 1;
+            while (j >= 0 && out[j].scheduledFor > key.scheduledFor) {
+                out[j + 1] = out[j];
+                j--;
+            }
+            out[j + 1] = key;
+        }
+        return out;
+    }
+
+    static List<Slot> slotsIn(Map<String, String> enabled, Datetime fromTime, Datetime toTime) {
         List<Slot> due = new List<Slot>();
-        Map<String, String> enabled = postingSlots(settings);
-        Date todayIst = Date.valueOf(now.format('yyyy-MM-dd', InstaAgentConfig.TIMEZONE_ID));
+        Date todayIst = Date.valueOf(toTime.format('yyyy-MM-dd', InstaAgentConfig.TIMEZONE_ID));
         for (Date day : new List<Date>{ todayIst.addDays(-1), todayIst, todayIst.addDays(1) }) {
             for (String slotName : enabled.keySet()) {
                 Datetime at = istToGmt(day, enabled.get(slotName));
-                Long minutesUntil = (at.getTime() - now.getTime()) / 60000;
-                if (minutesUntil <= LEAD_MINUTES && minutesUntil >= -CATCH_UP_MINUTES) {
+                if (at >= fromTime && at <= toTime) {
                     String ext = 'R-' + at.format('yyyyMMdd', InstaAgentConfig.TIMEZONE_ID) + '-' + SUFFIX.get(slotName);
                     due.add(new Slot(slotName, at, ext, at.format('EEE', InstaAgentConfig.TIMEZONE_ID)));
                 }
@@ -97,77 +118,46 @@ public with sharing class ReelSlotPlanner {
         return due;
     }
 
-    /** Creates records for due slots that don't exist yet; returns the new records. */
+    /**
+     * Creates the record for a due CAROUSEL slot. Reel slots no longer get a record of their own (9 Dec, owner: every
+     * Reel comes from the bank) - ReelQueue.serveSlots hands each one a banked Reel when its time comes.
+     */
     public static List<Anime_Content__c> planDue(Datetime now) {
         InstaAgent_Settings__c settings = InstaAgentConfig.get();
-        List<Slot> slots = dueSlots(now, settings);
+        List<Slot> slots = new List<Slot>();
+        for (Slot s : dueSlots(now, settings)) {
+            if (s.name == CAROUSEL) slots.add(s);
+        }
         if (slots.isEmpty()) {
             return new List<Anime_Content__c>();
         }
         Set<String> ids = new Set<String>();
-        List<Datetime> times = new List<Datetime>();
-        for (Slot s : slots) {
-            ids.add(s.externalId);
-            times.add(s.scheduledFor);
-        }
-        // A slot is taken either by the blank Reel we create for it (R-yyyyMMdd-AM) or by a Reel drawn
-        // from the queue, which keeps its own id and is recognised by the slot and minute it now holds.
+        for (Slot s : slots) ids.add(s.externalId);
         Set<String> existing = new Set<String>();
-        for (Anime_Content__c c : [SELECT External_Id__c, Slot__c, Scheduled_For__c FROM Anime_Content__c
-                                   WHERE External_Id__c IN :ids OR Scheduled_For__c IN :times]) {
+        for (Anime_Content__c c : [SELECT External_Id__c FROM Anime_Content__c WHERE External_Id__c IN :ids]) {
             existing.add(c.External_Id__c);
-            if (c.Slot__c != null && c.Scheduled_For__c != null) {
-                existing.add(taken(c.Slot__c, c.Scheduled_For__c));
-            }
         }
         List<Anime_Content__c> created = new List<Anime_Content__c>();
         for (Slot s : slots) {
-            if (existing.contains(s.externalId) || existing.contains(taken(s.name, s.scheduledFor))) {
-                continue;
-            }
-            // The queue first: a Reel the team already made, with all the time in the world, beats one
-            // rushed through this slot's window. Empty queue -> nothing changes, we make it from scratch.
-            if (s.name != CAROUSEL) {
-                Anime_Content__c banked = ReelQueue.reserve(s.name, s.scheduledFor);
-                if (banked != null) {
-                    existing.add(taken(s.name, s.scheduledFor));
-                    continue;
-                }
-            }
-            // A placeholder so the empty row has something in the field, never a suggestion. Until 8 Dec this came from
-            // Format_Rotation__mdt - a weekly day|slot calendar the owner never asked for ("Monday morning is This
-            // Week's Drops"), written in November and still quietly steering the team. What a slot becomes is decided
-            // at plan time, by the Planner or the Strategist, from what is happening that day.
-            String format = s.name == CAROUSEL ? CAROUSEL_DEFAULT_FORMAT : 'Fact';
-            created.add(
-                new Anime_Content__c(
-                    Name = format + ' · ' + s.scheduledFor.format('d MMM', InstaAgentConfig.TIMEZONE_ID) + ' ' + s.name,
-                    External_Id__c = s.externalId,
-                    Format__c = format,
-                    Slot__c = s.name,
-                    Scheduled_For__c = s.scheduledFor,
-                    Status__c = 'Queued',
-                    Approval_Status__c = 'Pending',
-                    Dry_Run__c = settings.Dry_Run__c
-                )
-            );
+            if (existing.contains(s.externalId)) continue;
+            created.add(new Anime_Content__c(
+                Name = CAROUSEL_DEFAULT_FORMAT + ' · ' + s.scheduledFor.format('d MMM', InstaAgentConfig.TIMEZONE_ID) + ' ' + s.name,
+                External_Id__c = s.externalId,
+                Format__c = CAROUSEL_DEFAULT_FORMAT,
+                Slot__c = s.name,
+                Scheduled_For__c = s.scheduledFor,
+                Status__c = 'Queued',
+                Approval_Status__c = 'Pending',
+                Dry_Run__c = settings.Dry_Run__c));
         }
         if (!created.isEmpty()) {
-            // allOrNone=false: a concurrent run that already inserted a slot just loses the race.
-            Database.insert(created, false);
+            Database.insert(created, false);  // a concurrent run that already inserted it just loses the race
         }
         List<Anime_Content__c> inserted = new List<Anime_Content__c>();
         for (Anime_Content__c c : created) {
-            if (c.Id != null) {
-                inserted.add(c);
-            }
+            if (c.Id != null) inserted.add(c);
         }
         return inserted;
-    }
-
-    /** The key that says a slot is spoken for, whatever Reel ended up holding it. */
-    static String taken(String slotName, Datetime at) {
-        return slotName + '@' + at.getTime();
     }
 
     /** The GMT instant of HH:mm on `day` in India Standard Time. */

@@ -1,9 +1,6 @@
 /**
- * Ten-minute heartbeat: publishes banked Reels when their slot arrives.
- *
- * The main scheduler runs once an hour, which is right for planning and far too coarse for posting:
- * a Reel held for a 09:00 slot would go out at 09:40. This job does one query and usually nothing,
- * so the team's chosen minute is honoured to within ten.
+ * Ten-minute heartbeat of the bank (ReelQueue): clear dead Reels, post a Reel for any slot that has come,
+ * and start another Reel when the bank is below its target. A slot's minute is honoured to within ten.
  *
  * Schedule once from Anonymous Apex:  ReelQueueRelease.scheduleEveryTenMinutes();
  */
@@ -18,11 +15,7 @@ public with sharing class ReelQueueRelease implements Schedulable {
         if (!InstaAgentConfig.get().Automation_Enabled__c) {
             return;
         }
-        try {
-            ReelQueue.release(now);
-        } catch (Exception e) {
-            ShowrunnerSupport.log('Ops', 'Queue release error', null, e.getMessage(), false, 'warning');
-        }
+        ReelQueue.heartbeat(now);
     }
 
     /** Minutes past the hour, kept clear of the hourly scheduler at minute 40. */

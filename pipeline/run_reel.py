@@ -72,6 +72,36 @@ def recent_usage(sf) -> tuple:
     return ids, anime
 
 
+def bank_shows(sf, exclude: str = "") -> List[str]:
+    """The anime already in the bank, other than `exclude` (owner, 9 Dec: one Reel per anime in the bank)."""
+    if isinstance(sf, NullSalesforce):
+        return []
+    try:
+        rows = sf.query("SELECT External_Id__c, Anime__r.Name, Showrunner_Directive__c FROM Anime_Content__c "
+                        "WHERE Slot__c = 'Queue' AND Approval_Status__c = 'Pending' AND Status__c != 'Failed' "
+                        "AND CreatedDate = LAST_N_DAYS:3 LIMIT 50") or []
+    except Exception as exc:
+        log(f"warning: could not read the bank ({exc})")
+        return []
+    out: List[str] = []
+    for r in rows:
+        if r.get("External_Id__c") == exclude:
+            continue
+        name = (r.get("Anime__r") or {}).get("Name") or ""
+        if not name:
+            try:
+                name = str((json.loads(r.get("Showrunner_Directive__c") or "{}") or {}).get("show") or "")
+            except ValueError:
+                name = ""
+        if name and name not in out:
+            out.append(name)
+    return out
+
+
+class BankDuplicate(RuntimeError):
+    """The pipeline's own topic pick landed on an anime already in the bank."""
+
+
 def soql_str(value: str) -> str:
     return "'" + str(value).replace("\\", "\\\\").replace("'", "\\'") + "'"
 
@@ -741,7 +771,8 @@ def same_show(a: str, b: str) -> bool:
                               (bool(wa & wb) and min(len(wa), len(wb)) == len(wa & wb)))
 
 
-def choose_hot_topic(sf, hot: Optional[dict], recent: List[dict], breaking: bool = False) -> Optional[dict]:
+def choose_hot_topic(sf, hot: Optional[dict], recent: List[dict], breaking: bool = False,
+                     avoid: Optional[List[str]] = None) -> Optional[dict]:
     """Pick a topic when NOBODY DECIDED THIS REEL - no Planner directive and no Strategist answer.
 
     This is the last thing standing between an unplanned slot and an empty one, so it has to choose something, and
@@ -762,6 +793,8 @@ def choose_hot_topic(sf, hot: Optional[dict], recent: List[dict], breaking: bool
         anime = str(t.get("anime") or "")
         if not anime or topic_covered(t):
             return False
+        if any(same_show(anime, s) for s in avoid or []):
+            return False  # already in the bank (owner: one Reel per anime)
         if (t.get("heat") or 0) >= 8 and sum(same_show(anime, s) for s in shows_24h) < 2:
             return True  # booming right now: views beat variety (but never a third Reel on one show in 24 h)
         if same_show(anime, last_show) or any(same_show(anime, s) for s in shows_24h):
@@ -972,6 +1005,9 @@ def generate(args, sf) -> int:
     llm = ChainLLM([None if isinstance(sf, NullSalesforce) else AgentforceLLM(sf), cloudflare])
     recent_ids, recent_anime = recent_usage(sf)
     anime_hint, topic = args.anime or "", args.topic or ""
+    in_bank = bank_shows(sf, exclude=cid) if args.slot == QUEUE_SLOT else []
+    if in_bank:
+        log(f"already in the bank (one Reel per anime): {', '.join(in_bank)}")
 
     directive = showrunner_directive(sf, cid)
     if directive:  # a remake ordered by the Showrunner agent: its instructions win over the usual planning
@@ -1021,8 +1057,11 @@ def generate(args, sf) -> int:
         # Nobody decided this Reel (no Planner directive, no Strategist answer). Only then does code pick a topic,
         # from the research brief. It used to run over the Strategist's topic too, on a variety rule of ours, and
         # on every "Morning" slot because of what the slot was called.
-        hot_topic = choose_hot_topic(sf, None, history)
+        hot_topic = choose_hot_topic(sf, None, history, avoid=in_bank)
         angle = ""
+        if decision.get("anime") and any(same_show(str(decision["anime"]), s) for s in in_bank):
+            log(f"strategist picked {decision['anime']}, already in the bank; choosing another anime")
+            decision = {k: v for k, v in decision.items() if k not in ("anime", "topic", "angle", "hot_topic")}
     if directive:  # the Showrunner's remake instructions are final
         hot_topic, angle = None, ""
         show = directive.get("show") or args.anime  # a remake that keeps the show may not repeat its name
@@ -1052,7 +1091,10 @@ def generate(args, sf) -> int:
         idea = None
     plan = plan_reel(llm, args.format, anime_hint=anime_hint, topic=topic,
                      recent_ids=recent_ids, recent_anime=recent_anime, slot_seed=cid, strict_anime=bool(args.anime),
-                     hot_topic=hot_topic)
+                     hot_topic=hot_topic, avoid_anime=None if directive else in_bank)
+    if not directive and any(same_show(plan.anime, s) for s in in_bank):
+        # Fails in seconds, before anything is drawn or rendered; the bank drops it and starts another.
+        raise BankDuplicate(f"nobody planned this Reel and the pipeline's pick, {plan.anime}, is already in the bank")
     if plan.format != args.format:
         log(f"format changed by the planner: {args.format} -> {plan.format}")
         args.format = plan.format

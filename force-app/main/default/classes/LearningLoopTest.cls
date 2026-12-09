@@ -215,6 +215,19 @@ private class LearningLoopTest {
         Assert.areEqual('Approved', [SELECT Approval_Status__c FROM Anime_Content__c WHERE Id = :c.Id].Approval_Status__c);
     }
     @IsTest
+    static void anUndecidedBankReelGoesBackInTheBankNotOut() {
+        Anime_Content__c c = new Anime_Content__c(Name = 'UB', External_Id__c = 'LL-UB', Format__c = 'Fact', Status__c = 'Rendered',
+            Approval_Status__c = 'Pending', Hold_Reason__c = 'Quality score 7.1 is below the bar of 8', Slot__c = ReelQueue.SLOT);
+        insert c;
+        Datetime later = Datetime.now().addHours(2);
+        ReelScheduler.nudgeUndecidedReels(later);
+        ReelScheduler.nudgeUndecidedReels(later);
+        Anime_Content__c after = [SELECT Approval_Status__c, Hold_Reason__c FROM Anime_Content__c WHERE Id = :c.Id];
+        Assert.areEqual('Pending', after.Approval_Status__c, 'only a slot posts a bank Reel');
+        Assert.isNull(after.Hold_Reason__c, 'kept in the bank as ready');
+    }
+
+    @IsTest
     static void agentsChooseWhoTheyStudy() {
         InstaAgentTestUtil.settings(true, true);
         Assert.areEqual('Refused: "not a handle!" is not a handle (letters, numbers, dot, underscore, dash).',

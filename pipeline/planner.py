@@ -49,8 +49,11 @@ def _daily_seed(*parts: str) -> int:
 
 
 def choose_anime(store: KnowledgeStore, recent_anime: List[str], hint: str, slot_seed: str,
-                 opener: Callable = urllib.request.urlopen) -> dict:
-    """Return {"name", "anilist_id", "aliases", "characters"}."""
+                 opener: Callable = urllib.request.urlopen, avoid: Optional[List[str]] = None) -> dict:
+    """Return {"name", "anilist_id", "aliases", "characters"}.
+
+    `avoid`: anime already in the bank (owner: one Reel per anime). Unlike `recent_anime`, never relaxed.
+    """
     if hint:
         media = search_media(hint, opener)
         if media:
@@ -67,8 +70,12 @@ def choose_anime(store: KnowledgeStore, recent_anime: List[str], hint: str, slot
     except Exception:
         pass  # AniList down: fall back to the anime we already cover
     for e in store.metadata:
-        if e.get("active", True) and not any(normalize(c["name"]) == normalize(e["name"]) or c["anilist_id"] == e.get("anilist_id") for c in candidates):
+        if e.get("active", True) and not any(normalize(c["name"]) == normalize(e["name"]) or (e.get("anilist_id") and c["anilist_id"] == e.get("anilist_id")) for c in candidates):
             candidates.append({"name": e["name"], "anilist_id": e.get("anilist_id"), "aliases": e.get("aliases", []), "characters": []})
+    blocked = {normalize(a) for a in avoid or []}
+    if blocked:
+        candidates = [c for c in candidates if normalize(c["name"]) not in blocked
+                      and not any(normalize(t) in blocked for t in c.get("aliases") or [])] or candidates
     fresh = [c for c in candidates if normalize(c["name"]) not in recent] or candidates
     # Rotate deterministically per day+slot among the top few so it isn't always the #1 trend.
     top = fresh[:5]
@@ -151,7 +158,7 @@ def live_plan(format_name: str, anime: str, topic: str, opener: Callable) -> Pla
 def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", recent_ids: Optional[Set[str]] = None,
               recent_anime: Optional[List[str]] = None, slot_seed: str = "", store: Optional[KnowledgeStore] = None,
               opener: Callable = urllib.request.urlopen, strict_anime: bool = True,
-              hot_topic: Optional[dict] = None) -> Plan:
+              hot_topic: Optional[dict] = None, avoid_anime: Optional[List[str]] = None) -> Plan:
     recent_ids = recent_ids or set()
     hot_anime = str((hot_topic or {}).get("anime") or "").strip()
     if hot_anime and format_name in NEWS_FORMATS:
@@ -176,7 +183,7 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
     store = store or KnowledgeStore()
     if not anime_hint and topic and store.anime(topic):
         anime_hint, topic = store.anime(topic)["name"], ""  # the "topic" is really an anime name
-    anime = choose_anime(store, recent_anime or [], anime_hint, slot_seed or format_name, opener)
+    anime = choose_anime(store, recent_anime or [], anime_hint, slot_seed or format_name, opener, avoid=avoid_anime)
     entry = store.ensure_anime(anime["name"], anime.get("anilist_id"), anime.get("aliases"))
     facts = usable_facts(store, entry["name"], recent_ids, format_name, topic)
     ingested: Dict[str, int] = {}

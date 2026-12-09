@@ -1,6 +1,6 @@
 /**
- * Hourly heartbeat (scheduled at minute 40): plans due slots, dispatches them, and
- * times out jobs that never called back.
+ * Hourly heartbeat (scheduled at minute 40): the learning loop, the daily review, check-ins, the carousel slot,
+ * and timing out jobs that never called back. Reels themselves run on the bank's ten-minute heartbeat (ReelQueueRelease).
  *
  * Schedule once from Anonymous Apex:  ReelScheduler.scheduleHourly();
  */
@@ -26,9 +26,8 @@ public with sharing class ReelScheduler implements Schedulable {
         if (Integer.valueOf(now.format('H', InstaAgentConfig.TIMEZONE_ID)) == 23) {
             ShowrunnerEvents.dailyReview(now);  // the Strategist audits the whole system once a day
         }
-        List<Anime_Content__c> planned = ReelSlotPlanner.planDue(now);
+        List<Anime_Content__c> planned = ReelSlotPlanner.planDue(now);  // the carousel only; Reels come from the bank
         if (!planned.isEmpty()) {
-            // the Showrunner's Planner decides what each slot becomes (falls back to direct rendering)
             ShowrunnerEvents.planSlots(new List<Id>(new Map<Id, Anime_Content__c>(planned).keySet()));
         }
         try {
@@ -38,16 +37,6 @@ public with sharing class ReelScheduler implements Schedulable {
         }
         releasePostingLimitHolds(now);
         nudgeUndecidedReels(now);
-        try {
-            ReelQueue.expire(now);  // the bank holds fresh Reels or none
-        } catch (Exception e) {
-            ShowrunnerSupport.log('Ops', 'Queue error', null, e.getMessage(), false, 'warning');
-        }
-        try {
-            ReelRescue.run(now);  // a failure never costs a post: a fresh Reel for a slot lost to a failure
-        } catch (Exception e) {
-            ShowrunnerSupport.log('Ops', 'Rescue error', null, e.getMessage(), false, 'warning');
-        }
         try {
             RivalStudy.run(now);  // one rival post a day is measured, and its lessons reach the Planner
         } catch (Exception e) {
@@ -101,14 +90,12 @@ public with sharing class ReelScheduler implements Schedulable {
                     update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected', Hold_Reason__c = 'Skipped: fact problem and no agent decision');
                     ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'No agent decision and the fact checker flagged it: skipped this slot.', true, 'info');
                 } else if (c.Slot__c == ReelQueue.SLOT) {
-                    // "Post the best version" exists because a held Reel costs a SLOT. A banked Reel costs
-                    // nothing - there is no deadline and no slot waiting - so the trade runs the other way:
-                    // a Reel nobody vouched for is dropped rather than quietly promoted into a slot. The
-                    // first banked Reel scored 4 on the edit; the old branch would have posted it at 19:00.
-                    update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
-                        Hold_Reason__c = 'Dropped from the queue: held by the quality gate and nobody decided after two asks.');
-                    ShowrunnerSupport.log('Ops', 'Queue dropped', c.External_Id__c,
-                        'Held and undecided after a nudge. The bank is for Reels we are glad to post, and an empty bank costs nothing: dropped.', false, 'warning');
+                    // Nobody decided, and nothing is wrong with its facts: the version we have goes back in the bank as
+                    // ready. Approving it here would publish it at once, at a minute no slot chose.
+                    update new Anime_Content__c(Id = c.Id, Hold_Reason__c = null);
+                    ShowrunnerSupport.log('Ops', 'Bank kept', c.External_Id__c,
+                        'Held and undecided after a nudge, with no fact problem: kept in the bank as ready. Hold was: '
+                        + c.Hold_Reason__c, false, 'info');
                 } else {
                     update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Approved', Hold_Reason__c = null);
                     ShowrunnerSupport.log('Ops', 'Auto-approved', c.External_Id__c, 'No agent decision after a nudge: posting the best version (owner rule: no holds).', false, 'warning');

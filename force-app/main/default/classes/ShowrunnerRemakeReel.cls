@@ -36,11 +36,14 @@ public with sharing class ShowrunnerRemakeReel {
             r.outcome = 'Refused: ' + q.reelId + ' is already published.';
             return new List<Result>{ r };
         }
+        if (c.Status__c == 'Queued' || c.Status__c == 'Generating' || c.Status__c == 'Planned') {
+            // two wake-ups for one hold used to start two rebuilds of the same Reel in the same second
+            r.outcome = 'Refused: ' + q.reelId + ' is already being built (' + c.Status__c + '). Wait for it to finish.';
+            return new List<Result>{ r };
+        }
         if (done >= ShowrunnerSupport.MAX_REMAKES) {
-            // Not a verdict on the slot, and never "approve it anyway": that cornered the Editor on 8 Dec, when the
-            // only Reel it had was one it must not approve (a wrong claim) and the only move left was to skip the slot.
             r.outcome = 'Refused: ' + q.reelId + ' has used its ' + ShowrunnerSupport.MAX_REMAKES + ' remakes, so this Reel gets no more rebuilds. '
-                + 'It does not decide the slot: approve this version if it is good enough, or start_slot_over to plan a new Reel for the same slot.';
+                + 'Approve this version if it is good enough to post; otherwise let it go - the bank makes another Reel by itself.';
             return new List<Result>{ r };
         }
         Set<String> formats = new Set<String>();
@@ -78,6 +81,15 @@ public with sharing class ShowrunnerRemakeReel {
         }
         c.Showrunner_Directive__c = JSON.serialize(directive).abbreviate(5000);
         c.Remakes__c = done + 1;
+        if (mode != 'reshoot') {
+            // A new script means the old one, its scenes and its checks describe a Reel that no longer exists. Left in
+            // place they showed the agents Naruto scenes on a Reel already moved to One Piece (9 Dec), and they acted on them.
+            c.Script_JSON__c = null;
+        }
+        c.Render_Report__c = null;
+        c.QA_Issues__c = null;
+        c.Edit_Score__c = null;
+        c.Quality_Score__c = null;
         c.Status__c = 'Queued';
         c.Approval_Status__c = 'Pending';
         c.Hold_Reason__c = null;

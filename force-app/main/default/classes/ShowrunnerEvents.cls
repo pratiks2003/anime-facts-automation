@@ -1,5 +1,5 @@
 /**
- * Events -> Showrunner. Due slots go to the Planner; when a Reel is held by the quality gate or fails, the Showrunner agent is woken
+ * Events -> Showrunner. A new bank Reel goes to the Planner; when a Reel is held by the quality gate or fails, the Showrunner agent is woken
  * (asynchronously) with what happened and decides what to do using its actions.
  * Holds placed by the Showrunner itself ("Showrunner: ...") never re-trigger it.
  */
@@ -76,8 +76,8 @@ public with sharing class ShowrunnerEvents {
             List<String> just = new List<String>();
             for (Anime_Content__c c : [SELECT Anime__r.Name, Topic__c FROM Anime_Content__c
                                        WHERE Status__c = 'Published' AND Slot__c != null
-                                       ORDER BY CreatedDate DESC LIMIT 4]) {
-                just.add((c.Anime__r == null ? '?' : c.Anime__r.Name) + ' - ' + String.valueOf(c.Topic__c).abbreviate(60));
+                                       ORDER BY CreatedDate DESC LIMIT 12]) {
+                just.add((c.Anime__r == null ? '?' : c.Anime__r.Name) + ' - ' + String.valueOf(c.Topic__c).abbreviate(100));
             }
             if (!just.isEmpty()) {
                 parts.add('JUST POSTED (do not repeat these): ' + String.join(just, '; '));
@@ -94,8 +94,7 @@ public with sharing class ShowrunnerEvents {
         } catch (Exception e) {
         }
         try {
-            parts.add(ReelQueue.summary() + ' A banked Reel is made with no deadline, so research, pictures and the '
-                + 'edit get as long as they need - the 135-minute slot window is the only reason to rush.');
+            parts.add(ReelQueue.summary());
         } catch (Exception e) {
         }
         return parts.isEmpty() ? '' : '\n\n' + String.join(parts, '\n');
@@ -112,10 +111,14 @@ public with sharing class ShowrunnerEvents {
     static String planPrompt(Anime_Content__c c, String evidence) {
         String what = c.Slot__c == ReelSlotPlanner.CAROUSEL
             ? ' (an IMAGE CAROUSEL post, not a video: 6-8 swipeable fact slides)' : '';
-        String intro = c.Slot__c == ReelQueue.SLOT
-            ? ' is for the QUEUE: no slot and no deadline. It posts when a due slot draws it, so take the time to '
-              + 'make it properly - research it, pick pictures that fit, and only submit a plan our verified facts support.'
-            : ' is the ' + c.Slot__c + ' slot' + what
+        String intro;
+        if (c.Slot__c == ReelQueue.SLOT) {
+            List<String> taken = ReelQueue.shows(c.Id);
+            intro = ' is a new Reel for the BANK. Every post comes from the bank: when a slot comes, a ready Reel goes out. '
+                + 'There is no deadline, so make it properly - research it, pick pictures that fit, and only plan what our '
+                + 'verified facts support. The bank holds one Reel per anime (owner\'s rule), so choose an anime that is NOT '
+                + 'already in it' + (taken.isEmpty() ? '' : ' (in the bank now: ' + String.join(taken, ', ') + ')') + '.';
+        } else intro = ' is the ' + c.Slot__c + ' slot' + what
               + (c.Scheduled_For__c == null ? '.' : ', posting at '
                  + c.Scheduled_For__c.format('HH:mm', InstaAgentConfig.TIMEZONE_ID) + ' IST.');
         return 'EVENT plan_due: Reel ' + c.External_Id__c + intro
@@ -149,30 +152,14 @@ public with sharing class ShowrunnerEvents {
                     fallback.add(c.Id);
                 }
             }
-            // "Never miss a slot because the agent was busy" is why an unplanned Reel renders anyway. A banked
-            // Reel has no slot to miss, so the same fallback just spends Neurons on a Reel nobody chose - which
-            // is exactly what it did: topic null, the default plan, a second render of a Reel already held.
-            List<Anime_Content__c> unplanned = new List<Anime_Content__c>();
-            List<Id> slotsToRender = new List<Id>();
-            for (Anime_Content__c c : [SELECT Id, External_Id__c, Slot__c FROM Anime_Content__c WHERE Id IN :fallback]) {
-                if (c.Slot__c == ReelQueue.SLOT) {
-                    unplanned.add(new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
-                        Hold_Reason__c = 'Dropped from the queue: no plan was submitted, and a banked Reel has no slot to save.'));
-                } else {
-                    slotsToRender.add(c.Id);
-                }
-            }
-            if (!unplanned.isEmpty()) {
-                update unplanned;
-            }
-            if (!slotsToRender.isEmpty() && !Test.isRunningTest()) {
-                System.enqueueJob(new ReelDispatchQueueable(slotsToRender, ReelDispatchQueueable.GENERATE));
+            // The bank must keep filling (owner), so a Reel the Planner did not plan is made anyway: the pipeline picks a
+            // trending topic itself, avoiding the anime already in the bank. That is a fallback, not a strategy - it only
+            // runs when no agent answered.
+            if (!fallback.isEmpty() && !Test.isRunningTest()) {
+                System.enqueueJob(new ReelDispatchQueueable(fallback, ReelDispatchQueueable.GENERATE));
             }
             for (String reelId : answers.keySet()) {
-                String note = slotsToRender.isEmpty() ? '' : '\n(No plan submitted for some slots: rendered with the default plan.)';
-                if (!unplanned.isEmpty()) {
-                    note += '\n(No plan submitted for a banked Reel: dropped from the queue rather than rendered unplanned.)';
-                }
+                String note = fallback.isEmpty() ? '' : '\n(No plan submitted: made anyway, the pipeline picks the topic.)';
                 ShowrunnerSupport.log('Planner', 'Handled event', reelId, 'EVENT plan_due ' + reelId + '\n\nShowrunner: '
                     + answers.get(reelId) + note, false, 'info');
             }
@@ -212,8 +199,15 @@ public with sharing class ShowrunnerEvents {
         }
 
         public void execute(QueueableContext context) {
+            Set<String> seen = new Set<String>();
             for (String event : events) {
                 String reelId = event.substringBetween('Reel ', ' ');
+                if (reelId != null && (event.startsWith('EVENT reel_held') || event.startsWith('EVENT reel_failed'))) {
+                    // One Reel, one wake-up. Several updates in a second each fired an event, each woke the agent, and
+                    // each wake-up remade the Reel - Q-20261209-192705 was rebuilt 7 times in 90 minutes that way.
+                    if (seen.contains(reelId) || !stillNeedsAgent(event, reelId)) continue;
+                    seen.add(reelId);
+                }
                 String answer;
                 try {
                     answer = ask(event + '\nInvestigate with your tools and act now. Finish with a one-paragraph summary of what you decided and why.');
@@ -228,6 +222,24 @@ public with sharing class ShowrunnerEvents {
     }
 
     /**
+     * Is the Reel still in the state the event describes, with nothing already rebuilding it? If another wake-up got
+     * there first (a remake is in flight, or it was approved), this one has nothing to do.
+     */
+    @TestVisible
+    static Boolean stillNeedsAgent(String event, String reelId) {
+        List<Anime_Content__c> rows = [SELECT Id, Status__c, Approval_Status__c, Hold_Reason__c FROM Anime_Content__c
+                                       WHERE External_Id__c = :reelId LIMIT 1];
+        if (rows.isEmpty()) return false;
+        Anime_Content__c c = rows[0];
+        if ([SELECT COUNT() FROM Video_Job__c WHERE Content__c = :c.Id AND Status__c IN ('Dispatched', 'Running')] > 0) return false;
+        if (c.Approval_Status__c == 'Rejected') return false;
+        if (event.startsWith('EVENT reel_held')) {
+            return c.Status__c == 'Rendered' && c.Approval_Status__c == 'Pending' && c.Hold_Reason__c != null;
+        }
+        return c.Status__c == 'Failed';
+    }
+
+    /**
      * A held Reel with no remakes left is decided in code right after the Editor's turn (agents sometimes say
      * "I approved it" without calling decide_reel): post the best version, unless the fact checker flagged it.
      */
@@ -237,7 +249,7 @@ public with sharing class ShowrunnerEvents {
             if (event.startsWith('EVENT reel_held')) ids.add(event.substringBetween('Reel ', ' '));
         }
         if (ids.isEmpty()) return;
-        for (Anime_Content__c c : [SELECT Id, External_Id__c, Hold_Reason__c, QA_Issues__c, Render_Report__c, Remakes__c
+        for (Anime_Content__c c : [SELECT Id, External_Id__c, Slot__c, Hold_Reason__c, QA_Issues__c, Render_Report__c, Remakes__c
                                    FROM Anime_Content__c WHERE External_Id__c IN :ids AND Status__c = 'Rendered'
                                    AND Approval_Status__c = 'Pending' AND Hold_Reason__c != null]) {
             if (c.Hold_Reason__c.startsWith('Posting limit') || c.Hold_Reason__c.startsWith('Showrunner:')) continue;
@@ -245,14 +257,14 @@ public with sharing class ShowrunnerEvents {
             Boolean factProblem = (c.QA_Issues__c != null && c.QA_Issues__c.containsIgnoreCase('fact checker flagged'))
                 || (c.Render_Report__c != null && c.Render_Report__c.replace(' ', '').contains('"pass":false'));
             if (factProblem) {
-                // This version cannot go out - a claim is wrong and there are no remakes left to fix it. That is a
-                // verdict on the Reel, never on the slot: on 8 Dec this branch left the Midday slot dead on the board
-                // for an hour, until the hourly net happened to tick. The slot starts over in the same breath now.
-                update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected', Hold_Reason__c = 'Skipped: fact problem, no remakes left');
-                Boolean restarted = !ReelRescue.rescueNow(new Set<Id>{ c.Id }, Datetime.now()).isEmpty();
-                ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'No remakes left and the fact checker flagged it: this version cannot be posted. '
-                    + (restarted ? 'The slot has been started over and goes back to the Planner.' : 'The slot could not be started over (already restarted, or a job is still running).'),
-                    !restarted, 'info');
+                // This version cannot go out - a claim is wrong and there are no remakes left. The bank simply makes another.
+                update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected', Hold_Reason__c = 'Dropped: fact problem, no remakes left');
+                ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'No remakes left and the fact checker flagged it: '
+                    + 'this version cannot be posted. Dropped; the bank makes another.', false, 'info');
+            } else if (c.Slot__c == ReelQueue.SLOT) {
+                // the best version stays in the bank as ready; approving it would publish it now, at no slot's minute
+                update new Anime_Content__c(Id = c.Id, Hold_Reason__c = null);
+                ShowrunnerSupport.log('Ops', 'Bank kept', c.External_Id__c, 'No remakes left: the best version stays in the bank, ready for a slot.', false, 'info');
             } else {
                 update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Approved', Hold_Reason__c = null);
                 ShowrunnerSupport.log('Ops', 'Auto-approved', c.External_Id__c, 'No remakes left: posting the best version (owner rule: no empty slots).', false, 'info');

@@ -45,7 +45,7 @@ public with sharing class ShowrunnerSubmitPlan {
     /** The cover layouts the editor can build (video/cover.py COVER_STYLES). */
     static final Set<String> COVER_STYLES = new Set<String>{ 'bottom', 'top', 'block' };
 
-    @InvocableMethod(label='Submit Plan' description='Locks in the plan for a scheduled Reel slot and starts rendering it.')
+    @InvocableMethod(label='Submit Plan' description='Locks in the plan for a new Reel (a bank Reel or the carousel) and starts rendering it.')
     public static List<Result> run(List<Request> requests) {
         Request q = requests[0];
         Result r = new Result();
@@ -54,7 +54,7 @@ public with sharing class ShowrunnerSubmitPlan {
             r.outcome = 'Refused: ' + q.reelId + ' is already ' + c.Status__c + '.';
             return new List<Result>{ r };
         }
-        r.outcome = startPlan(q, c, false);
+        r.outcome = startPlan(q, c, c.Slot__c == ReelQueue.SLOT);
         return new List<Result>{ r };
     }
 
@@ -76,6 +76,12 @@ public with sharing class ShowrunnerSubmitPlan {
                 + 'covered before (get_trends lists what is hot today including shows new to us, get_scoreboard '
                 + 'has our own record, search_the_web is live). If we hold few facts on it the pipeline researches '
                 + 'it before writing. Call it again with show set.';
+        }
+        // Owner, 9 Dec: one Reel per anime in the bank.
+        String dup = c.Slot__c == ReelQueue.SLOT ? ReelQueue.duplicateShow(q.show, c.Id) : null;
+        if (dup != null) {
+            return 'Refused: the bank already has a Reel on ' + dup + ' (one Reel per anime - owner\'s rule). Choose a '
+                + 'different anime and call it again. In the bank now: ' + String.join(ReelQueue.shows(c.Id), ', ') + '.';
         }
         // the evidence, from code (agents can misread it): the show's real record and the best alternative
         Map<String, Object> record = showRecord(q.show);
@@ -146,7 +152,7 @@ public with sharing class ShowrunnerSubmitPlan {
                 + (String.isBlank(q.prediction) ? 'none given' : q.prediction.trim().abbreviate(300)) + ') with the real numbers on Instagram and YouTube '
                 + '(get_reel_report). Why was it right or wrong? Save what you learned (add_knowledge to Senpai_Learnings) and journal it.', c.External_Id__c);
         }
-        r.outcome = (banked ? 'Banked and rendering (it takes the next due slot unless you bank a better one): '
+        r.outcome = (banked ? 'Banked and rendering (it posts at a slot once it is ready): '
                             : 'Planned and rendering: ') + q.show + ' / ' + q.format + ' / ' + q.topic + '. Scoreboard fact check: '
             + (record == null ? q.show + ' has no scored Reels yet (this is an exploration slot)'
                : q.show + ' avg index ' + record.get('avg_index') + ' over ' + record.get('n') + ' Reels, status ' + record.get('status') + ', last verdicts (newest first) '

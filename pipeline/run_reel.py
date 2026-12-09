@@ -613,6 +613,70 @@ def fact_problems(result) -> str:
     return "; ".join(str(i.get("problem", i)) if isinstance(i, dict) else str(i) for i in issues)[:400]
 
 
+def fact_feedback(result: dict, script: dict, facts: List[dict]) -> List[dict]:
+    """Keep each blocker attached to the exact sentence and evidence its scene cited."""
+    issues = ((result or {}).get("fact_check") or {}).get("issues") or []
+    issues = major_fact_problems(issues) or issues
+    scenes = script.get("scenes") or []
+    by_id = {str(f.get("id")): f for f in facts if f.get("id")}
+    feedback = []
+    for issue in issues:
+        if not isinstance(issue, dict):
+            feedback.append({"problem": str(issue)})
+            continue
+        scene_number = issue.get("scene")
+        try:
+            scene_index = int(scene_number) - 1
+        except (TypeError, ValueError):
+            scene_index = -1
+        scene = scenes[scene_index] if 0 <= scene_index < len(scenes) else None
+        if scene is None and issue.get("sentence"):
+            scene = next((s for s in scenes if issue["sentence"] in str(s.get("narration") or "")), None)
+        ids = scene.get("knowledge_ids") or [] if scene else []
+        cited_facts = []
+        for fact_id in ids:
+            fact = by_id.get(str(fact_id))
+            if fact:
+                cited_facts.append({k: fact[k] for k in ("id", "title", "content", "source_url") if fact.get(k)})
+        feedback.append({
+            "scene": scene_number,
+            "sentence": issue.get("sentence"),
+            "problem": issue.get("problem"),
+            "severity": issue.get("severity"),
+            "fix": issue.get("fix"),
+            "fact_id": issue.get("fact_id"),
+            "evidence": issue.get("evidence"),
+            "cited_facts": cited_facts,
+        })
+    return feedback
+
+
+def record_fact_refusal(sf, cid: str, script: dict, quality: dict, plan) -> None:
+    """Replace stale report/script fields with the exact script and evidence that failed this run."""
+    feedback = fact_feedback(quality, script, plan.facts)
+    problem = fact_problems(quality)
+    report = {
+        "run_status": "fact_check_refused",
+        "stage": "pre-render",
+        "script_title": script.get("title"),
+        "fact_check": quality.get("fact_check"),
+        "fact_feedback": feedback,
+        "director": {"score": (quality.get("quality") or {}).get("overall"),
+                     "notes": (quality.get("quality") or {}).get("notes")},
+        "rewrite_attempts": FACT_TRIES,
+        "qa_issues": [f"fact check refused before render: {problem}"],
+    }
+    sf.reel_update(
+        cid,
+        Name=str(script.get("title") or cid)[:80],
+        Topic__c=str(script.get("title") or "")[:255],
+        Hook__c=str(((script.get("scenes") or [{}])[0]).get("narration") or "")[:250],
+        Script_JSON__c=json.dumps(script, ensure_ascii=False)[:131000],
+        Render_Report__c=json.dumps(report, ensure_ascii=False)[:131000],
+        QA_Issues__c=report["qa_issues"][0][:2000],
+    )
+
+
 def script_gate(sf, cid: str, format_name: str, plan, script: dict, result: dict):
     """Fix a weak script BEFORE rendering instead of rendering a Reel we already know is wrong.
 
@@ -664,11 +728,18 @@ def _revise_once(sf, cid: str, format_name: str, plan, script: dict, result: dic
         return None
     issues = []
     if not facts_ok:
-        issues.append("fact checker flagged: " + fact_problems(result))
+        issues.append({
+            "kind": "fact_check",
+            "instruction": "Review each finding against the exact cited fact and source below. Fix only unsupported wording; "
+                           "preserve a sentence when the cited evidence supports it. If the requested claim is unsupported, "
+                           "replace it with what the evidence does support.",
+            "findings": fact_feedback(result, script, plan.facts),
+        })
     if score is not None and score < SCRIPT_BAR:
         issues.append(f"director score {score}/10 is below {SCRIPT_BAR}: " + "; ".join(map(str, (result.get("quality") or {}).get("notes") or []))[:400])
-    log("script gate (before render): " + " | ".join(issues)[:300])
-    facts = [{k: f.get(k) for k in ("id", "anime", "title", "content", "characters", "spoiler_level")} for f in plan.facts]
+    log("script gate (before render): " + json.dumps(issues, ensure_ascii=False)[:300])
+    facts = [{k: f.get(k) for k in ("id", "anime", "title", "content", "source_url", "characters", "spoiler_level")}
+             for f in plan.facts]
     try:
         revised = sf.apex_post("insta/studio/revise", {"content_id": cid, "format": format_name, "anime": plan.anime,
                                                        "facts": facts, "script": script, "issues": issues})
@@ -684,7 +755,7 @@ def _revise_once(sf, cid: str, format_name: str, plan, script: dict, result: dic
     if check_script(candidate, {f["id"] for f in plan.facts}):
         return None
     new_score = (revised.get("quality") or {}).get("overall")
-    new_facts_ok = (revised.get("fact_check") or {}).get("pass", True)
+    new_facts_ok = facts_pass(revised)
     try:
         new_score = float(new_score) if new_score is not None else None
     except (TypeError, ValueError):
@@ -1297,6 +1368,10 @@ def generate(args, sf) -> int:
         # Outside the try above on purpose: this must not fall through to another writer and render anyway.
         # Failing here costs a minute and the slot is rescued at once on another topic; rendering it costs 15 and ends
         # in the same refusal, because a flagged Reel is never posted.
+        try:
+            record_fact_refusal(sf, cid, script, quality, plan)
+        except Exception as exc:
+            log(f"warning: could not persist current fact-check report ({type(exc).__name__}: {exc})")
         raise FactCheckRefused("the fact checker still flags this script after "
                                f"{FACT_TRIES} rewrites, so it was not rendered: {fact_problems(quality)}")
     if script is None:

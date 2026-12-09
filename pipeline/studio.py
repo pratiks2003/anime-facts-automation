@@ -99,7 +99,8 @@ def agent_script(sf, content_id: str, format_name: str, anime: str, facts: List[
         "content_id": content_id, "format": format_name, "guide": FORMAT_GUIDE[format_name], "anime": anime,
         "context": context, "topic": topic, "lessons": lessons or [], "angle": angle,
         "length_seconds": length_seconds, "style": style or {}, "brief": brief,
-        "facts": [{k: f.get(k) for k in ("id", "anime", "title", "content", "characters", "spoiler_level")} for f in facts],
+        "facts": [{k: f.get(k) for k in ("id", "anime", "title", "content", "source_url", "characters", "spoiler_level")}
+                  for f in facts],
     }
     result = sf.apex_post("insta/studio/script", payload)
     if not result or "script" not in result:

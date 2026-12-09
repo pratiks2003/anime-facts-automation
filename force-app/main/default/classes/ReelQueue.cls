@@ -131,7 +131,14 @@ public with sharing class ReelQueue {
 
     /** The ten-minute loop (ReelQueueRelease). Each step is independent: one failing never stops the others. */
     public static void heartbeat(Datetime now) {
-        String step = 'expire';
+        String step = 'beat';
+        try {  // only this field: a whole-record save could undo a switch the owner flipped a moment ago
+            InstaAgent_Settings__c s = InstaAgent_Settings__c.getOrgDefaults();
+            if (s != null && s.Id != null) update new InstaAgent_Settings__c(Id = s.Id, Bank_Heartbeat_At__c = now);
+        } catch (Exception e) {
+            heartbeatError(step, e);
+        }
+        step = 'expire';
         try {
             expire(now);
         } catch (Exception e) {
@@ -165,6 +172,7 @@ public with sharing class ReelQueue {
      * bank the slot simply waits - it is still unserved on the next run - until LATE_HOURS have passed.
      */
     public static Anime_Content__c serveSlots(Datetime now) {
+        if (!postingOn()) return null;  // the owner stopped every platform on the HQ page: keep the bank, post nothing
         List<ReelSlotPlanner.Slot> due = ReelSlotPlanner.reelSlotsBetween(now.addHours(-LATE_HOURS), now, InstaAgentConfig.get());
         if (due.isEmpty()) {
             return null;
@@ -199,6 +207,12 @@ public with sharing class ReelQueue {
             return pick;
         }
         return null;
+    }
+
+    /** False when the owner switched off posting on every platform (HQ page). */
+    public static Boolean postingOn() {
+        InstaAgent_Settings__c s = InstaAgentConfig.get();
+        return s.Post_Instagram__c != false || s.Post_YouTube__c != false || s.Post_Facebook__c != false;
     }
 
     /** Any ready Reel will do (owner); one about to expire goes first, otherwise the best. */

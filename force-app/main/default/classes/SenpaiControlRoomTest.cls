@@ -1,0 +1,180 @@
+@IsTest
+private class SenpaiControlRoomTest {
+    static String loggedIn() {
+        InstaAgentTestUtil.settings(true, true);
+        SenpaiControlRoom.setPassword('admin');
+        return (String) SenpaiControlRoom.login('admin', 'admin').get('token');
+    }
+
+    @IsTest
+    static void theRightPasswordGivesASession() {
+        String token = loggedIn();
+        Assert.isTrue(SenpaiControlRoom.isAdmin(token));
+        Assert.isTrue((Boolean) SenpaiControlRoom.state(token).get('admin'));
+        Assert.isFalse((Boolean) SenpaiControlRoom.state(null).get('admin'));
+        String stored = JSON.serialize(InstaAgent_Settings__c.getOrgDefaults());
+        Assert.isFalse(stored.contains('"admin"'), 'the password is never stored in clear');
+    }
+
+    @IsTest
+    static void aWrongPasswordIsRefusedAndCounted() {
+        loggedIn();
+        try {
+            SenpaiControlRoom.login('admin', 'nope');
+            Assert.fail('should refuse');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(e.getMessage().contains('Wrong'), e.getMessage());
+        }
+        Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'HQ login failed']);
+    }
+
+    @IsTest
+    static void tooManyWrongTriesLockTheDoor() {
+        loggedIn();
+        for (Integer i = 0; i < SenpaiControlRoom.MAX_FAILS; i++) {
+            ShowrunnerSupport.log('Owner', 'HQ login failed', null, 'x', false, 'warning');
+        }
+        try {
+            SenpaiControlRoom.login('admin', 'admin');
+            Assert.fail('should lock');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(e.getMessage().contains('Too many'), e.getMessage());
+        }
+    }
+
+    @IsTest
+    static void forgedOrExpiredTokensCannotChangeAnything() {
+        loggedIn();
+        Assert.isFalse(SenpaiControlRoom.isAdmin('123.abc'));
+        Assert.isFalse(SenpaiControlRoom.isAdmin('garbage'));
+        String key = InstaAgent_Settings__c.getOrgDefaults().Admin_Session_Key__c;
+        Assert.isFalse(SenpaiControlRoom.isAdmin(SenpaiControlRoom.sign(key, Datetime.now().addMinutes(-1).getTime())));
+        try {
+            SenpaiControlRoom.setSwitch('123.abc', 'instagram', false);
+            Assert.fail('should refuse');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(e.getMessage().contains('log in'), e.getMessage());
+        }
+        Assert.isTrue(InstaAgent_Settings__c.getOrgDefaults().Post_Instagram__c);
+    }
+
+    @IsTest
+    static void switchesTurnPlatformsOffAndOn() {
+        String token = loggedIn();
+        Map<String, Object> s = SenpaiControlRoom.setSwitch(token, 'instagram', false);
+        Assert.isFalse((Boolean) ((Map<String, Object>) s.get('switches')).get('instagram'));
+        Assert.isFalse(InstaAgent_Settings__c.getOrgDefaults().Post_Instagram__c);
+        Assert.isTrue(String.valueOf(((Map<String, Object>) s.get('verdict')).get('text')).contains('Not posting to Instagram'));
+        SenpaiControlRoom.setAllPosting(token, false);
+        InstaAgentConfig.cached = null;
+        Assert.isFalse(ReelQueue.postingOn());
+        Assert.isNull(ReelQueue.serveSlots(Datetime.now()));
+        SenpaiControlRoom.setAllPosting(token, true);
+        InstaAgentConfig.cached = null;
+        Assert.isTrue(ReelQueue.postingOn());
+        Map<String, Object> policy = InstaAgentConfig.postingPolicy();
+        Assert.isTrue((Boolean) policy.get('instagram') && (Boolean) policy.get('youtube') && (Boolean) policy.get('facebook'));
+        try {
+            SenpaiControlRoom.setSwitch(token, 'nuke', false);
+            Assert.fail('unknown switch');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(e.getMessage().contains('Unknown'));
+        }
+        Assert.areEqual(3, [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Owner switch']);
+    }
+
+    @IsTest
+    static void stoppingEverythingSaysSo() {
+        String token = loggedIn();
+        Map<String, Object> s = SenpaiControlRoom.setSwitch(token, 'automation', false);
+        Assert.areEqual('stopped', ((Map<String, Object>) s.get('verdict')).get('level'));
+    }
+
+    @IsTest
+    static void changingThePasswordSignsOldSessionsOut() {
+        String token = loggedIn();
+        String fresh = (String) SenpaiControlRoom.changePassword(token, 'senpai-2026').get('token');
+        Assert.isFalse(SenpaiControlRoom.isAdmin(token));
+        Assert.isTrue(SenpaiControlRoom.isAdmin(fresh));
+        try {
+            SenpaiControlRoom.changePassword(fresh, 'abc');
+            Assert.fail('too short');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(e.getMessage().contains('5 to 100'));
+        }
+    }
+
+    @IsTest
+    static void stateShowsTheBankSlotsAndPosts() {
+        InstaAgentTestUtil.settings(true, true);
+        Datetime now = Datetime.now();
+        Anime_Content__c ready = ReelQueue.newReel(now, InstaAgentConfig.get());
+        ready.Status__c = 'Rendered';
+        ready.Topic__c = 'Itachi and the crows';
+        ready.Edit_Score__c = 8.5;
+        ready.Video_URL__c = 'https://example.com/v.mp4';
+        Anime_Content__c building = ReelQueue.newReel(now.addSeconds(5), InstaAgentConfig.get());
+        building.Status__c = 'Generating';
+        Anime_Content__c posted = new Anime_Content__c(Name = 'P', External_Id__c = 'R-P', Format__c = 'Fact', Status__c = 'Published',
+            Approval_Status__c = 'Approved', Slot__c = 'Evening', Scheduled_For__c = now.addHours(-2), YouTube_Video_Id__c = 'yt', YouTube_Views__c = 50);
+        insert new List<Anime_Content__c>{ ready, building, posted };
+        insert new Social_Post__c(Content__c = posted.Id, Status__c = 'Published', Permalink__c = 'https://instagram.com/p/x', Views__c = 300,
+            Published_At__c = now.addHours(-2));
+        insert new Video_Job__c(Content__c = building.Id, Job_Type__c = 'Generate', Status__c = 'Running', Stage__c = 'Drawing pictures');
+        ShowrunnerSupport.log('Ops', 'Bank error', null, 'fill: boom', false, 'warning');
+
+        Map<String, Object> s = SenpaiControlRoom.state(null);
+        Map<String, Object> bank = (Map<String, Object>) s.get('bank');
+        Assert.areEqual(2, ((List<Object>) bank.get('items')).size(), JSON.serialize(bank));
+        Assert.areEqual(1, bank.get('ready'));
+        Assert.areEqual(1, bank.get('building'));
+        String text = JSON.serialize(s);
+        Assert.isTrue(text.contains('Drawing pictures') && text.contains('Itachi and the crows'), text);
+        Assert.isTrue(text.contains('https://instagram.com/p/x'), 'posted Reel with its link');
+        Assert.isTrue(text.contains('fill: boom'), 'problems listed');
+        Assert.isFalse(text.contains('Admin_Session_Key') || text.contains('Admin_Password_Hash'));
+        Assert.isNotNull(s.get('verdict'));
+        Assert.isNotNull(s.get('slots'));
+        Assert.areEqual(1, ((List<Object>) s.get('making')).size());
+        Assert.areEqual(1, ((Map<String, Object>) s.get('limit')).get('posts_last_24h'));
+    }
+
+    @IsTest
+    static void theHeartbeatStampsItsTime() {
+        InstaAgentTestUtil.settings(true, true);
+        Map<String, Object> before = (Map<String, Object>) SenpaiControlRoom.state(null).get('heartbeat');
+        Assert.areEqual(false, before.get('known'));
+        ReelQueue.heartbeat(Datetime.now());
+        Map<String, Object> after = (Map<String, Object>) SenpaiControlRoom.state(null).get('heartbeat');
+        Assert.areEqual(1, after.get('jobs'));
+        Assert.isNotNull(SenpaiControlRoom.schedule());
+    }
+
+    @IsTest
+    static void verdictFlagsALateSlotAndAMissingHeartbeat() {
+        Map<String, Object> v = SenpaiControlRoom.verdict(new Map<String, Object>{
+            'switches' => new Map<String, Object>{ 'automation' => true, 'instagram' => true, 'youtube' => true, 'facebook' => true },
+            'heartbeat' => new Map<String, Object>{ 'jobs' => 0 },
+            'bank' => new Map<String, Object>{ 'ready' => 0, 'building' => 2 },
+            'slots' => new List<Object>{ new Map<String, Object>{ 'state' => 'waiting', 'lateMin' => 40L, 'name' => 'Night', 'time' => '22:30' } }
+        });
+        Assert.areEqual('bad', v.get('level'));
+        Assert.isTrue(String.valueOf(v.get('text')).contains('40 min late'));
+    }
+
+    /** The real site guest (the person on the HQ page before and after logging in) can log in and flip a switch. */
+    @IsTest
+    static void theSiteGuestCanLogInAndFlipASwitch() {
+        List<User> guests = [SELECT Id FROM User WHERE UserType = 'Guest' AND IsActive = true
+                             AND Id IN (SELECT AssigneeId FROM PermissionSetAssignment WHERE PermissionSet.Name = 'InstaAgent_Public') LIMIT 1];
+        if (guests.isEmpty()) return;  // an org without the public site
+        InstaAgentTestUtil.settings(true, true);
+        SenpaiControlRoom.setPassword('admin');
+        System.runAs(guests[0]) {
+            String token = (String) SenpaiControlRoom.login('admin', 'admin').get('token');
+            Map<String, Object> s = SenpaiControlRoom.setSwitch(token, 'youtube', false);
+            Assert.isTrue((Boolean) s.get('admin'));
+        }
+        Assert.isFalse(InstaAgent_Settings__c.getOrgDefaults().Post_YouTube__c);
+    }
+}

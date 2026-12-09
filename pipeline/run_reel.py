@@ -194,6 +194,24 @@ def posting_policy(sf) -> dict:
     return policy
 
 
+def platforms_on(policy: dict) -> dict:
+    """The owner's posting switches on the HQ page (missing = on)."""
+    return {p: policy.get(p) is not False for p in ("instagram", "youtube", "facebook")}
+
+
+def back_to_bank(sf, cid: str, job: str, slot: Optional[str]) -> int:
+    """Posting was switched off after this Reel was given its slot: nothing is posted. A bank Reel goes back in the bank."""
+    if slot == "Carousel":
+        sf.reel_update(cid, Status__c="Rendered", Approval_Status__c="Pending",
+                       Hold_Reason__c="Not posted: Instagram posting is off (owner's switch on the HQ page).")
+    else:
+        sf.reel_update(cid, Status__c="Rendered", Approval_Status__c="Pending", Slot__c=QUEUE_SLOT,
+                       Scheduled_For__c=None, Hold_Reason__c=None)
+    sf.job_update(job, Status__c="Succeeded", Stage__c="Not posted: posting is off", Completed_At__c=now_iso())
+    log("posting is off (owner's switch on the HQ page): nothing posted")
+    return 0
+
+
 def wait_for_posting_window(sf, sleep=time.sleep, policy: Optional[dict] = None) -> None:
     """Enforce post spacing (from Social_Post__c). Waits briefly if needed, else raises SpacingHold."""
     if isinstance(sf, NullSalesforce):
@@ -1492,6 +1510,10 @@ def publish(args, sf) -> int:
         f"WHERE External_Id__c = {soql_str(cid)} LIMIT 1")
     if not rows:
         raise RuntimeError(f"Reel {cid} not found in Salesforce")
+    policy = posting_policy(sf)
+    on = platforms_on(policy)
+    if not any(on.values()) or (rows[0].get("Slot__c") == "Carousel" and not on["instagram"]):
+        return back_to_bank(sf, cid, job, rows[0].get("Slot__c"))
     if rows[0].get("Slot__c") == "Carousel":
         from pipeline.carousel import publish as publish_carousel
 
@@ -1505,43 +1527,54 @@ def publish(args, sf) -> int:
         sf.job_update(job, Status__c="Succeeded", Stage__c="Dry run complete", Completed_At__c=now_iso())
         return 0
     try:  # owner-approved posts still respect the posting limit - held (not failed) when over it
-        wait_for_posting_window(sf)
+        wait_for_posting_window(sf, policy=policy)
     except SpacingHold as exc:
         reason = f"Posting limit: {exc}. Posts automatically when the window opens."
         sf.reel_update(cid, Status__c="Rendered", Approval_Status__c="Pending", Hold_Reason__c=reason)
         sf.job_update(job, Status__c="Succeeded", Stage__c="Held: posting limit", Completed_At__c=now_iso())
         log(reason)
         return 0
-    sf.job_update(job, Stage__c="Publishing to Instagram")
-    try:
-        trending = (json.loads(rows[0].get("Render_Report__c") or "{}") or {}).get("trending_audio")
-    except ValueError:
-        trending = None
-    media_id, permalink, audio_used = publish_to_instagram(
-        video, rows[0]["Caption__c"] or "", 900, rows[0].get("Video_URL__c"), cover_url=rows[0].get("Cover_URL__c"),
-        audio=trending, audio_video_url=(trending or {}).get("video_url"))
-    sf.record_post(cid, media_id, permalink)
-    sf.reel_update(cid, Status__c="Published", Error_Message__c=None,
-                   **({"Music_Choice__c": f"Instagram trending audio: {trending.get('title')} - {trending.get('artist')} "
-                                          f"[{trending['audio_id']}]"[:255]} if audio_used else {}))
-    try:
-        from pipeline.growth import first_comment
-
-        post_first_comment(media_id, first_comment(json.loads(rows[0].get("Script_JSON__c") or "{}"), rows[0].get("Format__c") or ""))
-    except ValueError:
-        pass
-    from pipeline.growth import post_story_teaser
-
     main_url = rows[0].get("Video_URL__c") or ""
-    post_story_teaser(main_url.replace(f"{cid}.mp4", f"{cid}-story.mp4") if main_url.endswith(f"{cid}.mp4") else None)
-    from integrations.facebook import cross_post_reel
+    if on["instagram"]:
+        sf.job_update(job, Stage__c="Publishing to Instagram")
+        try:
+            trending = (json.loads(rows[0].get("Render_Report__c") or "{}") or {}).get("trending_audio")
+        except ValueError:
+            trending = None
+        media_id, permalink, audio_used = publish_to_instagram(
+            video, rows[0]["Caption__c"] or "", 900, rows[0].get("Video_URL__c"), cover_url=rows[0].get("Cover_URL__c"),
+            audio=trending, audio_video_url=(trending or {}).get("video_url"))
+        sf.record_post(cid, media_id, permalink)
+        sf.reel_update(cid, Status__c="Published", Error_Message__c=None,
+                       **({"Music_Choice__c": f"Instagram trending audio: {trending.get('title')} - {trending.get('artist')} "
+                                              f"[{trending['audio_id']}]"[:255]} if audio_used else {}))
+        try:
+            from pipeline.growth import first_comment
 
-    cross_post_reel(main_url, rows[0]["Caption__c"] or "")  # off unless FB_PAGE_ID is configured
-    from integrations.youtube import upload_short
+            post_first_comment(media_id, first_comment(json.loads(rows[0].get("Script_JSON__c") or "{}"), rows[0].get("Format__c") or ""))
+        except ValueError:
+            pass
+        from pipeline.growth import post_story_teaser
 
-    video_id = upload_short(video, rows[0]["Caption__c"] or "",
-                            youtube=showrunner_directive(sf, cid).get("youtube"))  # off unless YT_REFRESH_TOKEN is configured
-    sf.record_youtube(cid, video_id)
+        post_story_teaser(main_url.replace(f"{cid}.mp4", f"{cid}-story.mp4") if main_url.endswith(f"{cid}.mp4") else None)
+    else:
+        log("Instagram posting is off (owner's switch on the HQ page): skipped")
+        sf.reel_update(cid, Status__c="Published", Error_Message__c="Not posted to Instagram: the owner's switch was off.")
+    if on["facebook"]:
+        from integrations.facebook import cross_post_reel
+
+        cross_post_reel(main_url, rows[0]["Caption__c"] or "")  # off unless FB_PAGE_ID is configured
+    else:
+        log("Facebook posting is off (owner's switch on the HQ page): skipped")
+    video_id = None
+    if on["youtube"]:
+        from integrations.youtube import upload_short
+
+        video_id = upload_short(video, rows[0]["Caption__c"] or "",
+                                youtube=showrunner_directive(sf, cid).get("youtube"))  # off unless YT_REFRESH_TOKEN is configured
+        sf.record_youtube(cid, video_id)
+    else:
+        log("YouTube posting is off (owner's switch on the HQ page): skipped")
     cover = rows[0].get("Cover_URL__c")
     if video_id and cover:
         from integrations.youtube import set_thumbnail_from_url

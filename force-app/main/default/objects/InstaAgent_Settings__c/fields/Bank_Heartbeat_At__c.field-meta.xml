@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bank_Heartbeat_At__c</fullName>
+    <label>Bank Heartbeat At</label>
+    <description>When the ten-minute bank heartbeat (ReelQueue.heartbeat) last ran. Shown on the HQ page.</description>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

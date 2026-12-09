@@ -94,7 +94,11 @@ public with sharing class InstaAgentConfig {
             'enabled' => s.Post_Limit_Enabled__c != false,
             'max_per_day' => s.Daily_Post_Limit__c == null ? 6 : s.Daily_Post_Limit__c.intValue(),
             'min_gap_minutes' => s.Min_Post_Gap_Minutes__c == null ? 90 : s.Min_Post_Gap_Minutes__c.intValue(),
-            'posts_last_24h' => recent
+            'posts_last_24h' => recent,
+            // the owner's switches on the HQ page (off = the publish step skips that platform)
+            'instagram' => s.Post_Instagram__c != false,
+            'youtube' => s.Post_YouTube__c != false,
+            'facebook' => s.Post_Facebook__c != false
         };
     }
 

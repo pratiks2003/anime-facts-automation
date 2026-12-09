@@ -47,12 +47,19 @@ Older v1 architecture notes: `docs/ARCHITECTURE.md` (partly outdated - slots, wr
 
 - **Org:** Developer Edition, My Domain `orgfarm-ddb627c69d-dev-ed.develop.my.salesforce.com` (CLI alias `InstaAgent`).
 - **Admin website (LWR, login):** `https://orgfarm-ddb627c69d-dev-ed.develop.my.site.com/admin/` → `adminShell`.
-- **Owner HQ (public, no login, read-only, since 8 Dec):** `https://orgfarm-ddb627c69d-dev-ed.develop.my.site.com/senpai/` → `senpaiHq`
-  (`HqController.dashboard` every 60 s + `PublicAdminMirrorController.reelStory` every 15 s for the Reel being made, both guest-safe).
-  Since 8 Dec PM: app-style tabs Live (Needs you + PRs, Making now stepper + last steps, next slot, last 24 h) / Reels
-  (history with filters; tap = one Reel's flow: 7-step stepper, why/prediction/hold/error, numbers, links, full timeline
-  from Live_Log + agent activity) / Agents (review, check-ins, journal, activity, all collapsed) / Growth. URL hash
-  (`#reels`, `#reel=R-…`) so the iPhone back button and shared links work.
+- **Senpai HQ (public, rebuilt 10 Dec):** `https://orgfarm-ddb627c69d-dev-ed.develop.my.site.com/senpai/` → `senpaiHq` LWC
+  → `SenpaiControlRoom.state` every 20 s (guest-safe, without sharing; it queries the bank itself because ReelQueue is
+  with sharing and the guest would see nothing). Tabs: Now (verdict line, numbers, controls, how it works, schedule,
+  being made, problems 24 h) / Bank (7 tiles: ready / being made / with the Editor / empty) / Posts (IG + YT numbers) /
+  Agents (activity, journal). Hash URLs `#bank`, `#posts`, `#agents`.
+  **Admin login on the page** (owner, 10 Dec: username `admin`; not Salesforce): `SenpaiControlRoom.login` checks
+  SHA-256(key:password) in `Admin_Password_Hash__c`, returns an HMAC-signed 30-day token (`Admin_Session_Key__c`);
+  8 wrong tries in 15 min lock it; "Change password" on the page rotates the key (signs everyone out).
+  Switches: `Automation_Enabled__c` (everything), `Post_Instagram__c`, `Post_YouTube__c`, `Post_Facebook__c`,
+  `Auto_Reply_Comments__c`. Platform switches reach `run_reel.publish` via `InstaAgentConfig.postingPolicy()`; each
+  platform that is off is skipped. All three off = `ReelQueue.serveSlots` posts nothing (bank keeps filling) and a Reel
+  already handed a slot goes back in the bank (`back_to_bank`). The heartbeat stamps `Bank_Heartbeat_At__c` every run
+  (the guest cannot see CronTrigger). Every switch change is logged as Owner / "Owner switch".
   The old fan page (`instaPublicSite`) is no longer on the site. Privacy / terms for Google + Meta live on GitHub Pages.
 - **Salesforce mobile:** "Mission Control" tab (FlexiPage `Mission_Control`, hosts `adminShell`).
 - **Users:**

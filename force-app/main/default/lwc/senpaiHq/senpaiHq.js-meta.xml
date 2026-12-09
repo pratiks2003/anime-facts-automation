@@ -3,7 +3,7 @@
     <apiVersion>64.0</apiVersion>
     <isExposed>true</isExposed>
     <masterLabel>Senpai HQ</masterLabel>
-    <description>The owner's read-only HQ: what the agents are doing, how the channel is growing, what works.</description>
+    <description>Senpai HQ: live view of the bank system (bank, schedule, posts, agents) and the owner's posting switches behind a login.</description>
     <targets>
         <target>lightningCommunity__Page</target>
         <target>lightningCommunity__Default</target>

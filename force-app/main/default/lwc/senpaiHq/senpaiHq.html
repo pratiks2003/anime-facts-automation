@@ -1,349 +1,338 @@
 <template>
-    <div class="hq">
-        <div class="glow g1"></div><div class="glow g2"></div>
-
+    <div class="app">
+        <!-- header -->
         <header class="top">
             <div class="brand">
-                <div class="logo">先</div>
+                <span class="logo">先</span>
                 <div>
-                    <div class="title">Senpai <span class="grad">HQ</span></div>
-                    <div class="sub">{updated}<template lwc:if={stale}> · <span class="warn-text">offline?</span></template></div>
+                    <div class="name">Senpai HQ</div>
+                    <div class="sub"><span class="live"></span>{updated}</div>
                 </div>
             </div>
-            <span class={statusCls}><span class="pulse"></span>{statusText}</span>
+            <template lwc:if={isAdmin}>
+                <button class="ghost" onclick={logout}>Log out</button>
+            </template>
+            <template lwc:else>
+                <button class="ghost" onclick={openLogin}>Admin</button>
+            </template>
         </header>
 
-        <nav class="tabbar">
+        <nav class="tabs">
             <template for:each={tabs} for:item="t">
-                <button key={t.id} class={t.cls} data-id={t.id} onclick={pickTab}>
-                    {t.label}<template lwc:if={t.badge}><span class="badge-n">{t.badge}</span></template>
-                </button>
+                <button key={t.id} class={t.cls} data-id={t.id} onclick={pickTab}>{t.label}</button>
             </template>
         </nav>
 
-        <template lwc:if={error}><div class="alert hot"><b>Could not load</b><span>{error}</span></div></template>
-        <template lwc:if={loading}><div class="loading"><span></span><span></span><span></span></div></template>
+        <template lwc:if={loading}>
+            <div class="empty-state">Loading…</div>
+        </template>
+        <template lwc:elseif={error}>
+            <div class="card bad-card">Could not load: {error}</div>
+        </template>
+        <template lwc:else>
 
-        <template lwc:if={ready}>
+            <!-- ============================================================ NOW -->
+            <template lwc:if={onNow}>
+                <section class={verdict.cls}>
+                    <div class="v-icon">{verdict.icon}</div>
+                    <div>
+                        <div class="v-title">{verdict.title}</div>
+                        <div class="v-text">{verdict.text}</div>
+                    </div>
+                </section>
 
-            <!-- ============================================================ LIVE -->
-            <template lwc:if={isLive}>
-                <template lwc:if={hasNeeds}>
-                    <div class="card needs">
-                        <div class="eyebrow">Needs you</div>
-                        <template for:each={alerts} for:item="a">
-                            <div key={a.key} class={a.level} data-id={a.id} onclick={openFlow}><b>{a.title}</b><span class="clamp">{a.text}</span></div>
+                <template lwc:if={dryRun}>
+                    <div class="card warn-card">Dry run is ON: Reels are made but never posted.</div>
+                </template>
+
+                <!-- quick numbers -->
+                <section class="stats">
+                    <div class="stat" data-id="bank" onclick={pickTab}>
+                        <div class="stat-n">{bankSummary}</div>
+                        <div class="stat-l">in the bank</div>
+                        <div class="bar"><span style={bankFill}></span></div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-n green">{readyCount}</div>
+                        <div class="stat-l">ready to post</div>
+                    </div>
+                    <div class="stat">
+                        <template lwc:if={nextSlot}>
+                            <div class="stat-n">{nextSlot.time}</div>
+                            <div class="stat-l">{nextSlot.name} · {nextSlot.inText}</div>
                         </template>
-                        <template for:each={prs} for:item="p">
-                            <div key={p.key} class="pr">
-                                <div class="pr-text"><b>#{p.number} {p.title}</b>
-                                    <span><span class={p.stateCls}>{p.state}</span> {p.meta}</span></div>
-                                <a class="pr-btn" href={p.url} target="_blank" rel="noopener noreferrer">{p.action}</a>
+                        <template lwc:else>
+                            <div class="stat-n">–</div>
+                            <div class="stat-l">no slot soon</div>
+                        </template>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-n">{limit.used}/{limit.max}</div>
+                        <div class="stat-l">posts in 24 h</div>
+                    </div>
+                </section>
+
+                <!-- controls -->
+                <section class="card">
+                    <div class="card-h">
+                        <h2>Controls</h2>
+                        <template lwc:if={isAdmin}>
+                            <button class="link" onclick={openPassword}>Change password</button>
+                        </template>
+                    </div>
+                    <template for:each={switches} for:item="w">
+                        <div key={w.key} class={w.cls} data-key={w.key} onclick={flip}>
+                            <div class="sw-text">
+                                <div class="sw-label">{w.label}</div>
+                                <div class="sw-hint">{w.hint}</div>
                             </div>
-                        </template>
-                        <template lwc:if={hasPrs}><div class="hint">Opens GitHub. Pull requests {prsChecked}.</div></template>
-                    </div>
-                </template>
-
-                <template lwc:if={hasActive}>
-                    <div class="card hero tap" onclick={openLive}>
-                        <div class="row"><span class="eyebrow live-dot"><i></i>Making now</span><span class="link">Open flow ›</span></div>
-                        <div class="big sm">{liveTitle}</div>
-                        <div class="muted clamp2">{liveTopic}</div>
-                        <div class="steps">
-                            <template for:each={liveSteps} for:item="s"><div key={s.key} class={s.cls}><i></i><span>{s.label}</span></div></template>
+                            <template lwc:if={isAdmin}>
+                                <div class="toggle"><span class="knob"></span></div>
+                            </template>
+                            <template lwc:else>
+                                <span class={w.pill}>{w.state}</span>
+                            </template>
                         </div>
-                        <div class="stage">{liveStage}</div>
-                        <template for:each={liveEvents} for:item="e">
-                            <div key={e.key} class="ev mini-ev"><i style={e.dot}></i><em>{e.time}</em><span>{e.title}</span></div>
-                        </template>
-                    </div>
-                </template>
+                    </template>
+                    <template lwc:if={isAdmin}>
+                        <div class="big-actions">
+                            <template lwc:if={allPostingOff}>
+                                <button class="btn go" onclick={resumeAll} disabled={busy}>▶ Resume all posting</button>
+                            </template>
+                            <template lwc:else>
+                                <button class="btn stop" onclick={stopAll} disabled={busy}>■ Stop all posting</button>
+                            </template>
+                        </div>
+                        <p class="fine">Stopping posting keeps the bank filling, so it restarts with Reels ready. Changes apply from the next post.</p>
+                    </template>
+                    <template lwc:else>
+                        <button class="btn" onclick={openLogin}>Log in to change</button>
+                    </template>
+                </section>
 
-                <div class="card">
-                    <div class="eyebrow">Next post</div>
-                    <div class="row"><div class="big sm">{nextLine}</div><span class="muted">{nextIn}</span></div>
-                    <div class="slots">
+                <!-- how it works -->
+                <section class="card">
+                    <h2>How it works</h2>
+                    <div class="flow">
+                        <div class="step"><b>1 · Plan</b><span>Planner agent picks an anime not already in the bank</span></div>
+                        <div class="arrow">↓</div>
+                        <div class="step"><b>2 · Script + checks</b><span>Writer, director, fact check. Every line knows its picture before rendering</span></div>
+                        <div class="arrow">↓</div>
+                        <div class="step"><b>3 · Render + quality gate</b><span>Cinematic edit, visual QA, score must reach the bar</span></div>
+                        <div class="arrow">↓</div>
+                        <div class="step hi"><b>4 · Bank ({bankSummary})</b><span>Keeps {bank.target} Reels, one per anime, 2 built at a time, dropped after {bank.ttlHours} h</span></div>
+                        <div class="arrow">↓</div>
+                        <div class="step"><b>5 · Slot time</b><span>Any ready Reel posts. Empty bank = posts late, never skipped</span></div>
+                        <div class="arrow">↓</div>
+                        <div class="step"><b>6 · Instagram · YouTube · Facebook</b><span>Max {limit.max} per 24 h, {limit.gap} min apart</span></div>
+                    </div>
+                    <div class={heartbeatCls}>
+                        <p class="fine">{heartbeat.text}</p>
+                    </div>
+                </section>
+
+                <!-- schedule -->
+                <section class="card">
+                    <h2>Schedule</h2>
+                    <template lwc:if={hasSlots}>
                         <template for:each={slots} for:item="s">
-                            <div key={s.key} class={s.cls}><i></i><b>{s.time}</b><span>{s.name}</span></div>
-                        </template>
-                    </div>
-                </div>
-
-                <div class="grid4">
-                    <template for:each={nowStats} for:item="k">
-                        <div key={k.key} class="stat card"><div class="num">{k.value}</div><div class="lbl">{k.label}</div></div>
-                    </template>
-                </div>
-
-                <h2>Posted in the last 24 h</h2>
-                <template lwc:if={hasPostedToday}>
-                    <div class="card list">
-                        <template for:each={postedToday} for:item="p">
-                            <div key={p.key} class="rrow tap" data-id={p.id} onclick={openFlow}>
-                                <img class="thumb" src={p.cover} alt="" loading="lazy"/>
-                                <div class="rmain"><div class="show">{p.show}</div><div class="rtopic">{p.topic}</div></div>
-                                <div class="rside"><b>{p.views}</b><span class="muted">{p.when}</span></div>
-                            </div>
-                        </template>
-                    </div>
-                </template>
-                <template lwc:else><div class="card empty">Nothing posted in the last 24 hours.</div></template>
-            </template>
-
-            <!-- ============================================================ REELS (history) -->
-            <template lwc:if={isReels}>
-                <div class="tabs">
-                    <template for:each={reelFilters} for:item="f"><button key={f.id} class={f.cls} data-id={f.id} onclick={pickReelFilter}>{f.text}</button></template>
-                </div>
-                <div class="hint note">{reelFilterNote}</div>
-                <template lwc:if={hasReelList}>
-                    <div class="card list">
-                        <template for:each={reelList} for:item="r">
-                            <div key={r.key} class="rrow tap" data-id={r.id} onclick={openFlow}>
-                                <img class="thumb" src={r.cover} alt="" loading="lazy"/>
-                                <div class="rmain">
-                                    <div class="show">{r.show}<em> · {r.slot}</em></div>
-                                    <div class="rtopic">{r.topic}</div>
-                                    <div class="hint">{r.when}<template lwc:if={r.nums}> · {r.nums}</template><template lwc:if={r.remade}> · <span class="warn-text">{r.remade}</span></template></div>
+                            <div key={s.key} class={s.cls}>
+                                <div class="slot-icon">{s.look.icon}</div>
+                                <div class="slot-body">
+                                    <div class="slot-top"><b>{s.name}</b><span>{s.when}</span></div>
+                                    <div class="slot-state">{s.look.label}</div>
+                                    <div class="slot-detail">{s.detail}</div>
+                                    <template lwc:if={s.hasLink}>
+                                        <a href={s.link} target="_blank" rel="noopener">Open on Instagram ↗</a>
+                                    </template>
                                 </div>
-                                <div class="rside r"><span class={r.sCls}>{r.status}</span><span class="chev">›</span></div>
                             </div>
                         </template>
-                    </div>
-                </template>
-                <template lwc:else><div class="card empty">No Reels here.</div></template>
+                    </template>
+                    <template lwc:else>
+                        <p class="fine">No Reel slots in the next 24 h. The Strategist agent sets the times.</p>
+                    </template>
+                </section>
+
+                <!-- making now -->
+                <section class="card">
+                    <h2>Being made right now</h2>
+                    <template lwc:if={hasMaking}>
+                        <template for:each={making} for:item="m">
+                            <div key={m.key} class="job">
+                                <div class="spinner"></div>
+                                <div class="job-body">
+                                    <div class="job-top"><b>{m.reel}</b><span>{m.since}</span></div>
+                                    <div class="job-stage">{m.stageText}</div>
+                                    <div class="slot-detail">{m.topic}</div>
+                                    <template lwc:if={m.run}>
+                                        <a href={m.run} target="_blank" rel="noopener">GitHub run ↗</a>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <p class="fine">Nothing running. The heartbeat starts a new Reel whenever the bank is below {bank.target}.</p>
+                    </template>
+                </section>
+
+                <!-- problems -->
+                <section class="card">
+                    <h2>Problems in the last 24 h <template lwc:if={hasProblems}><span class="count">{problemCount}</span></template></h2>
+                    <template lwc:if={hasProblems}>
+                        <template for:each={problems} for:item="p">
+                            <div key={p.key} class="problem">
+                                <div class="problem-top"><b>{p.what}</b><span>{p.when}</span></div>
+                                <div class="slot-detail">{p.reel} {p.text}</div>
+                            </div>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <p class="fine ok-text">None. ✓</p>
+                    </template>
+                </section>
             </template>
 
-            <!-- ============================================================ ONE REEL'S FLOW -->
-            <template lwc:if={isFlow}>
-                <button class="back" onclick={closeFlow}>‹ All Reels</button>
-                <template lwc:if={storyLoading}><div class="loading"><span></span><span></span><span></span></div></template>
-                <template lwc:if={flowMissing}><div class="card empty">This Reel could not be found.</div></template>
-                <template lwc:if={flowFound}>
-                    <div class="card hero">
-                        <div class="row"><span class="eyebrow">{flowReel.id}</span><span class={flowStatusCls}>{flowStatus}</span></div>
-                        <div class="big sm">{flowTitle}</div>
-                        <div class="muted">{flowReel.topic}</div>
-                        <div class="hint">{flowWhen}</div>
-                        <div class="steps">
-                            <template for:each={flowSteps} for:item="s"><div key={s.key} class={s.cls}><i></i><span>{s.label}</span></div></template>
-                        </div>
-                        <template lwc:if={flowLive}><div class="stage"><span class="live-dot"><i></i></span>{story.stage}</div></template>
-                        <template lwc:if={hasFlowLinks}>
-                            <div class="links">
-                                <template for:each={flowLinks} for:item="l">
-                                    <a key={l.key} class="chip" href={l.url} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>
+            <!-- ============================================================ BANK -->
+            <template lwc:if={onBank}>
+                <section class="card">
+                    <div class="card-h">
+                        <h2>The bank · {bankSummary}</h2>
+                    </div>
+                    <div class="legend">
+                        <span class="dot d-ready"></span>{readyCount} ready
+                        <span class="dot d-making"></span>{buildingCount} being made
+                        <span class="dot d-held"></span>{heldCount} with the Editor
+                    </div>
+                    <div class="bar big"><span style={bankFill}></span></div>
+                    <p class="fine">One Reel per anime. The heartbeat (every 10 min) builds up to {bank.maxBuilding} at a time until there are {bank.target}. A Reel older than {bank.ttlHours} h is dropped and replaced. Tap a Reel for details.</p>
+                </section>
+                <div class="grid">
+                    <template for:each={bankTiles} for:item="b">
+                        <div key={b.key} class={b.cls} data-id={b.id} onclick={toggleTile}>
+                            <template lwc:if={b.empty}>
+                                <div class="empty-slot">＋<span>Empty spot</span></div>
+                            </template>
+                            <template lwc:else>
+                                <template lwc:if={b.hasCover}>
+                                    <img class="cover" src={b.cover} alt="" loading="lazy"/>
                                 </template>
-                            </div>
-                        </template>
-                    </div>
-
-                    <template lwc:if={hasFlowNums}>
-                        <div class="grid4">
-                            <template for:each={flowNums} for:item="n">
-                                <div key={n.key} class="stat card"><div class="num sm">{n.value}</div><div class="lbl">{n.label}</div></div>
+                                <template lwc:else>
+                                    <div class="cover placeholder">{b.look.icon}</div>
+                                </template>
+                                <div class="tile-body">
+                                    <div class="tile-state">{b.look.icon} {b.look.label}</div>
+                                    <div class="tile-show">{b.title}</div>
+                                    <div class="tile-topic">{b.topicText}</div>
+                                    <template lwc:if={b.stageText}>
+                                        <div class="tile-stage">{b.stageText}</div>
+                                    </template>
+                                    <template lwc:if={b.scoreText}>
+                                        <div class="tile-score">{b.scoreText}</div>
+                                    </template>
+                                    <template lwc:if={b.open}>
+                                        <div class="tile-more">
+                                            <div>{b.id} · {b.format}</div>
+                                            <div>{b.age} · {b.expires}</div>
+                                            <template lwc:if={b.hold}><div class="hold">{b.hold}</div></template>
+                                            <template lwc:if={b.video}><a href={b.video} target="_blank" rel="noopener">▶ Watch it</a></template>
+                                            <template lwc:if={b.run}><a href={b.run} target="_blank" rel="noopener">GitHub run ↗</a></template>
+                                        </div>
+                                    </template>
+                                </div>
                             </template>
                         </div>
                     </template>
+                </div>
+            </template>
 
-                    <template lwc:if={hasFlowWhy}>
-                        <div class="card">
-                            <template for:each={flowWhy} for:item="w">
-                                <div key={w.key} class={w.cls}><span class="eyebrow">{w.label}</span><div>{w.text}</div></div>
+            <!-- ============================================================ POSTS -->
+            <template lwc:if={onPosts}>
+                <section class="card">
+                    <h2>Last posts</h2>
+                    <p class="fine">{limit.used} of {limit.max} posts used in the last 24 h · minimum {limit.gap} min apart.</p>
+                </section>
+                <template lwc:if={hasPosts}>
+                    <template for:each={posts} for:item="p">
+                        <div key={p.key} class="post">
+                            <template lwc:if={p.cover}>
+                                <img class="thumb" src={p.cover} alt="" loading="lazy"/>
                             </template>
-                        </div>
-                    </template>
-
-                    <h2>Timeline <small>newest first · tap a step for details</small></h2>
-                    <div class="card timeline">
-                        <template for:each={flowEvents} for:item="e">
-                            <div key={e.key} class={e.rowCls} data-key={e.key} onclick={toggleEvent}>
-                                <i style={e.dot}></i>
-                                <div class="evbody">
-                                    <div class="row"><b>{e.title}</b><em>{e.time}</em></div>
-                                    <template lwc:if={e.detail}><div class={e.cls}>{e.detail}</div></template>
+                            <div class="post-body">
+                                <div class="post-top"><b>{p.title}</b><span>{p.when}</span></div>
+                                <div class="slot-detail">{p.topic}</div>
+                                <div class="nums">
+                                    <span class="n ig">IG {p.ig}</span>
+                                    <span class="n yt">YT {p.yt}</span>
+                                    <template lwc:if={p.editText}><span class="n">Edit {p.editText}</span></template>
+                                </div>
+                                <div class="links">
+                                    <template lwc:if={p.igLink}><a href={p.igLink} target="_blank" rel="noopener">Instagram ↗</a></template>
+                                    <template lwc:if={p.ytLink}><a href={p.ytLink} target="_blank" rel="noopener">YouTube ↗</a></template>
                                 </div>
                             </div>
-                        </template>
-                        <template lwc:if={moreEvents}><button class="link more" onclick={showAll}>Show all {flowEventCount} steps</button></template>
-                    </div>
+                        </div>
+                    </template>
+                </template>
+                <template lwc:else>
+                    <div class="empty-state">No posts yet.</div>
                 </template>
             </template>
 
             <!-- ============================================================ AGENTS -->
-            <template lwc:if={isAgents}>
-                <template lwc:if={review}>
-                    <div class="card strat">
-                        <div class="row"><span class="who"><i style="background:#a78bfa"></i>Strategist · daily review</span><span class="muted">{reviewWhen}</span></div>
-                        <div class={reviewCls}>{review.text}</div>
-                        <button class="link" onclick={toggleReview}>{reviewLabel}</button>
-                    </div>
-                </template>
-
-                <template lwc:if={hasCheckins}>
-                    <h2>Coming up <small>check-ins they booked</small></h2>
-                    <div class="card">
-                        <template for:each={checkins} for:item="c">
-                            <div key={c.key} class="jrow">
-                                <div class="row"><span class="who"><i style={c.dot}></i>{c.agent}</span><span class="muted">in {c.inText}</span></div>
-                                <div class="jtext clamp">{c.reason}</div>
-                            </div>
-                        </template>
-                    </div>
-                </template>
-
-                <h2>Journal <small>tap to read</small></h2>
-                <div class="card">
-                    <template lwc:if={hasJournal}>
-                        <template for:each={journal} for:item="j">
-                            <div key={j.key} class="jrow tap" data-key={j.key} onclick={toggleFeed}>
-                                <div class="row"><span class="who"><i style={j.dot}></i>{j.agent}<em>{j.kind}</em></span><span class="muted">{j.when}</span></div>
-                                <div class={j.cls}><template lwc:if={j.reel}><b class="reel">{j.reel}</b> </template>{j.entry}</div>
-                            </div>
-                        </template>
-                    </template>
-                    <template lwc:else><div class="empty">No entries yet.</div></template>
-                </div>
-
-                <template lwc:if={hasRequests}>
-                    <h2>They asked for</h2>
-                    <div class="card">
-                        <template for:each={requests} for:item="r">
-                            <div key={r.key} class="jrow">
-                                <div class="row"><b class="rtitle">{r.title}</b><span class="muted">{r.when}</span></div>
-                                <div class="hint">{r.type} · {r.agent}</div>
-                            </div>
-                        </template>
-                    </div>
-                </template>
-
-                <h2>Activity <small>tap to expand</small></h2>
-                <div class="card">
-                    <template for:each={feed} for:item="a">
-                        <div key={a.key} class={a.rowCls} data-key={a.key} onclick={toggleFeed}>
-                            <div class="row"><span class="who"><i style={a.dot}></i>{a.agent}<em>{a.action}</em></span><span class="muted">{a.when}</span></div>
-                            <template lwc:if={a.text}><div class={a.cls}>{a.text}</div></template>
+            <template lwc:if={onAgents}>
+                <section class="card">
+                    <h2>What happened lately</h2>
+                    <template for:each={feedShown} for:item="a">
+                        <div key={a.key} class={a.cls}>
+                            <div class="feed-top"><b>{a.agent} · {a.action}</b><span>{a.when}</span></div>
+                            <template lwc:if={a.reel}><div class="tag">{a.reel}</div></template>
+                            <div class="feed-text">{a.short}</div>
                         </div>
                     </template>
-                    <template lwc:if={moreFeed}><button class="link more" onclick={showFeed}>Show more</button></template>
-                </div>
+                    <button class="link" onclick={toggleFeed}>{feedMore}</button>
+                </section>
+                <section class="card">
+                    <h2>Agents' journal</h2>
+                    <template for:each={journalShown} for:item="j">
+                        <div key={j.key} class="feed-item">
+                            <div class="feed-top"><b>{j.agent} · {j.kind}</b><span>{j.when}</span></div>
+                            <div class="feed-text">{j.entry}</div>
+                        </div>
+                    </template>
+                    <button class="link" onclick={toggleJournal}>{journalMore}</button>
+                </section>
             </template>
+        </template>
 
-            <!-- ============================================================ GROWTH -->
-            <template lwc:if={isGrowth}>
-                <h2>Mission <small>a channel people love</small></h2>
-                <div class="card">
-                    <template lwc:if={hasMission}>
-                        <template for:each={milestones} for:item="m">
-                            <div key={m.key} class="mile">
-                                <div class="row"><span>{m.label}</span><b>{m.pct}%</b></div>
-                                <div class="track"><span style={m.style}></span></div>
-                                <div class="hint">{m.text}</div>
-                            </div>
-                        </template>
-                        <div class="grid4 inner">
-                            <template for:each={audience} for:item="a">
-                                <div key={a.key} class="mini"><div class="num sm">{a.value}</div><div class="lbl">{a.label}</div></div>
-                            </template>
-                        </div>
-                    </template>
-                    <template lwc:else><div class="empty">Waiting for the first YouTube + Instagram read.</div></template>
-                </div>
-                <template lwc:if={hasWeek}>
-                    <div class="card">
-                        <div class="eyebrow">Instagram · this week vs last</div>
-                        <template for:each={week} for:item="w">
-                            <div key={w.key} class="row line"><span class="cap">{w.label}</span><span class="muted">{w.text}</span><b class={w.cls}>{w.change}</b></div>
-                        </template>
-                    </div>
-                </template>
+        <!-- login -->
+        <template lwc:if={showLogin}>
+            <div class="modal" onclick={closeLogin}>
+                <form class="sheet" onclick={stop} onsubmit={submitLogin}>
+                    <h2>Admin login</h2>
+                    <input data-id="user" aria-label="Username" type="text" placeholder="Username" autocomplete="username" autocapitalize="none"/>
+                    <input data-id="pass" aria-label="Password" type="password" placeholder="Password" autocomplete="current-password"/>
+                    <template lwc:if={loginError}><div class="err">{loginError}</div></template>
+                    <button class="btn go" type="submit" disabled={busy}>Log in</button>
+                    <button class="link" type="button" onclick={closeLogin}>Cancel</button>
+                </form>
+            </div>
+        </template>
+        <template lwc:if={showPassword}>
+            <div class="modal" onclick={closeLogin}>
+                <form class="sheet" onclick={stop} onsubmit={submitPassword}>
+                    <h2>New password</h2>
+                    <input data-id="newpass" aria-label="New password" type="password" placeholder="At least 5 characters" autocomplete="new-password"/>
+                    <template lwc:if={loginError}><div class="err">{loginError}</div></template>
+                    <button class="btn go" type="submit" disabled={busy}>Save</button>
+                    <button class="link" type="button" onclick={closeLogin}>Cancel</button>
+                </form>
+            </div>
+        </template>
 
-                <h2>When fans watch <small>IST</small></h2>
-                <div class="tabs">
-                    <template for:each={hoursTabs} for:item="t"><button key={t.id} class={t.cls} data-id={t.id} onclick={pickHours}>{t.label}</button></template>
-                </div>
-                <div class="card">
-                    <template lwc:if={hasHours}>
-                        <div class="row"><span class="eyebrow">Peak</span><b class="grad">{hoursPeaks}</b></div>
-                        <div class="hours">
-                            <template for:each={hoursBars} for:item="b">
-                                <div key={b.key} class="hcol" title={b.value}>
-                                    <div class={b.cls}><span style={b.style}></span></div>
-                                    <template lwc:if={b.post}><i class="pdot"></i></template>
-                                    <template lwc:else><i class="pdot off"></i></template>
-                                    <em>{b.label}</em>
-                                </div>
-                            </template>
-                        </div>
-                        <div class="hint">Dots = our posting times.</div>
-                    </template>
-                    <template lwc:else><div class="empty">Measuring (about a day).</div></template>
-                </div>
-
-                <h2>What works <small>1.0 = our normal</small></h2>
-                <div class="tabs">
-                    <template for:each={worksTabs} for:item="t"><button key={t.id} class={t.cls} data-id={t.id} onclick={pickWorks}>{t.label}</button></template>
-                </div>
-                <div class="card">
-                    <template lwc:if={hasWorks}>
-                        <div class="legend"><span><i class="ig"></i>Instagram</span><span><i class="yt"></i>YouTube</span></div>
-                        <template for:each={worksRows} for:item="w">
-                            <div key={w.key} class="wrow">
-                                <div class="row"><span class="name"><span class="cap">{w.name}</span> <em>n={w.n}</em>
-                                    <template lwc:if={w.status}><span class="tag">{w.status}</span></template></span>
-                                    <span><b>{w.ig}</b><template lwc:if={w.yt}> · <b class="ytc">{w.yt}</b></template></span></div>
-                                <div class="track thin"><span class="ig" style={w.igStyle}></span></div>
-                                <template lwc:if={w.yt}><div class="track thin"><span class="yt" style={w.ytStyle}></span></div></template>
-                            </div>
-                        </template>
-                    </template>
-                    <template lwc:else><div class="empty">Not enough scored posts yet.</div></template>
-                </div>
-
-                <template lwc:if={hasTrends}>
-                    <h2>Trending <small>{trendsWhen}</small></h2>
-                    <div class="card">
-                        <template for:each={trends} for:item="t">
-                            <div key={t.key} class="trow">
-                                <div class="row"><span class="ttopic">{t.topic}</span><b class="heat">{t.heat}</b></div>
-                                <div class="track thin"><span class="hot" style={t.style}></span></div>
-                                <div class="hint cap">{t.anime} · {t.kind}<template lwc:if={t.link}> · <a class="link" href={t.link} target="_blank" rel="noopener noreferrer">source</a></template></div>
-                            </div>
-                        </template>
-                    </div>
-                </template>
-
-                <h2>Strategy <small>set by the agents</small></h2>
-                <template lwc:if={hasChanges}>
-                    <div class="card">
-                        <template for:each={changes} for:item="c">
-                            <div key={c.key} class="jrow">
-                                <div class="row"><b class="cap">{c.setting}</b><span class={c.sCls}>{c.status}</span></div>
-                                <div class="hint">{c.from} → {c.to} · {c.when} <template lwc:if={c.result}>· index {c.result}</template></div>
-                                <div class="jtext clamp">{c.why}</div>
-                            </div>
-                        </template>
-                    </div>
-                </template>
-                <div class="card">
-                    <button class="link" onclick={togglePlaybook}>{playbookLabel}</button>
-                    <template lwc:if={showPlaybook}>
-                        <template for:each={playbook} for:item="p">
-                            <div key={p.key} class="pb"><span class="cap">{p.label}</span><b>{p.value}</b></div>
-                        </template>
-                    </template>
-                </div>
-
-                <h2>Health</h2>
-                <div class="grid4">
-                    <template for:each={healthTiles} for:item="t">
-                        <div key={t.key} class={t.cls}><div class="num sm">{t.value}</div><div class="lbl">{t.label}</div></div>
-                    </template>
-                </div>
-            </template>
-
-            <footer>Read-only · live every 15 s · @senpai.secrets.official</footer>
+        <template lwc:if={toast}>
+            <div class="toast">{toast}</div>
         </template>
     </div>
 </template>

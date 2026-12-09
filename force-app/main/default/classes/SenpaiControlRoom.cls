@@ -1,0 +1,413 @@
+/**
+ * The owner's HQ (public site /senpai/): what the bank system is doing right now, and the owner's switches.
+ *
+ * Owner, 9 Dec 2026: "a site which depicts the new system, so I can check what is going on just by opening it, and an
+ * admin panel where I can stop the posting on Instagram / YouTube. Login admin / admin, not my Salesforce login."
+ *
+ * Security contract (the site guest calls this class):
+ *  - state() is read-only and leaves out credentials, tokens, emails and user ids (free text goes through
+ *    PublicAdminMirrorController.scrub);
+ *  - the only writes are the owner's switches and password, and only with a valid session token. A token is
+ *    "<expiry ms>.<HMAC-SHA256 of the expiry with Admin_Session_Key__c>": nothing is stored, a password change
+ *    rotates the key and signs every old session out;
+ *  - the password is kept as SHA-256(key + ':' + password), never in clear; after MAX_FAILS wrong tries in 15 minutes
+ *    logins are refused for the rest of that window;
+ *  - no callouts, no jobs, no agent calls.
+ * Runs without sharing because the guest has no record access.
+ */
+public without sharing class SenpaiControlRoom {
+    public static final String USERNAME = 'admin';
+    public static final Integer SESSION_DAYS = 30;
+    public static final Integer MAX_FAILS = 8;
+    static final String FAILED = 'HQ login failed';
+
+    /** Switch name -> settings field. */
+    public static final Map<String, String> SWITCHES = new Map<String, String>{
+        'automation' => 'Automation_Enabled__c',
+        'instagram' => 'Post_Instagram__c',
+        'youtube' => 'Post_YouTube__c',
+        'facebook' => 'Post_Facebook__c',
+        'comments' => 'Auto_Reply_Comments__c'
+    };
+
+    // ------------------------------------------------------------------------------------------------ admin
+
+    @AuraEnabled
+    public static Map<String, Object> login(String username, String password) {
+        Datetime since = Datetime.now().addMinutes(-15);
+        Integer fails = [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = :FAILED AND CreatedDate >= :since];
+        if (fails >= MAX_FAILS) {
+            throw error('Too many wrong tries. Wait 15 minutes.');
+        }
+        InstaAgent_Settings__c s = settings();
+        if (String.isBlank(s.Admin_Session_Key__c) || String.isBlank(s.Admin_Password_Hash__c)) {
+            throw error('Login is not set up yet.');
+        }
+        if (username == null || username.trim().toLowerCase() != USERNAME || hash(s.Admin_Session_Key__c, password) != s.Admin_Password_Hash__c) {
+            note(FAILED, 'Wrong username or password on the HQ page.', 'warning');
+            throw error('Wrong username or password.');
+        }
+        Long expiry = Datetime.now().addDays(SESSION_DAYS).getTime();
+        return new Map<String, Object>{ 'token' => sign(s.Admin_Session_Key__c, expiry), 'expires' => expiry };
+    }
+
+    /** Turn one switch on or off. Returns the new state of the page. */
+    @AuraEnabled
+    public static Map<String, Object> setSwitch(String token, String name, Boolean value) {
+        requireAdmin(token);
+        String field = SWITCHES.get(name);
+        if (field == null || value == null) {
+            throw error('Unknown switch.');
+        }
+        InstaAgent_Settings__c s = settings();
+        s.put(field, value);
+        upsert s;
+        note('Owner switch', label(name) + (value ? ' turned ON' : ' turned OFF') + ' by the owner on the HQ page.', 'info');
+        return state(token);
+    }
+
+    /** One tap: every platform off (the bank keeps filling), or every platform back on. */
+    @AuraEnabled
+    public static Map<String, Object> setAllPosting(String token, Boolean value) {
+        requireAdmin(token);
+        if (value == null) {
+            throw error('Missing value.');
+        }
+        InstaAgent_Settings__c s = settings();
+        s.Post_Instagram__c = value;
+        s.Post_YouTube__c = value;
+        s.Post_Facebook__c = value;
+        upsert s;
+        note('Owner switch', (value ? 'All posting resumed' : 'All posting stopped') + ' by the owner on the HQ page.', 'info');
+        return state(token);
+    }
+
+    @AuraEnabled
+    public static Map<String, Object> changePassword(String token, String newPassword) {
+        requireAdmin(token);
+        if (String.isBlank(newPassword) || newPassword.length() < 5 || newPassword.length() > 100) {
+            throw error('Use 5 to 100 characters.');
+        }
+        setPassword(newPassword);  // new key: every other session is signed out
+        note('Owner switch', 'HQ password changed.', 'info');
+        return login(USERNAME, newPassword);
+    }
+
+    /** Sets the password and a fresh signing key (also used once from anonymous Apex to set admin / admin). */
+    public static void setPassword(String password) {
+        InstaAgent_Settings__c s = settings();
+        s.Admin_Session_Key__c = EncodingUtil.convertToHex(Crypto.generateAesKey(256));
+        s.Admin_Password_Hash__c = hash(s.Admin_Session_Key__c, password);
+        upsert s;
+    }
+
+    @TestVisible
+    static String hash(String key, String password) {
+        return EncodingUtil.convertToHex(Crypto.generateDigest('SHA-256', Blob.valueOf(key + ':' + (password == null ? '' : password))));
+    }
+
+    @TestVisible
+    static String sign(String key, Long expiry) {
+        Blob mac = Crypto.generateMac('hmacSHA256', Blob.valueOf(String.valueOf(expiry)), Blob.valueOf(key));
+        return expiry + '.' + EncodingUtil.convertToHex(mac);
+    }
+
+    @TestVisible
+    static Boolean isAdmin(String token) {
+        if (String.isBlank(token) || !token.contains('.')) return false;
+        InstaAgent_Settings__c s = settings();
+        if (String.isBlank(s.Admin_Session_Key__c)) return false;
+        Long expiry;
+        try {
+            expiry = Long.valueOf(token.substringBefore('.'));
+        } catch (Exception e) {
+            return false;
+        }
+        return expiry > Datetime.now().getTime() && sign(s.Admin_Session_Key__c, expiry) == token;
+    }
+
+    static void requireAdmin(String token) {
+        if (!isAdmin(token)) {
+            throw error('Please log in again.');
+        }
+    }
+
+    static InstaAgent_Settings__c settings() {
+        InstaAgent_Settings__c s = InstaAgent_Settings__c.getOrgDefaults();
+        if (s == null || s.Id == null) {
+            s = InstaAgentConfig.get();
+        }
+        return s;
+    }
+
+    static String label(String name) {
+        return new Map<String, String>{ 'automation' => 'Making and posting (everything)', 'instagram' => 'Instagram posting',
+            'youtube' => 'YouTube posting', 'facebook' => 'Facebook posting', 'comments' => 'Comment replies' }.get(name);
+    }
+
+    static void note(String action, String text, String severity) {
+        try {
+            ShowrunnerSupport.log('Owner', action, null, text, false, severity);
+        } catch (Exception e) {
+            System.debug(LoggingLevel.WARN, 'HQ note not saved: ' + e.getMessage());
+        }
+    }
+
+    static AuraHandledException error(String message) {
+        AuraHandledException e = new AuraHandledException(message);
+        e.setMessage(message);
+        return e;
+    }
+
+    // ------------------------------------------------------------------------------------------------ state
+
+    /** Everything the page shows, in one call. `token` only decides whether the switches can be changed. */
+    @AuraEnabled
+    public static Map<String, Object> state(String token) {
+        Datetime now = Datetime.now();
+        Map<String, Object> out = new Map<String, Object>{ 'now' => now, 'admin' => isAdmin(token) };
+        try { out.put('switches', switches()); } catch (Exception e) { out.put('switches', new Map<String, Object>()); }
+        try { out.put('bank', bank(now)); } catch (Exception e) { out.put('bank', new Map<String, Object>{ 'error' => e.getMessage() }); }
+        try { out.put('slots', slots(now)); } catch (Exception e) { out.put('slots', new List<Object>()); }
+        try { out.put('making', making()); } catch (Exception e) { out.put('making', new List<Object>()); }
+        try { out.put('posts', posts()); } catch (Exception e) { out.put('posts', new List<Object>()); }
+        try { out.put('limit', limits(now)); } catch (Exception e) { out.put('limit', new Map<String, Object>()); }
+        try { out.put('heartbeat', heartbeat()); } catch (Exception e) { out.put('heartbeat', new Map<String, Object>()); }
+        try { out.put('problems', problems(now)); } catch (Exception e) { out.put('problems', new List<Object>()); }
+        try { out.put('feed', feed()); } catch (Exception e) { out.put('feed', new List<Object>()); }
+        try { out.put('journal', HqController.journal()); } catch (Exception e) { out.put('journal', new List<Object>()); }
+        out.put('verdict', verdict(out));
+        return out;
+    }
+
+    static Map<String, Object> switches() {
+        InstaAgent_Settings__c s = settings();
+        return new Map<String, Object>{
+            'automation' => s.Automation_Enabled__c == true,
+            'instagram' => s.Post_Instagram__c != false,
+            'youtube' => s.Post_YouTube__c != false,
+            'facebook' => s.Post_Facebook__c != false,
+            'comments' => s.Auto_Reply_Comments__c != false,
+            'dryRun' => s.Dry_Run__c == true
+        };
+    }
+
+    static String clean(Object value, Integer max) {
+        return value == null ? null : PublicAdminMirrorController.scrub(String.valueOf(value), max);
+    }
+
+    /** The bank: every alive Reel with what it is about, where it is, and how good our checks think it is. */
+    static Map<String, Object> bank(Datetime now) {
+        List<Anime_Content__c> pool = [SELECT Id, External_Id__c, Name, Topic__c, Format__c, Status__c, Approval_Status__c,
+                                              Hold_Reason__c, Edit_Score__c, Quality_Score__c, CreatedDate, Showrunner_Directive__c,
+                                              Anime__r.Name, Cover_URL__c, Video_URL__c
+                                       FROM Anime_Content__c
+                                       WHERE Slot__c = :ReelQueue.SLOT AND Approval_Status__c = 'Pending' AND Status__c != 'Failed'
+                                       AND CreatedDate >= :now.addHours(-ReelQueue.TTL_HOURS)
+                                       ORDER BY CreatedDate DESC LIMIT 50];
+        Map<Id, Video_Job__c> jobs = new Map<Id, Video_Job__c>();
+        for (Video_Job__c j : [SELECT Content__c, Stage__c, Status__c, Started_At__c, Run_URL__c FROM Video_Job__c
+                               WHERE Content__c IN :pool ORDER BY CreatedDate ASC]) {
+            jobs.put(j.Content__c, j);  // the latest job wins
+        }
+        List<Map<String, Object>> items = new List<Map<String, Object>>();
+        Integer readyCount = 0, building = 0, held = 0;
+        for (Anime_Content__c c : pool) {
+            String st = ReelQueue.stateOf(c);
+            if (st == 'ready') readyCount++;
+            else if (st == 'being made') building++;
+            else if (st == 'held for the Editor') held++;
+            Video_Job__c j = jobs.get(c.Id);
+            Long ageMin = (now.getTime() - c.CreatedDate.getTime()) / 60000;
+            items.add(new Map<String, Object>{
+                'id' => c.External_Id__c, 'show' => clean(ReelQueue.showOf(c), 80), 'topic' => clean(c.Topic__c, 200),
+                'format' => c.Format__c, 'state' => st, 'status' => c.Status__c,
+                'stage' => j == null ? null : clean(j.Stage__c, 120), 'jobStatus' => j == null ? null : j.Status__c,
+                'run' => j == null ? null : j.Run_URL__c,
+                'hold' => clean(c.Hold_Reason__c, 300), 'edit' => c.Edit_Score__c, 'quality' => c.Quality_Score__c,
+                'ageMin' => ageMin, 'expiresInMin' => ReelQueue.TTL_HOURS * 60 - ageMin,
+                'cover' => c.Cover_URL__c, 'video' => st == 'ready' ? c.Video_URL__c : null
+            });
+        }
+        return new Map<String, Object>{ 'items' => items, 'target' => ReelQueue.TARGET, 'ready' => readyCount,
+            'building' => building, 'held' => held, 'maxBuilding' => ReelQueue.MAX_BUILDING, 'ttlHours' => ReelQueue.TTL_HOURS,
+            'lateHours' => ReelQueue.LATE_HOURS };
+    }
+
+    /** Slots from 12 h ago (late ones still post) to 24 h ahead, and what each one got. */
+    static List<Map<String, Object>> slots(Datetime now) {
+        List<ReelSlotPlanner.Slot> due = ReelSlotPlanner.reelSlotsBetween(now.addHours(-ReelQueue.LATE_HOURS), now.addHours(24), InstaAgentConfig.get());
+        List<Datetime> times = new List<Datetime>();
+        for (ReelSlotPlanner.Slot s : due) times.add(s.scheduledFor);
+        Map<String, Anime_Content__c> got = new Map<String, Anime_Content__c>();
+        for (Anime_Content__c c : [SELECT Id, External_Id__c, Slot__c, Scheduled_For__c, Status__c, Approval_Status__c, Hold_Reason__c, Topic__c, Anime__r.Name
+                                   FROM Anime_Content__c WHERE Scheduled_For__c IN :times AND Approval_Status__c != 'Rejected' AND Status__c != 'Failed']) {
+            got.put(c.Slot__c + '@' + c.Scheduled_For__c.getTime(), c);
+        }
+        Map<Id, String> links = new Map<Id, String>();
+        for (Social_Post__c p : [SELECT Content__c, Permalink__c FROM Social_Post__c WHERE Content__c IN :got.values() AND Permalink__c != null]) {
+            links.put(p.Content__c, p.Permalink__c);
+        }
+        List<Map<String, Object>> out = new List<Map<String, Object>>();
+        for (ReelSlotPlanner.Slot s : due) {
+            Anime_Content__c c = got.get(s.name + '@' + s.scheduledFor.getTime());
+            String st;
+            if (c == null) st = s.scheduledFor > now ? 'upcoming' : 'waiting';
+            else if (c.Status__c == 'Published') st = 'posted';
+            else if (c.Hold_Reason__c != null && c.Hold_Reason__c.startsWith('Posting limit')) st = 'spacing';
+            else st = 'posting';
+            out.add(new Map<String, Object>{ 'name' => s.name, 'at' => s.scheduledFor,
+                'time' => s.scheduledFor.format('HH:mm', InstaAgentConfig.TIMEZONE_ID), 'day' => s.scheduledFor.format('EEE d MMM', InstaAgentConfig.TIMEZONE_ID),
+                'state' => st, 'lateMin' => st == 'waiting' ? (now.getTime() - s.scheduledFor.getTime()) / 60000 : null,
+                'reel' => c == null ? null : c.External_Id__c, 'topic' => c == null ? null : clean(c.Topic__c, 160),
+                'show' => c == null || c.Anime__r == null ? null : clean(c.Anime__r.Name, 80),
+                'hold' => c == null ? null : clean(c.Hold_Reason__c, 200), 'link' => c == null ? null : links.get(c.Id) });
+        }
+        return out;
+    }
+
+    /** GitHub jobs running now. */
+    static List<Map<String, Object>> making() {
+        List<Map<String, Object>> out = new List<Map<String, Object>>();
+        for (Video_Job__c j : [SELECT Job_Type__c, Stage__c, Status__c, Started_At__c, Dispatched_At__c, Run_URL__c, Content__r.External_Id__c, Content__r.Topic__c
+                               FROM Video_Job__c WHERE Status__c IN ('Dispatched', 'Running') AND CreatedDate = LAST_N_DAYS:1
+                               ORDER BY CreatedDate DESC LIMIT 6]) {
+            out.add(new Map<String, Object>{ 'reel' => j.Content__r == null ? null : j.Content__r.External_Id__c,
+                'topic' => j.Content__r == null ? null : clean(j.Content__r.Topic__c, 160), 'type' => j.Job_Type__c,
+                'stage' => clean(j.Stage__c, 160), 'status' => j.Status__c, 'since' => j.Started_At__c == null ? j.Dispatched_At__c : j.Started_At__c,
+                'run' => j.Run_URL__c });
+        }
+        return out;
+    }
+
+    /** The last posted Reels with their numbers on each platform. */
+    static List<Map<String, Object>> posts() {
+        List<Anime_Content__c> reels = [SELECT Id, External_Id__c, Topic__c, Slot__c, Scheduled_For__c, Cover_URL__c, Edit_Score__c,
+                                               YouTube_Video_Id__c, YouTube_Views__c, Anime__r.Name, LastModifiedDate
+                                        FROM Anime_Content__c WHERE Status__c = 'Published' AND Slot__c != 'Carousel'
+                                        ORDER BY Scheduled_For__c DESC NULLS LAST LIMIT 12];
+        Map<Id, Social_Post__c> ig = new Map<Id, Social_Post__c>();
+        for (Social_Post__c p : [SELECT Content__c, Permalink__c, Views__c, Likes__c, Shares__c, Saves__c, Published_At__c
+                                 FROM Social_Post__c WHERE Content__c IN :reels]) {
+            ig.put(p.Content__c, p);
+        }
+        List<Map<String, Object>> out = new List<Map<String, Object>>();
+        for (Anime_Content__c c : reels) {
+            Social_Post__c p = ig.get(c.Id);
+            out.add(new Map<String, Object>{ 'id' => c.External_Id__c, 'topic' => clean(c.Topic__c, 160),
+                'show' => c.Anime__r == null ? null : clean(c.Anime__r.Name, 80), 'slot' => c.Slot__c,
+                'at' => p != null && p.Published_At__c != null ? p.Published_At__c : c.Scheduled_For__c, 'cover' => c.Cover_URL__c,
+                'edit' => c.Edit_Score__c, 'igLink' => p == null ? null : p.Permalink__c, 'igViews' => p == null ? null : p.Views__c,
+                'igLikes' => p == null ? null : p.Likes__c, 'igShares' => p == null ? null : p.Shares__c,
+                'ytId' => c.YouTube_Video_Id__c, 'ytViews' => c.YouTube_Views__c });
+        }
+        return out;
+    }
+
+    /** The posting ceiling and how much of it the last 24 h used (counted here: InstaAgentConfig is with sharing). */
+    static Map<String, Object> limits(Datetime now) {
+        InstaAgent_Settings__c s = settings();
+        Datetime since = now.addHours(-24);
+        return new Map<String, Object>{
+            'max_per_day' => s.Daily_Post_Limit__c == null ? 6 : s.Daily_Post_Limit__c.intValue(),
+            'min_gap_minutes' => s.Min_Post_Gap_Minutes__c == null ? 90 : s.Min_Post_Gap_Minutes__c.intValue(),
+            'posts_last_24h' => [SELECT COUNT() FROM Social_Post__c WHERE Status__c = 'Published' AND Published_At__c >= :since]
+        };
+    }
+
+    /** Is the ten-minute bank heartbeat alive? It stamps Bank_Heartbeat_At__c on every run. */
+    static Map<String, Object> heartbeat() {
+        Datetime beat = settings().Bank_Heartbeat_At__c;
+        Boolean alive = beat != null && beat > Datetime.now().addMinutes(-25);
+        return new Map<String, Object>{ 'jobs' => alive ? 1 : 0, 'last' => beat, 'next' => beat == null ? null : beat.addMinutes(10),
+            'known' => beat != null };
+    }
+
+    /** Is the ten-minute bank heartbeat still scheduled? (Admin context only: the guest cannot see scheduled jobs.) */
+    @TestVisible
+    static Map<String, Object> schedule() {
+        Datetime last, next;
+        Integer jobs = 0;
+        for (CronTrigger t : [SELECT PreviousFireTime, NextFireTime FROM CronTrigger
+                              WHERE CronJobDetail.Name LIKE 'ReelQueueRelease%' AND State IN ('WAITING', 'ACQUIRED', 'EXECUTING')]) {
+            jobs++;
+            if (t.PreviousFireTime != null && (last == null || t.PreviousFireTime > last)) last = t.PreviousFireTime;
+            if (t.NextFireTime != null && (next == null || t.NextFireTime < next)) next = t.NextFireTime;
+        }
+        return new Map<String, Object>{ 'jobs' => jobs, 'last' => last, 'next' => next };
+    }
+
+    /** Things that went wrong in the last 24 h, newest first. */
+    static List<Map<String, Object>> problems(Datetime now) {
+        List<Map<String, Object>> out = new List<Map<String, Object>>();
+        for (Agent_Activity__c a : [SELECT Agent__c, Action__c, Reel__c, Details__c, CreatedDate FROM Agent_Activity__c
+                                    WHERE (Action__c IN ('Bank error', 'Bank empty') OR Severity__c = 'error')
+                                    AND CreatedDate = LAST_N_DAYS:1 ORDER BY CreatedDate DESC LIMIT 8]) {
+            if (a.CreatedDate < now.addHours(-24)) continue;
+            out.add(new Map<String, Object>{ 'what' => clean(a.Action__c, 80), 'reel' => a.Reel__c, 'when' => a.CreatedDate,
+                'text' => clean(a.Details__c, 300) });
+        }
+        for (Map<String, Object> f : HqController.failures()) {
+            out.add(new Map<String, Object>{ 'what' => 'Job failed: ' + f.get('type'), 'reel' => f.get('reel'), 'when' => f.get('when'),
+                'text' => f.get('error') });
+        }
+        return out;
+    }
+
+    /** What the system and the agents did lately: the bank's own notes first-class. */
+    static List<Map<String, Object>> feed() {
+        List<Map<String, Object>> out = new List<Map<String, Object>>();
+        for (Map<String, Object> a : HqController.activity()) {
+            if (out.size() >= 30) break;
+            out.add(a);
+        }
+        return out;
+    }
+
+    /** One line at the top: is everything fine, and if not, what. */
+    @TestVisible
+    static Map<String, Object> verdict(Map<String, Object> s) {
+        Map<String, Object> sw = (Map<String, Object>) s.get('switches');
+        Map<String, Object> hb = (Map<String, Object>) s.get('heartbeat');
+        Map<String, Object> bank = (Map<String, Object>) s.get('bank');
+        List<String> issues = new List<String>();
+        String level = 'good';
+        if (sw != null && sw.get('automation') == false) {
+            return new Map<String, Object>{ 'level' => 'stopped', 'title' => 'Everything is stopped',
+                'text' => 'No Reels are being made or posted. Turn "Making and posting" back on to restart.' };
+        }
+        if (sw != null && sw.get('instagram') == false && sw.get('youtube') == false && sw.get('facebook') == false) {
+            level = 'paused';
+            issues.add('Posting is stopped on every platform. The bank keeps filling.');
+        } else if (sw != null) {
+            List<String> off = new List<String>();
+            if (sw.get('instagram') == false) off.add('Instagram');
+            if (sw.get('youtube') == false) off.add('YouTube');
+            if (sw.get('facebook') == false) off.add('Facebook');
+            if (!off.isEmpty()) {
+                level = 'paused';
+                issues.add('Not posting to ' + String.join(off, ', ') + ' (your switch).');
+            }
+        }
+        if (hb != null && hb.get('jobs') == 0 && hb.get('known') != false) {
+            level = 'bad';
+            issues.add('The bank heartbeat has not run for over 25 minutes: nothing fills or posts until it does.');
+        }
+        Object slotsObj = s.get('slots');
+        if (slotsObj instanceof List<Object>) {
+            for (Object o : (List<Object>) slotsObj) {
+                Map<String, Object> slot = (Map<String, Object>) o;
+                if (slot.get('state') == 'waiting' && slot.get('lateMin') != null && (Long) slot.get('lateMin') > 15) {
+                    if (level == 'good') level = 'warn';
+                    issues.add(slot.get('name') + ' slot (' + slot.get('time') + ') is ' + slot.get('lateMin') + ' min late, waiting for a ready Reel.');
+                }
+            }
+        }
+        if (bank != null && bank.get('ready') == 0 && level == 'good') {
+            level = 'warn';
+            issues.add('No Reel is ready yet; ' + bank.get('building') + ' being made.');
+        }
+        String title = level == 'good' ? 'All good' : level == 'warn' ? 'Running, one thing to watch' : level == 'paused' ? 'Running, posting partly off' : 'Needs attention';
+        return new Map<String, Object>{ 'level' => level, 'title' => title, 'text' => String.join(issues, ' ') };
+    }
+}

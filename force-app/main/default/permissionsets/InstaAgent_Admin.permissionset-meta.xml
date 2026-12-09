@@ -53,10 +53,6 @@
         <apexClass>ReelTriggerHandler</apexClass>
         <enabled>true</enabled>
     </classAccesses>
-    <customMetadataTypeAccesses>
-        <enabled>true</enabled>
-        <name>Format_Rotation__mdt</name>
-    </customMetadataTypeAccesses>
     <customSettingAccesses>
         <enabled>true</enabled>
         <name>InstaAgent_Settings__c</name>

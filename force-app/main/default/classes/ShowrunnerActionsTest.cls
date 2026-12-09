@@ -66,6 +66,25 @@ private class ShowrunnerActionsTest {
     }
 
     @IsTest
+    static void thePlannerIsHandedItsEvidenceRatherThanHavingToAsk() {
+        // Every one of these was reachable through an action, but asking was optional - so whether a
+        // plan was evidence-led came down to whether the model remembered to call get_scoreboard.
+        insert new Anime_Content__c(Name = 'R8', External_Id__c = 'SR-8', Format__c = 'Fact', Status__c = 'Published',
+            Slot__c = 'Morning', Approval_Status__c = 'Approved', Topic__c = 'Zoro and the Kuina promise');
+        Test.startTest();
+        String ev = ShowrunnerEvents.planningEvidence();
+        Test.stopTest();
+        Assert.isTrue(ev.contains('JUST POSTED'), 'the Planner must be told what not to repeat: ' + ev);
+        Assert.isTrue(ev.contains('Zoro'), ev);
+    }
+
+    @IsTest
+    static void evidenceNeverBlocksAPlan() {
+        // A Planner with no numbers still plans: evidence is a help, not a precondition.
+        Assert.isNotNull(ShowrunnerEvents.planningEvidence());
+    }
+
+    @IsTest
     static void aPlanWithoutAShowIsSentBackRatherThanGuessed() {
         // The invocable marks show required, but the generated action schema carries required: [],
         // so nothing told the model it had to choose. A blank show reached the renderer, which then

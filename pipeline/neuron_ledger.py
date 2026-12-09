@@ -79,8 +79,18 @@ def publish(sf, left: Optional[int]) -> None:
         from pipeline.growth import _put
         from video.imagegen import NEURONS
 
+        from video.neuron_meter import CHAR_RATES
+
+        # The voice is a real trade, not a free extra: Aura is billed per character, so a
+        # 30-second narration (~800 characters) costs more Neurons than every drawn frame of
+        # the same Reel. Kokoro renders it on the runner for nothing. Until 9 Dec none of this
+        # was counted, so the budget shown here was about a third of what we were spending.
+        aura = int(800 / 1000.0 * CHAR_RATES["@cf/deepgram/aura-2-en"])
         _put(sf, "image_budget_today",
              {"utc_day": utc_day(), "neurons_left": left, "free_per_day": FREE_NEURONS_PER_DAY,
-              "portraits_left": {m: left // n for m, n in sorted(NEURONS.items())}})
+              "portraits_left": {m: left // n for m, n in sorted(NEURONS.items())},
+              "aura_voice_costs": aura,
+              "aura_voice_costs_this_many_frames": {m: aura // n for m, n in sorted(NEURONS.items())},
+              "free_voice": "set voice_gender with Kokoro (runs on the runner, 0 Neurons)"})
     except Exception as exc:
         log(f"could not publish the budget ({type(exc).__name__})")

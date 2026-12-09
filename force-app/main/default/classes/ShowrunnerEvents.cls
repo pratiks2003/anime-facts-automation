@@ -41,6 +41,61 @@ public with sharing class ShowrunnerEvents {
         System.enqueueJob(new Plan(contentIds));
     }
 
+    /**
+     * The evidence a Planner needs to choose, handed over with the event instead of waiting to be asked.
+     *
+     * Every one of these was already available through an action (get_scoreboard, get_playbook), but asking
+     * was optional, so whether a plan was evidence-led came down to whether the model remembered. The three
+     * that change the decision are: what is actually winning, what we have just covered (so we do not repeat),
+     * and what the day's Neuron budget can still pay for.
+     */
+    @TestVisible
+    private static String planningEvidence() {
+        List<String> parts = new List<String>();
+        try {
+            Map<String, Object> sb = Scoreboard.insights(Datetime.now(), null);
+            Object shows = sb.get('by_show');
+            if (shows instanceof List<Object>) {
+                List<String> top = new List<String>();
+                for (Object o : (List<Object>) shows) {
+                    Map<String, Object> m = (Map<String, Object>) o;
+                    if (top.size() < 5) {
+                        top.add(String.valueOf(m.get('name')) + ' ' + String.valueOf(m.get('avg_index'))
+                            + ' (' + String.valueOf(m.get('n')) + ' Reels, ' + String.valueOf(m.get('status')) + ')');
+                    }
+                }
+                if (!top.isEmpty()) {
+                    parts.add('OUR RECORD, best first (1.00 = normal for this account): ' + String.join(top, '; ')
+                        + '. This only knows shows we have already posted - get_trends covers the rest, and a show new to us is open to you.');
+                }
+            }
+        } catch (Exception e) {
+            // evidence is a help, never a blocker: a Planner with no numbers still plans
+        }
+        try {
+            List<String> just = new List<String>();
+            for (Anime_Content__c c : [SELECT Anime__r.Name, Topic__c FROM Anime_Content__c
+                                       WHERE Status__c = 'Published' AND Slot__c != null
+                                       ORDER BY CreatedDate DESC LIMIT 4]) {
+                just.add((c.Anime__r == null ? '?' : c.Anime__r.Name) + ' - ' + String.valueOf(c.Topic__c).abbreviate(60));
+            }
+            if (!just.isEmpty()) {
+                parts.add('JUST POSTED (do not repeat these): ' + String.join(just, '; '));
+            }
+        } catch (Exception e) {
+        }
+        try {
+            Object budget = Playbook.getAll().get('image_budget_today');
+            if (budget != null) {
+                parts.add('TODAY\'S IMAGE BUDGET: ' + JSON.serialize(budget).abbreviate(400)
+                    + ' Neurons reset at 00:00 UTC. The Aura voice is billed per character and costs more than a whole '
+                    + 'Reel of drawn frames; Kokoro is free. Spending is yours to allocate.');
+            }
+        } catch (Exception e) {
+        }
+        return parts.isEmpty() ? '' : '\n\n' + String.join(parts, '\n');
+    }
+
     public class Plan implements Queueable, Database.AllowsCallouts {
         private final List<Id> ids;
 
@@ -51,6 +106,7 @@ public with sharing class ShowrunnerEvents {
         public void execute(QueueableContext context) {
             List<Id> fallback = new List<Id>();
             Map<String, String> answers = new Map<String, String>();  // logged after all callouts (no DML before a callout)
+            String evidence = planningEvidence();  // once, before the callouts - not per Reel
             for (Anime_Content__c c : [SELECT Id, External_Id__c, Slot__c, Scheduled_For__c, Format__c FROM Anime_Content__c WHERE Id IN :ids]) {
                 String answer;
                 try {
@@ -60,7 +116,8 @@ public with sharing class ShowrunnerEvents {
                         + ', posting at ' + c.Scheduled_For__c.format('HH:mm', InstaAgentConfig.TIMEZONE_ID)
                         + ' IST. It goes to Instagram, Facebook and YouTube Shorts. Decide what this ' + (what == '' ? 'Reel' : 'carousel')
                         + ' should be for the mission (people who love it, watch it to the end, share it, follow, and come back), '
-                        + 'including its YouTube title and description and your prediction, then submit_plan in this turn.');
+                        + 'including its YouTube title and description and your prediction, then submit_plan in this turn.'
+                        + evidence);
                 } catch (Exception e) {
                     answer = 'Agent unavailable: ' + e.getMessage();
                 }

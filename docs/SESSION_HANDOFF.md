@@ -19,6 +19,52 @@ tool we have. It isn't bad luck or bad prompts.
 | Nebius / GitHub Models / Chutes | Free tiers all removed in 2026. |
 | Gemini image gen / HF Inference | Free tier = "Not available" / "None". Confirmed current. |
 
+## The raphael.app thread — what the owner is trying to build
+This is the live thread. The owner found raphael.app, generated Luffy+Sanji and Luffy+Robin on
+**Seedream 3.5**, and those pictures are visibly better than anything FLUX.1-schnell gives us. The
+goal is to get that quality into the Reels.
+
+**The shape of what he wants built:**
+1. One batch job early in the day draws **every picture for every Reel** up front, instead of drawing
+   inside each render. He's right that this is better regardless of source: it lets the pictures be
+   checked *before* a 15-minute render, a retry costs one image instead of a whole rebuild, and the
+   image source becomes swappable.
+2. Ask for **3-4 variants per shot and keep the best** (raphael's `Output Number` does this natively;
+   the two different Robins he saw were that setting, not the model drifting).
+3. Then render and bank Reels all day on different topics, filling the queue.
+4. "Just use whatever image we are getting from raphael" — don't gate on resolution.
+
+**What we established about the site (all first-hand, from their pages and his own generations):**
+- **13 aspect ratios including 9:16.** My first objection, that it was square-only, was wrong.
+- Free tier: `Resolution` has exactly one option, `0.5K`; `Quality` is greyed out on `Low`.
+  A 9:16 generation comes out **480×864**. Output format WebP or PNG. Output Number 1-4.
+- **No watermark** on the actual downloads, despite their FAQ saying free output carries one.
+  My watermark objection was wrong in practice.
+- No login needed. Their FAQ claims signed-in accounts get models "up to 2K" — **never verified**,
+  and it's the one thing that would lift the resolution. Worth checking.
+- The result toolbar has an `HD` button. It would push 480×864 past any pixel check, but it's
+  interpolation — it would satisfy our check while the art stays soft. Don't use it as a fix.
+
+**What we changed to accept it:** `dc24749`. `full_bleed_ok` used to box anything needing more than
+1.6× enlargement, so 480×864 would have been a postage stamp on a blurred background on every shot.
+The owner looked at the frames on his phone and overruled it — correctly; it's our constant, not a
+law, and a 9:16 picture has nothing cropped away by filling a 9:16 frame. Now any picture already
+cut to the output's shape fills the screen whatever its pixel count.
+
+**What is still blocking, and it isn't technical:**
+- raphael has **no API**, so using it from GitHub Actions means driving their website with Playwright.
+- Their terms §4: free output is *"personal and other non-commercial purposes only"*, and this channel
+  is aiming at monetization. I declined to build the scraper on that, four asks in, and said so as a
+  settled position rather than a new objection. **A paid plan removes it** — their terms say paid
+  subscribers may use output commercially — and then the automation can be built.
+- Offered instead, not yet answered: a **drop folder**. He generates frames by hand on raphael, drops
+  them in, the pipeline uses them for that Reel instead of drawing its own. No automation, no terms
+  problem, and he picks every frame — which may be what he actually wants for the first few Reels.
+
+**If you pick this up:** don't re-argue the aspect ratio or the watermark, both of those objections
+were mine and both were wrong. The resolution question is settled in his favour too, by `dc24749`.
+The only open question is the licence, and it's his to answer, not ours to re-litigate.
+
 ## Shipped tonight (all committed, all green)
 - `ac5c59d` Stop re-downloading already-rejected pictures (`video/reject_list.py` source keys)
 - `f685831` Fact checker: only `major` severity stops a Reel; build cap added

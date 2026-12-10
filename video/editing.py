@@ -57,6 +57,12 @@ COLORS = {"red": (235, 40, 40), "yellow": (255, 214, 0), "white": (255, 255, 255
           "green": (60, 230, 90), "pink": (255, 70, 170), "orange": (255, 140, 0)}
 
 
+def _camera_guide() -> Dict[str, str]:
+    from .camera import CAMERA_GUIDE
+
+    return dict(CAMERA_GUIDE)
+
+
 def manifest() -> Dict[str, Any]:
     """Everything the agents may ask for, with limits. Sent to Salesforce for the Showrunner agents."""
     return {
@@ -67,6 +73,12 @@ def manifest() -> Dict[str, Any]:
         "effects": {k: v["does"] + (f" Params: {', '.join(v['params'])}." if v["params"] else "") for k, v in EFFECTS.items()},
         "effect_colors": sorted(COLORS),
         "style": style_limits(),
+        "camera": _camera_guide(),
+        "transitions": {"cut": "hard cut on the beat", "flash": "a white flash into each shot",
+                        "glitch": "an RGB split and torn slices into each shot",
+                        "whip": "a fast smeared whip-pan into each shot (direction alternates)",
+                        "zoom": "each shot lands out of a fast zoom-blur push",
+                        "mix": "clean cuts inside a scene, a whip-pan at every new scene - pace with structure"},
         "always_on": ["word-by-word captions synced to the voice", "cuts snapped to the music beat",
                       "official clips mixed with stills (clip_ratio)", "every picture checked for wrong show / "
                       "duplicates / text / photos before use", "designed cover picked by the quality checker",
@@ -107,7 +119,7 @@ def normalize_edits(edits: Any, aliases: Any = None) -> Tuple[Dict[str, List[dic
         if number:
             role_key = f"#{int(number.group(1) or number.group(2))}"  # one exact scene (1-based)
         elif role_key == "transition":
-            unsupported.append("'transition' is a style key (style.transition: cut | flash | glitch), not a scene")
+            unsupported.append("'transition' is a style key (style.transition: cut | flash | glitch | whip | zoom | mix), not a scene")
             continue
         elif role_key not in ROLES:
             unsupported.append(f"unknown scene role '{role}' (use {', '.join(ROLES)} or a scene number)")

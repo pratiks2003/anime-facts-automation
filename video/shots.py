@@ -233,7 +233,7 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
                   backup: List[str], extra_records: Optional[List[dict]] = None,
                   last_resort: List[str] = (), inspector=None, clips: Optional[List[str]] = None,
                   banned: Optional[set] = None, clip_scenes: Optional[dict] = None, pool: int = 1,
-                  draw_for=None) -> List[List[str]]:
+                  draw_for=None, preferred: Optional[List[List[str]]] = None, sources=None) -> List[List[str]]:
     """Image paths per scene. Every picture is inspected before use and never repeated;
     when a scene runs out of distinct good pictures it gets fewer, longer shots instead.
 
@@ -246,7 +246,7 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
     inspector = inspector or Inspector.create()
     # Fetched pictures carry the Reel, so ask every source for twice the usual: too narrow a fetch is what made
     # the Editor score the 9 Dec Evening Reel 4 for "repeating shots 1, 2, and 3".
-    sources = ShotSources(script, cache, widen=2)
+    sources = sources or ShotSources(script, cache, widen=2)
     reel_characters: List[str] = []  # everyone this Reel talks about: variety for hook/outro shots
     all_narration = " ".join(sc.get("narration", "") for sc in script["scenes"])
     for scene in script["scenes"]:
@@ -328,6 +328,13 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
 
         def enough_stills(paths: List[str]) -> bool:  # pool 1 = the original rule
             return len(paths) >= still_target if pool <= 1 else stills(paths) >= still_target * pool
+        # 0) the picture library's matches (video/picture_catalogue.py): every source scanned, every picture looked
+        #    at and described, matched to this sentence - they lead the pool; the searches below only fill what is left
+        for path in (preferred[i] if preferred and i < len(preferred) else []):
+            if enough_stills(paths):
+                break
+            if path not in paths and path not in banned and take(path, scene.get("image_subject", "")):
+                paths.append(path)
         characters = named_in(scene.get("narration", ""), record_characters(scene, extra_records))
         plan = shot_plan(scene, script, count, characters)
         subjects = [s.get("subject") for s in plan if s.get("source", "wiki") in ("wiki", "official", "any", "")]

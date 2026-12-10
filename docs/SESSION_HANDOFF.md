@@ -1,3 +1,24 @@
+# Session handoff: 10 Dec 2026, night (picture library + motivated camera; read this first)
+
+Owner (10 Dec): "use every source, describe the pictures by looking at them not their titles; the corner-to-corner pan is
+not the only cinematography; 3 Gemini keys for 6 Reels a day; plan it bulletproof."
+- **Picture library** (video/picture_catalogue.py): harvest every source round-robin (fan wiki galleries + event pages,
+  AniList, MyAnimeList, Kitsu, Shikimori, Bangumi, TMDB, keyed Google Images for moments), fingerprint-dedupe, Gemini
+  describes each NEW picture once on contact sheets (who, what is happening, period, shot type, mood, focus x/y, quality),
+  stored in assets/picture_memory (save_details). One text call matches scenes to the library; matches lead each scene's
+  pool (resolve_shots preferred=), the ranker still checks them. Any failure -> None -> the old scene-by-scene search.
+  Live test 10 Dec: 106 distinct pictures for a crow script incl. 6 crow and 4 Shisui pictures; 212 s on the Mac.
+- **Camera** (video/camera.py, style.camera = motivated | classic): push_in / pull_out / snap_in / pan_to / tilt_up /
+  drift, aimed at the library's focus point, no repeats back to back, roll on tense moods, sub-pixel EXTENT sampling.
+  Crops keep the face (cover_with_focus). New transitions: whip, zoom, mix (cuts in a scene, whip between scenes).
+- **Gemini vision uses all 3 keys** (best model on each key before a weaker model). Limits are per project
+  (aistudio.google.com/docs/rate-limits); the per-model free numbers are behind a sign-in.
+- Also today: keep the best QA round; Director/checker judge only what the facts/narration carry; plan-named fact ids
+  pass the spoiler cap; PAN_MIN_HEIGHT 540; 9:16 fills; colour grade fixed.
+Watch: "[library] harvested / described / matched" lines, gemini_calls in the render report, job length.
+
+---
+
 # Session handoff: 10 Dec 2026, late (Shikamaru Reel review; read this first)
 
 The owner asked me to watch the posted Midday Reel (Q-20261210-152505, Naruto: Shikamaru promoted after forfeiting) and fix what I saw. Fixed:

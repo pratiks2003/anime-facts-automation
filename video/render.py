@@ -688,6 +688,22 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
                 clips = [c for c in clips if c in approval]
                 clip_scenes = approval
         vetted_out: set = set()
+        library: dict = {}
+
+        def from_library(banned) -> Optional[List[List[str]]]:
+            """Every source scanned, every picture described once, matched to the script (video/picture_catalogue.py).
+            Built once per Reel; a re-pick after the checker just drops what it banned."""
+            if gemini is None:
+                return None
+            if "rows" not in library:
+                from . import picture_catalogue
+                from .shots import ShotSources
+
+                library["sources"] = ShotSources(script, cache, widen=2)
+                want = [max(1, round(max(0.5, sc.end - sc.start) / style["image_interval"])) for sc in narration.scenes]
+                library["rows"] = picture_catalogue.build(script, library["sources"], gemini, want, extra_records)
+            rows = library["rows"]
+            return [[p for p in row if p not in banned] for row in rows] if rows else None
 
         def pick(banned=frozenset(), first: bool = False):
             """Rank-then-pick: a pool of ~3 candidates per shot, judged together, best per scene (picture_ranker).
@@ -696,9 +712,10 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
 
             insp = inspector if first else reset(inspector)
             if gemini is not None:
+                gone = set(banned) | vetted_out
                 pools = resolve_shots(script, narration, style, primary, cache, backup, extra_records, stock, inspector=insp,
-                                      clips=clips, banned=set(banned) | vetted_out, clip_scenes=clip_scenes, pool=3,
-                                      draw_for=drawer)
+                                      clips=clips, banned=gone, clip_scenes=clip_scenes, pool=3,
+                                      draw_for=drawer, preferred=from_library(gone), sources=library.get("sources"))
                 ranked = rank_pictures(script, pools, list(getattr(resolve_shots, "wanted", [])), gemini)
                 if ranked is not None:
                     return ranked

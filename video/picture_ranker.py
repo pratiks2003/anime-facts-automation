@@ -85,6 +85,21 @@ class PictureMemory:
                 return e
         return None
 
+    def save_details(self, h: Optional[int], shows: str, anime: str, details: dict) -> None:
+        """The library's full description of a picture (video/picture_catalogue.py). Replaces a short "shows" entry:
+        a picture first met by the ranker gets its description the first time the library looks at it."""
+        if h is None:
+            return
+        old = self.known.get(h) or {}
+        if old.get("what"):
+            return
+        entry = {"h": format(h, "016x"), "shows": str(shows or old.get("shows") or "")[:80],
+                 "anime": str(anime)[:60], **details}
+        self.root.mkdir(parents=True, exist_ok=True)
+        with self.run_file.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        self.known[h] = entry
+
     def save(self, h: Optional[int], shows: str, anime: str) -> None:
         if h is None or not shows or self.lookup(h):
             return
@@ -186,7 +201,12 @@ def rank_pictures(script: dict, pools: List[List[str]], wanted: List[int], gemin
     picture_lines = []
     for n, si, path in items:
         known = mem.lookup(hashes.get(path))
-        hint = f" (earlier check: shows {known['shows']})" if known else ""
+        hint = ""
+        if known and known.get("what"):
+            hint = f" (library: {', '.join(known.get('characters') or []) or 'no named character'} - {known['what']}" \
+                   + (f"; {known['period']}" if known.get("period") else "") + ")"
+        elif known:
+            hint = f" (earlier check: shows {known['shows']})"
         picture_lines.append(f"Picture {n} -> scene {si + 1}{hint}")
     from .visual_qa import jpeg_part
 

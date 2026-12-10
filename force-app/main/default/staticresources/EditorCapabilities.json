@@ -8,6 +8,10 @@
   "AI voice (speed from style.voice_speed)",
   "music from the licensed library, ducked under the voice"
  ],
+ "camera": {
+  "classic": "The old camera: a random slow zoom in or out around the middle, wide pictures swept edge to edge.",
+  "motivated": "Each shot gets a move that suits what it shows and ends on the subject: push in on faces, pull out on wide shots and groups, snap in on action and the hook, pan across a wide picture to land on the subject, tilt up from body to face, a slow drift between bigger moves; tense or dark shots settle out of a slight roll. Never the same move twice in a row."
+ },
  "cannot_do_yet": [
   "custom fonts per Reel",
   "user-uploaded footage",
@@ -53,6 +57,10 @@
    "speed_lines"
   ],
   "choices": {
+   "camera": [
+    "motivated",
+    "classic"
+   ],
    "caption_mode": [
     "chunk",
     "none"
@@ -98,7 +106,10 @@
    "transition": [
     "cut",
     "flash",
-    "glitch"
+    "glitch",
+    "whip",
+    "zoom",
+    "mix"
    ],
    "voice_gender": [
     "male",
@@ -108,6 +119,7 @@
   "defaults": {
    "art_direction": "",
    "beat_punch": 0.6,
+   "camera": "motivated",
    "caption_mode": "chunk",
    "caption_size": 118,
    "caption_y": 0.5,
@@ -222,5 +234,13 @@
    "voice_name": "'' = the default narrator (Fenrir, or Kore for the female voice). One of Gemini's voices of the voice_gender: male Fenrir, Charon, Puck, Orus, Enceladus, Algenib; female Kore, Aoede, Leda, Zephyr, Callirrhoe, Despina. Only Gemini uses it.",
    "watermark": "max 40 chars, '' for none"
   }
+ },
+ "transitions": {
+  "cut": "hard cut on the beat",
+  "flash": "a white flash into each shot",
+  "glitch": "an RGB split and torn slices into each shot",
+  "mix": "clean cuts inside a scene, a whip-pan at every new scene - pace with structure",
+  "whip": "a fast smeared whip-pan into each shot (direction alternates)",
+  "zoom": "each shot lands out of a fast zoom-blur push"
  }
 }

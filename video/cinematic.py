@@ -18,7 +18,7 @@ from . import house_style, motion
 from .editing import COLORS, scene_fx
 from .clips import clip_frames, is_clip
 from .tts import Narration, Word
-from .visuals import H, W, base_background, clean_text, cover, font, pill, theme_for
+from .visuals import H, W, base_background, clean_text, cover, cover_with_focus, font, pill, theme_for
 
 OVERSCAN = 1.16
 # wide pictures at least PAN_MIN_HEIGHT tall fill the screen and pan; shared with the shot picker (image_check)
@@ -39,6 +39,11 @@ class Shot:
     layers: Optional[Tuple[Image.Image, Image.Image]] = None  # 2.5D parallax: (background, subject RGBA)
     source: Optional[str] = None  # picture / clip folder it came from (for the Visual QA agent)
     scene: int = 0                # index of the script scene this shot belongs to
+    focus: Optional[Tuple[float, float]] = None  # where the subject is on the canvas (from the picture library)
+    shot_type: str = ""           # close-up / medium / wide / group / action / setting / object (library)
+    mood: str = ""
+    move: str = ""                # the camera move (video/camera.py); "" = the classic random zoom
+    roll: bool = False
 
 
 def grade(img: Image.Image, mode: str) -> Image.Image:
@@ -70,38 +75,49 @@ def prepare(img: Image.Image, mode: str, landscape: str = "pan") -> Image.Image:
     """Fill a 9:16 overscanned canvas. Big portrait art is covered. Sharp wide art fills the full height and is panned
     across by the renderer (landscape="pan", like pro edit pages); small wide art - and any picture too small to fill
     the frame sharply - sits on a blurred copy of itself instead of being blown up."""
+    return prepare_framed(img, mode, landscape)[0]
+
+
+def prepare_framed(img: Image.Image, mode: str, landscape: str = "pan",
+                   focus: Optional[Tuple[float, float]] = None) -> Tuple[Image.Image, Tuple[float, float]]:
+    """prepare(), plus where the picture's subject (`focus`, fractions of the picture) ends up on the canvas - the
+    camera (video/camera.py) aims at it. Crops keep the subject in when we know where it is."""
+    fx, fy = focus or (0.5, 0.4)
     size = (int(W * OVERSCAN), int(H * OVERSCAN))
     ratio = img.width / img.height
     if landscape == "pan" and ratio > 1.0 and img.height >= PAN_MIN_HEIGHT:
         wide = img.resize((max(size[0], int(size[1] * ratio)), size[1]), Image.LANCZOS)
-        return grade(wide, mode)
+        return grade(wide, mode), (fx, fy)
     scale_needed = max(size[0] / img.width, size[1] / img.height)
     if abs(ratio - W / H) <= (W / H) * PORTRAIT_TOLERANCE:
         # Already the Reel's shape: fill the screen whatever its pixel count (owner, 9 Dec, 388f7ea). That decision
         # reached the shot picker's label but not this function, so a 480x864 picture still sat boxed on a dim copy.
-        return grade(cover(img, size), mode)
+        canvas, mapped = cover_with_focus(img, size, focus)
+        return grade(canvas, mode), mapped
     if ratio <= 0.75 and scale_needed > 1.6:  # small portrait (e.g. 460x690 poster): framed, at most 2x
         canvas = cover(img, (size[0] // 8, size[1] // 8)).filter(ImageFilter.GaussianBlur(4)).resize(size, Image.BILINEAR)
         canvas = ImageEnhance.Brightness(canvas).enhance(0.5)
         k = min(2.0, size[0] * 0.86 / img.width, size[1] * 0.7 / img.height)
         sharp = img.resize((int(img.width * k), int(img.height * k)), Image.LANCZOS)
-        canvas.paste(sharp, ((size[0] - sharp.width) // 2, (size[1] - sharp.height) // 2))
-        return grade(canvas, mode)
+        x0, y0 = (size[0] - sharp.width) // 2, (size[1] - sharp.height) // 2
+        canvas.paste(sharp, (x0, y0))
+        return grade(canvas, mode), ((x0 + fx * sharp.width) / size[0], (y0 + fy * sharp.height) / size[1])
     if ratio > 0.75:  # landscape or square: show it whole over a blurred, darkened extension
         canvas = cover(img, (size[0] // 8, size[1] // 8)).filter(ImageFilter.GaussianBlur(4)).resize(size, Image.BILINEAR)
         canvas = ImageEnhance.Brightness(canvas).enhance(0.55)
         # wide shots are shown big (sides cropped a little) so the subject fills the frame
         target_h = int(size[1] * (0.62 if ratio < 1.25 else 0.56))
-        target_w = int(target_h * ratio)
-        sharp = img.resize((target_w, target_h), Image.LANCZOS)
-        if target_w > size[0]:
-            cut = (target_w - size[0]) // 2
+        full_w = int(target_h * ratio)
+        sharp = img.resize((full_w, target_h), Image.LANCZOS)
+        cut = 0
+        if full_w > size[0]:
+            cut = int(min(full_w - size[0], max(0, fx * full_w - size[0] / 2))) if focus else (full_w - size[0]) // 2
             sharp = sharp.crop((cut, 0, cut + size[0], target_h))
-            target_w = size[0]
-        canvas.paste(sharp, ((size[0] - target_w) // 2, (size[1] - target_h) // 2))
-    else:
-        canvas = cover(img, size)
-    return grade(canvas, mode)
+        x0, y0 = (size[0] - sharp.width) // 2, (size[1] - target_h) // 2
+        canvas.paste(sharp, (x0, y0))
+        return grade(canvas, mode), ((x0 + fx * full_w - cut) / size[0], (y0 + fy * target_h) / size[1])
+    canvas, mapped = cover_with_focus(img, size, focus)
+    return grade(canvas, mode), mapped
 
 
 def is_keyword(word: str, index: int, emphasis: set) -> bool:
@@ -149,6 +165,8 @@ class CinematicRenderer:
         self.shots: List[Shot] = []
         self._clip_cache: Tuple[Optional[str], Optional[Image.Image]] = (None, None)
         cache: Dict[str, Image.Image] = {}
+        framing: Dict[str, Tuple[Optional[Tuple[float, float]], str, str]] = {}  # key -> (canvas focus, shot type, mood)
+        motivated = style.get("camera", "motivated") == "motivated"
         layer_cache: Dict[str, Optional[Tuple[Image.Image, Image.Image]]] = {}
         interval = style["image_interval"]
         looks = style.get("scene_looks") or {}
@@ -174,7 +192,15 @@ class CinematicRenderer:
                         picture = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
                         if style.get("house_art", True) and not house_style.is_ours(path):
                             picture = house_style.senpai(picture)  # every fetched still is redrawn in our style
-                        cache[key] = prepare(picture, look, style.get("landscape", "pan"))
+                        about = None
+                        if motivated:
+                            from .picture_catalogue import info
+
+                            about = info(path)
+                        focus = tuple(about["focus"]) if about and about.get("focus") else None
+                        cache[key], canvas_focus = prepare_framed(picture, look, style.get("landscape", "pan"), focus)
+                        framing[key] = (canvas_focus if focus else None, (about or {}).get("shot", ""),
+                                        (about or {}).get("mood", ""))
                     except Exception:
                         path = None
                 img = cache.get(key) if path else prepare(self.fallback, look)
@@ -186,9 +212,10 @@ class CinematicRenderer:
                     layers = layer_cache[key]
                 start = scene.start + length * k / count
                 end = scene.start + length * (k + 1) / count
+                focus, shot_type, mood = framing.get(key, (None, "", "")) if path else (None, "", "")
                 self.shots.append(Shot(start, end, img, self.rng.random() < 0.6,
                                        (self.rng.uniform(-1, 1), self.rng.uniform(-0.6, 0.6)), layers=layers,
-                                       source=path, scene=si))
+                                       source=path, scene=si, focus=focus, shot_type=shot_type, mood=mood))
         if beats and len(self.shots) > 1:  # land the cuts on the music's beat
             from .audio_library import snap_to_beats
 
@@ -197,6 +224,10 @@ class CinematicRenderer:
                 t = min(t, self.shots[k].end - 0.4, self.duration - 0.4)
                 self.shots[k].start = t
                 self.shots[k - 1].end = t
+        if motivated:  # every still gets a move that suits it and ends on its subject (video/camera.py)
+            from . import camera
+
+            camera.plan(self.shots)
         self.words: List[Tuple[Word, bool]] = []
         for scene, spec in zip(narration.scenes, script["scenes"]):
             emphasis = {clean_text(e).upper().strip(".,!?") for e in spec.get("emphasis", [])}
@@ -347,6 +378,11 @@ class CinematicRenderer:
             img = self.clip_frame(shot, u, progress)
             return self.finish(img, t, u, i, captions)
         big = shot.image
+        if shot.move and shot.layers is None:
+            from . import camera
+
+            img = camera.render(big, (W, H), shot.move, shot.focus, progress, max(m, 0.45), shot.roll)
+            return self.finish(img, t, u, i, captions)
         zoom_in = shot.zoom_in or "slow_zoom" in fx
         span = 1.0 + (OVERSCAN - 1.0) * m * (1 - progress if zoom_in else progress)
         cw, ch = int(W * span), int(H * span)
@@ -436,7 +472,15 @@ class CinematicRenderer:
         kind = self.style["transition"]
         if index == 0 and u < 0.12:
             return Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), 0.6 * (1 - u / 0.12))
-        if kind == "cut" or u >= 0.12:
+        if kind == "mix":  # cuts inside a scene, a whip at every new scene (direction alternates)
+            new_scene = 0 < index < len(self.shots) and self.shots[index].scene != self.shots[index - 1].scene
+            kind = "whip" if new_scene else "cut"
+        if kind in ("whip", "zoom") and u < 0.16:
+            from . import camera
+
+            strength = 1 - motion.ease(u / 0.16)
+            return camera.whip(img, strength, 1 if index % 2 else -1) if kind == "whip" else camera.zoom_burst(img, strength)
+        if kind in ("cut", "whip", "zoom") or u >= 0.12:
             return img
         strength = 1 - u / 0.12
         if kind == "flash":

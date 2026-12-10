@@ -149,13 +149,24 @@ CARD_X, CARD_Y, CARD_W, CARD_H = 60, 372, 960, 600
 CARD_OVERSCAN = 1.12  # extra size for the slow Ken Burns zoom
 
 
-def cover(img: Image.Image, size: Tuple[int, int]) -> Image.Image:
-    """Scale and centre-crop to fill `size` (like CSS object-fit: cover)."""
+def cover(img: Image.Image, size: Tuple[int, int], focus: Optional[Tuple[float, float]] = None) -> Image.Image:
+    """Scale and crop to fill `size` (like CSS object-fit: cover). Centred, or kept around `focus` (fractions of the
+    picture) when we know where the face is - a centred crop of a tall picture used to cut the face off."""
+    return cover_with_focus(img, size, focus)[0]
+
+
+def cover_with_focus(img: Image.Image, size: Tuple[int, int], focus: Optional[Tuple[float, float]] = None):
+    """cover() plus where `focus` lands in the result (fractions), for the camera."""
     tw, th = size
     scale = max(tw / img.width, th / img.height)
     resized = img.resize((max(tw, int(img.width * scale + 0.5)), max(th, int(img.height * scale + 0.5))), Image.LANCZOS)
-    left, top = (resized.width - tw) // 2, (resized.height - th) // 2
-    return resized.crop((left, top, left + tw, top + th))
+    fx, fy = focus if focus else (0.5, 0.5)
+    left = int(min(resized.width - tw, max(0, fx * resized.width - tw / 2)))
+    top = int(min(resized.height - th, max(0, fy * resized.height - th / 2)))
+    if not focus:
+        left, top = (resized.width - tw) // 2, (resized.height - th) // 2
+    mapped = ((fx * resized.width - left) / tw, (fy * resized.height - top) / th)
+    return resized.crop((left, top, left + tw, top + th)), mapped
 
 
 def image_background(photo: Image.Image, theme: Theme) -> Image.Image:

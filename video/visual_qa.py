@@ -101,10 +101,15 @@ class Gemini:
     total_calls = 0      # every Gemini request this run, across all instances (shown in the render report)
     down = False         # set when a call found every model busy: later calls make one quick pass, no long waits
 
-    def __init__(self, key: str, opener=urllib.request.urlopen):
-        self.key, self.opener = key, opener
+    def __init__(self, key, opener=urllib.request.urlopen):
+        # One key or several. Free-tier limits apply per Google Cloud PROJECT (aistudio.google.com/docs/rate-limits,
+        # checked 10 Dec 2026), and the three keys come from three accounts, so each is its own allowance. The voice
+        # already used all three; vision used only the first until 10 Dec.
+        self.keys = [k for k in ([key] if isinstance(key, str) else list(key)) if k]
+        self.key = self.keys[0] if self.keys else ""
+        self.opener = opener
         self.calls = 0
-        self.exhausted: set = set()  # models that answered 429 (free quota used up): skip for this run
+        self.exhausted: set = set()  # (key index, model) pairs that answered 429 / 404: skipped for this run
 
     def ping(self) -> bool:
         """Can the checker answer right now? One tiny request (used before re-rendering a Reel just to re-check it)."""
@@ -112,8 +117,9 @@ class Gemini:
 
     @classmethod
     def from_env(cls) -> Optional["Gemini"]:
-        key = os.environ.get("GEMINI_API_KEY", "").strip()
-        return cls(key) if key else None
+        keys = [os.environ.get(name, "").strip() for name in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3")]
+        keys = [k for k in dict.fromkeys(keys) if k]
+        return cls(keys) if keys else None
 
     def json(self, parts: list, temperature: float = 0.2, rounds: int = 6) -> Optional[dict]:
         """Ask with model fallback + backoff (free tier is often busy). None if every model is unavailable."""
@@ -122,10 +128,11 @@ class Gemini:
                            "generationConfig": {"response_mime_type": "application/json", "temperature": temperature}}).encode()
         if Gemini.down:
             rounds = 1  # earlier this run every model was busy: one quick pass instead of minutes of back-off
+        tries = [(k, model) for model in MODELS for k in range(len(self.keys))]  # best model on every key first
         for attempt in range(rounds):
-            for model in [m for m in MODELS if m not in self.exhausted]:
+            for k, model in [t for t in tries if t not in self.exhausted]:
                 req = urllib.request.Request(API.format(model=model), data=body,
-                                             headers={"Content-Type": "application/json", "x-goog-api-key": self.key})
+                                             headers={"Content-Type": "application/json", "x-goog-api-key": self.keys[k]})
                 try:
                     self.calls += 1
                     Gemini.total_calls += 1
@@ -136,14 +143,14 @@ class Gemini:
                     return json.loads(text[text.find("{"): text.rfind("}") + 1])
                 except urllib.error.HTTPError as exc:
                     if exc.code in (429, 404):
-                        self.exhausted.add(model)  # quota / retired: don't hammer it again this run
+                        self.exhausted.add((k, model))  # quota / retired on this key: don't hammer it again this run
                         continue
                     if exc.code not in (500, 503):
                         log(f"{model}: HTTP {exc.code}")
                         return None
                 except (KeyError, ValueError, urllib.error.URLError, TimeoutError):
                     continue
-            if len(self.exhausted) == len(MODELS):
+            if len(self.exhausted) >= len(tries):
                 break
             time.sleep(15 * (attempt + 1))
         log("all Gemini models busy or unavailable; skipping visual QA")

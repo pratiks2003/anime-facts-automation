@@ -18,7 +18,8 @@ DEFAULT_STYLE: Dict[str, Any] = {
     "image_interval": 2.6,        # seconds per shot (cinematic)
     "motion": 0.7,                # 0 = still, 1 = strong zoom/pan
     "grading": "dark",            # none | dark | vivid
-    "transition": "glitch",       # cut | flash | glitch
+    "transition": "glitch",       # cut | flash | glitch | whip | zoom | mix (cuts inside a scene, a whip between scenes)
+    "camera": "motivated",        # motivated (each move suits the picture and ends on its subject) | classic (video/camera.py)
     "show_headline": False,
     "show_tags": False,
     "show_brand": False,
@@ -59,7 +60,8 @@ _CHOICES = {
     # and drawn shot alike - so a Reel cannot end up in two visual languages.
     "grading": ("none", "dark", "vivid", "cinematic", "duotone", "screentone", "neon", "pencil", "watercolor",
                 "pop_art", "vhs", "bloom", "noir", "sunset", "ink_wash"),
-    "transition": ("cut", "flash", "glitch"),
+    "transition": ("cut", "flash", "glitch", "whip", "zoom", "mix"),
+    "camera": ("motivated", "classic"),
     "sfx_density": ("low", "medium", "high"),
     "sfx_palette": ("cinematic", "epic", "mystery", "emotional", "playful", "off"),
     "voice_gender": ("male", "female"),

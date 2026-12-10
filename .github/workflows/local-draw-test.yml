@@ -14,9 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: torch, backend: torch, extra: "" }
-          - { name: torch-taesd, backend: torch, extra: "--taesd" }
-          - { name: openvino, backend: openvino, extra: "" }
+          # round 1 (10 Dec): torch 6 steps 67.9 s/frame, torch+TAESD 6 steps 60.7 s/frame - too slow
+          - { name: torch-taesd-4, backend: torch, extra: "--taesd --steps 4" }
+          - { name: openvino-6, backend: openvino, extra: "--steps 6" }
+          - { name: openvino-4, backend: openvino, extra: "--steps 4" }
     env:
       HF_HOME: /tmp/hf  # raw downloads stay out of the cache; only the prepared model is cached
       HF_HUB_DISABLE_TELEMETRY: "1"
@@ -30,7 +31,7 @@ jobs:
       - name: Install
         run: |
           t=$(date +%s)
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -q diffusers transformers accelerate peft safetensors pillow
           if [ "${{ matrix.backend }}" = "openvino" ]; then pip install -q "optimum-intel[openvino]"; fi
           echo "install: $(( $(date +%s) - t ))s" | tee install.txt

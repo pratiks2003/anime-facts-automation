@@ -111,6 +111,7 @@ class FetchWiderWhenNothingIsDrawnTests(unittest.TestCase):
         src = shots.ShotSources.__new__(shots.ShotSources)
         src.anime, src.cache, src.widen = "Black Clover", Path("/tmp"), widen
         src._wiki, src.gallery, src.google = {}, {"characters": []}, None
+        src._more = {"scenes": [], "characters": []}  # no MyAnimeList / Kitsu calls from a unit test
         src.wiki = mock.Mock()
         src.wiki.images.return_value = []
         src.wiki.scene_images.return_value = []

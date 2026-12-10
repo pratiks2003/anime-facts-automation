@@ -42,6 +42,9 @@ jobs:
       GITHUB_TOKEN: ${{ github.token }}
       GOOGLE_CSE_KEY: ${{ secrets.GOOGLE_CSE_KEY }} # optional: scene image search
       GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
+      SERPKITE_API_KEY: ${{ secrets.SERPKITE_API_KEY }} # optional: Google Images, last resort (video/image_search.py)
+      SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }} # optional: Google Images, second provider (250 free searches/month)
+      TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }} # optional: TMDB read-access token (free, non-commercial, attribution)
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} # Visual QA agent (free tier)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -103,6 +103,7 @@ class ShotSources:
             except Exception:
                 pass
         self._wiki: dict = {}
+        self._more: Optional[dict] = None  # MyAnimeList / Kitsu / TMDB (video/more_art.py), fetched on first need
         from .google_images import GoogleImages
 
         self.google = GoogleImages.from_env()
@@ -116,6 +117,18 @@ class ShotSources:
         path = download_art(url, self.cache)
         return str(path) if path else None
 
+    def more(self) -> dict:
+        if getattr(self, "_more", None) is None:
+            self._more = {"scenes": [], "characters": []}
+            if getattr(self, "anime", "Anime") != "Anime":
+                try:
+                    from .more_art import more_gallery
+
+                    self._more = more_gallery(self.anime)
+                except Exception as exc:
+                    log(f"more picture sources unavailable ({type(exc).__name__})")
+        return self._more
+
     def for_subject(self, subject: str) -> Iterator[str]:
         if self.wiki and subject:
             if subject not in self._wiki:
@@ -123,6 +136,13 @@ class ShotSources:
             yield from self._wiki[subject]
         for name, aliases, url in self.gallery["characters"]:
             if subject and name_matches(subject, name, aliases):
+                path = self._download(url)
+                if path:
+                    yield path
+        if subject and subject != self.anime:  # MyAnimeList's own pictures of this one character
+            from .more_art import character_pictures
+
+            for url in character_pictures(self.more(), subject):
                 path = self._download(url)
                 if path:
                     yield path
@@ -136,6 +156,18 @@ class ShotSources:
         if self.google:
             query = f"{self.anime} {scene} anime screenshot"
             yield from (str(x) for x in self.google.images(query, self.cache, limit=3 * self.widen))
+
+    def last_resort(self, subject: str) -> Iterator[str]:
+        """Google Images through keyed search APIs (video/image_search.py: SerpKite, then SerpApi): only for a scene the
+        free sources left short, only with a key, cached 30 days per query and capped per run."""
+        from .image_search import search
+
+        name = subject if subject and subject != self.anime else ""
+        query = f"{name} {self.anime} anime".strip() if name else f"{self.anime} anime screenshot"
+        for url in search(query):
+            path = self._download(url)
+            if path:
+                yield path
 
     def general(self) -> Iterator[str]:
         """Pictures of the show itself: official-trailer stills, episode screenshots, main characters."""
@@ -154,6 +186,18 @@ class ShotSources:
             path = self._download(url)
             if path:
                 yield path
+        # MyAnimeList show pictures, Kitsu episode thumbnails, TMDB backdrops / stills: scene and mood shots. The
+        # ranker and the after-render check still judge who is shown, so one never stands in for a named character.
+        for url in self.more().get("scenes", []):
+            path = self._download(url)
+            if path:
+                yield path
+
+
+def image_search_available() -> bool:
+    from .image_search import available
+
+    return available()
 
 
 def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[str]], cache: Path,
@@ -302,6 +346,13 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
                 break
             if take(path, script["anime"]):
                 paths.append(path)
+        if not pool_full(paths) and image_search_available():  # still short after every free source
+            focus = (characters or [script["anime"]])[0]
+            for path in sources.last_resort(focus):
+                if pool_full(paths):
+                    break
+                if path not in paths and take(path, focus):
+                    paths.append(path)
         if not pool_full(paths):
             for path in [*backup, *last_resort]:
                 if pool_full(paths):

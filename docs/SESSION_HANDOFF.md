@@ -4,11 +4,11 @@
 
 **Owner decisions today (don't re-argue them):**
 - **Pictures:** REAL fetched show pictures first (ranked, house-style edits on top). Drawing (Cloudflare, then local CPU) only fills shots still empty after every fetched source; it never draws named characters. Commit 00ab6f5. Script Writer _15 and Visual Director _6 prompts are live with this.
-- **Voice:** Qwen3-TTS "Ryan" -> Pocket "stuart_bell" (louder; YouTube credit "Voice: Kyutai Pocket TTS (CC BY 4.0)") -> Chatterbox -> Kokoro. Female: Pocket "eve" -> Chatterbox -> Kokoro. Edge is off (blocked on runners). Aura is off.
-- Names: joined respellings for every non-Kokoro engine. check_take (the caption recogniser) re-voices a garbled take (found < 75% or > 1.35x words). Ryan garbles name-heavy lines, so expect Stuart to voice many Reels. Watch "[tts] ... take:" log lines.
+- **Voice (late 10 Dec, owner):** Gemini 3.8 Flash TTS leads (Fenrir male / Kore female; style voice_name lets agents pick). Whole Reel in ONE request, each scene a turn with its own `delivery` note (Script Writer v16 writes it; style voice_instruct is the whole-Reel default), cut back into scenes by the recogniser. Keys GEMINI_API_KEY -> _2 -> _3, three Google accounts; free tier per project = 3 RPM, 10K TPM, 10 RPD -> ~30 Reels/day, resets midnight Pacific (13:30 IST). Then Qwen Ryan -> Pocket stuart_bell -> Chatterbox -> Kokoro. IndexTTS-2 tested on the runner and dropped (27x slower than real time, 14.5/16 GB RAM). Edge, Aura off.
+- Names: Gemini gets plain text (says names itself); other engines get joined respellings. check_take re-voices a garbled take (found < 75% or > 1.35x words). Watch "[tts] Reel voiced by gemini ... key N of 3".
 - All 5 prompt templates are live (deploy via tools/deploy_prompts.py, never a plain deploy). EditorCapabilities deployed.
 
-**Watch after automation goes on:** "[tts] Reel voiced by", "[tts] qwen take", how many frames are drawn vs fetched, the job length (reel.yml timeout 75 min), and the Actions cache near GitHub's 10 GB limit (evictions mean slower runs, not failures).
+**Watch after automation goes on:** "[tts] Reel voiced by" (gemini expected), "[tts] gemini take", how many frames are drawn vs fetched, the job length (reel.yml timeout 75 min), and the Actions cache near GitHub's 10 GB limit (evictions mean slower runs, not failures).
 
 ---
 

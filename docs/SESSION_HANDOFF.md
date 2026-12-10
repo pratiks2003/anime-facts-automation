@@ -44,7 +44,15 @@ verified fact" so the agents' search findings never reach scripts.
        (spoilers OK on current-season Reels, no process talk). No-plan fallback = newest told episode not in the bank.
 6. [x] Fan talk: AniList episode discussion threads, most-liked comments, crude filtered, no names (evidence only).
        Desk run 48634978463 published it: 8 shows in playbook airing_now.fan_talk (checked in Salesforce).
-7. [ ] Dry-run test Reel R-TEST-20261211-1 (Episode Breakdown, Black Clover Season 2) - see result below.
+7. [x] Dry-run test Reels. R-TEST-20261211-1 FAILED the brief: with no Planner directive the Strategist still ran,
+       swapped Episode Breakdown -> Fact and brought a One Piece hot topic, and the planner told that instead.
+       Fixed in 9400c09 (a caller-named show + episode format stay; planner ignores another show's hot topic).
+       R-TEST-20261211-2 (run 48646244552) PASSED: "Black Clover S2 Ep 10: They Saved Yami. It Didn't Last.", 44 s,
+       script 8.1 (facts pass), edit 7-8/10, EP 10 SPOILERS label, spoiler caption, fresh_until 2026-12-12 14:00 UTC,
+       episode page 'Episode 178' gave 1 still. Weak spot: the same Lucifero shot 3x at the end + some manga panels
+       (few episode stills in the first days). Test records have no Slot, so the bank never posts them.
+Live state: agent v55, Script Writer v18, Trend Analyst v7, episodes.yml every 3 h. Automation stays OFF until the
+owner switches it on.
 Not built (next session): SerpApi recap search for shows with no summary (250 free/month, shared with images);
 Anime vs Manga (fan wiki chapter-correspondence pages); Bridge format ("loved Bleach? watch this"); HQ "current
 season share" tile; Reddit (access terms not checked - keep out); verify Salesforce search_the_web output shape.

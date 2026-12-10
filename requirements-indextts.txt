@@ -1,0 +1,14 @@
+# IndexTTS-2 narration voice (bilibili IndexTeam; code Apache-2.0, model under the bilibili model licence).
+# Its OWN venv (.venv-indextts) on Python 3.11: IndexTTS-2 needs Python <3.12, torch 2.8, transformers 4.52 and
+# numpy 2.2, which clash with requirements.txt. Install the CPU torch wheels first (no CUDA download):
+#   python3.11 -m venv .venv-indextts
+#   .venv-indextts/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchaudio==2.8.0
+#   .venv-indextts/bin/pip install -r requirements-indextts.txt
+# video/indextts_worker.py runs with it. Pins below follow IndexTTS-2's own uv.lock at the pinned commit.
+indextts @ git+https://github.com/index-tts/index-tts@d9e41aac89fd00b3d71497fddb287b7f24613712
+huggingface-hub==0.35.0
+protobuf==3.19.6
+pynini==2.1.6
+WeTextProcessing==1.0.4.1
+openai-whisper==20250625
+soundfile==0.13.1

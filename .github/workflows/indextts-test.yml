@@ -1,0 +1,122 @@
+name: IndexTTS-2 test
+# Benchmark only: can IndexTTS-2 (zero-shot voice clone + plain-English emotion) narrate a Reel on a CPU runner in time?
+# Voices one test passage, uploads the WAV and the numbers. Never posts, no secrets.
+# The model is ~8.9 GB, more than the whole 10 GB Actions cache, so it is downloaded every run and never cached.
+# The venv cache is restored if present but only saved when save_venv_cache is ticked: the repo's cache is already at
+# the 10 GB limit and a new entry would evict caches reel.yml needs.
+on:
+  workflow_dispatch:
+    inputs:
+      save_venv_cache: { description: "Save the IndexTTS venv to the Actions cache", type: boolean, default: false }
+      emo_text: { description: "Emotion description", required: false, default: "tense, hushed storyteller building suspense" }
+      emo_alpha: { description: "Emotion strength 0..1", required: false, default: "0.6" }
+
+permissions:
+  contents: read
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      INDEXTTS_MODEL_DIR: /home/runner/.cache/tts/indextts2
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      USE_MODELSCOPE: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: py
+        with:
+          python-version: "3.11"
+
+      - name: Machine
+        run: |
+          lscpu | grep -E "Model name|^CPU\(s\)"
+          free -m | head -2
+          df -h / /mnt | cat
+
+      - name: Restore IndexTTS venv
+        id: venv
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .venv-indextts
+          key: indextts-venv-${{ runner.os }}-py${{ steps.py.outputs.python-version }}-${{ hashFiles('requirements-indextts.txt') }}
+
+      - name: Install IndexTTS-2 (own venv, CPU torch)
+        if: steps.venv.outputs.cache-hit != 'true'
+        run: |
+          t0=$(date +%s)
+          python -m venv .venv-indextts
+          .venv-indextts/bin/pip install -q --upgrade pip
+          .venv-indextts/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchaudio==2.8.0
+          .venv-indextts/bin/pip install -q -r requirements-indextts.txt
+          echo "INSTALL_SECONDS=$(( $(date +%s) - t0 ))" | tee -a "$GITHUB_ENV"
+          .venv-indextts/bin/pip freeze > pip-freeze.txt
+
+      - name: Download model
+        run: |
+          t0=$(date +%s)
+          .venv-indextts/bin/python -I video/indextts_worker.py --download
+          echo "DOWNLOAD_SECONDS=$(( $(date +%s) - t0 ))" | tee -a "$GITHUB_ENV"
+          echo "MODEL_MB=$(du -sm "$INDEXTTS_MODEL_DIR" | cut -f1)" | tee -a "$GITHUB_ENV"
+          du -sh "$INDEXTTS_MODEL_DIR"/* "$INDEXTTS_MODEL_DIR"/hf_cache/* .venv-indextts
+          df -h / | tail -1
+
+      - name: Narrate
+        env:
+          EMO_TEXT: ${{ inputs.emo_text }}
+          EMO_ALPHA: ${{ inputs.emo_alpha }}
+        run: |
+          mkdir -p out
+          python - <<'PY'
+          import json, os, subprocess, time
+          text = ("Shikamaru forfeited to Temari. He raised his hand, and walked away. And yet, he was the only one "
+                  "promoted to Chunin. The only one. Here's the twist. Kishimoto planned him as the sole winner from the "
+                  "start. Then the editors stepped in, and the whole arc changed. So was that promotion earned? Or was it "
+                  "a plan that never let go?")
+          t0 = time.time()
+          p = subprocess.Popen([".venv-indextts/bin/python", "-I", "video/indextts_worker.py"], stdin=subprocess.PIPE,
+                               stdout=subprocess.PIPE, text=True)
+          ready = json.loads(p.stdout.readline())
+          print("ready:", ready, flush=True)
+          job = {"text": text, "ref": "assets/voices/am_fenrir.flac", "seed": 7, "out": os.path.abspath("out/index_runner_cpu.wav"),
+                 "emo_text": os.environ["EMO_TEXT"], "emo_alpha": float(os.environ["EMO_ALPHA"])}
+          p.stdin.write(json.dumps(job) + "\n"); p.stdin.flush()
+          reply = json.loads(p.stdout.readline())
+          print("reply:", reply, flush=True)
+          p.stdin.close(); p.wait()
+          total = time.time() - t0
+          r = {"install_seconds": int(os.getenv("INSTALL_SECONDS") or -1), "venv_from_cache": os.getenv("INSTALL_SECONDS") is None,
+               "download_seconds": int(os.environ["DOWNLOAD_SECONDS"]), "model_mb": int(os.environ["MODEL_MB"]),
+               "load_seconds": ready.get("load_seconds"), "peak_rss_mb_after_load": ready.get("peak_rss_mb"),
+               "threads": ready.get("threads"), **{f"job_{k}": v for k, v in reply.items()},
+               "worker_total_seconds": round(total, 1)}
+          if reply.get("ok"):
+              r["rtf"] = round(reply["seconds"] / reply["audio_seconds"], 2)
+          json.dump(r, open("out/bench.json", "w"), indent=2)
+          print(json.dumps(r, indent=2))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("## IndexTTS-2 on CPU\n```json\n" + json.dumps(r, indent=2) + "\n```\n")
+          raise SystemExit(0 if reply.get("ok") else 1)
+          PY
+
+      - name: Venv size
+        if: always()
+        run: |
+          du -sm .venv-indextts || true
+          cp pip-freeze.txt out/ 2>/dev/null || true
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: indextts-${{ github.run_id }}
+          path: out/
+          retention-days: 7
+
+      - name: Save IndexTTS venv
+        if: inputs.save_venv_cache && steps.venv.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .venv-indextts
+          key: indextts-venv-${{ runner.os }}-py${{ steps.py.outputs.python-version }}-${{ hashFiles('requirements-indextts.txt') }}

@@ -1,3 +1,47 @@
+# Session handoff: 11 Dec 2026, night (CURRENT SEASON build; read this first)
+
+**State:** the owner switched making + posting OFF ("we make all the final fixes then we start"). Automation stays OFF
+until the owner turns it on. Posting limit ON. Owner went to sleep and said: build it all, stop at a clean point.
+
+**Owner direction (11 Dec, don't re-argue):** Reels mostly about the CURRENT season - the latest episodes, what fans are
+saying, curiosity about airing shows - "that is how we get the latest crowd". Old stories once in a while (also as a
+bridge: "loved Bleach? watch this airing show"). Use the agents' Google search to the fullest. Spoiler warning on screen
++ caption for episode Reels (proposed, owner did not object). Agents choose the mix (goal, not a number); HQ shows the share.
+
+**Fixed tonight before the build (eaab48e):** a writer pivot (plan had no facts) kept the old brief/hook text, so the
+checker judged a Reel that did not exist (pipeline/run_reel.py story_changed); a script narrating our process ("We
+checked the fact pack. OP-038 confirms...") is refused before render (ProcessTalk). Script Writer prompt v17 live.
+
+**Why everything was big-show lore (code map, 11 Dec):** no source of what happened in an aired episode (only next air
+time); knowledge/*.jsonl is Wikipedia lore of old shonen; choose_anime needs popularity > 150k; fallback = best-covered
+show; Trend Analyst prompt "prefer shows with lots of established lore" + stale main_show; search_the_web text "is not a
+verified fact" so the agents' search findings never reach scripts.
+
+**Verified sources (live tests 11 Dec):**
+- AniList GraphQL, keyless, header x-ratelimit-limit: 30. season/seasonYear (FALL 2026), RELEASING, nextAiringEpisode,
+  airingSchedule(notYetAired:false). Docs site returned 403 to our fetcher; behaviour tested live.
+- Wikipedia "List of X episodes" / "X season N" pages: {{Episode list}} rows with OriginalAirDate + ShortSummary.
+  Apothecary ep 58 (aired 4 Dec) 844 chars; Blue Box ep 34 (6 Dec) 1048; Black Clover S2 (5 Dec) 1515. Not every show
+  has one (Overgeared: no page) -> fan wiki (Fandom api.php works; active daily) next.
+- Jikan/MAL unreachable from the Mac (test from Actions before relying on it). TMDB episode overview exists but its
+  terms bar AI use and need logo attribution -> NOT used. ANN RSS = news only.
+- Not yet verified: Salesforce search_the_web return shape; Reddit access terms (keep Reddit out until checked).
+
+**Build plan (in order; tick as done):**
+1. [ ] Season list: daily AniList pull of the current season -> knowledge/season.json + Anime__c fields.
+2. [ ] Episode desk: newest aired episode summary per airing show (Wikipedia episode tables -> fan wiki), ingested with
+       the quote-verified extractor as episode facts (stable ids, episode no., air date), retried until found.
+3. [ ] Formats: Episode Breakdown, Before Next Episode, Season So Far, Fans Are Asking, Predictions, Hidden Gem, Bridge,
+       Anime vs Manga, Weekly Top 5; episode Reels leave the bank when the next episode airs; spoiler label.
+4. [ ] Pictures for episode N (fan wiki episode page images, Kitsu past ep 20, Shikimori/TMDB stills already pictures-only).
+5. [ ] Agents: "airing now" evidence, mission line with the owner's goal, remove "prefer established lore", fallback to
+       an airing show with fresh facts instead of One Piece/Black Clover/Bleach.
+6. [ ] Fan talk: AniList episode thread comments; agents' search links -> pipeline fetches the page and keeps only quotes.
+7. [ ] Dry-run test Reel on a fresh episode (R-TEST), then hand back to the owner to switch automation on.
+Finales this season: 12-17 Dec. Late Dec - early Jan: Winter 2027 previews + Fall recaps.
+
+---
+
 # Session handoff: 10 Dec 2026, night (picture library + motivated camera; read this first)
 
 Owner (10 Dec): "use every source, describe the pictures by looking at them not their titles; the corner-to-corner pan is

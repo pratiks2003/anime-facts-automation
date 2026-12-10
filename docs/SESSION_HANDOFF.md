@@ -1,3 +1,15 @@
+# Session handoff: 10 Dec 2026, late (Shikamaru Reel review; read this first)
+
+The owner asked me to watch the posted Midday Reel (Q-20261210-152505, Naruto: Shikamaru promoted after forfeiting) and fix what I saw. Fixed:
+- **Washed-out faces / colour bands / jagged lines**: cinematic grade no longer brightens highlights (was up to 1.3x -> pale skin clipped to white); senpai house art uses 64 colours at a 60% mix (was 32 at 85%) and feathered ink. House look kept.
+- **Wrong-era pictures** (adult Shikamaru and Temari on a teen-exam Reel): ranker and final checker treat same characters in a later period as a poor fit; the checker may tag washed-out/banded frames "lowres" (swapped automatically); a filler or wrong-era first/last shot caps the edit at 6.
+- **Director notes cut at 400 chars**: the hook note never reached the rewrite. All notes now go.
+- **Owner's 9 Dec "9:16 fills the screen" decision (388f7ea) never reached the renderer**: cinematic.prepare boxed 480x864. Fixed; the "boxed" label now matches what renders (wide >= 900 px tall pans full screen).
+Not changed: the watermark (sits above IG's bottom UI on purpose); the Planner's brief asked for a Tayuya-rescue beat that no fact (nor Wikipedia) supports - the Director already flags this; no fixed rule added.
+Watch: the next renders' faces and the "shots_boxed" number (should drop).
+
+---
+
 # Session handoff: 10 Dec 2026, evening (latest; read this first)
 
 **State:** automation is OFF (the owner turns it on) and the posting limit is ON. main is at b627845 with 646 tests green.

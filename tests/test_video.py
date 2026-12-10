@@ -371,8 +371,18 @@ class ImageInspectorTests(unittest.TestCase):
         """The upscale limit still guards the case it was written for: filling the frame with a landscape
         picture means cutting most of it away, which is worse than showing all of it small."""
         from video.image_check import full_bleed_ok
-        for w, h in [(1600, 900), (1024, 768), (800, 800), (540, 1260)]:
+        for w, h in [(1280, 720), (1024, 768), (800, 800), (540, 1260)]:
             self.assertFalse(full_bleed_ok(w, h), f"{w}x{h} would have to be cropped to fit")
+
+    def test_label_matches_what_the_renderer_does(self):
+        """10 Dec: the report said 8 of 9 shots were boxed, but the renderer panned the tall wide ones full screen,
+        and boxed a 480x864 picture the label called full screen. Both now follow cinematic.prepare."""
+        from PIL import Image
+        from video import cinematic
+        from video.image_check import full_bleed_ok
+        self.assertTrue(full_bleed_ok(1600, 900), "a wide picture 900 tall is panned full screen")
+        frame = cinematic.prepare(Image.new("RGB", (480, 864), (200, 100, 50)), "none")
+        self.assertEqual(frame.getpixel((10, frame.height // 2)), (200, 100, 50), "a 9:16 picture fills the frame")
 
     def test_drawn_frame_with_invented_lettering_is_rejected(self):
         """10 Dec: a locally drawn frame had gibberish katakana at the bottom. Drawn frames are checked as "scene"

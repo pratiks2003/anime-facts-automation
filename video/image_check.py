@@ -51,6 +51,7 @@ BAD_LABELS = {  # kind -> prompts (probabilities are summed per kind)
     "nsfw": ["explicit sexual or nude content"],
 }
 UPSCALE_FULL = 1.6  # how far a picture that must ALSO be cropped may be enlarged to fill the frame
+PAN_MIN_HEIGHT = 900  # a wide picture at least this tall fills the screen: the renderer pans across it
 PORTRAIT_TOLERANCE = 0.12  # how far off the output's shape a picture may be and still count as cut to fit
 
 
@@ -87,6 +88,9 @@ def full_bleed_ok(width: int, height: int, out_w: int = 1080, out_h: int = 1920)
     have = width / height
     if abs(have - want) <= want * PORTRAIT_TOLERANCE:
         return True
+    if have > 1.0 and height >= PAN_MIN_HEIGHT:
+        return True  # the renderer fills the screen with it and pans across (cinematic.prepare); 10 Dec: the report
+        #              called these "boxed", 8 of 9 shots on the Shikamaru Reel, while the viewer saw them full screen
     return max(out_w / width, out_h / height) <= UPSCALE_FULL
 
 

@@ -21,7 +21,8 @@ from .tts import Narration, Word
 from .visuals import H, W, base_background, clean_text, cover, font, pill, theme_for
 
 OVERSCAN = 1.16
-PAN_MIN_HEIGHT = 900   # wide pictures at least this tall fill the screen and pan (<= ~2.5x upscale stays sharp)
+# wide pictures at least this tall fill the screen and pan (<= ~2.5x upscale stays sharp); shared with the shot picker
+from .image_check import PAN_MIN_HEIGHT, PORTRAIT_TOLERANCE  # noqa: E402
 STOPWORDS = {"the", "a", "an", "and", "or", "but", "of", "to", "in", "on", "at", "for", "is", "it", "its", "this", "that",
              "with", "as", "by", "be", "are", "was", "were", "from", "his", "her", "their", "they", "he", "she", "you",
              "your", "we", "our", "i", "my", "me", "so", "if", "not", "do", "does", "did", "just", "than", "then"}
@@ -75,6 +76,10 @@ def prepare(img: Image.Image, mode: str, landscape: str = "pan") -> Image.Image:
         wide = img.resize((max(size[0], int(size[1] * ratio)), size[1]), Image.LANCZOS)
         return grade(wide, mode)
     scale_needed = max(size[0] / img.width, size[1] / img.height)
+    if abs(ratio - W / H) <= (W / H) * PORTRAIT_TOLERANCE:
+        # Already the Reel's shape: fill the screen whatever its pixel count (owner, 9 Dec, 388f7ea). That decision
+        # reached the shot picker's label but not this function, so a 480x864 picture still sat boxed on a dim copy.
+        return grade(cover(img, size), mode)
     if ratio <= 0.75 and scale_needed > 1.6:  # small portrait (e.g. 460x690 poster): framed, at most 2x
         canvas = cover(img, (size[0] // 8, size[1] // 8)).filter(ImageFilter.GaussianBlur(4)).resize(size, Image.BILINEAR)
         canvas = ImageEnhance.Brightness(canvas).enhance(0.5)

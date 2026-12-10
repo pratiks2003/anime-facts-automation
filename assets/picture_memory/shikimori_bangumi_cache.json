@@ -1210,5 +1210,373 @@
     "https://shikimori.io/system/screenshots/original/f515e39f972f2b2027c74b7913ea00137a2d7d03.jpg?1701215449"
    ]
   }
+ },
+ "theapothecarydiariesseason3": {
+  "bangumi": {
+   "at": "2026-12-10T12:15:52+00:00",
+   "characters": [
+    {
+     "id": 61330,
+     "image": "https://lain.bgm.tv/pic/crt/l/63/84/61330_crt_GRcpk.jpg?r=1738768905",
+     "name": "猫猫",
+     "relation": "主角"
+    },
+    {
+     "id": 61331,
+     "image": "https://lain.bgm.tv/pic/crt/l/ef/15/61331_crt_p75Xe.jpg?r=1692970256",
+     "name": "壬氏",
+     "relation": "主角"
+    },
+    {
+     "id": 61332,
+     "image": "https://lain.bgm.tv/pic/crt/l/ae/0d/61332_crt_BEoT0.jpg?r=1692970399",
+     "name": "玉葉妃",
+     "relation": "配角"
+    },
+    {
+     "id": 61333,
+     "image": "https://lain.bgm.tv/pic/crt/l/87/fb/61333_crt_2A8kq.jpg?r=1692970325",
+     "name": "高順",
+     "relation": "配角"
+    },
+    {
+     "id": 138910,
+     "image": "https://lain.bgm.tv/pic/crt/l/e8/3f/138910_crt_2TQmU.jpg?r=1738396316",
+     "name": "梨花妃",
+     "relation": "配角"
+    },
+    {
+     "id": 138911,
+     "image": "https://lain.bgm.tv/pic/crt/l/62/94/138911_crt_iBf2B.jpg",
+     "name": "里樹妃",
+     "relation": "配角"
+    },
+    {
+     "id": 138912,
+     "image": "https://lain.bgm.tv/pic/crt/l/46/aa/138912_crt_9YJFU.jpg?r=1738396227",
+     "name": "阿多妃",
+     "relation": "配角"
+    },
+    {
+     "id": 138913,
+     "image": "https://lain.bgm.tv/pic/crt/l/d0/20/138913_crt_wmBiD.jpg?r=1738396177",
+     "name": "李白",
+     "relation": "配角"
+    },
+    {
+     "id": 140190,
+     "image": "https://lain.bgm.tv/pic/crt/l/ee/e8/140190_crt_3ISNp.jpg",
+     "name": "梅梅",
+     "relation": "配角"
+    },
+    {
+     "id": 140191,
+     "image": "https://lain.bgm.tv/pic/crt/l/ed/0d/140191_crt_Xkdkx.jpg",
+     "name": "白鈴",
+     "relation": "配角"
+    },
+    {
+     "id": 140192,
+     "image": "https://lain.bgm.tv/pic/crt/l/23/b5/140192_crt_ucGr7.jpg",
+     "name": "女華",
+     "relation": "配角"
+    },
+    {
+     "id": 140193,
+     "image": "https://lain.bgm.tv/pic/crt/l/0f/c6/140193_crt_447l1.jpg",
+     "name": "やり手婆",
+     "relation": "配角"
+    },
+    {
+     "id": 140194,
+     "image": "https://lain.bgm.tv/pic/crt/l/96/4a/140194_crt_9vgt4.jpg",
+     "name": "羅門",
+     "relation": "配角"
+    },
+    {
+     "id": 140195,
+     "image": "https://lain.bgm.tv/pic/crt/l/d6/a0/140195_crt_836g8.jpg?r=1735717804",
+     "name": "虞淵",
+     "relation": "配角"
+    },
+    {
+     "id": 140205,
+     "image": "https://lain.bgm.tv/pic/crt/l/97/94/140205_crt_Vanvs.jpg",
+     "name": "皇帝",
+     "relation": "配角"
+    },
+    {
+     "id": 142308,
+     "image": "https://lain.bgm.tv/pic/crt/l/e7/18/142308_crt_prR2S.jpg",
+     "name": "馬閃",
+     "relation": "配角"
+    },
+    {
+     "id": 143343,
+     "image": "https://lain.bgm.tv/pic/crt/l/85/81/143343_crt_3J52L.jpg",
+     "name": "河南",
+     "relation": "配角"
+    },
+    {
+     "id": 143344,
+     "image": "https://lain.bgm.tv/pic/crt/l/cb/20/143344_crt_sX8MQ.jpg?r=1734824495",
+     "name": "子翠",
+     "relation": "配角"
+    },
+    {
+     "id": 143345,
+     "image": "https://lain.bgm.tv/pic/crt/l/bf/f4/143345_crt_yF77y.jpg?r=1703686944",
+     "name": "翠苓",
+     "relation": "配角"
+    },
+    {
+     "id": 143346,
+     "image": "https://lain.bgm.tv/pic/crt/l/8c/7e/143346_crt_f4I41.jpg?r=1703686959",
+     "name": "漢羅漢",
+     "relation": "配角"
+    },
+    {
+     "id": 143347,
+     "image": "https://lain.bgm.tv/pic/crt/l/40/1f/143347_crt_j2k22.jpg?r=1739006834",
+     "name": "鳳仙",
+     "relation": "配角"
+    },
+    {
+     "id": 143349,
+     "image": "https://lain.bgm.tv/pic/crt/l/04/96/143349_crt_IliKP.jpg",
+     "name": "趙迂",
+     "relation": "配角"
+    },
+    {
+     "id": 143350,
+     "image": "https://lain.bgm.tv/pic/crt/l/9d/a5/143350_crt_4arr9.jpg?r=1700002139",
+     "name": "毛毛",
+     "relation": "配角"
+    },
+    {
+     "id": 143501,
+     "image": "https://lain.bgm.tv/pic/crt/l/32/26/143501_crt_8xSwj.jpg",
+     "name": "漢羅半",
+     "relation": "配角"
+    },
+    {
+     "id": 143502,
+     "image": "https://lain.bgm.tv/pic/crt/l/30/83/143502_crt_7Ppr2.jpg",
+     "name": "陸孫",
+     "relation": "配角"
+    },
+    {
+     "id": 143503,
+     "image": "https://lain.bgm.tv/pic/crt/l/90/e9/143503_crt_AxGXE.jpg",
+     "name": "梓琳",
+     "relation": "配角"
+    },
+    {
+     "id": 143504,
+     "image": "https://lain.bgm.tv/pic/crt/l/f1/5f/143504_crt_CH434.jpg",
+     "name": "白娘々",
+     "relation": "配角"
+    },
+    {
+     "id": 143561,
+     "image": "https://lain.bgm.tv/pic/crt/l/9c/ef/143561_crt_Gfz89.jpg?r=1739006498",
+     "name": "水蓮",
+     "relation": "配角"
+    },
+    {
+     "id": 170879,
+     "image": "https://lain.bgm.tv/pic/crt/l/8e/36/170879_crt_Jeh7o.jpg?r=1738912422",
+     "name": "愛凛",
+     "relation": "配角"
+    },
+    {
+     "id": 171444,
+     "image": "https://lain.bgm.tv/pic/crt/l/bd/41/171444_crt_745oA.jpg?r=1739554222",
+     "name": "右叫",
+     "relation": "配角"
+    },
+    {
+     "id": 175710,
+     "image": "https://lain.bgm.tv/pic/crt/l/09/ab/175710_crt_x5P52.jpg?r=1746841590",
+     "name": "音操",
+     "relation": "配角"
+    },
+    {
+     "id": 177441,
+     "image": "https://lain.bgm.tv/pic/crt/l/e6/3b/177441_crt_3g1go.jpg?r=1749275147",
+     "name": "左膳",
+     "relation": "配角"
+    },
+    {
+     "id": 224303,
+     "image": "https://lain.bgm.tv/pic/crt/l/5b/10/224303_crt_zEkNx.jpg",
+     "name": "玉袁",
+     "relation": "配角"
+    },
+    {
+     "id": 224304,
+     "image": "https://lain.bgm.tv/pic/crt/l/10/75/224304_crt_0r90V.jpg",
+     "name": "卯柳",
+     "relation": "配角"
+    },
+    {
+     "id": 224305,
+     "image": "https://lain.bgm.tv/pic/crt/l/c2/b4/224305_crt_9yxm6.jpg",
+     "name": "ナレーション",
+     "relation": "旁白"
+    },
+    {
+     "id": 224322,
+     "image": "https://lain.bgm.tv/pic/crt/l/41/38/224322_crt_HZg9y.jpg",
+     "name": "二番",
+     "relation": "配角"
+    },
+    {
+     "id": 225199,
+     "image": "https://lain.bgm.tv/pic/crt/l/5b/d8/225199_crt_eM3D3.jpg",
+     "name": "主人",
+     "relation": "闲角"
+    },
+    {
+     "id": 225957,
+     "image": "https://lain.bgm.tv/pic/crt/l/bc/bf/225957_crt_6JkLR.jpg",
+     "name": "父親",
+     "relation": "闲角"
+    },
+    {
+     "id": 225958,
+     "image": "https://lain.bgm.tv/pic/crt/l/28/f7/225958_crt_422R5.jpg",
+     "name": "梓琳姉",
+     "relation": "配角"
+    },
+    {
+     "id": 226566,
+     "image": "https://lain.bgm.tv/pic/crt/l/ab/64/226566_crt_aUPPr.jpg",
+     "name": "侍女",
+     "relation": "闲角"
+    },
+    {
+     "id": 227749,
+     "image": "https://lain.bgm.tv/pic/crt/l/8e/7b/227749_crt_pQ9W1.jpg",
+     "name": "虞淵妹",
+     "relation": "闲角"
+    },
+    {
+     "id": 227750,
+     "image": "https://lain.bgm.tv/pic/crt/l/d6/6a/227750_crt_PGA04.jpg",
+     "name": "旦那",
+     "relation": "闲角"
+    },
+    {
+     "id": 227751,
+     "image": "https://lain.bgm.tv/pic/crt/l/99/a7/227751_crt_lU3WF.jpg",
+     "name": "長男",
+     "relation": "闲角"
+    },
+    {
+     "id": 227752,
+     "image": "https://lain.bgm.tv/pic/crt/l/1d/13/227752_crt_ZETRD.jpg",
+     "name": "次男",
+     "relation": "闲角"
+    },
+    {
+     "id": 227753,
+     "image": "https://lain.bgm.tv/pic/crt/l/fd/05/227753_crt_5IcB5.jpg",
+     "name": "娘",
+     "relation": "闲角"
+    },
+    {
+     "id": 228289,
+     "image": "https://lain.bgm.tv/pic/crt/l/e5/80/228289_crt_bTNnR.jpg",
+     "name": "地主",
+     "relation": "闲角"
+    },
+    {
+     "id": 228310,
+     "image": "https://lain.bgm.tv/pic/crt/l/1b/ca/228310_crt_0a5l0.jpg",
+     "name": "おかみ",
+     "relation": "闲角"
+    },
+    {
+     "id": 228787,
+     "image": "https://lain.bgm.tv/pic/crt/l/96/a9/228787_crt_48Y37.jpg",
+     "name": "馬借",
+     "relation": "闲角"
+    },
+    {
+     "id": 228788,
+     "image": "https://lain.bgm.tv/pic/crt/l/18/cf/228788_crt_wc2K3.jpg",
+     "name": "小母さん",
+     "relation": "闲角"
+    },
+    {
+     "id": 229184,
+     "image": "https://lain.bgm.tv/pic/crt/l/7e/76/229184_crt_mTaAJ.jpg",
+     "name": "異母姉",
+     "relation": "配角"
+    },
+    {
+     "id": 229739,
+     "image": "https://lain.bgm.tv/pic/crt/l/57/e4/229739_crt_7WgWW.jpg",
+     "name": "仕立て屋",
+     "relation": "闲角"
+    },
+    {
+     "id": 229740,
+     "image": "https://lain.bgm.tv/pic/crt/l/21/d6/229740_crt_baajo.jpg",
+     "name": "女中",
+     "relation": "闲角"
+    },
+    {
+     "id": 229741,
+     "image": "https://lain.bgm.tv/pic/crt/l/a7/df/229741_crt_XPpFl.jpg",
+     "name": "監視の男",
+     "relation": "闲角"
+    },
+    {
+     "id": 229742,
+     "image": "https://lain.bgm.tv/pic/crt/l/ea/0e/229742_crt_HZaAi.jpg",
+     "name": "女性",
+     "relation": "闲角"
+    }
+   ],
+   "id": 568244
+  },
+  "shikimori": {
+   "at": "2026-12-10T12:15:52+00:00",
+   "id": 61987,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/311f6d5f44e6a12e81f6e45b3495a31f3e625a55.jpg",
+    "https://shikimori.io/system/screenshots/original/6a50c72fb4e4946f76f039bf7d3bc8bbd8218f79.jpg",
+    "https://shikimori.io/system/screenshots/original/3b7c90c9d00005dd9828b9118f866ae6d495549b.jpg",
+    "https://shikimori.io/system/screenshots/original/3563b5dbcd6f6957ac22cba68be1cdc3a4eb9a57.jpg",
+    "https://shikimori.io/system/screenshots/original/58c16e4c039594f331a12955b1f3ec475b1eb178.jpg",
+    "https://shikimori.io/system/screenshots/original/e8ab9493309d65c85c13f8f196266e276ae383bc.jpg",
+    "https://shikimori.io/system/screenshots/original/a2e78955c10fcc47b5f14c23dae1117c375dddc4.jpg",
+    "https://shikimori.io/system/screenshots/original/1e4b2b0cc03b65b3115794b3a840b99e2b8431bc.jpg",
+    "https://shikimori.io/system/screenshots/original/8b7ab71b78b65abc46ffdb9f2662f96fc520e30a.jpg",
+    "https://shikimori.io/system/screenshots/original/c09121630a9c301dbdb1ca5029b1c55f2bff97a3.jpg",
+    "https://shikimori.io/system/screenshots/original/4eaf639a01e695504aaff3ad40181559a0957b87.jpg",
+    "https://shikimori.io/system/screenshots/original/ab266e23daedc69018806c814cd76ca85cc5dea2.jpg",
+    "https://shikimori.io/system/screenshots/original/91b42bdb30cc59ca72c6a1f00457f48d0d6b661b.jpg",
+    "https://shikimori.io/system/screenshots/original/4060e832d51301c5290abf4243ea5988b57837f7.jpg",
+    "https://shikimori.io/system/screenshots/original/2554b86a399c20c6ea46ec873ac7352e5ea416e2.jpg",
+    "https://shikimori.io/system/screenshots/original/7bee2582dc87ac1ee25bf7878e3cf7ce3147a09a.jpg",
+    "https://shikimori.io/system/screenshots/original/56c22c3ad2599db158e07906c1f3813b3ce82ed3.jpg",
+    "https://shikimori.io/system/screenshots/original/b34be9992a87e16cf7eb1a7c931391c36ba517e6.jpg",
+    "https://shikimori.io/system/screenshots/original/669a7022a77baa0dd1aa5a2d97fe6bc2875c5498.jpg",
+    "https://shikimori.io/system/screenshots/original/8aaba20b8d9701a1e0ad7c89d59041286d1b9f43.jpg",
+    "https://shikimori.io/system/screenshots/original/54d5764b3d5c9a02da1feb7ae6f33d42b358391c.jpg",
+    "https://shikimori.io/system/screenshots/original/3e295b2662844c7cb6f2c9f5963d2e8cbf7eba5e.jpg",
+    "https://shikimori.io/system/screenshots/original/1765d2ed76c2344b6acd9efb1ce6cd99bfc04df7.jpg",
+    "https://shikimori.io/system/screenshots/original/23c515f206ddc4dac53dba5d0b2d962b74d61ccb.jpg",
+    "https://shikimori.io/system/screenshots/original/b52fe2de4b32aab6ee948968aca005b99dce8f73.jpg",
+    "https://shikimori.io/system/screenshots/original/576e8da9a0902d84ed261ab9adc2e7a840412324.jpg",
+    "https://shikimori.io/system/screenshots/original/65242cc39736252501f06ae9f6cac14a50630bc5.jpg",
+    "https://shikimori.io/system/screenshots/original/d21553ecc787a63c3e0beae89433131543e51bd5.jpg",
+    "https://shikimori.io/system/screenshots/original/e6a325eb233e1210a981d581cb057a13ae1325e2.jpg",
+    "https://shikimori.io/system/screenshots/original/efaba890ff5189baa27296b3c6bb64dbe91ca761.jpg"
+   ]
+  }
  }
 }

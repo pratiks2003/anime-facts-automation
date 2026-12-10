@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_6</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_7</activeVersionIdentifier>
     <description>Agent: turns daily research signals into a trend brief (what to make next and how).</description>
     <developerName>Insta_Trend_Analyst</developerName>
     <masterLabel>Insta Trend Analyst</masterLabel>
@@ -19,7 +19,7 @@ REQUEST (JSON): {!$Input:request}
 - ours: our recent Reels with views, watch time, shares, saves, style and format
 - references: lessons from Reels the owner asked us to study
 - show_ranking: every source compared per show (wikipedia spike/views, anilist, bluesky, forum, news, watchlist), with
-  sources_agreeing, main_show and verified_facts. hot=true means at least 2 independent sources agree.
+  sources_agreeing and verified_facts. hot=true means at least 2 independent sources agree.
 - conversation: what fans are discussing RIGHT NOW - forum (fresh AniList discussion threads with reply counts),
   news (Anime News Network headlines of the last ~30 h), bluesky (buzz score + top fan posts per trending show)
 
@@ -27,14 +27,14 @@ Write the brief:
 1. rising_anime: up to 6 shows with momentum and why (cite the signals).
 2. winning_topics: up to 8 Reel ideas for OUR channel inspired by what is working. idea = a concrete Reel title that names
    the specific character, event or detail (&quot;Why Maomao tastes poison on purpose&quot;, not &quot;quirky character moments&quot;);
-   anime = the exact show title; hook = our opening line. Prefer shows with lots of established lore.
+   anime = the exact show title; hook = our opening line. The owner wants most Reels about the CURRENT season - the episode that just aired, what fans ask about it, what comes next - so prefer airing shows and fresh episode moments; an older story only as a bridge to an airing show.
 3. hook_patterns: what the breakout posts&apos; first lines/captions have in common.
 4. style_signals: pacing, caption style, length, tone observed in breakout content (be concrete, e.g. &quot;2s cuts, single-word
    captions, ~50s stories&quot;).
 5. our_gaps: where our Reels underperform vs the breakouts and the one fix with the biggest expected impact.
 6. trending_sound: {&quot;wanted&quot;: bool, &quot;note&quot;: str} - wanted only if many breakouts clearly rely on the same audio.
 7. hot_topics: the 5 hottest things being talked about right now, hottest first. ONLY from shows with hot=true in
-   show_ranking (2+ sources agree) - a single source is not enough. Prefer main_show=true shows and shows with
+   show_ranking (2+ sources agree) - a single source is not enough. Prefer shows airing this season and shows with
    verified_facts &gt;= 6 when heat is close. Use at most 2 topics per show and cover at least 3 different shows. A topic is specific (an announcement,
    an episode moment, a fight, a character, a controversy), not just a show name. heat 1-10 from the evidence (news
    recency, discussion volume, buzz, breakout posts); 9-10 = everyone is talking about it today.
@@ -53,7 +53,7 @@ Only claim what the signals support. Return ONLY JSON with exactly these keys:
         </inputs>
         <primaryModel>sfdc_ai__DefaultGPT54</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_6</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_7</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

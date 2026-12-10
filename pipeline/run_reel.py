@@ -1230,6 +1230,21 @@ EVERGREEN_ORDER = ["Hidden Details", "Backstory", "Fact", "Fan Theory", "Who Wou
                    "Behind the Scenes"]
 
 
+def current_season_pick(in_bank) -> Optional[str]:
+    """An airing show whose newest episode the desk has told (verified facts ready), not already in the bank: the
+    most recently aired first. None when the desk has nothing - the old fallback then decides."""
+    try:
+        from pipeline.episodes import load_state
+
+        shows = [s for s in load_state().get("shows") or [] if s.get("latest_facts", 0) >= 3
+                 and not any(same_show(s["name"], b) for b in in_bank or [])]
+    except Exception:
+        return None
+    shows.sort(key=lambda s: (-(s.get("last_aired_at") or 0) if s.get("told_episode") == s.get("last_episode")
+                              else 0, -(s.get("popularity") or 0)))
+    return shows[0]["name"] if shows else None
+
+
 def vary_format(fmt: str, last_format: str, seed: str = "") -> str:
     """A different format from the last Reel's.
 
@@ -1483,10 +1498,15 @@ def generate(args, sf) -> int:
     # A show or a format repeated on purpose is a decision, not a mistake: the agents see recent_reels and the
     # scoreboard, so covering a hot show twice can be exactly right. Code only breaks a repeat it chose itself.
     if not decision and not directive:
-        new_format = vary_format(args.format, last.get("format", ""), cid)
-        if new_format != args.format:
-            log(f"nobody planned this Reel and the placeholder format repeats the last one; using {new_format}")
-            args.format = new_format
+        pick = current_season_pick(in_bank) if not args.anime and not args.topic else None
+        if pick:  # nobody decided: the owner's direction (11 Dec) - the newest episode of an airing show
+            log(f"nobody planned this Reel: the newest told episode of an airing show, {pick} (owner's current-season direction)")
+            args.format, anime_hint, hot_topic = "Episode Breakdown", pick, None
+        else:
+            new_format = vary_format(args.format, last.get("format", ""), cid)
+            if new_format != args.format:
+                log(f"nobody planned this Reel and the placeholder format repeats the last one; using {new_format}")
+                args.format = new_format
     if hot_topic and not args.anime and not args.topic and hot_topic.get("anime"):
         anime_hint, topic = str(hot_topic["anime"]), str(hot_topic.get("topic") or "")
         log(f"hot topic (heat {hot_topic.get('heat')}{', breaking' if decision.get('breaking') else ''}): "

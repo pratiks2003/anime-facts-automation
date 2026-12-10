@@ -62,6 +62,31 @@ FORMAT_GUIDE: Dict[str, Dict[str, str]] = {
     "Just Announced": {"mode": "fact", "shape": "Fresh announcements with buzz, exact status (announced / premieres DATE). "
                        + FREE_SHAPE,
                        "tone": "breaking news excitement"},
+    # Current season (owner, 11 Dec). Facts tagged ep-N come from the episode's own summary; the Reel carries a spoiler
+    # label. Guesses about what comes next live in 'what_if' scenes as questions, never as claims.
+    "Episode Breakdown": {"mode": "fact", "shape": "The episode that just aired, its biggest moments told so a fan who "
+                          "watched relives them and one who did not wants to start. Name the episode number. "
+                          "End by asking about the moment that hit hardest. " + FREE_SHAPE,
+                          "tone": "'did you SEE that' water-cooler energy"},
+    "Fans Are Asking": {"mode": "theory", "shape": "The question this episode leaves fans with: what the episode shows "
+                        "(cited 'fact' scenes), the possibilities in 'theory' scenes said as questions, then hand the "
+                        "question to the viewer. " + FREE_SHAPE,
+                        "tone": "friend arguing about last night's episode"},
+    "Before Next Episode": {"mode": "fact", "shape": "Where the story stands after the newest episode, what is at stake, "
+                            "and when the next one airs (from the facts). Questions, not predictions. " + FREE_SHAPE,
+                            "tone": "countdown hype"},
+    "Predictions": {"mode": "theory", "shape": "Threads the newest episode left open (cited) and what each could lead to, "
+                    "every guess in a 'theory' scene framed as a question; ask for their prediction. " + FREE_SHAPE,
+                    "tone": "detective board, honest that they are guesses"},
+    "Season So Far": {"mode": "fact", "shape": "The season's story in order for someone behind or new, ending where the "
+                      "newest episode left off and when the next one airs. " + FREE_SHAPE,
+                      "tone": "fast catch-up recap"},
+    "Hidden Gem": {"mode": "fact", "shape": "An airing show most people are not watching yet: its premise, its best moment "
+                   "so far, why to start now. " + FREE_SHAPE,
+                   "tone": "'you are sleeping on this' recommendation"},
+    "Week In Anime": {"mode": "fact", "shape": "This week's biggest moments across several airing shows, one show per "
+                      "scene with a tag like the show and episode; ask which moment won the week.",
+                      "tone": "weekly highlight reel"},
 }
 MODES = {"fact", "theory", "what_if", "ranking"}
 
@@ -98,7 +123,7 @@ HARD RULES (violations are rejected):
    Always also write "image_prompt" (used as fallback if no good official image exists).
 7. "caption": 2-4 short lines with emojis, ending in a question that invites comments. No hashtags in it.
 8. "hashtags": exactly 5, most effective mix: #anime, the show (e.g. #onepiece), a character tag, 2 niche/format tags.
-9. Avoid major spoilers unless the fact is already marked spoiler low/none.
+9. Avoid major spoilers unless the fact is already marked spoiler low/none - EXCEPT on a current-season Reel (CONTEXT says SPOILERS for episode N): the episode's beats are the point, the Reel carries a spoiler label, so tell them plainly. Say \"this week's episode\" / \"episode N\" only as the facts date it.
 10. Times: only mention a time if it matters, and write it as "Friday 9 PM IST" (never "India time").
 Return ONLY JSON matching this shape:
 {"title": str, "mood": "hype"|"mystery"|"sad"|"default",

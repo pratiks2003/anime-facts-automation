@@ -107,11 +107,43 @@ public with sharing class ShowrunnerEvents {
             }
         } catch (Exception e) {
         }
+        parts.add(airingNow());
         try {
             parts.add(ReelQueue.summary());
         } catch (Exception e) {
         }
         return parts.isEmpty() ? '' : '\n\n' + String.join(parts, '\n');
+    }
+
+    /**
+     * The owner's direction (11 Dec) and the season the episode desk sees (pipeline/episodes.py writes the playbook key
+     * airing_now every few hours): each airing show, its newest episode, whether its verified facts are ready, the next
+     * air time. Without this the Planner only knew shows we had already posted.
+     */
+    @TestVisible
+    static String airingNow() {
+        String text = 'OWNER\'S DIRECTION (11 Dec): most Reels are about the CURRENT season - the episode that just aired, '
+            + 'what fans are asking about it, what comes next - so the fans watching right now find us. Older stories once '
+            + 'in a while, best as a bridge to an airing show. Current-season formats: Episode Breakdown, Fans Are Asking, '
+            + 'Before Next Episode, Predictions, Season So Far, Hidden Gem, Week In Anime (format field, exact name). They are '
+            + 'built from verified episode facts: pick a show below whose line has facts ready, or search_the_web for a '
+            + 'recap of its newest episode and put the links in your plan notes - the pipeline reads those pages and keeps '
+            + 'only what it can quote. Never on a streaming site.';
+        try {
+            List<Agent_Playbook__c> rows = [SELECT Value__c FROM Agent_Playbook__c WHERE Key__c = 'airing_now' LIMIT 1];
+            Object v = rows.isEmpty() ? null : ShowrunnerSupport.parse(rows[0].Value__c);
+            if (v instanceof Map<String, Object> && ((Map<String, Object>) v).get('lines') instanceof List<Object>) {
+                List<String> lines = new List<String>();
+                for (Object o : (List<Object>) ((Map<String, Object>) v).get('lines')) {
+                    if (lines.size() < 15) lines.add(String.valueOf(o));
+                }
+                text += '\nAIRING NOW (updated ' + String.valueOf(((Map<String, Object>) v).get('updated_at')) + ' UTC): '
+                    + String.join(lines, '; ');
+            }
+        } catch (Exception e) {
+            // evidence is a help, never a blocker
+        }
+        return text;
     }
 
     /**

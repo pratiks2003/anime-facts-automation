@@ -63,9 +63,10 @@ def attach_citations(script: dict, facts: List[dict]) -> None:
 def format_choices(scheduled: str) -> List[dict]:
     """Every format is allowed in every slot: the Strategist picks what today's trends call for.
     (The weekly rotation's `scheduled` format is only a fallback / variety hint.)"""
-    from .planner import NEWS_FORMATS
+    from .planner import EPISODE_FORMATS, NEWS_FORMATS
 
-    return [{"name": name, "about": guide.get("shape", "")[:220], "kind": "news" if name in NEWS_FORMATS else "evergreen"}
+    return [{"name": name, "about": guide.get("shape", "")[:220],
+             "kind": "current season" if name in EPISODE_FORMATS else "news" if name in NEWS_FORMATS else "evergreen"}
             for name, guide in FORMAT_GUIDE.items()]
 
 

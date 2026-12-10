@@ -79,6 +79,15 @@ private class ShowrunnerActionsTest {
     }
 
     @IsTest
+    static void thePlannerSeesTheSeasonAndTheOwnersDirection() {
+        insert new Agent_Playbook__c(Name = 'airing_now', Key__c = 'airing_now', Value__c = '{"updated_at":"2026-12-11T00:00:00",'
+            + '"lines":["Black Clover Season 2 | ep 10 aired 5 days ago, 6 verified facts for ep 10 | ep 11 airs Sat 12 Dec 19:30 IST"]}');
+        String ev = ShowrunnerEvents.planningEvidence();
+        Assert.isTrue(ev.contains('OWNER\'S DIRECTION') && ev.contains('Episode Breakdown'), ev);
+        Assert.isTrue(ev.contains('AIRING NOW') && ev.contains('ep 11 airs Sat 12 Dec'), ev);
+    }
+
+    @IsTest
     static void evidenceNeverBlocksAPlan() {
         // A Planner with no numbers still plans: evidence is a help, not a precondition.
         Assert.isNotNull(ShowrunnerEvents.planningEvidence());

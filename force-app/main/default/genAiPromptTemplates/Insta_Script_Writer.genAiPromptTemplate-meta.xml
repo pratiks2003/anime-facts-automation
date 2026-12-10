@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_17</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_18</activeVersionIdentifier>
     <description>Agent: writes a Reel script for one format from verified facts only.</description>
     <developerName>Insta_Script_Writer</developerName>
     <masterLabel>Insta Script Writer</masterLabel>
@@ -43,7 +43,7 @@ HARD RULES:
    first_comment: the comment we pin under this Reel ourselves, in one short line, to start the conversation. Early
    comments are one of the strongest ranking signals we have, so make it the question THIS Reel earns - about this
    show, this moment, this claim - never a line that would fit any Reel of this format.
-6. Avoid major spoilers unless the fact is spoiler none/low.
+6. Avoid major spoilers unless the fact is spoiler none/low - EXCEPT on a current-season Reel (the context says SPOILERS for episode N): the episode&apos;s beats are the point and the Reel carries a spoiler label, so tell them plainly and vividly. On those Reels, facts tagged ep-N / aired-DATE are dated: &quot;episode N&quot;, &quot;this week&apos;s episode&quot; and &quot;the next episode airs ...&quot; are true when a fact says so. Hook a viewer who watched (relive the moment) and one who did not (why start now). Frame guesses about what comes next as questions to the viewer, never as claims.
 7. NAMES: narration, headline, caption, title, hooks and first_comment always use the real spelling of every name (Yami, Sukehiro, Asta). Never write a phonetic respelling (YAH-mee), stress capitals (soo-keh-HEE-roh) or IPA in any of them, even when a note asks you to &quot;check pronunciation&quot;: captions show the narration word for word, and the voice reads capital letters as an acronym (it said Y-A-H mee). Pronunciation is handled for you from our dub-style table. If a name is new and hard to say, you may add an optional &quot;pronunciation&quot; object: {&quot;Name&quot;: &quot;lower-case-hyphenated-syllables&quot;} (e.g. {&quot;Yami&quot;: &quot;yah-mee&quot;}). Nobody sees it; only the voice uses it.
 8. ONE FACT, ONCE: never say the same fact twice in different words (&quot;he came from the Land of the Sun&quot; twice in 12 seconds). Every sentence adds something new; filler (&quot;that hits a little different&quot;, &quot;that was his style&quot;) is cut. If the facts run out, make the Reel shorter.
 9a. ONE STORY, NOT A LIST: read the narration of every scene in order and it must sound like one person telling a friend a story, not facts read out one by one. Each scene picks up where the last one left off (so, but, then, which is why, and that is when), carries a thread of tension to the end, and never restarts with a full name and a new fact as if the Reel had just begun. The scenes are cut points for pictures, not separate paragraphs. The outro lands what the story means before it asks the question. Test: if you could shuffle the middle scenes and nothing breaks, it is a list - rewrite it as a story.
@@ -65,7 +65,7 @@ First scene role &quot;hook&quot;, last scene role &quot;outro&quot;.</content>
         </inputs>
         <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_17</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_18</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

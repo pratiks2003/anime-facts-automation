@@ -201,3 +201,22 @@ class EpisodePlanTests(unittest.TestCase):
         self.assertEqual(script["scenes"][0]["fx"], [{"fx": "label", "text": "EP 9 SPOILERS"}])
         self.assertTrue(script["caption"].startswith("⚠️ Spoilers: Blue Box Season 2 Episode 9\n"))
         self.assertIsNone(spoiler_label({"scenes": [{}]}, "Backstory", facts))
+
+
+class FallbackPickTests(unittest.TestCase):
+    def test_nobody_planned_means_the_newest_told_episode_not_in_the_bank(self):
+        from unittest import mock
+
+        from pipeline import run_reel
+
+        state = {"shows": [
+            {"name": "Black Clover Season 2", "latest_facts": 6, "told_episode": 10, "last_episode": 10,
+             "last_aired_at": 100, "popularity": 118000},
+            {"name": "Blue Box Season 2", "latest_facts": 5, "told_episode": 9, "last_episode": 9,
+             "last_aired_at": 200, "popularity": 57000},
+            {"name": "Overgeared", "latest_facts": 0, "told_episode": None, "last_episode": 11,
+             "last_aired_at": 300, "popularity": 85000}]}
+        with mock.patch("pipeline.episodes.load_state", return_value=state):
+            self.assertEqual(run_reel.current_season_pick([]), "Blue Box Season 2")
+            self.assertEqual(run_reel.current_season_pick(["Blue Box Season 2"]), "Black Clover Season 2")
+            self.assertIsNone(run_reel.current_season_pick(["Blue Box Season 2", "Black Clover Season 2"]))

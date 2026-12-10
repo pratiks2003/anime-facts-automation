@@ -196,6 +196,18 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Black Clover Season 2",
+      "aliases": [
+        "Black Clover 2nd Season"
+      ],
+      "anilist_id": 195604,
+      "knowledge_file": "black_clover_season_2.jsonl",
+      "id_prefix": "BCS",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

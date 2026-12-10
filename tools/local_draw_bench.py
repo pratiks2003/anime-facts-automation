@@ -64,10 +64,9 @@ def load(backend: str, taesd: bool, cache: str):
             OVStableDiffusionPipeline.from_pretrained(fused, export=True, compile=False,
                                                       torch_dtype=torch.float32).save_pretrained(ov_dir)
         pipe = OVStableDiffusionPipeline.from_pretrained(ov_dir, compile=False)
-        try:
+        if os.environ.get("OV_STATIC") == "1":
+            # optimum doubles the UNet batch for classifier-free guidance; with guidance 1.0 we run batch 1
             pipe.reshape(batch_size=1, height=SIZE[1], width=SIZE[0], num_images_per_prompt=1)
-        except Exception as exc:  # static shapes are faster; dynamic still works
-            print("reshape failed, staying dynamic:", exc)
         pipe.compile()
     pipe.scheduler = LCMScheduler.from_config(pipe.scheduler.config)
     return pipe

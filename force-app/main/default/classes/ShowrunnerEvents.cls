@@ -127,7 +127,7 @@ public with sharing class ShowrunnerEvents {
             + 'in a while, best as a bridge to an airing show. Current-season formats: Episode Breakdown, Fans Are Asking, '
             + 'Before Next Episode, Predictions, Season So Far, Hidden Gem, Week In Anime (format field, exact name). They are '
             + 'built from verified episode facts: pick a show below whose line has facts ready, or search_the_web for a '
-            + 'recap of its newest episode and put the links in your plan notes - the pipeline reads those pages and keeps '
+            + 'recap of its newest episode and put the links in your plan\'s brief - the pipeline reads those pages and keeps '
             + 'only what it can quote. Never on a streaming site.';
         try {
             List<Agent_Playbook__c> rows = [SELECT Value__c FROM Agent_Playbook__c WHERE Key__c = 'airing_now' LIMIT 1];

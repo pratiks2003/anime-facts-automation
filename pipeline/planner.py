@@ -63,6 +63,7 @@ class Plan:
     ingested: Dict[str, int] = field(default_factory=dict)
     media: List[dict] = field(default_factory=list)  # AniList media for news formats
     fresh_until: Optional[int] = None  # unix time the Reel's news goes old (the next episode airs)
+    episode: Optional[dict] = None  # {"show", "aliases", "number", "aired_at"}: the episode a current-season Reel tells
 
 
 def _daily_seed(*parts: str) -> int:
@@ -321,8 +322,12 @@ def episode_plan(llm, format_name: str, anime_hint: str, topic: str, store: Know
                + (f"SPOILERS for episode {newest}: the Reel opens with a spoiler label. " if spoiler and newest else "")
                + " ".join(f["content"] for f in extra[:2]))
     fresh = show.get("next_airing_at") if format_name != "Hidden Gem" else None
+    aired = (state.get("episodes", {}).get(f"{show.get('anilist_id')}:{newest}") or {}).get("aired_at") \
+        or (show.get("last_aired_at") if show.get("last_episode") == newest else None)
+    episode = {"show": entry["name"], "aliases": show.get("aliases", []), "number": newest, "aired_at": aired} \
+        if newest and aired else None
     return Plan(format_name, entry["name"], show.get("anilist_id"), facts + extra, context, extra_records=extra,
-                media=[], fresh_until=fresh)
+                media=[], fresh_until=fresh, episode=episode)
 
 
 def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", recent_ids: Optional[Set[str]] = None,

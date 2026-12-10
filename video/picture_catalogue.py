@@ -217,6 +217,26 @@ def wanted_subjects(script: dict, extra_records: Optional[List[dict]] = None) ->
     return subjects, moments
 
 
+def episode_pictures(script: dict, sources) -> List[str]:
+    """Stills of the very episode a current-season Reel tells: its fan wiki episode page and gallery."""
+    ep = script.get("episode") or {}
+    try:
+        from pipeline.episodes import fan_wiki_episode_page
+
+        found = fan_wiki_episode_page({"name": ep["show"], "aliases": ep.get("aliases") or []}, int(ep["number"]),
+                                      int(ep["aired_at"]))
+        if not found:
+            log(f"no fan wiki page for {ep.get('show')} episode {ep.get('number')}")
+            return []
+        wiki, page, _ = found
+        paths = [str(p) for p in wiki.page_pictures(page, Path(sources.cache), limit=16)]
+        log(f"episode {ep['number']} page {page!r}: {len(paths)} stills")
+        return paths
+    except Exception as exc:
+        log(f"episode stills unavailable ({type(exc).__name__}: {str(exc)[:120]})")
+        return []
+
+
 def harvest(script: dict, sources, extra_records: Optional[List[dict]] = None, banned: Iterable[str] = (),
             limit: int = MAX_CANDIDATES) -> List[str]:
     """Candidate pictures from every source, fingerprint-deduplicated, technically usable, at most `limit`."""
@@ -227,7 +247,8 @@ def harvest(script: dict, sources, extra_records: Optional[List[dict]] = None, b
     from .reject_list import MATCH_BITS, hamming
 
     subjects, moments = wanted_subjects(script, extra_records)
-    streams: List[Iterator[str]] = [sources.for_scene(m) for m in moments]
+    streams: List[Iterator[str]] = [iter(episode_pictures(script, sources))] if script.get("episode") else []
+    streams += [sources.for_scene(m) for m in moments]
     streams += [sources.for_subject(s) for s in subjects]
     streams.append(iter(sources.general()))
     banned = set(banned or ())

@@ -229,13 +229,9 @@ def date_strings(day: date) -> List[str]:
     return [day.strftime("%B %-d, %Y"), day.strftime("%-d %B %Y"), day.isoformat(), day.strftime("%B %-dth, %Y")]
 
 
-def fan_wiki_episode(show: dict, episode: int, aired_at: int, episode_title: str = "",
-                     opener: Callable = urllib.request.urlopen) -> Optional[dict]:
-    """The show's fan wiki page for this broadcast and its summary section.
-
-    Fan wikis name episode pages every way there is ("Episode 60", "Season 3 Episode 10", the episode's own title), so
-    the page is found by its air date - a search for the date string - and must carry that date in its own text.
-    """
+def fan_wiki_episode_page(show: dict, episode: int, aired_at: int, episode_title: str = "",
+                          opener: Callable = urllib.request.urlopen):
+    """(FandomWiki, page title, wikitext) of this broadcast's episode page, found by its air date; None if none."""
     try:
         from video.wiki_art import FandomWiki
     except Exception:
@@ -264,17 +260,31 @@ def fan_wiki_episode(show: dict, episode: int, aired_at: int, episode_title: str
             continue
         text = (data.get("parse") or {}).get("wikitext") or ""
         text = text.get("*", "") if isinstance(text, dict) else text
-        if not text or not any(d in text for d in dates):  # this broadcast, not the 2022 episode of the same number
-            continue
-        sections = re.split(r"\n==+\s*([^=\n]+?)\s*==+", text)
-        body = " ".join(sections[i + 1] for i in range(1, len(sections) - 1, 2)
-                        if re.search(r"synopsis|summary|plot|story|recap|premise", sections[i], re.I))
-        body = clean_wikitext(body)
-        if len(body) >= MIN_SUMMARY:
-            return {"source": "fan wiki", "url": f"https://{wiki.subdomain}.fandom.com/wiki/"
-                    + urllib.parse.quote(page.replace(" ", "_")), "license": "CC BY-SA 3.0", "source_type": "wiki",
-                    "title": episode_title or page, "text": body[:6000]}
+        if text and any(d in text for d in dates):  # this broadcast, not the 2022 episode of the same number
+            return wiki, page, text
     return None
+
+
+def fan_wiki_episode(show: dict, episode: int, aired_at: int, episode_title: str = "",
+                     opener: Callable = urllib.request.urlopen) -> Optional[dict]:
+    """The show's fan wiki page for this broadcast and its summary section.
+
+    Fan wikis name episode pages every way there is ("Episode 60", "Season 3 Episode 10", the episode's own title), so
+    the page is found by its air date - a search for the date string - and must carry that date in its own text.
+    """
+    found = fan_wiki_episode_page(show, episode, aired_at, episode_title, opener)
+    if not found:
+        return None
+    wiki, page, text = found
+    sections = re.split(r"\n==+\s*([^=\n]+?)\s*==+", text)
+    body = " ".join(sections[i + 1] for i in range(1, len(sections) - 1, 2)
+                    if re.search(r"synopsis|summary|plot|story|recap|premise", sections[i], re.I))
+    body = clean_wikitext(body)
+    if len(body) < MIN_SUMMARY:
+        return None
+    return {"source": "fan wiki", "url": f"https://{wiki.subdomain}.fandom.com/wiki/"
+            + urllib.parse.quote(page.replace(" ", "_")), "license": "CC BY-SA 3.0", "source_type": "wiki",
+            "title": episode_title or page, "text": body[:6000]}
 
 
 def episode_source(show: dict, episode: int, aired_at: int, opener: Callable = urllib.request.urlopen) -> Optional[dict]:
@@ -460,7 +470,8 @@ def airing_now(state: Optional[dict] = None, now: Optional[datetime] = None, lim
     state = state or load_state()
     now = now or datetime.now(timezone.utc)
     lines = []
-    for s in (state.get("shows") or [])[:limit]:
+    ordered = sorted(state.get("shows") or [], key=lambda s: (not s.get("latest_facts"), -(s.get("popularity") or 0)))
+    for s in ordered[:limit]:  # shows we can tell first: a plan on them can be made today
         parts = [s["name"]]
         if s.get("last_episode"):
             hours = int((now.timestamp() - s["last_aired_at"]) // 3600)

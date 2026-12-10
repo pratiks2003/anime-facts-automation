@@ -221,6 +221,24 @@ class FandomWiki:
                 out.append(path)
         return out
 
+    def page_pictures(self, title: str, cache: Path, limit: int = 12, exclude: set = frozenset()) -> List[Path]:
+        """Every usable picture on one page and its Gallery subpage (an episode page: stills of that very episode)."""
+        candidates: List[dict] = []
+        for page in (title, f"{title}/Gallery"):
+            try:
+                candidates += [c for c in self.page_images(page) if c["url"] not in {x["url"] for x in candidates}]
+            except Exception:
+                continue
+        dead = dead_sources()
+        out: List[Path] = []
+        for c in sorted(candidates, key=lambda c: -min(c["width"] * c["height"], 2_000_000)):
+            if len(out) >= limit or cache_key(c["url"]) in dead or c["url"] in exclude:
+                continue
+            path = self._download(c["url"], cache)
+            if path:
+                out.append(path)
+        return out
+
     def _download(self, url: str, cache: Path) -> Optional[Path]:
         from PIL import Image, ImageOps
 

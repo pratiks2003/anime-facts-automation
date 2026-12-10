@@ -1652,6 +1652,8 @@ def generate(args, sf) -> int:
         if not any((f.get("fx") if isinstance(f, dict) else f) == "impact_text" for f in first):
             first.insert(0, {"fx": "impact_text", "text": str(hooks["text"])[:40]})
     spoiler_label(script, args.format, plan.facts)
+    if getattr(plan, "episode", None):  # the picture library starts from that episode's own fan wiki page
+        script["episode"] = plan.episode
     if getattr(plan, "fresh_until", None):  # the bank drops it once the next episode airs, and posts it first till then
         script["fresh_until_utc"] = datetime.fromtimestamp(plan.fresh_until, timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     script["quality_bar"] = SCRIPT_BAR  # the picture check works to the same bar the gate holds the finished Reel to

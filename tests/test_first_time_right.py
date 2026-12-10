@@ -669,6 +669,34 @@ class TheTeamsShowChoiceSurvivesTests(unittest.TestCase):
         self.assertEqual(calls["roundup"], 1, "a show nobody can research must not fail the slot")
 
 
+    def test_another_shows_hot_topic_never_replaces_the_named_show(self):
+        """11 Dec test Reel: Black Clover Season 2 was named, the Strategist's One Piece hot topic became the Reel."""
+        planner, calls, hot, news = self._planner()
+        live = []
+
+        def fake_live_plan(format_name, anime, topic, opener=None):
+            live.append(anime)
+            return planner.Plan(format_name, anime, None, [{"id": "L1", "content": "live"}], "")
+
+        saved = planner.hot_news_plan, planner.news_facts, planner.live_plan, planner.top_up
+        planner.hot_news_plan, planner.news_facts, planner.live_plan = hot, news, fake_live_plan
+        planner.top_up = lambda *a, **k: {}
+        try:
+            plan = planner.plan_reel(None, "Fact", anime_hint="Black Clover Season 2", strict_anime=True,
+                                     hot_topic={"anime": "ONE PIECE", "topic": "Luffy's grandmother", "heat": 9})
+        finally:
+            planner.hot_news_plan, planner.news_facts, planner.live_plan, planner.top_up = saved
+        self.assertEqual(calls["live"], [], "One Piece's hot topic must not be told on a Black Clover Reel")
+        self.assertIn("Black Clover", plan.anime)
+
+    def test_same_name_is_loose_about_seasons_and_case(self):
+        from pipeline.planner import same_name
+
+        self.assertTrue(same_name("ONE PIECE", "One Piece"))
+        self.assertTrue(same_name("Black Clover", "Black Clover Season 2"))
+        self.assertFalse(same_name("ONE PIECE", "Black Clover Season 2"))
+
+
 class OnlyAWrongScriptIsRefusedTests(unittest.TestCase):
     """The checker grades its own findings. Only "major" means the script says something untrue.
 

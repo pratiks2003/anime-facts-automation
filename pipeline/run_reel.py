@@ -1397,7 +1397,7 @@ def generate(args, sf) -> int:
         return generate_carousel(args, sf)
     from pipeline.github_release import ReleaseStore
     from pipeline.llm import LLM
-    from pipeline.planner import plan_reel
+    from pipeline.planner import EPISODE_FORMATS, plan_reel
     from pipeline.writer import write_script
     from video.render import render
 
@@ -1452,7 +1452,15 @@ def generate(args, sf) -> int:
             decision = strategy(sf, cid, args.format, args.slot, anime_hint, topic)
             log(f"strategist ({decision.get('mode')}): {decision['format']} / style '{decision['style']['name']}' / "
                 f"{decision['length_seconds']}s / angle: {decision.get('angle')}")
-            args.format = decision["format"]
+            if args.anime and args.format in EPISODE_FORMATS and decision["format"] != args.format:
+                # the caller named the show and an episode format: the Strategist styles it, it does not replace it
+                log(f"keeping {args.format} for {args.anime} (named by the caller); the strategist styles it")
+            else:
+                args.format = decision["format"]
+            if args.anime and decision.get("anime") and not same_show(str(decision["anime"]), args.anime):
+                # 11 Dec test: Black Clover was named, the Strategist's One Piece hot topic became the Reel
+                log(f"strategist suggested {decision['anime']}, but the caller named {args.anime}; keeping {args.anime}")
+                decision = {k: v for k, v in decision.items() if k not in ("anime", "topic", "angle", "hot_topic")}
         except Exception as exc:
             log(f"strategist unavailable ({type(exc).__name__}: {str(exc)[:200]}); using the default style")
     from video.style import resolve_style

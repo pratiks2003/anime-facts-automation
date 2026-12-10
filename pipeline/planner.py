@@ -330,6 +330,12 @@ def episode_plan(llm, format_name: str, anime_hint: str, topic: str, store: Know
                 media=[], fresh_until=fresh, episode=episode)
 
 
+def same_name(a: str, b: str) -> bool:
+    """Loose show match: 'ONE PIECE' / 'One Piece', 'Black Clover' / 'Black Clover Season 2'."""
+    a, b = normalize(a), normalize(b)
+    return bool(a and b) and (a in b or b in a)
+
+
 def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", recent_ids: Optional[Set[str]] = None,
               recent_anime: Optional[List[str]] = None, slot_seed: str = "", store: Optional[KnowledgeStore] = None,
               opener: Callable = urllib.request.urlopen, strict_anime: bool = True,
@@ -339,6 +345,9 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
     if format_name in EPISODE_FORMATS:
         return episode_plan(llm, format_name, anime_hint, topic, store or KnowledgeStore(), opener, avoid_anime, urls)
     hot_anime = str((hot_topic or {}).get("anime") or "").strip()
+    if anime_hint and hot_anime and not same_name(hot_anime, anime_hint):
+        print(f"[planner] the hot topic is about {hot_anime}, this Reel is about {anime_hint}: ignoring it")
+        hot_topic, hot_anime = None, ""
     if hot_anime and format_name in NEWS_FORMATS:
         return hot_news_plan(format_name, hot_topic, opener)
     if format_name in NEWS_FORMATS:

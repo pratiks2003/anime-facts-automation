@@ -1,0 +1,520 @@
+"""Episode desk: what is airing this season, and what just happened in it.
+
+Owner, 11 Dec 2026: "go with the latest episodes that have been released for the current season ... make curiosity about
+the current season anime - that is how we will get the latest crowd." Until then nothing in the system knew what
+happened in an episode that had aired; it only knew when the next one airs.
+
+- season_snapshot(): every show that aired an episode in the last AIRED_DAYS days or is airing now (AniList, keyless),
+  with its latest aired episode, when it aired, the next one and when, and whether that was the finale.
+- episode_source(): the newest episode's summary, from Wikipedia's episode tables ({{Episode list}} rows carry
+  OriginalAirDate + ShortSummary; tested 11 Dec: Apothecary Diaries ep 58, Blue Box ep 34, Black Clover S2 ep 10 all
+  had 800-1500 character summaries within a week) and else the show's fan wiki.
+- ingest_episode(): the usual quote-verified extractor (pipeline.ingest.build_records) on that summary. Facts are tagged
+  "episode", "ep-<n>", "aired-<date>" so planners and the repeat guard can see them; they get stable library ids.
+
+knowledge/season.json holds the snapshot and which episodes were already ingested (so a summary is fetched once and an
+episode without one yet is retried later, not every run).
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from typing import Callable, Dict, List, Optional, Tuple
+
+from rag.knowledge import DEFAULT_KNOWLEDGE_DIR
+
+from .ingest import USER_AGENT, WIKI_API, KnowledgeStore, build_records, normalize
+from .news import ANILIST, IST, _post, title_of
+
+SEASON_FILE = "season.json"
+AIRED_DAYS = 8           # a weekly show's latest episode is always inside this window
+MIN_POPULARITY = 8000    # AniList list-adds: below this a show has almost no audience to reach yet (data cut, not taste)
+MAX_SHOWS = 40
+MIN_SUMMARY = 200        # characters; shorter is a stub ("TBA", a one-liner) with nothing to tell
+RETRY_HOURS = 6          # an episode whose summary was not written yet is looked for again after this
+JST = timezone(timedelta(hours=9))
+
+SHOW_FIELDS = """id title { romaji english } synonyms siteUrl popularity trending averageScore episodes status format
+  season seasonYear isAdult genres nextAiringEpisode { episode airingAt }
+  characters(sort: [ROLE, FAVOURITES_DESC], perPage: 6) { nodes { name { full } } }"""
+
+AIRED_QUERY = """query ($page: Int, $from: Int, $to: Int) { Page(page: $page, perPage: 50) { pageInfo { hasNextPage }
+  airingSchedules(airingAt_greater: $from, airingAt_lesser: $to, sort: TIME_DESC) { episode airingAt media { %s } } } }""" % SHOW_FIELDS
+
+RECENT_QUERY = """query ($id: Int, $now: Int) { Page(perPage: 3) {
+  airingSchedules(mediaId: $id, airingAt_lesser: $now, sort: TIME_DESC) { episode airingAt } } }"""
+
+AIRING_QUERY = """query { Page(perPage: 50) {
+  media(type: ANIME, status: RELEASING, sort: POPULARITY_DESC, isAdult: false) { %s } } }""" % SHOW_FIELDS
+
+EPISODE_SYSTEM = """You extract the key story beats of ONE anime episode from its summary.
+Rules:
+- Use ONLY what the summary states. Never add outside knowledge, never guess what happens next.
+- Every fact needs "evidence_quote": an EXACT, contiguous, copy-pasted excerpt (20-250 characters) of the summary.
+- 4-7 facts, in story order: the opening situation, turning points, reveals, the cliffhanger or ending.
+- "content": one or two plain sentences (max 300 characters) that a fan who watched would recognise.
+- "spoiler_level": none | low | medium | high (deaths, reveals, twists, the ending = high).
+- "category": plot_event, or relationship / ability / backstory when that fits better.
+Return JSON: {"facts": [{"title": str, "content": str, "evidence_quote": str, "characters": [str],
+"category": str, "spoiler_level": str, "tags": [str]}]}"""
+
+
+def log(msg: str) -> None:
+    print(f"[episodes] {msg}", file=sys.stderr, flush=True)
+
+
+# ------------------------------------------------------------------------------------------------ season snapshot
+
+def _show(media: dict) -> dict:
+    t = media.get("title") or {}
+    nxt = media.get("nextAiringEpisode") or {}
+    return {"anilist_id": media["id"], "name": title_of(media),
+            "aliases": [a for a in dict.fromkeys([t.get("english"), t.get("romaji"), *(media.get("synonyms") or [])]) if a],
+            "url": media.get("siteUrl"), "popularity": media.get("popularity") or 0, "trending": media.get("trending") or 0,
+            "score": media.get("averageScore"), "episodes": media.get("episodes"), "status": media.get("status"),
+            "season": f"{media.get('season') or ''} {media.get('seasonYear') or ''}".strip(),
+            "genres": (media.get("genres") or [])[:4],
+            "characters": [c["name"]["full"] for c in ((media.get("characters") or {}).get("nodes") or [])][:6],
+            "next_episode": nxt.get("episode"), "next_airing_at": nxt.get("airingAt"),
+            "last_episode": None, "last_aired_at": None}
+
+
+def season_snapshot(now: Optional[datetime] = None, opener: Callable = urllib.request.urlopen) -> List[dict]:
+    """Shows with an episode in the last AIRED_DAYS days or airing now, most popular first."""
+    now = now or datetime.now(timezone.utc)
+    shows: Dict[int, dict] = {}
+    for page in (1, 2, 3):
+        data = _post(AIRED_QUERY, {"page": page, "from": int((now - timedelta(days=AIRED_DAYS)).timestamp()),
+                                   "to": int(now.timestamp())}, opener)["Page"]
+        for s in data.get("airingSchedules") or []:
+            m = s.get("media") or {}
+            if not m or m.get("isAdult") or (m.get("popularity") or 0) < MIN_POPULARITY:
+                continue
+            show = shows.setdefault(m["id"], _show(m))
+            if not show["last_aired_at"] or s["airingAt"] > show["last_aired_at"]:  # newest first, but be sure
+                show["last_episode"], show["last_aired_at"] = s["episode"], s["airingAt"]
+        if not (data.get("pageInfo") or {}).get("hasNextPage"):
+            break
+    try:  # airing shows on a break this week still belong to the season
+        for m in _post(AIRING_QUERY, {}, opener)["Page"]["media"]:
+            if not m.get("isAdult") and (m.get("popularity") or 0) >= MIN_POPULARITY:
+                shows.setdefault(m["id"], _show(m))
+    except Exception as exc:
+        log(f"airing list unavailable ({type(exc).__name__})")
+    out = sorted(shows.values(), key=lambda s: -s["popularity"])[:MAX_SHOWS]
+    for s in out:
+        s["finale"] = bool(s["episodes"] and s["last_episode"] and s["last_episode"] >= s["episodes"])
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ Wikipedia tables
+
+def _wiki_json(params: dict, opener: Callable) -> dict:
+    params = {**params, "format": "json", "formatversion": "2"}
+    req = urllib.request.Request(f"{WIKI_API}?{urllib.parse.urlencode(params)}", headers={"User-Agent": USER_AGENT})
+    with opener(req, timeout=40) as resp:
+        return json.loads(resp.read().decode("utf-8", "replace"))
+
+
+def base_name(name: str) -> Tuple[str, Optional[int]]:
+    """("The Apothecary Diaries", 3) from "The Apothecary Diaries Season 3"."""
+    m = re.search(r"\b(?:season|part|cour)\s*(\d+)|\b(\d+)(?:st|nd|rd|th) season", name, re.I)
+    number = int(m.group(1) or m.group(2)) if m else None
+    base = re.sub(r"\s*\b(season|part|cour)\s*\d+.*$|\s*\b\d+(st|nd|rd|th) season.*$", "", name, flags=re.I).strip(" :-")
+    return base or name, number
+
+
+def page_candidates(show: dict) -> List[str]:
+    out: List[str] = []
+    for name in [show["name"], *show.get("aliases", [])]:
+        if not name or not name.isascii():
+            continue
+        base, number = base_name(name)
+        if number:
+            out += [f"{base} season {number}", f"List of {base} episodes (season {number})"]
+        out += [f"List of {base} episodes", f"List of {base} episodes".replace(": ", " ")]
+    return list(dict.fromkeys(out))
+
+
+def clean_wikitext(text: str) -> str:
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    text = re.sub(r"<ref[^>/]*/>|<ref[^>]*>.*?</ref>", "", text, flags=re.S)
+    for _ in range(3):  # nested templates ({{efn|...{{nihongo|..}}}}) peel from the inside
+        text = re.sub(r"\{\{(?:nihongo|lang|transl)\|[^{}|]*\|([^{}|]*)[^{}]*\}\}", r"\1", text, flags=re.I)
+        text = re.sub(r"\{\{[^{}]*\}\}", "", text)
+    text = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", text)
+    text = re.sub(r"\[https?://\S+ ([^\]]*)\]", r"\1", text)
+    text = re.sub(r"'{2,}", "", text)
+    text = re.sub(r"<[^>]+>", " ", html.unescape(text))
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def episode_rows(wikitext: str) -> List[dict]:
+    """{{Episode list ...}} rows -> [{"number", "number_in_season", "title", "aired", "summary"}]."""
+    rows = []
+    for chunk in re.split(r"\{\{\s*Episode list(?:/sublist)?\s*", wikitext)[1:]:
+        body = chunk.split("\n}}")[0]
+        fields: Dict[str, str] = {}
+        for key, value in re.findall(r"\|[ \t]*(\w+)[ \t]*=[ \t]*(.*?)(?=\n[ \t]*\|[ \t]*\w+[ \t]*=|\Z)", body, flags=re.S):
+            fields[key] = value.strip()
+        aired = None
+        m = re.search(r"(\d{4})\|(\d{1,2})\|(\d{1,2})", fields.get("OriginalAirDate", ""))
+        if m:
+            aired = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        else:
+            try:
+                aired = datetime.strptime(clean_wikitext(fields.get("OriginalAirDate", "")), "%B %d, %Y").date()
+            except ValueError:
+                pass
+
+        def num(key: str) -> Optional[int]:
+            d = re.match(r"\d+", clean_wikitext(fields.get(key, "")))
+            return int(d.group(0)) if d else None
+
+        rows.append({"number": num("EpisodeNumber"), "number_in_season": num("EpisodeNumber2"),
+                     "title": clean_wikitext(fields.get("Title", "")), "aired": aired,
+                     "summary": clean_wikitext(fields.get("ShortSummary", ""))})
+    return rows
+
+
+def pick_row(rows: List[dict], episode: int, aired_at: int) -> Optional[dict]:
+    """The row for this broadcast: same Japanese air date (+/- 1 day for time zones), else the same season number."""
+    day = datetime.fromtimestamp(aired_at, JST).date()
+    near = [r for r in rows if r["aired"] and abs((r["aired"] - day).days) <= 1]
+    if near:
+        exact = [r for r in near if episode in (r["number_in_season"], r["number"])]
+        return (exact or near)[0]
+    numbered = [r for r in rows if r["number_in_season"] == episode]
+    return numbered[-1] if len(numbered) == 1 else None
+
+
+def wikipedia_episode(show: dict, episode: int, aired_at: int, opener: Callable = urllib.request.urlopen) -> Optional[dict]:
+    titles = page_candidates(show)
+    try:  # the season page may have a name we did not guess
+        base = base_name(show["name"])[0]
+        hits = _wiki_json({"action": "query", "list": "search", "srsearch": f"{base} episodes", "srlimit": "5"}, opener)
+        titles += [h["title"] for h in hits.get("query", {}).get("search", [])
+                   if normalize(base) in normalize(h["title"]) and re.search(r"episodes|season", h["title"], re.I)]
+    except Exception:
+        pass
+    for title in dict.fromkeys(titles):
+        try:
+            data = _wiki_json({"action": "parse", "page": title, "prop": "wikitext", "redirects": "1"}, opener)
+        except Exception:
+            continue
+        parsed = data.get("parse") or {}
+        if not parsed.get("wikitext"):
+            continue
+        row = pick_row(episode_rows(parsed["wikitext"]), episode, aired_at)
+        if row and len(row["summary"]) >= MIN_SUMMARY:
+            url = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(parsed["title"].replace(" ", "_"), safe="():_,'-")
+            return {"source": "Wikipedia", "url": url, "license": "CC BY-SA 4.0", "source_type": "encyclopedia",
+                    "title": row["title"], "text": row["summary"]}
+        if row:
+            log(f"{show['name']} ep {episode}: Wikipedia row found on {parsed['title']!r}, summary not written yet")
+            return {"source": "Wikipedia", "pending": True, "title": row["title"]}
+    return None
+
+
+# ------------------------------------------------------------------------------------------------ fan wiki
+
+def date_strings(day: date) -> List[str]:
+    return [day.strftime("%B %-d, %Y"), day.strftime("%-d %B %Y"), day.isoformat(), day.strftime("%B %-dth, %Y")]
+
+
+def fan_wiki_episode(show: dict, episode: int, aired_at: int, episode_title: str = "",
+                     opener: Callable = urllib.request.urlopen) -> Optional[dict]:
+    """The show's fan wiki page for this broadcast and its summary section.
+
+    Fan wikis name episode pages every way there is ("Episode 60", "Season 3 Episode 10", the episode's own title), so
+    the page is found by its air date - a search for the date string - and must carry that date in its own text.
+    """
+    try:
+        from video.wiki_art import FandomWiki
+    except Exception:
+        return None
+    wiki = FandomWiki.for_anime(show["name"], show.get("aliases", []), opener=opener)
+    if not wiki:
+        return None
+    day = datetime.fromtimestamp(aired_at, JST).date()
+    days = [day, day - timedelta(days=1), day + timedelta(days=1)]
+    dates = [d for x in days for d in date_strings(x)]
+    titles: List[str] = []
+    for query in ['"%s"' % days[0].strftime("%B %-d, %Y"), '"%s"' % days[1].strftime("%B %-d, %Y"),
+                  episode_title, f"Episode {episode}"]:
+        if not query:
+            continue
+        try:
+            hits = wiki._q(action="query", list="search", srsearch=query, srlimit=6)
+        except Exception:
+            continue
+        titles += [h["title"] for h in (hits.get("query") or {}).get("search") or []
+                   if not re.search(r"\blist\b|/episodes|\(anime\)$|^anime$|gallery", h["title"], re.I)]
+    for page in list(dict.fromkeys(titles))[:8]:
+        try:
+            data = wiki._q(action="parse", page=page, prop="wikitext", redirects="1")
+        except Exception:
+            continue
+        text = (data.get("parse") or {}).get("wikitext") or ""
+        text = text.get("*", "") if isinstance(text, dict) else text
+        if not text or not any(d in text for d in dates):  # this broadcast, not the 2022 episode of the same number
+            continue
+        sections = re.split(r"\n==+\s*([^=\n]+?)\s*==+", text)
+        body = " ".join(sections[i + 1] for i in range(1, len(sections) - 1, 2)
+                        if re.search(r"synopsis|summary|plot|story|recap|premise", sections[i], re.I))
+        body = clean_wikitext(body)
+        if len(body) >= MIN_SUMMARY:
+            return {"source": "fan wiki", "url": f"https://{wiki.subdomain}.fandom.com/wiki/"
+                    + urllib.parse.quote(page.replace(" ", "_")), "license": "CC BY-SA 3.0", "source_type": "wiki",
+                    "title": episode_title or page, "text": body[:6000]}
+    return None
+
+
+def episode_source(show: dict, episode: int, aired_at: int, opener: Callable = urllib.request.urlopen) -> Optional[dict]:
+    wiki = wikipedia_episode(show, episode, aired_at, opener)
+    if wiki and not wiki.get("pending"):
+        return wiki
+    fan = fan_wiki_episode(show, episode, aired_at, (wiki or {}).get("title", ""), opener)
+    return fan or None
+
+
+# ------------------------------------------------------------------------------------------------ ingest
+
+def episode_tags(episode: int, aired_at: int, finale: bool = False) -> List[str]:
+    aired = datetime.fromtimestamp(aired_at, JST).date().isoformat()
+    return ["episode", f"ep-{episode}", f"aired-{aired}"] + (["finale"] if finale else [])
+
+
+def ingest_episode(llm, store: KnowledgeStore, show: dict, episode: int, aired_at: int, source: dict) -> List[dict]:
+    """Quote-verified story beats of one episode, appended to the show's knowledge file."""
+    entry = store.ensure_anime(show["name"], show.get("anilist_id"), show.get("aliases"))
+    title = f'Episode {episode}' + (f' "{source["title"]}"' if source.get("title") else "")
+    reply = llm.json(EPISODE_SYSTEM, f"Anime: {show['name']}\n{title}\n\nSUMMARY:\n{source['text']}",
+                     max_tokens=2500, temperature=0.2)
+    records, rejected = build_records(reply.get("facts") or [], entry, source["url"], source["text"])
+    tags = episode_tags(episode, aired_at, bool(show.get("finale")) and episode == show.get("last_episode"))
+    for r in records:
+        r["title"] = f"Ep {episode}: {r['title']}"[:120]
+        r["tags"] = tags + [t for t in r["tags"] if t not in tags][:4]
+        r["source_type"], r["license"] = source["source_type"], source["license"]
+        r["notes"] = f"auto-verified: evidence quote matched the {source['source']} summary of episode {episode}"
+    accepted = store.add(entry, records)
+    log(f"{show['name']} ep {episode}: {len(accepted)} facts from {source['source']} ({rejected} quotes did not match)")
+    return accepted
+
+
+def episode_facts(store: KnowledgeStore, anime: str) -> List[dict]:
+    """A show's episode facts, newest episode first, story order within an episode."""
+    facts = [r for r in store.facts_for(anime) if "episode" in r.get("tags", []) and r.get("verified")]
+
+    def ep(r: dict) -> int:
+        tag = next((t for t in r["tags"] if t.startswith("ep-")), "ep-0")
+        return int(tag[3:]) if tag[3:].isdigit() else 0
+    return sorted(facts, key=lambda r: (-ep(r), r["id"]))
+
+
+# ------------------------------------------------------------------------------------------------ any web page
+
+# Never a source: streaming / piracy sites (repo rule 6), social feeds and video sites (no stable text to quote).
+BLOCKED_HOSTS = re.compile(r"(crunchyroll|netflix|hidive|funimation|aniwatch|9anime|gogoanime|zoro\.|hianime|animepahe|"
+                           r"kissanime|youtube|youtu\.be|tiktok|instagram|facebook|twitter|x\.com|bilibili|"
+                           r"reddit|pinterest|mangadex|mangakakalot|manganato)", re.I)
+URL_RE = re.compile(r"https?://[^\s\"'<>)\]]+")
+
+ARTICLE_SYSTEM = """You extract verifiable facts about an anime from a web article (episode recap, review or news).
+Rules:
+- Use ONLY what the article states as fact. Skip the writer's opinions, guesses, ratings and anything about other shows.
+- Every fact needs "evidence_quote": an EXACT, contiguous, copy-pasted excerpt (20-250 characters) of the article.
+- 3-7 facts. "content": one or two plain sentences (max 300 characters).
+- "spoiler_level": none | low | medium | high (deaths, reveals, twists, endings = high).
+- "category": plot_event, relationship, ability, backstory, production or trivia.
+Return JSON: {"facts": [{"title": str, "content": str, "evidence_quote": str, "characters": [str],
+"category": str, "spoiler_level": str, "tags": [str]}]}"""
+
+
+def page_text(url: str, opener: Callable = urllib.request.urlopen, limit: int = 12000) -> str:
+    """The readable paragraphs of a web page (scripts, menus and markup dropped)."""
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; " + USER_AGENT + ")",
+                                               "Accept": "text/html"})
+    with opener(req, timeout=30) as resp:
+        raw = resp.read(3_000_000).decode("utf-8", "replace")
+    raw = re.sub(r"(?is)<(script|style|noscript|nav|header|footer|aside|form)[^>]*>.*?</\1>", " ", raw)
+    paras = [html.unescape(re.sub(r"<[^>]+>", "", p)) for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", raw)]
+    paras = [re.sub(r"\s+", " ", p).strip() for p in paras]
+    return "\n".join(p for p in paras if len(p) > 60)[:limit]
+
+
+def ingest_url(llm, store: KnowledgeStore, anime: str, url: str, episode: Optional[int] = None,
+               aired_at: Optional[int] = None, opener: Callable = urllib.request.urlopen,
+               anilist_id: Optional[int] = None) -> List[dict]:
+    """Facts from a page the team found (the agents' Google search): kept only where the quote is on the page."""
+    if BLOCKED_HOSTS.search(urllib.parse.urlparse(url).netloc or ""):
+        log(f"skipped {url}: not a source we use")
+        return []
+    text = page_text(url, opener)
+    show_words = [w for w in re.findall(r"[a-z0-9]+", normalize(base_name(anime)[0])) if len(w) > 2][:3]
+    if len(text) < MIN_SUMMARY or (show_words and not all(w in normalize(text) for w in show_words)):
+        log(f"skipped {url}: no article text about {anime}")
+        return []
+    entry = store.ensure_anime(anime, anilist_id)
+    label = f"Episode {episode}" if episode else "Article"
+    reply = llm.json(ARTICLE_SYSTEM, f"Anime: {anime}\n{label}\n\nARTICLE ({url}):\n{text}", max_tokens=2500,
+                     temperature=0.2)
+    records, rejected = build_records(reply.get("facts") or [], entry, url, text)
+    tags = episode_tags(episode, aired_at) if episode and aired_at else (["episode", f"ep-{episode}"] if episode else [])
+    for r in records:
+        if episode:
+            r["title"] = f"Ep {episode}: {r['title']}"[:120]
+        r["tags"] = tags + [t for t in r["tags"] if t not in tags][:4]
+        r["source_type"], r["license"] = "news", None
+        r["notes"] = f"auto-verified: evidence quote matched the text of {urllib.parse.urlparse(url).netloc}"
+    accepted = store.add(entry, records)
+    log(f"{anime}: {len(accepted)} facts from {url} ({rejected} quotes did not match)")
+    return accepted
+
+
+# ------------------------------------------------------------------------------------------------ the desk
+
+def load_state(directory: Path = DEFAULT_KNOWLEDGE_DIR) -> dict:
+    try:
+        return json.loads((Path(directory) / SEASON_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"shows": [], "episodes": {}}
+
+
+def save_state(state: dict, directory: Path = DEFAULT_KNOWLEDGE_DIR) -> None:
+    (Path(directory) / SEASON_FILE).write_text(json.dumps(state, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def run_desk(llm, store: KnowledgeStore, now: Optional[datetime] = None, max_llm_calls: int = 8,
+             only: Optional[str] = None, opener: Callable = urllib.request.urlopen,
+             directory: Path = DEFAULT_KNOWLEDGE_DIR) -> dict:
+    """Refresh the season snapshot and ingest the newest episodes that have a summary now. Returns a report."""
+    now = now or datetime.now(timezone.utc)
+    state = load_state(directory)
+    shows = season_snapshot(now, opener)
+    state["updated_at"] = now.isoformat(timespec="seconds")
+    state["shows"] = shows
+    state.setdefault("episodes", {})
+    report = {"shows": len(shows), "ingested": {}, "pending": [], "errors": []}
+    calls = 0
+    wanted = [s for s in shows if not only or normalize(only) in {normalize(n) for n in [s["name"], *s["aliases"]]}]
+    for show in wanted:
+        if calls >= max_llm_calls or not show.get("last_episode"):
+            continue
+        broadcasts = [(show["last_episode"], show["last_aired_at"])]
+        if show["last_episode"] > 1:  # the newest summary is often written a few days late: the one before is still news
+            try:
+                rows = _post(RECENT_QUERY, {"id": show["anilist_id"], "now": int(now.timestamp())}, opener)["Page"]
+                broadcasts += [(r["episode"], r["airingAt"]) for r in rows["airingSchedules"]
+                               if r["episode"] == show["last_episode"] - 1]
+            except Exception:
+                pass
+        for episode, aired_at in broadcasts:
+            key = f"{show['anilist_id']}:{episode}"
+            seen = state["episodes"].get(key) or {}
+            if seen.get("facts"):
+                break  # the newest one we can tell is already in the library
+            tried = seen.get("tried_at")
+            if tried and now - datetime.fromisoformat(tried) < timedelta(hours=RETRY_HOURS):
+                continue
+            record = state["episodes"].setdefault(key, {"show": show["name"], "episode": episode, "aired_at": aired_at})
+            record["tried_at"] = now.isoformat(timespec="seconds")
+            try:
+                source = episode_source(show, episode, aired_at, opener)
+            except Exception as exc:
+                report["errors"].append(f"{show['name']}: {type(exc).__name__}: {str(exc)[:120]}")
+                continue
+            if not source:
+                report["pending"].append(f"{show['name']} ep {episode}")
+                continue
+            try:
+                calls += 1
+                facts = ingest_episode(llm, store, show, episode, aired_at, source)
+            except Exception as exc:  # LLM quota: try again next run
+                record.pop("tried_at", None)
+                report["errors"].append(f"{show['name']}: {type(exc).__name__}: {str(exc)[:120]}")
+                break
+            record.update(facts=[f["id"] for f in facts], url=source["url"], source=source["source"])
+            report["ingested"][f"{show['name']} ep {episode}"] = len(facts)
+            break
+    for show in shows:  # what the agents and planner see
+        told = [(int(k.split(":")[1]), v) for k, v in state["episodes"].items()
+                if k.split(":")[0] == str(show["anilist_id"]) and v.get("facts")]
+        newest = max(told, key=lambda t: t[0]) if told else None
+        show["told_episode"] = newest[0] if newest else None
+        show["latest_facts"] = len(newest[1]["facts"]) if newest else 0
+    save_state(state, directory)
+    return report
+
+
+def airing_now(state: Optional[dict] = None, now: Optional[datetime] = None, limit: int = 20) -> List[str]:
+    """Readable lines for the agents: show, latest episode and how long ago, facts ready, next episode."""
+    state = state or load_state()
+    now = now or datetime.now(timezone.utc)
+    lines = []
+    for s in (state.get("shows") or [])[:limit]:
+        parts = [s["name"]]
+        if s.get("last_episode"):
+            hours = int((now.timestamp() - s["last_aired_at"]) // 3600)
+            ago = f"{hours} h ago" if hours < 48 else f"{hours // 24} days ago"
+            ready = (f"{s['latest_facts']} verified facts for ep {s['told_episode']}" if s.get("latest_facts")
+                     else "no episode summary yet")
+            parts.append(f"ep {s['last_episode']}{' (FINALE)' if s.get('finale') else ''} aired {ago}, {ready}")
+        if s.get("next_episode") and s.get("next_airing_at"):
+            parts.append(f"ep {s['next_episode']} airs {datetime.fromtimestamp(s['next_airing_at'], IST).strftime('%a %d %b %H:%M IST')}")
+        parts.append(f"popularity {s.get('popularity', 0):,}, trending {s.get('trending', 0)}")
+        lines.append(" | ".join(parts))
+    return lines
+
+
+def main(argv=None) -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Episode desk: season snapshot + newest episode facts")
+    parser.add_argument("--max-llm-calls", type=int, default=8)
+    parser.add_argument("--only", default="", help="one show")
+    parser.add_argument("--dry-run", action="store_true", help="snapshot and sources only, no LLM")
+    args = parser.parse_args(argv)
+    if args.dry_run:
+        now = datetime.now(timezone.utc)
+        for s in season_snapshot(now)[:MAX_SHOWS]:
+            src = episode_source(s, s["last_episode"], s["last_aired_at"]) if s.get("last_episode") else None
+            print(f"{s['name'][:45]:45} ep {s.get('last_episode')} pop {s['popularity']:>7} -> "
+                  f"{(src or {}).get('source', '-')} {len((src or {}).get('text', ''))} chars")
+        return 0
+    from integrations.salesforce import SalesforceClient
+    from pipeline.llm import LLM, AgentforceLLM, ChainLLM
+
+    sf = SalesforceClient.from_env()
+    try:
+        cloudflare = LLM.from_env()
+    except ValueError:
+        cloudflare = None
+    llm = ChainLLM([AgentforceLLM(sf) if sf else None, cloudflare])
+    report = run_desk(llm, KnowledgeStore(DEFAULT_KNOWLEDGE_DIR), max_llm_calls=args.max_llm_calls, only=args.only or None)
+    print(json.dumps(report, indent=1))
+    if sf:
+        try:
+            publish_airing_now(sf)
+        except Exception as exc:
+            log(f"could not publish airing_now to Salesforce ({type(exc).__name__}: {str(exc)[:160]})")
+    return 0
+
+
+def publish_airing_now(sf, state: Optional[dict] = None) -> None:
+    """The agents read it from the playbook key airing_now (planning evidence + get_mission_progress)."""
+    state = state or load_state()
+    value = json.dumps({"updated_at": state.get("updated_at"), "lines": airing_now(state)}, ensure_ascii=False)
+    sf.upsert("Agent_Playbook__c", "Key__c", "airing_now", {"Name": "airing_now", "Value__c": value[:32000]})
+
+
+if __name__ == "__main__":
+    sys.exit(main())

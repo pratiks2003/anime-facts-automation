@@ -102,14 +102,35 @@ private class ReelQueueTest {
     }
 
     @IsTest
+    static void anEpisodeReelPostsWhileFreshAndLeavesWhenTheNextEpisodeAirs() {
+        Anime_Content__c evergreen = banked(9, null);
+        Anime_Content__c episode = banked(7, null);
+        String fresh = Datetime.now().addHours(30).formatGmt('yyyy-MM-dd HH:mm:ss');
+        update new Anime_Content__c(Id = episode.Id, Format__c = 'Episode Breakdown',
+            Script_JSON__c = '{"title":"Ep 10","fresh_until_utc":"' + fresh + '"}');
+        List<Anime_Content__c> pool = [SELECT Id, CreatedDate, Script_JSON__c FROM Anime_Content__c
+                                       WHERE Id IN (:evergreen.Id, :episode.Id) ORDER BY Edit_Score__c DESC];
+        Assert.areEqual(episode.Id, ReelQueue.choose(pool, Datetime.now()).Id, 'news that goes old soonest goes first');
+        ReelQueue.expire(Datetime.now());
+        Assert.areEqual('Pending', [SELECT Approval_Status__c FROM Anime_Content__c WHERE Id = :episode.Id].Approval_Status__c);
+        ReelQueue.expire(Datetime.now().addHours(31));
+        Anime_Content__c gone = [SELECT Approval_Status__c, Hold_Reason__c FROM Anime_Content__c WHERE Id = :episode.Id];
+        Assert.areEqual('Rejected', gone.Approval_Status__c, 'the next episode has aired');
+        Assert.isTrue(gone.Hold_Reason__c.startsWith('Out of date'));
+        Assert.areEqual('Pending', [SELECT Approval_Status__c FROM Anime_Content__c WHERE Id = :evergreen.Id].Approval_Status__c);
+        Assert.isNull(ReelQueue.freshUntil('{"title":"no deadline"}'));
+        Assert.isNull(ReelQueue.freshUntil('not json fresh_until_utc'));
+    }
+
+    @IsTest
     static void aReelAboutToExpireGoesFirst() {
         Anime_Content__c best = banked(9, null);
         Anime_Content__c old = banked(5, null);
-        List<Anime_Content__c> pool = [SELECT Id, CreatedDate FROM Anime_Content__c WHERE Id IN (:best.Id, :old.Id)
+        List<Anime_Content__c> pool = [SELECT Id, CreatedDate, Script_JSON__c FROM Anime_Content__c WHERE Id IN (:best.Id, :old.Id)
                                        ORDER BY Edit_Score__c DESC];
         Assert.areEqual(best.Id, ReelQueue.choose(pool, Datetime.now()).Id, 'otherwise the best goes first');
         Test.setCreatedDate(old.Id, Datetime.now().addHours(-(ReelQueue.TTL_HOURS - ReelQueue.EXPIRING_HOURS + 1)));
-        pool = [SELECT Id, CreatedDate FROM Anime_Content__c WHERE Id IN (:best.Id, :old.Id) ORDER BY Edit_Score__c DESC];
+        pool = [SELECT Id, CreatedDate, Script_JSON__c FROM Anime_Content__c WHERE Id IN (:best.Id, :old.Id) ORDER BY Edit_Score__c DESC];
         Assert.areEqual(old.Id, ReelQueue.choose(pool, Datetime.now()).Id, 'a Reel about to expire is not thrown away');
         Assert.isNull(ReelQueue.choose(new List<Anime_Content__c>(), Datetime.now()));
     }

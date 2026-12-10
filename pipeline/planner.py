@@ -18,9 +18,28 @@ from typing import Callable, Dict, List, Optional, Set
 from rag.retriever import SPOILER_RANK, AnimeRAG
 
 from .ingest import KnowledgeStore, ingest_page, normalize, wiki_page
-from .news import character_titles, news_facts, search_media, title_of, trending_popular
+from .news import IST, _record, character_titles, news_facts, search_media, title_of, trending_popular
 
 NEWS_FORMATS = {"This Week's Drops", "Why It's Trending", "Hype Check", "Season Preview", "Just Announced"}
+# Current-season formats (owner, 11 Dec: "go with the latest episodes ... that is how we get the latest crowd"). Built
+# from the episode desk's quote-verified episode facts (pipeline/episodes.py), not from old lore.
+EPISODE_FORMATS = {
+    "Episode Breakdown": "the big moments of the episode that just aired, told so a fan who watched relives them and one "
+                         "who did not wants to watch",
+    "Fans Are Asking": "the question this episode leaves fans with, answered only as far as the facts go; end on the "
+                       "open question so viewers argue in the comments",
+    "Before Next Episode": "where the story stands after the newest episode and when the next one airs: the setup, "
+                           "the stakes, what to watch for - questions, never invented predictions",
+    "Predictions": "the threads this episode left open and what each could lead to, every claim from the facts and "
+                   "every guess framed as a question to the viewer",
+    "Season So Far": "the season's story in order for someone who is behind or new, ending where the newest episode "
+                     "left off and when the next one airs",
+    "Hidden Gem": "an airing show most people are not watching yet: its premise, its best moment so far, why it is "
+                  "worth starting now",
+    "Week In Anime": "the biggest moments of this week's episodes across several airing shows",
+}
+SPOILER_FORMATS = {"Episode Breakdown", "Fans Are Asking", "Before Next Episode", "Predictions", "Season So Far",
+                   "Week In Anime"}
 CATEGORY_PREFS: Dict[str, Set[str]] = {
     "Backstory": {"backstory", "character_profile", "relationship", "character_goal"},
     "Behind the Scenes": {"production", "trivia"},
@@ -43,6 +62,7 @@ class Plan:
     extra_records: List[dict] = field(default_factory=list)  # live news facts (not in knowledge files)
     ingested: Dict[str, int] = field(default_factory=dict)
     media: List[dict] = field(default_factory=list)  # AniList media for news formats
+    fresh_until: Optional[int] = None  # unix time the Reel's news goes old (the next episode airs)
 
 
 def _daily_seed(*parts: str) -> int:
@@ -187,12 +207,132 @@ def live_plan(format_name: str, anime: str, topic: str, opener: Callable) -> Pla
                          opener)
 
 
+def _episode_no(fact: dict) -> int:
+    tag = next((t for t in fact.get("tags", []) if t.startswith("ep-")), "ep-0")
+    return int(tag[3:]) if tag[3:].isdigit() else 0
+
+
+def _season_show(state: dict, name: str) -> Optional[dict]:
+    key = normalize(name)
+    for show in state.get("shows") or []:
+        names = {normalize(n) for n in [show["name"], *show.get("aliases", [])]}
+        if key in names or any(key and (key in n or n in key) for n in names if len(n) > 5):
+            return show
+    return None
+
+
+def airing_fact(show: dict, n: int) -> List[dict]:
+    """Live, sourced schedule facts (AniList) for one airing show: latest aired and next episode."""
+    from datetime import datetime
+
+    media = {"id": show["anilist_id"], "siteUrl": show.get("url"), "title": {"english": show["name"]},
+             "characters": {"nodes": [{"name": {"full": c}} for c in show.get("characters", [])]}}
+    out = []
+    if show.get("last_episode") and show.get("last_aired_at"):
+        when = datetime.fromtimestamp(show["last_aired_at"], IST).strftime("%A %d %b, %H:%M IST")
+        out.append(_record(n + len(out), media, f"{show['name']} latest episode",
+                           f"Episode {show['last_episode']} of {show['name']} aired {when}"
+                           + (", the finale of this season." if show.get("finale") else ".")))
+    if show.get("next_episode") and show.get("next_airing_at"):
+        when = datetime.fromtimestamp(show["next_airing_at"], IST).strftime("%A %d %b, %H:%M IST")
+        out.append(_record(n + len(out), media, f"{show['name']} next episode",
+                           f"Episode {show['next_episode']} of {show['name']} airs {when}."))
+    return out
+
+
+def episode_plan(llm, format_name: str, anime_hint: str, topic: str, store: KnowledgeStore, opener: Callable,
+                 avoid_anime: Optional[List[str]] = None, urls: Optional[List[str]] = None) -> Plan:
+    """A current-season Reel from the episode desk's facts: the newest told episode first, the schedule as news facts.
+
+    The team names the show (or the desk picks the airing show whose newest episode it can tell). Links the team found
+    with its own search are read too: only facts quoted from those pages are kept (pipeline.episodes.ingest_url).
+    """
+    from . import episodes
+
+    state = episodes.load_state(store.dir)
+    try:  # refresh the season and tell the named show's newest episode if nobody has yet (cheap when nothing is new)
+        episodes.run_desk(llm, store, max_llm_calls=2 if anime_hint else 4, only=anime_hint or None, opener=opener,
+                          directory=store.dir)
+        state = episodes.load_state(store.dir)
+    except Exception as exc:
+        print(f"[planner] episode desk unavailable ({type(exc).__name__}: {str(exc)[:120]}); using what we have")
+    blocked = {normalize(a) for a in avoid_anime or []}
+    shows = [s for s in state.get("shows") or [] if normalize(s["name"]) not in blocked]
+    if format_name == "Week In Anime":
+        picks = [s for s in shows if s.get("latest_facts")][:5]
+        if len(picks) < 2:
+            raise RuntimeError("Week In Anime needs at least two airing shows with a told episode; the episode desk has "
+                               f"{len(picks)}. Plan one show's Episode Breakdown instead.")
+        facts: List[dict] = []
+        for show in picks:
+            facts += [f for f in episodes.episode_facts(store, show["name"]) if _episode_no(f) == show["told_episode"]][:3]
+        extra = [r for i, show in enumerate(picks) for r in airing_fact(show, 1 + 3 * i)]
+        for i, r in enumerate(extra):
+            r["id"] = f"NEWS-{i + 1:03d}"
+        context = "This week's biggest anime moments: " + "; ".join(
+            f"{s['name']} ep {s['told_episode']}" for s in picks) + ". SPOILERS - the Reel opens with a spoiler label."
+        return Plan(format_name, "Anime", None, facts + extra, context, extra_records=extra)
+    show = _season_show(state, anime_hint) if anime_hint else None
+    if anime_hint and not show:
+        media = search_media(anime_hint, opener)
+        if media:
+            show = {"anilist_id": media["id"], "name": title_of(media), "aliases": [], "url": media.get("siteUrl"),
+                    "characters": [], "popularity": media.get("popularity") or 0}
+        else:  # the team's choice stands: never quietly swap it for another show
+            show = {"anilist_id": None, "name": anime_hint, "aliases": [], "characters": []}
+    if not show:
+        told = [s for s in shows if s.get("latest_facts")]
+        if format_name == "Hidden Gem":  # the quieter half of the season: shows most people have not found yet
+            told.sort(key=lambda s: s.get("popularity", 0))
+        if not told:
+            raise RuntimeError("no airing show has a told episode yet (the episode desk found no summaries). Plan a "
+                               "show from the airing_now list whose line says facts are ready, or an evergreen format.")
+        show = told[0]
+    entry = store.ensure_anime(show["name"], show.get("anilist_id"), show.get("aliases"))
+    for url in urls or []:
+        try:
+            episodes.ingest_url(llm, store, entry["name"], url, episode=show.get("last_episode"),
+                                aired_at=show.get("last_aired_at"), opener=opener, anilist_id=show.get("anilist_id"))
+        except Exception as exc:
+            print(f"[planner] could not read {url} ({type(exc).__name__})")
+    told = episodes.episode_facts(store, entry["name"])
+    newest = _episode_no(told[0]) if told else 0
+    if format_name == "Season So Far":
+        facts = sorted(told, key=lambda f: (_episode_no(f), f["id"]))[-MAX_FACTS:]
+    elif format_name == "Hidden Gem":
+        facts = told[:6] + usable_facts(store, entry["name"], set(), format_name, "")[:6]
+    else:
+        facts = [f for f in told if _episode_no(f) == newest] + [f for f in told if _episode_no(f) == newest - 1]
+        facts = facts[:MAX_FACTS]
+    extra = airing_fact(show, 1)
+    if format_name == "Hidden Gem":
+        try:
+            extra += hot_news_plan(format_name, {"anime": entry["name"], "topic": topic}, opener).facts
+        except Exception:
+            pass
+    if len(facts) < 3 and format_name != "Hidden Gem":
+        raise RuntimeError(f"only {len(facts)} verified episode facts for {entry['name']} (its newest summary is not "
+                           "written yet). Plan a show whose airing_now line says facts are ready, or add a recap link "
+                           "you found to the plan's notes - the pipeline reads it and keeps what it can quote.")
+    for i, r in enumerate(extra):  # one numbering across the schedule and AniList facts
+        r["id"] = f"NEWS-{i + 1:03d}"
+    spoiler = format_name in SPOILER_FORMATS
+    context = (f"CURRENT SEASON: {entry['name']}, episode {newest} ({format_name}: {EPISODE_FORMATS[format_name]}). "
+               + (f"SPOILERS for episode {newest}: the Reel opens with a spoiler label. " if spoiler and newest else "")
+               + " ".join(f["content"] for f in extra[:2]))
+    fresh = show.get("next_airing_at") if format_name != "Hidden Gem" else None
+    return Plan(format_name, entry["name"], show.get("anilist_id"), facts + extra, context, extra_records=extra,
+                media=[], fresh_until=fresh)
+
+
 def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", recent_ids: Optional[Set[str]] = None,
               recent_anime: Optional[List[str]] = None, slot_seed: str = "", store: Optional[KnowledgeStore] = None,
               opener: Callable = urllib.request.urlopen, strict_anime: bool = True,
               hot_topic: Optional[dict] = None, avoid_anime: Optional[List[str]] = None,
-              wanted_ids: Optional[Set[str]] = None) -> Plan:
+              wanted_ids: Optional[Set[str]] = None, urls: Optional[List[str]] = None) -> Plan:
     recent_ids = recent_ids or set()
+    if format_name in EPISODE_FORMATS:
+        return episode_plan(llm, format_name, anime_hint, topic, store or KnowledgeStore(), opener, avoid_anime, urls)
     hot_anime = str((hot_topic or {}).get("anime") or "").strip()
     if hot_anime and format_name in NEWS_FORMATS:
         return hot_news_plan(format_name, hot_topic, opener)

@@ -18,7 +18,7 @@ from . import house_style, motion
 from .editing import COLORS, scene_fx
 from .clips import clip_frames, is_clip
 from .tts import Narration, Word
-from .visuals import H, W, base_background, clean_text, cover, cover_with_focus, font, pill, theme_for
+from .visuals import H, W, base_background, clean_text, cover, cover_with_focus, font, pill, theme_for  # noqa: F401
 
 OVERSCAN = 1.16
 # wide pictures at least PAN_MIN_HEIGHT tall fill the screen and pan; shared with the shot picker (image_check)
@@ -333,6 +333,10 @@ class CinematicRenderer:
                 d.rounded_rectangle([50, 230, 330, 430], radius=36, fill=self.theme.accent)
                 d.text((190, 330), text, font=font("Anton-Regular.ttf", 130), fill=(255, 255, 255), anchor="mm",
                        stroke_width=4, stroke_fill=(0, 0, 0))
+        if "label" in fx:  # small tag at the top for the whole scene, e.g. "EP 10 SPOILERS"
+            text = clean_text(fx["label"].get("text") or "").upper()[:28]
+            if text:
+                pill(d, W // 2, 150, text, COLORS.get(fx["label"].get("color") or "", (200, 30, 30)), (255, 255, 255), 34)
         if "impact_text" in fx and dt < 1.4:
             spec = fx["impact_text"]
             text = clean_text(spec.get("text") or self.script["scenes"][si].get("headline") or "").upper()[:40]

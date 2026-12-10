@@ -1,0 +1,203 @@
+"""Episode desk (pipeline/episodes.py): the season, the newest episode, its quote-verified facts."""
+
+import io
+import json
+import tempfile
+import unittest
+import urllib.parse
+from datetime import datetime, timezone
+from pathlib import Path
+
+from pipeline import episodes
+from pipeline.ingest import KnowledgeStore
+
+NOW = datetime(2026, 12, 11, 0, 0, tzinfo=timezone.utc)
+AIRED = int(datetime(2026, 12, 4, 14, 0, tzinfo=timezone.utc).timestamp())  # 23:00 JST, 4 Dec
+
+SUMMARY = ("Maomao learns that the mysterious man connected to the White Lady has resurfaced in the Western Capital, "
+           "posing as a servant for Shaoh's foreign traders. Lahan recruits her to attend the upcoming banquets disguised "
+           "as a La Clan princess. At the next banquet, Maomao and Lahan meet with the foreign emissary Ayla.")
+
+WIKITEXT = """{{Episode list
+| EpisodeNumber   = 57
+| EpisodeNumber2  = 9
+| Title           = Problems Accumulate
+| OriginalAirDate = {{Start date|2026|11|27}}
+| ShortSummary    = An older summary that is long enough to count as a summary of the episode before this one, with plenty of words in it for the check that wants two hundred characters at least, so here they are.
+| LineColor       = 720058
+}}
+{{Episode list
+| EpisodeNumber   = 58
+| EpisodeNumber2  = 10
+| Title           = The [[Western Capital]]
+| NativeTitle     =
+| OriginalAirDate = {{Start date|2026|12|4}}
+| Viewers         =
+| ShortSummary    = %s<ref>x</ref>
+| LineColor       = 720058
+}}""" % SUMMARY
+
+MEDIA = {"id": 195516, "title": {"romaji": "Kusuriya no Hitorigoto 3", "english": "The Apothecary Diaries Season 3"},
+         "synonyms": [], "siteUrl": "https://anilist.co/anime/195516", "popularity": 122156, "trending": 80,
+         "averageScore": 88, "episodes": 12, "status": "RELEASING", "format": "TV", "season": "FALL", "seasonYear": 2026,
+         "isAdult": False, "genres": ["Drama", "Mystery"], "nextAiringEpisode": {"episode": 11, "airingAt": AIRED + 7 * 86400},
+         "characters": {"nodes": [{"name": {"full": "Maomao"}}]}}
+
+
+class Resp(io.BytesIO):
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def opener(req, timeout=0):
+    url = req.full_url
+    if "anilist" in url:
+        q = json.loads(req.data.decode())["query"]
+        if "airingSchedules(airingAt_greater" in q:
+            body = {"data": {"Page": {"pageInfo": {"hasNextPage": False},
+                                      "airingSchedules": [{"episode": 10, "airingAt": AIRED, "media": MEDIA}]}}}
+        elif "mediaId" in q:
+            body = {"data": {"Page": {"airingSchedules": [{"episode": 10, "airingAt": AIRED},
+                                                          {"episode": 9, "airingAt": AIRED - 7 * 86400}]}}}
+        else:
+            body = {"data": {"Page": {"media": [MEDIA]}}}
+        return Resp(json.dumps(body).encode())
+    if "wikipedia.org" in url:
+        params = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(url).query))
+        if params.get("list") == "search":
+            return Resp(json.dumps({"query": {"search": []}}).encode())
+        if params.get("page") == "List of The Apothecary Diaries episodes":
+            return Resp(json.dumps({"parse": {"title": params["page"], "wikitext": WIKITEXT}}).encode())
+        return Resp(json.dumps({"error": {"code": "missingtitle"}}).encode())
+    raise OSError("offline: " + url)
+
+
+class FakeLLM:
+    calls = 0
+
+    def json(self, system, user, **kw):
+        FakeLLM.calls += 1
+        return {"facts": [
+            {"title": "The man returns", "content": "The White Lady's associate resurfaces in the Western Capital.",
+             "evidence_quote": "the mysterious man connected to the White Lady has resurfaced in the Western Capital",
+             "characters": ["Maomao"], "category": "plot_event", "spoiler_level": "medium", "tags": []},
+            {"title": "Invented", "content": "Maomao dies.", "evidence_quote": "Maomao dies in the banquet hall tonight",
+             "characters": [], "category": "plot_event", "spoiler_level": "high", "tags": []}]}
+
+
+class ParsingTests(unittest.TestCase):
+    def test_an_empty_field_does_not_swallow_the_summary(self):
+        rows = episodes.episode_rows(WIKITEXT)
+        self.assertEqual([r["number"] for r in rows], [57, 58])
+        self.assertTrue(rows[1]["summary"].startswith("Maomao learns"))
+        self.assertNotIn("<ref>", rows[1]["summary"])
+        self.assertEqual(rows[1]["title"], "The Western Capital")
+
+    def test_row_is_matched_by_japanese_air_date(self):
+        rows = episodes.episode_rows(WIKITEXT)
+        self.assertEqual(episodes.pick_row(rows, 10, AIRED)["number"], 58)
+
+    def test_base_name(self):
+        self.assertEqual(episodes.base_name("The Apothecary Diaries Season 3"), ("The Apothecary Diaries", 3))
+        self.assertEqual(episodes.base_name("Overgeared"), ("Overgeared", None))
+        self.assertIn("Black Clover season 2", episodes.page_candidates({"name": "Black Clover Season 2", "aliases": []}))
+
+
+class DeskTests(unittest.TestCase):
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        (self.dir / "anime_metadata.json").write_text(json.dumps({"anime": []}))
+        FakeLLM.calls = 0
+
+    def test_newest_episode_becomes_verified_facts_once(self):
+        store = KnowledgeStore(self.dir)
+        report = episodes.run_desk(FakeLLM(), store, now=NOW, opener=opener, directory=self.dir)
+        self.assertEqual(report["ingested"], {"The Apothecary Diaries Season 3 ep 10": 1})  # the invented one is dropped
+        fact = episodes.episode_facts(store, "The Apothecary Diaries Season 3")[0]
+        self.assertTrue(fact["title"].startswith("Ep 10:"))
+        self.assertEqual(fact["tags"][:3], ["episode", "ep-10", "aired-2026-12-04"])
+        self.assertIn("wikipedia.org", fact["source_url"])
+        episodes.run_desk(FakeLLM(), KnowledgeStore(self.dir), now=NOW, opener=opener, directory=self.dir)
+        self.assertEqual(FakeLLM.calls, 1)  # told once
+        lines = episodes.airing_now(episodes.load_state(self.dir), now=NOW)
+        self.assertIn("1 verified facts for ep 10", lines[0])
+        self.assertIn("ep 11 airs", lines[0])
+
+
+class ArticleTests(unittest.TestCase):
+    def test_streaming_sites_are_never_read(self):
+        store = KnowledgeStore.__new__(KnowledgeStore)
+        self.assertEqual(episodes.ingest_url(FakeLLM(), store, "One Piece", "https://www.crunchyroll.com/watch/x"), [])
+
+    def test_quotes_must_be_on_the_page(self):
+        d = Path(tempfile.mkdtemp())
+        (d / "anime_metadata.json").write_text(json.dumps({"anime": []}))
+        page = "<html><p>" + SUMMARY + " The Apothecary Diaries keeps building its Western Capital arc.</p></html>"
+        facts = episodes.ingest_url(FakeLLM(), KnowledgeStore(d), "The Apothecary Diaries Season 3",
+                                    "https://example.org/recap", episode=10, aired_at=AIRED,
+                                    opener=lambda req, timeout=0: Resp(page.encode()))
+        self.assertEqual(len(facts), 1)
+        self.assertEqual(facts[0]["source_type"], "news")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class EpisodePlanTests(unittest.TestCase):
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        (self.dir / "anime_metadata.json").write_text(json.dumps({"anime": []}))
+
+    def store_with_three_facts(self):
+        from datetime import datetime as dt
+
+        store = KnowledgeStore(self.dir)
+        episodes.run_desk(FakeLLM(), store, now=NOW, opener=opener, directory=self.dir)
+        entry = store.anime("The Apothecary Diaries Season 3")
+        extra = []
+        for i, quote in enumerate(["Lahan recruits her to attend the upcoming banquets disguised as a La Clan princess",
+                                   "Maomao and Lahan meet with the foreign emissary Ayla"]):
+            extra.append({"id": "TMP-000", "anime": entry["name"], "title": f"Ep 10: beat {i}", "content": quote + ".",
+                          "characters": ["Maomao"], "category": "plot_event", "canon_status": "canon",
+                          "spoiler_level": "high", "source_url": "https://en.wikipedia.org/wiki/x",
+                          "source_type": "encyclopedia", "verified": True, "last_reviewed": "2026-12-11",
+                          "evidence_quote": quote, "tags": ["episode", "ep-10", "aired-2026-12-04", f"b{i}"]})
+        store.add(entry, extra)
+        return store
+
+    def test_breakdown_uses_the_newest_episode_with_its_schedule(self):
+        from pipeline.planner import plan_reel
+
+        store = self.store_with_three_facts()
+        plan = plan_reel(FakeLLM(), "Episode Breakdown", anime_hint="The Apothecary Diaries Season 3", store=store,
+                         opener=opener)
+        self.assertEqual(plan.anime, "The Apothecary Diaries Season 3")
+        told = [f for f in plan.facts if "episode" in f["tags"]]
+        self.assertEqual(len(told), 3)  # high-spoiler beats pass: they are the point of this Reel
+        news = [f for f in plan.facts if f["id"].startswith("NEWS-")]
+        self.assertEqual([f["id"] for f in news], ["NEWS-001", "NEWS-002"])
+        self.assertIn("Episode 11", news[1]["content"])
+        self.assertIn("SPOILERS for episode 10", plan.context)
+        self.assertEqual(plan.fresh_until, AIRED + 7 * 86400)
+
+    def test_no_summary_yet_says_what_to_do(self):
+        from pipeline.planner import plan_reel
+
+        store = KnowledgeStore(self.dir)
+        with self.assertRaisesRegex(RuntimeError, "recap link"):
+            plan_reel(FakeLLM(), "Episode Breakdown", anime_hint="The Apothecary Diaries Season 3", store=store,
+                      opener=lambda req, timeout=0: (_ for _ in ()).throw(OSError("offline")))
+
+    def test_spoiler_label_and_caption(self):
+        from pipeline.run_reel import spoiler_label
+
+        script = {"anime": "Blue Box Season 2", "caption": "What a confession.", "scenes": [{"narration": "x"}]}
+        facts = [{"tags": ["episode", "ep-9"]}, {"tags": ["episode", "ep-8"]}, {"tags": ["news"]}]
+        self.assertEqual(spoiler_label(script, "Episode Breakdown", facts), "EP 9 SPOILERS")
+        self.assertEqual(script["scenes"][0]["fx"], [{"fx": "label", "text": "EP 9 SPOILERS"}])
+        self.assertTrue(script["caption"].startswith("⚠️ Spoilers: Blue Box Season 2 Episode 9\n"))
+        self.assertIsNone(spoiler_label({"scenes": [{}]}, "Backstory", facts))

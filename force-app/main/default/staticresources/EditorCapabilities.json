@@ -37,6 +37,7 @@
   "glitch": "Glitch hit (RGB split + slices) as the scene starts, whatever the global transition.",
   "hide": "Hides who is on screen for the whole scene: heavy blur + dark silhouette + a big '?' (Guess Who hint scenes; reveal in the next scene with flash / zoom_punch).",
   "impact_text": "Huge slam-in text over the scene's first ~1.4 s (e.g. 'EXPOSED', 'NOBODY NOTICED'). Uses 'text', else the scene headline. Params: text, color.",
+  "label": "Small tag at the top for the whole scene (e.g. 'EP 10 SPOILERS', 'NEW EPISODE', 'FINALE'). Up to 28 characters. Params: text, color.",
   "letterbox": "Cinematic black bars for the whole scene (epic / backstory moments).",
   "rank_badge": "Big rank number badge in the top corner for the whole scene (e.g. '#3'). Params: text.",
   "red_tint": "Blood-red danger grade for the whole scene (villain, threat, horror).",

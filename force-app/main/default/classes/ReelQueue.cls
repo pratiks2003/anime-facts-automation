@@ -46,7 +46,7 @@ public with sharing class ReelQueue {
     /** Ready to post: best first (our own QA verdict), oldest as tiebreak. */
     public static List<Anime_Content__c> ready() {
         return [SELECT Id, External_Id__c, Name, Topic__c, Format__c, Edit_Score__c, Quality_Score__c, CreatedDate,
-                       Anime__r.Name
+                       Anime__r.Name, Script_JSON__c
                 FROM Anime_Content__c
                 WHERE Slot__c = :SLOT AND Status__c = 'Rendered' AND Approval_Status__c = 'Pending'
                 AND Hold_Reason__c = null AND CreatedDate >= :Datetime.now().addHours(-TTL_HOURS)
@@ -266,10 +266,38 @@ public with sharing class ReelQueue {
         return s.Post_Instagram__c != false || s.Post_YouTube__c != false || s.Post_Facebook__c != false;
     }
 
-    /** Any ready Reel will do (owner); one about to expire goes first, otherwise the best. */
+    /**
+     * When a Reel's news goes old: the pipeline writes "fresh_until_utc" into an episode Reel's script (the next
+     * episode's air time). Null for evergreen Reels. Script_JSON__c is long text, so this is read here, not filtered.
+     */
+    @TestVisible
+    static Datetime freshUntil(String scriptJson) {
+        if (String.isBlank(scriptJson) || !scriptJson.contains('fresh_until_utc')) return null;
+        try {
+            Object v = ((Map<String, Object>) JSON.deserializeUntyped(scriptJson)).get('fresh_until_utc');
+            return v == null ? null : Datetime.valueOfGmt(String.valueOf(v));
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+     * Any ready Reel will do (owner). A Reel about this week's episode is worth most before the next one airs, so the
+     * one whose news goes old soonest goes first; then one about to expire; otherwise the best.
+     */
     @TestVisible
     static Anime_Content__c choose(List<Anime_Content__c> pool, Datetime now) {
         if (pool.isEmpty()) return null;
+        Anime_Content__c soonest = null;
+        Datetime soonestAt = null;
+        for (Anime_Content__c c : pool) {
+            Datetime f = freshUntil(c.Script_JSON__c);
+            if (f != null && f > now && (soonestAt == null || f < soonestAt)) {
+                soonest = c;
+                soonestAt = f;
+            }
+        }
+        if (soonest != null) return soonest;
         Datetime expiring = now.addHours(EXPIRING_HOURS - TTL_HOURS);
         for (Anime_Content__c c : pool) {
             if (c.CreatedDate < expiring) return c;
@@ -352,7 +380,7 @@ public with sharing class ReelQueue {
     /** Drop bank Reels no slot will take: past their shelf life, or failed. fill() replaces them. */
     public static void expire(Datetime now) {
         Map<Id, Anime_Content__c> drop = new Map<Id, Anime_Content__c>();
-        List<Anime_Content__c> banked = [SELECT Id, External_Id__c, Status__c, CreatedDate FROM Anime_Content__c
+        List<Anime_Content__c> banked = [SELECT Id, External_Id__c, Status__c, CreatedDate, Script_JSON__c FROM Anime_Content__c
                                          WHERE Slot__c = :SLOT AND Approval_Status__c = 'Pending' LIMIT 50];
         Set<Id> busy = new Set<Id>();
         for (Video_Job__c j : [SELECT Content__c FROM Video_Job__c
@@ -364,6 +392,9 @@ public with sharing class ReelQueue {
             if (c.CreatedDate < now.addHours(-TTL_HOURS)) {
                 drop.put(c.Id, new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
                     Hold_Reason__c = 'Expired in the bank after ' + TTL_HOURS + ' hours.'));
+            } else if (c.Status__c == 'Rendered' && freshUntil(c.Script_JSON__c) != null && freshUntil(c.Script_JSON__c) <= now) {
+                drop.put(c.Id, new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
+                    Hold_Reason__c = 'Out of date: the next episode has aired, so this Reel\'s news is old. The bank makes another.'));
             } else if (c.Status__c == 'Failed') {
                 drop.put(c.Id, new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
                     Hold_Reason__c = 'Dropped from the bank: it failed. The bank makes another.'));

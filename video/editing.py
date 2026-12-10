@@ -40,6 +40,8 @@ EFFECTS: Dict[str, Dict[str, Any]] = {
                        "and a slow push-in (for 'wait... what?' moments).", "params": []},
     "rank_badge": {"does": "Big rank number badge in the top corner for the whole scene (e.g. '#3').",
                    "params": ["text"]},
+    "label": {"does": "Small tag at the top for the whole scene (e.g. 'EP 10 SPOILERS', 'NEW EPISODE', 'FINALE'). "
+                      "Up to 28 characters.", "params": ["text", "color"]},
     "bw": {"does": "Black-and-white grade for the whole scene (flashback, death, past).", "params": []},
     "red_tint": {"does": "Blood-red danger grade for the whole scene (villain, threat, horror).", "params": []},
     "blue_tint": {"does": "Cold blue grade for the whole scene (sad, lonely, mystery).", "params": []},

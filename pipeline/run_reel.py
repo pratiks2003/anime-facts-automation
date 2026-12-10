@@ -217,6 +217,29 @@ def process_talk(script: dict) -> List[str]:
     return found
 
 
+def spoiler_label(script: dict, format_name: str, facts: List[dict]) -> Optional[str]:
+    """Episode Reels say so before anything is given away: a small tag on the first scene and the caption's first line.
+    Fans who have not watched yet scroll on; fans who have stay (owner, 11 Dec: spoiler warning on screen + caption)."""
+    from pipeline.planner import SPOILER_FORMATS, _episode_no
+
+    if format_name not in SPOILER_FORMATS or not script.get("scenes"):
+        return None
+    eps = sorted({_episode_no(f) for f in facts if "episode" in (f.get("tags") or [])} - {0})
+    if not eps:
+        return None
+    label = f"EP {eps[-1]} SPOILERS" if format_name != "Week In Anime" else "THIS WEEK'S SPOILERS"
+    first = script["scenes"][0].setdefault("fx", [])
+    if not any(isinstance(f, dict) and f.get("fx") == "label" for f in first):
+        first.append({"fx": "label", "text": label})
+    caption = str(script.get("caption") or "")
+    if "spoiler" not in caption[:80].lower():
+        show = script.get("anime") or ""
+        head = (f"⚠️ Spoilers: {show} Episode {eps[-1]}" if format_name != "Week In Anime"
+                else "⚠️ Spoilers for this week's episodes")
+        script["caption"] = f"{head}\n{caption}".strip()
+    return label
+
+
 # Capitalised words that are not names: they say nothing about which story a topic is.
 NOT_NAMES = {"the", "this", "that", "these", "those", "why", "how", "what", "when", "who", "where", "his", "her", "their",
              "one", "two", "three", "four", "five", "first", "last", "final", "episode", "season", "chapter", "part",
@@ -1483,9 +1506,16 @@ def generate(args, sf) -> int:
         if directive else set()
     if wanted_ids:
         log(f"facts named in the plan go to the writer: {', '.join(sorted(wanted_ids))}")
+    from pipeline.episodes import URL_RE
+
+    # links the agents found with their own search (plan notes): the pipeline reads them and keeps only quoted facts
+    found_urls = list(dict.fromkeys(u.rstrip(".,;") for u in URL_RE.findall(
+        " ".join(str(directive.get(k) or "") for k in ("topic", "notes", "fix_notes", "sources"))))) if directive else []
+    if found_urls:
+        log(f"links from the plan to read: {', '.join(found_urls[:4])}")
     plan = plan_reel(llm, args.format, anime_hint=anime_hint, topic=topic, wanted_ids=wanted_ids,
                      recent_ids=recent_ids, recent_anime=recent_anime, slot_seed=cid, strict_anime=bool(args.anime),
-                     hot_topic=hot_topic, avoid_anime=None if directive else in_bank)
+                     hot_topic=hot_topic, avoid_anime=None if directive else in_bank, urls=found_urls[:4])
     if not directive and any(same_show(plan.anime, s) for s in in_bank):
         # Fails in seconds, before anything is drawn or rendered; the bank drops it and starts another.
         raise BankDuplicate(f"nobody planned this Reel and the pipeline's pick, {plan.anime}, is already in the bank")
@@ -1601,6 +1631,9 @@ def generate(args, sf) -> int:
         first = script["scenes"][0].setdefault("fx", [])
         if not any((f.get("fx") if isinstance(f, dict) else f) == "impact_text" for f in first):
             first.insert(0, {"fx": "impact_text", "text": str(hooks["text"])[:40]})
+    spoiler_label(script, args.format, plan.facts)
+    if getattr(plan, "fresh_until", None):  # the bank drops it once the next episode airs, and posts it first till then
+        script["fresh_until_utc"] = datetime.fromtimestamp(plan.fresh_until, timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     script["quality_bar"] = SCRIPT_BAR  # the picture check works to the same bar the gate holds the finished Reel to
     if directive:  # the quality checker (Gemini) judges the Reel against this direction too
         script["direction"] = {"brief": str(directive.get("notes") or "")[:900], "topic": directive.get("topic"),

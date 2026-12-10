@@ -1,6 +1,9 @@
 import json
 import os
+import shutil
+import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 from video import more_art
@@ -53,6 +56,11 @@ class MoreArtTest(unittest.TestCase):
         more_art._CACHE.clear()
         self.sleep = mock.patch("video.more_art.time.sleep")
         self.sleep.start()
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        cache = mock.patch("video.shikimori_bangumi.CACHE_FILE", Path(tmp) / "cache.json")  # never the repo's file
+        cache.start()
+        self.addCleanup(cache.stop)
 
     def tearDown(self):
         self.sleep.stop()
@@ -68,7 +76,7 @@ class MoreArtTest(unittest.TestCase):
         routes = [r for r in ROUTES if "kitsu" not in r[0]] + [("kitsu.io", OSError("down"))]
         with mock.patch.dict(os.environ, {"TMDB_API_KEY": ""}):
             g = more_art.more_gallery("X", opener=fake_opener(routes))
-        self.assertEqual(g["counts"], {"MyAnimeList": 1, "Kitsu": 0})
+        self.assertEqual(g["counts"], {"MyAnimeList": 1, "Shikimori": 0, "Kitsu": 0, "Bangumi": 0})
 
     def test_character_pictures_match_the_named_character_only(self):
         with mock.patch.dict(os.environ, {"TMDB_API_KEY": ""}):

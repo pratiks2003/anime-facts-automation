@@ -106,8 +106,9 @@ def character_art(name: str, anime: str, cache: Path, opener: Callable = urllib.
 
 
 GALLERY = """query ($search: String) { Media(search: $search, type: ANIME, isAdult: false) {
+  idMal title { romaji english native } startDate { year } seasonYear
   trailer { id site } streamingEpisodes { title thumbnail } externalLinks { site url }
-  characters(sort: [ROLE, FAVOURITES_DESC], perPage: 12) { nodes { name { full alternative } image { large } } } } }"""
+  characters(sort: [ROLE, FAVOURITES_DESC], perPage: 12) { nodes { name { full native alternative } image { large } } } } }"""
 
 
 def official_instagram(links: list) -> list:
@@ -220,6 +221,12 @@ def anilist_gallery(title: str, opener: Callable = urllib.request.urlopen) -> di
         media = _graphql(GALLERY, {"search": title}, opener).get("Media") or {}
     except Exception:
         return out
+    # For finding the same show on Shikimori (MyAnimeList ids) and Bangumi (Japanese titles): video/shikimori_bangumi.py
+    out["idMal"] = media.get("idMal")
+    out["titles"] = media.get("title") or {}
+    out["year"] = (media.get("startDate") or {}).get("year") or media.get("seasonYear")
+    out["native_names"] = [((n.get("name") or {}).get("full") or "", (n.get("name") or {}).get("native") or "")
+                           for n in (media.get("characters") or {}).get("nodes") or []]
     out["episodes"] = [e["thumbnail"] for e in media.get("streamingEpisodes") or [] if e.get("thumbnail")][:40]
     out["instagram"] = official_instagram(media.get("externalLinks") or [])
     for node in (media.get("characters") or {}).get("nodes") or []:

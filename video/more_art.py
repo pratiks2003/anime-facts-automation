@@ -23,6 +23,9 @@ terms, so these are public APIs that allow this use:
     image URL: https://image.tmdb.org/t/p/original{file_path}                   (docs/image-basics)
   Attribution the channel must show: "This product uses the TMDB API but is not endorsed or certified by TMDB."
 
+- Shikimori (episode screenshots) and Bangumi (official character art), both free and keyless: video/shikimori_bangumi.py.
+  They come before the keyed Google Images chain (video/image_search.py), which stays the last resort.
+
 Every picture still goes through the same gates as any other: image inspector, picture ranker (a different character
 than the one named scores 0-2), our house art style, rejection memory and the after-render check. Show pictures and
 episode stills are scene / mood shots; only MyAnimeList's per-character pictures are offered for a named character.
@@ -124,21 +127,30 @@ def tmdb_pictures(title: str, opener: Callable, token: str, episodes: int = 8) -
     return urls
 
 
-def more_gallery(title: str, mal_id: Optional[int] = None, opener: Callable = urllib.request.urlopen) -> dict:
-    """{"scenes": [url], "characters": [{name, mal_id, image}], "mal_id": int|None}, cached per show for the run.
-    Each source is optional: one being down never costs the others."""
+def more_gallery(title: str, mal_id: Optional[int] = None, opener: Callable = urllib.request.urlopen,
+                 anilist: Optional[dict] = None) -> dict:
+    """{"scenes": [url], "characters": [{name, mal_id, image}], "mal_id": int|None, "bangumi": [...]}, cached per show
+    for the run. Each source is optional: one being down never costs the others. `anilist` is anilist_gallery()'s
+    answer (idMal, Japanese title, year, native character names), used to find the show on Shikimori and Bangumi."""
     if title in _CACHE:
         return _CACHE[title]
-    out: dict = {"scenes": [], "characters": [], "mal_id": mal_id, "counts": {}}
+    from . import shikimori_bangumi as sb
+
+    mal_id = mal_id or (anilist or {}).get("idMal")
+    out: dict = {"scenes": [], "characters": [], "mal_id": mal_id, "counts": {}, "bangumi": []}
     if not mal_id:
         try:
             hits = _jikan(f"/anime?{urllib.parse.urlencode({'q': title, 'limit': 1, 'sfw': 'true'})}", opener).get("data") or []
             out["mal_id"] = hits[0]["mal_id"] if hits else None
         except Exception as exc:
             log(f"MyAnimeList search unavailable for {title!r} ({type(exc).__name__})")
+    memory = sb.Memory()
+    info = sb.show_info(title, anilist, out["mal_id"])
+    out["info"] = info
     sources = []
     if out["mal_id"]:
         sources += [("MyAnimeList", lambda: jikan_pictures(out["mal_id"], opener))]
+    sources += [("Shikimori", lambda: sb.shikimori_pictures(info, opener, memory))]  # real episode screenshots
     sources += [("Kitsu", lambda: kitsu_pictures(title, opener))]
     token = os.environ.get("TMDB_API_KEY", "").strip()
     if token:
@@ -156,6 +168,15 @@ def more_gallery(title: str, mal_id: Optional[int] = None, opener: Callable = ur
             out["characters"] = jikan_characters(out["mal_id"], opener)
         except Exception as exc:
             log(f"MyAnimeList cast pictures unavailable ({type(exc).__name__})")
+    try:
+        out["bangumi"] = sb.bangumi_cast(info, opener, memory)
+    except Exception as exc:
+        log(f"Bangumi cast pictures unavailable for {title!r} ({type(exc).__name__})")
+    # Bangumi's art is offered for a named character only on a confident name match (character_pictures); here, at
+    # the end of the list, it is a generic show shot like any other cast portrait.
+    out["counts"]["Bangumi"] = len(out["bangumi"])
+    out["scenes"] += [ch["image"] for ch in out["bangumi"] if ch["image"] not in out["scenes"]]
+    out["_memory"] = memory
     log(f"more pictures for {title}: " + ", ".join(f"{k} {v}" for k, v in out["counts"].items())
         + f"; {len(out['characters'])} MyAnimeList characters")
     _CACHE[title] = out
@@ -170,7 +191,8 @@ def _words(text: str) -> set:
 
 def character_pictures(gallery: dict, subject: str, opener: Callable = urllib.request.urlopen, limit: int = 6) -> List[str]:
     """MyAnimeList pictures of the one character `subject` names: the cast member sharing the most name words with it
-    (MyAnimeList writes "Hermit, Lorna"; a tie on one shared word is too loose to trust, so it is skipped)."""
+    (MyAnimeList writes "Hermit, Lorna"; a tie on one shared word is too loose to trust, so it is skipped), then
+    Bangumi's official art of that character when its Japanese name is matched confidently."""
     key = f"_pics::{subject}"
     if key in gallery:
         return gallery[key]
@@ -186,5 +208,14 @@ def character_pictures(gallery: dict, subject: str, opener: Callable = urllib.re
             urls = []
         if ch.get("image") and ch["image"] not in urls:
             urls.insert(0, ch["image"])
+    if gallery.get("bangumi") and gallery.get("info"):
+        from . import shikimori_bangumi as sb
+
+        try:
+            match = sb.match_character(subject, gallery["info"], gallery["bangumi"], opener, gallery.get("_memory"))
+        except Exception:
+            match = None
+        if match and match["image"] not in urls:
+            urls.append(match["image"])
     gallery[key] = urls
     return urls

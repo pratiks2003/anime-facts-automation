@@ -103,7 +103,7 @@ class ShotSources:
             except Exception:
                 pass
         self._wiki: dict = {}
-        self._more: Optional[dict] = None  # MyAnimeList / Kitsu / TMDB (video/more_art.py), fetched on first need
+        self._more: Optional[dict] = None  # MyAnimeList / Shikimori / Kitsu / TMDB / Bangumi (video/more_art.py), fetched on first need
         from .google_images import GoogleImages
 
         self.google = GoogleImages.from_env()
@@ -124,7 +124,8 @@ class ShotSources:
                 try:
                     from .more_art import more_gallery
 
-                    self._more = more_gallery(self.anime)
+                    gallery = getattr(self, "gallery", None) or {}
+                    self._more = more_gallery(self.anime, mal_id=gallery.get("idMal"), anilist=gallery)
                 except Exception as exc:
                     log(f"more picture sources unavailable ({type(exc).__name__})")
         return self._more
@@ -169,6 +170,16 @@ class ShotSources:
             if path:
                 yield path
 
+    def backdrops(self, setting: str) -> Iterator[str]:
+        """AniBG backgrounds (video/anibg.py) for the scene's setting: mood shots only, never the show or a character.
+        Downloaded into the render's media cache only (the licence forbids redistributing them as they are)."""
+        from .anibg import backdrops
+
+        for url in backdrops(setting):
+            path = self._download(url)
+            if path:
+                yield path
+
     def general(self) -> Iterator[str]:
         """Pictures of the show itself: official-trailer stills, episode screenshots, main characters."""
         if self.gallery.get("trailer_id"):
@@ -186,7 +197,8 @@ class ShotSources:
             path = self._download(url)
             if path:
                 yield path
-        # MyAnimeList show pictures, Kitsu episode thumbnails, TMDB backdrops / stills: scene and mood shots. The
+        # MyAnimeList show pictures, Shikimori screenshots, Kitsu episode thumbnails, TMDB backdrops / stills, Bangumi cast
+        # art: scene and mood shots, all before the keyed Google Images last resort. The
         # ranker and the after-render check still judge who is shown, so one never stands in for a named character.
         for url in self.more().get("scenes", []):
             path = self._download(url)
@@ -346,13 +358,31 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
                 break
             if take(path, script["anime"]):
                 paths.append(path)
-        if not pool_full(paths) and image_search_available():  # still short after every free source
+        # Still short after every show source: Google Images (keyed, real show art) and AniBG backdrops (free, but
+        # never the show's own art: checked as a setting against the scene's description). A scene about a named
+        # character asks Google first; a pure setting scene asks AniBG first and spends no credits if it is enough.
+        def google() -> None:
+            if pool_full(paths) or not image_search_available():
+                return
             focus = (characters or [script["anime"]])[0]
             for path in sources.last_resort(focus):
                 if pool_full(paths):
                     break
                 if path not in paths and take(path, focus):
                     paths.append(path)
+
+        def backdrop() -> None:
+            if pool_full(paths) or not hasattr(sources, "backdrops"):
+                return
+            setting = scene.get("image_prompt") or scene.get("narration") or ""
+            for path in sources.backdrops(setting):
+                if pool_full(paths):
+                    break
+                if path not in paths and take(path, "setting", "scene", setting):
+                    paths.append(path)
+
+        for step in ((google, backdrop) if characters else (backdrop, google)):
+            step()
         if not pool_full(paths):
             for path in [*backup, *last_resort]:
                 if pool_full(paths):

@@ -1,7 +1,7 @@
 """Google Images through keyed search APIs: the LAST resort for a scene still short of pictures (owner approved, 10 Dec).
 
-Used only after the free sources (fan wiki, AniList, MyAnimeList, Kitsu, TMDB) left a scene short, and only for the
-providers whose key is set. Providers are tried in order: one with no key, out of credits (402 / 429 / quota error)
+Used only after the free sources (fan wiki, AniList, MyAnimeList, Shikimori, Kitsu, TMDB, Bangumi) left a scene
+short, and only for the providers whose key is set. Providers are tried in order: one with no key, out of credits (402 / 429 / quota error)
 or returning nothing hands over to the next. Adding one later = a small function returning [Hit] + an entry in
 PROVIDERS.
 

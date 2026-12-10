@@ -1,3 +1,19 @@
+# Session handoff: 10 Dec 2026 (latest; read this first)
+
+**State when the owner left for the office:** automation is OFF (Automation_Enabled__c = false) and the posting limit is ON. The bank holds 5 Reels: Black Clover, One Piece, Bleach, Sword S2 and Naruto. The owner removed Witch and Overgeared. Don't turn automation on; the owner will.
+
+**Live on main (tests green):**
+- Picture sources: AniList, MAL/Jikan, Shikimori (shikimori.io), Kitsu, Bangumi, plus the existing Fandom (video/wiki_art.py), then Google Images via SerpKite (secret set) / SerpApi (no key yet), then AniBG backdrops. Drawn frames still come first; the 8 Dec lesson stands (fetched-heavy Reels lose IG reach).
+- Script craft: no fixed order, story shapes, no length floor, cut test, 365-day repeat check, one-take narration per scene. New Senpai_Craft/endings.txt (synced).
+- Voice order (commit 1979884, the owner's choice): Edge TTS (Andrew/Ava, unofficial endpoint) -> Chatterbox Turbo -> Kokoro. Aura is off by default, which frees Neurons for drawing. **Not yet verified end-to-end on a runner**: a "Voice engine test" workflow was running when the work stopped. Check its result before automation goes back on.
+- Local CPU drawing (commit 770d95c): worker, generator and tests are committed but NOT switched on. The last report: about 15 s a frame on the runner, the art looks right, one frame had fake lettering (check that the inspector rejects text).
+
+**Uncommitted in the working tree (from the stopped drawing agent):** .github/workflows/reel.yml (+33 lines) and video/render.py. These are probably the wiring that switches local drawing on. Review them, test, then commit or discard.
+
+**Next steps:** 1) check the Voice engine test run and listen to the samples; 2) finish the local-drawing wiring plus the text check; 3) run the full suite and push; 4) tell the owner it's ready, and they turn automation on.
+
+---
+
 # Session handoff — 9 Dec 2026, InstaAgent / @senpai.secrets.official
 
 ## The problem we were on

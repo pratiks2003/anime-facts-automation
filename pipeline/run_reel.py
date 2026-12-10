@@ -577,6 +577,26 @@ CONTRACTIONS = [  # (said, written): only forms that are never wrong mid-sentenc
 ]
 
 
+SIGN_OFF = re.compile(r"^\s*(thanks|thank you)\s+(for\s+)?(reading|watching|listening)\b.*$|"
+                      r"^\s*(that's all|that is all|see you next time|stay tuned|in this video)\b.*$", re.IGNORECASE)
+
+
+def drop_sign_offs(script: dict) -> List[str]:
+    """Caption sentences a fan would never post. The caption writer is told so, yet the 10 Dec Shikamaru Reel still
+    ended 'Thanks for reading. Was that promotion fair?'. Removes the sentence, keeps the rest of the line."""
+    dropped: List[str] = []
+    lines = []
+    for line in str(script.get("caption") or "").split("\n"):
+        parts = re.split(r"(?<=[.!?])\s+", line)
+        kept = [p for p in parts if not SIGN_OFF.match(p)]
+        dropped += [p for p in parts if SIGN_OFF.match(p)]
+        if kept or not line.strip():
+            lines.append(" ".join(kept))
+    if dropped:
+        script["caption"] = "\n".join(lines).strip()
+    return dropped
+
+
 def speakable(script: dict) -> List[str]:
     """Punctuation the narrator can act on, and contractions people actually say. Returns what changed.
 
@@ -1528,6 +1548,8 @@ def generate(args, sf) -> int:
         log(f"dropped a repeated line before rendering: {line!r}")
     for line in speakable(script):
         log(f"made a line easier to say: {line!r}")
+    for line in drop_sign_offs(script):
+        log(f"removed a sign-off from the caption: {line!r}")
     try:  # real names in everything seen or read aloud; how to SAY them lives in the pronunciation table
         from video.pronounce import adopt, restore_names
 

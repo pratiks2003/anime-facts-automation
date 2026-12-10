@@ -17,6 +17,14 @@ class SpeakableTest(unittest.TestCase):
         for line in ["So Ichigo won.", "But he did it anyway.", "Then the plan changed.", "Now this is the strange part."]:
             self.assertFalse(is_question(line), line)
 
+    def test_sign_offs_leave_the_caption(self):
+        from pipeline.run_reel import drop_sign_offs
+        s = {"caption": "Shikamaru lost and still got the vest.\nThanks for reading. Was that promotion fair?"}
+        self.assertEqual(drop_sign_offs(s), ["Thanks for reading."])
+        self.assertEqual(s["caption"], "Shikamaru lost and still got the vest.\nWas that promotion fair?")
+        clean = {"caption": "Thanks to Temari, he lost. Fair?"}
+        self.assertEqual(drop_sign_offs(clean), [])
+
     def test_statements_stay_statements(self):
         for line in ["When Ichigo arrived, everything changed.", "How he did it is unknown.",
                      "What makes it scary is the silence.", "Where Rukia goes, winter follows.", "Will Smith is here."]:

@@ -139,6 +139,15 @@ public with sharing class ShowrunnerEvents {
                 }
                 text += '\nAIRING NOW (updated ' + String.valueOf(((Map<String, Object>) v).get('updated_at')) + ' UTC): '
                     + String.join(lines, '; ');
+                Object talk = ((Map<String, Object>) v).get('fan_talk');
+                if (talk instanceof List<Object> && !((List<Object>) talk).isEmpty()) {
+                    List<String> said = new List<String>();
+                    for (Object o : (List<Object>) talk) {
+                        if (said.size() < 6) said.add(String.valueOf(o).abbreviate(600));
+                    }
+                    text += '\nFANS ARE SAYING (AniList episode threads, most-liked comments - what fans feel and ask, '
+                        + 'never a fact for a script, never quote a fan by name): ' + String.join(said, '; ');
+                }
             }
         } catch (Exception e) {
             // evidence is a help, never a blocker

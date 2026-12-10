@@ -330,6 +330,39 @@ def episode_facts(store: KnowledgeStore, anime: str) -> List[dict]:
     return sorted(facts, key=lambda r: (-ep(r), r["id"]))
 
 
+# ------------------------------------------------------------------------------------------------ fan talk
+
+THREADS_QUERY = """query ($id: Int) { Page(perPage: 8) {
+  threads(mediaCategoryId: $id, sort: CREATED_AT_DESC) { id title replyCount viewCount createdAt } } }"""
+COMMENTS_QUERY = """query ($id: Int) { Page(perPage: 40) {
+  threadComments(threadId: $id) { likeCount comment(asHtml: false) } } }"""
+CRUDE = re.compile(r"\b(tit+(s|ies|ty)|tidd|titt|booty|thicc|waifu material|boob|ass\b|fuck|shit|dick|cock|pussy|sex|nsfw|horny|hentai|nigg|fag|retard)", re.I)
+FAN_TALK_SHOWS = 12
+
+
+def fan_talk(show: dict, episode: int, opener: Callable = urllib.request.urlopen) -> Optional[dict]:
+    """What fans said about this episode in its AniList discussion thread: size, and the most-liked comments (no names).
+    Evidence of what fans feel and ask - never a fact for a script."""
+    import time as _time
+
+    threads = _post(THREADS_QUERY, {"id": show["anilist_id"]}, opener)["Page"]["threads"] or []
+    thread = next((t for t in threads if re.search(r"\bepisode\s*0*%d\b" % episode, t["title"], re.I)), None)
+    if not thread:
+        return None
+    _time.sleep(2.2)  # AniList allows 30 requests a minute
+    comments = _post(COMMENTS_QUERY, {"id": thread["id"]}, opener)["Page"]["threadComments"] or []
+    top = []
+    for c in sorted(comments, key=lambda c: -(c.get("likeCount") or 0)):
+        text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>|~!|!~|__|\*\*|img\d*\(.*?\)", " ", c.get("comment") or ""))).strip()
+        if len(text) < 12 or CRUDE.search(text):
+            continue
+        top.append(text[:180])
+        if len(top) >= 5:
+            break
+    return {"episode": episode, "thread": thread["title"][:120], "replies": thread.get("replyCount") or 0,
+            "views": thread.get("viewCount") or 0, "top": top}
+
+
 # ------------------------------------------------------------------------------------------------ any web page
 
 # Never a source: streaming / piracy sites (repo rule 6), social feeds and video sites (no stable text to quote).
@@ -455,6 +488,16 @@ def run_desk(llm, store: KnowledgeStore, now: Optional[datetime] = None, max_llm
             record.update(facts=[f["id"] for f in facts], url=source["url"], source=source["source"])
             report["ingested"][f"{show['name']} ep {episode}"] = len(facts)
             break
+    import time as _time
+
+    for show in [s for s in shows if s.get("last_episode")][:FAN_TALK_SHOWS]:  # what fans say about the newest episode
+        try:
+            _time.sleep(2.2)
+            talk = fan_talk(show, show["last_episode"], opener)
+            if talk:
+                show["fan_talk"] = talk
+        except Exception as exc:
+            report["errors"].append(f"fan talk {show['name']}: {type(exc).__name__}")
     for show in shows:  # what the agents and planner see
         told = [(int(k.split(":")[1]), v) for k, v in state["episodes"].items()
                 if k.split(":")[0] == str(show["anilist_id"]) and v.get("facts")]
@@ -484,6 +527,15 @@ def airing_now(state: Optional[dict] = None, now: Optional[datetime] = None, lim
         parts.append(f"popularity {s.get('popularity', 0):,}, trending {s.get('trending', 0)}")
         lines.append(" | ".join(parts))
     return lines
+
+
+def fan_talk_lines(state: Optional[dict] = None, limit: int = 8) -> List[str]:
+    """"<show> ep N thread (R replies, V views): "comment" | "comment"" - busiest threads first."""
+    state = state or load_state()
+    talks = [(s["name"], s["fan_talk"]) for s in state.get("shows") or [] if s.get("fan_talk")]
+    talks.sort(key=lambda t: -(t[1].get("replies") or 0))
+    return [f"{name} ep {t['episode']} thread ({t['replies']} replies, {t['views']} views): "
+            + " | ".join(f'"{c}"' for c in t["top"][:4]) for name, t in talks[:limit]]
 
 
 def main(argv=None) -> int:
@@ -523,7 +575,8 @@ def main(argv=None) -> int:
 def publish_airing_now(sf, state: Optional[dict] = None) -> None:
     """The agents read it from the playbook key airing_now (planning evidence + get_mission_progress)."""
     state = state or load_state()
-    value = json.dumps({"updated_at": state.get("updated_at"), "lines": airing_now(state)}, ensure_ascii=False)
+    value = json.dumps({"updated_at": state.get("updated_at"), "lines": airing_now(state),
+                        "fan_talk": fan_talk_lines(state)}, ensure_ascii=False)
     sf.upsert("Agent_Playbook__c", "Key__c", "airing_now", {"Name": "airing_now", "Value__c": value[:32000]})
 
 

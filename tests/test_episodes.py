@@ -56,7 +56,16 @@ def opener(req, timeout=0):
     url = req.full_url
     if "anilist" in url:
         q = json.loads(req.data.decode())["query"]
-        if "airingSchedules(airingAt_greater" in q:
+        if "threadComments" in q:
+            body = {"data": {"Page": {"threadComments": [
+                {"likeCount": 9, "comment": "Gave her even bigger tiddies"},
+                {"likeCount": 5, "comment": "Are we sure Basen is alive? I didn't see him this episode"},
+                {"likeCount": 1, "comment": "ok"}]}}}
+        elif "threads(" in q:
+            body = {"data": {"Page": {"threads": [
+                {"id": 7, "title": "[Spoilers] The Apothecary Diaries Season 3 - Episode 10 Discussion", "replyCount": 24,
+                 "viewCount": 722, "createdAt": AIRED}]}}}
+        elif "airingSchedules(airingAt_greater" in q:
             body = {"data": {"Page": {"pageInfo": {"hasNextPage": False},
                                       "airingSchedules": [{"episode": 10, "airingAt": AIRED, "media": MEDIA}]}}}
         elif "mediaId" in q:
@@ -108,6 +117,11 @@ class ParsingTests(unittest.TestCase):
 
 class DeskTests(unittest.TestCase):
     def setUp(self):
+        from unittest import mock
+
+        patcher = mock.patch("time.sleep")
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.dir = Path(tempfile.mkdtemp())
         (self.dir / "anime_metadata.json").write_text(json.dumps({"anime": []}))
         FakeLLM.calls = 0
@@ -122,6 +136,11 @@ class DeskTests(unittest.TestCase):
         self.assertIn("wikipedia.org", fact["source_url"])
         episodes.run_desk(FakeLLM(), KnowledgeStore(self.dir), now=NOW, opener=opener, directory=self.dir)
         self.assertEqual(FakeLLM.calls, 1)  # told once
+        talk = episodes.fan_talk_lines(episodes.load_state(self.dir))
+        self.assertEqual(len(talk), 1)
+        self.assertIn("Basen is alive", talk[0])
+        self.assertNotIn("tiddies", talk[0])  # crude comments never reach the agents
+        self.assertIn("24 replies", talk[0])
         lines = episodes.airing_now(episodes.load_state(self.dir), now=NOW)
         self.assertIn("1 verified facts for ep 10", lines[0])
         self.assertIn("ep 11 airs", lines[0])

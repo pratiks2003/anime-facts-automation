@@ -1,14 +1,14 @@
-# Session handoff: 10 Dec 2026 (latest; read this first)
+# Session handoff: 10 Dec 2026, evening (latest; read this first)
 
-**State:** automation is OFF (the owner turns it on) and the posting limit is ON. The bank holds 5 Reels: Black Clover, One Piece, Bleach, Sword S2 and Naruto.
+**State:** automation is OFF (the owner turns it on) and the posting limit is ON. main is at b627845 with 646 tests green.
 
-**Everything below is live on main (9803f52), with 609 tests green locally and on GitHub:**
-- Pictures: drawn first (Cloudflare FLUX, then **local CPU drawing**: MeinaMix+LCM via OpenVINO, up to 10 min a Reel, 9.5-59 s a frame depending on the runner's CPU). Then the fetched sources: AniList, MAL, Shikimori, Kitsu, Bangumi, Fandom, then Google (SerpKite secret set; SerpApi no key), then AniBG.
-- New inspector rule: a drawn frame with invented lettering (cover+text+logo > 0.6) is rejected.
-- Voice: Edge TTS -> Chatterbox Turbo -> Kokoro (owner's order); Aura off by default. **Edge fails on GitHub runners** (close 1006, twice on 10 Dec; it works from the Mac). So in practice Chatterbox voices every Reel (~2 s per audio second, about 2 min a Reel), after a ~30 s Edge attempt.
-- Scripts: story shapes, no length floor, cut test, 365-day repeat check, one-take scenes, Senpai_Craft/endings.txt.
+**Owner decisions today (don't re-argue them):**
+- **Pictures:** REAL fetched show pictures first (ranked, house-style edits on top). Drawing (Cloudflare, then local CPU) only fills shots still empty after every fetched source; it never draws named characters. Commit 00ab6f5. Script Writer _15 and Visual Director _6 prompts are live with this.
+- **Voice:** Qwen3-TTS "Ryan" -> Pocket "stuart_bell" (louder; YouTube credit "Voice: Kyutai Pocket TTS (CC BY 4.0)") -> Chatterbox -> Kokoro. Female: Pocket "eve" -> Chatterbox -> Kokoro. Edge is off (blocked on runners). Aura is off.
+- Names: joined respellings for every non-Kokoro engine. check_take (the caption recogniser) re-voices a garbled take (found < 75% or > 1.35x words). Ryan garbles name-heavy lines, so expect Stuart to voice many Reels. Watch "[tts] ... take:" log lines.
+- All 5 prompt templates are live (deploy via tools/deploy_prompts.py, never a plain deploy). EditorCapabilities deployed.
 
-**Watch after automation goes on:** the first Reel's log lines "[localdraw]" and "[tts] Reel voiced by"; job length (timeout raised to 60 min); drawn vs fetched frames; whether Edge ever succeeds on a runner.
+**Watch after automation goes on:** "[tts] Reel voiced by", "[tts] qwen take", how many frames are drawn vs fetched, the job length (reel.yml timeout 75 min), and the Actions cache near GitHub's 10 GB limit (evictions mean slower runs, not failures).
 
 ---
 

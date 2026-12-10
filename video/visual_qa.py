@@ -84,6 +84,11 @@ The Showrunner (our head of content) directed this edit. Also judge how well the
 {direction}
 Effects that hit at a scene's start (impact_text, freeze, flash, glitch, shake, zoom_punch) are shown in the extra
 "effect check" frames after the shots; versus, letterbox, rank_badge, bw / red_tint / blue_tint last the whole scene.
+The narration is the final word on what this Reel is about. The direction was written before the facts were checked;
+a beat it asks for that the narration never mentions (a moment, an object, a character) was dropped on purpose because
+no verified fact supports it. Do not ask the pictures to show it, and do not lower direction_score or edit_score for
+its absence - judge the direction only for what the narration actually says. Picturing a dropped beat would show the
+viewer something the voice never explains (10 Dec: the crow was missing from a Reel whose script never names it).
 Add to the JSON: "direction_score": 1-10 (did the pictures, tone and effects deliver the brief?),
 "direction_notes": ["what is missing or wrong versus the direction, concretely"]."""
 

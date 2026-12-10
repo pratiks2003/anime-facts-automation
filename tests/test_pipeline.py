@@ -136,6 +136,21 @@ class PlannerAndNewsTests(unittest.TestCase):
         self.assertIn("NAR-105", {f["id"] for f in facts},
                       "the team chose the topic; the facts that carry it must reach the writer")
 
+    def test_facts_the_plan_names_reach_the_writer_even_above_the_spoiler_cap(self):
+        """10 Dec: "Spoilers: NAR-011/013/015" - all 'high', all dropped, the crow never reached the script."""
+        store = KnowledgeStore(FIXTURES)
+        facts = usable_facts(store, "Naruto", recent_ids=set(), format_name="Backstory", topic="x", wanted={"NAR-102"})
+        self.assertEqual(facts[0]["id"], "NAR-102")
+        ids = {f["id"] for f in usable_facts(store, "Naruto", set(), "Backstory", "x", wanted={"NAR-103", "NAR-104"})}
+        self.assertNotIn("NAR-103", ids, "never an unverified fact")
+        self.assertNotIn("NAR-104", ids, "never a theory as fact")
+
+    def test_named_fact_ids_reads_shorthand_and_skips_exclusions(self):
+        from pipeline.planner import named_fact_ids
+
+        self.assertEqual(named_fact_ids("Spoilers: NAR-011/013/015. Use the crow."), {"NAR-011", "NAR-013", "NAR-015"})
+        self.assertEqual(named_fact_ids("Do not use OP-020, OP-024, or OP-025. Cite OP-037."), {"OP-037"})
+
     def test_media_facts_are_valid_records(self):
         media = {"id": 1, "title": {"english": "Test Show", "romaji": "Tesuto"}, "siteUrl": "https://anilist.co/anime/1",
                  "popularity": 123456, "averageScore": 82, "status": "RELEASING", "genres": ["Action"],

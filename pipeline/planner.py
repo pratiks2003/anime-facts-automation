@@ -9,6 +9,7 @@ News formats: live AniList data (pipeline.news).
 from __future__ import annotations
 
 import hashlib
+import re
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import date
@@ -82,7 +83,24 @@ def choose_anime(store: KnowledgeStore, recent_anime: List[str], hint: str, slot
     return top[_daily_seed(slot_seed) % len(top)]
 
 
-def usable_facts(store: KnowledgeStore, anime: str, recent_ids: Set[str], format_name: str, topic: str) -> List[dict]:
+def named_fact_ids(text: str) -> Set[str]:
+    """Fact ids the team asked for in a plan ("Spoilers: NAR-011/013/015", "cite OP-037"), not the ones it ruled out.
+
+    "NAR-011/013/015" is shorthand for three ids. A sentence that says not / avoid / exclude / never / without is a
+    list of facts to keep OUT ("Do not use OP-020, OP-024"), so its ids are skipped.
+    """
+    wanted: Set[str] = set()
+    for sentence in re.split(r"(?<=[.;!?])\s+|\n", str(text or "")):
+        if re.search(r"\b(not|don't|avoid|exclud\w*|never|without|skip\w*|no)\b", sentence, re.I):
+            continue
+        for prefix, first, rest in re.findall(r"\b([A-Z]{2,6})-(\d{2,4})((?:/\d{2,4})*)", sentence):
+            wanted.add(f"{prefix}-{first}")
+            wanted.update(f"{prefix}-{n}" for n in rest.split("/") if n)
+    return wanted
+
+
+def usable_facts(store: KnowledgeStore, anime: str, recent_ids: Set[str], format_name: str, topic: str,
+                 wanted: Optional[Set[str]] = None) -> List[dict]:
     """The verified facts the writer gets, best for the topic first.
 
     Facts used by recent Reels are skipped only when nobody chose a topic (then they are a variety guard). When the team
@@ -92,9 +110,15 @@ def usable_facts(store: KnowledgeStore, anime: str, recent_ids: Set[str], format
     """
     limit = SPOILER_RANK[MAX_SPOILER]
     skip = set() if topic else set(recent_ids)
+    wanted = set(wanted or ())
+    # Facts the team named in its plan always reach the writer, whatever their spoiler level: the cap is a default for
+    # Reels nobody planned, not a rule over the team's choice. 10 Dec: the Itachi crow Reel's plan said "Spoilers:
+    # NAR-011/013/015"; all three are 'high', the cap dropped them, the writer left the crow out and the checker then
+    # held the edit for a crow the narration never mentions.
+    chosen = [r for r in store.facts_for(anime) if r["id"] in wanted and r["verified"] and r["canon_status"] != "theory"]
     facts = [r for r in store.facts_for(anime)
              if r["verified"] and r["canon_status"] != "theory" and SPOILER_RANK[r["spoiler_level"]] <= limit
-             and r["id"] not in skip]
+             and r["id"] not in skip and r["id"] not in wanted]
     prefs = CATEGORY_PREFS.get(format_name, set())
     if topic:
         rag = AnimeRAG(records=facts) if facts else None
@@ -104,7 +128,7 @@ def usable_facts(store: KnowledgeStore, anime: str, recent_ids: Set[str], format
     else:
         seed = _daily_seed(anime, format_name)
         facts.sort(key=lambda r: (r["category"] not in prefs, hashlib.sha1(f"{seed}{r['id']}".encode()).hexdigest()))
-    return facts[:MAX_FACTS]
+    return (chosen + facts)[:max(MAX_FACTS, len(chosen))]
 
 
 def wiki_candidates(anime: dict) -> List[str]:
@@ -166,7 +190,8 @@ def live_plan(format_name: str, anime: str, topic: str, opener: Callable) -> Pla
 def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", recent_ids: Optional[Set[str]] = None,
               recent_anime: Optional[List[str]] = None, slot_seed: str = "", store: Optional[KnowledgeStore] = None,
               opener: Callable = urllib.request.urlopen, strict_anime: bool = True,
-              hot_topic: Optional[dict] = None, avoid_anime: Optional[List[str]] = None) -> Plan:
+              hot_topic: Optional[dict] = None, avoid_anime: Optional[List[str]] = None,
+              wanted_ids: Optional[Set[str]] = None) -> Plan:
     recent_ids = recent_ids or set()
     hot_anime = str((hot_topic or {}).get("anime") or "").strip()
     if hot_anime and format_name in NEWS_FORMATS:
@@ -193,7 +218,7 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
         anime_hint, topic = store.anime(topic)["name"], ""  # the "topic" is really an anime name
     anime = choose_anime(store, recent_anime or [], anime_hint, slot_seed or format_name, opener, avoid=avoid_anime)
     entry = store.ensure_anime(anime["name"], anime.get("anilist_id"), anime.get("aliases"))
-    facts = usable_facts(store, entry["name"], recent_ids, format_name, topic)
+    facts = usable_facts(store, entry["name"], recent_ids, format_name, topic, wanted_ids)
     ingested: Dict[str, int] = {}
     if len(facts) < MIN_FACTS:
         try:
@@ -201,7 +226,7 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
         except Exception as exc:  # LLM quota / Wikipedia down: write from what we already have
             ingested = {"error": 1}
             print(f"[planner] knowledge top-up skipped: {type(exc).__name__}: {str(exc)[:160]}")
-        facts = usable_facts(store, entry["name"], recent_ids, format_name, topic)
+        facts = usable_facts(store, entry["name"], recent_ids, format_name, topic, wanted_ids)
     if len(facts) < 6 and hot_anime:
         # the hot topic is about a show we know too little about (< 6 verified facts): tell it as news
         # (live, sourced facts) - no quizzes/backstories built on thin material
@@ -236,7 +261,7 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
                 break
     if len(facts) < 3 and anime_hint and strict_anime:
         # the Showrunner chose this show on purpose: its recently used facts may come back with a fresh angle
-        reused = usable_facts(store, entry["name"], set(), format_name, topic)
+        reused = usable_facts(store, entry["name"], set(), format_name, topic, wanted_ids)
         if len(reused) >= 3:
             print(f"[planner] {entry['name']}: fresh facts used up; reusing {len(reused)} older facts with a new angle")
             facts = reused

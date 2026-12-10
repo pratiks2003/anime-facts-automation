@@ -1424,7 +1424,13 @@ def generate(args, sf) -> int:
         log(f"using backlog idea: {idea['Name']} ({anime_hint})")
     else:
         idea = None
-    plan = plan_reel(llm, args.format, anime_hint=anime_hint, topic=topic,
+    from pipeline.planner import named_fact_ids
+
+    wanted_ids = named_fact_ids(" ".join(str(directive.get(k) or "") for k in ("topic", "notes", "fix_notes"))) \
+        if directive else set()
+    if wanted_ids:
+        log(f"facts named in the plan go to the writer: {', '.join(sorted(wanted_ids))}")
+    plan = plan_reel(llm, args.format, anime_hint=anime_hint, topic=topic, wanted_ids=wanted_ids,
                      recent_ids=recent_ids, recent_anime=recent_anime, slot_seed=cid, strict_anime=bool(args.anime),
                      hot_topic=hot_topic, avoid_anime=None if directive else in_bank)
     if not directive and any(same_show(plan.anime, s) for s in in_bank):

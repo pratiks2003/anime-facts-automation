@@ -1,6 +1,7 @@
-"""Narration engines (10 Dec): Edge TTS first, then Chatterbox Turbo, then Kokoro; Aura only when switched on.
+"""Narration engines (10 Dec): Qwen3-TTS, then Pocket TTS, then Chatterbox Turbo, then Kokoro; Edge and Aura only
+when switched on.
 
-One Reel is always voiced by one engine. Neither Edge nor Chatterbox is ever reached here: both are faked.
+One Reel is always voiced by one engine. No real engine is ever reached here: all of them are faked.
 """
 
 import json
@@ -121,16 +122,24 @@ class ProviderOrderTests(unittest.TestCase):
 
 
 class SwitchTests(unittest.TestCase):
-    def test_aura_off_by_default(self):
+    def test_qwen_leads_by_default_edge_and_aura_off(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("VOICE_PROVIDER", None)
-            self.assertEqual(voice_provider({}), "edge")
-            self.assertEqual(voice_provider(None), "edge")
-            self.assertEqual(voice_provider({"voice_provider": "robot"}), "edge")
+            self.assertEqual(voice_provider({}), "qwen")
+            self.assertEqual(voice_provider(None), "qwen")
+            self.assertEqual(voice_provider({"voice_provider": "robot"}), "qwen")
             channel = json.loads((tts.PROJECT_ROOT / "channel.json").read_text())
-            self.assertEqual(voice_provider(channel), "edge")
-            self.assertEqual(PROVIDER_CHAIN["edge"], ("edge", "chatterbox"))  # then Kokoro
-            self.assertNotIn("aura", PROVIDER_CHAIN["edge"])
+            self.assertEqual(voice_provider(channel), "qwen")
+            self.assertEqual(PROVIDER_CHAIN["qwen"], ("qwen", "pocket", "chatterbox"))  # then Kokoro
+            self.assertNotIn("aura", PROVIDER_CHAIN["qwen"])
+            self.assertNotIn("edge", PROVIDER_CHAIN["qwen"])
+
+    def test_edge_can_be_switched_back_on(self):
+        os.environ.pop("VOICE_PROVIDER", None)
+        self.assertEqual(voice_provider({"voice_provider": "edge"}), "edge")
+        self.assertEqual(PROVIDER_CHAIN["edge"], ("edge", "qwen", "pocket", "chatterbox"))
+        with mock.patch.dict(os.environ, {"VOICE_PROVIDER": "Edge"}):
+            self.assertEqual(voice_provider({}), "edge")
 
     def test_aura_can_be_switched_back_on(self):
         os.environ.pop("VOICE_PROVIDER", None)
@@ -397,6 +406,291 @@ class EdgeVoiceTests(unittest.TestCase):
             p = Path(tmp) / "a.wav"
             sf.write(p, np.zeros(16000, dtype=np.float32), 16000)
             self.assertEqual(len(tts.decode_audio(p)), 24000)
+
+
+def speech_like(n, peak, seed=1):
+    """Laplacian noise: about the 17-18 dB crest factor of real narration, so loudness maths behaves as on speech."""
+    audio = np.random.default_rng(seed).laplace(size=n).astype(np.float32)
+    return audio * (peak / float(np.abs(audio).max()))
+
+
+class FakeLocal:
+    """Stands in for QwenVoice / PocketVoice inside Narrator (same speakers() contract)."""
+
+    def __init__(self, speakers, level=0.4, fail_on=None, exc=RuntimeError("boom")):
+        self._speakers, self.level, self.fail_on, self.exc = speakers, level, fail_on, exc
+        self.calls, self.closed = [], 0
+
+    def speakers(self):
+        return dict(self._speakers)
+
+    def voice_label(self, voice):
+        return self._speakers[voice_gender(voice)]
+
+    def synthesize(self, text, voice):
+        self.calls.append((text, voice))
+        if self.fail_on is not None and len(self.calls) >= self.fail_on:
+            raise self.exc
+        return speech_like(9600, self.level)
+
+    def close(self):
+        self.closed += 1
+
+
+def qwen_fake(**kw):
+    return FakeLocal(tts.QWEN_SPEAKERS, **kw)
+
+
+def pocket_fake(**kw):
+    return FakeLocal(tts.POCKET_VOICES, **kw)
+
+
+@mock.patch("video.tts.time_passage", lambda text, audio, sr, offset: [])
+class LocalChainTests(unittest.TestCase):
+    def test_male_chain_qwen_first(self):
+        q, p, cb = qwen_fake(), pocket_fake(), FakeChatterbox()
+        n, kokoro = narrator(qwen=q, pocket=p, chatterbox=cb)
+        n.narrate(SCENES, voice="am_fenrir")
+        self.assertEqual((n.backend, n.voice_used), ("qwen", "Ryan"))
+        self.assertEqual(len(q.calls), 3)
+        self.assertEqual((p.calls, cb.calls, kokoro.calls), ([], [], []))
+        self.assertIn("Roo-kee-ah trained hard.", q.calls[0][0])  # pronunciations go through apply_pronunciations
+        self.assertEqual(n.credit, "")  # Apache-2.0: no credit line
+
+    def test_female_chain_starts_at_pocket_eve(self):
+        q, p, cb = qwen_fake(), pocket_fake(), FakeChatterbox()
+        n, _ = narrator(qwen=q, pocket=p, chatterbox=cb)
+        n.narrate(SCENES, voice="af_heart")
+        self.assertEqual(q.calls, [])  # no English female Qwen speaker
+        self.assertEqual((n.backend, n.voice_used), ("pocket", "eve"))
+        self.assertEqual(n.skipped, [])
+
+    def test_female_falls_to_chatterbox_af_heart_then_kokoro(self):
+        p, cb = pocket_fake(fail_on=1), FakeChatterbox(fail_on=1)
+        n, kokoro = narrator(qwen=qwen_fake(), pocket=p, chatterbox=cb)
+        n.narrate(SCENES, voice="af_heart")
+        self.assertEqual(cb.calls[0][1], "af_heart")
+        self.assertEqual(n.backend, "kokoro")
+        self.assertEqual(n.voice_used, "af_heart")
+        self.assertEqual([s.split(":")[0] for s in n.skipped], ["pocket", "chatterbox"])
+
+    def test_qwen_failure_mid_reel_revoices_whole_reel_with_pocket(self):
+        q, p = qwen_fake(level=0.5, fail_on=3), pocket_fake(level=0.4)
+        n, kokoro = narrator(qwen=q, pocket=p, chatterbox=FakeChatterbox())
+        out = n.narrate(SCENES, voice="am_fenrir")
+        self.assertEqual((n.backend, n.voice_used), ("pocket", "stuart_bell"))
+        self.assertEqual(len(p.calls), 3)  # every scene again: no Qwen audio survives
+        self.assertEqual(q.closed, 1)
+        self.assertTrue(n.skipped[0].startswith("qwen"))
+        only_pocket, _ = narrator(pocket=pocket_fake(level=0.4))
+        np.testing.assert_array_equal(out.audio, only_pocket.narrate(SCENES, voice="am_fenrir").audio)  # no Qwen audio
+        self.assertEqual(n.credit, tts.VOICE_CREDITS["pocket"])
+
+    def test_qwen_budget_overrun_moves_to_pocket(self):
+        q = qwen_fake(fail_on=1, exc=VoiceTooSlow("Qwen3-TTS over its 720s budget"))
+        p = pocket_fake()
+        n, _ = narrator(qwen=q, pocket=p)
+        n.narrate(SCENES, voice="am_fenrir")
+        self.assertEqual(n.backend, "pocket")
+        self.assertIn("VoiceTooSlow", n.skipped[0])
+
+    def test_all_local_engines_fail_then_kokoro(self):
+        n, kokoro = narrator(qwen=qwen_fake(fail_on=1), pocket=pocket_fake(fail_on=2), chatterbox=FakeChatterbox(fail_on=1))
+        n.narrate(SCENES, voice="am_fenrir")
+        self.assertEqual(n.backend, "kokoro")
+        self.assertEqual(len(kokoro.calls), 3)
+        self.assertEqual([s.split(":")[0] for s in n.skipped], ["qwen", "pocket", "chatterbox"])
+
+    def test_edge_off_unless_given(self):
+        edge = FakeEdge()
+        n, _ = narrator(qwen=qwen_fake())
+        n.narrate(SCENES, voice="am_fenrir")
+        self.assertEqual(n.backend, "qwen")
+        n2, _ = narrator(edge=edge, qwen=qwen_fake())  # voice_provider "edge" passes it in: it leads again
+        n2.narrate(SCENES, voice="am_fenrir")
+        self.assertEqual(n2.backend, "edge")
+
+
+class LoudnessTests(unittest.TestCase):
+    def quiet_speech(self, peak=0.12):
+        audio = speech_like(24000 * 4, peak)
+        audio[:2400] = 0  # a pause
+        return audio
+
+    def test_pocket_is_raised_and_never_clips(self):
+        raw = self.quiet_speech()
+        plain = tts.level_narration(raw, "qwen")
+        loud = tts.level_narration(raw, "pocket")
+        self.assertAlmostEqual(float(np.abs(plain).max()), 0.9, places=3)
+        self.assertGreater(tts.voiced_rms(loud), tts.voiced_rms(plain))
+        self.assertGreaterEqual(tts.voiced_rms(loud), tts.LOUDNESS_TARGET_RMS["pocket"] * 0.95)
+        self.assertLessEqual(float(np.abs(loud).max()), 0.95)
+
+    def test_pocket_at_least_as_loud_as_a_typical_ryan(self):
+        loud = tts.level_narration(self.quiet_speech(), "pocket")
+        self.assertGreaterEqual(tts.voiced_rms(loud), 0.12)  # Ryan's voiced RMS after peak levelling (10 Dec sample)
+
+    def test_gain_is_capped(self):
+        sparse = np.zeros(24000, dtype=np.float32)
+        sparse[::400] = 0.1  # very peaky: needs far more than +6 dB to reach the target
+        loud = tts.level_narration(sparse, "pocket")
+        plain = tts.level_narration(sparse, "")
+        self.assertLessEqual(tts.voiced_rms(loud), tts.voiced_rms(plain) * tts.MAX_LOUDNESS_GAIN + 1e-6)
+
+    def test_soft_limit_leaves_quiet_samples_alone(self):
+        a = np.array([0.1, -0.5, 0.7, 1.4, -2.0], dtype=np.float32)
+        out = tts.soft_limit(a)
+        np.testing.assert_allclose(out[:3], a[:3])
+        self.assertTrue(np.all(np.abs(out) < 0.95))
+        self.assertGreater(out[3], 0.75)
+
+    @mock.patch("video.tts.time_passage", lambda text, audio, sr, offset: [])
+    def test_narrator_applies_gain_only_for_pocket(self):
+        n, _ = narrator(pocket=FakeLocal(tts.POCKET_VOICES, level=0.1))
+        out = n.narrate(SCENES, voice="am_fenrir")
+        n2, _ = narrator(qwen=FakeLocal(tts.QWEN_SPEAKERS, level=0.1))
+        out2 = n2.narrate(SCENES, voice="am_fenrir")
+        self.assertGreater(tts.voiced_rms(out.audio), tts.voiced_rms(out2.audio))
+        self.assertLessEqual(float(np.abs(out.audio).max()), 0.95)
+
+
+class WorkerEngineTests(unittest.TestCase):
+    def test_qwen_job_and_instruct(self):
+        proc = FakeProc()
+        q = tts.QwenVoice("/fake/python", popen=lambda cmd, **k: proc.__setattr__("cmd", cmd) or proc, instruct="  low and dramatic ")
+        q.synthesize("Hello there.", "am_fenrir")
+        q.close()
+        self.assertEqual(proc.cmd[-2:], ["--engine", "qwen"])
+        self.assertEqual(proc.jobs[0]["speaker"], "Ryan")
+        self.assertEqual(proc.jobs[0]["instruct"], "low and dramatic")
+        self.assertEqual(q.voice_label("am_fenrir"), "Ryan (instruct)")
+
+    def test_qwen_instruct_off_by_default(self):
+        proc = FakeProc()
+        q = tts.QwenVoice("/fake/python", popen=lambda *a, **k: proc)
+        q.synthesize("Hello there.", "am_fenrir")
+        q.close()
+        self.assertEqual(proc.jobs[0]["instruct"], "")
+        from video.style import resolve_style
+        self.assertEqual(resolve_style({})["voice_instruct"], "")
+        self.assertEqual(resolve_style({"voice_instruct": " Tell it\nlike a story "})["voice_instruct"], "Tell it like a story")
+
+    def test_pocket_job_voices(self):
+        proc = FakeProc()
+        p = tts.PocketVoice("/fake/python", popen=lambda cmd, **k: proc.__setattr__("cmd", cmd) or proc)
+        p.synthesize("Hello there.", "am_fenrir")
+        p.synthesize("Hello there.", "af_heart")
+        p.close()
+        self.assertEqual(proc.cmd[-2:], ["--engine", "pocket"])
+        self.assertEqual([j["speaker"] for j in proc.jobs], ["stuart_bell", "eve"])
+
+    def test_qwen_budget_overrun_raises(self):
+        now = [0.0]
+        proc = FakeProc()
+        orig = proc.stdin.write
+
+        def slow_write(line):
+            now[0] += 400.0
+            orig(line)
+
+        proc.stdin.write = slow_write
+        q = tts.QwenVoice("/fake/python", budget=720.0, popen=lambda *a, **k: proc, clock=lambda: now[0])
+        q.synthesize("One.", "am_fenrir")
+        with self.assertRaises(VoiceTooSlow):
+            q.synthesize("Two.", "am_fenrir")
+        q.close()
+
+    def test_budget_from_env(self):
+        with mock.patch.dict(os.environ, {"VOICES_PYTHON": __file__, "QWEN_TTS_BUDGET_S": "300"}):
+            self.assertEqual(tts.QwenVoice.from_env().budget, 300.0)
+        with mock.patch.dict(os.environ, {"VOICES_PYTHON": "/nonexistent/python"}):
+            self.assertIsNone(tts.QwenVoice.from_env())
+            self.assertIsNone(tts.PocketVoice.from_env())
+
+    def test_own_hf_cache_per_engine(self):
+        with mock.patch.dict(os.environ, {"QWEN_HF_HOME": "/cache/qwen", "POCKET_HF_HOME": "/cache/pocket"}):
+            self.assertEqual(tts.QwenVoice("/x")._env()["HF_HOME"], "/cache/qwen")
+            self.assertEqual(tts.PocketVoice("/x")._env()["HF_HOME"], "/cache/pocket")
+
+    def test_worker_imports_nothing_from_the_project(self):
+        src = tts.VOICE_WORKER.read_text()
+        self.assertNotIn("from video", src)
+        self.assertNotIn("from .", src)
+
+    @mock.patch("video.tts.time_passage", lambda text, audio, sr, offset: [])
+    def test_slow_qwen_end_to_end_falls_to_pocket(self):
+        now = [0.0]
+        slow = FakeProc()
+        orig = slow.stdin.write
+
+        def slow_write(line):
+            now[0] += 300.0  # 300 s a scene: the third is past a 720 s budget
+            orig(line)
+
+        slow.stdin.write = slow_write
+        q = tts.QwenVoice("/fake/python", budget=720.0, popen=lambda *a, **k: slow, clock=lambda: now[0])
+        p = tts.PocketVoice("/fake/python", popen=lambda *a, **k: FakeProc(), clock=lambda: now[0])
+        n, kokoro = narrator(qwen=q, pocket=p, clock=lambda: now[0])
+        n.narrate(SCENES, voice="am_fenrir")
+        self.assertEqual(n.backend, "pocket")
+        self.assertEqual(kokoro.calls, [])
+        self.assertTrue(n.skipped[0].startswith("qwen: VoiceTooSlow"))
+
+    @mock.patch("video.tts.time_passage", lambda text, audio, sr, offset: [])
+    def test_shared_narration_budget_caps_later_engines(self):
+        now = [0.0]
+        q = qwen_fake(fail_on=1)
+        orig = q.synthesize
+
+        def burn(text, voice):
+            now[0] += 1250.0  # Qwen used almost the whole narration budget before failing
+            return orig(text, voice)
+
+        q.synthesize = burn
+        p = tts.PocketVoice("/fake/python", popen=lambda *a, **k: FakeProc())
+        n, kokoro = narrator(qwen=q, pocket=p, clock=lambda: now[0])
+        n.narrate(SCENES, voice="am_fenrir")
+        self.assertEqual(n.backend, "kokoro")  # 10 s left is not worth starting Pocket
+        self.assertIn("pocket: no narration time left", n.skipped)
+
+
+class YouTubeCreditTests(unittest.TestCase):
+    def test_credit_only_for_pocket(self):
+        self.assertEqual(tts.voice_credit("pocket"), "Voice: Kyutai Pocket TTS (CC BY 4.0)")
+        for engine in ("qwen", "chatterbox", "kokoro", "edge", "aura", "", None):
+            self.assertEqual(tts.voice_credit(engine), "")
+
+    def test_description_gets_the_credit_caption_does_not(self):
+        from integrations.youtube import shorts_metadata
+        caption = "Gear 5 is wild | One Piece\n#onepiece #anime"
+        plain = shorts_metadata(caption, "One Piece")
+        credited = shorts_metadata(caption, "One Piece", credit=tts.voice_credit("pocket"))
+        self.assertNotIn("Pocket", plain["snippet"]["description"])
+        self.assertTrue(credited["snippet"]["description"].endswith("\n\nVoice: Kyutai Pocket TTS (CC BY 4.0)"))
+        self.assertEqual(plain["snippet"]["title"], credited["snippet"]["title"])
+        own = shorts_metadata(caption, "One Piece", {"description": "Zoro's map problem."}, credit="Voice: X")
+        self.assertEqual(own["snippet"]["description"], "Zoro's map problem.\n\nVoice: X")
+        long = shorts_metadata("x" * 6000, "One Piece", credit="Voice: X")
+        self.assertLessEqual(len(long["snippet"]["description"]), 4800)
+        self.assertTrue(long["snippet"]["description"].endswith("Voice: X"))
+
+    def test_credit_survives_to_posting_time(self):
+        from pipeline.run_reel import render_report, stored_voice_credit
+        report = render_report({"voice_engine": "pocket", "voice_credit": tts.voice_credit("pocket")}, {}, [])
+        row = {"Render_Report__c": json.dumps(report)}
+        self.assertEqual(stored_voice_credit(row), "Voice: Kyutai Pocket TTS (CC BY 4.0)")
+        self.assertEqual(stored_voice_credit({"Render_Report__c": json.dumps(render_report({"voice_engine": "qwen"}, {}, []))}), "")
+        self.assertEqual(stored_voice_credit({"Render_Report__c": "not json"}), "")
+        self.assertEqual(stored_voice_credit({}), "")
+
+    def test_upload_passes_credit_to_metadata(self):
+        from integrations import youtube
+        with mock.patch.object(youtube, "access_token", return_value="t"), \
+                mock.patch.object(youtube, "shorts_metadata", wraps=youtube.shorts_metadata) as meta:
+            with tempfile.NamedTemporaryFile(suffix=".mp4") as f:
+                youtube.upload_short(Path(f.name), "cap", "One Piece", opener=mock.Mock(side_effect=RuntimeError("offline")),
+                                     credit="Voice: X")
+        self.assertEqual(meta.call_args[0][3], "Voice: X")
 
 
 class FeatureTagTests(unittest.TestCase):

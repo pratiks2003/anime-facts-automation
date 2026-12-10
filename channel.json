@@ -4,7 +4,7 @@
   "speed": 1.1,
   "show_ai_label": false,
   "show_sources_on_video": false,
-  "voice_provider": "edge",
+  "voice_provider": "qwen",
   "random_voice": false,
   "fixed_voice": "am_fenrir",
   "use_clips": true,

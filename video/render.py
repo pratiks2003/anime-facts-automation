@@ -648,12 +648,14 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
     sources_note, unverified, missing = sources_for(ids, extra_records)
 
     t0 = time.time()
-    from .tts import PROVIDER_CHAIN, AuraVoice, ChatterboxVoice, EdgeVoice, voice_provider
+    from .tts import PROVIDER_CHAIN, AuraVoice, ChatterboxVoice, EdgeVoice, PocketVoice, QwenVoice, voice_provider
 
-    # Edge -> Chatterbox -> Kokoro by default; Aura (Cloudflare Neurons) only when voice_provider / VOICE_PROVIDER = "aura"
+    # Qwen -> Pocket -> Chatterbox -> Kokoro by default; Edge or Aura lead only when voice_provider / VOICE_PROVIDER names them
     chain = PROVIDER_CHAIN[voice_provider(channel)]
     narrator = Narrator(aura=AuraVoice.from_env() if "aura" in chain else None,
                         edge=EdgeVoice.from_env() if "edge" in chain else None,
+                        qwen=QwenVoice.from_env(instruct=style.get("voice_instruct", "")) if "qwen" in chain else None,
+                        pocket=PocketVoice.from_env() if "pocket" in chain else None,
                         chatterbox=ChatterboxVoice.from_env() if "chatterbox" in chain else None)
     if channel.get("random_voice", True) and not channel.get("fixed_voice") and not script.get("voice_locked"):
         narration = narrator.narrate_random(script["scenes"], seed=script["id"], speed=speed)
@@ -854,8 +856,9 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         "music": music_asset.to_dict() if music_asset else (music.name if music else None),
         "images": [a.to_dict() if a else None for a in scene_assets],
         "voice": voice,
-        "voice_engine": narrator.backend,  # edge | chatterbox | kokoro | aura: the scoreboard's "engine" arm
+        "voice_engine": narrator.backend,  # qwen | pocket | chatterbox | kokoro | edge | aura: the scoreboard's "engine" arm
         "voice_engines_skipped": narrator.skipped,
+        "voice_credit": narrator.credit,  # licence credit for the YouTube description only ('' for most engines)
         "style": style,
         "image_rejections": image_rejections,
         "picture_hashes": picture_hashes(renderer) if cinematic else [],

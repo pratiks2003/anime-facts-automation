@@ -1,0 +1,9 @@
+# Narration voices Qwen3-TTS (Alibaba Qwen, Apache-2.0; speaker Ryan) and Kyutai Pocket TTS (code MIT, model CC-BY-4.0;
+# stuart_bell / eve). ONE shared venv (.venv-voices): they need torch and a transformers/huggingface-hub mix that clashes
+# with requirements.txt, but not with each other. Install torch from the CPU index first (PyPI's Linux torch pulls CUDA):
+#   python -m venv .venv-voices
+#   .venv-voices/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 torchaudio==2.11.0
+#   .venv-voices/bin/pip install -r requirements-voices.txt
+# video/tts.QwenVoice and video/tts.PocketVoice run video/voice_worker.py with it; without it Chatterbox, then Kokoro.
+qwen-tts==0.1.1
+pocket-tts==4.0.1

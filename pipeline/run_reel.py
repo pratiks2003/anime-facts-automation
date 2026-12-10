@@ -981,7 +981,7 @@ def reel_features(script: dict, directive: dict, duration: Optional[float], tags
              "hooks3": "yes" if isinstance(directive.get("hooks"), dict) and directive["hooks"] else "no"}
     if cover:  # the cover layout people saw before they tapped (an arm of the "cover" test)
         parts["cover"] = cover
-    if engine:  # which text-to-speech engine voiced it (edge / chatterbox / kokoro / aura)
+    if engine:  # which text-to-speech engine voiced it (qwen / pocket / chatterbox / kokoro / edge / aura)
         parts["engine"] = engine
     yt_title = ((directive.get("youtube") or {}) if isinstance(directive.get("youtube"), dict) else {}).get("title")
     if yt_title:  # the shape of the title YouTube search and the Shorts shelf show (an arm of the "yttitle" test)
@@ -1230,7 +1230,17 @@ def render_report(manifest: dict, quality: dict, qa_issues: List[str], assets: d
         "final_assets": dict(manifest.get("final_assets") or {}, **({"public": dict(assets)} if assets else {})),
         "effects_used": manifest.get("effects_used"),
         "music": (manifest.get("music") or {}).get("title") if isinstance(manifest.get("music"), dict) else manifest.get("music"),
+        "voice_engine": manifest.get("voice_engine"),
+        "voice_credit": manifest.get("voice_credit") or "",  # read back at posting time for the YouTube description
     }
+
+
+def stored_voice_credit(row: dict) -> str:
+    """The narration engine's licence credit saved in the Reel's render report ('' when none or unreadable)."""
+    try:
+        return str((json.loads(row.get("Render_Report__c") or "{}") or {}).get("voice_credit") or "")
+    except (ValueError, AttributeError):
+        return ""
 
 
 def recent_pictures(sf, limit: int = 10, exclude: str = "") -> List[str]:
@@ -1790,7 +1800,8 @@ def generate(args, sf) -> int:
     from integrations.youtube import set_thumbnail, upload_short
 
     video_id = upload_short(Path(manifest["video"]), manifest["caption"], plan.anime,
-                            youtube=showrunner_directive(sf, cid).get("youtube"))  # off unless YT_REFRESH_TOKEN is set
+                            youtube=showrunner_directive(sf, cid).get("youtube"),  # off unless YT_REFRESH_TOKEN is set
+                            credit=manifest.get("voice_credit") or "")
     sf.record_youtube(cid, video_id)
     if video_id and manifest.get("cover"):
         # our designed cover, not a frame YouTube picked: it is what people see on the channel page and in search
@@ -1884,7 +1895,8 @@ def publish(args, sf) -> int:
         from integrations.youtube import upload_short
 
         video_id = upload_short(video, rows[0]["Caption__c"] or "",
-                                youtube=showrunner_directive(sf, cid).get("youtube"))  # off unless YT_REFRESH_TOKEN is configured
+                                youtube=showrunner_directive(sf, cid).get("youtube"),  # off unless YT_REFRESH_TOKEN is configured
+                                credit=stored_voice_credit(rows[0]))
         sf.record_youtube(cid, video_id)
     else:
         log("YouTube posting is off (owner's switch on the HQ page): skipped")

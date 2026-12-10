@@ -43,9 +43,10 @@ def access_token(opener=urllib.request.urlopen) -> Optional[str]:
         return json.loads(r.read().decode())["access_token"]
 
 
-def shorts_metadata(caption: str, anime: str, youtube: Optional[dict] = None) -> dict:
+def shorts_metadata(caption: str, anime: str, youtube: Optional[dict] = None, credit: str = "") -> dict:
     """Title / description / tags for the Short. The Planner can write its own for YouTube (directive "youtube");
-    otherwise they come from the Instagram caption."""
+    otherwise they come from the Instagram caption. credit is a licence line (e.g. the narration engine's CC BY 4.0
+    credit) added at the end of the YouTube description only: the video and the Instagram caption stay clean."""
     first = caption.strip().split("\n")[0]
     title = re.sub(r"\s+", " ", re.sub(r"#\w+", "", first)).strip()[:85] or f"{anime} secret"
     tags = [t.lstrip("#") for t in re.findall(r"#\w+", caption)][:12]
@@ -55,6 +56,9 @@ def shorts_metadata(caption: str, anime: str, youtube: Optional[dict] = None) ->
         title = re.sub(r"\s+", " ", str(yt["title"])).strip()[:90]
     if str(yt.get("description") or "").strip():
         description = str(yt["description"]).strip()[:4800]
+    credit = str(credit or "").strip()
+    if credit and credit not in description:
+        description = f"{description[:4800 - len(credit) - 2].rstrip()}\n\n{credit}"
     if isinstance(yt.get("tags"), list) and yt["tags"]:
         tags = [str(t).lstrip("#").strip()[:30] for t in yt["tags"] if str(t).strip()][:15]
     full = title if "#shorts" in title.lower() else f"{title} #Shorts"
@@ -62,13 +66,14 @@ def shorts_metadata(caption: str, anime: str, youtube: Optional[dict] = None) ->
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
 
 
-def upload_short(video: Path, caption: str, anime: str = "", opener=urllib.request.urlopen, youtube: Optional[dict] = None) -> Optional[str]:
+def upload_short(video: Path, caption: str, anime: str = "", opener=urllib.request.urlopen, youtube: Optional[dict] = None,
+                 credit: str = "") -> Optional[str]:
     """Upload the Reel as a YouTube Short. Returns the video id, or None (off / failed - never raises)."""
     try:
         token = access_token(opener)
         if not token or not video or not Path(video).is_file():
             return None
-        meta = json.dumps(shorts_metadata(caption, anime, youtube)).encode()
+        meta = json.dumps(shorts_metadata(caption, anime, youtube, credit)).encode()
         size = Path(video).stat().st_size
         start = urllib.request.Request(UPLOAD_URL, data=meta, method="POST")
         for k, v in {"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8",

@@ -3356,6 +3356,587 @@
    ]
   }
  },
+ "onepiece": {
+  "bangumi": {
+   "aliases": {
+    "2358": [
+     "モンキー・D・ルフィ",
+     "蒙奇·D·路飞",
+     "蒙其·D·魯夫",
+     "Monkey D. Luffy",
+     "男",
+     "5月5日",
+     "17岁（第一部）",
+     "19岁（第二部）",
+     "172cm",
+     "所有肉、章鱼烧",
+     "红色",
+     "巴西",
+     "肉",
+     "http://zh.wikipedia.org/wiki/魯夫"
+    ],
+    "2359": [
+     "ロロノア・ゾロ",
+     "罗罗诺亚·索隆",
+     "罗罗亚·佐罗",
+     "ロロノア・ゾロ",
+     "Roronoa Zoro",
+     "男",
+     "11月11日",
+     "XF型",
+     "178→181cm",
+     "https://zh.wikipedia.org/wiki/羅羅亞·索隆",
+     "19岁（第一部）",
+     "21岁（第二部）"
+    ],
+    "2360": [
+     "ナミ",
+     "娜美",
+     "奈美",
+     "ナミ",
+     "Nami",
+     "小贼猫娜美",
+     "女",
+     "7月3日",
+     "169cm",
+     "95/55/85",
+     "anidb.net",
+     "18岁（第一部）",
+     "20岁（第二部）",
+     "橘子、各种水果",
+     "橘色",
+     "瑞典",
+     "橘子、金钱"
+    ],
+    "2362": [
+     "ウソップ",
+     "乌索普",
+     "撒谎布",
+     "骗人布",
+     "ウソップ",
+     "Usopp",
+     "狙击王（そげキング，Sogeking）",
+     "男",
+     "4月1日",
+     "S型",
+     "174-176cm"
+    ],
+    "2363": [
+     "ヴィンスモーク・サンジ",
+     "文斯莫克·山智",
+     "Vinsmoke Sanji",
+     "黒足のサンジ （黑足山治）",
+     "文斯莫克·山治（港）",
+     "賓什莫克·香吉士（台湾东立）",
+     "男",
+     "3月2日",
+     "177cm",
+     "zh.wikipedia.org/wiki/文斯莫克·香吉士",
+     "19岁（第一部）",
+     "21岁（第二部）",
+     "辣海鲜面、搭配红茶的食物",
+     "蓝色",
+     "法国",
+     "海鲜、香烟"
+    ],
+    "2371": [
+     "トニートニー・チョッパー",
+     "托尼托尼·乔巴",
+     "东尼东尼·乔巴",
+     "トニートニー・チョッパー",
+     "Tony Tony Chopper",
+     "男",
+     "12月24日"
+    ],
+    "2372": [
+     "ニコ・ロビン",
+     "妮可·罗宾",
+     "Nico Robin",
+     "女",
+     "2月6日",
+     "28岁（第一部）",
+     "30岁（第二部）",
+     "188cm",
+     "99·59·89",
+     "三明治、不太甜的蛋糕、能搭配咖啡的食物",
+     "紫色",
+     "俄罗斯",
+     "花",
+     "http://zh.wikipedia.org/wiki/妮可·羅賓"
+    ],
+    "2374": [
+     "フランキー",
+     "弗兰奇",
+     "佛朗基",
+     "Franky",
+     "鉄人フランキー",
+     "卡迪·佛拉姆",
+     "カティ・フラム",
+     "Cutty Flam",
+     "男",
+     "3月9日",
+     "225cm",
+     "http://zh.wikipedia.org/wiki/佛朗基",
+     "34岁（第一部）",
+     "36岁（第二部）",
+     "汉堡、炸薯条、搭配可乐的食物",
+     "浅蓝色",
+     "美国",
+     "可乐",
+     "矢尾一樹(233-1111)→木村昴(1123起)"
+    ],
+    "2375": [
+     "ブルック",
+     "布鲁克",
+     "ブルック",
+     "Brook",
+     "男",
+     "4月3日",
+     "266cm"
+    ],
+    "3241": [
+     "麦わらの一味",
+     "草帽一伙",
+     "麦わら海賊団",
+     "草帽海贼团",
+     "草帽一行人",
+     "Straw Hats",
+     "むぎわらのいちみ",
+     "mugiwara no ichimi",
+     "10"
+    ],
+    "3289": [
+     "ゴーイング・メリー号",
+     "前进·梅利号",
+     "黄金梅丽号",
+     "ゴーイング・メリー号",
+     "Going Merry-gou",
+     "1月22日",
+     "1100cm",
+     "anidb.net"
+    ],
+    "3290": [
+     "サウザンドサニー号",
+     "千里阳光号",
+     "桑尼号",
+     "サウザンドサニー号",
+     "Thousand Sunny-gou",
+     "3月25日",
+     "anidb.net"
+    ]
+   },
+   "at": "2026-12-10T20:12:40+00:00",
+   "characters": [
+    {
+     "id": 2358,
+     "image": "https://lain.bgm.tv/pic/crt/l/12/c1/2358_crt_3ZoDo.jpg",
+     "name": "モンキー・D・ルフィ",
+     "relation": "主角"
+    },
+    {
+     "id": 2359,
+     "image": "https://lain.bgm.tv/pic/crt/l/2e/9a/2359_crt_DJdZ1.jpg",
+     "name": "ロロノア・ゾロ",
+     "relation": "主角"
+    },
+    {
+     "id": 2360,
+     "image": "https://lain.bgm.tv/pic/crt/l/d8/70/2360_crt_8PGg0.jpg",
+     "name": "ナミ",
+     "relation": "主角"
+    },
+    {
+     "id": 2362,
+     "image": "https://lain.bgm.tv/pic/crt/l/de/60/2362_crt_JGX05.jpg",
+     "name": "ウソップ",
+     "relation": "主角"
+    },
+    {
+     "id": 2363,
+     "image": "https://lain.bgm.tv/pic/crt/l/f4/91/2363_crt_YG9K7.jpg",
+     "name": "ヴィンスモーク・サンジ",
+     "relation": "主角"
+    },
+    {
+     "id": 2371,
+     "image": "https://lain.bgm.tv/pic/crt/l/51/d7/2371_crt_ELSjx.jpg",
+     "name": "トニートニー・チョッパー",
+     "relation": "主角"
+    },
+    {
+     "id": 2372,
+     "image": "https://lain.bgm.tv/pic/crt/l/94/ef/2372_crt_21hk2.jpg",
+     "name": "ニコ・ロビン",
+     "relation": "主角"
+    },
+    {
+     "id": 2374,
+     "image": "https://lain.bgm.tv/pic/crt/l/1b/7a/2374_crt_B235y.jpg",
+     "name": "フランキー",
+     "relation": "主角"
+    },
+    {
+     "id": 2375,
+     "image": "https://lain.bgm.tv/pic/crt/l/67/d2/2375_crt_87yF4.jpg",
+     "name": "ブルック",
+     "relation": "主角"
+    },
+    {
+     "id": 3241,
+     "image": "https://lain.bgm.tv/pic/crt/l/a6/4b/3241_crt_anidb.jpg?r=1642260752",
+     "name": "麦わらの一味",
+     "relation": "主角"
+    },
+    {
+     "id": 3289,
+     "image": "https://lain.bgm.tv/pic/crt/l/9f/17/3289_crt_7pp2k.jpg",
+     "name": "ゴーイング・メリー号",
+     "relation": "主角"
+    },
+    {
+     "id": 3290,
+     "image": "https://lain.bgm.tv/pic/crt/l/ef/58/3290_crt_pWPnA.jpg",
+     "name": "サウザンドサニー号",
+     "relation": "主角"
+    },
+    {
+     "id": 5796,
+     "image": "https://lain.bgm.tv/pic/crt/l/4d/6a/5796_crt_CUrie.jpg",
+     "name": "ジンベエ",
+     "relation": "主角"
+    },
+    {
+     "id": 2378,
+     "image": "https://lain.bgm.tv/pic/crt/l/0b/62/2378_crt_dAEU2.jpg?r=1723810396",
+     "name": "アルビダ",
+     "relation": "配角"
+    },
+    {
+     "id": 2380,
+     "image": "https://lain.bgm.tv/pic/crt/l/da/49/2380_crt_anidb.jpg",
+     "name": "アピス",
+     "relation": "配角"
+    },
+    {
+     "id": 2381,
+     "image": "https://lain.bgm.tv/pic/crt/l/7b/66/2381_crt_anidb.jpg?r=1723816581",
+     "name": "ネルソン提督",
+     "relation": "配角"
+    },
+    {
+     "id": 2382,
+     "image": "https://lain.bgm.tv/pic/crt/l/ee/8f/2382_crt_anidb.jpg?r=1723816696",
+     "name": "ボクデン",
+     "relation": "配角"
+    },
+    {
+     "id": 2384,
+     "image": "https://lain.bgm.tv/pic/crt/l/ea/15/2384_crt_anidb.jpg",
+     "name": "アーロン",
+     "relation": "配角"
+    },
+    {
+     "id": 2385,
+     "image": "https://lain.bgm.tv/pic/crt/l/c7/87/2385_crt_1ZW3o.jpg",
+     "name": "チュウ",
+     "relation": "配角"
+    },
+    {
+     "id": 2386,
+     "image": "https://lain.bgm.tv/pic/crt/l/99/f5/2386_crt_anidb.jpg",
+     "name": "はっちゃん",
+     "relation": "配角"
+    },
+    {
+     "id": 2387,
+     "image": "https://lain.bgm.tv/pic/crt/l/d9/43/2387_crt_bF6Vd.jpg",
+     "name": "クロオビ",
+     "relation": "配角"
+    },
+    {
+     "id": 2388,
+     "image": "https://lain.bgm.tv/pic/crt/l/fd/b7/2388_crt_ne2S4.jpg?r=1649491548",
+     "name": "モーム",
+     "relation": "客串"
+    },
+    {
+     "id": 2389,
+     "image": "https://lain.bgm.tv/pic/crt/l/f1/21/2389_crt_9OE96.jpg",
+     "name": "カネシロ",
+     "relation": "客串"
+    },
+    {
+     "id": 2390,
+     "image": "https://lain.bgm.tv/pic/crt/l/9e/e2/2390_crt_99e49.jpg",
+     "name": "ピサロ",
+     "relation": "客串"
+    },
+    {
+     "id": 2391,
+     "image": "https://lain.bgm.tv/pic/crt/l/93/7f/2391_crt_5OpN5.jpg",
+     "name": "シオヤキ",
+     "relation": "客串"
+    },
+    {
+     "id": 2393,
+     "image": "https://lain.bgm.tv/pic/crt/l/7f/45/2393_crt_J1k9P.jpg",
+     "name": "タケ",
+     "relation": "客串"
+    },
+    {
+     "id": 2394,
+     "image": "https://lain.bgm.tv/pic/crt/l/2c/7b/2394_crt_XV6V1.jpg",
+     "name": "ベルメール",
+     "relation": "配角"
+    },
+    {
+     "id": 2395,
+     "image": "https://lain.bgm.tv/pic/crt/l/a8/7b/2395_crt_6wcJq.jpg",
+     "name": "ノジコ",
+     "relation": "配角"
+    },
+    {
+     "id": 2396,
+     "image": "https://lain.bgm.tv/pic/crt/l/90/34/2396_crt_O8ck1.jpg",
+     "name": "マキノ",
+     "relation": "配角"
+    },
+    {
+     "id": 2397,
+     "image": "https://lain.bgm.tv/pic/crt/l/fa/95/2397_crt_AAhtA.jpg",
+     "name": "ウープ・スラップ",
+     "relation": "配角"
+    },
+    {
+     "id": 2399,
+     "image": "https://lain.bgm.tv/pic/crt/l/bc/7f/2399_crt_anidb.jpg",
+     "name": "ソロ",
+     "relation": "客串"
+    },
+    {
+     "id": 2400,
+     "image": "https://lain.bgm.tv/pic/crt/l/1a/21/2400_crt_wqIiB.jpg",
+     "name": "ヘルメッポ",
+     "relation": "配角"
+    },
+    {
+     "id": 2401,
+     "image": "https://lain.bgm.tv/pic/crt/l/07/87/2401_crt_Urydu.jpg",
+     "name": "モーガン",
+     "relation": "配角"
+    },
+    {
+     "id": 2402,
+     "image": "https://lain.bgm.tv/pic/crt/l/86/7e/2402_crt_EEQyQ.jpg",
+     "name": "霜月くいな",
+     "relation": "配角"
+    },
+    {
+     "id": 2404,
+     "image": "https://lain.bgm.tv/pic/crt/l/94/67/2404_crt_f2VzL.jpg",
+     "name": "リカ",
+     "relation": "配角"
+    },
+    {
+     "id": 2406,
+     "image": "https://lain.bgm.tv/pic/crt/l/de/70/2406_crt_anidb.jpg",
+     "name": "ポロ",
+     "relation": "客串"
+    },
+    {
+     "id": 2407,
+     "image": "https://lain.bgm.tv/pic/crt/l/97/41/2407_crt_anidb.jpg",
+     "name": "ホッカー",
+     "relation": "客串"
+    },
+    {
+     "id": 2408,
+     "image": "https://lain.bgm.tv/pic/crt/l/91/b5/2408_crt_oxAQb.jpg",
+     "name": "シュシュ",
+     "relation": "配角"
+    },
+    {
+     "id": 2409,
+     "image": "https://lain.bgm.tv/pic/crt/l/b3/f6/2409_crt_anidb.jpg",
+     "name": "ピンキー",
+     "relation": "配角"
+    },
+    {
+     "id": 2410,
+     "image": "https://lain.bgm.tv/pic/crt/l/3b/d3/2410_crt_IO0Ff.jpg",
+     "name": "ブードル",
+     "relation": "配角"
+    },
+    {
+     "id": 2411,
+     "image": "https://lain.bgm.tv/pic/crt/l/36/45/2411_crt_Y9chF.jpg",
+     "name": "ガイモン",
+     "relation": "配角"
+    },
+    {
+     "id": 2448,
+     "image": "https://lain.bgm.tv/pic/crt/l/f5/3b/2448_crt_HVg8o.jpg",
+     "name": "カヤ",
+     "relation": "配角"
+    },
+    {
+     "id": 2449,
+     "image": "https://lain.bgm.tv/pic/crt/l/93/7d/2449_crt_QRuAf.jpg",
+     "name": "にんじん",
+     "relation": "配角"
+    },
+    {
+     "id": 2450,
+     "image": "https://lain.bgm.tv/pic/crt/l/ed/83/2450_crt_3f0s4.jpg",
+     "name": "たまねぎ",
+     "relation": "配角"
+    },
+    {
+     "id": 2451,
+     "image": "https://lain.bgm.tv/pic/crt/l/20/dc/2451_crt_979Rr.jpg",
+     "name": "ピーマン",
+     "relation": "配角"
+    },
+    {
+     "id": 2452,
+     "image": "https://lain.bgm.tv/pic/crt/l/ae/b8/2452_crt_A5OZt.jpg",
+     "name": "メリー",
+     "relation": "配角"
+    },
+    {
+     "id": 2453,
+     "image": "https://lain.bgm.tv/pic/crt/l/5f/82/2453_crt_819wu.jpg",
+     "name": "バンキーナ",
+     "relation": "配角"
+    },
+    {
+     "id": 2454,
+     "image": "https://lain.bgm.tv/pic/crt/l/89/0b/2454_crt_AZUZA.jpg?r=1646008463",
+     "name": "ゼフ",
+     "relation": "配角"
+    },
+    {
+     "id": 2455,
+     "image": "https://lain.bgm.tv/pic/crt/l/d0/c1/2455_crt_B1BY5.jpg",
+     "name": "パティ",
+     "relation": "配角"
+    },
+    {
+     "id": 2456,
+     "image": "https://lain.bgm.tv/pic/crt/l/a9/aa/2456_crt_28508.jpg",
+     "name": "カルネ",
+     "relation": "配角"
+    },
+    {
+     "id": 2457,
+     "image": "https://lain.bgm.tv/pic/crt/l/7e/05/2457_crt_anidb.jpg",
+     "name": "ゲンゾウ",
+     "relation": "配角"
+    },
+    {
+     "id": 2459,
+     "image": "https://lain.bgm.tv/pic/crt/l/a5/c7/2459_crt_227cK.jpg",
+     "name": "Dr.ナコー",
+     "relation": "配角"
+    },
+    {
+     "id": 2462,
+     "image": "https://lain.bgm.tv/pic/crt/l/ff/ce/2462_crt_CZayn.jpg?r=1646220919",
+     "name": "チャボ",
+     "relation": "配角"
+    },
+    {
+     "id": 2463,
+     "image": "https://lain.bgm.tv/pic/crt/l/4c/01/2463_crt_upFLL.jpg",
+     "name": "ユウ",
+     "relation": "闲角"
+    },
+    {
+     "id": 2464,
+     "image": "https://lain.bgm.tv/pic/crt/l/7c/79/2464_crt_TjG9j.jpg?r=1723891846",
+     "name": "サピー",
+     "relation": "客串"
+    },
+    {
+     "id": 2465,
+     "image": "https://lain.bgm.tv/pic/crt/l/06/62/2465_crt_uUTi0.jpg",
+     "name": "いっぽんマツ",
+     "relation": "配角"
+    },
+    {
+     "id": 2471,
+     "image": "https://lain.bgm.tv/pic/crt/l/d9/ff/2471_crt_anidb.jpg?r=1723809743",
+     "name": "ハムウ",
+     "relation": "客串"
+    },
+    {
+     "id": 2472,
+     "image": "https://lain.bgm.tv/pic/crt/l/73/f4/2472_crt_anidb.jpg?r=1723809767",
+     "name": "Captain Joke",
+     "relation": "客串"
+    },
+    {
+     "id": 2475,
+     "image": "https://lain.bgm.tv/pic/crt/l/f4/25/2475_crt_JZ6RH.jpg?r=1753504863",
+     "name": "ダディ・マスターソン",
+     "relation": "配角"
+    },
+    {
+     "id": 2476,
+     "image": "https://lain.bgm.tv/pic/crt/l/bf/db/2476_crt_s0j1Z.jpg",
+     "name": "キャロル・マスターソン",
+     "relation": "配角"
+    }
+   ],
+   "id": 975
+  },
+  "shikimori": {
+   "at": "2026-12-10T20:12:40+00:00",
+   "id": 21,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/625f8903677439e2a2a34878b8f619d57f537f0e.jpg?1620559070",
+    "https://shikimori.io/system/screenshots/original/67af2e8f99488836ac0f0fb51ec15c30f52f229c.jpg?1620559070",
+    "https://shikimori.io/system/screenshots/original/777f7cb5e81dba4301853fa718c97cb51b1e69fc.jpg?1620559071",
+    "https://shikimori.io/system/screenshots/original/4758713f9c69d904235d5755608219c17923d0a4.jpg?1620559071",
+    "https://shikimori.io/system/screenshots/original/f15e81a507e14aefaecc078c77ef47f83cb0d722.jpg?1620559072",
+    "https://shikimori.io/system/screenshots/original/9660ab808b942c7e02e66b2adfefe7609f757140.jpg?1620559072",
+    "https://shikimori.io/system/screenshots/original/3e94e7a4dd734d6cb30e846778034ac1679c7c91.jpg?1620559073",
+    "https://shikimori.io/system/screenshots/original/ccfdc96f630ddbde7bf66e836756834a86e07e5a.jpg?1620559073",
+    "https://shikimori.io/system/screenshots/original/c62021b5859b96d7e677143b15ed9ef088e274d6.jpg?1620559074",
+    "https://shikimori.io/system/screenshots/original/4eaeaab6633fce150a646ad27651c541cca8267e.jpg?1620559074",
+    "https://shikimori.io/system/screenshots/original/e45970ab52d1b5e69050304dc12d93b18c65d71c.jpg?1620559075",
+    "https://shikimori.io/system/screenshots/original/86c17140bc00e8756ea04f36149083e2a4630442.jpg?1620559075",
+    "https://shikimori.io/system/screenshots/original/4aafba851fcb20e545ea2be799d830f8d26294da.jpg?1620559076",
+    "https://shikimori.io/system/screenshots/original/a0cf199cb9527f00d8acb7e8ccaaa19870570898.jpg?1620559077",
+    "https://shikimori.io/system/screenshots/original/97277471ba4ce7be7f8431237c4aac724be9958e.jpg?1620559077",
+    "https://shikimori.io/system/screenshots/original/ac183d42378b9cae6b1a215f5871cea6563b1d30.jpg?1620559078",
+    "https://shikimori.io/system/screenshots/original/703c519f9de7d65e77a3a262e8d58d38cfd9fd45.jpg?1620559078",
+    "https://shikimori.io/system/screenshots/original/fa2540a23806435b9914504fa40203a012d6f34b.jpg?1620559079",
+    "https://shikimori.io/system/screenshots/original/bd57d7ffe681c77aa9ca8212957cdf1c3599a3c0.jpg?1620559079",
+    "https://shikimori.io/system/screenshots/original/fa833c4c0ebc57b96c10d9f1e2fde12c21d7f324.jpg?1620559080",
+    "https://shikimori.io/system/screenshots/original/c01059070964da3e4f6b0d8bfc3c483a6731d5e6.jpg?1620559080",
+    "https://shikimori.io/system/screenshots/original/c89ce97065530d1e4a3b7ff9779d08514d725bc2.jpg?1620559081",
+    "https://shikimori.io/system/screenshots/original/aa626b42330627ee295e8152a4f07ff4f75acd23.jpg?1620559081",
+    "https://shikimori.io/system/screenshots/original/9b0ed780e2ba72cad3e06d7c3ab610c9dcb1e3c1.jpg?1620559081",
+    "https://shikimori.io/system/screenshots/original/cf6a61f213c8cd8542bf1d4e0ef4b8072baaeb0d.jpg?1620559082",
+    "https://shikimori.io/system/screenshots/original/da02aaa2ced733ed8824c5ed5699433cacef1289.jpg?1620559082",
+    "https://shikimori.io/system/screenshots/original/2e3b59ab3eb0ac60fc586789eb1efa1ced23be13.jpg?1620559083",
+    "https://shikimori.io/system/screenshots/original/ef8508bf8fefbcca1d6b8313b9d8eef26fdcd209.jpg?1620559083",
+    "https://shikimori.io/system/screenshots/original/355015babde40b1da2cc6e82a733bc7be1f5799c.jpg?1620559084",
+    "https://shikimori.io/system/screenshots/original/a693fccbcd5bbb2857ae15abd924bfebd88f4680.jpg?1620559084",
+    "https://shikimori.io/system/screenshots/original/e904c86130825df1a23c3cf6cd87fea69ad1ba9c.jpg?1620559085",
+    "https://shikimori.io/system/screenshots/original/f51b0eb88ada8ccaac12292d2f73170ad9f43657.jpg?1620559085",
+    "https://shikimori.io/system/screenshots/original/20c745cc1c2da9d5654a620f9bf4f9a17b8d9b37.jpg?1620559085",
+    "https://shikimori.io/system/screenshots/original/de8aaa3e17e7eaa726e57525547d4e141870c899.jpg?1620559086",
+    "https://shikimori.io/system/screenshots/original/87cd27955398190809b538cb794d90f00268b8ac.jpg?1620559086",
+    "https://shikimori.io/system/screenshots/original/baf4043c5885046be98c4f7246aec4e2567fa155.jpg?1620559087",
+    "https://shikimori.io/system/screenshots/original/e9155b3e5031beea010cd01389bec6e3e4963c66.jpg?1620559087",
+    "https://shikimori.io/system/screenshots/original/44a7090aa82fd10501fa2612781a5118bd8a6d83.jpg?1620559088",
+    "https://shikimori.io/system/screenshots/original/a593ba47972c22ef383ce0e0ab96726270c8ffdf.jpg?1620559088",
+    "https://shikimori.io/system/screenshots/original/7ccbe504d9459b45201bd7e96ced8323af98703e.jpg?1620559089"
+   ]
+  }
+ },
  "overgeared": {
   "bangumi": {
    "aliases": {

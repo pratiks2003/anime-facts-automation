@@ -14,36 +14,69 @@ from video.visuals import clean_text
 
 FACT_ROLES = {"fact", "twist", "rank"}
 
+# What each format IS, and only the requirements that make it work - never a fixed scene order. Until 10 Dec "shape"
+# spelled out a sequence ("hook -> 2-3 'fact' scenes -> 'twist' (the emotional reveal) -> outro") and every Backstory came
+# out on that skeleton with a fake twist (the Yami Reel). The writer picks the structure from the facts (story shapes in
+# Senpai_Craft); the first scene is the hook and the last the outro, that is all the renderer needs.
+FREE_SHAPE = ("Structure is yours: pick the story shape the facts support (cold open, myth vs truth, the one detail, "
+              "countdown, mini-story with a turn...) and vary it from recent Reels. Use 'twist' only for a real turn.")
 FORMAT_GUIDE: Dict[str, Dict[str, str]] = {
-    "Fact": {"mode": "fact", "shape": "hook -> 3 'fact' scenes (most surprising last) -> outro",
+    "Fact": {"mode": "fact", "shape": "Surprising true facts about one thing. Save the most surprising for the end. " + FREE_SHAPE,
              "tone": "mind-blown trivia"},
-    "Hidden Details": {"mode": "fact", "shape": "hook ('you missed this') -> 3 'fact' scenes with tag 'DETAIL #1..3' -> outro",
+    "Hidden Details": {"mode": "fact", "shape": "Details a viewer missed on first watch; tags like 'DETAIL #1' help. " + FREE_SHAPE,
                        "tone": "detective, 'rewatch it and you'll see'"},
-    "Backstory": {"mode": "fact", "shape": "hook -> 2-3 'fact' scenes told as a story in time order -> 'twist' scene (the emotional reveal) -> outro",
+    "Backstory": {"mode": "fact", "shape": "Where a character or thing came from, told as a story people feel. A 'twist' only "
+                  "if the facts hold a real surprise. " + FREE_SHAPE,
                   "tone": "cinematic, emotional storytelling"},
-    "Fan Theory": {"mode": "theory", "shape": "hook -> 1-2 'fact' scenes (real evidence) -> 1-2 'theory' scenes (your speculation, clearly a theory) -> outro asking 'do you buy it?'",
+    "Fan Theory": {"mode": "theory", "shape": "Real evidence (cited 'fact' scenes) then speculation in 'theory' scenes, "
+                   "always said as a theory. End by asking if they buy it. " + FREE_SHAPE,
                    "tone": "conspiracy-board energy, but honest that it's a theory"},
-    "What If": {"mode": "what_if", "shape": "hook -> 1 'fact' scene (the real setup) -> 2 'what_if' scenes (pure fiction) -> outro",
+    "What If": {"mode": "what_if", "shape": "A real setup ('fact') and then pure fiction in 'what_if' scenes, obviously not "
+                "canon. " + FREE_SHAPE,
                 "tone": "playful fan-fiction, obviously not canon"},
-    "Who Would Win": {"mode": "fact", "shape": "hook (A vs B) -> 'fact' scene on fighter A's abilities -> 'fact' scene on fighter B -> 'what_if' scene imagining the clash and your verdict -> outro: comment your pick",
+    "Who Would Win": {"mode": "fact", "shape": "Two fighters, each grounded in cited abilities, then your imagined clash and "
+                      "verdict in a 'what_if' scene; ask for their pick. " + FREE_SHAPE,
                       "tone": "hype fight-commentator"},
-    "Ranking": {"mode": "ranking", "shape": "hook -> 3 'rank' scenes as a countdown (#3, #2, #1; the renderer numbers them) -> outro asking for their #1",
+    "Ranking": {"mode": "ranking", "shape": "A countdown in 'rank' scenes (the renderer numbers them, best last); ask for "
+                "their #1.",
                 "tone": "confident list-video energy"},
-    "Quiz": {"mode": "fact", "shape": "hook ('guess the character in 3 clues') -> 3 'fact' scenes with tags 'CLUE 1..3' (vaguest first, never say the name; the pictures are hidden behind a silhouette) -> 'twist' scene with tag 'THE ANSWER' revealing it -> outro: 'did you get it before clue 3? send it to a friend who wouldn't'. THE TITLE AND THE CLUES MUST NOT GIVE THE ANSWER AWAY: no part of the name (first name, family name, clan) in the title, the on-screen text or any clue, and no 'she'/'he' before the answer - say 'this character'. A viewer called us out for titling one 'Guess The Kuchiki' when the answer was Rukia Kuchiki",
+    "Quiz": {"mode": "fact", "shape": "Guess the character from clues: 'fact' scenes tagged 'CLUE 1..3' (vaguest first; the "
+             "pictures are hidden behind a silhouette), then a 'twist' tagged 'THE ANSWER'. THE TITLE AND THE CLUES MUST NOT "
+             "GIVE THE ANSWER AWAY: no part of the name (first name, family name, clan) in the title, the on-screen text or "
+             "any clue, and no 'she'/'he' before the answer - say 'this character'. A viewer called us out for titling one "
+             "'Guess The Kuchiki' when the answer was Rukia Kuchiki",
              "tone": "game-show"},
-    "Behind the Scenes": {"mode": "fact", "shape": "hook -> 3 'fact' scenes about creation/production -> outro",
+    "Behind the Scenes": {"mode": "fact", "shape": "How it was made: creators, production, studio choices. " + FREE_SHAPE,
                           "tone": "insider secrets"},
-    "This Week's Drops": {"mode": "fact", "shape": "hook -> one 'fact' scene per show (3-4) with tag like 'AIRS THU' -> outro: 'which one are you watching?'",
+    "This Week's Drops": {"mode": "fact", "shape": "This week's episodes, one show per scene with a tag like 'AIRS THU'; ask "
+                          "which one they're watching.",
                           "tone": "weekly hype roundup"},
-    "Why It's Trending": {"mode": "fact", "shape": "hook -> 3 'fact' scenes on the #1 trending show (premise, fan numbers, what makes it different) -> outro",
+    "Why It's Trending": {"mode": "fact", "shape": "Why everyone is talking about the #1 trending show: premise, real numbers, "
+                          "what makes it different. " + FREE_SHAPE,
                           "tone": "'everyone is talking about this' FOMO"},
-    "Hype Check": {"mode": "fact", "shape": "hook ('is it worth the hype?') -> 2-3 'fact' scenes with real numbers -> 'what_if' scene tagged 'OUR TAKE' with your opinion -> outro",
+    "Hype Check": {"mode": "fact", "shape": "Is it worth the hype: real numbers, then your honest take in a 'what_if' scene "
+                   "tagged 'OUR TAKE'. " + FREE_SHAPE,
                    "tone": "honest reviewer"},
-    "Season Preview": {"mode": "fact", "shape": "hook -> one 'fact' scene per upcoming show (3-4) -> outro: 'which are you most hyped for?'",
+    "Season Preview": {"mode": "fact", "shape": "Upcoming shows, one per scene; ask which they're most hyped for.",
                        "tone": "season hype trailer"},
-    "Just Announced": {"mode": "fact", "shape": "hook -> 2-3 'fact' scenes about upcoming shows with buzz -> outro",
+    "Just Announced": {"mode": "fact", "shape": "Fresh announcements with buzz, exact status (announced / premieres DATE). "
+                       + FREE_SHAPE,
                        "tone": "breaking news excitement"},
 }
+MODES = {"fact", "theory", "what_if", "ranking"}
+
+
+def guide_for(format_name: str) -> Dict[str, str]:
+    """The guide for a format, including ones the agents invent ("Character Study" crashed a repair on 10 Dec)."""
+    if format_name in FORMAT_GUIDE:
+        return FORMAT_GUIDE[format_name]
+    name = str(format_name or "").strip() or "Fact"
+    lower = name.lower()
+    mode = "ranking" if "rank" in lower or "top" in lower else "theory" if "theory" in lower else \
+        "what_if" if "what if" in lower else "fact"
+    return {"mode": mode, "shape": f"A format the team invented: '{name}'. Deliver what that name promises, from the facts. "
+            + FREE_SHAPE, "tone": "the channel's voice: a friend who knows the show deeply"}
+
 
 SYSTEM = """You write viral Instagram Reel scripts for "Senpai Secrets", a fun, catchy anime channel.
 Voice: energetic anime fan, punchy short sentences, Gen-Z humor, zero fluff. The first 3 seconds must stop the scroll.
@@ -78,7 +111,7 @@ The first scene's role is "hook" and the last is "outro"."""
 
 def build_user_prompt(format_name: str, anime: str, facts: List[dict], topic_hint: str = "",
                       context: str = "") -> str:
-    guide = FORMAT_GUIDE[format_name]
+    guide = guide_for(format_name)
     lines = []
     for f in facts:
         spoiler = f.get("spoiler_level", "none")
@@ -227,7 +260,7 @@ def normalise(raw: dict, script_id: str, anime: str, format_name: str) -> dict:
     script = dict(raw)
     script["id"] = script_id
     script["anime"] = anime
-    script["mode"] = FORMAT_GUIDE[format_name]["mode"]
+    script["mode"] = guide_for(format_name)["mode"]
     script["mood"] = script.get("mood") if script.get("mood") in ("hype", "mystery", "sad", "default") else "hype"
     script["format"] = format_name
     tags = []

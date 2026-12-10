@@ -191,21 +191,38 @@ class RepeatTopic(RuntimeError):
     any picture is drawn (9 Dec: Yami's origin went out a third time in two weeks on BC-012/016/018)."""
 
 
-def covered_before(sf, cid: str, knowledge_ids, days: int = REPEAT_DAYS, ledger_path: Path = COVERED_FILE) -> Optional[dict]:
-    """The posted Reel this script would repeat (two or more of the same facts) within `days`, or None.
+# News facts are numbered NEWS-001, NEWS-002... afresh on every fetch, for every show: the same id means a different
+# fact each time. On 10 Dec they made an Apothecary Diaries script a "repeat" of a One Piece Reel and blocked ten builds
+# in a row. Only stable library ids (OP-012, BC-016...) say two Reels told the same thing.
+UNSTABLE_FACT_PREFIXES = ("NEWS-",)
+
+
+def stable_facts(ids) -> Set[str]:
+    return {str(k).strip() for k in ids or [] if str(k).strip() and not str(k).strip().upper().startswith(UNSTABLE_FACT_PREFIXES)}
+
+
+def same_series(a: str, b: str) -> bool:
+    a, b = (a or "").strip().lower(), (b or "").strip().lower()
+    return not a or not b or a == b or a.startswith(b) or b.startswith(a)
+
+
+def covered_before(sf, cid: str, knowledge_ids, days: int = REPEAT_DAYS, ledger_path: Path = COVERED_FILE,
+                   show: str = "") -> Optional[dict]:
+    """The posted Reel of the same show this script would repeat (two or more of the same stable facts) within `days`.
 
     Reads Salesforce (live, newest) and the repo ledger (every Reel ever published, long after the org let it go)."""
-    ids = {str(k).strip() for k in knowledge_ids or [] if str(k).strip()}
+    ids = stable_facts(knowledge_ids)
     if len(ids) < 2:
         return None
     candidates: List[dict] = []
     if not isinstance(sf, NullSalesforce):
         try:
-            for r in sf.query("SELECT External_Id__c, Topic__c, Knowledge_Ids__c, CreatedDate FROM Anime_Content__c "
+            for r in sf.query("SELECT External_Id__c, Topic__c, Knowledge_Ids__c, Anime__r.Name, CreatedDate FROM Anime_Content__c "
                               f"WHERE Status__c = 'Published' AND CreatedDate = LAST_N_DAYS:{int(days)} "
                               f"AND External_Id__c != {soql_str(cid)} AND Knowledge_Ids__c != null "
                               "ORDER BY CreatedDate DESC LIMIT 500") or []:
                 candidates.append({"id": r.get("External_Id__c"), "topic": r.get("Topic__c"),
+                                   "show": (r.get("Anime__r") or {}).get("Name") or "",
                                    "date": str(r.get("CreatedDate") or "")[:10], "facts": r.get("Knowledge_Ids__c") or ""})
         except Exception as exc:
             log(f"warning: repeat check could not read Salesforce ({exc}); using the repo ledger")
@@ -215,9 +232,10 @@ def covered_before(sf, cid: str, knowledge_ids, days: int = REPEAT_DAYS, ledger_
         if r.get("id") not in seen and r.get("id") != cid and str(r.get("date") or "") >= since:
             candidates.append(r)
     for r in candidates:
+        if not same_series(show, r.get("show") or ""):
+            continue
         facts = r.get("facts") or ""
-        theirs = {k.strip() for k in (facts.split(",") if isinstance(facts, str) else facts) if str(k).strip()}
-        shared = ids & theirs
+        shared = ids & stable_facts(facts.split(",") if isinstance(facts, str) else facts)
         if len(shared) >= 2:
             return {"id": r.get("id"), "topic": r.get("topic"), "date": r.get("date"), "shared": sorted(shared)}
     return None
@@ -1497,7 +1515,7 @@ def generate(args, sf) -> int:
     if editor_requests:
         report_feature_requests(sf, cid, editor_requests)
     trending_sound = False  # the owner wants zero manual steps: always render with library music
-    repeat = covered_before(sf, cid, script_fact_ids(script))  # before any picture is drawn or second is rendered
+    repeat = covered_before(sf, cid, script_fact_ids(script), show=script.get("anime") or "")  # before any picture is drawn or second is rendered
     if repeat:
         raise RepeatTopic(f"this script repeats {repeat['id']} \"{repeat['topic']}\" (posted {repeat['date']}, same facts "
                           f"{', '.join(repeat['shared'])}), so it was not rendered. Choose another story.")

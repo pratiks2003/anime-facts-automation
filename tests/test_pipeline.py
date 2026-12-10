@@ -601,9 +601,9 @@ class WordRangeTests(unittest.TestCase):
         from video.script import word_range
         self.assertEqual(word_range(None), (80, 300))
         low, high = word_range(25)  # ~83 words: a ceiling, no padding floor (10 Dec)
-        self.assertEqual(low, 40)
+        self.assertEqual(low, 30)
         self.assertGreaterEqual(high, 100)
-        self.assertEqual(word_range(10)[0], 40)  # sanity floor for broken output
+        self.assertEqual(word_range(10)[0], 30)  # sanity floor for broken output
         self.assertEqual(word_range(200)[1], 300)
 
     def test_short_reel_passes_when_agents_chose_short(self):

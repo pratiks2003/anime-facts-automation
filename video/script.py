@@ -26,7 +26,7 @@ ROLES = ("hook", "fact", "twist", "theory", "what_if", "rank", "outro")
 HEADLINE_MAX = 48
 MIN_WORDS, MAX_WORDS = 80, 300  # default range when no length was chosen (~25-90 s at ~3.3 spoken words/s)
 WORDS_PER_SECOND = 3.3
-SANITY_MIN, SANITY_MAX = 40, 300  # only catches broken output; the agents own the length
+SANITY_MIN, SANITY_MAX = 30, 300  # only catches broken output; the agents own the length
 
 
 def word_range(length_seconds) -> tuple:

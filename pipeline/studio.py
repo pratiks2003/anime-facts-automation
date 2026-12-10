@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from typing import List, Optional
 
-from .writer import FORMAT_GUIDE, check_script, normalise
+from .writer import FORMAT_GUIDE, check_script, guide_for, normalise
 
 
 class StudioError(RuntimeError):
@@ -96,7 +96,7 @@ def agent_script(sf, content_id: str, format_name: str, anime: str, facts: List[
                  length_seconds: Optional[int] = None, style: Optional[dict] = None, brief: str = "") -> dict:
     """Return {"script", "quality", "production", "fact_check", "calls"} with a code-validated script."""
     payload = {
-        "content_id": content_id, "format": format_name, "guide": FORMAT_GUIDE[format_name], "anime": anime,
+        "content_id": content_id, "format": format_name, "guide": guide_for(format_name), "anime": anime,
         "context": context, "topic": topic, "lessons": lessons or [], "angle": angle,
         "length_seconds": length_seconds, "style": style or {}, "brief": brief,
         "facts": [{k: f.get(k) for k in ("id", "anime", "title", "content", "source_url", "characters", "spoiler_level")}

@@ -33,6 +33,8 @@ CLIP_FILES = {
 MEAN = np.array([0.48145466, 0.4578275, 0.40821073], dtype=np.float32)
 STD = np.array([0.26862954, 0.26130258, 0.27577711], dtype=np.float32)
 
+SCENE_LETTERING_MAX = 0.6  # cover + text + logo probability above which a drawn ("scene") frame is rejected
+
 # Zero-shot labels: what kind of picture is this?
 GOOD_LABELS = ["an anime screenshot", "anime character artwork", "a manga panel", "a cartoon illustration"]
 BAD_LABELS = {  # kind -> prompts (probabilities are summed per kind)
@@ -257,6 +259,10 @@ class Inspector:
                 return self._reject("NSFW risk", h=h, kind="nsfw")
             if expect in ("anime", "clip") and bad[worst] > good:
                 return self._reject(f"not anime art (looks like {worst}: {bad[worst]:.0%})", h=h, kind=worst)
+            if expect == "scene" and bad["cover"] + bad["text"] + bad["logo"] > SCENE_LETTERING_MAX:
+                # drawn frames skip the anime-vs-photo rule, but invented lettering (a fake title, gibberish katakana
+                # at the bottom) makes a Reel look cheap. 10 Dec local-draw sample: lettered frame 0.74, clean <= 0.50.
+                return self._reject("drawn frame has lettering or a poster title", h=h, kind="cover")
             score += good
             if expect == "scene" and description:
                 match = float(self.clip.texts([description[:300], "an unrelated random picture"]) @ emb @ np.array([1, -1]))

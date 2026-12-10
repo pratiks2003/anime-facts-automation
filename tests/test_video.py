@@ -374,6 +374,43 @@ class ImageInspectorTests(unittest.TestCase):
         for w, h in [(1600, 900), (1024, 768), (800, 800), (540, 1260)]:
             self.assertFalse(full_bleed_ok(w, h), f"{w}x{h} would have to be cropped to fit")
 
+    def test_drawn_frame_with_invented_lettering_is_rejected(self):
+        """10 Dec: a locally drawn frame had gibberish katakana at the bottom. Drawn frames are checked as "scene"
+        (no anime-vs-photo rule), so lettering needs its own rule: cover + text + logo above 0.6 is rejected."""
+        import tempfile
+        from video import image_check
+        from video.image_check import BAD_LABELS, GOOD_LABELS, Inspector
+
+        labels = GOOD_LABELS + [t for ts in BAD_LABELS.values() for t in ts]
+
+        class FakeClip:
+            def __init__(self, cover):
+                self.cover = cover
+
+            def image(self, img):
+                return np.ones(len(labels))
+
+            def texts(self, ts):
+                if len(ts) == 2:  # scene description vs "unrelated": a clear match
+                    return np.array([[0.2] * len(labels), [0.0] * len(labels)])
+                return np.eye(len(ts))
+
+        def probs(cover):
+            p = np.full(len(labels), 0.0)
+            p[0] = 1.0 - cover
+            p[labels.index(BAD_LABELS["cover"][0])] = cover
+            return p
+
+        with tempfile.TemporaryDirectory() as tmp:
+            for cover, ok in [(0.74, False), (0.5, True)]:
+                ins = Inspector(clip=FakeClip(cover))
+                with mock.patch.object(image_check, "softmax", return_value=probs(cover)):
+                    v = ins.inspect(self._img(tmp, f"f{cover}.png", (900, 1600), seed=int(cover * 10)),
+                                    expect="scene", description="a stormy sea at night")
+                self.assertEqual(v.ok, ok, v.reason)
+                if not ok:
+                    self.assertIn("lettering", v.reason)
+
     def test_name_matches(self):
         from video.shots import name_matches
         self.assertTrue(name_matches("Monkey D. Luffy", "Luffy Monkey"))

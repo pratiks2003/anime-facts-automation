@@ -24,7 +24,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60 # 45 + up to 10 min of local drawing + its setup
     env:
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
@@ -69,6 +69,35 @@ jobs:
       - name: Fetch model (checksum verified)
         run: python -m video.fetch_models
 
+      # Local drawing (video/localdraw.py): the runner's own CPU draws frames when Cloudflare's free Neurons are spent
+      # or it is down, up to LOCAL_DRAW_BUDGET_S a Reel. Own venv (its pins clash with requirements.txt); if any of
+      # this fails the Reel simply fetches pictures as before.
+      - name: Install local drawing (own venv)
+        continue-on-error: true
+        run: |
+          python -m venv .venv-localdraw
+          .venv-localdraw/bin/pip install -q -r requirements-localdraw.txt \
+            || { rm -rf .venv-localdraw; echo "local drawing install failed: fetched pictures stay the fallback"; }
+
+      - name: Cache local drawing model
+        id: localdraw-model
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/localdraw/meinamix-lcm-ov
+          key: localdraw-meinamix-lcm-ov-v1
+
+      - name: Prepare local drawing model (only when not cached)
+        if: steps.localdraw-model.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          HF_HOME: /tmp/hf # the raw download is not kept; only the prepared OpenVINO model is cached
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: |
+          if [ -x .venv-localdraw/bin/python ]; then
+            .venv-localdraw/bin/python -I video/localdraw_worker.py --model-dir ~/.cache/localdraw --prepare
+            rm -rf /tmp/hf
+          fi
+
       # Second narration voice (after Edge TTS): Chatterbox Turbo (MIT) in its own venv; Kokoro if any of this fails.
       - name: Cache Chatterbox venv
         id: chatterbox-venv
@@ -103,6 +132,8 @@ jobs:
 
       - name: Generate, render and publish
         env:
+          LOCAL_DRAW: "1" # draw on the runner when Cloudflare cannot (video/localdraw.py)
+          LOCAL_DRAW_BUDGET_S: "600" # at most 10 minutes of local drawing a Reel, model load included
           IN_CONTENT_ID: ${{ inputs.content_id }}
           IN_JOB_ID: ${{ inputs.job_id }}
           IN_FORMAT: ${{ inputs.format }}

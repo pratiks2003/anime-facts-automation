@@ -22,7 +22,8 @@ from urllib.parse import urlparse
 
 import soundfile as sf
 
-from .imagegen import BudgetExhausted, CloudflareImageGenerator, ImageGenError, QuotaExceeded, build_prompt
+from .imagegen import BudgetExhausted, ImageGenError, QuotaExceeded, build_prompt
+from .localdraw import image_generator
 from .official_art import VisionChecker, character_art, character_names, show_art, verify_image
 from .media import MediaAsset, Openverse, build_blocklist, credits_text, find_image, find_music
 from .script import ScriptError, full_caption, knowledge_ids, load_script
@@ -192,7 +193,9 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
     scene_assets: List[Optional[MediaAsset]] = []
     used: set = set()
     cast = character_names(script.get("anime") or "")
-    generator = CloudflareImageGenerator.from_env(neurons_left=neurons_left) if images else None
+    # Cloudflare first; when its free Neurons are spent (or it is down) and LOCAL_DRAW is on, the runner's own CPU
+    # draws instead (video/localdraw.py), within a time budget, before anything is fetched.
+    generator = image_generator(neurons_left=neurons_left) if images else None
     vision = VisionChecker.from_env() if images else None
     quota_hit = False
     for index, scene in enumerate(script["scenes"]):

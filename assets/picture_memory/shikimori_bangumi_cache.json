@@ -2364,6 +2364,436 @@
    ]
   }
  },
+ "overgeared": {
+  "bangumi": {
+   "aliases": {
+    "213087": [
+     "グリード",
+     "格里德",
+     "長嶺 巧",
+     "Nagamine Takumi",
+     "男"
+    ],
+    "213088": [
+     "ユラ",
+     "维菈",
+     "女"
+    ],
+    "220228": [
+     "ユーフェミア",
+     "薇菲美娜",
+     "女"
+    ],
+    "220229": [
+     "フロイ",
+     "胡洛伊",
+     "男"
+    ],
+    "220288": [
+     "ジシュカ",
+     "知秀嘉",
+     "女"
+    ],
+    "220289": [
+     "トヴァン",
+     "塔班",
+     "男"
+    ],
+    "220290": [
+     "レガス",
+     "雷嘉斯",
+     "男"
+    ],
+    "220291": [
+     "ベントナー",
+     "班特纳",
+     "男"
+    ],
+    "220292": [
+     "フォン",
+     "男"
+    ],
+    "220293": [
+     "フェイカー",
+     "男"
+    ],
+    "223080": [
+     "アイリーン",
+     "Irene",
+     "女"
+    ],
+    "223133": [
+     "イザベル",
+     "Isabel",
+     "女"
+    ]
+   },
+   "at": "2026-12-10T15:33:44+00:00",
+   "characters": [
+    {
+     "id": 213087,
+     "image": "https://lain.bgm.tv/pic/crt/l/fb/01/213087_crt_aHxqt.jpg",
+     "name": "グリード",
+     "relation": "主角"
+    },
+    {
+     "id": 213088,
+     "image": "https://lain.bgm.tv/pic/crt/l/4d/73/213088_crt_nc8jt.jpg",
+     "name": "ユラ",
+     "relation": "主角"
+    },
+    {
+     "id": 220228,
+     "image": "https://lain.bgm.tv/pic/crt/l/b4/65/220228_crt_A5QFA.jpg",
+     "name": "ユーフェミア",
+     "relation": "配角"
+    },
+    {
+     "id": 220229,
+     "image": "https://lain.bgm.tv/pic/crt/l/c8/90/220229_crt_TqEwQ.jpg",
+     "name": "フロイ",
+     "relation": "配角"
+    },
+    {
+     "id": 220288,
+     "image": "https://lain.bgm.tv/pic/crt/l/25/61/220288_crt_dmKJC.jpg",
+     "name": "ジシュカ",
+     "relation": "配角"
+    },
+    {
+     "id": 220289,
+     "image": "https://lain.bgm.tv/pic/crt/l/a3/ca/220289_crt_R4m9G.jpg",
+     "name": "トヴァン",
+     "relation": "配角"
+    },
+    {
+     "id": 220290,
+     "image": "https://lain.bgm.tv/pic/crt/l/f7/af/220290_crt_cfrF0.jpg",
+     "name": "レガス",
+     "relation": "配角"
+    },
+    {
+     "id": 220291,
+     "image": "https://lain.bgm.tv/pic/crt/l/78/de/220291_crt_ASsnM.jpg",
+     "name": "ベントナー",
+     "relation": "配角"
+    },
+    {
+     "id": 220292,
+     "image": "https://lain.bgm.tv/pic/crt/l/f2/7d/220292_crt_MHqxy.jpg",
+     "name": "フォン",
+     "relation": "配角"
+    },
+    {
+     "id": 220293,
+     "image": "https://lain.bgm.tv/pic/crt/l/a6/89/220293_crt_Rz0L3.jpg",
+     "name": "フェイカー",
+     "relation": "配角"
+    },
+    {
+     "id": 223080,
+     "image": "https://lain.bgm.tv/pic/crt/l/a8/ed/223080_crt_2XCFX.jpg",
+     "name": "アイリーン",
+     "relation": "配角"
+    },
+    {
+     "id": 223133,
+     "image": "https://lain.bgm.tv/pic/crt/l/d6/46/223133_crt_9K275.jpg",
+     "name": "イザベル",
+     "relation": "配角"
+    },
+    {
+     "id": 223933,
+     "image": "https://lain.bgm.tv/pic/crt/l/f9/0a/223933_crt_Z6PPG.jpg",
+     "name": "ドラン",
+     "relation": "配角"
+    },
+    {
+     "id": 223934,
+     "image": "https://lain.bgm.tv/pic/crt/l/85/45/223934_crt_c3UUM.jpg",
+     "name": "長嶺星羅",
+     "relation": "配角"
+    },
+    {
+     "id": 223935,
+     "image": "https://lain.bgm.tv/pic/crt/l/5b/d2/223935_crt_uKcBh.jpg",
+     "name": "父",
+     "relation": "配角"
+    },
+    {
+     "id": 223936,
+     "image": "https://lain.bgm.tv/pic/crt/l/93/5e/223936_crt_9fFFU.jpg",
+     "name": "母",
+     "relation": "配角"
+    },
+    {
+     "id": 223937,
+     "image": "https://lain.bgm.tv/pic/crt/l/97/67/223937_crt_GOG69.jpg",
+     "name": "栄枝哲大",
+     "relation": "配角"
+    },
+    {
+     "id": 223938,
+     "image": "https://lain.bgm.tv/pic/crt/l/29/dd/223938_crt_h91V3.jpg",
+     "name": "矢崎勲",
+     "relation": "配角"
+    },
+    {
+     "id": 223939,
+     "image": "https://lain.bgm.tv/pic/crt/l/c7/21/223939_crt_m1YLP.jpg",
+     "name": "双葉敏行",
+     "relation": "配角"
+    },
+    {
+     "id": 223940,
+     "image": "https://lain.bgm.tv/pic/crt/l/55/e3/223940_crt_8n7I8.jpg",
+     "name": "島村龍司",
+     "relation": "配角"
+    },
+    {
+     "id": 223941,
+     "image": "https://lain.bgm.tv/pic/crt/l/70/ba/223941_crt_48VEf.jpg",
+     "name": "双葉比奈子",
+     "relation": "配角"
+    },
+    {
+     "id": 223942,
+     "image": "https://lain.bgm.tv/pic/crt/l/07/bf/223942_crt_K9QEK.jpg",
+     "name": "住田",
+     "relation": "配角"
+    },
+    {
+     "id": 224559,
+     "image": "https://lain.bgm.tv/pic/crt/l/e5/a8/224559_crt_2NYbk.jpg",
+     "name": "カン",
+     "relation": "配角"
+    },
+    {
+     "id": 224560,
+     "image": "https://lain.bgm.tv/pic/crt/l/13/84/224560_crt_wqtCU.jpg",
+     "name": "ヴァルモン",
+     "relation": "配角"
+    },
+    {
+     "id": 224561,
+     "image": "https://lain.bgm.tv/pic/crt/l/e2/0f/224561_crt_48VWw.jpg",
+     "name": "スミス",
+     "relation": "配角"
+    },
+    {
+     "id": 225439,
+     "image": "https://lain.bgm.tv/pic/crt/l/b8/82/225439_crt_u2u2Z.jpg",
+     "name": "ラビット",
+     "relation": "配角"
+    },
+    {
+     "id": 225442,
+     "image": "https://lain.bgm.tv/pic/crt/l/19/50/225442_crt_BGG49.jpg",
+     "name": "ロイ",
+     "relation": "配角"
+    },
+    {
+     "id": 225443,
+     "image": "https://lain.bgm.tv/pic/crt/l/23/21/225443_crt_ASLKL.jpg",
+     "name": "審判",
+     "relation": "闲角"
+    },
+    {
+     "id": 226183,
+     "image": "https://lain.bgm.tv/pic/crt/l/7b/0a/226183_crt_vZ1qb.jpg",
+     "name": "レオ",
+     "relation": "配角"
+    },
+    {
+     "id": 226859,
+     "image": "https://lain.bgm.tv/pic/crt/l/57/63/226859_crt_yQrIM.jpg",
+     "name": "フィニックス",
+     "relation": "配角"
+    },
+    {
+     "id": 226860,
+     "image": "https://lain.bgm.tv/pic/crt/l/13/90/226860_crt_vU6vV.jpg",
+     "name": "ブラディ",
+     "relation": "配角"
+    },
+    {
+     "id": 226861,
+     "image": "https://lain.bgm.tv/pic/crt/l/f7/2e/226861_crt_826bq.jpg",
+     "name": "ステン",
+     "relation": "配角"
+    },
+    {
+     "id": 226862,
+     "image": "https://lain.bgm.tv/pic/crt/l/9c/45/226862_crt_82286.jpg",
+     "name": "月島",
+     "relation": "配角"
+    },
+    {
+     "id": 227316,
+     "image": "https://lain.bgm.tv/pic/crt/l/fa/2a/227316_crt_UrEML.jpg",
+     "name": "オリバー",
+     "relation": "配角"
+    },
+    {
+     "id": 227317,
+     "image": "https://lain.bgm.tv/pic/crt/l/ba/e5/227317_crt_VjBI7.jpg",
+     "name": "アルバティーノ",
+     "relation": "配角"
+    },
+    {
+     "id": 227318,
+     "image": "https://lain.bgm.tv/pic/crt/l/f9/22/227318_crt_65p77.jpg",
+     "name": "ヤタン神",
+     "relation": "配角"
+    },
+    {
+     "id": 227888,
+     "image": "https://lain.bgm.tv/pic/crt/l/3e/99/227888_crt_Vf97f.jpg",
+     "name": "フィアロ",
+     "relation": "配角"
+    },
+    {
+     "id": 227889,
+     "image": "https://lain.bgm.tv/pic/crt/l/6c/21/227889_crt_Vvmqq.jpg",
+     "name": "乙木篤",
+     "relation": "配角"
+    },
+    {
+     "id": 227890,
+     "image": "https://lain.bgm.tv/pic/crt/l/82/25/227890_crt_e5XOJ.jpg",
+     "name": "箕輪亮太郎",
+     "relation": "配角"
+    },
+    {
+     "id": 227891,
+     "image": "https://lain.bgm.tv/pic/crt/l/a2/37/227891_crt_zo5W5.jpg",
+     "name": "上野祥真",
+     "relation": "配角"
+    },
+    {
+     "id": 227892,
+     "image": "https://lain.bgm.tv/pic/crt/l/dc/2e/227892_crt_CId8s.jpg",
+     "name": "店員",
+     "relation": "闲角"
+    },
+    {
+     "id": 228561,
+     "image": "https://lain.bgm.tv/pic/crt/l/96/09/228561_crt_WtUJg.jpg",
+     "name": "ラエルラ",
+     "relation": "配角"
+    },
+    {
+     "id": 228562,
+     "image": "https://lain.bgm.tv/pic/crt/l/17/93/228562_crt_zuej8.jpg",
+     "name": "カーサス",
+     "relation": "配角"
+    },
+    {
+     "id": 228564,
+     "image": "https://lain.bgm.tv/pic/crt/l/78/0b/228564_crt_EYLgO.jpg",
+     "name": "マラクサス",
+     "relation": "配角"
+    },
+    {
+     "id": 228565,
+     "image": "https://lain.bgm.tv/pic/crt/l/a3/1d/228565_crt_bpjQM.jpg",
+     "name": "ムスタ",
+     "relation": "闲角"
+    },
+    {
+     "id": 228912,
+     "image": "https://lain.bgm.tv/pic/crt/l/5c/0f/228912_crt_YIG8Y.jpg",
+     "name": "ルック",
+     "relation": "配角"
+    },
+    {
+     "id": 228914,
+     "image": "https://lain.bgm.tv/pic/crt/l/37/16/228914_crt_PtMQt.jpg",
+     "name": "クリス",
+     "relation": "配角"
+    },
+    {
+     "id": 228916,
+     "image": "https://lain.bgm.tv/pic/crt/l/6d/7a/228916_crt_aSySl.jpg",
+     "name": "有紗",
+     "relation": "配角"
+    },
+    {
+     "id": 229327,
+     "image": "https://lain.bgm.tv/pic/crt/l/4e/e9/229327_crt_nCTTP.jpg",
+     "name": "ブラハム",
+     "relation": "配角"
+    },
+    {
+     "id": 229932,
+     "image": "https://lain.bgm.tv/pic/crt/l/7b/7a/229932_crt_3SgiJ.jpg",
+     "name": "デミアン",
+     "relation": "配角"
+    },
+    {
+     "id": 229933,
+     "image": "https://lain.bgm.tv/pic/crt/l/b2/42/229933_crt_DD90f.jpg",
+     "name": "ルナ",
+     "relation": "配角"
+    },
+    {
+     "id": 229934,
+     "image": "https://lain.bgm.tv/pic/crt/l/5a/2d/229934_crt_f8QYr.jpg",
+     "name": "リン",
+     "relation": "配角"
+    },
+    {
+     "id": 229937,
+     "image": "https://lain.bgm.tv/pic/crt/l/7a/a6/229937_crt_KWZaY.jpg",
+     "name": "ステイム伯爵",
+     "relation": "配角"
+    },
+    {
+     "id": 229938,
+     "image": "https://lain.bgm.tv/pic/crt/l/27/1d/229938_crt_Y78q1.jpg",
+     "name": "ブランド",
+     "relation": "配角"
+    }
+   ],
+   "id": 657656
+  },
+  "shikimori": {
+   "at": "2026-12-10T15:33:44+00:00",
+   "id": 64340,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/e0bb3e8fe1b76154b1b862828a2b63e4948299c8.jpg",
+    "https://shikimori.io/system/screenshots/original/28472333673ee38c1762cf22a0598db141ff3232.jpg",
+    "https://shikimori.io/system/screenshots/original/c90539b510ebe86d122375da336922f98a6fc6fb.jpg",
+    "https://shikimori.io/system/screenshots/original/4994101a1c5c7397e8b38fedbc468952969b8874.jpg",
+    "https://shikimori.io/system/screenshots/original/4ac155020c26c2266edcc528beba30dcd147be28.jpg",
+    "https://shikimori.io/system/screenshots/original/b9edfee8fc85d46e077263ff93cdc79e51cc3b14.jpg",
+    "https://shikimori.io/system/screenshots/original/4685a114c465274cdcf7a720bcf4bc2aa3fc7d7c.jpg",
+    "https://shikimori.io/system/screenshots/original/0d90b4897a392ab50bb0acd859c928c02056c989.jpg",
+    "https://shikimori.io/system/screenshots/original/b375eadd33815e3f7721e65f44176695e915b26b.jpg",
+    "https://shikimori.io/system/screenshots/original/1f33202f16cff9a74dbf9f8383d1896cd99bcbb6.jpg",
+    "https://shikimori.io/system/screenshots/original/a00a8b66ba6164871051185584b8ea12c15f1e0b.jpg",
+    "https://shikimori.io/system/screenshots/original/c2fb6b3d2a85c04c0fd8bcf472b8e85bd12e9965.jpg",
+    "https://shikimori.io/system/screenshots/original/bcc0bde5488aec06016e4a81afa9eebd8b56378a.jpg",
+    "https://shikimori.io/system/screenshots/original/549f86dc3c677d0d27109812b5c778829be028b0.jpg",
+    "https://shikimori.io/system/screenshots/original/1f14b649fa353ebe8dea34777eaf7b9d806f1936.jpg",
+    "https://shikimori.io/system/screenshots/original/a16bcbb598b6e1ff40a46de00e30f719068310ff.jpg",
+    "https://shikimori.io/system/screenshots/original/1f84ae5affa8b61e581677ee1ab8e27179d2ea9d.jpg",
+    "https://shikimori.io/system/screenshots/original/971c2755f9deb89cc0069d52ef450962035e0c97.jpg",
+    "https://shikimori.io/system/screenshots/original/93165e9c3fd5d78797f38c19831caee4ffa9c149.jpg",
+    "https://shikimori.io/system/screenshots/original/50679b939f5f770d6fc0b6d600cd98dd597367e4.jpg",
+    "https://shikimori.io/system/screenshots/original/f593c4ea9a9356ca68bb435e8d9a4b2c880fa2dd.jpg",
+    "https://shikimori.io/system/screenshots/original/840c5b8c1a85a7a58636826693897e38ba06dba1.jpg",
+    "https://shikimori.io/system/screenshots/original/987a0855359120e47c6d62089249e9b4661a59c8.jpg",
+    "https://shikimori.io/system/screenshots/original/53f8bf18f180b141acb80d90a47653b5dc191f4a.jpg",
+    "https://shikimori.io/system/screenshots/original/d11f996ccba31515d55bf9232088a5255f100eed.jpg",
+    "https://shikimori.io/system/screenshots/original/da37ec51f3fdf3a45601b32ca925e998c811b8fd.jpg",
+    "https://shikimori.io/system/screenshots/original/60a8095148d732b969afe5298a80334d58b403f3.jpg",
+    "https://shikimori.io/system/screenshots/original/1d7b943ab6e918243741425ea52d56ef73444df8.jpg",
+    "https://shikimori.io/system/screenshots/original/532e164147a7901d27924603ae405119c3417e66.jpg",
+    "https://shikimori.io/system/screenshots/original/c7c7a230b639cebc2e2702ff05af2db223b144e5.jpg"
+   ]
+  }
+ },
  "theapothecarydiariesseason3": {
   "bangumi": {
    "at": "2026-12-10T12:15:52+00:00",

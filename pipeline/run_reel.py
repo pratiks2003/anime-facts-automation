@@ -557,9 +557,11 @@ SUBJECT = r"(?:you|he|she|they|it|we|i|this|that|these|those|the|a|an|anyone|any
 # "Which Black Bull do you think...", "Why does it...", "Who would win...": a wh-word, at most three words that are not a
 # subject, then a helper verb - the order of a question. "How he did it is unknown." and "When Ichigo arrived,
 # everything changed." are statements and do not match.
-WH_QUESTION = re.compile(rf"^(?:which|what|who|whose|why|how|where|when)\b(?:\s+(?!{SUBJECT}\b)[\w'-]+){{0,3}}?\s+{AUX}\b",
+# "So was that fair...", "And who would win...": a spoken lead-in word before the question (10 Dec Shikamaru outro was read flat)
+LEAD_IN = r"(?:(?:so|and|but|then|well|now|okay|ok|honestly|seriously|tell me)\b,?\s+)?"
+WH_QUESTION = re.compile(rf"^{LEAD_IN}(?:which|what|who|whose|why|how|where|when)\b(?:\s+(?!{SUBJECT}\b)[\w'-]+){{0,3}}?\s+{AUX}\b",
                          re.IGNORECASE)
-AUX_QUESTION = re.compile(rf"^{AUX}\s+{SUBJECT}\b", re.IGNORECASE)  # "Do you...", "Would he...", "Is this..."
+AUX_QUESTION = re.compile(rf"^{LEAD_IN}{AUX}\s+{SUBJECT}\b", re.IGNORECASE)  # "Do you...", "Would he...", "Is this..."
 
 
 def is_question(sentence: str) -> bool:

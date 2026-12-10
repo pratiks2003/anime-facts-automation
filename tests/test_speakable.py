@@ -9,6 +9,14 @@ class SpeakableTest(unittest.TestCase):
         speakable(s)
         self.assertEqual(s["scenes"][0]["narration"], "Which Black Bull do you think Yami understood most? Do you agree?")
 
+    def test_question_after_a_spoken_lead_in(self):
+        """10 Dec Shikamaru outro: "So was that promotion fair, or was it shaped by a plan that changed." read flat."""
+        for line in ["So was that promotion fair, or was it shaped by a plan that changed.", "And who would win.",
+                     "Well, do you agree."]:
+            self.assertTrue(is_question(line), line)
+        for line in ["So Ichigo won.", "But he did it anyway.", "Then the plan changed.", "Now this is the strange part."]:
+            self.assertFalse(is_question(line), line)
+
     def test_statements_stay_statements(self):
         for line in ["When Ichigo arrived, everything changed.", "How he did it is unknown.",
                      "What makes it scary is the silence.", "Where Rukia goes, winter follows.", "Will Smith is here."]:

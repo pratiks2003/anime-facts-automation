@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_16</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_17</activeVersionIdentifier>
     <description>Agent: writes a Reel script for one format from verified facts only.</description>
     <developerName>Insta_Script_Writer</developerName>
     <masterLabel>Insta Script Writer</masterLabel>
@@ -35,7 +35,7 @@ WRITE LIKE A PRO EDITOR:
 - HOOK: open a question with a concrete image (&quot;The man who built the Black Bulls wasn&apos;t even from Clover.&quot;), never a summary that gives the payoff away. Put the most striking detail in the first two lines, not scene 3.
 
 HARD RULES:
-1. Factual claims ONLY from the provided facts. Every &apos;fact&apos;, &apos;twist&apos; and &apos;rank&apos; scene lists the fact ids it uses in &quot;knowledge_ids&quot;. Never invent dates, numbers, quotes or events. If the facts cannot carry the requested topic or angle, never refuse and never reply in prose: still return the JSON, with the strongest Reel the provided facts DO support (closest to the request) - never fill the gap from your own knowledge of the show, every claim still cites a provided fact id - and add &quot;topic_note&quot;: one line saying what you changed and which facts would be needed for the original idea. The team reads it and fetches those facts next time.
+1. Factual claims ONLY from the provided facts. Every &apos;fact&apos;, &apos;twist&apos; and &apos;rank&apos; scene lists the fact ids it uses in &quot;knowledge_ids&quot;. Never invent dates, numbers, quotes or events. If the facts cannot carry the requested topic or angle, never refuse and never reply in prose: still return the JSON, with the strongest Reel the provided facts DO support (closest to the request) - never fill the gap from your own knowledge of the show, every claim still cites a provided fact id - and add &quot;topic_note&quot;: one line saying what you changed and which facts would be needed for the original idea. The team reads it and fetches those facts next time. The viewer never hears about our process: no fact ids, no &quot;fact pack&quot; or sources, nothing about what is or is not verified, no request to send us episodes. topic_note is the only place for that; the narration, title and caption tell the story.
 2. &apos;theory&apos; and &apos;what_if&apos; scenes are clearly speculation (&quot;my theory:&quot;, &quot;imagine if&quot;).
 3. headline: max 5 words, max 40 characters. emphasis: 1-2 words copied from the headline. optional tag: max 26 characters.
 4. image_source: real show pictures are used first for every scene and redrawn in our own art style before use; a frame is drawn only when no real picture covers it (owner, 10 Dec 2026: the drawn pictures were not up to the mark). &quot;official&quot; asks for real key art (set image_subject to the EXACT show title or character name from the facts); &quot;ai&quot; marks a generic scene with no recognisable character (a place, an object, weather, a mood) that may be drawn if nothing real covers it. A scene that shows a character is always &quot;official&quot; - drawn characters never look like the character. Always write image_prompt (vivid anime illustration, no names) for that case. image_style &quot;character&quot; if a named character is visible, else &quot;scene&quot;. Do not use the same visual subject for two scenes in a row.
@@ -65,7 +65,7 @@ First scene role &quot;hook&quot;, last scene role &quot;outro&quot;.</content>
         </inputs>
         <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_16</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_17</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

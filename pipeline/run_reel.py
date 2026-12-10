@@ -191,6 +191,54 @@ class RepeatTopic(RuntimeError):
     any picture is drawn (9 Dec: Yami's origin went out a third time in two weeks on BC-012/016/018)."""
 
 
+class ProcessTalk(RuntimeError):
+    """The script tells the viewer about our own workshop - fact ids, the fact pack, what is or is not verified -
+    instead of a story. Raised before any picture is drawn (10 Dec: "We checked the fact pack. This Usopp scene isn't
+    verified here. OP-038 confirms... Send the exact episode and timestamp.")."""
+
+
+LIBRARY_ID = re.compile(r"\b[A-Z]{2,5}-\d{3}\b")  # OP-038, NEWS-006; never EVA-01 or Unit-01
+PROCESS_PHRASES = re.compile(r"\b(fact[- ]?pack|source[- ]?pack|fact[- ]?ids?|knowledge[_ ]ids?|our (?:facts|sources)"
+                             r"|(?:isn'?t|is not|not|un)[- ]?verified|we(?:'ll| will) verify|we checked the)\b", re.I)
+
+
+def process_talk(script: dict) -> List[str]:
+    """What the viewer would hear or read about our process: title, caption and every narration line."""
+    cited = set(script_fact_ids(script))
+    places = [("title", script.get("title")), ("caption", script.get("caption"))]
+    places += [(f"scene {i + 1}", sc.get("narration")) for i, sc in enumerate(script.get("scenes") or [])]
+    found: List[str] = []
+    for where, text in places:
+        text = str(text or "")
+        hits = [m.group(0) for m in PROCESS_PHRASES.finditer(text)]
+        hits += [m.group(0) for m in LIBRARY_ID.finditer(text)] + [k for k in cited if k and k in text]
+        if hits:
+            found.append(f"{where}: {', '.join(dict.fromkeys(hits))}")
+    return found
+
+
+# Capitalised words that are not names: they say nothing about which story a topic is.
+NOT_NAMES = {"the", "this", "that", "these", "those", "why", "how", "what", "when", "who", "where", "his", "her", "their",
+             "one", "two", "three", "four", "five", "first", "last", "final", "episode", "season", "chapter", "part",
+             "arc", "anime", "manga", "fact", "facts", "secret", "secrets", "and", "but", "for", "with", "after", "before",
+             "she", "he", "they", "it", "its", "was", "is", "are", "real", "true", "hidden", "behind", "scenes", "official"}
+
+
+def story_changed(script: dict, directive: dict) -> bool:
+    """True when the writer told a different story from the one planned: none of the names in the plan's topic or
+    spoken hook appears in the title or narration. The writer does this, rightly, when no verified fact carries the
+    planned story (10 Dec: planned Sakura vs Sasori, written as Naruto and the Nine-Tails). The plan's brief, hook
+    picture and hook text then describe a Reel that does not exist."""
+    hooks = directive.get("hooks") if isinstance(directive.get("hooks"), dict) else {}
+    asked = " ".join(str(x or "") for x in (directive.get("topic"), hooks.get("spoken")))
+    show = {w.lower() for w in re.findall(r"[A-Za-z]+", str(script.get("anime") or ""))}
+    names = {w for w in re.findall(r"\b[A-Z][a-zA-Z]{2,}", asked) if w.lower() not in NOT_NAMES | show}
+    if not names:
+        return False
+    told = " ".join([str(script.get("title") or "")] + [str(sc.get("narration") or "") for sc in script.get("scenes") or []])
+    return not any(re.search(r"\b" + re.escape(n), told, re.I) for n in names)
+
+
 # News facts are numbered NEWS-001, NEWS-002... afresh on every fetch, for every show: the same id means a different
 # fact each time. On 10 Dec they made an Apothecary Diaries script a "repeat" of a One Piece Reel and blocked ten builds
 # in a row. Only stable library ids (OP-012, BC-016...) say two Reels told the same thing.
@@ -1518,11 +1566,29 @@ def generate(args, sf) -> int:
             if problems:
                 raise RuntimeError("template script invalid: " + "; ".join(problems))
     log(f"script source: {source}")
+    talk = process_talk(script)
+    if talk:
+        raise ProcessTalk("the script talks to viewers about our facts instead of telling a story ("
+                          + "; ".join(talk)[:400] + "), so it was not rendered. Plan a story the verified facts carry.")
     script["style"] = style
+    changed = bool(directive) and story_changed(script, directive)
+    if changed:  # the plan's brief, hook picture and hook words describe a Reel the writer did not make
+        log(f"the writer told another story than the plan ({directive.get('topic')!r} -> {script.get('title')!r}): "
+            "the plan's brief, hook text and on-screen words are dropped; pictures follow the narration")
+        old_hooks = directive.get("hooks") if isinstance(directive.get("hooks"), dict) else {}
+        stale = str(old_hooks.get("text") or "").strip().lower()
+        for sc in (script.get("scenes") or []) if stale else []:
+            sc["fx"] = [f for f in sc.get("fx") or []
+                        if not (isinstance(f, dict) and str(f.get("text") or "").strip().lower() == stale)]
+        directive = {**directive, "notes": "The writer changed the story because the verified facts did not carry the "
+                     "planned one. " + str(script.get("topic_note") or ""), "topic": script.get("title"), "hooks": None,
+                     "share_reason": None}
     if directive.get("edits"):
         from video.editing import apply_edits, normalize_edits
 
         edits, unsupported = normalize_edits(directive["edits"], playbook_value(sf, "edit_aliases"))
+        if changed:  # words written for the planned story would land on the wrong one
+            edits = {role: [fx for fx in items if not fx.get("text")] for role, items in edits.items()}
         editor_requests += unsupported
         log(f"Showrunner edits: {apply_edits(script, edits)} effect(s) placed; not supported yet: {unsupported or '-'}")
     if args.format == "Quiz":  # Guess Who: clues hide the character, the answer scene reveals it

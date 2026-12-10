@@ -1,0 +1,645 @@
+{
+ "naruto": {
+  "bangumi": {
+   "aliases": {
+    "2162": [
+     "うずまきナルト",
+     "漩涡鸣人",
+     "鳴門",
+     "渦卷鳴門",
+     "漩涡鸣门",
+     "Naruto Uzumaki",
+     "うずまきナルト",
+     "うずまき なると",
+     "Uzumaki Naruto",
+     "鳴門",
+     "男",
+     "10月10日",
+     "B型",
+     "145.3cm(12歳)→147.5cm(13歳)→166cm(15～17歳)→180cm(19歳)",
+     "40.1kg(12歳)→40.6kg(13歳)→50.9kg(15～17歳)→？kg(19歳)",
+     "012607",
+     "一楽のラーメン、おしるこ",
+     "生野菜",
+     "イタズラ、花の水やり",
+     "dic.pixiv.net/a/うずまきナルト"
+    ],
+    "6309": [
+     "テマリ",
+     "手鞠",
+     "テマリ",
+     "Temari",
+     "女",
+     "8月23日",
+     "O型",
+     "157.3cm（15歳）→159.3cm（16歳）→165.0cm（19歳）",
+     "44.5kg（15歳）→44.9kg（16歳）→47.9kg（19歳）",
+     "15・16歳（第一部）→19・20歳（第二部）→35歳（BORUTO）",
+     "甘栗、けんちん汁",
+     "イカ、タコ",
+     "植物鑑賞",
+     "53-004",
+     "dic.pixiv.net/a/テマリ"
+    ],
+    "6500": [
+     "うちはサスケ",
+     "宇智波佐助",
+     "內輪佐助",
+     "内轮佐助",
+     "うちはサスケ",
+     "うちはさすけ",
+     "Uchiha Sasuke",
+     "佐助",
+     "男",
+     "7月23日",
+     "AB型",
+     "153cm(13歳)→168.0cm(16歳)→182cm(19歳)",
+     "43kg(13歳)→52.2kg(16歳)",
+     "おむすび(おかか)、トマト",
+     "納豆、甘いもの",
+     "力",
+     "修行、散歩",
+     "木ノ葉隠れ上層部",
+     "012606",
+     "dic.pixiv.net/a/うちはサスケ"
+    ],
+    "6511": [
+     "自来也",
+     "自来也",
+     "Jiraiya",
+     "男",
+     "11月11日",
+     "B型",
+     "191.2cm",
+     "87.5kg",
+     "002301",
+     "スケベ、自由奔放",
+     "しそニンニク、鶏のからあげ",
+     "キウイフルーツ、グラタン",
+     "うずまきナルト",
+     "自由奔放",
+     "取材",
+     "dic.pixiv.net/a/自来也"
+    ],
+    "6536": [
+     "はたけカカシ",
+     "旗木卡卡西",
+     "畑鹿驚",
+     "畑鹿惊",
+     "はたけカカシ",
+     "Hatake Kakashi",
+     "男",
+     "9月15日",
+     "O型",
+     "181cm(26岁)→?(29岁)",
+     "67.5kg（26岁）→？（29岁）",
+     "冷静沈着、気楽",
+     "サンマの塩焼き・茄子の味噌汁",
+     "天ぷら・甘いもの",
+     "チームワーク",
+     "読書（イチャイチャシリーズ）",
+     "009720",
+     "dic.pixiv.net/a/はたけカカシ"
+    ],
+    "6540": [
+     "日向ヒナタ",
+     "日向雏田",
+     "日向ヒナタ",
+     "Hyuuga Hinata",
+     "女",
+     "12月27日",
+     "A型",
+     "148.3cm（12歳）→160.0cm（16歳）→163.0cm（BORUTO）",
+     "38.2kg（12歳）→45.0kg（16歳）",
+     "13→16歳",
+     "012612",
+     "照れ屋、引っ込み思案",
+     "ぜんざい、シナモンロール",
+     "カニ、エビ",
+     "自信",
+     "押し花",
+     "dic.pixiv.net/a/日向ヒナタ"
+    ],
+    "6543": [
+     "我愛羅",
+     "我爱罗",
+     "我愛羅",
+     "があら",
+     "Gaara",
+     "男",
+     "1月19日",
+     "AB型",
+     "148.1cm(13歳)→166.1cm(16歳)→172cm(THE LAST・BORUTO)",
+     "40.2kg(13歳)→50.9kg(16歳)",
+     "13歳（第1部）→16歳（第2部）→32歳（BORUTO）",
+     "56-001",
+     "砂肝、タン塩",
+     "羊羹、マロングラッセ",
+     "里を守るためなら誰とでも戦う(第二部)",
+     "自愛(13歳)→ 慈愛、未来(16歳)",
+     "戦闘(13歳)→サボテン栽培(16歳)",
+     "dic.pixiv.net/a/我愛羅"
+    ],
+    "6827": [
+     "春野サクラ",
+     "春野樱",
+     "春野サクラ",
+     "はるのさくら",
+     "Haruno Sakura",
+     "樱爷",
+     "女",
+     "3月28日",
+     "O型",
+     "148.5cm(12歳)→150.1cm(13歳)→161.0cm(16歳)→165.0cm(18歳)",
+     "35.9㎏(12歳)→45.4㎏(16歳)",
+     "優等生、わがまま",
+     "012601",
+     "あんみつ、梅干し",
+     "激辛料理",
+     "暗記、クイズ",
+     "山中いの",
+     "「一生愛の人生よ！」（臨の書）→「勇気」（闘の書）",
+     "dic.pixiv.net/a/春野サクラ"
+    ],
+    "6833": [
+     "油女シノ",
+     "油女志乃",
+     "油女シノ",
+     "あぶらめしの",
+     "Aburame Shino",
+     "男",
+     "1月23日",
+     "AB型",
+     "161.1cm（13歳）→175cm（17歳）",
+     "48.5kg（13歳）→62kg（17歳）",
+     "13歳（第一部）→17歳（第二部）",
+     "012618",
+     "厳格、秘密主義、ポーカーフェイス",
+     "野草サラダ、とうがん",
+     "匂いの強い物",
+     "強い者",
+     "切り札",
+     "蟲の観察（生態調査）",
+     "12歳",
+     "dic.pixiv.net/a/油女シノ"
+    ],
+    "6854": [
+     "猿飛アスマ",
+     "猿飞阿斯玛",
+     "猿飛アスマ",
+     "さるとび あすま",
+     "Sarutobi Asuma",
+     "男",
+     "10月18日",
+     "O型",
+     "190.8cm",
+     "81.6kg",
+     "楽天家、ぶっきらぼう",
+     "ソーセージ、とろろそば",
+     "アスパラガス",
+     "奈良シカマル（将棋）",
+     "今のナシ！",
+     "将棋",
+     "010829",
+     "dic.pixiv.net/a/猿飛アスマ"
+    ],
+    "6911": [
+     "うちはイタチ",
+     "宇智波鼬",
+     "内轮鼬太知",
+     "うちはイタチ",
+     "Uchiha Itachi",
+     "男",
+     "6月9日",
+     "AB型",
+     "175.2cm(18歳) → 178cm(21歳)",
+     "57.1kg(18歳) → 58kg(21歳)",
+     "012110",
+     "おむすび(こんぶ)、キャベツ",
+     "ステーキ",
+     "うちはサスケ",
+     "平和",
+     "甘味処めぐり",
+     "dic.pixiv.net/a/うちはイタチ"
+    ],
+    "7348": [
+     "暁",
+     "晓",
+     "暁",
+     "Akatsuki",
+     "anidb.net"
+    ]
+   },
+   "at": "2026-12-10T10:08:38+00:00",
+   "characters": [
+    {
+     "id": 2162,
+     "image": "https://lain.bgm.tv/pic/crt/l/91/f5/2162_crt_sSWfn.jpg",
+     "name": "うずまきナルト",
+     "relation": "主角"
+    },
+    {
+     "id": 6500,
+     "image": "https://lain.bgm.tv/pic/crt/l/e8/a3/6500_crt_ZP88c.jpg?r=1733333419",
+     "name": "うちはサスケ",
+     "relation": "主角"
+    },
+    {
+     "id": 6536,
+     "image": "https://lain.bgm.tv/pic/crt/l/93/79/6536_crt_anidb.jpg?r=1758007737",
+     "name": "はたけカカシ",
+     "relation": "主角"
+    },
+    {
+     "id": 6827,
+     "image": "https://lain.bgm.tv/pic/crt/l/a9/8f/6827_crt_AJJiL.jpg",
+     "name": "春野サクラ",
+     "relation": "主角"
+    },
+    {
+     "id": 6309,
+     "image": "https://lain.bgm.tv/pic/crt/l/c4/13/6309_crt_KufCd.jpg",
+     "name": "テマリ",
+     "relation": "配角"
+    },
+    {
+     "id": 6511,
+     "image": "https://lain.bgm.tv/pic/crt/l/96/2e/6511_crt_y04u0.jpg",
+     "name": "自来也",
+     "relation": "配角"
+    },
+    {
+     "id": 6540,
+     "image": "https://lain.bgm.tv/pic/crt/l/80/33/6540_crt_qNnM9.jpg",
+     "name": "日向ヒナタ",
+     "relation": "配角"
+    },
+    {
+     "id": 6543,
+     "image": "https://lain.bgm.tv/pic/crt/l/1d/e7/6543_crt_zy33e.jpg",
+     "name": "我愛羅",
+     "relation": "配角"
+    },
+    {
+     "id": 6833,
+     "image": "https://lain.bgm.tv/pic/crt/l/55/51/6833_crt_anidb.jpg",
+     "name": "油女シノ",
+     "relation": "配角"
+    },
+    {
+     "id": 6854,
+     "image": "https://lain.bgm.tv/pic/crt/l/2b/a2/6854_crt_anidb.jpg",
+     "name": "猿飛アスマ",
+     "relation": "配角"
+    },
+    {
+     "id": 6911,
+     "image": "https://lain.bgm.tv/pic/crt/l/87/e7/6911_crt_9pA4t.jpg",
+     "name": "うちはイタチ",
+     "relation": "配角"
+    },
+    {
+     "id": 7348,
+     "image": "https://lain.bgm.tv/pic/crt/l/d8/63/7348_crt_anidb.jpg",
+     "name": "暁",
+     "relation": "客串"
+    },
+    {
+     "id": 7351,
+     "image": "https://lain.bgm.tv/pic/crt/l/a1/8a/7351_crt_anidb.jpg",
+     "name": "干柿鬼鮫",
+     "relation": "配角"
+    },
+    {
+     "id": 7352,
+     "image": "https://lain.bgm.tv/pic/crt/l/ab/73/7352_crt_anidb.jpg?r=1421298385",
+     "name": "大蛇丸",
+     "relation": "配角"
+    },
+    {
+     "id": 7353,
+     "image": "https://lain.bgm.tv/pic/crt/l/5f/d2/7353_crt_anidb.jpg",
+     "name": "犬塚キバ",
+     "relation": "配角"
+    },
+    {
+     "id": 7354,
+     "image": "https://lain.bgm.tv/pic/crt/l/54/7b/7354_crt_anidb.jpg",
+     "name": "赤丸",
+     "relation": "配角"
+    },
+    {
+     "id": 7355,
+     "image": "https://lain.bgm.tv/pic/crt/l/18/5a/7355_crt_qglLl.jpg",
+     "name": "綱手",
+     "relation": "配角"
+    },
+    {
+     "id": 7356,
+     "image": "https://lain.bgm.tv/pic/crt/l/2c/76/7356_crt_3r4yn.jpg",
+     "name": "薬師カブト",
+     "relation": "配角"
+    },
+    {
+     "id": 7358,
+     "image": "https://lain.bgm.tv/pic/crt/l/7e/08/7358_crt_O1Fq1.jpg",
+     "name": "日向ネジ",
+     "relation": "配角"
+    },
+    {
+     "id": 7359,
+     "image": "https://lain.bgm.tv/pic/crt/l/31/3f/7359_crt_t3zq8.jpg",
+     "name": "ロック・リー",
+     "relation": "配角"
+    },
+    {
+     "id": 7360,
+     "image": "https://lain.bgm.tv/pic/crt/l/41/e3/7360_crt_JXIBp.jpg",
+     "name": "テンテン",
+     "relation": "配角"
+    },
+    {
+     "id": 7362,
+     "image": "https://lain.bgm.tv/pic/crt/l/c1/37/7362_crt_TdOtz.jpg",
+     "name": "シズネ",
+     "relation": "配角"
+    },
+    {
+     "id": 7363,
+     "image": "https://lain.bgm.tv/pic/crt/l/b7/d5/7363_crt_yux3u.jpg",
+     "name": "夕日紅",
+     "relation": "配角"
+    },
+    {
+     "id": 7364,
+     "image": "https://lain.bgm.tv/pic/crt/l/d8/2f/7364_crt_anidb.jpg?r=1421299037",
+     "name": "奈良シカマル",
+     "relation": "配角"
+    },
+    {
+     "id": 7365,
+     "image": "https://lain.bgm.tv/pic/crt/l/ed/92/7365_crt_ish37.jpg?r=1733333712",
+     "name": "山中いの",
+     "relation": "配角"
+    },
+    {
+     "id": 7366,
+     "image": "https://lain.bgm.tv/pic/crt/l/e6/be/7366_crt_anidb.jpg",
+     "name": "秋道チョウジ",
+     "relation": "配角"
+    },
+    {
+     "id": 7367,
+     "image": "https://lain.bgm.tv/pic/crt/l/dc/e4/7367_crt_anidb.jpg",
+     "name": "カンクロウ",
+     "relation": "配角"
+    },
+    {
+     "id": 7370,
+     "image": "https://lain.bgm.tv/pic/crt/l/55/16/7370_crt_Aw0Js.jpg?r=1733332291",
+     "name": "マイト・ガイ",
+     "relation": "配角"
+    },
+    {
+     "id": 7494,
+     "image": "https://lain.bgm.tv/pic/crt/l/af/88/7494_crt_anidb.jpg?r=1421298435",
+     "name": "千手柱間",
+     "relation": "配角"
+    },
+    {
+     "id": 7497,
+     "image": "https://lain.bgm.tv/pic/crt/l/e9/de/7497_crt_anidb.jpg?r=1421299001",
+     "name": "千手扉間",
+     "relation": "配角"
+    },
+    {
+     "id": 7499,
+     "image": "https://lain.bgm.tv/pic/crt/l/96/3e/7499_crt_V4eZD.jpg",
+     "name": "木ノ葉隠れの里",
+     "relation": "客串"
+    },
+    {
+     "id": 7500,
+     "image": "https://lain.bgm.tv/pic/crt/l/79/6c/7500_crt_9Lkn7.jpg?r=1733332739",
+     "name": "猿飛ヒルゼン",
+     "relation": "配角"
+    },
+    {
+     "id": 8435,
+     "image": "https://lain.bgm.tv/pic/crt/l/ad/16/8435_crt_anidb.jpg?r=1421299346",
+     "name": "テウチ",
+     "relation": "配角"
+    },
+    {
+     "id": 8448,
+     "image": "https://lain.bgm.tv/pic/crt/l/44/59/8448_crt_anidb.jpg",
+     "name": "ガマ吉",
+     "relation": "配角"
+    },
+    {
+     "id": 8457,
+     "image": "https://lain.bgm.tv/pic/crt/l/9e/d2/8457_crt_anidb.jpg",
+     "name": "君麻呂",
+     "relation": "配角"
+    },
+    {
+     "id": 8458,
+     "image": "https://lain.bgm.tv/pic/crt/l/ca/7e/8458_crt_anidb.jpg?r=1701523507",
+     "name": "ガマ竜",
+     "relation": "配角"
+    },
+    {
+     "id": 8459,
+     "image": "https://lain.bgm.tv/pic/crt/l/14/9a/8459_crt_NSm48.jpg",
+     "name": "はがねコテツ",
+     "relation": "配角"
+    },
+    {
+     "id": 8621,
+     "image": "https://lain.bgm.tv/pic/crt/l/64/51/8621_crt_anidb.jpg",
+     "name": "不知火ゲンマ",
+     "relation": "配角"
+    },
+    {
+     "id": 8838,
+     "image": "https://lain.bgm.tv/pic/crt/l/f7/ac/8838_crt_9u2LA.jpg?r=1733333054",
+     "name": "みたらしアンコ",
+     "relation": "配角"
+    },
+    {
+     "id": 8839,
+     "image": "https://lain.bgm.tv/pic/crt/l/fb/d8/8839_crt_nnoOm.jpg",
+     "name": "うみのイルカ",
+     "relation": "配角"
+    },
+    {
+     "id": 8840,
+     "image": "https://lain.bgm.tv/pic/crt/l/1d/7b/8840_crt_anidb.jpg",
+     "name": "猿飛木ノ葉丸",
+     "relation": "配角"
+    },
+    {
+     "id": 8841,
+     "image": "https://lain.bgm.tv/pic/crt/l/04/a7/8841_crt_689M6.jpg",
+     "name": "エビス",
+     "relation": "配角"
+    },
+    {
+     "id": 8846,
+     "image": "https://lain.bgm.tv/pic/crt/l/be/d5/8846_crt_YO08O.jpg",
+     "name": "山城アオバ",
+     "relation": "配角"
+    },
+    {
+     "id": 8847,
+     "image": "https://lain.bgm.tv/pic/crt/l/c6/22/8847_crt_anidb.jpg",
+     "name": "並足ライドウ",
+     "relation": "配角"
+    },
+    {
+     "id": 8857,
+     "image": "https://lain.bgm.tv/pic/crt/l/19/50/8857_crt_bJm9A.jpg",
+     "name": "白",
+     "relation": "配角"
+    },
+    {
+     "id": 8858,
+     "image": "https://lain.bgm.tv/pic/crt/l/5b/bf/8858_crt_anidb.jpg",
+     "name": "奈良シカク",
+     "relation": "配角"
+    },
+    {
+     "id": 8859,
+     "image": "https://lain.bgm.tv/pic/crt/l/ac/00/8859_crt_anidb.jpg",
+     "name": "山中いのいち",
+     "relation": "配角"
+    },
+    {
+     "id": 8862,
+     "image": "https://lain.bgm.tv/pic/crt/l/ec/a3/8862_crt_anidb.jpg",
+     "name": "パックン",
+     "relation": "配角"
+    },
+    {
+     "id": 8863,
+     "image": "https://lain.bgm.tv/pic/crt/l/39/d0/8863_crt_anidb.jpg?r=1421299061",
+     "name": "桃地再不斬",
+     "relation": "配角"
+    },
+    {
+     "id": 8866,
+     "image": "https://lain.bgm.tv/pic/crt/l/48/31/8866_crt_anidb.jpg?r=1421298414",
+     "name": "守鶴",
+     "relation": "配角"
+    },
+    {
+     "id": 9434,
+     "image": "https://lain.bgm.tv/pic/crt/l/11/3a/9434_crt_68GEw.jpg",
+     "name": "ガマブン太",
+     "relation": "配角"
+    },
+    {
+     "id": 9446,
+     "image": "https://lain.bgm.tv/pic/crt/l/76/10/9446_crt_tXxq5.jpg",
+     "name": "伊勢ウドン",
+     "relation": "配角"
+    },
+    {
+     "id": 9447,
+     "image": "https://lain.bgm.tv/pic/crt/l/12/f9/9447_crt_a864c.jpg",
+     "name": "風祭モエギ",
+     "relation": "配角"
+    },
+    {
+     "id": 9449,
+     "image": "https://lain.bgm.tv/pic/crt/l/72/41/9449_crt_anidb.jpg?r=1571794533",
+     "name": "マンダ",
+     "relation": "配角"
+    },
+    {
+     "id": 9555,
+     "image": "https://lain.bgm.tv/pic/crt/l/86/64/9555_crt_qwRAD.jpg",
+     "name": "霧隠れの里",
+     "relation": "客串"
+    },
+    {
+     "id": 9557,
+     "image": "https://lain.bgm.tv/pic/crt/l/e0/46/9557_crt_anidb.jpg",
+     "name": "音隠れの里",
+     "relation": "客串"
+    },
+    {
+     "id": 9558,
+     "image": "https://lain.bgm.tv/pic/crt/l/2e/ad/9558_crt_anidb.jpg",
+     "name": "雨隠れの里",
+     "relation": "客串"
+    },
+    {
+     "id": 9559,
+     "image": "https://lain.bgm.tv/pic/crt/l/7c/99/9559_crt_anidb.jpg",
+     "name": "滝隠れの里",
+     "relation": "客串"
+    },
+    {
+     "id": 9560,
+     "image": "https://lain.bgm.tv/pic/crt/l/e4/7f/9560_crt_jMef6.jpg",
+     "name": "砂隠れの里",
+     "relation": "客串"
+    },
+    {
+     "id": 9574,
+     "image": "https://lain.bgm.tv/pic/crt/l/dd/54/9574_crt_anidb.jpg",
+     "name": "多由也",
+     "relation": "配角"
+    }
+   ],
+   "id": 3425
+  },
+  "shikimori": {
+   "at": "2026-12-10T10:08:38+00:00",
+   "id": 20,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/bdf5492d8e02b06a85b5c53a1b37b75fbdc1d960.jpg?1701215427",
+    "https://shikimori.io/system/screenshots/original/98f3fa89e9a47b9671d94bcdfbe76725f7335551.jpg?1701215428",
+    "https://shikimori.io/system/screenshots/original/0994cde9279e8002a446d65b2eda6d813b1a5946.jpg?1701215429",
+    "https://shikimori.io/system/screenshots/original/2b5bcde2bbbe20bb38d9a2b5c467b2b16b637463.jpg?1701215430",
+    "https://shikimori.io/system/screenshots/original/c258e545ac2fbf9b8c4a484664ca934acef49914.jpg?1701215430",
+    "https://shikimori.io/system/screenshots/original/b0ece03d658d4ec37ad36e8a2e260e87c5834e9a.jpg?1701215431",
+    "https://shikimori.io/system/screenshots/original/754ccda9a27053e2eec9bad9821f1cb2ff59dfa5.jpg?1701215431",
+    "https://shikimori.io/system/screenshots/original/5825df9901388bbbf5d984527472eff05b30e9c6.jpg?1701215432",
+    "https://shikimori.io/system/screenshots/original/621838569c4e0284f62a7ee3f768e45edeaecea1.jpg?1701215432",
+    "https://shikimori.io/system/screenshots/original/0565594756fa4f2ce5a9a24092102092565ad033.jpg?1701215433",
+    "https://shikimori.io/system/screenshots/original/d9c536021ec2ace096511d592282ed462be7fcd3.jpg?1701215433",
+    "https://shikimori.io/system/screenshots/original/0b20ddafe8264a822790d8b7be988c5f66460617.jpg?1701215434",
+    "https://shikimori.io/system/screenshots/original/432a8759bd52bdb4c7827e479c15902df91416bd.jpg?1701215434",
+    "https://shikimori.io/system/screenshots/original/24c47de11cc1df841ce6155bf7c4838c79058368.jpg?1701215435",
+    "https://shikimori.io/system/screenshots/original/64d7eda6d67694d48ae8e8696fc2869fd3a9c5ba.jpg?1701215436",
+    "https://shikimori.io/system/screenshots/original/9e51ed0886c1bb6b62049339ea4a91bff328fdfa.jpg?1701215436",
+    "https://shikimori.io/system/screenshots/original/393d3fcc260868b66656832bd14105b30d11d945.jpg?1701215437",
+    "https://shikimori.io/system/screenshots/original/1e4a79038fdd49771e03ade2842152023e46832a.jpg?1701215437",
+    "https://shikimori.io/system/screenshots/original/b23cf75ed70a814a256e154feb2b5bc624d208ba.jpg?1701215438",
+    "https://shikimori.io/system/screenshots/original/c931f0da3fecd75bccff5ca65b17746244a358f7.jpg?1701215438",
+    "https://shikimori.io/system/screenshots/original/a1f71bce9cb468765525319531736982cab734bb.jpg?1701215439",
+    "https://shikimori.io/system/screenshots/original/4c5dd82f77f609dbfaefbe9df8e9c07119caf10e.jpg?1701215439",
+    "https://shikimori.io/system/screenshots/original/83d16b64ca5aeacfe21a0e16bf0b969abe175dd4.jpg?1701215440",
+    "https://shikimori.io/system/screenshots/original/8e82924e406f036c5e2ced031572dd5de7ceef74.jpg?1701215441",
+    "https://shikimori.io/system/screenshots/original/96797e713cab36d244b3ef84a468c9e4f6529091.jpg?1701215441",
+    "https://shikimori.io/system/screenshots/original/20d57732d254b37ca35795db20c37717a4bf849e.jpg?1701215442",
+    "https://shikimori.io/system/screenshots/original/4dfad9cf502c4876cbf28bf6b9d38678558603bd.jpg?1701215442",
+    "https://shikimori.io/system/screenshots/original/5e7bba97a94d9bec4517dc2e7fbe1787314bb342.jpg?1701215443",
+    "https://shikimori.io/system/screenshots/original/b01b763bd7effdb884ec80e51e096e2cfaef81bf.jpg?1701215443",
+    "https://shikimori.io/system/screenshots/original/65d72669bcf1644ae041d2d5c913da373ba09745.jpg?1701215444",
+    "https://shikimori.io/system/screenshots/original/866871f2c902a749d34bf83b0dd7f89daea48a3c.jpg?1701215444",
+    "https://shikimori.io/system/screenshots/original/ecf194ca85cd99c8b242e5d69c1a2454882f487d.jpg?1701215445",
+    "https://shikimori.io/system/screenshots/original/ab2848f478c69c07cf649c76e8498c88e9337adc.jpg?1701215446",
+    "https://shikimori.io/system/screenshots/original/80e6b65951f338d4a4ead89cc5eead8aa223f3b6.jpg?1701215446",
+    "https://shikimori.io/system/screenshots/original/23a41fb1a6de0d0106258e5be00b87e8a82a409d.jpg?1701215447",
+    "https://shikimori.io/system/screenshots/original/bb25dead213b41e5e75ee20419db27721613c288.jpg?1701215447",
+    "https://shikimori.io/system/screenshots/original/ab59d2663c24f964f43163faafff13ed62ff518f.jpg?1701215448",
+    "https://shikimori.io/system/screenshots/original/64916931c807d69a27aa6bcd18171d9ed253a3eb.jpg?1701215448",
+    "https://shikimori.io/system/screenshots/original/a8e5760a2a38c39c8b09861d3f170dc1a65ef764.jpg?1701215449",
+    "https://shikimori.io/system/screenshots/original/f515e39f972f2b2027c74b7913ea00137a2d7d03.jpg?1701215449"
+   ]
+  }
+ }
+}

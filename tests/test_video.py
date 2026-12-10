@@ -159,7 +159,8 @@ class VoiceTests(unittest.TestCase):
         narration = n.narrate_random(scenes, seed="R-9")
         self.assertEqual(n.backend, "kokoro")
         self.assertIn(n.voice_used, KOKORO_VOICES)
-        self.assertTrue(all(b == "kokoro" for b, _ in calls[-3:]))
+        self.assertTrue(all(b == "kokoro" for b, _ in calls[-2:]))  # one take per scene since 10 Dec
+        self.assertEqual(len([c for c in calls if c[0] == "aura"]), 1)  # no per-sentence retries on a dead Aura
         self.assertGreater(narration.duration, 0)
 
 

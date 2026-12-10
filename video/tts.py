@@ -203,6 +203,33 @@ def time_sentence(sentence: str, audio: np.ndarray, sr: int, offset: float) -> L
     return distribute_words(sentence.split(), offset + s / sr, offset + e / sr)
 
 
+def time_passage(text: str, audio: np.ndarray, sr: int, offset: float) -> List[Word]:
+    """Word timings for one or more sentences said in one take: the recogniser first, then the pauses at sentence and
+    clause ends, then an even spread (the same fallbacks as time_sentence)."""
+    sentences = split_sentences(text)
+    if len(sentences) <= 1:
+        return time_sentence(text, audio, sr, offset)
+    words = text.split()
+    try:
+        from .align import align_words
+
+        times = align_words(words, audio, sr)
+    except Exception:
+        times = None
+    if times:
+        return [Word(w, round(offset + t0, 3), round(offset + t1, 3)) for w, (t0, t1) in zip(words, times)]
+    s, e = speech_span(audio, sr)
+    parts = [c for sent in sentences for c in split_clauses(sent)]
+    pauses = find_pauses(audio, sr, s, e)
+    if len(pauses) == len(parts) - 1:
+        out: List[Word] = []
+        bounds = [s] + [p for gap in pauses for p in gap] + [e]
+        for i, part in enumerate(parts):
+            out += distribute_words(part.split(), offset + bounds[2 * i] / sr, offset + bounds[2 * i + 1] / sr)
+        return out
+    return distribute_words(words, offset + s / sr, offset + e / sr)
+
+
 # Natural narrator voices. Aura-2 (Deepgram, on Cloudflare Workers AI) sounds like a real
 # voice actor; Kokoro runs locally and is the always-available fallback.
 AURA_MODEL = "@cf/deepgram/aura-2-en"
@@ -317,15 +344,29 @@ class Narrator:
         for index, scene in enumerate(scenes):
             scene_start = cursor
             words: List[Word] = []
-            for sentence in split_sentences(scene["narration"]):
-                audio = self.synthesize(sentence, voice, speed)
+            # One scene in ONE breath: the voice carries its intonation from sentence to sentence, the way a
+            # storyteller does. Sentence by sentence (until 10 Dec) every line restarted flat after a fixed silence
+            # and the Reel sounded like lines being read out (owner). The recogniser still times every word.
+            passage = " ".join(split_sentences(scene["narration"]))
+            pieces = [passage] if passage else []
+            try:
+                audio = self.synthesize(passage, voice, speed) if passage else None
+            except Exception as exc:  # one long Kokoro call failed: sentence by sentence for this scene
+                if self.backend != "kokoro":
+                    raise  # Aura down: narrate_random moves the whole Reel to Kokoro
+                print(f"[tts] scene {index + 1} in one take failed ({type(exc).__name__}); sentence by sentence")
+                audio, pieces = None, split_sentences(scene["narration"])
+            for piece in pieces:
+                if audio is None:
+                    audio = self.synthesize(piece, voice, speed)
                 s, e = speech_span(audio, sr)
                 audio = audio[max(0, s - int(0.03 * sr)): e + int(0.05 * sr)]  # trim silence, keep a breath
-                words += time_sentence(sentence, audio, sr, cursor)
+                words += time_passage(piece, audio, sr, cursor)
                 chunks.append(audio)
                 cursor += len(audio) / sr
                 chunks.append(np.zeros(int(SENTENCE_GAP * sr), dtype=np.float32))
                 cursor += SENTENCE_GAP
+                audio = None
             if index < len(scenes) - 1:
                 chunks.append(np.zeros(int(SCENE_GAP * sr), dtype=np.float32))
                 cursor += SCENE_GAP

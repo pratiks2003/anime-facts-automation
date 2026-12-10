@@ -208,6 +208,33 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Attack on Titan",
+      "aliases": [
+        "AoT",
+        "Atak Tytanów",
+        "Ataque a los Titanes",
+        "Ataque de Titãs",
+        "Ataque dos Titãs",
+        "L'Attacco dei Giganti",
+        "L’Attaque des Titans",
+        "Shingeki no Kyojin",
+        "SnK",
+        "Đại Chiến Titan",
+        "Атака титанов",
+        "מתקפת הטיטאנים",
+        "الهجوم على العمالقة",
+        "حمله به تایتان",
+        "ผ่าพิภพไททัน",
+        "进击的巨人"
+      ],
+      "anilist_id": 16498,
+      "knowledge_file": "attack_on_titan.jsonl",
+      "id_prefix": "AOT",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

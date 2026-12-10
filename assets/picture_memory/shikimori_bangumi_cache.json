@@ -1,4 +1,461 @@
 {
+ "attackontitan": {
+  "bangumi": {
+   "aliases": {
+    "18101": [
+     "エレン・イェーガー",
+     "艾伦·耶格尔",
+     "艾连・叶卡",
+     "Eren Yeager",
+     "男",
+     "3月30日",
+     "170cm",
+     "63kg",
+     "10岁→15岁→19岁",
+     "kyojinchu.tv/character"
+    ],
+    "18102": [
+     "ミカサ・アッカーマン",
+     "三笠·阿克曼",
+     "米卡莎・阿卡曼",
+     "Mikasa Ackerman",
+     "女",
+     "2月10日",
+     "170cm",
+     "68kg",
+     "kyojinchu.tv/character"
+    ],
+    "19546": [
+     "リヴァイ",
+     "利威尔",
+     "利维尔",
+     "兵长",
+     "一米六",
+     "里维",
+     "Levi",
+     "李白",
+     "男",
+     "12月25日",
+     "160cm",
+     "65kg"
+    ],
+    "19616": [
+     "アルミン・アルレルト",
+     "阿明·阿诺德",
+     "阿尔敏·亚鲁雷特",
+     "艾尔敏·阿莱尔特",
+     "爱尔敏·亚鲁雷特",
+     "Armin Arlert",
+     "男",
+     "11月3日",
+     "163cm",
+     "55kg"
+    ],
+    "19617": [
+     "ジャン・キルシュタイン",
+     "让·基尔休坦",
+     "Jean Kirstein",
+     "男",
+     "4月7日",
+     "175cm",
+     "65kg"
+    ],
+    "19618": [
+     "アニ・レオンハート",
+     "亚妮·雷恩哈特",
+     "Annie Leonhart",
+     "女",
+     "3月22日",
+     "153cm",
+     "54kg"
+    ],
+    "19619": [
+     "サシャ・ブラウス",
+     "莎夏·布劳斯",
+     "Sasha Blouse",
+     "女",
+     "7月26日",
+     "168cm",
+     "55kg"
+    ],
+    "19620": [
+     "クリスタ・レンズ",
+     "克里斯塔·连兹",
+     "Historia Reiss",
+     "ヒストリア・レイス",
+     "希斯特莉亚·雷斯",
+     "Krista Lenz",
+     "女",
+     "1月15日",
+     "145cm",
+     "42kg"
+    ],
+    "19621": [
+     "コニー・スプリンガー",
+     "柯尼·史普林格",
+     "Connie Springer",
+     "男",
+     "5月2日",
+     "158cm",
+     "58kg"
+    ],
+    "19622": [
+     "マルコ・ボット",
+     "马可·波特",
+     "Marco Bott",
+     "男",
+     "6月16日",
+     "178cm",
+     "70kg"
+    ],
+    "19623": [
+     "ライナー・ブラウン",
+     "莱纳·布朗",
+     "Reiner Braun",
+     "男",
+     "8月1日",
+     "185cm",
+     "95kg",
+     "12岁→17岁→21岁",
+     "https://shingeki.tv/season1/character/#9"
+    ],
+    "19624": [
+     "ベルトルト・フーバー",
+     "贝尔托特·胡佛",
+     "Bertolt Hoover",
+     "男",
+     "12月30日",
+     "192cm",
+     "81kg"
+    ]
+   },
+   "at": "2026-12-10T17:34:05+00:00",
+   "characters": [
+    {
+     "id": 18101,
+     "image": "https://lain.bgm.tv/pic/crt/l/e3/2f/18101_crt_343At.jpg?r=1410320023",
+     "name": "エレン・イェーガー",
+     "relation": "主角"
+    },
+    {
+     "id": 18102,
+     "image": "https://lain.bgm.tv/pic/crt/l/21/40/18102_crt_nVMeD.jpg?r=1700166918",
+     "name": "ミカサ・アッカーマン",
+     "relation": "主角"
+    },
+    {
+     "id": 19616,
+     "image": "https://lain.bgm.tv/pic/crt/l/4a/67/19616_crt_88rMm.jpg?r=1410320151",
+     "name": "アルミン・アルレルト",
+     "relation": "主角"
+    },
+    {
+     "id": 19546,
+     "image": "https://lain.bgm.tv/pic/crt/l/e5/b3/19546_crt_UP2v0.jpg?r=1611927735",
+     "name": "リヴァイ",
+     "relation": "配角"
+    },
+    {
+     "id": 19617,
+     "image": "https://lain.bgm.tv/pic/crt/l/28/76/19617_crt_5ffza.jpg?r=1410320344",
+     "name": "ジャン・キルシュタイン",
+     "relation": "配角"
+    },
+    {
+     "id": 19618,
+     "image": "https://lain.bgm.tv/pic/crt/l/65/aa/19618_crt_dOIIW.jpg?r=1493555519",
+     "name": "アニ・レオンハート",
+     "relation": "配角"
+    },
+    {
+     "id": 19619,
+     "image": "https://lain.bgm.tv/pic/crt/l/83/ac/19619_crt_e2rNE.jpg?r=1649118814",
+     "name": "サシャ・ブラウス",
+     "relation": "配角"
+    },
+    {
+     "id": 19620,
+     "image": "https://lain.bgm.tv/pic/crt/l/5f/b6/19620_crt_mvKGz.jpg?r=1410320875",
+     "name": "クリスタ・レンズ",
+     "relation": "配角"
+    },
+    {
+     "id": 19621,
+     "image": "https://lain.bgm.tv/pic/crt/l/ed/56/19621_crt_5FAy3.jpg?r=1410321103",
+     "name": "コニー・スプリンガー",
+     "relation": "配角"
+    },
+    {
+     "id": 19622,
+     "image": "https://lain.bgm.tv/pic/crt/l/c1/72/19622_crt_64o32.jpg?r=1410321346",
+     "name": "マルコ・ボット",
+     "relation": "配角"
+    },
+    {
+     "id": 19623,
+     "image": "https://lain.bgm.tv/pic/crt/l/97/c6/19623_crt_Z676U.jpg?r=1611672686",
+     "name": "ライナー・ブラウン",
+     "relation": "配角"
+    },
+    {
+     "id": 19624,
+     "image": "https://lain.bgm.tv/pic/crt/l/95/31/19624_crt_DFAKn.jpg?r=1410321620",
+     "name": "ベルトルト・フーバー",
+     "relation": "配角"
+    },
+    {
+     "id": 19625,
+     "image": "https://lain.bgm.tv/pic/crt/l/7e/e7/19625_crt_GTq18.jpg?r=1410321733",
+     "name": "ユミル",
+     "relation": "配角"
+    },
+    {
+     "id": 19633,
+     "image": "https://lain.bgm.tv/pic/crt/l/da/c5/19633_crt_8hFNc.jpg?r=1410321853",
+     "name": "エルヴィン・スミス",
+     "relation": "配角"
+    },
+    {
+     "id": 21118,
+     "image": "https://lain.bgm.tv/pic/crt/l/5d/f5/21118_crt_W5coc.jpg?r=1410321909",
+     "name": "ミーナ・カロライナ",
+     "relation": "客串"
+    },
+    {
+     "id": 21331,
+     "image": "https://lain.bgm.tv/pic/crt/l/ad/24/21331_crt_y33aE.jpg?r=1410321930",
+     "name": "ペトラ・ラル",
+     "relation": "配角"
+    },
+    {
+     "id": 26899,
+     "image": "https://lain.bgm.tv/pic/crt/l/a1/db/26899_crt_kMRQa.jpg?r=1649118603",
+     "name": "ハンジ・ゾエ",
+     "relation": "配角"
+    },
+    {
+     "id": 26900,
+     "image": "https://lain.bgm.tv/pic/crt/l/2d/bb/26900_crt_4fu1D.jpg",
+     "name": "オルオ・ボザド",
+     "relation": "配角"
+    },
+    {
+     "id": 26901,
+     "image": "https://lain.bgm.tv/pic/crt/l/fc/73/26901_crt_lvEVP.jpg",
+     "name": "ドット・ピクシス",
+     "relation": "配角"
+    },
+    {
+     "id": 26902,
+     "image": "https://lain.bgm.tv/pic/crt/l/63/88/26902_crt_4iw4R.jpg?r=1491217615",
+     "name": "リコ・ブレチェンスカ",
+     "relation": "配角"
+    },
+    {
+     "id": 26903,
+     "image": "https://lain.bgm.tv/pic/crt/l/66/86/26903_crt_UyDyn.jpg",
+     "name": "エルド・ジン",
+     "relation": "配角"
+    },
+    {
+     "id": 26904,
+     "image": "https://lain.bgm.tv/pic/crt/l/84/ed/26904_crt_30JLQ.jpg",
+     "name": "グンタ・シュルツ",
+     "relation": "配角"
+    },
+    {
+     "id": 28274,
+     "image": "https://lain.bgm.tv/pic/crt/l/e5/8f/28274_crt_uyxsl.jpg",
+     "name": "モブリット・バーナー",
+     "relation": "客串"
+    },
+    {
+     "id": 28276,
+     "image": "https://lain.bgm.tv/pic/crt/l/24/4f/28276_crt_CcVdf.jpg",
+     "name": "キース・シャーディス",
+     "relation": "配角"
+    },
+    {
+     "id": 28277,
+     "image": "https://lain.bgm.tv/pic/crt/l/d3/e7/28277_crt_uiCz3.jpg?r=1418020463",
+     "name": "ハンネス",
+     "relation": "配角"
+    },
+    {
+     "id": 28278,
+     "image": "https://lain.bgm.tv/pic/crt/l/15/05/28278_crt_pIPId.jpg",
+     "name": "ナナバ",
+     "relation": "客串"
+    },
+    {
+     "id": 28279,
+     "image": "https://lain.bgm.tv/pic/crt/l/03/cd/28279_crt_frb3F.jpg",
+     "name": "ヒッチ・ドリス",
+     "relation": "客串"
+    },
+    {
+     "id": 28280,
+     "image": "https://lain.bgm.tv/pic/crt/l/87/77/28280_crt_6D46G.jpg",
+     "name": "マルロ・フロイデンベルク",
+     "relation": "客串"
+    },
+    {
+     "id": 28283,
+     "image": "https://lain.bgm.tv/pic/crt/l/f6/8a/28283_crt_b6lhK.jpg",
+     "name": "ミケ・ザカリアス",
+     "relation": "配角"
+    },
+    {
+     "id": 53104,
+     "image": "https://lain.bgm.tv/pic/crt/l/e4/13/53104_crt_f88y6.jpg?r=1491215683",
+     "name": "フランツ",
+     "relation": "客串"
+    },
+    {
+     "id": 53105,
+     "image": "https://lain.bgm.tv/pic/crt/l/e7/93/53105_crt_kze4N.jpg?r=1491215762",
+     "name": "ハンナ",
+     "relation": "客串"
+    },
+    {
+     "id": 53106,
+     "image": "https://lain.bgm.tv/pic/crt/l/c5/fd/53106_crt_N8nG1.jpg?r=1491215942",
+     "name": "トーマス・ワグナー",
+     "relation": "客串"
+    },
+    {
+     "id": 53107,
+     "image": "https://lain.bgm.tv/pic/crt/l/da/83/53107_crt_U6i9U.jpg?r=1491216535",
+     "name": "ミタビ・ヤルナッハ",
+     "relation": "客串"
+    },
+    {
+     "id": 53108,
+     "image": "https://lain.bgm.tv/pic/crt/l/cb/7d/53108_crt_4rrRv.jpg?r=1491216690",
+     "name": "イアン・ディートリッヒ",
+     "relation": "客串"
+    },
+    {
+     "id": 53109,
+     "image": "https://lain.bgm.tv/pic/crt/l/0b/4e/53109_crt_SOx8E.jpg?r=1491216913",
+     "name": "グリシャ・イェーガー",
+     "relation": "客串"
+    },
+    {
+     "id": 53110,
+     "image": "https://lain.bgm.tv/pic/crt/l/7e/54/53110_crt_8Nkzw.jpg?r=1491217049",
+     "name": "カルラ・イェーガー",
+     "relation": "配角"
+    },
+    {
+     "id": 59307,
+     "image": "https://lain.bgm.tv/pic/crt/l/3a/f6/59307_crt_mjB84.jpg",
+     "name": "ニック司祭",
+     "relation": "配角"
+    },
+    {
+     "id": 59309,
+     "image": "https://lain.bgm.tv/pic/crt/l/19/fb/59309_crt_S2Fqh.jpg",
+     "name": "キッツ・ヴェールマン",
+     "relation": "配角"
+    },
+    {
+     "id": 59312,
+     "image": "https://lain.bgm.tv/pic/crt/l/91/b5/59312_crt_Jm12p.jpg",
+     "name": "ケイジ",
+     "relation": "配角"
+    },
+    {
+     "id": 59314,
+     "image": "https://lain.bgm.tv/pic/crt/l/d0/3e/59314_crt_CXrcD.jpg",
+     "name": "ダズ",
+     "relation": "配角"
+    },
+    {
+     "id": 59317,
+     "image": "https://lain.bgm.tv/pic/crt/l/63/1e/59317_crt_EpEAA.jpg",
+     "name": "フーゴ",
+     "relation": "配角"
+    },
+    {
+     "id": 59318,
+     "image": "https://lain.bgm.tv/pic/crt/l/12/8d/59318_crt_f3VLD.jpg",
+     "name": "アンカ・ラインベルガー",
+     "relation": "配角"
+    },
+    {
+     "id": 59319,
+     "image": "https://lain.bgm.tv/pic/crt/l/a3/49/59319_crt_Mu11t.jpg",
+     "name": "ペール",
+     "relation": "配角"
+    },
+    {
+     "id": 66731,
+     "image": "https://lain.bgm.tv/pic/crt/l/83/60/66731_crt_n2RMp.jpg",
+     "name": "ディモ・リーブス",
+     "relation": "配角"
+    },
+    {
+     "id": 130935,
+     "image": "https://lain.bgm.tv/pic/crt/l/5a/5e/130935_crt_smzTT.jpg",
+     "name": "調査兵団",
+     "relation": "客串"
+    },
+    {
+     "id": 142286,
+     "image": "https://lain.bgm.tv/pic/crt/l/76/31/142286_crt_u7E3r.jpg",
+     "name": "レオンハート",
+     "relation": "配角"
+    }
+   ],
+   "id": 55770
+  },
+  "shikimori": {
+   "at": "2026-12-10T17:34:05+00:00",
+   "id": 16498,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/6bd6bcd45831dec851e029486d8b08bea5bd5615.jpg?1656089341",
+    "https://shikimori.io/system/screenshots/original/3d5d710f743d74634ba03a79c0ee0f03d41475ac.jpg?1656089344",
+    "https://shikimori.io/system/screenshots/original/fb63e2b49e78a980fa9fb8896cf3ed42965e8b23.jpg?1656089347",
+    "https://shikimori.io/system/screenshots/original/1133e286d94b5fe2c9187311f893c56ae85fc58f.jpg?1656089349",
+    "https://shikimori.io/system/screenshots/original/f8fba6e3b75076d45fd8e846b8bb9cae53de686d.jpg?1656089353",
+    "https://shikimori.io/system/screenshots/original/acd062d776ea90bb1790b18f4469fc6f92f0d86a.jpg?1656089355",
+    "https://shikimori.io/system/screenshots/original/78d204267d403f8c33e591eb69eebb99913f0066.jpg?1656089358",
+    "https://shikimori.io/system/screenshots/original/6f73b0e286f4cf007c7ca19a4a1544a8b4925faf.jpg?1656089360",
+    "https://shikimori.io/system/screenshots/original/4f0121151472f7097c5305518651bebc515f5a4a.jpg?1656089363",
+    "https://shikimori.io/system/screenshots/original/2df382c948a4e0447618c4c34d56f9d9a7a81a43.jpg?1656089366",
+    "https://shikimori.io/system/screenshots/original/9833fbccb151ed5b2c229ff1799c0234dd10517f.jpg?1656089368",
+    "https://shikimori.io/system/screenshots/original/2f5480d34ee94a1dbd411fcd0319327582bb1fa5.jpg?1656089370",
+    "https://shikimori.io/system/screenshots/original/3ef18d45b1f67b571b4dc54cd3110dd573b4577c.jpg?1656089373",
+    "https://shikimori.io/system/screenshots/original/72ec6aae3ff63c610ce332d31d2fc48d9aa875d6.jpg?1656089376",
+    "https://shikimori.io/system/screenshots/original/ba9cb71acc1212324248c700b6fa0f1aedaeedce.jpg?1656089380",
+    "https://shikimori.io/system/screenshots/original/80a06fe2ad1fcb5f4365564337b762698f6f8e13.jpg?1656089384",
+    "https://shikimori.io/system/screenshots/original/dc1bdcf20aa1d196c9afa75ed71f8b704f8b61b2.jpg?1656089388",
+    "https://shikimori.io/system/screenshots/original/4ac6dba6feaa150268068acd2b20bf3c11243a71.jpg?1656089391",
+    "https://shikimori.io/system/screenshots/original/2f8f74e22d985ef68725b0ff376d4e817414a18d.jpg?1656089396",
+    "https://shikimori.io/system/screenshots/original/3ca613cf5144a1617a9799145ad797598889223c.jpg?1656089399",
+    "https://shikimori.io/system/screenshots/original/bbf66eaadc363e3fbd56d0e1bfab16f01cc8d9b5.jpg?1656089404",
+    "https://shikimori.io/system/screenshots/original/0ea90fee39341deffb6c818bd8d07cd974308761.jpg?1656089406",
+    "https://shikimori.io/system/screenshots/original/169fe8ea406193763c97ce4fc175d1ea928dde02.jpg?1656089411",
+    "https://shikimori.io/system/screenshots/original/bbabb650aefc47fa2e4ee5ee6d4e77444654fe7a.jpg?1656089416",
+    "https://shikimori.io/system/screenshots/original/b4255670e528e7b166ee111870e22bebf0d91ad1.jpg?1656089419",
+    "https://shikimori.io/system/screenshots/original/2e633bc3e3a91d85c3c332627534549fe3fd4e84.jpg?1656089422",
+    "https://shikimori.io/system/screenshots/original/912ba70ea758da18b204ad70a4a72fb9f5a5936e.jpg?1656089424",
+    "https://shikimori.io/system/screenshots/original/4dbb6f279f654ebe32509c8dad86b360d7944535.jpg?1656089428",
+    "https://shikimori.io/system/screenshots/original/1f8fda0797c22b858d535c2b2f8166c62e9f6b8f.jpg?1656089298",
+    "https://shikimori.io/system/screenshots/original/b23b7bb8546edda3f83dc43addf0e3c2ed83ee15.jpg?1656089304",
+    "https://shikimori.io/system/screenshots/original/ee3decfcc034804f1a9bbbcfd935fd9c95d3a111.jpg?1656089307",
+    "https://shikimori.io/system/screenshots/original/5db3a8e5ec2f9ac549afc7c45440d24fefc357b6.jpg?1656089311",
+    "https://shikimori.io/system/screenshots/original/84c60fa05425c283aaec836881b783d5a4358158.jpg?1656089314",
+    "https://shikimori.io/system/screenshots/original/78eca6edc9a58fe26131eeb863e99f7a598b796a.jpg?1656089317",
+    "https://shikimori.io/system/screenshots/original/58f412c3f8cc87ad6bee1a512eeebe13a1236af0.jpg?1656089321",
+    "https://shikimori.io/system/screenshots/original/3430adae74aeb28a28a868d06cbf9bde8cd6af72.jpg?1656089325",
+    "https://shikimori.io/system/screenshots/original/24f63c0bd6afd36af20ae0fed15b86b876aaa3a5.jpg?1656089331",
+    "https://shikimori.io/system/screenshots/original/05313abde2524ec14f144dff922515f5deb8786d.jpg?1656089336",
+    "https://shikimori.io/system/screenshots/original/c7c82f37d196cddcb89ef9569cc7b53c2ea02932.jpg?1656089339"
+   ]
+  }
+ },
  "blackcloverseason2": {
   "bangumi": {
    "aliases": {

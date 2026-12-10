@@ -222,7 +222,11 @@ def pronunciation_qa(script: dict, respell: Dict[str, str] = None) -> List[str]:
     issues = []
     for name, spoken in respell.items():
         spoken = str(spoken).strip()
-        if re.search(r"[- ]", spoken) and spoken.lower() != name.lower() and _spoken_pattern(spoken).search(text):
+        if not (re.search(r"[- ]", spoken) and spoken.lower() != name.lower()):
+            continue
+        # the pattern makes the separators optional, so "Sae-nal" also matches the real name "Saenal": only text that
+        # is NOT the real name is a respelling (10 Dec: a correct "Saenal" held an Overgeared Reel and forced a re-render)
+        if any(m.group(0).lower() != name.lower() for m in _spoken_pattern(spoken).finditer(text)):
             issues.append(f"narration says the respelling {spoken!r} instead of the name {name!r}: write the real name")
     if missing:
         issues.append("pronunciation QA missing official-dub respelling: " + ", ".join(missing))

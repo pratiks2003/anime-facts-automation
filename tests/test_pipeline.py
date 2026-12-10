@@ -298,9 +298,12 @@ class StudioAndQATests(unittest.TestCase):
         script = {"scenes": [{"image_source": "official"}, {"image_source": "official"}, {"image_source": "ai"}]}
         ok = {"validation": {"summary": {"duration": 36}}, "images": [{"x": 1}, {"x": 1}, None]}
         self.assertEqual(qa_review(ok, script, {}), [])
-        bad = {"validation": {"summary": {"duration": 58}}, "images": [None, None, {"x": 1}]}
+        bad = {"validation": {"summary": {"duration": 58}}, "images": [None, None, {"x": 1}], "scenes_short_of_pictures": [1, 2]}
         issues = qa_review(bad, script, {"fact_check": {"pass": False, "issues": [{"problem": "invented number"}]}})
         self.assertEqual(len(issues), 3)
+        # 10 Dec: the picture library filled those scenes - no official image is then not a problem
+        filled = {"validation": {"summary": {"duration": 36}}, "images": [None, None, {"x": 1}]}
+        self.assertEqual(qa_review(filled, script, {}), [])
         self.assertTrue(any("invented number" in i for i in issues))
 
 

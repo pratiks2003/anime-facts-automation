@@ -199,3 +199,26 @@ class GeminiKeysTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FalseHoldTests(unittest.TestCase):
+    """10 Dec Overgeared test: an edit scored 9 was re-rendered (and came back at 5) for two false alarms."""
+
+    def test_a_correct_name_is_not_its_own_respelling(self):
+        from video.pronounce import pronunciation_qa
+
+        table = {"Saenal": "Sae-nal", "Grid": "grid"}
+        self.assertEqual(pronunciation_qa({"scenes": [{"narration": "Grid works for Saenal now."}]}, table), [])
+        self.assertTrue(pronunciation_qa({"scenes": [{"narration": "Grid works for Sae-nal now."}]}, table))
+
+    def test_an_equal_picture_that_fills_the_screen_beats_a_boxed_one(self):
+        from video import picture_ranker
+
+        with tempfile.TemporaryDirectory() as d:
+            small, big = Path(d) / "small.png", Path(d) / "big.png"
+            Image.new("RGB", (500, 400)).save(small)
+            Image.new("RGB", (1080, 1920)).save(big)
+            out = picture_ranker.assign([[str(small), str(big)]], [1], {0: [(8.0, str(small)), (7.5, str(big))]})
+            self.assertEqual(out, [[str(big)]])
+            out = picture_ranker.assign([[str(small), str(big)]], [1], {0: [(9.5, str(small)), (7.0, str(big))]})
+            self.assertEqual(out, [[str(small)]], "a clearly better fit still plays, boxed")

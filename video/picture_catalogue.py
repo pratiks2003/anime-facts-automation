@@ -69,6 +69,8 @@ with a fit 0-10:
 - Only list pictures with fit 6 or more. Never give one picture to two scenes.
 - Inside a scene prefer different shot types (a close-up and a wide) over two of the same.
 - Scene 1 is the hook: its first picture must stop a thumb - a striking face or action that fits the sentence.
+- A picture marked SMALL is shown boxed on a blurred background, which viewers read as cheap: prefer one that fills
+  the screen whenever it fits about as well.
 Scenes:
 {scenes}
 Library:
@@ -263,8 +265,11 @@ def library_lines(paths: List[str]) -> Tuple[List[str], Dict[int, str]]:
         n = len(numbers) + 1
         numbers[n] = path
         who = ", ".join(e.get("characters") or []) or "no named character"
+        from .picture_ranker import framed
+
+        size = " | SMALL: shown boxed, use only if nothing that fills the screen fits" if framed(path) else ""
         lines.append(f"P{n}: {who} | {e.get('what', '')} | period: {e.get('period') or '?'} | {e.get('shot') or '?'}, "
-                     f"{e.get('mood') or ''}")
+                     f"{e.get('mood') or ''}{size}")
     return lines, numbers
 
 

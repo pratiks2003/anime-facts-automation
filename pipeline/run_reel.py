@@ -447,7 +447,12 @@ def qa_review(manifest: dict, script: dict, quality: dict) -> List[str]:
         issues.append(f"too short ({duration:.0f}s)")
     images = manifest.get("images") or []
     planned = [sc for sc in script["scenes"] if sc.get("image_source") == "official"]
-    missing = sum(1 for sc, img in zip(script["scenes"], images) if sc.get("image_source") == "official" and not img)
+    # Only a scene that also ended up SHORT of pictures counts: the picture library (video/picture_catalogue.py) fills
+    # scenes from every source, so "no official image" alone is not a problem. 10 Dec: an edit the checker scored 9 was
+    # re-rendered for "3 of 4 official images missing" and came back at 5.
+    short_scenes = set(manifest.get("scenes_short_of_pictures") or [])
+    missing = sum(1 for k, (sc, img) in enumerate(zip(script["scenes"], images), 1)
+                  if sc.get("image_source") == "official" and not img and k in short_scenes)
     if planned and missing > len(planned) / 2:
         issues.append(f"{missing} of {len(planned)} official images missing")
     visual = manifest.get("visual_qa") or {}

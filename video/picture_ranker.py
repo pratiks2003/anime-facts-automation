@@ -24,6 +24,7 @@ TILE = 256
 COLS, ROWS = 4, 3
 MAX_PICTURES = 72          # 6 contact sheets per call
 GOOD_FIT, MIN_FIT = 6, 4   # >= GOOD_FIT preferred; below MIN_FIT never shown
+FRAMED_PENALTY = 1.5       # a picture that cannot fill the screen (boxed on a blurred copy) loses this much fit
 MEMORY_DIR = Path(__file__).resolve().parent.parent / "assets" / "picture_memory"
 
 PROMPT = """You are the photo editor of "Senpai Secrets", picking pictures for a Reel about {anime}.
@@ -134,6 +135,22 @@ def memory() -> PictureMemory:
 
 
 # ------------------------------------------------------------------ ranking
+
+def framed(path: str) -> bool:
+    """Would the renderer show this boxed on a blurred copy of itself (too small / wrong shape to fill the frame)?"""
+    from PIL import Image
+
+    from .clips import is_clip
+    from .image_check import full_bleed_ok
+
+    if not path or is_clip(path):
+        return False
+    try:
+        with Image.open(path) as im:
+            return not full_bleed_ok(*im.size)
+    except Exception:
+        return False
+
 
 def contact_sheets(items: List[Tuple[int, str]]):
     """[(number, path)] -> list of PIL images with numbered tiles (12 per sheet)."""
@@ -302,7 +319,11 @@ def assign(pools: List[List[str]], wanted: List[int], scored: Dict[int, List[Tup
         stills_needed = max(0, need - len(clips)) if clips else need
         picks = []
         # 1st, 2nd, 3rd... by rank; on an equal score a real picture goes before a drawn one (owner, 10 Dec)
-        for fit, path in sorted(scored.get(si, []), key=lambda x: (x[0], not is_ours(x[1]), x[1]), reverse=True):
+        # A picture shown boxed on a blurred copy ranks FRAMED_PENALTY lower: an equal one that fills the screen wins,
+        # a framed one still plays when it is clearly the better fit (10 Dec: 7-14 boxed shots in a scene dragged a
+        # test Reel from 9 to 5). Order only - the fit bars below use the checker's own score.
+        for fit, path in sorted(scored.get(si, []), key=lambda x: (x[0] - (FRAMED_PENALTY if framed(x[1]) else 0),
+                                                                    not is_ours(x[1]), x[1]), reverse=True):
             if len(picks) >= stills_needed:
                 break
             if fit >= MIN_FIT and path not in used:

@@ -54,5 +54,14 @@ class FormatGuideTest(unittest.TestCase):
             self.assertNotIn("->", g["shape"], name)
 
 
+class EnoughPicturesTest(unittest.TestCase):
+    def test_captions_on_empty_background_stop_before_render(self):
+        from video.render import NotEnoughPictures, check_enough_pictures
+        with self.assertRaises(NotEnoughPictures) as ctx:
+            check_enough_pictures({"anime": "The World's Strongest Witch"}, [["a.jpg"], [], [], []], True, 5)
+        self.assertIn("only 1 of 4 scenes", str(ctx.exception))
+        check_enough_pictures({"anime": "Naruto"}, [["a.jpg"], ["b.jpg"], [], []], True, 0)  # half is enough
+
+
 if __name__ == "__main__":
     unittest.main()

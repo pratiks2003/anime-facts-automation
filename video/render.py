@@ -420,6 +420,30 @@ def picture_hashes(renderer) -> List[str]:
     return out
 
 
+class NotEnoughPictures(RuntimeError):
+    """Most scenes have no usable picture, so the Reel would be captions on an empty background."""
+
+
+def check_enough_pictures(script: dict, shots: List[list], could_not_draw: bool, rejected: int) -> None:
+    """Stop BEFORE rendering when fewer than half the scenes have any fitting picture.
+
+    10 Dec: The World's Strongest Witch and Overgeared had ~5 official pictures each, all rejected (text, posters, odd
+    shapes), and the day's drawing budget was gone, so both Reels were rendered as captions over a purple pattern and
+    scored 1/10. Ten minutes of render and a bank place each, for a Reel nobody would post. Saying so up front lets the
+    team pick a show with art (or wait for the drawing budget at 00:00 UTC) instead.
+    """
+    scenes = len(shots)
+    with_art = sum(1 for row in shots if row)
+    if scenes and with_art * 2 < scenes:
+        why = "nothing can be drawn today (the free drawing budget resets 00:00 UTC)" if could_not_draw else \
+            "and drawing did not fill the gap"
+        raise NotEnoughPictures(
+            f"not enough pictures for {script.get('anime')}: only {with_art} of {scenes} scenes have a usable picture "
+            f"({rejected} rejected: text, posters, wrong character, odd shapes) and {why}. A Reel of captions on an "
+            "empty background is not worth a bank place - choose a show or story we have art for, or try this one "
+            "after the reset.")
+
+
 def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, beats, repick, rounds: int = 3,
                   redraw=None) -> dict:
     """Visual QA agent: watch -> ban wrong shots -> re-pick -> watch again. Returns the report (+ final renderer)."""
@@ -729,6 +753,8 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
 
         shots = pick(first=True) if images else [[] for _ in scene_assets]
         image_rejections = list(getattr(resolve_shots, "rejections", []))
+        if images:
+            check_enough_pictures(script, shots, bool(getattr(gather_media, "quota_hit", False)), len(image_rejections))
         music_file = local_music or (Path(music_asset.path) if music_asset else None)
         beats = audio_library.beat_times(music_file) if music_file else []
         log(f"beat sync: {len(beats)} beats" if beats else "beat sync: off (no steady pulse)")

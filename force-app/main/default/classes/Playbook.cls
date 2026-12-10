@@ -23,11 +23,11 @@ public with sharing class Playbook {
             'Your posting schedule, IST: Morning, Midday, Evening, Night and Extra are Reels, Carousel is the image carousel. Each is "HH:mm" or "off". '
             + 'The names are only labels - any time, any audience, as many or as few as you want. Only ceiling (posting safety): at most '
             + MAX_POSTS_PER_DAY + ' posts a day, at least ' + POST_GAP_MINUTES + ' min apart. Send only the slots you change. This moves the real schedule.' },
-        'ai_images_per_reel' => new List<String>{ '10', 'How many frames we DRAW for each Reel instead of fetching existing art. '
-            + 'Drawn frames exist nowhere else, and Instagram only recommends the original when a picture already exists elsewhere - '
-            + 'which is why our reach fell to our own follower count on 3 Dec (search_platforms "originality"). The whole account shares '
-            + '10,000 free Cloudflare Neurons a day and a drawn portrait costs about 103, so roughly 95 frames a day across every Reel '
-            + 'and carousel. Spend them where they win: fewer, fully drawn Reels beat more Reels of fetched screenshots. 0 = draw nothing.' },
+        'ai_images_per_reel' => new List<String>{ '10', 'The most frames a Reel may DRAW. Real show pictures are used first and edited '
+            + 'in our house style (owner, 10 Dec 2026: the drawn pictures were not up to the mark); a frame is drawn only for a shot '
+            + 'that no real picture covers, and never for a named character, so most Reels draw few or none. The whole account shares '
+            + '10,000 free Cloudflare Neurons a day (a drawn frame costs about 103); after that the runner draws on its own CPU, 10-60 s '
+            + 'a frame. 0 = never draw.' },
         'style_defaults' => new List<String>{ '{}', 'Default editor style for every Reel (keys from get_editor_capabilities); the Planner can still override per Reel.' },
         'focus_shows' => new List<String>{ '[]', 'Shows to prioritise.' },
         'avoid_shows' => new List<String>{ '[]', 'Shows to avoid.' },

@@ -40,9 +40,9 @@ eye that knows in one frame whether a Reel looks premium or cheap, and whether e
 yourself; the points below are what you always check, not the limit of what you may notice.
 The Reel is about: {anime}. Below are its shots in order. For each shot you get the sentence the narrator is
 saying while it is on screen, then the frame.
-Most frames are drawn for this Reel rather than taken from elsewhere - that is deliberate, because Instagram stops
-recommending accounts whose media is mostly unoriginal. So a frame being drawn is never itself the fault. Judge it
-exactly as you judge any other: right character, right show, good enough to post. If it is soft, mangled, off-model
+Most frames are real show pictures redrawn in our house art style (cel colour, ink lines, an indigo/sakura tint); a
+few may be drawn, only where no real picture covered the shot. So a frame being drawn is never itself the fault, and
+neither is the house style. Judge it exactly as you judge any other: right character, right show, good enough to post. If it is soft, mangled, off-model
 or wrong, say so plainly - that IS the fault, and it is worth saying.
 
 Judge every shot like a strict human editor:

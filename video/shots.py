@@ -2,8 +2,8 @@
 Director, or derived from the scene) into concrete image files. It never leaves a shot blank.
 
 Chain per shot: the scene's own asset -> fan-wiki pictures of each subject -> AniList character
-portrait -> the show's episode screenshots / trailer frame -> key art -> stock (last resort).
-Every candidate passes the Image Inspector (video/image_check.py) first; nothing repeats.
+portrait -> the show's episode screenshots / trailer frame -> key art -> stock -> a drawn frame, only
+for a scene still short after every real source (owner, 10 Dec 2026). Every candidate passes the Image Inspector (video/image_check.py) first; nothing repeats.
 """
 
 from __future__ import annotations
@@ -87,9 +87,8 @@ class ShotSources:
 
     def __init__(self, script: dict, cache: Path, widen: int = 1):
         self.anime, self.cache = script["anime"], cache
-        # How many fetched pictures to ask each source for, as a multiple of the usual. Normally a Reel is
-        # part drawn and part fetched; when drawing is unavailable the fetched pictures have to carry every
-        # shot, and asking for the same number as before is what makes the Editor repeat shots 1, 2 and 3.
+        # How many fetched pictures to ask each source for, as a multiple of the usual. Fetched pictures carry
+        # every shot now, so resolve_shots asks for 2x.
         self.widen = max(1, int(widen or 1))
         entry = anime_entry(self.anime)
         self.wiki = None
@@ -216,30 +215,26 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
                   backup: List[str], extra_records: Optional[List[dict]] = None,
                   last_resort: List[str] = (), inspector=None, clips: Optional[List[str]] = None,
                   banned: Optional[set] = None, clip_scenes: Optional[dict] = None, pool: int = 1,
-                  ai_pool: Optional[List[List[str]]] = None) -> List[List[str]]:
+                  draw_for=None) -> List[List[str]]:
     """Image paths per scene. Every picture is inspected before use and never repeated;
     when a scene runs out of distinct good pictures it gets fewer, longer shots instead.
 
-    `ai_pool` is art we drew for this Reel. It is tried right after the primary and before anything fetched,
-    because a drawn frame exists nowhere else, while a fan-wiki screenshot has been posted by thousands of
-    accounts - and Instagram only recommends the original of a duplicate. Drawn art still has to pass the
-    inspector: original and wrong is not better than fetched and right."""
+    Real pictures first (owner, 10 Dec 2026): every fetched source is tried before anything is drawn.
+    `draw_for(scene_index, prompt, shot) -> path | None` is called only for a scene still short after all of them;
+    it decides what may be drawn (never a named character) and keeps the Reel's budget. Drawn frames pass the
+    inspector like any other picture."""
     from .image_check import Inspector
 
     inspector = inspector or Inspector.create()
-    # Nothing drawn means every shot must come from a fetched picture, so go and get more of them. On 9 Dec
-    # the Evening Reel was built with Cloudflare's day already spent: 0 frames drawn, the same narrow fetch as
-    # always, and the Editor scored it 4 for "heavily relying on repeating shots 1, 2, and 3".
-    drew_something = any(paths for paths in (ai_pool or []))
-    sources = ShotSources(script, cache, widen=1 if drew_something else 2)
-    if not drew_something:
-        log("nothing could be drawn for this Reel: fetching twice as many pictures so shots are not repeated")
+    # Fetched pictures carry the Reel, so ask every source for twice the usual: too narrow a fetch is what made
+    # the Editor score the 9 Dec Evening Reel 4 for "repeating shots 1, 2, and 3".
+    sources = ShotSources(script, cache, widen=2)
     reel_characters: List[str] = []  # everyone this Reel talks about: variety for hook/outro shots
     all_narration = " ".join(sc.get("narration", "") for sc in script["scenes"])
     for scene in script["scenes"]:
         reel_characters += [c for c in named_in(all_narration, record_characters(scene, extra_records))
                             if c not in reel_characters]
-    general = sources.general()
+    general = iter(sources.general())
     rejections: List[str] = []
     banned = set(banned or ())  # pictures the Visual QA agent rejected
     clip_pool = [c for c in (clips or []) if c not in banned]  # each clip is used once
@@ -258,6 +253,7 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
 
     small: List[str] = []  # tiny pictures (e.g. 230px portraits): only if nothing better is left
     boxed: dict = {}  # path -> must be shown framed on a blurred background rather than filling the frame
+    drawn: set = set()  # frames drawn on demand for this Reel
 
     def take(path: Optional[str], subject: str, expect: str = "anime", description: str = "") -> bool:
         if not path or path in bad_paths or path in small or path in banned:
@@ -297,11 +293,6 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
             ai = Path(primary[i]).name.startswith("ai_")
             if take(primary[i], scene.get("image_subject", ""), "scene" if ai else "anime", scene.get("image_prompt", "")):
                 paths.append(primary[i])
-        for drawn in (ai_pool[i] if ai_pool and i < len(ai_pool) else []):
-            if len(paths) >= count:
-                break
-            if drawn not in paths and take(drawn, scene.get("image_subject", ""), "scene", scene.get("image_prompt", "")):
-                paths.append(drawn)
         last_scene = i == len(script["scenes"]) - 1
         available = clips_for(i, last_scene)
         clip_slots = min(len(available), round(count * ratio))
@@ -353,8 +344,9 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
         def pool_full(paths: List[str]) -> bool:
             return len(paths) >= count if pool <= 1 else stills(paths) >= max(1, count - (len(paths) - stills(paths))) * pool
 
-        for path in general:  # the show's own screenshots / trailer / characters
-            if pool_full(paths):
+        while not pool_full(paths):  # the show's own screenshots / trailer / characters (none pulled and dropped)
+            path = next(general, None)
+            if path is None:
                 break
             if take(path, script["anime"]):
                 paths.append(path)
@@ -390,6 +382,20 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
                 if path and path not in paths and take(path, script["anime"], "anime" if path in backup else "scene",
                                                        scene.get("image_prompt", "")):
                     paths.append(path)
+        # Every fetched source tried and the scene is still short: only now draw, from the Director's shot prompts
+        # (an editor's "show this instead" note is first), then the scene's own image_prompt.
+        if draw_for is not None and len(paths) < count:
+            asks = [(str(sh.get("prompt") or ""), sh) for sh in (scene.get("shots") or []) if isinstance(sh, dict)]
+            asks.append((str(scene.get("image_prompt") or ""), None))
+            for prompt, shot in asks:
+                if len(paths) >= count:
+                    break
+                if not prompt.strip():
+                    continue
+                path = draw_for(i, prompt, shot)
+                if path and path not in paths and take(path, scene.get("image_subject", ""), "scene", prompt):
+                    paths.append(path)
+                    drawn.add(path)
         # pictures under 400 px are never used: they look cheap even when framed (fewer, longer shots instead)
         if not paths:  # nothing new left: reuse an earlier picture, never the one just shown
             earlier = [p for row in result for p in row]
@@ -397,12 +403,10 @@ def resolve_shots(script: dict, narration, style: dict, primary: List[Optional[s
             reuse = [p for p in earlier if p != previous and p not in banned] or earlier
             if reuse:
                 paths.append(reuse[i % len(reuse)])
-        # A picture that fills the frame goes before one that can only be boxed on a blurred copy of itself.
-        # Stable, so everything else keeps its order, and the primary shot keeps its place: the Writer chose it.
-        # This changes nothing when every picture is full-bleed; it only stops a boxed one being used ahead of a
-        # good one because it happened to come first out of the pool.
+        # Real before drawn, then a picture that fills the frame before one that can only be boxed on a blurred copy
+        # of itself. Stable, so everything else keeps its order, and the primary shot keeps its place.
         head = paths[:1]
-        rest = sorted(paths[1:], key=lambda x: boxed.get(x, False))
+        rest = sorted(paths[1:], key=lambda x: (x in drawn, boxed.get(x, False)))
         paths = head + rest
         result.append(paths)
         n_clips = sum(1 for x in paths if Path(x).is_dir())

@@ -38,9 +38,9 @@ DEFAULT_STYLE: Dict[str, Any] = {
     "voice_gender": "male",       # male (channel voice am_fenrir) | female (af_heart) - a test the scoreboard judges
     "voice_instruct": "",         # optional delivery note for the Qwen3-TTS narrator in plain words; "" = its natural read
     "landscape": "pan",           # pan (sharp wide pictures fill the screen and pan across) | framed (old floating look)
-    # How the art we DRAW should look, in the words we send the image model. Every frame of a Reel is drawn now, so
-    # this is the channel's visual identity - yours to set, invent around and let the scoreboard judge. Describe the
-    # look only (medium, shading, palette, lighting, composition); the frame rules are added for you.
+    # How the art we DRAW should look, in the words we send the image model. Real show pictures come first (owner,
+    # 10 Dec 2026), so this reaches only the frames drawn for shots nothing real covers. Describe the look only
+    # (medium, shading, palette, lighting, composition); the frame rules are added for you.
     "art_direction": "",          # "" = the house look (video/imagegen.DEFAULT_LOOK)
     # Which image model draws the frames. Quality against quantity, and it is a real trade: see
     # image_budget_today in the playbook for how many portraits each one still buys today. Ask for an
@@ -139,12 +139,11 @@ def style_limits() -> Dict[str, Any]:
                                       "draw them badly, and a face a fan does not recognise costs more than a fetched "
                                       "one, so any scene showing a named character gets real anime art and the Neurons "
                                       "go on places, objects, weather and mood (owner, 9 Dec). Write this for those: "
-                                      "model - medium, shading, palette, lighting, composition. This is the channel's "
-                                      "visual identity: a style that looks like every other style is what makes a feed "
-                                      "read as mass-produced. It only reaches frames we draw, so on a day the Neuron "
-                                      "allocation is gone it reaches nothing - the render report says frames_drawn and "
-                                      "could_not_draw, and a low edit score on such a Reel is about the budget, not the "
-                                      "editing. '' = the house look, which is '" + DEFAULT_LOOK + "'. These are always "
+                                      "model - medium, shading, palette, lighting, composition. Real show pictures are used "
+                                      "first and edited in our house style (owner, 10 Dec 2026); a frame is drawn only "
+                                      "for a shot nothing real covers, so this reaches only those frames, and nothing on "
+                                      "a day the Neuron allocation is gone - the render report says frames_drawn and "
+                                      "could_not_draw. '' = the house look, which is '" + DEFAULT_LOOK + "'. These are always "
                                       "added for you and are not yours to change: " + FRAME_RULES + ".",
                      "grading_note": "grading runs over EVERY picture - fetched frame, official clip and drawn shot "
                                      "alike - so a Reel cannot end up in two visual languages. One floor you cannot "

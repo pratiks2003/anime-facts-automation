@@ -75,7 +75,7 @@ class PictureVettingSurvivesCloudflareTests(unittest.TestCase):
 
 
 class FetchWiderWhenNothingIsDrawnTests(unittest.TestCase):
-    def test_the_fetch_doubles_when_no_frame_could_be_drawn(self):
+    def test_the_fetch_is_always_doubled_because_real_pictures_carry_the_reel(self):
         made = {}
 
         class FakeSources:
@@ -85,27 +85,10 @@ class FetchWiderWhenNothingIsDrawnTests(unittest.TestCase):
         with mock.patch.object(shots, "ShotSources", FakeSources), \
              mock.patch("video.image_check.Inspector.create", return_value=mock.Mock()):
             try:
-                shots.resolve_shots({"anime": "Black Clover", "scenes": []}, None, {}, [], Path("/tmp"),
-                                    [], ai_pool=[[], [], []])
+                shots.resolve_shots({"anime": "Black Clover", "scenes": []}, None, {}, [], Path("/tmp"), [])
             except Exception:
                 pass
-        self.assertEqual(made.get("widen"), 2, "fetched pictures must cover the shots drawing would have")
-
-    def test_it_stays_narrow_when_frames_were_drawn(self):
-        made = {}
-
-        class FakeSources:
-            def __init__(self, script, cache, widen=1):
-                made["widen"] = widen
-
-        with mock.patch.object(shots, "ShotSources", FakeSources), \
-             mock.patch("video.image_check.Inspector.create", return_value=mock.Mock()):
-            try:
-                shots.resolve_shots({"anime": "Black Clover", "scenes": []}, None, {}, [], Path("/tmp"),
-                                    [], ai_pool=[["drawn-1.png"], []])
-            except Exception:
-                pass
-        self.assertEqual(made.get("widen"), 1, "drawing worked: no reason to fetch more of other people's art")
+        self.assertEqual(made.get("widen"), 2, "fetched pictures cover every shot before anything is drawn")
 
     def source(self, widen):
         src = shots.ShotSources.__new__(shots.ShotSources)

@@ -153,12 +153,9 @@ def build_caption(carousel: dict, anime: str) -> str:
 # ------------------------------------------------------------------ pictures
 
 class PicturePicker:
-    """Pictures for the slides: art we DRAW first, then the fetched sources (fan wiki, AniList, official trailer
-    stills), checked by the Image Inspector and never reused from recent posts.
-
-    8 Dec 2026: carousels were the worst originality case we had - every slide a fetched screenshot with our text
-    on it - and they were the posts sitting at 0 views. A slide needs no footage, so it is the easiest thing we
-    make to draw outright.
+    """Pictures for the slides: the fetched sources first (fan wiki, AniList, official trailer stills), checked by the
+    Image Inspector and never reused from recent posts; a drawn picture only when nothing real is left
+    (owner, 10 Dec 2026: real pictures first, drawing where at the end necessary).
     """
 
     def __init__(self, anime: str, cache: Path, avoid_hashes: List[str], draw_budget: int = 0, look: str = ""):
@@ -243,9 +240,6 @@ class PicturePicker:
     def pick(self, subject: str = "") -> Optional[str]:
         """Best fresh picture of the subject, else of the show. Pictures already used are never picked again,
         so calling it again for a slide is a swap."""
-        drawn = self._draw(subject)
-        if drawn:
-            return drawn
         if subject:
             try:
                 for path in self.sources.for_subject(subject):
@@ -263,7 +257,7 @@ class PicturePicker:
         for path in self._general:
             if self._ok(path, ""):
                 return path
-        return None
+        return self._draw(subject)  # nothing real left
 
 
 # ------------------------------------------------------------------ slide design

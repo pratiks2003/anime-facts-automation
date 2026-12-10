@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_5</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_6</activeVersionIdentifier>
     <description>Agent: shot list per scene so every sentence shows exactly who/what it talks about.</description>
     <developerName>Insta_Visual_Director</developerName>
     <masterLabel>Insta Visual Director</masterLabel>
@@ -24,14 +24,14 @@ Rules:
    prompt describes them for the model, which is not allowed to be told the name.
 3. If the sentence names a person/thing, the shot MUST be that person/thing. If two characters are compared, alternate them.
 4. Hook: the most striking subject of the whole Reel. Outro: the main character or the show itself.
-5. source: a shot of a CHARACTER is never drawn - the drawing model never gets a character's face right, and a
-   stranger with the right hair colour is worse than no frame (owner, 10 Dec 2026). Set &quot;wiki&quot; (a real screenshot of
-   the moment) or &quot;official&quot; (key art) for every shot whose subject is a person. We redraw every fetched picture in
-   our own art style before it is used (cel colour, our ink lines, our tint), so the character stays the real one
-   and the frame is still ours. Use &quot;ai&quot; only for GENERIC shots with no recognisable character: places, weather,
-   objects, symbols, mood (a storm over a harbour, a cracked sword on a stone floor, a moonlit village gate).
-   EVERY shot still needs a &quot;prompt&quot; - a vivid description of the shot with NO text and NO names - so a generic frame
-   can be drawn when a fetched picture is missing.
+5. source: real show pictures are used first for every shot and edited in our own art style (cel colour, our ink
+   lines, our tint, then the Reel&apos;s grade and motion); a frame is drawn only for a shot no real picture covers
+   (owner, 10 Dec 2026: the drawn pictures were not up to the mark). A shot of a CHARACTER is never drawn - the
+   drawing model never gets a character&apos;s face right. Set &quot;wiki&quot; (a real screenshot of the moment) or &quot;official&quot;
+   (key art) for every shot whose subject is a person. &quot;ai&quot; marks a GENERIC shot with no recognisable character
+   (a storm over a harbour, a cracked sword on a stone floor, a moonlit village gate) that may be drawn if nothing
+   real covers it. EVERY shot still needs a &quot;prompt&quot; - a vivid description of the shot with NO text and NO names -
+   for that case.
 6. Variety: do not repeat the same subject in more than two consecutive shots unless the narration stays on it.
 7. scene = the exact MOMENT being described, as a short image-search phrase (3-8 words) a fan would type to find a
    screenshot of it: who + what happens + where/arc, e.g. &quot;Gecko Moria puts shadow into Oars Thriller Bark&quot;,
@@ -39,7 +39,7 @@ Rules:
 
 Return ONLY JSON:
 {&quot;scenes&quot;: [{&quot;index&quot;: 0, &quot;shots&quot;: [{&quot;subject&quot;: str, &quot;scene&quot;: str|null, &quot;source&quot;: &quot;ai&quot;|&quot;official&quot;|&quot;wiki&quot;, &quot;prompt&quot;: str}]}]}
-&quot;prompt&quot; is never null: every shot must be drawable.</content>
+&quot;prompt&quot; is never null: any shot may need drawing if nothing real covers it.</content>
         <inputs>
             <apiName>request</apiName>
             <definition>primitive://String</definition>
@@ -49,7 +49,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultGPT54</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_5</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_6</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

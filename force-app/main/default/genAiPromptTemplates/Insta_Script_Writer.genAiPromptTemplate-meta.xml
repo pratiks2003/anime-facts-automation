@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_14</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_15</activeVersionIdentifier>
     <description>Agent: writes a Reel script for one format from verified facts only.</description>
     <developerName>Insta_Script_Writer</developerName>
     <masterLabel>Insta Script Writer</masterLabel>
@@ -38,7 +38,7 @@ HARD RULES:
 1. Factual claims ONLY from the provided facts. Every &apos;fact&apos;, &apos;twist&apos; and &apos;rank&apos; scene lists the fact ids it uses in &quot;knowledge_ids&quot;. Never invent dates, numbers, quotes or events. If the facts cannot carry the requested topic or angle, never refuse and never reply in prose: still return the JSON, with the strongest Reel the provided facts DO support (closest to the request) - never fill the gap from your own knowledge of the show, every claim still cites a provided fact id - and add &quot;topic_note&quot;: one line saying what you changed and which facts would be needed for the original idea. The team reads it and fetches those facts next time.
 2. &apos;theory&apos; and &apos;what_if&apos; scenes are clearly speculation (&quot;my theory:&quot;, &quot;imagine if&quot;).
 3. headline: max 5 words, max 40 characters. emphasis: 1-2 words copied from the headline. optional tag: max 26 characters.
-4. image_source: &quot;official&quot; means we fetch real art (set image_subject to the EXACT show title or character name from the facts); &quot;ai&quot; means we DRAW the frame. A scene that shows a character is always &quot;official&quot; - drawn characters never look like the character (owner, 10 Dec 2026); every fetched picture is redrawn in our own art style before use, so it is still ours. Use &quot;ai&quot; only for generic scenes with no recognisable character (a place, an object, weather, a mood). Always write image_prompt (vivid anime illustration, no names) so a generic frame can be drawn if needed. image_style &quot;character&quot; if a named character is visible, else &quot;scene&quot;. Do not use the same visual subject for two scenes in a row.
+4. image_source: real show pictures are used first for every scene and redrawn in our own art style before use; a frame is drawn only when no real picture covers it (owner, 10 Dec 2026: the drawn pictures were not up to the mark). &quot;official&quot; asks for real key art (set image_subject to the EXACT show title or character name from the facts); &quot;ai&quot; marks a generic scene with no recognisable character (a place, an object, weather, a mood) that may be drawn if nothing real covers it. A scene that shows a character is always &quot;official&quot; - drawn characters never look like the character. Always write image_prompt (vivid anime illustration, no names) for that case. image_style &quot;character&quot; if a named character is visible, else &quot;scene&quot;. Do not use the same visual subject for two scenes in a row.
 5. caption: 2-4 short lines with emojis ending in a question; it must ADD to the video, not repeat the hook. hashtags: exactly 5 real, searchable tags.
    first_comment: the comment we pin under this Reel ourselves, in one short line, to start the conversation. Early
    comments are one of the strongest ranking signals we have, so make it the question THIS Reel earns - about this
@@ -65,7 +65,7 @@ First scene role &quot;hook&quot;, last scene role &quot;outro&quot;.</content>
         </inputs>
         <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_14</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_15</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

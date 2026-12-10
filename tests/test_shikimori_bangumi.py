@@ -267,7 +267,7 @@ class OrderTests(Base):
         with mock.patch.object(shots, "ShotSources", FakeSources), \
                 mock.patch.object(shots, "image_search_available", return_value=True):
             rows = shots.resolve_shots(script, narration, {"image_interval": 2.0}, [None], self.tmp, [],
-                                       inspector=inspector, ai_pool=[["drawn.png"]])
+                                       inspector=inspector)
         return events, rows[0]
 
     def test_google_is_not_asked_when_the_free_sources_are_enough(self):
@@ -335,7 +335,7 @@ class AniBGTests(Base):
                 mock.patch.object(shots, "record_characters", return_value=characters), \
                 mock.patch.object(shots, "image_search_available", return_value=True):
             shots.resolve_shots(script, narration, {"image_interval": 2.0}, [None], self.tmp, [],
-                                inspector=inspector, ai_pool=[["drawn.png"]])
+                                inspector=inspector)
         return events
 
     def test_setting_scenes_ask_anibg_before_google_and_character_scenes_the_reverse(self):

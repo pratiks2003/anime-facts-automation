@@ -175,17 +175,17 @@ def blocklist_terms():
 
 
 def gather_media(script: dict, cache: Path, images: bool, music: bool, music_picker=None, recent_music=(),
-                 ai_budget: int = 0, look: str = "", model: str = "", neurons_left: Optional[int] = None):
+                 ai_budget: int = 0, look: str = "", model: str = "", neurons_left: Optional[int] = None,
+                 draw_primaries: bool = True):
     """Per-scene images and a music track from Openverse (local assets/music wins for music).
 
-    Returns (scene_assets, local_music, music_asset, ai_pool). `ai_pool` is the extra drawn art for each scene,
-    beyond the one primary asset, so a Reel can be made of frames that exist nowhere else.
+    Returns (scene_assets, local_music, music_asset, draw_for). `draw_for` is a Drawer: resolve_shots calls it only
+    for a scene that every fetched source left short.
 
-    8 Dec 2026: art we DRAW now comes before art we FETCH. Instagram stopped recommending this account to
-    non-followers on 3 Dec (reach fell to our own follower count and stayed there), and their Original Content
-    Guidelines describe exactly that as the penalty for an account posting mostly unoriginal media. Every frame
-    we were publishing was a Fandom screenshot or a key visual that thousands of accounts had already posted.
-    `ai_budget` is how many images this Reel may draw (0 = just the one primary, as before).
+    Owner, 9-10 Dec 2026: "We use real pictures, add our edits, and use Cloudflare where at the end necessary."
+    Real pictures come first; drawing (Cloudflare, then local CPU) fills only what nothing real covers.
+    `ai_budget` caps how many frames this Reel may draw. `draw_primaries` is for the classic layout, which has no
+    resolve_shots: a scene with no real picture gets its one drawn frame here.
     """
     client = Openverse()
     phrases, names = blocklist_terms()
@@ -194,37 +194,17 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
     used: set = set()
     cast = character_names(script.get("anime") or "")
     # Cloudflare first; when its free Neurons are spent (or it is down) and LOCAL_DRAW is on, the runner's own CPU
-    # draws instead (video/localdraw.py), within a time budget, before anything is fetched.
+    # draws instead (video/localdraw.py). Nothing is drawn here up front any more.
     generator = image_generator(neurons_left=neurons_left) if images else None
+    drawer = Drawer(script, cache, generator, ai_budget, look=look, model=model, character_names=cast)
     vision = VisionChecker.from_env() if images else None
-    quota_hit = False
     for index, scene in enumerate(script["scenes"]):
         queries = scene.get("visual_queries") or []
         asset = None
-        # Drawing is the DEFAULT, not the rule. The Writer is told what the trade is - a drawn frame exists nowhere
-        # else, fetched key art is unmistakably the real character - and asks for "official" when recognising the
-        # character matters more than being new. When it asks, it gets it: an instruction of ours that the code then
-        # ignores is worse than no instruction at all.
+        # Real art first: official art for a character scene or an explicit "official" request; the fetched
+        # sources (fan wiki, AniList, MAL...) follow in resolve_shots.
         if images and (scene.get("image_source") == "official" or shows_a_character(scene, cast)):
             asset = official_asset(scene, script, index, cache, vision)
-        if asset is None and generator and scene.get("image_prompt") and not quota_hit \
-                and not shows_a_character(scene, cast):
-            try:
-                started = time.time()
-                path, used = generator.generate(build_prompt(scene["image_prompt"], script["anime"], look),
-                                                cache, seed=1000 + index, prefer=model,
-                                                character=scene.get("image_style") == "character")
-                model_used = used
-                asset = MediaAsset("ai_image", str(path), scene["headline"], "", "AI-generated",
-                                   "", model_used.rsplit("/", 1)[-1], f"ai-{index}")
-                log(f"AI art scene {index + 1}: {model_used.rsplit('/', 1)[-1]} ({time.time() - started:.1f}s)")
-            except (QuotaExceeded, BudgetExhausted) as exc:
-                quota_hit = True
-                log(f"warning: {exc}; falling back to licensed photos")
-            except ImageGenError as exc:
-                log(f"warning: AI art failed for scene {index + 1} ({exc})")
-        if asset is None and images and scene.get("image_source") == "official" and (quota_hit or not generator):
-            asset = official_asset(scene, script, index, cache, vision)  # nothing to draw with: fetched art beats nothing
         if asset is None and images and queries:
             try:
                 asset = find_image(client, queries, cache, blocklist, used)
@@ -236,50 +216,13 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
                 used.add(asset.openverse_id)
             else:
                 log(f"no suitable image for {queries}; using typographic layout")
+        if asset is None and draw_primaries and scene.get("image_prompt"):
+            path = drawer(index, scene["image_prompt"], None)  # nothing real found: draw this one
+            if path:
+                asset = MediaAsset("ai_image", path, scene["headline"], "", "AI-generated", "", "drawn", f"ai-{index}")
         scene_assets.append(asset)
 
-    ai_pool = draw_extra_art(script, cache, generator, ai_budget, quota_hit, look, model, cast)
-
-    def redraw(scene_index: int, description: str) -> bool:
-        """The editor asked for a different shot. Draw that, instead of hunting for someone else's picture of it.
-
-        Its "show this instead" note is already a shot description ("Asta inside his grimoire talking to Liebe"),
-        so it makes a better prompt than a search term. Before this, every repair round swapped a frame we drew
-        for one we fetched, which quietly undid the reason we started drawing. Fetching is now the fallback.
-        """
-        if generator is None or quota_hit or ai_budget <= 0 or not description:
-            return False
-        if shows_a_character(script["scenes"][scene_index] if scene_index < len(script["scenes"]) else {}, cast):
-            log(f"redraw: scene {scene_index + 1} shows a character, so it is fetched rather than drawn")
-            return False
-        try:
-            path, used = generator.generate(build_prompt(description, script["anime"], look), cache,
-                                            seed=7000 + scene_index, prefer=model)
-        except (QuotaExceeded, BudgetExhausted) as exc:
-            gather_media.quota_hit = True
-            log(f"redraw: {exc}; fetching instead")
-            return False
-        except ImageGenError as exc:
-            log(f"redraw: could not draw it ({exc}); fetching instead")
-            return False
-        while len(ai_pool) <= scene_index:
-            ai_pool.append([])
-        ai_pool[scene_index].insert(0, str(path))
-        gather_media.drawn = getattr(gather_media, "drawn", 0) + 1
-        log(f"redrew scene {scene_index + 1} as asked: {used.rsplit('/', 1)[-1]} - {description[:60]}")
-        return True
-
-    # Cloudflare telling us the day's allocation is gone is the single most important thing about a
-    # render - nothing can be drawn, so every frame is someone else's picture and the art direction the
-    # team wrote is unreachable. Until now it was a log line in a GitHub runner and nothing else: the
-    # agents were still being told they had thousands of Neurons, and the Editor kept ordering remakes
-    # of an edit that could not improve. It leaves here with the render.
-    gather_media.quota_hit = quota_hit
-    gather_media.drawn = sum(1 for a in scene_assets if a is not None and a.kind == "ai_image") + sum(len(x) for x in ai_pool)
-    gather_media.redraw = redraw
-    # The generator, not a number: redraws happen later, during the visual QA pass, and reading .spent here
-    # recorded only the first pass - 8 Dec's five redraws went on the card and never reached the ledger.
-    gather_media.generator = generator
+    gather_media.drawer = drawer
 
     local = pick_music(script)
     music_asset: Optional[MediaAsset] = None
@@ -295,7 +238,7 @@ def gather_media(script: dict, cache: Path, images: bool, music: bool, music_pic
                                      format_name=script.get("format", ""))
         except Exception as exc:
             log(f"warning: music search failed ({exc})")
-    return scene_assets, local, music_asset, ai_pool
+    return scene_assets, local, music_asset, drawer
 
 
 def shows_a_character(scene: dict, character_names: List[str]) -> bool:
@@ -336,64 +279,58 @@ def shot_shows_character(shot: dict, character_names: List[str]) -> bool:
     return bool(names)
 
 
-def draw_extra_art(script: dict, cache: Path, generator, budget: int, quota_hit: bool,
-                   look: str = "", model: str = "", character_names: List[str] = ()) -> List[List[str]]:
-    """Draw more frames for the Reel, using the Director's own per-shot prompts.
+class Drawer:
+    """On-demand drawing, called only for a shot nothing real covers (owner, 10 Dec: real pictures first).
 
-    One drawn image per scene was never enough: a scene runs 2-3 shots, so nine of a Reel's ten frames still came
-    from a fan wiki. This spends the Reel's image budget on the shots the Director actually described and stops the
-    moment the budget or the daily allowance runs out - a half-drawn Reel is still far more original than none, and
-    a failed render is worse than either.
-
-    Order: every scene's first shot before any scene's second, and so on. When the budget is smaller than the Reel,
-    that order decides which frames get drawn, so it follows the Director's own ranking (shot 1 is what the scene is
-    about) instead of a priority of ours, and spreads drawn frames across the whole Reel rather than opening richly
-    and ending borrowed.
+    drawer(scene_index, prompt, shot) -> path or None. It never draws a named character (owner, 9-10 Dec: drawn
+    characters never look like the character), never overrules a shot the Director marked "official", stops at the
+    Reel's budget and when the allowance runs out, and remembers each drawing so a re-pick reuses it for free.
     """
-    pool: List[List[str]] = [[] for _ in script["scenes"]]
-    if not generator or budget <= 0 or quota_hit:
-        return pool
-    spent = 0
-    scenes = script["scenes"]
-    for depth in range(max((len(sc.get("shots") or []) for sc in scenes), default=0)):
-        for index, scene in enumerate(scenes):
-            shots = scene.get("shots") or []
-            if depth >= len(shots):
-                continue
-            if spent >= budget:
-                return pool
-            prompt = str(shots[depth].get("prompt") or "").strip()
-            if not prompt:
-                continue
-            if shows_a_character(scene, character_names) or shot_shows_character(shots[depth], character_names):
-                # a character is fetched, never drawn - per scene AND per shot (owner, 10 Dec: "whatever it draws does
-                # not resemble the character, so use it when we need something generic")
-                continue
-            if str(shots[depth].get("source") or "").lower() == "official":
-                # The Director asked for the real thing here, because the shot only works if it IS the real
-                # thing. Drawing it anyway would spend Neurons to overrule a choice an agent made on purpose,
-                # and leave the fetched slot unfilled. Every shot carries a prompt now, so without this the
-                # explicit "official" would mean nothing at all.
-                continue
-            try:
-                # `character` used to be set whenever the shot had a subject, which forced the weakest model.
-                # The Visual Director now describes people by appearance instead of naming them (FLUX.2 refuses
-                # names, not descriptions), so the chosen model gets its chance and the fallback chain catches a
-                # refusal. Naming a character is what needed schnell; describing one does not.
-                path, used = generator.generate(build_prompt(prompt, script["anime"], look), cache,
-                                                seed=5000 + index * 10 + depth, prefer=model)
-            except (QuotaExceeded, BudgetExhausted) as exc:
-                log(f"warning: {exc}; {spent} frame(s) drawn before the allowance ran out")
-                return pool
-            except ImageGenError as exc:
-                log(f"warning: could not draw shot {index + 1}.{depth + 1} ({exc})")
-                continue
-            pool[index].append(str(path))
-            spent += 1
-            log(f"drew shot {index + 1}.{depth + 1}: {used.rsplit('/', 1)[-1]}")
-    if spent:
-        log(f"drew {spent} frame(s) for this Reel")
-    return pool
+
+    def __init__(self, script: dict, cache: Path, generator, budget: int, quota_hit: bool = False,
+                 look: str = "", model: str = "", character_names: List[str] = ()):
+        self.script, self.cache, self.generator = script, cache, generator
+        self.budget, self.quota_hit, self.look, self.model = int(budget or 0), quota_hit, look, model
+        self.cast = list(character_names or ())
+        self.spent = 0
+        self.paths: List[str] = []
+        self._memo: dict = {}
+
+    def allowed(self, scene_index: int, shot: Optional[dict] = None) -> bool:
+        scenes = self.script.get("scenes") or []
+        scene = scenes[scene_index] if 0 <= scene_index < len(scenes) else {}
+        if shows_a_character(scene, self.cast):
+            return False
+        if shot and (shot_shows_character(shot, self.cast) or str(shot.get("source") or "").lower() == "official"):
+            return False
+        return True
+
+    def __call__(self, scene_index: int, prompt: str, shot: Optional[dict] = None) -> Optional[str]:
+        prompt = str(prompt or "").strip()
+        key = (scene_index, prompt)
+        if key in self._memo:
+            return self._memo[key]
+        if not prompt or self.generator is None or self.quota_hit or self.spent >= self.budget:
+            return None
+        if not self.allowed(scene_index, shot):
+            self._memo[key] = None
+            return None
+        try:
+            path, used = self.generator.generate(build_prompt(prompt, self.script["anime"], self.look), self.cache,
+                                                 seed=5000 + scene_index * 10 + self.spent, prefer=self.model)
+        except (QuotaExceeded, BudgetExhausted) as exc:
+            self.quota_hit = True
+            log(f"warning: {exc}; {self.spent} frame(s) drawn before the allowance ran out")
+            return None
+        except ImageGenError as exc:
+            self._memo[key] = None
+            log(f"warning: could not draw for scene {scene_index + 1} ({exc})")
+            return None
+        self._memo[key] = str(path)
+        self.paths.append(str(path))
+        self.spent += 1
+        log(f"drew a frame for scene {scene_index + 1} (no real picture left): {str(used).rsplit('/', 1)[-1]}")
+        return str(path)
 
 
 def reset(inspector):
@@ -448,7 +385,7 @@ def check_enough_pictures(script: dict, shots: List[list], could_not_draw: bool,
 
 
 def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, beats, repick, rounds: int = 3,
-                  redraw=None) -> dict:
+) -> dict:
     """Visual QA agent: watch -> ban wrong shots -> re-pick -> watch again. Returns the report (+ final renderer)."""
     from .visual_qa import CloudflareVision, review
 
@@ -508,9 +445,10 @@ def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, bea
             shot = renderer.shots[i]
             if better:
                 scene_index = scene_of(shot)
-                if not (redraw and redraw(scene_index, better)):  # drawing it is the first move, fetching the fallback
-                    plan = script["scenes"][scene_index].setdefault("shots", [])
-                    plan.insert(0, {"subject": better, "scene": better, "source": "wiki"})
+                # Fetched first: the re-pick searches for this moment; the note is also the first prompt drawn if
+                # the scene is still short after every fetched source (owner, 10 Dec: real pictures first).
+                plan = script["scenes"][scene_index].setdefault("shots", [])
+                plan.insert(0, {"subject": better, "scene": better, "source": "wiki", "prompt": better})
             if shot.source:
                 result["bad_sources"].append(shot.source)
         for i, kind, _ in cheap:
@@ -668,16 +606,17 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
     (out / "timeline.json").write_text(json.dumps(narration.timeline_dict(), indent=2), encoding="utf-8")
     (out / "captions.srt").write_text(to_srt(narration.scenes), encoding="utf-8")
 
-    scene_assets, local_music, music_asset, ai_pool = gather_media(
+    scene_assets, local_music, music_asset, drawer = gather_media(
         script, Path(out_root) / "_media_cache", images, music, music_picker, recent_music,
         ai_budget=int(script.get("ai_images_per_reel", channel.get("ai_images_per_reel", 0)) or 0),
         look=style.get("art_direction", ""), model=style.get("image_model", ""),
-        neurons_left=script.get("neurons_left"))
-    # Nothing drawn and no grade means other people's frames going out untouched. The gentle house look
-    # is the floor in that case: enough to read as one piece of ours, not enough to disfigure a face.
+        neurons_left=script.get("neurons_left"), draw_primaries=not cinematic)
+    # Real pictures carry the Reel now, and "none" would send other people's frames out untouched. The gentle
+    # house look is the floor: enough to read as one piece of ours, not enough to disfigure a face.
+    from . import house_style
     from .house_style import floor_grade
 
-    graded = floor_grade(style.get("grading", ""), bool(getattr(gather_media, "drawn", 0)))
+    graded = floor_grade(style.get("grading", ""), any(a is not None and a.kind == "ai_image" for a in scene_assets))
     if graded != style.get("grading"):
         log(f"every frame was fetched, not drawn: grading '{style.get('grading')}' -> '{graded}' so the Reel reads as ours")
         style = dict(style, grading=graded)
@@ -743,13 +682,13 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
             if gemini is not None:
                 pools = resolve_shots(script, narration, style, primary, cache, backup, extra_records, stock, inspector=insp,
                                       clips=clips, banned=set(banned) | vetted_out, clip_scenes=clip_scenes, pool=3,
-                                      ai_pool=ai_pool)
+                                      draw_for=drawer)
                 ranked = rank_pictures(script, pools, list(getattr(resolve_shots, "wanted", [])), gemini)
                 if ranked is not None:
                     return ranked
                 insp = reset(inspector)
             chosen = resolve_shots(script, narration, style, primary, cache, backup, extra_records, stock, inspector=insp,
-                                   clips=clips, banned=set(banned) | vetted_out, clip_scenes=clip_scenes, ai_pool=ai_pool)
+                                   clips=clips, banned=set(banned) | vetted_out, clip_scenes=clip_scenes, draw_for=drawer)
             if gemini is not None:  # who is in each picture, checked BEFORE rendering
                 from .visual_qa import vet_pictures
 
@@ -758,19 +697,19 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
                     vetted_out.update(out)
                     chosen = resolve_shots(script, narration, style, primary, cache, backup, extra_records, stock,
                                            inspector=reset(inspector), clips=clips, banned=set(banned) | vetted_out,
-                                           clip_scenes=clip_scenes)
+                                           clip_scenes=clip_scenes, draw_for=drawer)
             return chosen
 
         shots = pick(first=True) if images else [[] for _ in scene_assets]
         image_rejections = list(getattr(resolve_shots, "rejections", []))
         if images:
-            check_enough_pictures(script, shots, bool(getattr(gather_media, "quota_hit", False)), len(image_rejections))
+            check_enough_pictures(script, shots, drawer.quota_hit, len(image_rejections))
         music_file = local_music or (Path(music_asset.path) if music_asset else None)
         beats = audio_library.beat_times(music_file) if music_file else []
         log(f"beat sync: {len(beats)} beats" if beats else "beat sync: off (no steady pulse)")
         renderer = CinematicRenderer(script, narration, style, shots, handle=channel.get("handle", ""), beats=beats)
         visual_qa = run_visual_qa(script, narration, style, renderer, gemini, channel, beats,
-                                  lambda banned: pick(banned), redraw=getattr(gather_media, "redraw", None))
+                                  lambda banned: pick(banned))
         renderer = visual_qa.pop("renderer", renderer)
     else:
         renderer = FrameRenderer(script, narration, handle=channel.get("handle", ""), sources_note=on_screen_sources,
@@ -833,9 +772,10 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         "effects_used": getattr(renderer, "fx_used", []),
         "caption": "\n\n".join(x for x in (
             full_caption(script),
-            # the pool counts too: most frames are drawn now, and the primary is not always one of them
+            # any drawn frame that made the final cut, primary or on-demand
             AI_DISCLOSURE if (any(a and a.kind == "ai_image" for a in scene_assets)
-                              or any(ai_pool)) else "",
+                              or any(house_style.is_ours(sh.source) for sh in getattr(renderer, "shots", []) if sh.source))
+            else "",
             OFFICIAL_ART_NOTE if any(a and a.kind == "official_image" for a in scene_assets) else "",
             credits_text([a for a in scene_assets if a and a.kind == "image"], music_asset)) if x),
         "knowledge_ids": ids,
@@ -843,12 +783,10 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         "unverified_knowledge_ids": unverified,
         "missing_knowledge_ids": missing,
         "publishable": not errors and not unverified and not missing and bool(ids),
-        "neurons_spent": getattr(getattr(gather_media, "generator", None), "spent", 0),
-        # How much of this Reel we actually drew, and whether we were allowed to draw at all. A Reel made
-        # entirely of fetched pictures cannot follow the team's art direction and will score badly on the
-        # edit, which is a fact about the day's budget, not about the editing.
-        "frames_drawn": getattr(gather_media, "drawn", 0),
-        "could_not_draw": bool(getattr(gather_media, "quota_hit", False)),
+        "neurons_spent": getattr(drawer.generator, "spent", 0),
+        # How many frames we drew because nothing real covered them, and whether drawing was possible at all.
+        "frames_drawn": drawer.spent,
+        "could_not_draw": bool(drawer.quota_hit),
         # Known from the shot list before a frame is rendered, and both are things the Editor marks a Reel
         # down for. Put them where the agents read, not only in a CI log nobody opens.
         "shots_boxed": final_shots["shots_boxed"],

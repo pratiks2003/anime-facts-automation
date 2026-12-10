@@ -277,7 +277,8 @@ def assign(pools: List[List[str]], wanted: List[int], scored: Dict[int, List[Tup
         need = max(1, wanted[si] if si < len(wanted) else 1)
         stills_needed = max(0, need - len(clips)) if clips else need
         picks = []
-        for fit, path in sorted(scored.get(si, []), reverse=True):  # 1st, 2nd, 3rd... by rank
+        # 1st, 2nd, 3rd... by rank; on an equal score a real picture goes before a drawn one (owner, 10 Dec)
+        for fit, path in sorted(scored.get(si, []), key=lambda x: (x[0], not is_ours(x[1]), x[1]), reverse=True):
             if len(picks) >= stills_needed:
                 break
             if fit >= MIN_FIT and path not in used:

@@ -1,5 +1,7 @@
 # Picture looks - what each one looks like and when it suits (10 Dec 2026)
 
+Real show pictures are used first for every shot; drawing fills only shots no real picture covers (owner, 10 Dec 2026:
+the drawn pictures were not up to the mark), so most frames are fetched pictures with our edits.
 Every fetched picture is first redrawn in the Senpai house art style (cel-shaded colour, our ink lines, an indigo and
 sakura tint, a print texture in the shadows; manga pages become indigo on sakura paper). Drawn frames stay as drawn.
 Then style.grading puts one look over the whole Reel; style.scene_looks can give a scene its own look, by role or

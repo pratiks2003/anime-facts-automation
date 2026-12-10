@@ -91,9 +91,8 @@ def cost(model: str) -> int:
 # burnt-in logo is unusable whatever the look, and a square one does not fit a Reel. This part stays in code.
 FRAME_RULES = "vertical 9:16 framing, no text, no letters, no watermark, no logo, no speech bubbles"
 
-# How a drawn frame should LOOK. This is the whole visual identity of the channel, and since 8 Dec we draw every
-# frame - so one constant here would make every Reel we ever post look the same, which is the mass-produced feel
-# that costs reach in the first place. It belongs to the team: it is a key in the style spec (video/style.py), so
+# How a drawn frame should LOOK. Since 10 Dec real show pictures come first and we draw only shots nothing real
+# covers (owner's decision), so this shapes those frames only. It belongs to the team: it is a key in the style spec (video/style.py), so
 # the Creative Strategist can set it, invent a style around it and let the scoreboard judge it. This is only the
 # value a style gets when it does not say.
 DEFAULT_LOOK = ("high quality anime key visual illustration, cel shading, vibrant saturated colors, "

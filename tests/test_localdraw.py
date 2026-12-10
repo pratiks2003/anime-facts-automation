@@ -219,9 +219,9 @@ class FallbackTests(unittest.TestCase):
             self.assertIsInstance(image_generator(), CloudflareImageGenerator)
 
 
-class DrawExtraArtUsesTheFallbackTests(unittest.TestCase):
+class DrawerUsesTheFallbackTests(unittest.TestCase):
     def test_a_reel_keeps_drawing_after_cloudflare_runs_out(self):
-        from video.render import draw_extra_art
+        from video.render import Drawer
 
         clock = Clock()
         local = LocalImageGenerator(budget_seconds=1000, loader=fake_loader(clock), clock=clock)
@@ -230,7 +230,9 @@ class DrawExtraArtUsesTheFallbackTests(unittest.TestCase):
             {"headline": "h", "shots": [{"prompt": "a stormy sea"}, {"prompt": "a lighthouse"}]},
             {"headline": "h", "shots": [{"prompt": "a ruined chapel"}]}]}
         with tempfile.TemporaryDirectory() as tmp:
-            pool = draw_extra_art(script, Path(tmp), gen, budget=10, quota_hit=False)
+            d = Drawer(script, Path(tmp), gen, 10)
+            pool = [[x for x in (d(i, sh["prompt"], sh) for sh in sc["shots"]) if x]
+                    for i, sc in enumerate(script["scenes"])]
         self.assertEqual(sum(len(p) for p in pool), 3)
         self.assertEqual(local.frames, 3)
 

@@ -114,6 +114,18 @@ class FetchWiderWhenNothingIsDrawnTests(unittest.TestCase):
         self.assertEqual(src.wiki.images.call_args.kwargs["limit"], 8)
         self.assertEqual(src.wiki.scene_images.call_args.kwargs["limit"], 5)
 
+    def test_a_described_moment_is_searched_for_when_the_wiki_has_nothing(self):
+        """10 Dec: without a Google CSE key the crow / the ships were only looked for on the fan wiki."""
+        from video import image_search
+
+        src = self.source(1)
+        src._download = lambda url: "/tmp/" + url.rsplit("/", 1)[-1]
+        with mock.patch.object(image_search, "search", return_value=["https://x/crow.jpg"]) as search:
+            got = [list(src.for_scene(f"Itachi's crow {n}")) for n in range(5)]
+        self.assertEqual(got[0], ["/tmp/crow.jpg"])
+        self.assertIn("Itachi's crow 0", search.call_args_list[0].args[0])
+        self.assertEqual(search.call_count, shots.SCENE_SEARCHES_PER_RUN, "capped per render")
+
 
 class KnownBeforeRenderingTests(unittest.TestCase):
     """What makes an edit look cheap is visible in the shot list, before a frame is rendered.

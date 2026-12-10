@@ -16,6 +16,11 @@ from typing import Iterator, List, Optional
 from .wiki_art import FandomWiki
 
 
+#: Described moments looked up through the keyed image search per render (image_search.MAX_PER_RUN is 6 in all, so the
+#: last-resort character search keeps room). Free allowances: SerpKite 1,000 credits a month after 2,500 free, SerpApi 250.
+SCENE_SEARCHES_PER_RUN = 3
+
+
 def log(msg: str) -> None:
     print(msg, file=sys.stderr, flush=True)
 
@@ -156,6 +161,19 @@ class ShotSources:
         if self.google:
             query = f"{self.anime} {scene} anime screenshot"
             yield from (str(x) for x in self.google.images(query, self.cache, limit=3 * self.widen))
+        elif getattr(self, "_scene_searches", 0) < SCENE_SEARCHES_PER_RUN:
+            # 10 Dec: Google's own search needs GOOGLE_CSE_KEY, which is not set, so a described moment ("Itachi's
+            # crow", "the Grand Fleet's ships") was only ever looked for on the fan wiki and the Reel showed the
+            # characters instead. The keyed image search (SerpKite, SerpApi) now looks for the moment itself when the
+            # wiki has nothing; it shares image_search's per-run cap and 30-day cache. Lazy: only reached when every
+            # wiki picture for this moment was refused.
+            from .image_search import search
+
+            self._scene_searches = getattr(self, "_scene_searches", 0) + 1
+            for url in search(f"{self.anime} {scene}"[:110]):
+                path = self._download(url)
+                if path:
+                    yield path
 
     def last_resort(self, subject: str) -> Iterator[str]:
         """Google Images through keyed search APIs (video/image_search.py: SerpKite, then SerpApi): only for a scene the

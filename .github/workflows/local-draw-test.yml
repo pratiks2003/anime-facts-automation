@@ -1,5 +1,10 @@
 name: Local draw test
 # Benchmark only: can the CPU runner draw our frames without Cloudflare? Never posts, uses no secrets.
+# Round 1-3 (10 Dec), MeinaMix V11 + LCM-LoRA at 512x912, seconds per frame:
+#   torch 6 steps 67.9 (Xeon 8370C) | torch+TAESD 6 steps 60.7 | torch+TAESD 4 steps 23.3-39.5
+#   OpenVINO 4 steps 9.5 (Xeon 6975P), 14.3 (EPYC 9V45), 30.6 (EPYC 9V74) | OpenVINO 6 steps 88.5 (EPYC 7763)
+# Now: the Reel's own path (requirements-localdraw.txt venv + video/localdraw_worker.py + LocalImageGenerator),
+# which also fills the same model cache reel.yml uses.
 on:
   workflow_dispatch:
 
@@ -7,56 +12,57 @@ permissions:
   contents: read
 
 jobs:
-  bench:
+  production-path:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          # round 1 (10 Dec): torch 6 steps 67.9 s/frame, torch+TAESD 6 steps 60.7 s/frame - too slow
-          # round 2: torch+TAESD 4 steps 38.6 s (EPYC 9V74); OpenVINO 4 steps 14.3 s (EPYC 9V45), 6 steps 88.5 s (EPYC 7763)
-          # round 3: both backends on the SAME runner, three runners, to see the CPU lottery
-          - { name: both-a, backend: both, extra: "" }
-          - { name: both-b, backend: both, extra: "" }
-          - { name: both-c, backend: both, extra: "" }
-    env:
-      HF_HOME: /tmp/hf  # raw downloads stay out of the cache; only the prepared model is cached
-      HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+          cache: pip
 
-      - name: Install
+      - name: Install render dependencies
+        run: pip install -q -r requirements.txt
+
+      - name: Install local drawing (own venv)
         run: |
           t=$(date +%s)
-          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          pip install -q diffusers transformers accelerate peft safetensors pillow
-          pip install -q "optimum-intel[openvino]"
+          python -m venv .venv-localdraw
+          .venv-localdraw/bin/pip install -q -r requirements-localdraw.txt
           echo "install: $(( $(date +%s) - t ))s" | tee install.txt
-          pip freeze | grep -iE "torch|diffusers|transformers|optimum|openvino|peft" >> install.txt
 
-      - name: Cache model
+      - name: Cache local drawing model
+        id: localdraw-model
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: models/localdraw
-          key: localdraw-bench-both-v1
+          path: ~/.cache/localdraw/meinamix-lcm-ov
+          key: localdraw-meinamix-lcm-ov-v1
+
+      - name: Prepare local drawing model (only when not cached)
+        if: steps.localdraw-model.outputs.cache-hit != 'true'
+        env:
+          HF_HOME: /tmp/hf
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: |
+          t=$(date +%s)
+          .venv-localdraw/bin/python -I video/localdraw_worker.py --model-dir ~/.cache/localdraw --prepare
+          rm -rf /tmp/hf
+          echo "prepare: $(( $(date +%s) - t ))s" | tee -a install.txt
+          du -sh ~/.cache/localdraw/* | tee -a install.txt
 
       - name: Draw
+        env:
+          LOCAL_DRAW: "1"
         run: |
-          lscpu | grep -E "Model name|^CPU\(s\)" | tee cpu.txt
-          python -m tools.local_draw_bench --backend torch --taesd --steps 4 --out out/torch-taesd-4
-          python -m tools.local_draw_bench --backend openvino --steps 4 --out out/openvino-4
-          cat install.txt cpu.txt > out/env.txt
-          rm -rf models/localdraw/meinamix-lcm-fused/.cache
-          du -sh models/localdraw/* || true
+          lscpu | grep -E "Model name" | tee cpu.txt
+          python -m tools.local_draw_bench --production --out out
+          cat install.txt cpu.txt >> out/timings.txt
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: localdraw-${{ matrix.name }}
+          name: localdraw-production
           path: out/
           retention-days: 7

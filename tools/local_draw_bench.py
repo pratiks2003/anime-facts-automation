@@ -8,6 +8,7 @@ latent-consistency/lcm-lora-sdv1-5 (license openrail++) so it draws in ~6 steps 
 Hugging Face without a login or token.
 
     python -m tools.local_draw_bench --backend torch|openvino --out out/ [--steps 6] [--taesd]
+    python -m tools.local_draw_bench --production --out out/    (the Reel's own path: video/localdraw.py + worker)
 """
 
 from __future__ import annotations
@@ -72,8 +73,29 @@ def load(backend: str, taesd: bool, cache: str):
     return pipe
 
 
+def production(out: Path) -> None:
+    """Draw through LocalImageGenerator exactly as a Reel does (LOCAL_DRAW=1, venv worker, prepared model)."""
+    from video.imagegen import build_prompt
+    from video.localdraw import LocalImageGenerator
+
+    gen = LocalImageGenerator.from_env()
+    if gen is None:
+        raise SystemExit("local drawing is not available (see the log above)")
+    lines = [f"production path, cpus={os.cpu_count()}, budget={gen.budget_seconds:.0f}s"]
+    for i, scene in enumerate(PROMPTS):
+        t = time.time()
+        path, model = gen.generate(build_prompt(scene, "One Piece"), out, seed=1000 + i)
+        path.rename(out / f"frame{i + 1}.jpg")
+        lines.append(f"frame {i + 1}: {time.time() - t:.1f}s{' (includes model load)' if i == 0 else ''} | {scene[:70]}")
+        print(lines[-1], flush=True)
+    lines.append(f"total used: {gen.used_seconds:.1f}s for {gen.frames} frames ({gen.slowest:.1f}s slowest)")
+    print(lines[-1])
+    (out / "timings.txt").write_text("\n".join(lines) + "\n")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--production", action="store_true")
     ap.add_argument("--backend", default="torch", choices=["torch", "openvino"])
     ap.add_argument("--steps", type=int, default=6)
     ap.add_argument("--guidance", type=float, default=1.0)
@@ -86,6 +108,8 @@ def main() -> None:
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    if args.production:
+        return production(out)
     lines = [f"backend={args.backend} steps={args.steps} guidance={args.guidance} taesd={args.taesd} "
              f"size={SIZE} cpus={os.cpu_count()}"]
     t0 = time.time()

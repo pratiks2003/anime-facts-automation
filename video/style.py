@@ -36,7 +36,8 @@ DEFAULT_STYLE: Dict[str, Any] = {
     "shake": 0.5,                 # camera shake when a highlighted word lands (0 = off)
     "speed_lines": True,          # anime action lines on action words
     "voice_gender": "male",       # male (channel voice am_fenrir) | female (af_heart) - a test the scoreboard judges
-    "voice_instruct": "",         # optional delivery note for the Qwen3-TTS narrator in plain words; "" = its natural read
+    "voice_instruct": "",         # optional delivery note for the whole Reel in plain words (Gemini, Qwen); "" = natural
+    "voice_name": "",             # optional Gemini narrator of the voice_gender (video/tts.GEMINI_VOICES); "" = default
     "landscape": "pan",           # pan (sharp wide pictures fill the screen and pan across) | framed (old floating look)
     # How the art we DRAW should look, in the words we send the image model. Real show pictures come first (owner,
     # 10 Dec 2026), so this reaches only the frames drawn for shots nothing real covers. Describe the look only
@@ -105,6 +106,11 @@ def resolve_style(spec: Any) -> Dict[str, Any]:
             # a different look for some scenes: {"hook": "neon", "3": "noir"} (role or scene number -> look)
             style[key] = {str(k).strip().lower().replace("scene_", ""): v for k, v in value.items()
                           if v in _CHOICES["grading"]}
+        elif key == "voice_name" and isinstance(value, str):
+            from .tts import GEMINI_VOICES
+
+            name = value.strip().capitalize()
+            style[key] = name if any(name in pool for pool in GEMINI_VOICES.values()) else ""
         elif key == "voice_instruct" and isinstance(value, str):
             style[key] = " ".join(value.split())[:200]
         elif key == "art_direction" and isinstance(value, str):
@@ -131,10 +137,14 @@ def style_limits() -> Dict[str, Any]:
                      + str(FREE_NEURONS_PER_DAY) + " free Neurons a day (reset 00:00 UTC) across every Reel and "
                      "carousel - get_playbook image_budget_today shows what is left. Named characters always use "
                      "flux-1-schnell whatever you pick, because FLUX.2 refuses to draw recognisable ones.",
-                     "voice_instruct": "max 200 chars, '' = off (the default). A delivery note in plain words for "
-                                       "the Qwen3-TTS narrator (Ryan), e.g. 'Tell it like a gripping story, low and "
-                                       "dramatic'. Only Qwen reads it; when Qwen cannot voice the Reel, the next voice "
-                                       "reads it plainly. The render report's voice_engine says who voiced it.",
+                     "voice_instruct": "max 200 chars, '' = off (the default). A delivery note for the whole Reel "
+                                       "in plain words, e.g. 'a gripping storyteller, low and dramatic'. The Gemini "
+                                       "narrator (first voice) acts it, and each scene's own 'delivery' note (Script "
+                                       "Writer) beats it for that scene; Qwen reads it too. The other voices read "
+                                       "plainly. The render report's voice_engine says who voiced it.",
+                     "voice_name": "'' = the default narrator (Fenrir, or Kore for the female voice). One of Gemini's "
+                                   "voices of the voice_gender: male Fenrir, Charon, Puck, Orus, Enceladus, Algenib; "
+                                   "female Kore, Aoede, Leda, Zephyr, Callirrhoe, Despina. Only Gemini uses it.",
                      "art_direction": "max 300 chars. How the art we DRAW should look. Characters are NOT drawn - we "
                                       "draw them badly, and a face a fan does not recognise costs more than a fetched "
                                       "one, so any scene showing a named character gets real anime art and the Neurons "

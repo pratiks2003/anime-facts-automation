@@ -1,4 +1,4 @@
-"""Narration (Qwen3-TTS, then Pocket TTS, then Chatterbox Turbo, then Kokoro ONNX) and word-level timings for karaoke captions.
+"""Narration (Gemini TTS, then Qwen3-TTS, then Pocket TTS, then Chatterbox Turbo, then Kokoro ONNX) and word-level timings for karaoke captions.
 
 Neither voice returns word timestamps, so each sentence is synthesised separately
 and its words are placed inside the measured speech span. Pauses inside a sentence
@@ -253,13 +253,25 @@ def time_passage(text: str, audio: np.ndarray, sr: int, offset: float) -> List[W
 # 1006) and only cost ~30 s a Reel. It still works where it is reachable: voice_provider "edge" puts it first again.
 # Aura-2 (Deepgram on Cloudflare Workers AI) stays off by default (it spends Neurons that drawing needs); voice_provider
 # "aura" (channel.json) or VOICE_PROVIDER=aura turns it back on.
-VOICE_PROVIDERS = ("qwen", "pocket", "chatterbox", "kokoro", "edge", "aura")
-DEFAULT_VOICE_PROVIDER = "qwen"
+# Gemini TTS leads since 10 Dec (owner: "use gemini ... if one [key] goes down use another"): it acts the script, a
+# delivery note per scene, and is free on our keys. The local engines stay behind it, unchanged.
+VOICE_PROVIDERS = ("gemini", "qwen", "pocket", "chatterbox", "kokoro", "edge", "aura")
+DEFAULT_VOICE_PROVIDER = "gemini"
 # Which engines a provider choice starts from; each falls through to the ones after it, Kokoro last.
 LOCAL_CHAIN = ("qwen", "pocket", "chatterbox")
-PROVIDER_CHAIN = {"qwen": LOCAL_CHAIN, "pocket": ("pocket", "chatterbox"), "chatterbox": ("chatterbox",), "kokoro": (),
-                  "edge": ("edge",) + LOCAL_CHAIN, "aura": ("aura",) + LOCAL_CHAIN}
-NARRATE_ORDER = ("aura", "edge", "qwen", "pocket", "chatterbox")  # the order Narrator tries the engines it was given
+PROVIDER_CHAIN = {"gemini": ("gemini",) + LOCAL_CHAIN, "qwen": LOCAL_CHAIN, "pocket": ("pocket", "chatterbox"),
+                  "chatterbox": ("chatterbox",), "kokoro": (), "edge": ("edge",) + LOCAL_CHAIN,
+                  "aura": ("aura",) + LOCAL_CHAIN}
+NARRATE_ORDER = ("aura", "edge", "gemini", "qwen", "pocket", "chatterbox")  # the order Narrator tries its engines
+GEMINI_TTS_MODEL = "gemini-3.8-flash-tts"
+GEMINI_TTS_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+# Gemini's prebuilt voices the agents may pick (style voice_name), by gender. The first of each is the default.
+GEMINI_VOICES = {"male": ["Fenrir", "Charon", "Puck", "Orus", "Enceladus", "Algenib"],
+                 "female": ["Kore", "Aoede", "Leda", "Zephyr", "Callirrhoe", "Despina"]}
+GEMINI_DEFAULT_DELIVERY = ("a gripping anime storyteller telling a friend a story: natural and expressive, the "
+                           "feeling follows the words, never flat or read out")
+GEMINI_TIMEOUT = 150.0  # s for the whole Reel in one request (a 40 s Reel came back in ~11-25 s)
+GEMINI_RETRY_WAIT = 25.0  # s: every key was rate-limited (free tier is a few requests a minute): one more round
 EDGE_VOICES = {"male": "en-US-AndrewMultilingualNeural", "female": "en-US-AvaMultilingualNeural"}
 EDGE_TIMEOUT = 60.0  # s per scene; slower means the service is struggling: the Reel moves on
 AURA_MODEL = "@cf/deepgram/aura-2-en"
@@ -399,6 +411,156 @@ class AuraVoice:
             idx = np.linspace(0, len(audio) - 1, int(len(audio) * SAMPLE_RATE / sr))
             audio = np.interp(idx, np.arange(len(audio)), audio).astype(np.float32)
         return audio
+
+
+def gemini_keys() -> List[str]:
+    """GEMINI_API_KEY, then GEMINI_API_KEY_2, _3... Google limits per project, so each must be another project/account."""
+    import os
+
+    keys = [os.environ.get("GEMINI_API_KEY", "")] + [os.environ.get(f"GEMINI_API_KEY_{n}", "") for n in range(2, 6)]
+    seen: List[str] = []
+    for k in keys:
+        if k.strip() and k.strip() not in seen:
+            seen.append(k.strip())
+    return seen
+
+
+def split_at_scenes(passages: List[str], audio: np.ndarray, sr: int, align=None) -> List[np.ndarray]:
+    """Cut one take of the whole Reel back into one piece per scene.
+
+    The recogniser places every word; each cut sits halfway between a scene's last word and the next scene's first.
+    Without it, the longest silences are taken as the scene breaks (Gemini leaves ~0.8-1 s between turns)."""
+    if len(passages) == 1:
+        return [audio]
+    counts = [len(p.split()) for p in passages]
+    cuts: List[int] = []
+    try:
+        if align is None:
+            from .align import align_words as align
+        times = align(" ".join(passages).split(), audio, sr)
+    except Exception:
+        times = None
+    if times:
+        i = 0
+        for n in counts[:-1]:
+            i += n
+            cuts.append(int((times[i - 1][1] + times[i][0]) / 2 * sr))
+    else:
+        s, e = speech_span(audio, sr)
+        gaps = sorted(find_pauses(audio, sr, s, e, min_gap=0.25), key=lambda g: g[0] - g[1])[: len(passages) - 1]
+        if len(gaps) < len(passages) - 1:
+            raise RuntimeError(f"could not find the {len(passages) - 1} scene breaks in the take")
+        cuts = [(a + b) // 2 for a, b in sorted(gaps)]
+    edges = [0] + cuts + [len(audio)]
+    pieces = [audio[a:b] for a, b in zip(edges, edges[1:])]
+    if any(len(p) < int(0.3 * sr) for p in pieces) or edges != sorted(edges):
+        raise RuntimeError("the scene breaks in the take do not line up with the script")
+    return pieces
+
+
+class GeminiVoice:
+    """Gemini TTS: the whole Reel in ONE request, each scene a turn with its own delivery note in plain words.
+
+    One request per Reel keeps us far inside the free tier's daily requests. Keys are tried in order (a rate-limited
+    or refused key moves to the next); when every key fails the Reel moves to the next voice. Free-tier content may be
+    used by Google to improve its products (the owner knows: our scripts are public anyway)."""
+
+    def __init__(self, keys: List[str], opener=None, sleep=None, timeout: float = GEMINI_TIMEOUT,
+                 voice_name: str = "", delivery: str = "", align=None):
+        import time
+        import urllib.request
+
+        self.keys = list(keys)
+        self._opener = opener or urllib.request.urlopen
+        self._sleep = sleep or time.sleep
+        self.timeout = timeout
+        self.voice_name = voice_name
+        self.delivery = " ".join((delivery or "").split())[:300]
+        self._align = align
+        self._pieces: dict = {}
+        self.key_used = 0
+
+    @classmethod
+    def from_env(cls, voice_name: str = "", delivery: str = "") -> Optional["GeminiVoice"]:
+        keys = gemini_keys()
+        return cls(keys, voice_name=voice_name, delivery=delivery) if keys else None
+
+    def speakers(self) -> dict:
+        return GEMINI_VOICES
+
+    def voice_label(self, voice: str) -> str:
+        pool = GEMINI_VOICES[voice_gender(voice)]
+        return self.voice_name if self.voice_name in pool else pool[0]
+
+    def body(self, passages: List[str], deliveries: List[str], voice: str) -> dict:
+        turns = [{"type": "text", "text": text + " ",
+                  "annotations": [{"type": "speech_metadata", "style": note or self.delivery or GEMINI_DEFAULT_DELIVERY}]}
+                 for text, note in zip(passages, deliveries)]
+        return {"model": GEMINI_TTS_MODEL, "input": turns, "response_format": {"type": "audio"},
+                "generation_config": {"speech_config": [{"voice": self.voice_label(voice)}]}}
+
+    def _request(self, key: str, body: dict) -> np.ndarray:
+        import base64
+        import io
+        import json as _json
+        import urllib.request
+
+        import soundfile as sf
+
+        req = urllib.request.Request(GEMINI_TTS_URL, data=_json.dumps(body).encode(), method="POST",
+                                     headers={"Content-Type": "application/json", "x-goog-api-key": key})
+        with self._opener(req, timeout=self.timeout) as resp:
+            reply = _json.loads(resp.read())
+        data = next((c["data"] for step in reply.get("steps", []) for c in step.get("content", []) if c.get("data")), "")
+        if not data:
+            raise RuntimeError("Gemini returned no audio")
+        audio, sr = sf.read(io.BytesIO(base64.b64decode(data)), dtype="float32")
+        if audio.ndim > 1:
+            audio = audio.mean(axis=1)
+        if sr != SAMPLE_RATE:
+            idx = np.linspace(0, len(audio) - 1, int(len(audio) * SAMPLE_RATE / sr))
+            audio = np.interp(idx, np.arange(len(audio)), audio).astype(np.float32)
+        return audio
+
+    def prepare(self, scenes: List[dict], voice: str) -> None:
+        """Voice the whole Reel now; synthesize() then hands back each scene's piece."""
+        import urllib.error
+
+        passages = [" ".join(split_sentences(str(sc.get("narration") or ""))) for sc in scenes]
+        spoken = [(p, " ".join(str(sc.get("delivery") or "").split())[:300]) for p, sc in zip(passages, scenes) if p]
+        if not spoken:
+            raise RuntimeError("nothing to say")
+        body = self.body([p for p, _ in spoken], [d for _, d in spoken], voice)
+        errors: List[str] = []
+        for attempt in range(2):
+            limited = False
+            for n, key in enumerate(self.keys, start=1):
+                try:
+                    audio = self._request(key, body)
+                    pieces = split_at_scenes([p for p, _ in spoken], audio, SAMPLE_RATE, align=self._align)
+                    self._pieces = {p: a for (p, _), a in zip(spoken, pieces)}
+                    self.key_used = n
+                    return
+                except urllib.error.HTTPError as exc:
+                    limited = limited or exc.code == 429
+                    errors.append(f"key {n}: HTTP {exc.code}")
+                except Exception as exc:  # a timeout, no audio, breaks not found: the next key gets a go
+                    errors.append(f"key {n}: {type(exc).__name__}: {str(exc)[:80]}")
+            if not limited or attempt:
+                break
+            self._sleep(GEMINI_RETRY_WAIT)
+        raise RuntimeError("Gemini could not voice the Reel (" + "; ".join(errors)[:300] + ")")
+
+    def synthesize(self, text: str, voice: str) -> np.ndarray:
+        if text not in self._pieces:
+            raise RuntimeError("Gemini has no take for this passage")
+        return self._pieces[text]
+
+    def summary(self) -> str:
+        return f"{GEMINI_TTS_MODEL}, key {self.key_used} of {len(self.keys)}"
+
+    def close(self) -> None:
+        self._pieces = {}
 
 
 class GarbledTake(RuntimeError):
@@ -778,13 +940,14 @@ class Narrator:
     def __init__(self, model_file: Path = MODEL_FILE, voices_file: Path = VOICES_FILE, aura: Optional[AuraVoice] = None,
                  chatterbox: Optional[ChatterboxVoice] = None, edge: Optional[EdgeVoice] = None,
                  qwen: Optional[QwenVoice] = None, pocket: Optional[PocketVoice] = None,
-                 narration_budget: float = NARRATION_BUDGET, clock=None):
+                 gemini: Optional[GeminiVoice] = None, narration_budget: float = NARRATION_BUDGET, clock=None):
         import time
 
         self._model_file, self._voices_file = model_file, voices_file
         self._kokoro = None
         self.aura = aura
         self.edge = edge
+        self.gemini = gemini
         self.qwen = qwen
         self.pocket = pocket
         self.chatterbox = chatterbox
@@ -817,6 +980,8 @@ class Narrator:
             return self.aura.synthesize(apply_pronunciations(text, self.respell, joined=True), aura_voice_for(voice))
         if self.backend == "edge":  # plain text only (the service refuses custom SSML)
             return self.edge.synthesize(apply_pronunciations(text, self.respell, joined=True), voice, speed)
+        if self.backend == "gemini":  # plain text: Gemini says the names itself, respellings only confuse it
+            return self.gemini.synthesize(text, voice)
         if self.backend in ("qwen", "pocket", "chatterbox"):  # joined respelling: Kokoro's phoneme smoothing does not apply
             return getattr(self, self.backend).synthesize(apply_pronunciations(text, self.respell, joined=True), voice)
         engine = self._kokoro_engine()
@@ -837,7 +1002,7 @@ class Narrator:
         return self.narrate(scenes, voice=pick_voice(KOKORO_VOICES, seed), speed=speed)
 
     def narrate(self, scenes: List[dict], voice: str = "am_fenrir", speed: float = 1.1) -> Narration:
-        """The whole Reel in ONE voice: Aura / Edge (only when switched on), Qwen, Pocket, Chatterbox, then Kokoro.
+        """The whole Reel in ONE voice: Aura / Edge (only when switched on), Gemini, Qwen, Pocket, Chatterbox, then Kokoro.
 
         Any failure part-way (an error, empty or short audio, a timeout, an engine past its time budget) re-voices the
         WHOLE Reel with the next engine: a Reel never mixes two voices. voice is a Kokoro name (am_fenrir / af_heart);
@@ -863,6 +1028,9 @@ class Narrator:
                 engine.budget = min(engine.budget, left)
             self.backend, self.voice_used = name, self._voice_label(name, voice)
             try:
+                prepare = getattr(engine, "prepare", None)
+                if prepare:  # Gemini voices the whole Reel in one request first
+                    prepare(scenes, voice)
                 narration = self._narrate(scenes, voice, 1.0 if name == "aura" else speed)
                 check_take(name, scenes, narration)
                 summary = getattr(engine, "summary", None)

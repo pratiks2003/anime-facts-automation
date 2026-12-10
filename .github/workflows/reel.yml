@@ -49,7 +49,9 @@ jobs:
       SERPKITE_API_KEY: ${{ secrets.SERPKITE_API_KEY }} # optional: Google Images, last resort (video/image_search.py)
       SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }} # optional: Google Images, second provider (250 free searches/month)
       TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }} # optional: TMDB read-access token (free, non-commercial, attribution)
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} # Visual QA agent (free tier)
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} # Visual QA agent + the narrator (Gemini TTS, free tier)
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }} # optional: narrator key from ANOTHER Google project (limits are per project)
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }} # optional: a third project
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

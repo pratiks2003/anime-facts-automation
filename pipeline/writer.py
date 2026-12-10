@@ -104,7 +104,8 @@ Return ONLY JSON matching this shape:
 {"title": str, "mood": "hype"|"mystery"|"sad"|"default",
  "scenes": [{"role": "hook"|"fact"|"twist"|"rank"|"theory"|"what_if"|"outro", "headline": str, "emphasis": [str],
              "tag": str (optional), "narration": str, "knowledge_ids": [str], "image_style": "character"|"scene",
-             "image_source": "official"|"ai", "image_subject": str, "image_prompt": str}],
+             "image_source": "official"|"ai", "image_subject": str, "image_prompt": str,
+             "delivery": str (optional: how the narrator says this scene, in plain words)}],
  "caption": str, "hashtags": [str]}
 The first scene's role is "hook" and the last is "outro"."""
 
@@ -288,6 +289,8 @@ def normalise(raw: dict, script_id: str, anime: str, format_name: str) -> dict:
         for key in ("headline", "narration", "tag"):
             if key in scene:
                 scene[key] = clean_text(scene[key])
+        if "delivery" in scene:  # how the narrator should say this scene (Gemini acts it); plain words, short
+            scene["delivery"] = " ".join(str(scene.get("delivery") or "").split())[:300]
         headline = str(scene.get("headline", "")).strip()
         scene["headline"] = headline[:HEADLINE_MAX]
         words = {w.strip(".,!?'\"").upper() for w in headline.split()}

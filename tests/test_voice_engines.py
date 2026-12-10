@@ -1,4 +1,4 @@
-"""Narration engines (10 Dec): Qwen3-TTS, then Pocket TTS, then Chatterbox Turbo, then Kokoro; Edge and Aura only
+"""Narration engines (10 Dec): Gemini TTS, then Qwen3-TTS, then Pocket TTS, then Chatterbox Turbo, then Kokoro; Edge and Aura only
 when switched on.
 
 One Reel is always voiced by one engine. No real engine is ever reached here: all of them are faked.
@@ -133,17 +133,18 @@ class ProviderOrderTests(unittest.TestCase):
 
 
 class SwitchTests(unittest.TestCase):
-    def test_qwen_leads_by_default_edge_and_aura_off(self):
+    def test_gemini_leads_by_default_then_the_local_voices(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("VOICE_PROVIDER", None)
-            self.assertEqual(voice_provider({}), "qwen")
-            self.assertEqual(voice_provider(None), "qwen")
-            self.assertEqual(voice_provider({"voice_provider": "robot"}), "qwen")
+            self.assertEqual(voice_provider({}), "gemini")
+            self.assertEqual(voice_provider(None), "gemini")
+            self.assertEqual(voice_provider({"voice_provider": "robot"}), "gemini")
             channel = json.loads((tts.PROJECT_ROOT / "channel.json").read_text())
-            self.assertEqual(voice_provider(channel), "qwen")
-            self.assertEqual(PROVIDER_CHAIN["qwen"], ("qwen", "pocket", "chatterbox"))  # then Kokoro
-            self.assertNotIn("aura", PROVIDER_CHAIN["qwen"])
-            self.assertNotIn("edge", PROVIDER_CHAIN["qwen"])
+            self.assertEqual(voice_provider(channel), "gemini")
+            self.assertEqual(PROVIDER_CHAIN["gemini"], ("gemini", "qwen", "pocket", "chatterbox"))  # then Kokoro
+            self.assertEqual(PROVIDER_CHAIN["qwen"], ("qwen", "pocket", "chatterbox"))
+            self.assertNotIn("aura", PROVIDER_CHAIN["gemini"])
+            self.assertNotIn("edge", PROVIDER_CHAIN["gemini"])
 
     def test_edge_can_be_switched_back_on(self):
         os.environ.pop("VOICE_PROVIDER", None)

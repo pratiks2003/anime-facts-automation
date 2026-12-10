@@ -586,12 +586,15 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
     sources_note, unverified, missing = sources_for(ids, extra_records)
 
     t0 = time.time()
-    from .tts import PROVIDER_CHAIN, AuraVoice, ChatterboxVoice, EdgeVoice, PocketVoice, QwenVoice, voice_provider
+    from .tts import (PROVIDER_CHAIN, AuraVoice, ChatterboxVoice, EdgeVoice, GeminiVoice, PocketVoice, QwenVoice,
+                      voice_provider)
 
-    # Qwen -> Pocket -> Chatterbox -> Kokoro by default; Edge or Aura lead only when voice_provider / VOICE_PROVIDER names them
+    # Gemini -> Qwen -> Pocket -> Chatterbox -> Kokoro by default; Edge or Aura lead only when voice_provider / VOICE_PROVIDER names them
     chain = PROVIDER_CHAIN[voice_provider(channel)]
     narrator = Narrator(aura=AuraVoice.from_env() if "aura" in chain else None,
                         edge=EdgeVoice.from_env() if "edge" in chain else None,
+                        gemini=GeminiVoice.from_env(voice_name=style.get("voice_name", ""),
+                                                    delivery=style.get("voice_instruct", "")) if "gemini" in chain else None,
                         qwen=QwenVoice.from_env(instruct=style.get("voice_instruct", "")) if "qwen" in chain else None,
                         pocket=PocketVoice.from_env() if "pocket" in chain else None,
                         chatterbox=ChatterboxVoice.from_env() if "chatterbox" in chain else None)

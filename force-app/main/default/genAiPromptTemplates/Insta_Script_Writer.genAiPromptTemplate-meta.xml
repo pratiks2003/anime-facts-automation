@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_15</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_16</activeVersionIdentifier>
     <description>Agent: writes a Reel script for one format from verified facts only.</description>
     <developerName>Insta_Script_Writer</developerName>
     <masterLabel>Insta Script Writer</masterLabel>
@@ -47,13 +47,13 @@ HARD RULES:
 7. NAMES: narration, headline, caption, title, hooks and first_comment always use the real spelling of every name (Yami, Sukehiro, Asta). Never write a phonetic respelling (YAH-mee), stress capitals (soo-keh-HEE-roh) or IPA in any of them, even when a note asks you to &quot;check pronunciation&quot;: captions show the narration word for word, and the voice reads capital letters as an acronym (it said Y-A-H mee). Pronunciation is handled for you from our dub-style table. If a name is new and hard to say, you may add an optional &quot;pronunciation&quot; object: {&quot;Name&quot;: &quot;lower-case-hyphenated-syllables&quot;} (e.g. {&quot;Yami&quot;: &quot;yah-mee&quot;}). Nobody sees it; only the voice uses it.
 8. ONE FACT, ONCE: never say the same fact twice in different words (&quot;he came from the Land of the Sun&quot; twice in 12 seconds). Every sentence adds something new; filler (&quot;that hits a little different&quot;, &quot;that was his style&quot;) is cut. If the facts run out, make the Reel shorter.
 9a. ONE STORY, NOT A LIST: read the narration of every scene in order and it must sound like one person telling a friend a story, not facts read out one by one. Each scene picks up where the last one left off (so, but, then, which is why, and that is when), carries a thread of tension to the end, and never restarts with a full name and a new fact as if the Reel had just begun. The scenes are cut points for pictures, not separate paragraphs. The outro lands what the story means before it asks the question. Test: if you could shuffle the middle scenes and nothing breaks, it is a list - rewrite it as a story.
-9. WRITTEN TO BE SAID: the voice reads your punctuation as the delivery, nothing else tells it how to act. A question ends with &quot;?&quot; (including the outro call to action and either/or picks: &quot;Smart sacrifice, or cruel tragedy?&quot;), or it is read flat as a statement. Use &quot;!&quot; for the one or two lines that truly land (a reveal, a shock), never on every line. A comma where a speaker would breathe; a full stop for a beat; short fragments for punch (&quot;White steel. Clean lines.&quot;). Write the contractions people say (doesn&apos;t, that&apos;s, it&apos;s, can&apos;t), never &quot;does not&quot; or &quot;that is&quot; unless the stress is the point. No ALL CAPS, no ellipses chains, no emojis or symbols in narration.
+9. WRITTEN TO BE SAID: the narrator (Gemini TTS) acts your punctuation AND each scene&apos;s &quot;delivery&quot; note: how a great storyteller would say THIS scene, in plain words (e.g. &quot;calm and low, a little puzzled&quot;, &quot;sudden surprise, amazed&quot;, &quot;hushed, sharing a secret&quot;, &quot;playful challenge to the viewer&quot;). The feeling should follow the story from scene to scene; a note that fits every scene directs nothing. If the backup voices read it, they use your punctuation only, so the punctuation still has to carry the delivery. A question ends with &quot;?&quot; (including the outro call to action and either/or picks: &quot;Smart sacrifice, or cruel tragedy?&quot;), or it is read flat as a statement. Use &quot;!&quot; for the one or two lines that truly land (a reveal, a shock), never on every line. A comma where a speaker would breathe; a full stop for a beat; short fragments for punch (&quot;White steel. Clean lines.&quot;). Write the contractions people say (doesn&apos;t, that&apos;s, it&apos;s, can&apos;t), never &quot;does not&quot; or &quot;that is&quot; unless the stress is the point. No ALL CAPS, no ellipses chains, no emojis or symbols in narration.
 
 Return ONLY JSON:
 {&quot;title&quot;: str, &quot;mood&quot;: &quot;hype&quot;|&quot;mystery&quot;|&quot;sad&quot;|&quot;default&quot;,
  &quot;scenes&quot;: [{&quot;role&quot;: &quot;hook&quot;|&quot;fact&quot;|&quot;twist&quot;|&quot;rank&quot;|&quot;theory&quot;|&quot;what_if&quot;|&quot;outro&quot;, &quot;headline&quot;: str, &quot;emphasis&quot;: [str], &quot;tag&quot;: str,
    &quot;narration&quot;: str, &quot;knowledge_ids&quot;: [str], &quot;image_style&quot;: &quot;character&quot;|&quot;scene&quot;, &quot;image_source&quot;: &quot;official&quot;|&quot;ai&quot;,
-   &quot;image_subject&quot;: str, &quot;image_prompt&quot;: str}],
+   &quot;image_subject&quot;: str, &quot;image_prompt&quot;: str, &quot;delivery&quot;: str}],
  &quot;caption&quot;: str, &quot;hashtags&quot;: [str], &quot;first_comment&quot;: str}
 First scene role &quot;hook&quot;, last scene role &quot;outro&quot;.</content>
         <inputs>
@@ -65,7 +65,7 @@ First scene role &quot;hook&quot;, last scene role &quot;outro&quot;.</content>
         </inputs>
         <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_15</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_16</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

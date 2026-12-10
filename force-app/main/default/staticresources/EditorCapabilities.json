@@ -136,6 +136,7 @@
    "transition": "glitch",
    "voice_gender": "male",
    "voice_instruct": "",
+   "voice_name": "",
    "voice_speed": 1.1,
    "watermark": "SENPAI SECRETS"
   },
@@ -217,7 +218,8 @@
    "grading_note": "grading runs over EVERY picture - fetched frame, official clip and drawn shot alike - so a Reel cannot end up in two visual languages. One floor you cannot switch off: when a Reel is built entirely from fetched pictures, 'none' becomes 'cinematic', the gentlest house look. Other people's frames published untouched are not ours; a light grade makes the Reel read as one piece without pushing the art far enough to disfigure a face (owner, 9 Dec). Pick any other grade and it stands, and on a Reel we drew ourselves 'none' stands too.",
    "image_model": "which model draws the frames: flux-1-schnell (~65 Neurons a portrait), flux-2-klein-4b (~142 Neurons a portrait), flux-2-dev (~820 Neurons a portrait), flux-2-klein-9b (~1442 Neurons a portrait). '' = flux-2-klein-4b. The account shares 10000 free Neurons a day (reset 00:00 UTC) across every Reel and carousel - get_playbook image_budget_today shows what is left. Named characters always use flux-1-schnell whatever you pick, because FLUX.2 refuses to draw recognisable ones.",
    "name": "max 40 chars",
-   "voice_instruct": "max 200 chars, '' = off (the default). A delivery note in plain words for the Qwen3-TTS narrator (Ryan), e.g. 'Tell it like a gripping story, low and dramatic'. Only Qwen reads it; when Qwen cannot voice the Reel, the next voice reads it plainly. The render report's voice_engine says who voiced it.",
+   "voice_instruct": "max 200 chars, '' = off (the default). A delivery note for the whole Reel in plain words, e.g. 'a gripping storyteller, low and dramatic'. The Gemini narrator (first voice) acts it, and each scene's own 'delivery' note (Script Writer) beats it for that scene; Qwen reads it too. The other voices read plainly. The render report's voice_engine says who voiced it.",
+   "voice_name": "'' = the default narrator (Fenrir, or Kore for the female voice). One of Gemini's voices of the voice_gender: male Fenrir, Charon, Puck, Orus, Enceladus, Algenib; female Kore, Aoede, Leda, Zephyr, Callirrhoe, Despina. Only Gemini uses it.",
    "watermark": "max 40 chars, '' for none"
   }
  }

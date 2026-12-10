@@ -19,6 +19,17 @@ from video import tts
 from video.tts import (CHATTERBOX_REFERENCES, EDGE_VOICES, PROVIDER_CHAIN, ChatterboxVoice, EdgeVoice, Narrator,
                        VoiceTooSlow, voice_gender, voice_provider)
 
+_TAKE_CHECK = mock.patch.object(tts, "check_take", lambda *a, **k: None)  # fake audio: the take check has its own tests
+
+
+def setUpModule():
+    _TAKE_CHECK.start()
+
+
+def tearDownModule():
+    _TAKE_CHECK.stop()
+
+
 SCENES = [{"role": "hook", "headline": "h", "narration": "Rukia trained hard. Then she won."},
           {"role": "fact", "headline": "f", "narration": "Yoruichi watched."},
           {"role": "outro", "headline": "o", "narration": "Follow for more."}]
@@ -82,7 +93,7 @@ class ProviderOrderTests(unittest.TestCase):
         cb = FakeChatterbox()
         n, _ = narrator(chatterbox=cb)
         n.narrate(SCENES, voice="am_fenrir")
-        self.assertIn("Roo-kee-ah trained hard.", cb.calls[0][0])
+        self.assertIn("Rookeeah trained hard.", cb.calls[0][0])
         self.assertNotIn("ˈ", cb.calls[0][0])  # no Kokoro phonemes
 
     def test_error_moves_whole_reel_to_kokoro(self):
@@ -324,7 +335,7 @@ class EdgeOrderTests(unittest.TestCase):
         self.assertEqual(len(edge.calls), 3)
         self.assertEqual(cb.calls, [])
         self.assertEqual(kokoro.calls, [])
-        self.assertIn("Roo-kee-ah", edge.calls[0][0])  # text respelling, plain text
+        self.assertIn("Rookeeah", edge.calls[0][0])  # joined respelling (10 Dec: hyphens were read as separate words)
 
     def test_edge_failure_mid_reel_revoices_whole_reel_with_chatterbox(self):
         edge, cb = FakeEdge(fail_on=3), FakeChatterbox()  # dies on the last scene
@@ -454,7 +465,7 @@ class LocalChainTests(unittest.TestCase):
         self.assertEqual((n.backend, n.voice_used), ("qwen", "Ryan"))
         self.assertEqual(len(q.calls), 3)
         self.assertEqual((p.calls, cb.calls, kokoro.calls), ([], [], []))
-        self.assertIn("Roo-kee-ah trained hard.", q.calls[0][0])  # pronunciations go through apply_pronunciations
+        self.assertIn("Rookeeah trained hard.", q.calls[0][0])  # pronunciations go through apply_pronunciations
         self.assertEqual(n.credit, "")  # Apache-2.0: no credit line
 
     def test_female_chain_starts_at_pocket_eve(self):
@@ -702,3 +713,35 @@ class FeatureTagTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TakeCheckTests(unittest.TestCase):
+    """A garbled take (repeated/invented words, most words missing) moves the Reel to the next voice."""
+
+    def narration(self):
+        return tts.Narration(np.zeros(1000, dtype=np.float32), 24000, [])
+
+    def test_good_take_is_kept(self):
+        real = _TAKE_CHECK.temp_original
+        real("qwen", SCENES, self.narration(), quality=lambda *a: (0.98, 1.13))
+
+    def test_repeated_words_are_refused(self):
+        real = _TAKE_CHECK.temp_original
+        with self.assertRaises(tts.GarbledTake):
+            real("qwen", SCENES, self.narration(), quality=lambda *a: (0.8, 2.1))
+
+    def test_missing_words_are_refused(self):
+        real = _TAKE_CHECK.temp_original
+        with self.assertRaises(tts.GarbledTake):
+            real("qwen", SCENES, self.narration(), quality=lambda *a: (0.4, 1.2))
+
+    def test_no_recogniser_means_no_verdict(self):
+        real = _TAKE_CHECK.temp_original
+        real("qwen", SCENES, self.narration(), quality=lambda *a: (None, 0.0))
+
+    def test_joined_respelling_for_modern_engines(self):
+        self.assertEqual(tts.joined_form("Shee-kah-mah-roo"), "Sheekahmahroo")
+        self.assertEqual(tts.apply_pronunciations("Shikamaru won.", {"Shikamaru": "Shee-kah-mah-roo"}, joined=True),
+                         "Sheekahmahroo won.")
+        self.assertEqual(tts.apply_pronunciations("Shikamaru won.", {"Shikamaru": "Shee-kah-mah-roo"}),
+                         "Shee-kah-mah-roo won.")

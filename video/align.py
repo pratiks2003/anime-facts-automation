@@ -95,3 +95,23 @@ def align_words(words: List[str], audio: np.ndarray, sr: int, min_match: float =
             cursor += span
         i = j
     return [(round(s, 3), round(max(e, s + 0.05), 3)) for s, e in times]
+
+
+def take_quality(text: str, audio: np.ndarray, sr: int) -> Tuple[Optional[float], float]:
+    """(share of the script's lower-case words heard in order, words heard / words written) for a whole take.
+
+    Names (capitalised words) are left out of the share: tiny.en mishears them even when they are said right. None
+    when the recogniser is unavailable."""
+    model = _load()
+    if model is None:
+        return None, 0.0
+    segments, _ = model.transcribe(_resample(audio, sr), language="en", beam_size=1, condition_on_previous_text=False,
+                                   vad_filter=False)
+    heard = [_norm(w) for seg in segments for w in seg.text.split() if _norm(w)]
+    written = [w for w in text.split() if _norm(w)]
+    plain = [_norm(w) for w in written if not w[:1].isupper()]
+    if not written:
+        return None, 0.0
+    matcher = difflib.SequenceMatcher(None, plain, heard, autojunk=False)
+    found = sum(b.size for b in matcher.get_matching_blocks()) / max(1, len(plain))
+    return round(found, 3), round(len(heard) / len(written), 3)

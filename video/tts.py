@@ -91,12 +91,25 @@ def split_doubled(text: str) -> str:
     return DOUBLED.sub(lambda m: f"{m.group(1)} {m.group(1)}", text)
 
 
-def apply_pronunciations(text: str, respell: dict) -> str:
-    """Replace hard names with phonetic spellings (affects audio only, never captions)."""
+def joined_form(spoken: str) -> str:
+    """"Shee-kah-mah-roo" -> "Sheekahmahroo": one word per name word.
+
+    The hyphenated syllables were made for Kokoro, whose phonemes we smooth (one_stress). Qwen, Pocket, Chatterbox and
+    Edge read each hyphenated piece as its own word: the owner heard "shii kaa maa ruu, kuu chii kii" (10 Dec), and a
+    recogniser heard Pocket say "Shikama Roo ... Rooki A. Kuchi Kiki". Joined, Pocket was heard as "Shikamaru ...
+    Rukia Kuchiki ... Yoruichi"."""
+    from video.pronounce import spoken_form
+
+    return " ".join(w.replace("-", "") for w in spoken_form(spoken).split())
+
+
+def apply_pronunciations(text: str, respell: dict, joined: bool = False) -> str:
+    """Replace hard names with phonetic spellings (affects audio only, never captions). joined: no hyphens inside a
+    name (every engine except Kokoro, which reads phonemes)."""
     from video.pronounce import spoken_form
 
     for word, spoken in respell.items():
-        said = spoken_form(spoken)
+        said = joined_form(spoken) if joined else spoken_form(spoken)
         text = re.sub(rf"\b{re.escape(word)}\b", lambda _m, said=said: said, text, flags=re.IGNORECASE)
     return split_doubled(text)  # after the dictionary, so an explicit respelling still wins
 
@@ -386,6 +399,37 @@ class AuraVoice:
             idx = np.linspace(0, len(audio) - 1, int(len(audio) * SAMPLE_RATE / sr))
             audio = np.interp(idx, np.arange(len(audio)), audio).astype(np.float32)
         return audio
+
+
+class GarbledTake(RuntimeError):
+    """The recogniser heard something other than the script: repeated or invented words, or most words missing."""
+
+
+TAKE_MIN_FOUND = 0.75      # share of the script's ordinary (lower-case) words the recogniser must hear
+TAKE_MAX_LENGTH = 1.35     # words heard / words written; good takes sit at 1.0-1.2 (names split into pieces)
+
+
+def check_take(engine: str, scenes: List[dict], narration: "Narration", quality=None) -> None:
+    """Listen to a finished take and refuse a garbled one, so narrate() moves the Reel to the next voice.
+
+    10 Dec, Qwen "Ryan" on name-heavy lines: "Tch, tch, tch, tch, tch, Meru forfeited the tamari", a sentence said twice
+    ("... never rushed. Yobi wa uchiki never rushed"), "Then she go Maru for fat it". Heard/written was 1.45-2.1 for
+    those and 1.0-1.2 for every good take. Names are left out of the found-share: the recogniser mishears them even when
+    they are said right. Skipped when the recogniser is unavailable (no worse than before)."""
+    text = " ".join(str(sc.get("narration") or "") for sc in scenes)
+    try:
+        from .align import take_quality
+
+        found, length = (quality or take_quality)(text, narration.audio, narration.sample_rate)
+    except Exception as exc:
+        print(f"[tts] take not checked ({type(exc).__name__})")
+        return
+    if found is None:
+        return
+    print(f"[tts] {engine} take: {found:.0%} of the words heard, {length:.2f}x as many words as written")
+    if found < TAKE_MIN_FOUND or length > TAKE_MAX_LENGTH:
+        raise GarbledTake(f"the recogniser heard {found:.0%} of the words and {length:.2f}x as many words as written "
+                          f"(repeated, invented or missing words)")
 
 
 class VoiceTooSlow(RuntimeError):
@@ -770,11 +814,11 @@ class Narrator:
 
     def synthesize(self, text: str, voice: str, speed: float) -> np.ndarray:
         if self.backend == "aura":
-            return self.aura.synthesize(apply_pronunciations(text, self.respell), aura_voice_for(voice))
+            return self.aura.synthesize(apply_pronunciations(text, self.respell, joined=True), aura_voice_for(voice))
         if self.backend == "edge":  # plain text only (the service refuses custom SSML)
-            return self.edge.synthesize(apply_pronunciations(text, self.respell), voice, speed)
-        if self.backend in ("qwen", "pocket", "chatterbox"):  # plain respelling: Kokoro's phoneme smoothing does not apply
-            return getattr(self, self.backend).synthesize(apply_pronunciations(text, self.respell), voice)
+            return self.edge.synthesize(apply_pronunciations(text, self.respell, joined=True), voice, speed)
+        if self.backend in ("qwen", "pocket", "chatterbox"):  # joined respelling: Kokoro's phoneme smoothing does not apply
+            return getattr(self, self.backend).synthesize(apply_pronunciations(text, self.respell, joined=True), voice)
         engine = self._kokoro_engine()
         try:
             phonemes = kokoro_phonemes(text, self.respell, lambda t: engine.tokenizer.phonemize(t, "en-us"))
@@ -820,6 +864,7 @@ class Narrator:
             self.backend, self.voice_used = name, self._voice_label(name, voice)
             try:
                 narration = self._narrate(scenes, voice, 1.0 if name == "aura" else speed)
+                check_take(name, scenes, narration)
                 summary = getattr(engine, "summary", None)
                 print(f"[tts] Reel voiced by {name} ({self.voice_used})" + (f": {summary()}" if summary else ""))
                 return narration

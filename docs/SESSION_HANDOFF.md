@@ -27,17 +27,27 @@ verified fact" so the agents' search findings never reach scripts.
   terms bar AI use and need logo attribution -> NOT used. ANN RSS = news only.
 - Not yet verified: Salesforce search_the_web return shape; Reddit access terms (keep Reddit out until checked).
 
-**Build plan (in order; tick as done):**
-1. [ ] Season list: daily AniList pull of the current season -> knowledge/season.json + Anime__c fields.
-2. [ ] Episode desk: newest aired episode summary per airing show (Wikipedia episode tables -> fan wiki), ingested with
-       the quote-verified extractor as episode facts (stable ids, episode no., air date), retried until found.
-3. [ ] Formats: Episode Breakdown, Before Next Episode, Season So Far, Fans Are Asking, Predictions, Hidden Gem, Bridge,
-       Anime vs Manga, Weekly Top 5; episode Reels leave the bank when the next episode airs; spoiler label.
-4. [ ] Pictures for episode N (fan wiki episode page images, Kitsu past ep 20, Shikimori/TMDB stills already pictures-only).
-5. [ ] Agents: "airing now" evidence, mission line with the owner's goal, remove "prefer established lore", fallback to
-       an airing show with fresh facts instead of One Piece/Black Clover/Bleach.
-6. [ ] Fan talk: AniList episode thread comments; agents' search links -> pipeline fetches the page and keeps only quotes.
-7. [ ] Dry-run test Reel on a fresh episode (R-TEST), then hand back to the owner to switch automation on.
+**Build status (night of 11 Dec):**
+1. [x] Season list: pipeline/episodes.py season_snapshot (AniList, airing in last 8 days or RELEASING, popularity >= 8000,
+       top 40) -> knowledge/season.json; episodes.yml every 3 h (+ reel.yml runs the desk for the show it makes).
+2. [x] Episode desk: Wikipedia {{Episode list}} ShortSummary (matched by Japanese air date) -> fan wiki page found by its
+       air date (Summary/Synopsis/Plot/Premise sections) -> previous episode if the newest is not written up. Quote-verified
+       facts tagged episode / ep-N / aired-DATE, stable ids (e.g. BCS-001). First live run: 8 shows, 42 facts, 0 errors.
+       Coverage ~8 of 40 shows (smaller shows have no written summary yet) - the agents' links cover the rest.
+3. [x] Formats (planner.EPISODE_FORMATS + writer.FORMAT_GUIDE): Episode Breakdown, Fans Are Asking, Before Next Episode,
+       Predictions, Season So Far, Hidden Gem, Week In Anime. Spoiler label (new 'label' fx) + caption line. Bank:
+       script fresh_until_utc = next episode's air time -> posts first while fresh, dropped when stale (ReelQueue).
+4. [x] Pictures: the library's first stream is the episode's own fan wiki page + gallery (few stills the first days).
+5. [x] Agents: Planner evidence = owner's direction + AIRING NOW + FANS ARE SAYING (playbook airing_now). Agent v55:
+       search_the_web links put in the plan's brief become quote-verified facts (pipeline.episodes.ingest_url; streaming/social
+       sites blocked). Trend Analyst v7 prefers airing shows, Script Writer v18
+       (spoilers OK on current-season Reels, no process talk). No-plan fallback = newest told episode not in the bank.
+6. [x] Fan talk: AniList episode discussion threads, most-liked comments, crude filtered, no names (evidence only).
+       Desk run 48634978463 published it: 8 shows in playbook airing_now.fan_talk (checked in Salesforce).
+7. [ ] Dry-run test Reel R-TEST-20261211-1 (Episode Breakdown, Black Clover Season 2) - see result below.
+Not built (next session): SerpApi recap search for shows with no summary (250 free/month, shared with images);
+Anime vs Manga (fan wiki chapter-correspondence pages); Bridge format ("loved Bleach? watch this"); HQ "current
+season share" tile; Reddit (access terms not checked - keep out); verify Salesforce search_the_web output shape.
 Finales this season: 12-17 Dec. Late Dec - early Jan: Winter 2027 previews + Fall recaps.
 
 ---

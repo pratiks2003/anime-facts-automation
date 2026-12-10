@@ -10,7 +10,8 @@ Qwen 0.6B emotion model), CPU only.
       {"text": "...", "ref": "assets/voices/am_fenrir.flac", "out": "/tmp/x.wav", "seed": 7,
        "emo_text": "tense, hushed storyteller", "emo_alpha": 0.6}
       emo_text, emo_alpha (0..1, default 0.6), emo_vector (8 floats, instead of emo_text) and out are optional;
-      without out the WAV goes to a temp file whose path is in the reply.
+      without out the WAV goes to a temp file whose path is in the reply. Speed knobs, IndexTeam's defaults if absent:
+      num_beams (GPT beam search, 3) and diffusion_steps (s2mel flow-matching steps, 25).
   stdout, one JSON object per line:
       {"ready": true, "sr": 24000, "load_seconds": 41.2, "threads": 4, "peak_rss_mb": 7100}       (once, after loading)
       {"ok": true, "out": "...", "seconds": 120.4, "audio_seconds": 24.1, "emo_vector": [...], "peak_rss_mb": 9000}
@@ -40,6 +41,8 @@ FILES = ["config.yaml", "bpe.model", "gpt.pth", "s2mel.pth", "wav2vec2bert_stats
          "qwen0.6bemo4-merge/*", "LICENSE*"]
 # w2v-bert-2.0: the safetensors weights only (skips the 2.3 GB conformer_shaw.pt duplicate).
 W2V_FILES = ["config.json", "preprocessor_config.json", "model.safetensors"]
+DEFAULT_NUM_BEAMS = 3  # IndexTeam's defaults; fewer = faster on CPU, at some cost in quality
+DEFAULT_DIFFUSION_STEPS = 25
 DEFAULT_EMO_ALPHA = 0.6  # IndexTeam's advice for text-driven emotion: 0.6 or lower sounds natural
 
 
@@ -93,6 +96,16 @@ def main() -> int:
         proto.write(json.dumps(obj) + "\n")
         proto.flush()
 
+    # infer() hard-codes 25 diffusion steps; route the job's value into the flow-matching decoder instead.
+    steps = [DEFAULT_DIFFUSION_STEPS]
+    cfm = model.s2mel.models["cfm"]
+    cfm_inference = cfm.inference
+
+    def inference_with_steps(mu, x_lens, prompt, style, f0, n_timesteps, *args, **kwargs):
+        return cfm_inference(mu, x_lens, prompt, style, f0, steps[0], *args, **kwargs)
+
+    cfm.inference = inference_with_steps
+
     send({"ready": True, "sr": OUT_SR, "load_seconds": round(time.time() - t0, 2), "threads": torch.get_num_threads(),
           "peak_rss_mb": peak_rss_mb()})
     for line in sys.stdin:
@@ -105,13 +118,15 @@ def main() -> int:
             random.seed(seed)
             np.random.seed(seed)
             torch.manual_seed(seed)
+            steps[0] = int(job.get("diffusion_steps", DEFAULT_DIFFUSION_STEPS))
             emo_vector = job.get("emo_vector")
             if emo_vector is None and job.get("emo_text"):
                 # What infer(use_emo_text=True, emo_text=...) does internally; done here so the reply shows the vector.
                 emo_vector = list(model.qwen_emo.inference(job["emo_text"]).values())
             sr, pcm = model.infer(spk_audio_prompt=job["ref"], text=job["text"], output_path=None,
                                   emo_vector=emo_vector, emo_alpha=float(job.get("emo_alpha", DEFAULT_EMO_ALPHA)),
-                                  use_random=False, verbose=False)
+                                  use_random=False, verbose=False,
+                                  num_beams=int(job.get("num_beams", DEFAULT_NUM_BEAMS)))
             wav = torch.from_numpy(np.asarray(pcm, dtype=np.float32).reshape(-1) / 32768.0)
             if sr != OUT_SR:
                 wav = torchaudio.functional.resample(wav, sr, OUT_SR)

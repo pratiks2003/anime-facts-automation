@@ -10,6 +10,9 @@ on:
       save_venv_cache: { description: "Save the IndexTTS venv to the Actions cache", type: boolean, default: false }
       emo_text: { description: "Emotion description", required: false, default: "tense, hushed storyteller building suspense" }
       emo_alpha: { description: "Emotion strength 0..1", required: false, default: "0.6" }
+      num_beams: { description: "GPT beams (IndexTeam default 3; 1 is faster)", required: false, default: "3" }
+      diffusion_steps: { description: "s2mel steps (IndexTeam default 25; fewer is faster)", required: false, default: "25" }
+      out_name: { description: "WAV file name", required: false, default: "index_runner_cpu.wav" }
 
 permissions:
   contents: read
@@ -67,6 +70,9 @@ jobs:
         env:
           EMO_TEXT: ${{ inputs.emo_text }}
           EMO_ALPHA: ${{ inputs.emo_alpha }}
+          NUM_BEAMS: ${{ inputs.num_beams }}
+          DIFFUSION_STEPS: ${{ inputs.diffusion_steps }}
+          OUT_NAME: ${{ inputs.out_name }}
         run: |
           mkdir -p out
           python - <<'PY'
@@ -80,8 +86,9 @@ jobs:
                                stdout=subprocess.PIPE, text=True)
           ready = json.loads(p.stdout.readline())
           print("ready:", ready, flush=True)
-          job = {"text": text, "ref": "assets/voices/am_fenrir.flac", "seed": 7, "out": os.path.abspath("out/index_runner_cpu.wav"),
-                 "emo_text": os.environ["EMO_TEXT"], "emo_alpha": float(os.environ["EMO_ALPHA"])}
+          job = {"text": text, "ref": "assets/voices/am_fenrir.flac", "seed": 7, "out": os.path.abspath("out/" + os.path.basename(os.environ["OUT_NAME"])),
+                 "emo_text": os.environ["EMO_TEXT"], "emo_alpha": float(os.environ["EMO_ALPHA"]),
+                 "num_beams": int(os.environ["NUM_BEAMS"]), "diffusion_steps": int(os.environ["DIFFUSION_STEPS"])}
           p.stdin.write(json.dumps(job) + "\n"); p.stdin.flush()
           reply = json.loads(p.stdout.readline())
           print("reply:", reply, flush=True)
@@ -90,7 +97,7 @@ jobs:
           r = {"install_seconds": int(os.getenv("INSTALL_SECONDS") or -1), "venv_from_cache": os.getenv("INSTALL_SECONDS") is None,
                "download_seconds": int(os.environ["DOWNLOAD_SECONDS"]), "model_mb": int(os.environ["MODEL_MB"]),
                "load_seconds": ready.get("load_seconds"), "peak_rss_mb_after_load": ready.get("peak_rss_mb"),
-               "threads": ready.get("threads"), **{f"job_{k}": v for k, v in reply.items()},
+               "threads": ready.get("threads"), "num_beams": job["num_beams"], "diffusion_steps": job["diffusion_steps"], **{f"job_{k}": v for k, v in reply.items()},
                "worker_total_seconds": round(total, 1)}
           if reply.get("ok"):
               r["rtf"] = round(reply["seconds"] / reply["audio_seconds"], 2)

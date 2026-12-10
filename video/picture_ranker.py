@@ -38,6 +38,10 @@ Every picture is a candidate for ONE scene (given in the list). For EVERY pictur
   When the sentence names a character, a picture whose main character is ANYONE ELSE is 0-2 - even a teammate from
   the same squad or show (a Reel about Yami opened on Zora Ideale for 8 seconds). Look at the face, hair and outfit;
   if you are not sure it is the named character, say "unknown character" and score it 3.
+  The right character in the WRONG period is not a fit: when the sentence or direction is about a particular arc,
+  event or age (e.g. a teen exam match), a picture of the same characters older, in a sequel or a much later arc
+  (adults, their children, a wedding) is at most 4 - a Reel about Shikamaru's Part I exam opened on him married.
+  Say the period in "shows" when you can tell (e.g. "Shikamaru and Temari as adults, Boruto era").
 - "cheap": "cover" (book / volume / magazine cover, poster with big title), "text" (mostly text), "repeat" (same art
   as another candidate), "lowres" or null.
 Scenes:

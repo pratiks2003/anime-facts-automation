@@ -94,19 +94,29 @@ def accent_from(img: Image.Image, fallback: RGB = (226, 72, 58)) -> RGB:
 # ------------------------------------------------------------------ the looks
 
 def cinematic(img: Image.Image, warm: float = 1.0, teal: float = 1.0) -> Image.Image:
-    """Keep the anime art, grade it like film: teal shadows, warm highlights, grain, vignette.
+    """Keep the anime art, grade it like film: teal shadows, warm mid-tones, grain, vignette.
 
     The safe beautiful option - never uglier than the source, and the real colours survive
     (a viewer still recognises a character by hair colour).
+
+    10 Dec fix: the first version multiplied every pixel by up to 1.3x after stretching the
+    frame's range, so light skin and white shirts clipped to flat white (Temari's face on the
+    Shikamaru Reel). Now contrast is a gentle blend toward an S-curve, a pixel is never
+    brightened by more than a few percent, and the warm push sits in the mid-tones only.
     """
     a = _f(img)
-    l = _autolevel(_lum(a) / 255.0)[..., None]
-    s = l * l * (3 - 2 * l)                                   # smoothstep contrast
-    a = a * (0.55 + 0.75 * s)
-    a = a + np.array([-6, 4, 16], np.float32) * teal * (1 - s)
-    a = a + np.array([16, 6, -10], np.float32) * warm * s
-    a = _f(ImageEnhance.Color(_i(a)).enhance(1.12))
-    return _i(_grain(_vignette(a, 0.30), 4.5))
+    l0 = _lum(a) / 255.0
+    la = _autolevel(l0, 1, 99.5)
+    s = la * la * (3 - 2 * la)                                # smoothstep contrast
+    target = np.minimum(0.65 * l0 + 0.35 * s, l0 + 0.05)      # contrast, but highlights are never pushed up
+    gain = np.clip(target / np.maximum(l0, 1e-3), 0.55, 1.12)[..., None]
+    a = a * gain
+    s3 = s[..., None]
+    mid = (4 * s3 * (1 - s3))                                  # 1 in the mid-tones, 0 in blacks and whites
+    a = a + np.array([-6, 4, 16], np.float32) * teal * (1 - s3) * (1 - s3)
+    a = a + np.array([12, 5, -8], np.float32) * warm * mid
+    a = _f(ImageEnhance.Color(_i(a)).enhance(1.08))
+    return _i(_grain(_vignette(a, 0.28), 4.0))
 
 
 def duotone(img: Image.Image, accent: RGB | None = None, levels: int = 12,
@@ -304,6 +314,8 @@ def apply(img: Image.Image, look: str) -> Image.Image:
 SHADOW = np.array([26, 14, 52], dtype=np.float32)      # deep indigo
 HIGHLIGHT = np.array([255, 222, 236], dtype=np.float32)  # soft sakura pink
 INK_SENPAI = np.array([18, 10, 30], dtype=np.float32)
+CEL_COLOURS = 64  # flat cel colour, but enough steps that skin and sky do not band
+CEL_MIX = 0.6     # share of the cel colour; the rest is the picture's own smooth colour
 WORK_SIDE = 1080  # stylised at reel resolution, not at the source's (fast, and the same line weight everywhere)
 
 
@@ -339,11 +351,17 @@ def senpai(img: Image.Image, strength: float = 1.0) -> Image.Image:
     out = np.asarray(src, dtype=np.float32)
     if not is_line_art(src):
         flat = src.filter(ImageFilter.MedianFilter(3))
-        cel = flat.quantize(colors=32, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
-        # cel colour, softened back toward the original so gradients in skin and hair do not band
-        out = np.asarray(cel, dtype=np.float32) * 0.85 + np.asarray(flat, dtype=np.float32) * 0.15
-        edges = np.asarray(ImageOps.grayscale(src).filter(ImageFilter.FIND_EDGES), dtype=np.float32) / 255.0
-        ink = np.clip((edges - 0.18) * 2.5, 0.0, 1.0)[..., None] * 0.7 * strength
+        cel = flat.quantize(colors=CEL_COLOURS, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+        # cel colour, softened back toward the original so gradients in skin and hair do not band. 10 Dec: 32 colours
+        # at 85% made visible colour bands and turned pale faces into one flat white patch (Temari, Shikamaru Reel).
+        out = np.asarray(cel, dtype=np.float32) * CEL_MIX + np.asarray(flat, dtype=np.float32) * (1 - CEL_MIX)
+        # ink found on a lightly blurred copy and feathered, so JPEG noise and small sources do not become jagged
+        # stair-step lines once the picture is enlarged to fill the frame
+        edges = np.asarray(ImageOps.grayscale(src).filter(ImageFilter.GaussianBlur(0.8)).filter(ImageFilter.FIND_EDGES),
+                           dtype=np.float32) / 255.0
+        ink = np.clip((edges - 0.12) * 3.0, 0.0, 1.0)
+        ink = np.asarray(Image.fromarray((ink * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.7)),
+                         dtype=np.float32)[..., None] / 255.0 * 0.6 * strength
         out = out * (1 - ink) + INK_SENPAI * ink
     lum = (out @ np.array([0.299, 0.587, 0.114], dtype=np.float32))[..., None] / 255.0
     tint = SHADOW * (1 - lum) + HIGHLIGHT * lum

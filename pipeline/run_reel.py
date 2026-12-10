@@ -513,6 +513,7 @@ def repair_after_qa(sf, cid: str, format_name: str, plan, script: dict, manifest
 
 
 SCRIPT_BAR = 8.0
+DIRECTOR_NOTES_CHARS = 2400  # all of the Director's notes reach the rewrite
 FACT_TRIES = 3  # a revision costs seconds; a render costs about 15 minutes, so keep trying on the words
 
 
@@ -824,7 +825,11 @@ def _revise_once(sf, cid: str, format_name: str, plan, script: dict, result: dic
             "findings": fact_feedback(result, script, plan.facts),
         })
     if score is not None and score < SCRIPT_BAR:
-        issues.append(f"director score {score}/10 is below {SCRIPT_BAR}: " + "; ".join(map(str, (result.get("quality") or {}).get("notes") or []))[:400])
+        # every note, not the first 400 characters: on 10 Dec the cut-off dropped "the hook gives away the loss and the
+        # promotion in one breath", so three rewrites never fixed the hook (Shikamaru Reel, Q-20261210-152505)
+        notes = [str(n) for n in ((result.get("quality") or {}).get("notes") or [])]
+        issues.append(f"director score {score}/10 is below {SCRIPT_BAR}. Fix every note: "
+                      + " ".join(f"({k}) {n}" for k, n in enumerate(notes, 1))[:DIRECTOR_NOTES_CHARS])
     log("script gate (before render): " + json.dumps(issues, ensure_ascii=False)[:300])
     facts = [{k: f.get(k) for k in ("id", "anime", "title", "content", "source_url", "characters", "spoiler_level")}
              for f in plan.facts]

@@ -43,7 +43,8 @@ saying while it is on screen, then the frame.
 Most frames are real show pictures redrawn in our house art style (cel colour, ink lines, an indigo/sakura tint); a
 few may be drawn, only where no real picture covered the shot. So a frame being drawn is never itself the fault, and
 neither is the house style. Judge it exactly as you judge any other: right character, right show, good enough to post. If it is soft, mangled, off-model
-or wrong, say so plainly - that IS the fault, and it is worth saying.
+or wrong, say so plainly - that IS the fault, and it is worth saying. The style is not a fault, but what it does to a picture can be:
+a face washed out to flat white, visible colour bands, or jagged stair-step outlines make the shot cheap ("lowres").
 
 Judge every shot like a strict human editor:
 - on_screen: who/what is shown. Name anime characters when you recognise them.
@@ -51,6 +52,10 @@ Judge every shot like a strict human editor:
   (e.g. "the Elbaf mural"), that exact thing must be visible. Set matches=false (severity "minor") for shots that are
   merely generic when the sentence describes something specific, and say in "better" exactly what to show
   (a short description of the shot, e.g. "Elbaf mural horned figure").
+- Right characters in the wrong period do not match: if the sentence is about a particular arc, event or age, the
+  same characters older, in a sequel or a later arc (adults, their children, a wedding) is matches=false, minor.
+- The FIRST shot carries the hook and the LAST carries the payoff: if either is filler or the wrong period, the edit
+  is at most 6, however good the middle is.
 - Also fail a shot for: a different anime than {anime}; another creator's watermark or burned-in captions/subtitles;
   text-only / logo / title cards; rough sketches, storyboards or unfinished line art; merchandise, video-game or ad
   content; real-world photos; very low quality; nudity or gore.
@@ -66,10 +71,10 @@ Big on-screen words in the middle are OUR captions - ignore them.
 
 For every shot also set "cheap": "cover" (book / volume / magazine cover or poster with big title text), "framed" (small
 picture floating on a blurred background), "filler" (generic picture that says nothing about the sentence), "repeat" (same
-artwork as an earlier shot) or null. Cheap shots are swapped automatically, so tag every one you see.
+artwork as an earlier shot), "lowres" (soft, washed out, banded or jagged) or null. Cheap shots are swapped automatically, so tag every one you see.
 
 Return ONLY JSON: {{"shots": [{{"shot": n, "on_screen": str, "matches": bool, "severity": "major"|"minor"|null,
-"problem": str|null, "better": "what should be shown instead"|null, "cheap": "cover"|"framed"|"filler"|"repeat"|null}}],
+"problem": str|null, "better": "what should be shown instead"|null, "cheap": "cover"|"framed"|"filler"|"repeat"|"lowres"|null}}],
 "summary": "one sentence",
 "edit_score": 1-10, "up_to_mark": bool, "edit_notes": ["what would make this a better edit"]}}
 major = wrong character / wrong show / unsafe / watermark; minor = weak but acceptable."""
@@ -184,7 +189,7 @@ def review(renderer, narration, script: dict, gemini: Gemini, shot_sources: List
             idx = int(row.get("shot")) - 1
         except (TypeError, ValueError):
             continue
-        if 0 <= idx < len(shots) and str(row.get("cheap") or "").lower() in ("cover", "framed", "filler", "repeat"):
+        if 0 <= idx < len(shots) and str(row.get("cheap") or "").lower() in ("cover", "framed", "filler", "repeat", "lowres"):
             cheap.append((idx, str(row["cheap"]).lower(), str(row.get("better") or "")[:120], str(row.get("on_screen") or "")))
         if 0 <= idx < len(shots) and row.get("matches") is False and row.get("better"):
             weak.append((idx, str(row["better"])[:120]))  # what the editor wants instead (any severity)

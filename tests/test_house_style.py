@@ -175,3 +175,21 @@ class FloorGradeTests(unittest.TestCase):
         self.assertIn(FLOOR, LOOKS)
         self.assertEqual(FLOOR, "cinematic",
                          "duotone and screentone push the art far enough to disfigure a face")
+
+
+class PaleSkinSurvivesTests(unittest.TestCase):
+    """10 Dec: the house art + cinematic grade turned Temari's face into flat white (Shikamaru Reel)."""
+
+    def test_pale_skin_keeps_its_colour(self):
+        from PIL import Image, ImageDraw
+        from video import house_style
+
+        img = Image.new("RGB", (360, 640), (40, 60, 90))
+        d = ImageDraw.Draw(img)
+        d.ellipse((80, 120, 280, 360), fill=(250, 226, 208))      # a pale anime face
+        d.rectangle((0, 500, 360, 640), fill=(245, 245, 245))     # a white shirt
+        out = house_style.cinematic(house_style.senpai(img))
+        r, g, b = out.crop((150, 200, 210, 280)).resize((1, 1), Image.BOX).getpixel((0, 0))
+        self.assertLess(min(r, g, b), 235, "the face washed out to white")
+        self.assertGreater(r - b, 12, "the skin lost its warmth")
+

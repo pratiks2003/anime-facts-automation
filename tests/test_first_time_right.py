@@ -108,6 +108,19 @@ class ScriptGateTests(unittest.TestCase):
         self.assertEqual(out[1]["quality"]["overall"], 8.4)
         self.assertIn("director score 7.2", json.dumps(sf.apex_post.call_args[0][1]["issues"]))
 
+    def test_every_director_note_reaches_the_rewrite(self):
+        """10 Dec: notes were cut at 400 characters, so the hook note (the second one) never reached the writer."""
+        from pipeline import run_reel
+
+        sf = mock.Mock()
+        sf.apex_post.return_value = {"script": dict(self.script), "quality": {"overall": 8.4}, "fact_check": {"pass": True}}
+        notes = ["x" * 450 + " the brief asked for an unsupported beat", "The hook gives away the ending"]
+        with mock.patch("pipeline.writer.normalise", side_effect=lambda s, *a: s), \
+                mock.patch("pipeline.writer.check_script", return_value=[]):
+            run_reel.script_gate(sf, "R", "Fact", self.plan, self.script,
+                                 {"quality": {"overall": 7.4, "notes": notes}, "fact_check": {"pass": True}})
+        self.assertIn("The hook gives away the ending", json.dumps(sf.apex_post.call_args[0][1]["issues"]))
+
 
 class NeverRenderAFlaggedScriptTests(unittest.TestCase):
     """8 Dec: the Midday slot was lost rendering three videos of a script the fact checker had already flagged."""

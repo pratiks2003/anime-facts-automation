@@ -1,4 +1,573 @@
 {
+ "bleach": {
+  "bangumi": {
+   "aliases": {
+    "3320": [
+     "黒崎一護",
+     "黑崎一护",
+     "黒崎一護",
+     "くろさき いちご",
+     "Kurosaki Ichigo",
+     "草莓，15",
+     "男",
+     "7月15日",
+     "AO型",
+     "174cm→181cm",
+     "61kg→66kg",
+     "BAD RELIGION「News from The front」",
+     "「STRANGER THAN FICTION」",
+     "斩月",
+     "天锁斩月",
+     "死神代行"
+    ],
+    "4363": [
+     "朽木ルキア",
+     "朽木露琪亚",
+     "朽木 ルキア",
+     "くちき ルキア",
+     "Kuchiki Rukia",
+     "女",
+     "1月14日",
+     "144cm",
+     "33kg",
+     "Ashley MacIsaac「Wing - Stock」",
+     "「hi how are you today?」",
+     "护庭十三队十三番队队员→十三番队副队长→十三番队队长",
+     "袖白雪",
+     "白霞罚"
+    ],
+    "4364": [
+     "井上織姫",
+     "井上织姬",
+     "井上 織姫",
+     "いのうえ おりひめ",
+     "Inoue Orihime",
+     "崩姫（プリンセッサ）",
+     "女",
+     "9月3日",
+     "BO型",
+     "157cm",
+     "45kg→49kg",
+     "高校生",
+     "井上昊（兄・故人）",
+     "T'en va pas\"/ELSA(「L'essentiel ELSA 1986～1993」収録",
+     "盾舜六花"
+    ],
+    "4365": [
+     "茶渡泰虎",
+     "茶渡泰虎",
+     "茶渡 泰虎",
+     "さど やすとら",
+     "Sado Yasutora",
+     "男",
+     "4月7日",
+     "AO型",
+     "190cm→197cm",
+     "112kg→118kg",
+     "番茄、小动物、可爱的东西",
+     "\"NO SONG UNHEARD\"/THE HELLACOPTERS(「HIGH VISIBILITY」収録)",
+     "オスカー・ホアキン・デ・ラ・ロサ（祖父）",
+     "巨人的右臂，恶魔的左臂"
+    ],
+    "4366": [
+     "石田雨竜",
+     "石田雨龙",
+     "石田 雨竜",
+     "いしだ うりゅう",
+     "Ishida Uryuu",
+     "男",
+     "11月6日",
+     "AB型",
+     "171cm→177cm",
+     "55kg→57kg",
+     "石田宗弦（祖父・故人） 石田竜弦（父） 片桐叶絵（母・故人）",
+     "Idioteque\"/Radiohead(「Kid A」収録)",
+     "灭却师",
+     "Antithesis（完全反立）"
+    ],
+    "4367": [
+     "有沢竜貴",
+     "有泽龙贵",
+     "有沢たつき",
+     "Arisawa Tatsuki",
+     "女",
+     "7月17日",
+     "AO型",
+     "155cm",
+     "41kg"
+    ],
+    "4368": [
+     "黒崎一心",
+     "黑崎一心",
+     "志波一心",
+     "しば いっしん",
+     "くろさき いっしん",
+     "Kurosaki Isshin",
+     "男",
+     "12月10日",
+     "AB型",
+     "186cm",
+     "80kg",
+     "剡月（えんげつ）"
+    ],
+    "4369": [
+     "りりん",
+     "女",
+     "りりん",
+     "Ririn",
+     "anidb.net"
+    ],
+    "4371": [
+     "之芭",
+     "之芭",
+     "Noba",
+     "男",
+     "anidb.net"
+    ],
+    "4373": [
+     "蔵人",
+     "藏人",
+     "Kurōdo",
+     "蔵人",
+     "Kuroudo",
+     "男",
+     "anidb.net"
+    ],
+    "4375": [
+     "相馬芳野",
+     "相马芳野",
+     "Souma Yoshino",
+     "女",
+     "anidb.net"
+    ],
+    "7423": [
+     "阿散井恋次",
+     "阿散井恋次",
+     "阿散井 恋次",
+     "あばらい れんじ",
+     "Abarai Renji",
+     "男",
+     "8月31日",
+     "188cm",
+     "78kg",
+     "刃頭（ＨＡＺＵ）feat.Ill-Bosstinoの”野良犬”/「The NEWBORN」収録",
+     "护廷十三队六番队副队长",
+     "蛇尾丸",
+     "狒狒王蛇尾丸→双王蛇尾丸"
+    ]
+   },
+   "at": "2026-12-10T11:44:42+00:00",
+   "characters": [
+    {
+     "id": 3320,
+     "image": "https://lain.bgm.tv/pic/crt/l/5c/56/3320_crt_5vw3G.jpg?r=1779274600",
+     "name": "黒崎一護",
+     "relation": "主角"
+    },
+    {
+     "id": 4363,
+     "image": "https://lain.bgm.tv/pic/crt/l/11/f6/4363_crt_ezVKx.jpg?r=1779274705",
+     "name": "朽木ルキア",
+     "relation": "主角"
+    },
+    {
+     "id": 4364,
+     "image": "https://lain.bgm.tv/pic/crt/l/1d/23/4364_crt_TDKQD.jpg?r=1779274752",
+     "name": "井上織姫",
+     "relation": "主角"
+    },
+    {
+     "id": 4365,
+     "image": "https://lain.bgm.tv/pic/crt/l/06/32/4365_crt_IEHlQ.jpg?r=1779274799",
+     "name": "茶渡泰虎",
+     "relation": "主角"
+    },
+    {
+     "id": 4366,
+     "image": "https://lain.bgm.tv/pic/crt/l/97/5f/4366_crt_lyK7K.jpg?r=1779274840",
+     "name": "石田雨竜",
+     "relation": "主角"
+    },
+    {
+     "id": 7423,
+     "image": "https://lain.bgm.tv/pic/crt/l/87/2e/7423_crt_nGoG4.jpg?r=1779274878",
+     "name": "阿散井恋次",
+     "relation": "主角"
+    },
+    {
+     "id": 4367,
+     "image": "https://lain.bgm.tv/pic/crt/l/4c/5c/4367_crt_RJr8w.jpg",
+     "name": "有沢竜貴",
+     "relation": "配角"
+    },
+    {
+     "id": 4368,
+     "image": "https://lain.bgm.tv/pic/crt/l/85/18/4368_crt_Qp1Jx.jpg?r=1779275274",
+     "name": "黒崎一心",
+     "relation": "配角"
+    },
+    {
+     "id": 4369,
+     "image": "https://lain.bgm.tv/pic/crt/l/66/5d/4369_crt_anidb.jpg",
+     "name": "りりん",
+     "relation": "配角"
+    },
+    {
+     "id": 4371,
+     "image": "https://lain.bgm.tv/pic/crt/l/13/77/4371_crt_anidb.jpg",
+     "name": "之芭",
+     "relation": "配角"
+    },
+    {
+     "id": 4373,
+     "image": "https://lain.bgm.tv/pic/crt/l/a1/18/4373_crt_anidb.jpg",
+     "name": "蔵人",
+     "relation": "配角"
+    },
+    {
+     "id": 4375,
+     "image": "https://lain.bgm.tv/pic/crt/l/f0/6a/4375_crt_anidb.jpg",
+     "name": "相馬芳野",
+     "relation": "配角"
+    },
+    {
+     "id": 4376,
+     "image": "https://lain.bgm.tv/pic/crt/l/78/9a/4376_crt_anidb.jpg",
+     "name": "宇田川稜",
+     "relation": "配角"
+    },
+    {
+     "id": 4377,
+     "image": "https://lain.bgm.tv/pic/crt/l/8f/04/4377_crt_anidb.jpg",
+     "name": "狩矢神",
+     "relation": "配角"
+    },
+    {
+     "id": 4378,
+     "image": "https://lain.bgm.tv/pic/crt/l/50/a0/4378_crt_anidb.jpg",
+     "name": "古賀剛",
+     "relation": "配角"
+    },
+    {
+     "id": 4379,
+     "image": "https://lain.bgm.tv/pic/crt/l/1f/18/4379_crt_anidb.jpg",
+     "name": "ヨシ",
+     "relation": "配角"
+    },
+    {
+     "id": 4380,
+     "image": "https://lain.bgm.tv/pic/crt/l/2b/19/4380_crt_anidb.jpg",
+     "name": "宇柿",
+     "relation": "配角"
+    },
+    {
+     "id": 4381,
+     "image": "https://lain.bgm.tv/pic/crt/l/d2/e9/4381_crt_anidb.jpg",
+     "name": "沢渡",
+     "relation": "配角"
+    },
+    {
+     "id": 4382,
+     "image": "https://lain.bgm.tv/pic/crt/l/9b/ab/4382_crt_anidb.jpg",
+     "name": "馬橋",
+     "relation": "配角"
+    },
+    {
+     "id": 4383,
+     "image": "https://lain.bgm.tv/pic/crt/l/6d/e4/4383_crt_anidb.jpg",
+     "name": "一之瀬真樹",
+     "relation": "配角"
+    },
+    {
+     "id": 4384,
+     "image": "https://lain.bgm.tv/pic/crt/l/12/e5/4384_crt_anidb.jpg",
+     "name": "天貝繍助",
+     "relation": "配角"
+    },
+    {
+     "id": 4385,
+     "image": "https://lain.bgm.tv/pic/crt/l/65/f1/4385_crt_anidb.jpg",
+     "name": "貴船理",
+     "relation": "配角"
+    },
+    {
+     "id": 4386,
+     "image": "https://lain.bgm.tv/pic/crt/l/0a/65/4386_crt_94aJZ.jpg",
+     "name": "霞大路瑠璃千代",
+     "relation": "配角"
+    },
+    {
+     "id": 4387,
+     "image": "https://lain.bgm.tv/pic/crt/l/6b/4e/4387_crt_anidb.jpg",
+     "name": "犬龍",
+     "relation": "配角"
+    },
+    {
+     "id": 4388,
+     "image": "https://lain.bgm.tv/pic/crt/l/47/38/4388_crt_anidb.jpg",
+     "name": "猿龍",
+     "relation": "配角"
+    },
+    {
+     "id": 4389,
+     "image": "https://lain.bgm.tv/pic/crt/l/fa/d6/4389_crt_wS920.jpg?r=1779274921",
+     "name": "藍染惣右介",
+     "relation": "配角"
+    },
+    {
+     "id": 4390,
+     "image": "https://lain.bgm.tv/pic/crt/l/6e/62/4390_crt_22wfw.jpg",
+     "name": "市丸ギン",
+     "relation": "配角"
+    },
+    {
+     "id": 4391,
+     "image": "https://lain.bgm.tv/pic/crt/l/f3/c2/4391_crt_53hSb.jpg",
+     "name": "東仙要",
+     "relation": "配角"
+    },
+    {
+     "id": 4392,
+     "image": "https://lain.bgm.tv/pic/crt/l/cd/d1/4392_crt_gkUQ7.jpg",
+     "name": "ウルキオラ・シファー",
+     "relation": "配角"
+    },
+    {
+     "id": 4393,
+     "image": "https://lain.bgm.tv/pic/crt/l/e9/55/4393_crt_BdzDZ.jpg",
+     "name": "ノイトラ・ジルガ",
+     "relation": "配角"
+    },
+    {
+     "id": 4394,
+     "image": "https://lain.bgm.tv/pic/crt/l/80/f2/4394_crt_tDtl3.jpg",
+     "name": "グリムジョー・ジャガージャック",
+     "relation": "配角"
+    },
+    {
+     "id": 4395,
+     "image": "https://lain.bgm.tv/pic/crt/l/f0/16/4395_crt_anidb.jpg",
+     "name": "ゾマリ・ルルー",
+     "relation": "配角"
+    },
+    {
+     "id": 4396,
+     "image": "https://lain.bgm.tv/pic/crt/l/b4/aa/4396_crt_anidb.jpg?r=1427918559",
+     "name": "ザエルアポロ・グランツ",
+     "relation": "配角"
+    },
+    {
+     "id": 4397,
+     "image": "https://lain.bgm.tv/pic/crt/l/40/2b/4397_crt_anidb.jpg",
+     "name": "アーロニーロ・アルルエリ",
+     "relation": "配角"
+    },
+    {
+     "id": 4398,
+     "image": "https://lain.bgm.tv/pic/crt/l/9d/ee/4398_crt_anidb.jpg",
+     "name": "ヤミー・リヤルゴ",
+     "relation": "配角"
+    },
+    {
+     "id": 4399,
+     "image": "https://lain.bgm.tv/pic/crt/l/f0/79/4399_crt_552l5.jpg?r=1779275745",
+     "name": "平子真子",
+     "relation": "配角"
+    },
+    {
+     "id": 4400,
+     "image": "https://lain.bgm.tv/pic/crt/l/e7/27/4400_crt_wIT8z.jpg",
+     "name": "猿柿ひよ里",
+     "relation": "配角"
+    },
+    {
+     "id": 4401,
+     "image": "https://lain.bgm.tv/pic/crt/l/63/6c/4401_crt_0zlc3.jpg",
+     "name": "愛川羅武",
+     "relation": "配角"
+    },
+    {
+     "id": 4402,
+     "image": "https://lain.bgm.tv/pic/crt/l/83/79/4402_crt_21NNz.jpg",
+     "name": "鳳橋楼十郎",
+     "relation": "配角"
+    },
+    {
+     "id": 4403,
+     "image": "https://lain.bgm.tv/pic/crt/l/28/a6/4403_crt_90rp1.jpg",
+     "name": "矢胴丸リサ",
+     "relation": "配角"
+    },
+    {
+     "id": 4404,
+     "image": "https://lain.bgm.tv/pic/crt/l/40/7d/4404_crt_NkN1m.jpg",
+     "name": "有昭田鉢玄",
+     "relation": "配角"
+    },
+    {
+     "id": 4405,
+     "image": "https://lain.bgm.tv/pic/crt/l/ff/3d/4405_crt_6GR18.jpg",
+     "name": "六車拳西",
+     "relation": "配角"
+    },
+    {
+     "id": 4406,
+     "image": "https://lain.bgm.tv/pic/crt/l/e4/e0/4406_crt_G7vPh.jpg",
+     "name": "久南白",
+     "relation": "配角"
+    },
+    {
+     "id": 6501,
+     "image": "https://lain.bgm.tv/pic/crt/l/85/be/6501_crt_xx9iE.jpg?r=1660570218",
+     "name": "京楽春水",
+     "relation": "配角"
+    },
+    {
+     "id": 6785,
+     "image": "https://lain.bgm.tv/pic/crt/l/4c/d9/6785_crt_SsCL2.jpg?r=1779275439",
+     "name": "更木剣八",
+     "relation": "配角"
+    },
+    {
+     "id": 6789,
+     "image": "https://lain.bgm.tv/pic/crt/l/d6/c7/6789_crt_KINGX.jpg?r=1779275343",
+     "name": "朽木白哉",
+     "relation": "配角"
+    },
+    {
+     "id": 6888,
+     "image": "https://lain.bgm.tv/pic/crt/l/87/df/6888_crt_K22x0.jpg?r=1779275018",
+     "name": "浦原喜助",
+     "relation": "配角"
+    },
+    {
+     "id": 7182,
+     "image": "https://lain.bgm.tv/pic/crt/l/79/ee/7182_crt_2iuaU.jpg?r=1779274979",
+     "name": "日番谷冬獅郎",
+     "relation": "配角"
+    },
+    {
+     "id": 7478,
+     "image": "https://lain.bgm.tv/pic/crt/l/23/9f/7478_crt_anidb.jpg",
+     "name": "コン",
+     "relation": "配角"
+    },
+    {
+     "id": 7795,
+     "image": "https://lain.bgm.tv/pic/crt/l/1b/54/7795_crt_DiIbd.jpg?r=1660568150",
+     "name": "狛村左陣",
+     "relation": "配角"
+    },
+    {
+     "id": 7796,
+     "image": "https://lain.bgm.tv/pic/crt/l/94/84/7796_crt_anidb.jpg?r=1666626373",
+     "name": "護廷十三隊",
+     "relation": "闲角"
+    },
+    {
+     "id": 7797,
+     "image": "https://lain.bgm.tv/pic/crt/l/b6/fd/7797_crt_ddOlO.jpg",
+     "name": "一番隊",
+     "relation": "闲角"
+    },
+    {
+     "id": 7798,
+     "image": "https://lain.bgm.tv/pic/crt/l/9e/1c/7798_crt_BfXNx.jpg",
+     "name": "二番隊",
+     "relation": "闲角"
+    },
+    {
+     "id": 7799,
+     "image": "https://lain.bgm.tv/pic/crt/l/35/85/7799_crt_659Q2.jpg",
+     "name": "三番隊",
+     "relation": "闲角"
+    },
+    {
+     "id": 7800,
+     "image": "https://lain.bgm.tv/pic/crt/l/65/92/7800_crt_Rcs99.jpg",
+     "name": "四番隊",
+     "relation": "闲角"
+    },
+    {
+     "id": 7801,
+     "image": "https://lain.bgm.tv/pic/crt/l/4f/eb/7801_crt_i8VjP.jpg",
+     "name": "五番隊",
+     "relation": "闲角"
+    },
+    {
+     "id": 7802,
+     "image": "https://lain.bgm.tv/pic/crt/l/4f/06/7802_crt_T7R20.jpg",
+     "name": "六番隊",
+     "relation": "闲角"
+    },
+    {
+     "id": 7803,
+     "image": "https://lain.bgm.tv/pic/crt/l/99/c8/7803_crt_JtV6O.jpg",
+     "name": "七番隊",
+     "relation": "闲角"
+    },
+    {
+     "id": 7804,
+     "image": "https://lain.bgm.tv/pic/crt/l/c8/2f/7804_crt_7V63v.jpg",
+     "name": "八番隊",
+     "relation": "闲角"
+    },
+    {
+     "id": 7805,
+     "image": "https://lain.bgm.tv/pic/crt/l/e6/0e/7805_crt_il7X0.jpg",
+     "name": "九番隊",
+     "relation": "闲角"
+    }
+   ],
+   "id": 1600
+  },
+  "shikimori": {
+   "at": "2026-12-10T11:44:42+00:00",
+   "id": 269,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/226d9990c5300e964883cdbfb28ea663950a8397.jpg?1677933236",
+    "https://shikimori.io/system/screenshots/original/05c642ffc8578b481556939798726b47768f1a93.jpg?1677933236",
+    "https://shikimori.io/system/screenshots/original/46a1ad719e07013934bf1403d4de1bab87d44dde.jpg?1677933237",
+    "https://shikimori.io/system/screenshots/original/4263fd92e90636adfa2ce0b280a599bd8b683e09.jpg?1677933237",
+    "https://shikimori.io/system/screenshots/original/b25feea39dfdf962b4d72c6d5d06cb0de7e09d26.jpg?1677933238",
+    "https://shikimori.io/system/screenshots/original/89eebffb3b7956645a0e44f68d67f6edb2a02efa.jpg?1677933238",
+    "https://shikimori.io/system/screenshots/original/e13eb0f797ddb3d742b904b95cbb25455f471be8.jpg?1677933239",
+    "https://shikimori.io/system/screenshots/original/3eb1628e2839e6baac267cf2d18beb6c00d2c76a.jpg?1677933240",
+    "https://shikimori.io/system/screenshots/original/b8fba348b4b7350dc3943f57a4e9161c58583216.jpg?1677933241",
+    "https://shikimori.io/system/screenshots/original/c91318a18b0505b17eb9624200ceffce313d8d17.jpg?1677933241",
+    "https://shikimori.io/system/screenshots/original/eb46bc88bd66eb7100285528ee0a9a3a43f5e0a0.jpg?1677933241",
+    "https://shikimori.io/system/screenshots/original/f86a8e0669f485be997fd12481c8ecfdb89a5dbe.jpg?1677933242",
+    "https://shikimori.io/system/screenshots/original/49868ff6c9df89b93f3857f0245a3d2ca1bd2b54.jpg?1677933242",
+    "https://shikimori.io/system/screenshots/original/8ccdbff1f74b8dd25aab0f0f24e49ab4517a37cb.jpg?1677933242",
+    "https://shikimori.io/system/screenshots/original/a600a0036a80ad81930b5c2ac4290e4f133cd5a1.jpg?1677933243",
+    "https://shikimori.io/system/screenshots/original/3aba7ae3d5ec6460d8fb1f2d64b5648638694df3.jpg?1677933243",
+    "https://shikimori.io/system/screenshots/original/575a1b3f3cc225d4928e62b016f3c790db6b1666.jpg?1677933244",
+    "https://shikimori.io/system/screenshots/original/a7e8fe723a19b5cda3833e587f306dfa5d951218.jpg?1677933244",
+    "https://shikimori.io/system/screenshots/original/88cdf1fe1cdb3a1c63e38b7035dba642edd1c60b.jpg?1677933244",
+    "https://shikimori.io/system/screenshots/original/d4447d7d7de3ec0b5de2a14116a5ed7262b5ec50.jpg?1677933245",
+    "https://shikimori.io/system/screenshots/original/d7a946f8194dca85bfa5b8157e77e8b537f62c75.jpg?1677933245",
+    "https://shikimori.io/system/screenshots/original/8672529df1979d72a1eeaea12d95a084554a8d43.jpg?1677933246",
+    "https://shikimori.io/system/screenshots/original/195e3cdb9b00eee2a45d6688d38b4e29dd67a10e.jpg?1677933246",
+    "https://shikimori.io/system/screenshots/original/2de40c0229e0ea0c90324461f1679c407225230f.jpg?1677933246",
+    "https://shikimori.io/system/screenshots/original/4dd4f09d7926a877c4c28addd344d6a007dd3002.jpg?1677933247",
+    "https://shikimori.io/system/screenshots/original/bd8ada52518f42826bac8970ae0feec5ae775b1f.jpg?1677933247",
+    "https://shikimori.io/system/screenshots/original/6b6af44863898bc15089de0ab7abc4c0bb661826.jpg?1677933247",
+    "https://shikimori.io/system/screenshots/original/1f83ff907d6a7e85194a2fe4398eb1980e889d95.jpg?1677933248",
+    "https://shikimori.io/system/screenshots/original/3f5b6ed61460350d06e090aa3a9325d5ee46d1f3.jpg?1677933248",
+    "https://shikimori.io/system/screenshots/original/f9a8f3ae6395399551d3c0ae2b42def8ca62bdd8.jpg?1677933249",
+    "https://shikimori.io/system/screenshots/original/6cf28a8846ddabcbeac5f49877746d093f2e5abd.jpg?1677933249",
+    "https://shikimori.io/system/screenshots/original/526f1600dae277a85816faa0846d0b768e1211c5.jpg?1677933249",
+    "https://shikimori.io/system/screenshots/original/6762e89a64fc150917f4d57acdd811ceb46b72a4.jpg?1677933250",
+    "https://shikimori.io/system/screenshots/original/3a33df710febdb806241853c8790f724c9b600e9.jpg?1677933250",
+    "https://shikimori.io/system/screenshots/original/f583d91e456e3ee459820b4262af435aedc7a5fc.jpg?1677933251",
+    "https://shikimori.io/system/screenshots/original/3d37bac116ef932c10109db7f6524fa7d6ecbe57.jpg?1677933251",
+    "https://shikimori.io/system/screenshots/original/9637d8b8c32a9e636da86a5169a30b4090e0e43a.jpg?1677933252",
+    "https://shikimori.io/system/screenshots/original/677a02e4b738d87c0f1766c67e8d3735a1161a2c.jpg?1677933252",
+    "https://shikimori.io/system/screenshots/original/ea832667617d0d7d38ffb35ce1604d0b3121d76d.jpg?1677933252",
+    "https://shikimori.io/system/screenshots/original/1e3799f8aa44726ff455dc930bb17c08a80154f4.jpg?1677933253"
+   ]
+  }
+ },
  "naruto": {
   "bangumi": {
    "aliases": {

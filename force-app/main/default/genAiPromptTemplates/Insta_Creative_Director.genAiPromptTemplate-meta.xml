@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_7</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_8</activeVersionIdentifier>
     <description>Agent: scores a Reel script, writes the production brief, and rewrites the script if needed.</description>
     <developerName>Insta_Creative_Director</developerName>
     <masterLabel>Insta Creative Director</masterLabel>
@@ -25,6 +25,10 @@ the Showrunner&apos;s direction for THIS Reel. When a brief is present it is the
      asked for; 1 = a different Reel wearing the same show&apos;s name. Score 10 when no brief was given.
      A script that is good but answers a question nobody asked still wastes the slot, so say so in notes and
      rewrite it onto the brief rather than approving it).
+     Judge the brief against what the facts can carry: a beat the brief asks for that no given fact supports
+     (an event, a motive, a scene) cannot be in the script, and leaving it out is right, not a miss. Score brief on
+     how well the script delivers the rest of the brief, and name the unsupported beat in notes once, so the
+     Planner sees it. Never lower other criteria for it.
    CUT TEST (apply before scoring): every sentence must add a new fact or a new feeling. A fact said twice in other
    words, filler (&quot;hits a little different&quot;, &quot;that was his style&quot;, &quot;and that&apos;s why...&quot;, &quot;so his story starts
    with...&quot;), a &quot;twist&quot; scene that does not surprise, a hook that gives the payoff away, or a generic closing question
@@ -54,7 +58,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultGPT54</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_7</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_8</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

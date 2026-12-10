@@ -629,3 +629,33 @@ class CastNoiseTests(unittest.TestCase):
         self.assertFalse(shows_a_character({"image_subject": "a palace at sunset"}, cast))
         self.assertFalse(shows_a_character({"image_subject": "ivy-covered stone walls"}, cast))
         self.assertTrue(shows_a_character({"image_subject": "Blackwood smiling"}, cast))
+
+
+class KeepTheBestQaRoundTests(unittest.TestCase):
+    """10 Dec: swapping shots often made the edit worse (8 -> 4 -> 7 -> 5) and the LAST round was kept, so a Reel that
+    had met the bar went to the gate below it and was remade. The best round wins now."""
+
+    def test_a_worse_last_round_does_not_replace_a_better_one(self):
+        from unittest import mock
+
+        from video import render as R
+        from video import visual_qa
+
+        scores = iter([8, 4, 5])
+        base = {"bad": [], "weak": [], "issues": [], "bad_sources": [], "up_to_mark": True, "edit_notes": [],
+                "summary": "ok", "on_screen": {}}
+
+        def review(*a, **k):
+            s = next(scores)
+            return {**base, "edit_score": s, "cheap": [(0, "filler", "something better", "")]}
+
+        first = type("R", (), {"shots": [type("Shot", (), {"start": 0.0, "source": "/tmp/wiki_a.jpg"})()]})()
+        later = [type("R", (), {"shots": [type("Shot", (), {"start": 0.0, "source": f"/tmp/wiki_{n}.jpg"})()]})()
+                 for n in "bc"]
+        narration = type("N", (), {"scenes": [type("S", (), {"start": 0.0, "end": 99.0})()]})()
+        with mock.patch.object(visual_qa, "review", review), mock.patch.object(R, "CinematicRenderer", side_effect=later):
+            report = R.run_visual_qa(script(), narration, {}, first, type("G", (), {"calls": 0})(), {}, [],
+                                     lambda banned: [[]], rounds=2)
+        self.assertEqual(report["edit_score"], 8)
+        self.assertIs(report["renderer"], first)
+        self.assertTrue(report.get("kept_best_round"))

@@ -395,6 +395,11 @@ def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, bea
     banned: set = set()
     report: dict = {}
     fixed = 0
+    # The best round seen so far: (no wrong shots, edit score) -> its report and renderer. Swapping shots often made
+    # the edit WORSE and the last round was kept anyway (10 Dec: 8 -> 4 -> 7 -> 5, 7 -> 8 -> 7 -> 6, 8 -> 4 -> 3 -> 2),
+    # so a Reel that had already met the bar went to the gate below it and was remade.
+    best: Optional[tuple] = None
+    last_rank: Optional[tuple] = None
     for attempt in range(rounds + 1):
         result = review(renderer, narration, script, gemini, [sh.source for sh in renderer.shots])
         if result is None and backup is not None:  # Gemini busy: Cloudflare vision checks shot by shot
@@ -418,6 +423,10 @@ def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, bea
                   "direction_score": result.get("direction_score"), "direction_notes": result.get("direction_notes", []),
                   "rounds": attempt + 1, "fixed": fixed, "fixed_issues": report.get("fixed_issues", []) + report.get("issues", [])
                   if attempt else []}
+        rank = (not result["bad"], result["edit_score"] if result["edit_score"] is not None else -1)
+        last_rank = rank
+        if best is None or rank > best[0]:
+            best = (rank, dict(report), renderer)
         # weak shots: when the edit is below 8/10, act on the editor's "show this instead" suggestions
         bar = float(script.get("quality_bar") or 8)
         weak = [(i, better) for i, better in result.get("weak", []) if i not in result["bad"]]
@@ -465,6 +474,10 @@ def run_visual_qa(script, narration, style, renderer, gemini, channel: dict, bea
         fixed += len(new)
         shots = repick(banned)
         renderer = CinematicRenderer(script, narration, style, shots, handle=channel.get("handle", ""), beats=beats)
+    if best is not None and last_rank is not None and report.get("status") == "checked" and best[0] > last_rank:
+        log(f"visual QA: keeping round {best[1].get('rounds')} (edit {best[1].get('edit_score')}), better than the last "
+            f"round (edit {report.get('edit_score')})")
+        report, renderer = dict(best[1], fixed=fixed, kept_best_round=True), best[2]
     report["renderer"] = renderer
     report["calls"] = gemini.calls
     return report

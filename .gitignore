@@ -70,3 +70,6 @@ reference/
 
 # Names the org admin user: deployed from this machine, never pushed (public repo)
 force-app/main/default/platformEventSubscriberConfigs/
+
+# Chatterbox narration voice: its own venv (requirements-chatterbox.txt)
+.venv-chatterbox/

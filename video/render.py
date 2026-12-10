@@ -645,14 +645,19 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
     sources_note, unverified, missing = sources_for(ids, extra_records)
 
     t0 = time.time()
-    from .tts import AuraVoice
+    from .tts import PROVIDER_CHAIN, AuraVoice, ChatterboxVoice, EdgeVoice, voice_provider
 
-    narrator = Narrator(aura=AuraVoice.from_env() if channel.get("voice_provider", "aura") == "aura" else None)
+    # Edge -> Chatterbox -> Kokoro by default; Aura (Cloudflare Neurons) only when voice_provider / VOICE_PROVIDER = "aura"
+    chain = PROVIDER_CHAIN[voice_provider(channel)]
+    narrator = Narrator(aura=AuraVoice.from_env() if "aura" in chain else None,
+                        edge=EdgeVoice.from_env() if "edge" in chain else None,
+                        chatterbox=ChatterboxVoice.from_env() if "chatterbox" in chain else None)
     if channel.get("random_voice", True) and not channel.get("fixed_voice") and not script.get("voice_locked"):
         narration = narrator.narrate_random(script["scenes"], seed=script["id"], speed=speed)
         voice = f"{narrator.backend}:{narrator.voice_used}"
     else:
         narration = narrator.narrate(script["scenes"], voice=voice, speed=speed)
+        voice = f"{narrator.backend}:{narrator.voice_used}"
     duration = narration.duration
     log(f"narration: {voice} - {duration:.1f}s audio in {time.time() - t0:.1f}s")
     (out / "timeline.json").write_text(json.dumps(narration.timeline_dict(), indent=2), encoding="utf-8")
@@ -846,6 +851,8 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         "music": music_asset.to_dict() if music_asset else (music.name if music else None),
         "images": [a.to_dict() if a else None for a in scene_assets],
         "voice": voice,
+        "voice_engine": narrator.backend,  # edge | chatterbox | kokoro | aura: the scoreboard's "engine" arm
+        "voice_engines_skipped": narrator.skipped,
         "style": style,
         "image_rejections": image_rejections,
         "picture_hashes": picture_hashes(renderer) if cinematic else [],

@@ -949,7 +949,7 @@ def phrase_type(text: str) -> str:
 
 
 def reel_features(script: dict, directive: dict, duration: Optional[float], tags_on: bool, style: dict,
-                  cover: str = "") -> str:
+                  cover: str = "", engine: str = "") -> str:
     """Compact "why it won" tags for the scoreboard (Features__c): hook, length, share reason, voice, hashtags."""
     secs = float(duration or 0)
     length = "short" if secs and secs < 30 else ("medium" if secs <= 42 else "long")
@@ -959,6 +959,8 @@ def reel_features(script: dict, directive: dict, duration: Optional[float], tags
              "hooks3": "yes" if isinstance(directive.get("hooks"), dict) and directive["hooks"] else "no"}
     if cover:  # the cover layout people saw before they tapped (an arm of the "cover" test)
         parts["cover"] = cover
+    if engine:  # which text-to-speech engine voiced it (edge / chatterbox / kokoro / aura)
+        parts["engine"] = engine
     yt_title = ((directive.get("youtube") or {}) if isinstance(directive.get("youtube"), dict) else {}).get("title")
     if yt_title:  # the shape of the title YouTube search and the Shorts shelf show (an arm of the "yttitle" test)
         parts["yttitle"] = phrase_type(yt_title)
@@ -1657,7 +1659,8 @@ def generate(args, sf) -> int:
         "Caption__c": manifest["caption"][:5000], "Hashtags__c": " ".join(script["hashtags"])[:255],
         "Features__c": reel_features(script, directive, manifest["validation"]["summary"].get("duration"),
                                      bool(script.get("hashtags")), script.get("style") or {},
-                                     (manifest.get("designed_cover") or {}).get("style") or ""),
+                                     (manifest.get("designed_cover") or {}).get("style") or "",
+                                     manifest.get("voice_engine") or ""),
         "Knowledge_Ids__c": ",".join(manifest["knowledge_ids"])[:255], "Sources__c": (manifest.get("sources") or "")[:2000],
         "Cover_URL__c": urls.get(f"{cid}.jpg"), "Video_URL__c": urls.get(f"{cid}.mp4"),
         "Duration_Seconds__c": manifest["validation"]["summary"].get("duration"), "Status__c": "Rendered",

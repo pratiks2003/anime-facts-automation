@@ -1,0 +1,85 @@
+name: Voice engine test
+# Benchmark only: voices one sample script with Chatterbox (and Edge) on the runner and uploads the WAV. Never posts, no secrets.
+# Uses the same caches as reel.yml, so a run here also warms them.
+on:
+  workflow_dispatch:
+    inputs:
+      script: { description: "Script JSON path", required: false, default: "content/samples/one_piece_luffy.json" }
+
+permissions:
+  contents: read
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Cache Kokoro model
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models
+          key: models-${{ hashFiles('video/fetch_models.py', 'video/image_check.py', 'video/align.py') }}
+
+      - name: Fetch model (checksum verified)
+        run: python -m video.fetch_models
+
+      # Second narration voice (after Edge TTS): Chatterbox Turbo (MIT) in its own venv; Kokoro if any of this fails.
+      - name: Cache Chatterbox venv
+        id: chatterbox-venv
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .venv-chatterbox
+          key: chatterbox-venv-${{ runner.os }}-py3.12-${{ hashFiles('requirements-chatterbox.txt') }}
+
+      - name: Install Chatterbox (own venv; its pins clash with requirements.txt)
+        if: steps.chatterbox-venv.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: |
+          python -m venv .venv-chatterbox
+          .venv-chatterbox/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0 \
+            && .venv-chatterbox/bin/pip install -q -r requirements-chatterbox.txt \
+            || { rm -rf .venv-chatterbox; echo "Chatterbox install failed: Kokoro narrates"; }
+
+      - name: Cache Chatterbox model
+        id: chatterbox-model
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/huggingface/hub/models--ResembleAI--chatterbox-turbo
+          key: chatterbox-turbo-v1
+
+      - name: Fetch Chatterbox model
+        if: steps.chatterbox-model.outputs.cache-hit != 'true'
+        continue-on-error: true
+        env:
+          HF_HUB_DISABLE_TELEMETRY: "1"
+        run: |
+          if [ -x .venv-chatterbox/bin/python ]; then .venv-chatterbox/bin/python -I video/chatterbox_worker.py --download; fi
+
+      - name: Narrate
+        env:
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          lscpu | grep -E "Model name|^CPU\(s\)"
+          df -h / | tail -1
+          du -sh .venv-chatterbox ~/.cache/huggingface/hub/models--ResembleAI--chatterbox-turbo || true
+          python -m tools.chatterbox_bench "$SCRIPT" --out out --voice am_fenrir
+          python -m tools.chatterbox_bench "$SCRIPT" --out out --voice af_heart
+          python -m tools.chatterbox_bench "$SCRIPT" --out out --voice am_fenrir --engine edge
+          df -h / | tail -1
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: chatterbox-${{ github.run_id }}
+          path: out/
+          retention-days: 7

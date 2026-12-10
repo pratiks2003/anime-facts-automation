@@ -1,6 +1,6 @@
-"""Narration with Kokoro (ONNX) and word-level timings for karaoke captions.
+"""Narration (Edge TTS, then Chatterbox Turbo, then Kokoro ONNX) and word-level timings for karaoke captions.
 
-Kokoro does not return word timestamps, so each sentence is synthesised separately
+Neither voice returns word timestamps, so each sentence is synthesised separately
 and its words are placed inside the measured speech span. Pauses inside a sentence
 (commas, colons, dashes) are matched to detected silences when the counts agree,
 which keeps captions in sync with natural pauses.
@@ -23,6 +23,7 @@ MODEL_DIR = PROJECT_ROOT / "models"
 MODEL_FILE = MODEL_DIR / "kokoro-v1.0.onnx"
 VOICES_FILE = MODEL_DIR / "voices-v1.0.bin"
 PRONUNCIATIONS_FILE = PROJECT_ROOT / "assets" / "pronunciations.json"
+VOICES_DIR = PROJECT_ROOT / "assets" / "voices"
 
 SAMPLE_RATE = 24000
 SENTENCE_GAP = 0.18  # s of silence between sentences (a natural breath)
@@ -230,12 +231,30 @@ def time_passage(text: str, audio: np.ndarray, sr: int, offset: float) -> List[W
     return distribute_words(words, offset + s / sr, offset + e / sr)
 
 
-# Natural narrator voices. Aura-2 (Deepgram, on Cloudflare Workers AI) sounds like a real
-# voice actor; Kokoro runs locally and is the always-available fallback.
+# Narrator voices, in order (owner, 10 Dec): Edge TTS (Microsoft's neural voices through the edge-tts package; free,
+# but an unofficial endpoint that can vanish, so any trouble skips it for the whole Reel), then Chatterbox Turbo
+# (Resemble AI, MIT; runs on the runner in its own venv and clones a fixed reference clip), then Kokoro (local, always
+# there). One Reel is always voiced by ONE engine. Aura-2 (Deepgram on Cloudflare Workers AI) still works but is off by
+# default since 10 Dec: it was the dearest thing in a Reel in Neurons, and those now go to drawing. Turn it back on with
+# voice_provider "aura" (channel.json) or VOICE_PROVIDER=aura.
+VOICE_PROVIDERS = ("edge", "chatterbox", "kokoro", "aura")
+DEFAULT_VOICE_PROVIDER = "edge"
+# Which engines a provider choice starts from; each falls through to the ones after it, Kokoro last.
+PROVIDER_CHAIN = {"aura": ("aura", "edge", "chatterbox"), "edge": ("edge", "chatterbox"),
+                  "chatterbox": ("chatterbox",), "kokoro": ()}
+EDGE_VOICES = {"male": "en-US-AndrewMultilingualNeural", "female": "en-US-AvaMultilingualNeural"}
+EDGE_TIMEOUT = 60.0  # s per scene; slower means the service is struggling: the Reel moves on
 AURA_MODEL = "@cf/deepgram/aura-2-en"
-AURA_VOICES = ["apollo", "arcas", "orion", "odysseus", "atlas", "zeus",          # male
-               "thalia", "luna", "andromeda", "helena", "asteria", "aurora"]   # female
+AURA_MALE = ["apollo", "arcas", "orion", "odysseus", "atlas", "zeus"]
+AURA_FEMALE = ["thalia", "luna", "andromeda", "helena", "asteria", "aurora"]
+AURA_VOICES = AURA_MALE + AURA_FEMALE
 KOKORO_VOICES = ["af_heart", "af_bella", "am_fenrir", "am_michael", "am_puck", "bm_george"]
+# Chatterbox speaks in the voice of a short reference clip. Ours are Kokoro's own channel voices (Apache-2.0), so the
+# voice_gender test still compares the same two people.
+CHATTERBOX_REFERENCES = {"male": VOICES_DIR / "am_fenrir.flac", "female": VOICES_DIR / "af_heart.flac"}
+CHATTERBOX_BUDGET = 480.0  # s for a whole Reel's narration, model load included; slower than this -> Kokoro
+CHATTERBOX_WORKER = Path(__file__).resolve().parent / "chatterbox_worker.py"
+CHATTERBOX_VENV_PYTHON = PROJECT_ROOT / ".venv-chatterbox" / "bin" / "python"
 
 
 def pick_voice(pool: List[str], seed: str) -> str:
@@ -243,6 +262,29 @@ def pick_voice(pool: List[str], seed: str) -> str:
     import hashlib
 
     return pool[int(hashlib.sha1(seed.encode()).hexdigest(), 16) % len(pool)]
+
+
+def voice_provider(channel: Optional[dict] = None) -> str:
+    """Which voice leads: VOICE_PROVIDER (env) beats channel.json voice_provider; unknown values mean the default."""
+    import os
+
+    choice = (os.environ.get("VOICE_PROVIDER") or (channel or {}).get("voice_provider") or "").strip().lower()
+    return choice if choice in VOICE_PROVIDERS else DEFAULT_VOICE_PROVIDER
+
+
+def voice_gender(voice: str) -> str:
+    """Kokoro names carry the gender in the second letter (af_heart, am_fenrir, bf_emma); Aura names are listed."""
+    v = (voice or "").lower()
+    if v in AURA_FEMALE or (len(v) > 2 and v[2] == "_" and v[1] == "f"):
+        return "female"
+    return "male"
+
+
+def aura_voice_for(voice: str) -> str:
+    """An Aura speaker for a Kokoro voice name: same gender, stable for the same name."""
+    if voice in AURA_VOICES:
+        return voice
+    return pick_voice(AURA_FEMALE if voice_gender(voice) == "female" else AURA_MALE, voice or "voice")
 
 
 class AuraVoice:
@@ -289,11 +331,253 @@ class AuraVoice:
         return audio
 
 
+class VoiceTooSlow(RuntimeError):
+    """Chatterbox would blow the Reel's narration time budget: the whole Reel moves to Kokoro."""
+
+
+class ChatterboxVoice:
+    """Chatterbox Turbo in a separate venv (its pins clash with ours), one worker process per Reel (chatterbox_worker.py).
+
+    The worker loads the model once and voices every scene; each request waits only as long as the Reel's narration
+    budget has left, so a slow runner falls back to Kokoro instead of stalling the render.
+    """
+
+    def __init__(self, python: str, worker: Path = CHATTERBOX_WORKER, budget: float = CHATTERBOX_BUDGET,
+                 popen=None, clock=None):
+        import subprocess
+        import time
+
+        self.python, self.worker, self.budget = str(python), Path(worker), float(budget)
+        self._popen = popen or subprocess.Popen
+        self._clock = clock or time.monotonic
+        self._proc = None
+        self._lines = None
+        self._spent = 0.0      # s spent waiting on the worker (load + synthesis), what the budget counts
+        self._call_t0 = None   # start of the wait in progress
+        self._tmp = None
+        self._count = 0
+        self.synth_seconds = 0.0
+        self.audio_seconds = 0.0
+        self.load_seconds = 0.0
+
+    @classmethod
+    def from_env(cls) -> Optional["ChatterboxVoice"]:
+        """CHATTERBOX_PYTHON names the venv's interpreter; otherwise .venv-chatterbox in the repo. None when absent."""
+        import os
+
+        python = os.environ.get("CHATTERBOX_PYTHON") or str(CHATTERBOX_VENV_PYTHON)
+        if not Path(python).exists():
+            print(f"[tts] Chatterbox venv not found ({python}); using Kokoro")
+            return None
+        budget = float(os.environ.get("CHATTERBOX_BUDGET_SECONDS") or CHATTERBOX_BUDGET)
+        return cls(python, budget=budget)
+
+    @staticmethod
+    def _env() -> dict:
+        import os
+
+        import multiprocessing
+
+        threads = str(multiprocessing.cpu_count())
+        return dict(os.environ, TQDM_DISABLE="1", OMP_NUM_THREADS=threads, MKL_NUM_THREADS=threads,
+                    TOKENIZERS_PARALLELISM="false", HF_HUB_DISABLE_TELEMETRY="1")
+
+    def elapsed(self) -> float:
+        """Seconds of the Reel's narration budget used so far (the render's own work in between does not count)."""
+        return self._spent + (0.0 if self._call_t0 is None else self._clock() - self._call_t0)
+
+    def _begin(self) -> None:
+        self._call_t0 = self._clock()
+
+    def _end(self) -> None:
+        if self._call_t0 is not None:
+            self._spent += self._clock() - self._call_t0
+            self._call_t0 = None
+
+    def _remaining(self) -> float:
+        left = self.budget - self.elapsed()
+        if left <= 0:
+            raise VoiceTooSlow(f"Chatterbox over its {self.budget:.0f}s budget")
+        return left
+
+    def _read(self) -> dict:
+        import queue
+
+        try:
+            line = self._lines.get(timeout=self._remaining())
+        except queue.Empty:
+            raise VoiceTooSlow(f"Chatterbox over its {self.budget:.0f}s budget") from None
+        if line is None:
+            raise RuntimeError("Chatterbox worker exited")
+        return json.loads(line)
+
+    def start(self) -> None:
+        if self._proc is not None:
+            return
+        import queue
+        import subprocess
+        import tempfile
+        import threading
+
+        self._begin()
+        self._tmp = tempfile.mkdtemp(prefix="chatterbox-")
+        # -I: the worker must not import our modules (video/ holds names like style.py, media.py)
+        self._proc = self._popen([self.python, "-I", str(self.worker)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                 text=True, bufsize=1, cwd=str(PROJECT_ROOT), env=self._env())
+        self._lines = queue.Queue()
+
+        def pump(stream, sink):
+            for raw in stream:
+                sink.put(raw)
+            sink.put(None)
+
+        threading.Thread(target=pump, args=(self._proc.stdout, self._lines), daemon=True).start()
+        while True:  # skip any stray output until the worker says it is ready
+            msg = self._read()
+            if msg.get("ready"):
+                self.load_seconds = float(msg.get("load_seconds") or 0.0)
+                print(f"[tts] Chatterbox ready in {self.load_seconds:.1f}s ({msg.get('threads')} threads)")
+                self._end()
+                return
+
+    def synthesize(self, text: str, voice: str) -> np.ndarray:
+        self.start()
+        self._begin()
+        try:
+            return self._synthesize(text, voice)
+        finally:
+            self._end()
+
+    def _synthesize(self, text: str, voice: str) -> np.ndarray:
+        import hashlib
+
+        import soundfile as sf
+
+        self._count += 1
+        out = str(Path(self._tmp) / f"{self._count:03d}.wav")
+        ref = CHATTERBOX_REFERENCES[voice_gender(voice)]
+        seed = int(hashlib.sha1(text.encode()).hexdigest()[:8], 16)
+        self._proc.stdin.write(json.dumps({"text": text, "ref": str(ref), "out": out, "seed": seed}) + "\n")
+        self._proc.stdin.flush()
+        msg = self._read()
+        if not msg.get("ok"):
+            raise RuntimeError(f"Chatterbox failed: {msg.get('error')}")
+        self.synth_seconds += float(msg.get("seconds") or 0.0)
+        self.audio_seconds += float(msg.get("audio_seconds") or 0.0)
+        audio, sr = sf.read(msg["out"], dtype="float32")
+        if audio.ndim > 1:
+            audio = audio.mean(axis=1)
+        if sr != SAMPLE_RATE:  # the worker writes 24 kHz already; this is a guard
+            idx = np.linspace(0, len(audio) - 1, int(len(audio) * SAMPLE_RATE / sr))
+            audio = np.interp(idx, np.arange(len(audio)), audio).astype(np.float32)
+        return audio
+
+    def close(self) -> None:
+        import shutil
+
+        if self._proc is not None:
+            try:
+                self._proc.stdin.close()
+            except Exception:
+                pass
+            try:
+                self._proc.wait(timeout=5)
+            except Exception:
+                self._proc.kill()
+        self._proc = None
+        if self._tmp:
+            shutil.rmtree(self._tmp, ignore_errors=True)
+            self._tmp = None
+
+    def summary(self) -> str:
+        rate = self.synth_seconds / self.audio_seconds if self.audio_seconds else 0.0
+        return (f"{self.audio_seconds:.1f}s audio in {self.synth_seconds:.1f}s ({rate:.2f}s per audio second), "
+                f"load {self.load_seconds:.1f}s, total {self.elapsed():.1f}s")
+
+
+class EdgeVoice:
+    """Microsoft Edge neural voices via edge-tts (rany2/edge-tts, LGPL-3.0 + MIT). Free, no key, unofficial endpoint.
+
+    The service only takes plain text plus rate/pitch, so names go in through the text respelling. It returns MP3,
+    which ffmpeg decodes to the pipeline's 24 kHz mono. Errors, empty or suspiciously short audio and slow answers all
+    raise, and Narrator then re-voices the whole Reel with the next engine.
+    """
+
+    def __init__(self, timeout: float = EDGE_TIMEOUT, communicate=None, decode=None):
+        self.timeout = float(timeout)
+        self._communicate = communicate
+        self._decode = decode or decode_audio
+        self.calls = 0
+        self.audio_seconds = 0.0
+        self.synth_seconds = 0.0
+
+    @classmethod
+    def from_env(cls) -> Optional["EdgeVoice"]:
+        try:
+            import edge_tts  # noqa: F401
+        except Exception as exc:
+            print(f"[tts] edge-tts not installed ({type(exc).__name__}); next voice")
+            return None
+        return cls()
+
+    @staticmethod
+    def rate_for(speed: float) -> str:
+        """The style's voice_speed was tuned on Kokoro, where 1.1 is the house pace: 1.1 = Edge's own natural pace."""
+        pct = int(round((float(speed or 1.1) / 1.1 - 1.0) * 100))
+        return f"{max(-50, min(50, pct)):+d}%"
+
+    def synthesize(self, text: str, voice: str, speed: float = 1.1) -> np.ndarray:
+        import asyncio
+        import tempfile
+        import time
+
+        communicate = self._communicate
+        if communicate is None:
+            import edge_tts
+
+            communicate = edge_tts.Communicate
+        name = EDGE_VOICES[voice_gender(voice)]
+        t0 = time.monotonic()
+        with tempfile.TemporaryDirectory(prefix="edge-") as tmp:
+            path = Path(tmp) / "voice.mp3"
+
+            async def run():
+                await asyncio.wait_for(communicate(text, name, rate=self.rate_for(speed)).save(str(path)), self.timeout)
+
+            asyncio.run(run())
+            if not path.exists() or path.stat().st_size < 1000:
+                raise RuntimeError("Edge returned no audio")
+            audio = self._decode(path)
+        seconds = len(audio) / SAMPLE_RATE
+        if seconds < max(0.4, 0.12 * len(text.split())):  # a real voice needs roughly 0.12 s or more per word
+            raise RuntimeError(f"Edge audio too short ({seconds:.1f}s for {len(text.split())} words)")
+        self.calls += 1
+        self.audio_seconds += seconds
+        self.synth_seconds += time.monotonic() - t0
+        return audio
+
+    def summary(self) -> str:
+        return f"{self.audio_seconds:.1f}s audio in {self.synth_seconds:.1f}s over {self.calls} calls"
+
+
+def decode_audio(path: Path) -> np.ndarray:
+    """Any audio file -> mono float32 at SAMPLE_RATE (ffmpeg, already required by the render)."""
+    import subprocess
+
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(SAMPLE_RATE), "-"],
+                         check=True, capture_output=True, timeout=120).stdout
+    return np.frombuffer(raw, dtype=np.float32).copy()
+
+
 class Narrator:
-    def __init__(self, model_file: Path = MODEL_FILE, voices_file: Path = VOICES_FILE, aura: Optional[AuraVoice] = None):
+    def __init__(self, model_file: Path = MODEL_FILE, voices_file: Path = VOICES_FILE, aura: Optional[AuraVoice] = None,
+                 chatterbox: Optional[ChatterboxVoice] = None, edge: Optional[EdgeVoice] = None):
         self._model_file, self._voices_file = model_file, voices_file
         self._kokoro = None
         self.aura = aura
+        self.edge = edge
+        self.chatterbox = chatterbox
+        self.skipped: List[str] = []  # engines that failed this Reel, and why (for the log and the manifest)
         self.respell = load_pronunciations()
         self.backend = "kokoro"
         self.voice_used = None
@@ -312,7 +596,11 @@ class Narrator:
 
     def synthesize(self, text: str, voice: str, speed: float) -> np.ndarray:
         if self.backend == "aura":
-            return self.aura.synthesize(apply_pronunciations(text, self.respell), voice)
+            return self.aura.synthesize(apply_pronunciations(text, self.respell), aura_voice_for(voice))
+        if self.backend == "edge":  # plain text only (the service refuses custom SSML)
+            return self.edge.synthesize(apply_pronunciations(text, self.respell), voice, speed)
+        if self.backend == "chatterbox":  # plain respelling only: Kokoro's phoneme smoothing does not apply
+            return self.chatterbox.synthesize(apply_pronunciations(text, self.respell), voice)
         engine = self._kokoro_engine()
         try:
             phonemes = kokoro_phonemes(text, self.respell, lambda t: engine.tokenizer.phonemize(t, "en-us"))
@@ -325,17 +613,50 @@ class Narrator:
         return np.asarray(samples, dtype=np.float32)
 
     def narrate_random(self, scenes: List[dict], seed: str, speed: float = 1.1) -> "Narration":
-        """Natural Aura voice picked at random for this Reel; whole narration falls back to Kokoro on failure."""
+        """A voice picked at random for this Reel (stable per Reel id), through the usual provider order."""
         if self.aura is not None:
-            self.backend, self.voice_used = "aura", pick_voice(AURA_VOICES, seed)
-            try:
-                return self.narrate(scenes, voice=self.voice_used, speed=1.0)
-            except Exception as exc:
-                print(f"[tts] Aura voice unavailable ({type(exc).__name__}: {str(exc)[:120]}); using Kokoro")
-        self.backend, self.voice_used = "kokoro", pick_voice(KOKORO_VOICES, seed)
-        return self.narrate(scenes, voice=self.voice_used, speed=speed)
+            return self.narrate(scenes, voice=pick_voice(AURA_VOICES, seed), speed=speed)
+        return self.narrate(scenes, voice=pick_voice(KOKORO_VOICES, seed), speed=speed)
 
     def narrate(self, scenes: List[dict], voice: str = "am_fenrir", speed: float = 1.1) -> Narration:
+        """The whole Reel in ONE voice: Aura (only when switched on), Edge, Chatterbox, then Kokoro.
+
+        Any failure part-way (an error, empty or short audio, a timeout, Chatterbox past its time budget) re-voices the
+        WHOLE Reel with the next engine: a Reel never mixes two voices. voice is a Kokoro name (am_fenrir / af_heart);
+        the other engines keep its gender.
+        """
+        self.skipped = []
+        for name, engine in (("aura", self.aura), ("edge", self.edge), ("chatterbox", self.chatterbox)):
+            if engine is None:
+                continue
+            self.backend, self.voice_used = name, self._voice_label(name, voice)
+            try:
+                narration = self._narrate(scenes, voice, 1.0 if name == "aura" else speed)
+                summary = getattr(engine, "summary", None)
+                print(f"[tts] Reel voiced by {name} ({self.voice_used})" + (f": {summary()}" if summary else ""))
+                return narration
+            except Exception as exc:
+                self.skipped.append(f"{name}: {type(exc).__name__}: {str(exc)[:120]}")
+                print(f"[tts] {name} unavailable ({type(exc).__name__}: {str(exc)[:160]}); whole Reel with the next voice")
+            finally:
+                close = getattr(engine, "close", None)
+                if close:
+                    close()
+        kokoro_voice = voice if "_" in (voice or "") else ("af_heart" if voice_gender(voice) == "female" else "am_fenrir")
+        self.backend, self.voice_used = "kokoro", kokoro_voice
+        narration = self._narrate(scenes, self.voice_used, speed)
+        print(f"[tts] Reel voiced by kokoro ({kokoro_voice})")
+        return narration
+
+    @staticmethod
+    def _voice_label(engine: str, voice: str) -> str:
+        if engine == "aura":
+            return aura_voice_for(voice)
+        if engine == "edge":
+            return EDGE_VOICES[voice_gender(voice)]
+        return f"{voice_gender(voice)}:{CHATTERBOX_REFERENCES[voice_gender(voice)].stem}"
+
+    def _narrate(self, scenes: List[dict], voice: str, speed: float) -> Narration:
         sr = SAMPLE_RATE
         chunks: List[np.ndarray] = [np.zeros(int(LEAD_IN * sr), dtype=np.float32)]
         cursor = LEAD_IN
@@ -353,7 +674,7 @@ class Narrator:
                 audio = self.synthesize(passage, voice, speed) if passage else None
             except Exception as exc:  # one long Kokoro call failed: sentence by sentence for this scene
                 if self.backend != "kokoro":
-                    raise  # Aura down: narrate_random moves the whole Reel to Kokoro
+                    raise  # Aura/Edge/Chatterbox trouble: narrate moves the whole Reel to the next voice
                 print(f"[tts] scene {index + 1} in one take failed ({type(exc).__name__}); sentence by sentence")
                 audio, pieces = None, split_sentences(scene["narration"])
             for piece in pieces:

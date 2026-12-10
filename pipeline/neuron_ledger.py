@@ -112,6 +112,7 @@ def publish(sf, left: Optional[int]) -> None:
               "portraits_left": {m: left // n for m, n in sorted(NEURONS.items())},
               "aura_voice_costs": aura,
               "aura_voice_costs_this_many_frames": {m: aura // n for m, n in sorted(NEURONS.items())},
-              "free_voice": "set voice_gender with Kokoro (runs on the runner, 0 Neurons)"})
+              "free_voice": "the narration voice costs 0 Neurons since 10 Dec (Edge, then Chatterbox, then Kokoro); "
+                            "Aura is off unless voice_provider is set to aura"})
     except Exception as exc:
         log(f"could not publish the budget ({type(exc).__name__})")

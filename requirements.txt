@@ -6,6 +6,7 @@ rank-bm25==0.2.2
 numpy==2.5.5
 
 # Video: narration (Kokoro TTS via ONNX, MIT; model Apache-2.0), graphics, audio IO
+edge-tts==7.4.2  # first narration voice (Microsoft Edge neural voices, unofficial endpoint, LGPL-3.0 + MIT)
 kokoro-onnx==0.6.1
 onnxruntime==1.32.0
 pillow==13.0.0

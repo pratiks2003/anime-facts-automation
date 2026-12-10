@@ -1,0 +1,7 @@
+# Chatterbox Turbo narration voice (Resemble AI, MIT). Its OWN venv (.venv-chatterbox): it pins torch 2.6,
+# transformers 5.2 and numpy<2, which clash with requirements.txt. Install torch from the CPU index first:
+#   python -m venv .venv-chatterbox
+#   .venv-chatterbox/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchaudio==2.6.0
+#   .venv-chatterbox/bin/pip install -r requirements-chatterbox.txt
+# video/tts.ChatterboxVoice runs video/chatterbox_worker.py with it; without it the Reel is voiced by Kokoro.
+chatterbox-tts==0.1.7

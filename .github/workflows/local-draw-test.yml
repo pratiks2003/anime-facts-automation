@@ -15,9 +15,11 @@ jobs:
       matrix:
         include:
           # round 1 (10 Dec): torch 6 steps 67.9 s/frame, torch+TAESD 6 steps 60.7 s/frame - too slow
-          - { name: torch-taesd-4, backend: torch, extra: "--taesd --steps 4" }
-          - { name: openvino-6, backend: openvino, extra: "--steps 6" }
-          - { name: openvino-4, backend: openvino, extra: "--steps 4" }
+          # round 2: torch+TAESD 4 steps 38.6 s (EPYC 9V74); OpenVINO 4 steps 14.3 s (EPYC 9V45), 6 steps 88.5 s (EPYC 7763)
+          # round 3: both backends on the SAME runner, three runners, to see the CPU lottery
+          - { name: both-a, backend: both, extra: "" }
+          - { name: both-b, backend: both, extra: "" }
+          - { name: both-c, backend: both, extra: "" }
     env:
       HF_HOME: /tmp/hf  # raw downloads stay out of the cache; only the prepared model is cached
       HF_HUB_DISABLE_TELEMETRY: "1"
@@ -33,7 +35,7 @@ jobs:
           t=$(date +%s)
           pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -q diffusers transformers accelerate peft safetensors pillow
-          if [ "${{ matrix.backend }}" = "openvino" ]; then pip install -q "optimum-intel[openvino]"; fi
+          pip install -q "optimum-intel[openvino]"
           echo "install: $(( $(date +%s) - t ))s" | tee install.txt
           pip freeze | grep -iE "torch|diffusers|transformers|optimum|openvino|peft" >> install.txt
 
@@ -41,15 +43,15 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: models/localdraw
-          key: localdraw-bench-${{ matrix.backend }}-v1
+          key: localdraw-bench-both-v1
 
       - name: Draw
         run: |
           lscpu | grep -E "Model name|^CPU\(s\)" | tee cpu.txt
-          python -m tools.local_draw_bench --backend ${{ matrix.backend }} ${{ matrix.extra }} --out out
-          cat install.txt cpu.txt >> out/timings.txt
+          python -m tools.local_draw_bench --backend torch --taesd --steps 4 --out out/torch-taesd-4
+          python -m tools.local_draw_bench --backend openvino --steps 4 --out out/openvino-4
+          cat install.txt cpu.txt > out/env.txt
           rm -rf models/localdraw/meinamix-lcm-fused/.cache
-          if [ "${{ matrix.backend }}" = "openvino" ]; then rm -rf models/localdraw/meinamix-lcm-fused; fi
           du -sh models/localdraw/* || true
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

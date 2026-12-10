@@ -21,7 +21,7 @@ from .tts import Narration, Word
 from .visuals import H, W, base_background, clean_text, cover, font, pill, theme_for
 
 OVERSCAN = 1.16
-# wide pictures at least this tall fill the screen and pan (<= ~2.5x upscale stays sharp); shared with the shot picker
+# wide pictures at least PAN_MIN_HEIGHT tall fill the screen and pan; shared with the shot picker (image_check)
 from .image_check import PAN_MIN_HEIGHT, PORTRAIT_TOLERANCE  # noqa: E402
 STOPWORDS = {"the", "a", "an", "and", "or", "but", "of", "to", "in", "on", "at", "for", "is", "it", "its", "this", "that",
              "with", "as", "by", "be", "are", "was", "were", "from", "his", "her", "their", "they", "he", "she", "you",

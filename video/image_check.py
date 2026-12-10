@@ -51,7 +51,10 @@ BAD_LABELS = {  # kind -> prompts (probabilities are summed per kind)
     "nsfw": ["explicit sexual or nude content"],
 }
 UPSCALE_FULL = 1.6  # how far a picture that must ALSO be cropped may be enlarged to fill the frame
-PAN_MIN_HEIGHT = 900  # a wide picture at least this tall fills the screen: the renderer pans across it
+# A wide picture at least this tall fills the screen and the renderer pans across it. Was 900, so every 1280x720 wiki
+# still was boxed on a blurred copy: "floating framed pictures" was the final checker's most repeated note on 9-10 Dec
+# (8 of 20 Reels) and capped edits at 6. Tested 10 Dec: 720 and 540 tall read fine full screen under the house art.
+PAN_MIN_HEIGHT = 540
 PORTRAIT_TOLERANCE = 0.12  # how far off the output's shape a picture may be and still count as cut to fit
 
 

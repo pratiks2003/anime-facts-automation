@@ -1417,7 +1417,9 @@ def generate(args, sf) -> int:
             f"{topic} - {anime_hint}")
     elif not anime_hint and not topic and decision.get("anime"):
         anime_hint, topic = str(decision["anime"]), str(decision.get("topic") or "")
-    if idea and not hot_topic and not anime_hint and not topic and args.format not in ("This Week's Drops", "Why It's Trending", "Hype Check", "Season Preview", "Just Announced"):
+    # a Planner directive is the plan even when it leaves the show open (10 Dec: "Keep One Piece..." with no show
+    # field became an old backlog idea about Black Clover, and the script could not deliver the brief: 6.0)
+    if idea and not directive and not hot_topic and not anime_hint and not topic and args.format not in ("This Week's Drops", "Why It's Trending", "Hype Check", "Season Preview", "Just Announced"):
         anime_hint, topic = idea.get("Anime__c") or "", idea["Name"]
         log(f"using backlog idea: {idea['Name']} ({anime_hint})")
     else:
@@ -1674,7 +1676,7 @@ def generate(args, sf) -> int:
             log(f"warning: preview upload failed ({type(exc).__name__}: {str(exc)[:160]}); continuing without it")
     if idea:
         try:
-            sf.request("PATCH", f"sobjects/Topic_Idea__c/{idea['Id']}", {"Status__c": "Used", "Used_By__r": {"External_Id__c": cid}})
+            sf.request("PATCH", f"sobjects/Topic_Idea__c/{idea['Id']}", {"Status__c": "Used"})  # Topic_Idea__c has no Used_By field: the old patch failed every time
         except Exception as exc:
             log(f"warning: could not mark idea used ({exc})")
     used = [f for f in plan.facts if f["id"] in set(manifest["knowledge_ids"])]

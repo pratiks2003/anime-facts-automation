@@ -18,7 +18,7 @@ jobs:
           - { name: torch-taesd, backend: torch, extra: "--taesd" }
           - { name: openvino, backend: openvino, extra: "" }
     env:
-      HF_HOME: ${{ runner.temp }}/hf  # raw downloads stay out of the cache; only the prepared model is cached
+      HF_HOME: /tmp/hf  # raw downloads stay out of the cache; only the prepared model is cached
       HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

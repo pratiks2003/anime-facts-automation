@@ -6214,6 +6214,331 @@
    ]
   }
  },
+ "therampartsoficeseason2": {
+  "bangumi": {
+   "aliases": {
+    "185504": [
+     "氷川小雪",
+     "冰川小雪",
+     "結城小雪",
+     "结城小雪",
+     "ひかわ　こゆき",
+     "Koyuki Hikawa",
+     "女",
+     "2月2日",
+     "AB",
+     "152cm"
+    ],
+    "185505": [
+     "安曇美姫",
+     "安昙美姫",
+     "Miki Azumi",
+     "女",
+     "6月6日",
+     "O",
+     "163cm"
+    ],
+    "185506": [
+     "雨宮湊",
+     "雨宫凑",
+     "Minato Amamiya",
+     "男",
+     "9月29日",
+     "B",
+     "176cm"
+    ],
+    "185507": [
+     "日野陽太",
+     "日野阳太",
+     "Yota Hino",
+     "男",
+     "4月4日",
+     "O",
+     "189cm"
+    ],
+    "201705": [
+     "五十嵐翼",
+     "五十岚翼",
+     "男",
+     "3月3日",
+     "171cm"
+    ],
+    "201708": [
+     "ぽん太",
+     "Ponta"
+    ],
+    "201710": [
+     "ウッぴー",
+     "Uppi"
+    ],
+    "203740": [
+     "霜島月子",
+     "霜岛月子",
+     "しもじま  つきこ",
+     "Tsukiko Shimojima",
+     "女",
+     "11月11日",
+     "147cm"
+    ],
+    "206522": [
+     "栗木桃香",
+     "栗木桃香",
+     "女",
+     "4月1日"
+    ],
+    "206523": [
+     "安曇優希",
+     "安昙优希",
+     "男",
+     "5月5日",
+     "174→177cm"
+    ],
+    "206524": [
+     "熱川秋音",
+     "热川秋音",
+     "女",
+     "10月31日"
+    ],
+    "207413": [
+     "赤星隼人",
+     "赤星隼人",
+     "男"
+    ]
+   },
+   "at": "2026-12-11T17:50:21+00:00",
+   "characters": [
+    {
+     "id": 185504,
+     "image": "https://lain.bgm.tv/pic/crt/l/45/ad/185504_crt_6p93Q.jpg",
+     "name": "氷川小雪",
+     "relation": "主角"
+    },
+    {
+     "id": 185505,
+     "image": "https://lain.bgm.tv/pic/crt/l/8e/a5/185505_crt_rQdE0.jpg",
+     "name": "安曇美姫",
+     "relation": "主角"
+    },
+    {
+     "id": 185506,
+     "image": "https://lain.bgm.tv/pic/crt/l/bd/61/185506_crt_ng1gt.jpg",
+     "name": "雨宮湊",
+     "relation": "主角"
+    },
+    {
+     "id": 185507,
+     "image": "https://lain.bgm.tv/pic/crt/l/4e/d3/185507_crt_sbfzo.jpg",
+     "name": "日野陽太",
+     "relation": "主角"
+    },
+    {
+     "id": 201705,
+     "image": "https://lain.bgm.tv/pic/crt/l/61/32/201705_crt_to9tF.jpg",
+     "name": "五十嵐翼",
+     "relation": "配角"
+    },
+    {
+     "id": 201708,
+     "image": "https://lain.bgm.tv/pic/crt/l/b8/e6/201708_crt_DDlzd.jpg",
+     "name": "ぽん太",
+     "relation": "闲角"
+    },
+    {
+     "id": 201710,
+     "image": "https://lain.bgm.tv/pic/crt/l/cc/8e/201710_crt_39wIm.jpg",
+     "name": "ウッぴー",
+     "relation": "闲角"
+    },
+    {
+     "id": 203740,
+     "image": "https://lain.bgm.tv/pic/crt/l/1e/e9/203740_crt_S40T0.jpg",
+     "name": "霜島月子",
+     "relation": "配角"
+    },
+    {
+     "id": 206522,
+     "image": "https://lain.bgm.tv/pic/crt/l/fa/3d/206522_crt_16mY1.jpg",
+     "name": "栗木桃香",
+     "relation": "配角"
+    },
+    {
+     "id": 206523,
+     "image": "https://lain.bgm.tv/pic/crt/l/f0/aa/206523_crt_jpjPp.jpg",
+     "name": "安曇優希",
+     "relation": "配角"
+    },
+    {
+     "id": 206524,
+     "image": "https://lain.bgm.tv/pic/crt/l/37/0c/206524_crt_GLGEj.jpg",
+     "name": "熱川秋音",
+     "relation": "配角"
+    },
+    {
+     "id": 207413,
+     "image": "https://lain.bgm.tv/pic/crt/l/bc/8c/207413_crt_18k5d.jpg",
+     "name": "赤星隼人",
+     "relation": "配角"
+    },
+    {
+     "id": 207414,
+     "image": "https://lain.bgm.tv/pic/crt/l/86/b7/207414_crt_J2wZl.jpg",
+     "name": "金田銀之助",
+     "relation": "配角"
+    },
+    {
+     "id": 207415,
+     "image": "https://lain.bgm.tv/pic/crt/l/cd/d2/207415_crt_E6h3H.jpg",
+     "name": "熱川真夏",
+     "relation": "配角"
+    },
+    {
+     "id": 207416,
+     "image": "https://lain.bgm.tv/pic/crt/l/f7/a4/207416_crt_EEF70.jpg",
+     "name": "まり",
+     "relation": "闲角"
+    },
+    {
+     "id": 207417,
+     "image": "https://lain.bgm.tv/pic/crt/l/25/68/207417_crt_RaBKA.jpg",
+     "name": "むー子",
+     "relation": "闲角"
+    },
+    {
+     "id": 207418,
+     "image": "https://lain.bgm.tv/pic/crt/l/e5/3b/207418_crt_LFBoM.jpg",
+     "name": "めえ",
+     "relation": "闲角"
+    },
+    {
+     "id": 207420,
+     "image": "https://lain.bgm.tv/pic/crt/l/29/56/207420_crt_1Saj7.jpg",
+     "name": "田中",
+     "relation": "闲角"
+    },
+    {
+     "id": 208146,
+     "image": "https://lain.bgm.tv/pic/crt/l/4b/51/208146_crt_AOr94.jpg",
+     "name": "緑川大地",
+     "relation": "配角"
+    },
+    {
+     "id": 208147,
+     "image": "https://lain.bgm.tv/pic/crt/l/56/7e/208147_crt_Jhg57.jpg",
+     "name": "ノリコ先生",
+     "relation": "闲角"
+    },
+    {
+     "id": 208148,
+     "image": "https://lain.bgm.tv/pic/crt/l/e5/68/208148_crt_miibb.jpg",
+     "name": "雨宮渚",
+     "relation": "闲角"
+    },
+    {
+     "id": 208149,
+     "image": "https://lain.bgm.tv/pic/crt/l/2a/f6/208149_crt_rcufa.jpg",
+     "name": "湊の彼女",
+     "relation": "闲角"
+    },
+    {
+     "id": 209968,
+     "image": "https://lain.bgm.tv/pic/crt/l/48/8e/209968_crt_KGL3a.jpg",
+     "name": "松本先生",
+     "relation": "闲角"
+    },
+    {
+     "id": 210780,
+     "image": "https://lain.bgm.tv/pic/crt/l/15/f4/210780_crt_z8jIj.jpg",
+     "name": "雨宮海斗",
+     "relation": "闲角"
+    },
+    {
+     "id": 210781,
+     "image": "https://lain.bgm.tv/pic/crt/l/26/2d/210781_crt_UFocj.jpg",
+     "name": "湊の父",
+     "relation": "闲角"
+    },
+    {
+     "id": 211596,
+     "image": "https://lain.bgm.tv/pic/crt/l/a0/ad/211596_crt_XP1tn.jpg",
+     "name": "陽太の父",
+     "relation": "闲角"
+    },
+    {
+     "id": 225006,
+     "image": "https://lain.bgm.tv/pic/crt/l/3d/ba/225006_crt_6524e.jpg",
+     "name": "青柳",
+     "relation": "闲角"
+    },
+    {
+     "id": 225010,
+     "image": "https://lain.bgm.tv/pic/crt/l/5e/4f/225010_crt_nBN2G.jpg",
+     "name": "白馬",
+     "relation": "闲角"
+    },
+    {
+     "id": 225011,
+     "image": "https://lain.bgm.tv/pic/crt/l/99/8a/225011_crt_ytLqy.jpg",
+     "name": "長野",
+     "relation": "闲角"
+    },
+    {
+     "id": 225799,
+     "image": "https://lain.bgm.tv/pic/crt/l/18/fa/225799_crt_ra959.jpg",
+     "name": "穂谷",
+     "relation": "闲角"
+    },
+    {
+     "id": 227080,
+     "image": "https://lain.bgm.tv/pic/crt/l/0f/04/227080_crt_Yk79f.jpg",
+     "name": "湊の母",
+     "relation": "闲角"
+    },
+    {
+     "id": 229515,
+     "image": "https://lain.bgm.tv/pic/crt/l/ee/f0/229515_crt_3Y6a4.jpg",
+     "name": "八方",
+     "relation": "闲角"
+    }
+   ],
+   "id": 665390
+  },
+  "shikimori": {
+   "at": "2026-12-11T17:50:21+00:00",
+   "id": 64534,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/b815f51b89a911ac3afd2afc9f1bedd725e67a59.jpg",
+    "https://shikimori.io/system/screenshots/original/4ced2369ffc21faa977779b538c6e3d7745cde80.jpg",
+    "https://shikimori.io/system/screenshots/original/8c5046b59670f1921aa35e043776185ebb192abe.jpg",
+    "https://shikimori.io/system/screenshots/original/2118a40a2d7dad6a5a38b38900db0ea3c3f3ad76.jpg",
+    "https://shikimori.io/system/screenshots/original/fb15803c5e9c4d097223a74ef5aec1b21207995c.jpg",
+    "https://shikimori.io/system/screenshots/original/e15115d357c1494461186ce8595b1e8b5a5429e6.jpg",
+    "https://shikimori.io/system/screenshots/original/dc410e68010e91123a1a649bf74e8903d5bf03ae.jpg",
+    "https://shikimori.io/system/screenshots/original/6f3ad83d9c6485dab0e25dd8ccf9ca0b967ea832.jpg",
+    "https://shikimori.io/system/screenshots/original/deb6ce680b9066130e99305f0623be82f4ed952e.jpg",
+    "https://shikimori.io/system/screenshots/original/62dacfd44c05d07a7623578feca6f1b326afb8ab.jpg",
+    "https://shikimori.io/system/screenshots/original/85fe0553a29aaf3b27effcc38f76d9f44c80f1ab.jpg",
+    "https://shikimori.io/system/screenshots/original/4fa8c52bd33cc11ba47addc19bfd01c725dd3b14.jpg",
+    "https://shikimori.io/system/screenshots/original/9ad8534184289da0fc79eb3e6b0ff3b68850207e.jpg",
+    "https://shikimori.io/system/screenshots/original/1d6238bc9bbf37875efcf60b51358f288bed3f24.jpg",
+    "https://shikimori.io/system/screenshots/original/7d7d1afc8c2d715978624e93119394348672cea1.jpg",
+    "https://shikimori.io/system/screenshots/original/9783525aa31a56d86cee23cb08415a39e091bf15.jpg",
+    "https://shikimori.io/system/screenshots/original/87766f66ef2c892450d38d3a6ba12b0d70a8be7e.jpg",
+    "https://shikimori.io/system/screenshots/original/42f4db15e10f87638a62a7f1e0d85f3be926a0bd.jpg",
+    "https://shikimori.io/system/screenshots/original/22173c67f01550b300e1312b5ec54125d4f472f0.jpg",
+    "https://shikimori.io/system/screenshots/original/d857fa77ae1bff6eba438ad7d2d7459698f98050.jpg",
+    "https://shikimori.io/system/screenshots/original/b792f15ffae0a3445318f63c7a122637f7e612c9.jpg",
+    "https://shikimori.io/system/screenshots/original/8589775141a75300d28316aaadaa631dad28f06d.jpg",
+    "https://shikimori.io/system/screenshots/original/5028b7e78e2e922c1bab8e55dffe2180be2c4b72.jpg",
+    "https://shikimori.io/system/screenshots/original/356d63c4efdbbf3d5084bafecedaea6d8d641727.jpg",
+    "https://shikimori.io/system/screenshots/original/f2fec88e2043fad2e4b7db1c2e29241face101a2.jpg",
+    "https://shikimori.io/system/screenshots/original/dff35c3cf5a1e2deaae108419cf77afda965b86a.jpg",
+    "https://shikimori.io/system/screenshots/original/18f2fc3ced9179f36eb06661d56fa98db455f408.jpg",
+    "https://shikimori.io/system/screenshots/original/99133aaa81465c229e4bfba2172cd196a0dc011f.jpg",
+    "https://shikimori.io/system/screenshots/original/3208a664db49142f8e42669ad33236e5d76fa652.jpg",
+    "https://shikimori.io/system/screenshots/original/81ab4ffe728951a0f5cc161138037cc48995fa7f.jpg"
+   ]
+  }
+ },
  "tokyorevengerswarofthethreetitansarc": {
   "bangumi": {
    "aliases": {

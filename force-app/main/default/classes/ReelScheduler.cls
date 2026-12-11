@@ -63,6 +63,11 @@ public with sharing class ReelScheduler implements Schedulable {
         } catch (Exception e) {
             ShowrunnerSupport.log('Ops', 'Research error', null, e.getMessage(), false, 'warning');
         }
+        try {
+            EpisodeDeskDispatch.maybe(now);  // the season and its newest episodes, every ~3 h (GitHub's cron never ran it)
+        } catch (Exception e) {
+            ShowrunnerSupport.log('Ops', 'Episode desk error', null, e.getMessage(), false, 'warning');
+        }
     }
 
     public static final Integer UNDECIDED_MINUTES = 40;

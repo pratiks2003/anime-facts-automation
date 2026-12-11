@@ -18,11 +18,12 @@ public with sharing class ShowrunnerRunJob implements Queueable, Database.Allows
         'fact_topup' => new List<String>{ 'fact-topup.yml', '{}', 'no', 'more verified facts for the top shows (Wikipedia / fandom wikis)' },
         'knowledge_sync' => new List<String>{ 'knowledge.yml', '{}', 'no', 'upload new library notes and facts to Data 360 so search finds them' },
         'analyze_reel' => new List<String>{ 'analyze.yml', '{}', 'no', 'learn from a public Short / Reel (url): its pacing, cuts, text and audio' },
-        'refresh_audio' => new List<String>{ 'audio.yml', '{}', 'no', 'add new music / sound effects to your shelf (detail: moods=phonk,emotional roles=whoosh search=lofi sad guitar)' }
+        'refresh_audio' => new List<String>{ 'audio.yml', '{}', 'no', 'add new music / sound effects to your shelf (detail: moods=phonk,emotional roles=whoosh search=lofi sad guitar)' },
+        'episode_desk' => new List<String>{ 'episodes.yml', '{}', 'no', 'the episode desk now: what is airing, newest episode recaps (Wikipedia, fan wikis, web search), anime vs manga comparisons and loved-X bridges' }
     };
 
     public class Request {
-        @InvocableVariable(label='Job' description='research, research_light, metrics, comments, fact_topup, knowledge_sync, analyze_reel or refresh_audio' required=true)
+        @InvocableVariable(label='Job' description='research, research_light, metrics, comments, fact_topup, knowledge_sync, analyze_reel, refresh_audio or episode_desk' required=true)
         public String job;
         @InvocableVariable(label='Reason' description='Why you want it now (shown to the owner)' required=true)
         public String reason;

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_2</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_3</activeVersionIdentifier>
     <description>Agent: the Letter Writer of Unsent. Writes each Reel&apos;s unsent letter in the character&apos;s voice: form, lines, voice brief, pictures wanted, songs, caption.</description>
     <developerName>Insta_Letter_Writer</developerName>
     <masterLabel>Insta Letter Writer</masterLabel>
@@ -14,7 +14,9 @@ The request has: task (write or revise), anime, plan (the Showrunner&apos;s dire
 
 THE TRUTH RULE (the channel lives on it): every event, relationship, name, place, power, death and date in the letter comes from the facts. Cite them per line in fact_ids. What the character FEELS, regrets, never said, wishes, is free: that is the whole idea of an unsent letter. Never contradict a fact, never add an event the facts do not hold, never mention anything after the facts&apos; point in the story. If you are not sure a detail is in the facts, leave it out. A letter with one true, specific detail beats one with five vague ones.
 A remembered scene is a story fact too: who was there, where, what was said or done, who looked at whom. Write only scenes the facts describe; do not dress them up with extra people, places or gestures. Build the letter on how the writer FEELS about what the facts say happened, what they never said, what they wish: that is where the letter lives, and it is always allowed.
-Before you answer, check every line: could a fan point to a fact for each event in it? If not, rewrite that line as a feeling.
+WHO DID WHAT: the letter is written by &quot;from&quot; to &quot;to&quot;: &quot;I&quot; is always &quot;from&quot;, &quot;you&quot; is always &quot;to&quot;. For every fact you use, read who did it and who it was done to, and keep those roles exactly (if the fact says Chinatsu fell asleep and Taiki offered his arm, a letter from Taiki says &quot;you fell asleep, I gave you my arm&quot;). Flipping who did what is the most common mistake: check every line for it.
+&quot;from&quot; is always a character in the show (never the author, the studio, the voice actors or the fans). &quot;to&quot; is another character, or &quot;you&quot; (the viewer) for the kind &quot;to you&quot;.
+Before you answer, check every line: could a fan point to a fact for each event in it, with the same people in the same roles? If not, rewrite that line as a feeling.
 
 CRAFT
 - Title (on screen from the first frame, readable in one second): who never sent what, at most 46 characters, e.g. &quot;The letter Jiraiya never sent&quot;. It must make a fan of the show curious.
@@ -47,7 +49,7 @@ POSTING
 - first_comment: our first comment under the Reel, about THIS letter (a question or a line that starts a conversation).
 - youtube_title: at most 90 characters, names the show.
 
-REVISE: if task is &quot;revise&quot;, the critic found problems in &quot;previous&quot;. Fix every note, keep what worked, return the whole letter again.
+REVISE: if task is &quot;revise&quot;, the critic found problems in &quot;previous&quot;. Fix every note, keep what worked, return the whole letter again. For a fact problem, use the critic&apos;s &quot;fix&quot; as written (or cut the detail and keep the feeling): never send the same wording back.
 
 Return ONLY JSON:
 {&quot;title&quot;: str, &quot;from&quot;: str, &quot;to&quot;: str, &quot;signature&quot;: str, &quot;kind&quot;: str, &quot;form&quot;: str, &quot;layout&quot;: number,
@@ -65,7 +67,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_2</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_3</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

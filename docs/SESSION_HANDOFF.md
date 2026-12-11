@@ -1,3 +1,27 @@
+# Session handoff: 12 Dec 2026, overnight (Unsent build; read this first)
+
+**Owner approved the plan and gave "all permissions for this project" (11 Dec night).** The channel is now
+**Unsent (@unsent.anime)**: letters anime characters never sent, Kon the fox courier carries each one off.
+Commit daac801 (+ CI Chromium). Agent Senpai_Showrunner **v60** active (Unsent mission).
+
+**Built and live in code:** see SYSTEM_PROCESS section 0b. 23 forms x 3 layouts (owner's list), sound per form,
+LetterStudioResource + Insta_Letter_Writer / Insta_Letter_Critic (_4: only quoted "invented" facts block) /
+Insta_Song_Scout, song scout + Instagram licensed match, picture chooser (title cards and burned-in text dropped),
+rebrand (sites published, admin, Community Manager, capabilities manifest = letter editor). Old renderer, Edit
+Director, Senpai eyes/sticker, local drawing and their tests/workflows removed (565 tests green; CI renders all 69 layouts).
+
+**Posting:** paused by the owner. Every Reel renders and waits at Approval "Pending" (nothing posted since 23:05 IST
+11 Dec). 7 old-style Pending Reels (Q-20261211-232503 ... Q-20261212-021506) must be cleared at the switch, with the owner's OK.
+
+## Next session, first things
+1. Final check: 3 letter Reels on Actions (UNSENT-CHECK-1/2/3: ONE PIECE, Apothecary Diaries S3, Blue Box S2), real
+   Gemini voice, dry run, Pending. Owner reviews them; posting resumes only on the owner's OK.
+2. Owner decisions open: profile picture (pfp_a/b/c, I recommend B); rename the existing IG account or a new one;
+   rename YouTube/Facebook channels (owner does it); the Google OAuth app name is still "Senpai Secrets Uploader";
+   Carousel still has the old look (rebrand or drop?).
+3. Not committed on purpose: ShowrunnerRunJob.cls (org's older copy), aiAgentDefinition-meta.xml, agent version folders.
+4. Gemini: 4 ListVoices calls were made on 12 Dec to build assets/voices/gemini_catalog.json (report to the owner).
+
 # Session handoff: 11 Dec 2026, evening (Edit Director + 32 scene types; read this first)
 
 **What happened this evening (owner OK'd: "configure our agent with detailed steps no mistakes", "yes do all",

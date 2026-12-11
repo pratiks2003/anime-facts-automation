@@ -21,7 +21,7 @@ import re
 import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import List, Optional
+from typing import List
 
 import numpy as np
 
@@ -189,10 +189,31 @@ def check_take(lines: List[dict], words: List[List[dict]], audio: np.ndarray) ->
     secs = len(audio) / SR
     if secs > n * .75 + 3:
         raise RuntimeError(f"the take is too slow ({secs:.1f} s for {n} words)")
+    trim_pauses(words, audio)
     for line in words:
         for w in line:
             if w["e"] - w["s"] > 1.6:
                 raise RuntimeError(f"a dragged word in the take: {w['w']!r} ({w['e'] - w['s']:.1f} s)")
+
+
+def trim_pauses(words: List[List[dict]], audio: np.ndarray, frame: float = .02) -> None:
+    """The recogniser often gives a word the pause after it (a breath, a <short pause>): end each long word where its
+    sound ends, so only a word that is really drawn out counts as dragged (Actions, 12 Dec: two good Gemini takes
+    were refused for 'Twenty-two' 1.8 s and 'Basen' 1.6 s)."""
+    hop = int(frame * SR)
+    n = len(audio) // hop
+    if n < 2:
+        return
+    rms = np.sqrt(np.mean(audio[: n * hop].reshape(n, hop) ** 2, axis=1))
+    floor = .08 * float(np.percentile(rms, 95))
+    for line in words:
+        for w in line:
+            if w["e"] - w["s"] <= 1.0:
+                continue
+            a, b = int(w["s"] / frame), min(n, int(w["e"] / frame) + 1)
+            voiced = np.nonzero(rms[a:b] > floor)[0]
+            if len(voiced):
+                w["e"] = round(float(min(w["e"], (a + voiced[-1] + 1) * frame + .05)), 3)
 
 
 def voice_letter(lines: List[dict], brief: dict, intro: float, work: Path, seed: int = 0,
@@ -204,7 +225,8 @@ def voice_letter(lines: List[dict], brief: dict, intro: float, work: Path, seed:
     work.mkdir(parents=True, exist_ok=True)
     voice = cast(brief, seed)
     notes: List[str] = []
-    engines = ["kokoro"] if os.environ.get("LETTER_VOICE", "").lower() == "kokoro" else ["gemini", "kokoro"]
+    # Gemini gets a second take before Kokoro: each take differs, and one bad word should not cost the real voice
+    engines = ["kokoro"] if os.environ.get("LETTER_VOICE", "").lower() == "kokoro" else ["gemini", "gemini", "kokoro"]
     for engine in engines:
         try:
             audio = _gemini_take(lines, voice, delivery) if engine == "gemini" else _kokoro_take(lines, voice)

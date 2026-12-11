@@ -144,6 +144,18 @@ def choose(letter: dict, anime: str, cache: Path, gemini=None, recent: Iterable[
     matched = [[p for p in m if p in ok] for m in matched]   # a picture flagged text/watermark/cover never goes on screen
     pick = Chooser(recent)
     out: List[Optional[str]] = [None] * n
+
+    def shows(p: str, who: str) -> bool:
+        return bool(who) and any(who.split()[0] in c.casefold() for c in (cat.info(p) or {}).get("characters") or [])
+
+    # the right character beats the right moment: a matched still of someone else goes after every still of them
+    # (Actions, 12 Dec: "Jinshi instead of Maomao" scored the Reel 4)
+    for i in range(n):
+        who = script["scenes"][i]["image_subject"].casefold()
+        if who:
+            theirs = [p for p in matched[i] if shows(p, who)]
+            more = sorted((p for p in usable if shows(p, who) and p not in theirs), key=quality, reverse=True)
+            matched[i] = theirs + more + [p for p in matched[i] if p not in theirs]
     # the hook line first, then the rest in order: the first picture is what stops a thumb
     for i in range(n):
         out[i] = pick.best(matched[i])
@@ -153,7 +165,7 @@ def choose(letter: dict, anime: str, cache: Path, gemini=None, recent: Iterable[
         if out[i]:
             continue
         who = script["scenes"][i]["image_subject"].casefold()
-        same = [p for p in usable if who and any(who.split()[0] in c.casefold() for c in (cat.info(p) or {}).get("characters") or [])]
+        same = [p for p in usable if shows(p, who)]
         out[i] = pick.best(sorted(same, key=quality, reverse=True)) or pick.best(sorted(usable, key=quality, reverse=True))
         if out[i]:
             pick.take(out[i])

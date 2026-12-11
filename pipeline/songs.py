@@ -178,5 +178,7 @@ def licensed(ig, picks: List[dict], max_searches: int = 3) -> Optional[dict]:
                 log(f"licensed on Instagram: {row.get('title')} - {row.get('display_artist')} [{row['audio_id']}]")
                 return {"audio_id": str(row["audio_id"]), "title": row.get("title"), "artist": row.get("display_artist"),
                         "mood": "song", "picked": True}
-        log(f"not in Instagram's licensed catalogue: {title} - {artist}")
+        seen = "; ".join(f"{r.get('title')} - {r.get('display_artist')}" for r in (rows or [])[:3])
+        log(f"not in Instagram's licensed catalogue: {title} - {artist} ({len(rows or [])} results"
+            + (f": {seen[:200]}" if seen else "") + ")")
     return None

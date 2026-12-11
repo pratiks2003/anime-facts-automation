@@ -122,7 +122,43 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str]) -> tu
     if best is not None:
         log("no letter passed outright; using the best one whose facts the critic confirmed (the gate decides)")
         return best[0], best[1], calls
+    trimmed = drop_invented_lines(previous, notes)
+    if trimmed is not None:
+        log(f"no letter came back clean; the critic's invented lines were cut ({len(previous['lines']) - len(trimmed['lines'])}),"
+            f" {len(trimmed['lines'])} lines kept (the gate decides)")
+        review = dict(notes, facts_ok=True, **{"pass": False},
+                      notes=str(notes.get("notes") or "") + " | lines cut for invented facts")
+        return trimmed, review, calls
     raise RuntimeError("no letter with confirmed facts after revisions: " + str((notes or {}).get("problems"))[:600])
+
+
+def drop_invented_lines(letter, review) -> Optional[dict]:
+    """The last letter without the lines the critic found invented: the critic decides, the code only cuts. None when
+    a problem is outside the lines (title, caption) or fewer than 3 lines, or no cited fact, would be left."""
+    if not isinstance(letter, dict) or not isinstance(review, dict) or not letter.get("lines"):
+        return None
+    lines = letter["lines"]
+    blocking = [p for p in (review.get("problems") or []) if isinstance(p, dict) and p.get("kind") == "fact"
+                and str(p.get("unsupported") or "").strip() and str(p.get("severity") or "invented").lower() != "stretch"]
+    if not blocking:
+        return None
+    cut = set()
+    for p in blocking:
+        quote = " ".join(str(p["unsupported"]).split()).casefold()[:60]
+        hit = [i for i, l in enumerate(lines) if quote and quote in " ".join(str(l.get("text") or "").split()).casefold()]
+        if not hit:
+            try:
+                k = int(p.get("line"))
+            except (TypeError, ValueError):
+                return None
+            if not 1 <= k <= len(lines):
+                return None   # the title, caption or another field: cutting lines cannot fix it
+            hit = [k - 1]
+        cut.update(hit)
+    kept = [l for i, l in enumerate(lines) if i not in cut]
+    if len(kept) < 3 or not any(l.get("fact_ids") for l in kept):
+        return None
+    return dict(letter, lines=kept)
 
 
 def _num(v) -> float:
@@ -138,8 +174,11 @@ read aloud while the words appear over stills from {anime}. Below: frames from t
 labelled with the line being read and the moment the writer wanted the picture to show.
 Judge only what a viewer would notice:
 - Is every word readable (size, contrast) and is no text over a face?
-- Does each picture show what its line is about (the right character, the right moment), with no other creator's
-  watermark, logo or burned-in subtitles, and no awkward crop (a face cut in half, the subject out of frame)?
+- Does each picture show the right character for its line? That matters most. The exact moment is a wish: another
+  moment of the right character is fine; a different character, an empty scene for a line about someone, or a moment
+  that contradicts the line is a problem.
+- No other creator's watermark, logo, title card or burned-in subtitles, and no awkward crop (a face cut in half, the
+  subject out of frame)?
 - Does anything look broken (overlapping elements, empty boxes, text cut off)?
 Return ONLY JSON: {{"score": 0-10, "problems": [{{"frame": n, "issue": str}}], "ok": bool}}
 Frames:

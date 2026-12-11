@@ -223,6 +223,41 @@ class WriterLoopTest(unittest.TestCase):
         self.assertEqual(calls, 2, "passes at once: true facts, score 8.2")
 
 
+class LastResortTest(unittest.TestCase):
+    def test_only_the_invented_lines_are_cut(self):
+        from pipeline.letter_reel import drop_invented_lines
+
+        letter = letter_json(lines=letter_json()["lines"] + [
+            {"text": "You fell asleep on my shoulder in the rain.", "emotion": "soft", "fact_ids": ["NAR-003"]},
+            {"text": "I kept every page.", "emotion": "quiet", "fact_ids": []}])
+        review = {"problems": [{"line": 4, "kind": "fact", "unsupported": "fell asleep on my shoulder", "severity": "invented"},
+                               {"line": 2, "kind": "fact", "unsupported": "the hero", "severity": "stretch"}]}
+        kept = drop_invented_lines(letter, review)
+        self.assertEqual([l["text"] for l in kept["lines"]],
+                         ["Dear Naruto,", "Your name came from the hero of my first book.", "He is. He's you.", "I kept every page."])
+        self.assertIsNone(drop_invented_lines(letter, {"problems": [{"line": 0, "kind": "fact", "unsupported": "x"}]}),
+                          "a wrong caption cannot be fixed by cutting lines")
+        self.assertIsNone(drop_invented_lines(letter_json(), {"problems": [
+            {"line": 3, "kind": "fact", "unsupported": "He's you", "severity": "invented"}]}), "never fewer than 3 lines")
+
+
+class TakeTest(unittest.TestCase):
+    def test_a_pause_after_a_word_is_not_a_dragged_word(self):
+        import numpy as np
+
+        from video.letters.voice import SR, trim_pauses
+
+        audio = np.zeros(SR * 4, dtype=np.float32)
+        audio[SR:int(1.5 * SR)] = .3 * np.sin(np.arange(int(.5 * SR), dtype=np.float32) * .1)
+        words = [[{"w": "Twenty-two", "s": 1.0, "e": 2.8}]]
+        trim_pauses(words, audio)
+        self.assertLess(words[0][0]["e"], 1.7)
+        audio[SR:int(2.8 * SR)] = .3
+        words = [[{"w": "dragged", "s": 1.0, "e": 2.8}]]
+        trim_pauses(words, audio)
+        self.assertEqual(words[0][0]["e"], 2.8, "a word that really sounds that long stays long (and is refused)")
+
+
 class TimingAndPicturesTest(unittest.TestCase):
     def test_signed_before_kon_takes_it(self):
         from video.letters.render import plan_timing

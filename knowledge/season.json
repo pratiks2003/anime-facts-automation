@@ -485,8 +485,8 @@
      "Fran really pulled the Strat of turning off the lightsaber and turning it back on lol"
     ]
    },
-   "told_episode": null,
-   "latest_facts": 0
+   "told_episode": 11,
+   "latest_facts": 3
   },
   {
    "anilist_id": 189123,
@@ -1776,7 +1776,15 @@
    "show": "Reincarnated as a Sword Season 2",
    "episode": 11,
    "aired_at": 1796830200,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:11:36+00:00",
+   "searched_at": "2026-12-11T03:11:36+00:00",
+   "facts": [
+    "RAAS-001",
+    "RAAS-002",
+    "RAAS-003"
+   ],
+   "url": "https://www.animenewsnetwork.com/views",
+   "source": "www.animenewsnetwork.com (found by Tavily)"
   },
   "159042:10": {
    "show": "Reincarnated as a Sword Season 2",
@@ -2164,5 +2172,5 @@
    "tried_at": "2026-12-10T19:40:55+00:00"
   }
  },
- "updated_at": "2026-12-11T03:08:38+00:00"
+ "updated_at": "2026-12-11T03:11:36+00:00"
 }

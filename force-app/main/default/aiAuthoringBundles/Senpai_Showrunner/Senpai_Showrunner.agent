@@ -8,7 +8,7 @@ config:
     developer_name: "Senpai_Showrunner"
     default_agent_user: "senpai.showrunner.00dgk00000h7w0quae@example.com"
     agent_label: "Senpai Showrunner"
-    description: "Master agent of the Senpai Secrets channel: routes events and questions to the Planner, Strategist, Editor, Ops and Insights subagents, which diagnose problems and fix them with single-purpose actions."
+    description: "Master agent of the Senpai Secrets channel: routes events and questions to the Planner, Strategist, Editor, Ops and Insights subagents, which diagnose problems and fix them with single-purpose actions. #DisableURLRedaction#"
 
 model_config:
     model: "model://sfdc_ai__DefaultOpenAIGPT61Terra"
@@ -46,7 +46,7 @@ start_agent showrunner:
 
 subagent planner:
     label: "Planner"
-    description: "Decides what each scheduled Reel becomes (show, topic, format, creative brief) to grow the channel - views, follows and an audience that comes back - then starts rendering."
+    description: "Decides what each scheduled Reel becomes (show, topic, format, creative brief) to grow the channel - views, follows and an audience that comes back - then starts rendering. #DisableURLRedaction#"
 
     actions:
         search_the_web:

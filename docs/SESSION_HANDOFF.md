@@ -1,24 +1,81 @@
-# Session handoff: 11 Dec 2026, afternoon: SENPAI, the narrator character (read this first)
+# Session handoff: 11 Dec 2026, afternoon (SENPAI narrator, script quality, 4 ideas; read this first)
 
-**Owner direction (11 Dec, don't re-argue):** the page gets one face, everywhere: "something no one has done - oh,
-it's him again"; "let him have a face narrating the whole thing, with expressions"; "complete makeover of bio, profile
-pic, persona... nothing half-hearted"; never cover the main character's face (placement "dynamic and smart").
-He chose host design **2a** (tools/host_designs.py round 3): a black horned shadow creature, glowing pink eyes, toothy
-grin, hot-pink outline. Rejected on the way: design rounds 1-2, and a code-drawn "glow eyes" Shadow that ignored 2a.
+**State now:** automation is ON (the owner turned it on this morning: "keep monitoring the reel been created").
+Posting limit ON (6 / 24 h, 90 min gap). Agent Senpai_Showrunner v58 active. Everything below is pushed to main
+(last commit 7df3620) and the Salesforce parts are deployed, except where marked NOT DEPLOYED.
 
-Built (video/senpai_host.py, tests/test_senpai_host.py):
-- Senpai is 2a redrawn in code (body, horns, smoke, eyes, mouth), so it is clean at any size and every part moves.
-- 7 faces: grin, sly, excited, shocked, sad, angry, whisper - each with its own eyes, mouth and body acting.
-- Lip-sync: the mouth opens with the narration's loudness, frame by frame. Blinks; pupils look at the character.
-- Placement: per shot, the free home (corners/edges) farthest from the subject's face. The face position comes from
-  the picture library's focus; without one, from the frame's most detailed area. Drawn UNDER hook text, labels and
-  captions. Not drawn on the clean frames the picture checkers judge (frame(captions=False)).
-- Opening: big, says the hook, settles. Twist: grows. Ending: frame dims, Senpai takes the middle. "psst" sting at
-  the open and the twist (render.py mixes it into sfx).
-- Style key "host": "senpai" (locked choice: the owner wants it on every Reel).
-- Writers: Insta_Script_Writer (Salesforce, the real one) rule 10 + Python fallback rule 11 give every scene a
-  "face" next to "delivery"; pipeline/writer.normalise keeps valid faces; the renderer falls back to role/mood.
-- profile_picture() draws the profile picture (same character, grin face, navy).
+## Next session, first things
+1. **Watch the first live Reel made with Senpai** (every Reel after 38936b0; the 11:55/12:35/12:45 ones started
+   before it). Pull frames from its GitHub artifact: Senpai on every frame, never over a character's face, text on
+   top, faces changing per scene, mouth moving with the voice. Fix anything you see before the owner does.
+2. **Judge the first script written under the new rules** (Script Writer rule 10 + PAY IT OFF / NEWCOMER TEST /
+   SHARE REASON; Creative Director PAYOFF / NEWCOMER / SHARE LINE tests): every scene must carry "face"; twists must
+   state the reveal. Read Script_JSON__c (Anime_Content__c; long text, cannot be filtered in SOQL: order by
+   CreatedDate and skip empty rows in code).
+3. **Owner decisions still open:** (a) publish the "Senpai Secrets" site so the HQ current-season tile shows
+   (`sf community publish -n "Senpai Secrets" -o InstaAgent`); (b) deploy commit e2a64ca (EpisodeDeskDispatch: the
+   recap desk every ~3 h from ReelScheduler + an `episode_desk` job) - it changes the hourly scheduler; the code is on
+   main, the org does not have it; (c) the per-Reel Instagram `is_ai_generated` label (asked earlier today, no answer;
+   the profile-level "AI-generated" checkbox should stay unticked); (d) one fixed Senpai voice? (Reels still pick
+   their narrator voice per Reel; a single signature voice would make the character more consistent - not raised yet).
+4. The owner uploads the new profile picture + bio himself (no Instagram calls from the Mac).
+
+## Senpai, the narrator character (video/senpai_host.py, tests/test_senpai_host.py)
+**Owner direction (don't re-argue):** "something no one has done - oh, it's him again"; "let him have a face narrating
+the whole thing, gives expression"; "complete makeover of bio, profile pic, persona, same shown in Reels; nothing half
+hearted"; the first-frame mock covered the main character's face -> placement must be "dynamic and smart".
+He picked host design **2a** (tools/host_designs.py round 3: black horned shadow creature, glowing pink eyes, toothy
+grin, hot-pink outline). Rejected on the way: design rounds 1-2 (not unique, off-theme) and my first code-drawn
+"Shadow" (glow eyes + crescent smoke) that ignored 2a: "cartoon popping and leaving in an instant", "does not look
+good". Lesson: build the character he chose, judge real rendered frames honestly before showing him.
+
+- Drawn in code (body spline, horns, animated smoke, eyes, mouth; supersampled, cached layers): clean at any size.
+  Cutting the 2a JPEG out failed (black body on near-black background, broken outline) - do not go back to that.
+- 7 faces (FACES): grin, sly, excited, shocked, sad, angry, whisper; each = eyes (scale, pupil, lid, tilt, sparkle) +
+  mouth shape + body acting (bob, sway, bounce, jolt, droop, tremble, lean). default_face(role, mood) when missing.
+- Talks: lip_envelope() = narration loudness per frame (fast open, slow close). Blinks every 2-4 s; pupils look at
+  the subject.
+- Placement per shot (spot_for, chosen when the shot is first drawn): homes top_left / top_right / low_left /
+  mid_left / mid_right. Score = never the library's subject box (picture library "focus" from the vision labels),
+  then least hidden skin + detail (cover_cost: anime skin hues + edge detail), avoid caption band and the hook band,
+  prefer staying put. If the best home still hides > 0.3 (TUCK_COST) or touches the subject: smaller and half off the
+  edge ("tuck"). Tested on the One Piece test Reel's 17 pictures: no face covered.
+- Drawn in CinematicRenderer.finish() after effects, BEFORE scene_effects / captions: hook text, labels, captions and
+  the watermark stay on top. Only when captions=True: the clean frames Visual QA and the cover use have no Senpai, so
+  the picture checkers and the edit score never judge it.
+- Moments: opening big (INTRO_LEN 1.4 s) then settles; twist grows (TWIST_LEN); ending: ducks out of its corner, the
+  frame dims, pops up big at the bottom middle (no glide across faces; eyes below the watermark line). psst() sting at
+  0 s and the twist, mixed into sfx.wav in render.py.
+- style "host": "senpai", choices ("senpai",) only: on every Reel by the owner's wish. EditorCapabilities regenerated.
+- Writers: Insta_Script_Writer rule 10 (deployed) + Python fallback rule 11: every scene gets "face" next to
+  "delivery"; pipeline/writer.SENPAI_FACES == senpai_host.FACES (tested); normalise drops unknown faces.
+- Cost: ~70 ms/frame locally for a 47 s Reel (1428 frames, encode 105 s).
+- Makeover kit (local only, output/ is gitignored): output/senpai/profile_picture.png (profile_picture(): grin face
+  on navy, horns in the circle), faces.png, test_reel_one_piece.mp4, bio_options.txt (3 bios in Senpai's voice).
+- Old video/shadow_host.py deleted (never committed).
+
+## Script quality (owner: "check the recent generated script and judge it", then "yes")
+Judged Q-20261211-115506 (Tougen Anki, CD 8.3 -> my 5), -114505 (Tokyo Revengers ep 10 -> 5), -104504 (Detective
+Conan 1222, CD 8.4 -> 6.5): twists that only promised a reveal, a hook that gave the answer away, unexplained names
+and pronouns, a lesson ending, 6-word headlines, the same "send this to a fan" outro on all three - all approved.
+Fixed (7df3620, both templates deployed, 39 Apex tests pass): Script Writer PAY IT OFF / NEWCOMER TEST / SHARE REASON;
+Creative Director PAYOFF TEST (caps payoff_order 5), NEWCOMER TEST (caps why_care 5), SHARE LINE TEST (caps cta 6),
+and it keeps delivery + face on rewrites; Python fallback rule 12. Kept as the agents' own choices: short 20-30 s
+Reels (their "len" experiment) and a share ask (their hook_rule: IG shares were 0) - only the stock wording goes.
+
+## Other findings today
+- **MyAnimeList pictures = 0 everywhere:** Jikan (api.jikan.moe, the unofficial MAL relay) times out from the Mac and
+  from GitHub (Detective Conan run 05:23 UTC); myanimelist.net itself is up. Reels still got 116 pictures (Shikimori
+  35, Kitsu 21, Bangumi 60); the renderer moves on. MAL's official API was checked and NOT recommended: its agreement
+  limits use to "internal business purposes", bars "distribute, publish...", and commercial use needs written OK
+  (https://myanimelist.net/static/apiagreement.html). Nothing to do unless Jikan stays down for days.
+- **lbpcascade_animeface** (anime face detector) has no licence file -> not put in this public repo.
+- Earlier today (see the sections below): web recap search (Exa + Tavily), material-first formats, URL_Redacted fix
+  (v57 "source: <site> - <title>", v58 #DisableURLRedaction#), engine_text reads 403 pages through Exa, official
+  stills + no-repeat pictures. Owner asked several times for frames/clips from pirated episodes: refused each time
+  (copyright), legal routes offered; rule 6 in CLAUDE.md keeps video strict.
+
+---
 
 # Session handoff: 11 Dec 2026, late night (recap rotation, Anime vs Manga, bridges, HQ share)
 

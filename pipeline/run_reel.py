@@ -227,7 +227,7 @@ def spoiler_label(script: dict, format_name: str, facts: List[dict]) -> Optional
     invented = format_name not in FORMAT_GUIDE  # a format the team made up for this episode's material
     if (format_name not in SPOILER_FORMATS and not invented) or not script.get("scenes"):
         return None
-    eps = sorted({_episode_no(f) for f in facts if "episode" in (f.get("tags") or [])} - {0})
+    eps = sorted({_episode_no(f) for f in facts if {"episode", "adaptation"} & set(f.get("tags") or [])} - {0})
     if not eps:
         return None
     label = f"EP {eps[-1]} SPOILERS" if format_name != "Week In Anime" else "THIS WEEK'S SPOILERS"
@@ -1400,7 +1400,7 @@ def generate(args, sf) -> int:
         return generate_carousel(args, sf)
     from pipeline.github_release import ReleaseStore
     from pipeline.llm import LLM
-    from pipeline.planner import EPISODE_FORMATS, plan_reel
+    from pipeline.planner import BRIDGE_FORMAT, EPISODE_FORMATS, plan_reel
     from pipeline.writer import write_script
     from video.render import render
 
@@ -1455,7 +1455,8 @@ def generate(args, sf) -> int:
             decision = strategy(sf, cid, args.format, args.slot, anime_hint, topic)
             log(f"strategist ({decision.get('mode')}): {decision['format']} / style '{decision['style']['name']}' / "
                 f"{decision['length_seconds']}s / angle: {decision.get('angle')}")
-            if args.anime and args.format in EPISODE_FORMATS and decision["format"] != args.format:
+            if args.anime and (args.format in EPISODE_FORMATS or args.format == BRIDGE_FORMAT) \
+                    and decision["format"] != args.format:
                 # the caller named the show and an episode format: the Strategist styles it, it does not replace it
                 log(f"keeping {args.format} for {args.anime} (named by the caller); the strategist styles it")
             else:

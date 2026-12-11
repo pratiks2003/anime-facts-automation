@@ -87,6 +87,19 @@ FORMAT_GUIDE: Dict[str, Dict[str, str]] = {
     "Week In Anime": {"mode": "fact", "shape": "This week's biggest moments across several airing shows, one show per "
                       "scene with a tag like the show and episode; ask which moment won the week.",
                       "tone": "weekly highlight reel"},
+    # pipeline/adaptation.py: facts tagged "adaptation" say what the source did and what the anime did.
+    "Anime vs Manga": {"mode": "fact", "shape": "What the newest episode changed, cut or added compared with the manga / "
+                       "light novel it adapts: each change from a cited adaptation fact (what the source did, what the "
+                       "anime did), never a change the facts do not state. Tags like 'CUT', 'ADDED', 'CHANGED' help. "
+                       "Name the chapters if a fact gives them. End by asking which version they prefer. " + FREE_SHAPE,
+                       "tone": "manga reader comparing notes with anime-only friends"},
+    # pipeline/bridge.py: facts are what AniList's data says the two shows share.
+    "Loved X? Watch This": {"mode": "fact", "shape": "A bridge from a well-known older show to one airing now, for "
+                            "fans of the older one: name both, then what they really share (cited: the same studio or "
+                            "people, the themes, how many fans recommend the pair), then why to start the airing one "
+                            "now and when it airs. Say the older show's name in the title and the first line. No "
+                            "spoilers for either show. " + FREE_SHAPE,
+                            "tone": "a friend who knows your taste: 'trust me, you will love this'"},
 }
 MODES = {"fact", "theory", "what_if", "ranking"}
 

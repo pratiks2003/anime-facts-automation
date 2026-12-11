@@ -37,9 +37,14 @@ EPISODE_FORMATS = {
     "Hidden Gem": "an airing show most people are not watching yet: its premise, its best moment so far, why it is "
                   "worth starting now",
     "Week In Anime": "the biggest moments of this week's episodes across several airing shows",
+    # pipeline/adaptation.py: offered only where the fan wiki or a comparison article gave verified changes
+    "Anime vs Manga": "what the newest episode changed, cut or added compared with the manga / light novel it adapts, "
+                      "each change from the verified comparison facts",
 }
 SPOILER_FORMATS = {"Episode Breakdown", "Fans Are Asking", "Before Next Episode", "Predictions", "Season So Far",
-                   "Week In Anime"}
+                   "Week In Anime", "Anime vs Manga"}
+# Owner, 11 Dec: old stories once in a while, as a bridge ("loved Bleach? watch this airing show"). pipeline/bridge.py
+BRIDGE_FORMAT = "Loved X? Watch This"
 CATEGORY_PREFS: Dict[str, Set[str]] = {
     "Backstory": {"backstory", "character_profile", "relationship", "character_goal"},
     "Behind the Scenes": {"production", "trivia"},
@@ -258,6 +263,8 @@ def episode_plan(llm, format_name: str, anime_hint: str, topic: str, store: Know
         print(f"[planner] episode desk unavailable ({type(exc).__name__}: {str(exc)[:120]}); using what we have")
     blocked = {normalize(a) for a in avoid_anime or []}
     shows = [s for s in state.get("shows") or [] if normalize(s["name"]) not in blocked]
+    if format_name == "Anime vs Manga":
+        return adaptation_plan(format_name, anime_hint, state, shows, store, opener)
     if format_name == "Week In Anime":
         picks = [s for s in shows if s.get("latest_facts")][:5]
         if len(picks) < 2:
@@ -329,6 +336,48 @@ def episode_plan(llm, format_name: str, anime_hint: str, topic: str, store: Know
                 media=[], fresh_until=fresh, episode=episode)
 
 
+def adaptation_plan(format_name: str, anime_hint: str, state: dict, shows: List[dict], store: KnowledgeStore,
+                    opener: Callable) -> Plan:
+    """Anime vs Manga: the newest compared episode of the named show (or the show with the most verified changes)."""
+    from . import adaptation, episodes
+
+    if anime_hint:
+        show = _season_show(state, anime_hint) or {"name": anime_hint, "anilist_id": None, "aliases": []}
+        candidates = [show]
+    else:
+        candidates = sorted((s for s in shows if s.get("adaptation")), key=lambda s: -(s.get("popularity") or 0))
+    for show in candidates:
+        entry = store.anime(show["name"]) or (store.ensure_anime(show["name"], show.get("anilist_id"), show.get("aliases"))
+                                              if show.get("anilist_id") else None)
+        if not entry:
+            continue
+        compared = adaptation.adaptation_facts(store, entry["name"])
+        newest = _episode_no(compared[0]) if compared else 0
+        facts = [f for f in compared if _episode_no(f) == newest]
+        if len(adaptation.changes(facts)) < adaptation.MIN_CHANGES:
+            continue
+        word = adaptation.source_word(show) or "manga"
+        beats = [f for f in episodes.episode_facts(store, entry["name"]) if _episode_no(f) == newest][:4]
+        extra = airing_fact(show, 1) if show.get("anilist_id") else []
+        for i, r in enumerate(extra):
+            r["id"] = f"NEWS-{i + 1:03d}"
+        context = (f"ANIME VS {word.upper()}: {entry['name']}, episode {newest} compared with the {word} it adapts. "
+                   f"Every change named must come from the facts tagged adaptation (what the {word} did, what the "
+                   f"anime did); the episode facts are only there to place each change in the story. "
+                   f"SPOILERS for episode {newest}: the Reel opens with a spoiler label. "
+                   + " ".join(f["content"] for f in extra[:2]))
+        aired = (state.get("episodes", {}).get(f"{show.get('anilist_id')}:{newest}") or {}).get("aired_at") \
+            or (show.get("last_aired_at") if show.get("last_episode") == newest else None)
+        episode = {"show": entry["name"], "aliases": show.get("aliases", []), "number": newest, "aired_at": aired} \
+            if newest and aired else None
+        return Plan(format_name, entry["name"], show.get("anilist_id"), facts[:MAX_FACTS] + beats + extra, context,
+                    extra_records=extra, fresh_until=show.get("next_airing_at"), episode=episode)
+    who = anime_hint or "any airing show"
+    raise RuntimeError(f"no verified anime-vs-manga changes for {who} yet (the fan wiki has no differences section and "
+                       "no comparison article was found). Pick a show whose airing_now line says 'anime vs manga', or "
+                       "another format.")
+
+
 def same_name(a: str, b: str) -> bool:
     """Loose show match: 'ONE PIECE' / 'One Piece', 'Black Clover' / 'Black Clover Season 2'."""
     a, b = normalize(a), normalize(b)
@@ -350,6 +399,10 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
         # ("It Escalated" for an episode that goes from a shield errand to fighting the Pope) is told from that
         # episode's facts, like the current-season formats.
         return episode_plan(llm, format_name, anime_hint, topic, store or KnowledgeStore(), opener, avoid_anime, urls)
+    if format_name == BRIDGE_FORMAT:
+        from .bridge import bridge_plan
+
+        return bridge_plan(llm, format_name, anime_hint, topic, store or KnowledgeStore(), opener)
     if format_name in EPISODE_FORMATS:
         return episode_plan(llm, format_name, anime_hint, topic, store or KnowledgeStore(), opener, avoid_anime, urls)
     hot_anime = str((hot_topic or {}).get("anime") or "").strip()

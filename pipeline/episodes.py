@@ -41,12 +41,18 @@ MAX_SHOWS = 40
 MIN_SUMMARY = 200        # characters; shorter is a stub ("TBA", a one-liner) with nothing to tell
 RETRY_HOURS = 6          # an episode whose summary was not written yet is looked for again after this
 SEARCH_HOURS = 24        # a web search for one episode's recap at most once a day (free search allowances)
-SEARCHES_PER_RUN = 3     # 8 desk runs a day -> at most ~720 searches a month (Tavily free: 1,000; Exa free: $10)
+# Free search allowances (Tavily free: 1,000 searches a month; Exa free: $10). One "search" = Tavily, then Exa only when
+# Tavily found no usable page. The day cap is what protects the month: the desk also runs inside every Reel job.
+SEARCHES_PER_RUN = 4
+SEARCHES_PER_DAY = 24    # -> at most ~720 a month
+SEARCHES_PER_EPISODE = 3  # a show nobody writes recaps for does not eat the allowance every day of its week
+SEARCH_AFTER_HOURS = 3   # recap sites need a few hours after the broadcast
 SEARCH_RESULTS = 6
+AIRED_PAGES = 6          # 11 Dec: 8 days of broadcasts filled 135 schedule rows (3 pages of 50); room to grow
 JST = timezone(timedelta(hours=9))
 
 SHOW_FIELDS = """id title { romaji english } synonyms siteUrl popularity trending averageScore episodes status format
-  season seasonYear isAdult genres nextAiringEpisode { episode airingAt }
+  season seasonYear isAdult genres source nextAiringEpisode { episode airingAt }
   characters(sort: [ROLE, FAVOURITES_DESC], perPage: 6) { nodes { name { full } } }"""
 
 AIRED_QUERY = """query ($page: Int, $from: Int, $to: Int) { Page(page: $page, perPage: 50) { pageInfo { hasNextPage }
@@ -84,7 +90,7 @@ def _show(media: dict) -> dict:
             "url": media.get("siteUrl"), "popularity": media.get("popularity") or 0, "trending": media.get("trending") or 0,
             "score": media.get("averageScore"), "episodes": media.get("episodes"), "status": media.get("status"),
             "season": f"{media.get('season') or ''} {media.get('seasonYear') or ''}".strip(),
-            "genres": (media.get("genres") or [])[:4],
+            "genres": (media.get("genres") or [])[:4], "source": media.get("source"),
             "characters": [c["name"]["full"] for c in ((media.get("characters") or {}).get("nodes") or [])][:6],
             "next_episode": nxt.get("episode"), "next_airing_at": nxt.get("airingAt"),
             "last_episode": None, "last_aired_at": None}
@@ -94,7 +100,7 @@ def season_snapshot(now: Optional[datetime] = None, opener: Callable = urllib.re
     """Shows with an episode in the last AIRED_DAYS days or airing now, most popular first."""
     now = now or datetime.now(timezone.utc)
     shows: Dict[int, dict] = {}
-    for page in (1, 2, 3):
+    for page in range(1, AIRED_PAGES + 1):
         data = _post(AIRED_QUERY, {"page": page, "from": int((now - timedelta(days=AIRED_DAYS)).timestamp()),
                                    "to": int(now.timestamp())}, opener)["Page"]
         for s in data.get("airingSchedules") or []:
@@ -569,22 +575,87 @@ def save_state(state: dict, directory: Path = DEFAULT_KNOWLEDGE_DIR) -> None:
     (Path(directory) / SEASON_FILE).write_text(json.dumps(state, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def _when(value: Optional[str]) -> Optional[datetime]:
+    try:
+        return datetime.fromisoformat(value) if value else None
+    except ValueError:
+        return None
+
+
+def search_allowance(state: dict, now: datetime) -> int:
+    """Searches still allowed today (UTC day), across every desk run."""
+    budget = state.get("search_budget") or {}
+    used = budget.get("used", 0) if budget.get("day") == now.date().isoformat() else 0
+    return max(0, SEARCHES_PER_DAY - used)
+
+
+def spend_search(state: dict, now: datetime) -> None:
+    day = now.date().isoformat()
+    budget = state.get("search_budget") or {}
+    state["search_budget"] = {"day": day, "used": (budget.get("used", 0) if budget.get("day") == day else 0) + 1}
+
+
+def _show_records(state: dict, anilist_id) -> List[dict]:
+    prefix = f"{anilist_id}:"
+    return [v for k, v in (state.get("episodes") or {}).items() if k.startswith(prefix)]
+
+
+def search_queue(candidates: List[Tuple[dict, List[Tuple[int, int]]]], state: dict, now: datetime) -> List[Tuple[dict, int, int]]:
+    """Which airing shows get a recap search, fairest first.
+
+    11 Dec: 27 of 40 airing shows had no told episode because the three searches of each run always went to the most
+    popular shows (and their previous episode too), and an episode tried by Wikipedia was locked for six hours whether
+    or not it had been searched. Now every show without a told newest episode takes its turn: shows that never had an
+    episode told first, then the show searched longest ago, then popularity. One search per show per run; an episode is
+    searched at most once a day and SEARCHES_PER_EPISODE times in all; the episode before is tried when the newest is
+    resting. Recap sites need a few hours after the broadcast.
+    """
+    queue = []
+    for show, broadcasts in candidates:
+        records = _show_records(state, show.get("anilist_id"))
+        ever_told = any(r.get("facts") for r in records)
+        last = max((r.get("searched_at") or "" for r in records), default="")
+        for episode, aired_at in broadcasts:
+            rec = state["episodes"].get(f"{show['anilist_id']}:{episode}") or {}
+            if rec.get("facts"):
+                break  # the newest we can tell is told
+            if now.timestamp() - aired_at < SEARCH_AFTER_HOURS * 3600:
+                continue
+            if rec.get("searches", 1 if rec.get("searched_at") else 0) >= SEARCHES_PER_EPISODE:
+                continue
+            searched = _when(rec.get("searched_at"))
+            if searched and now - searched < timedelta(hours=SEARCH_HOURS):
+                continue
+            queue.append(((ever_told, last, -(show.get("popularity") or 0)), show, episode, aired_at))
+            break
+    queue.sort(key=lambda q: q[0])
+    return [(show, episode, aired_at) for _, show, episode, aired_at in queue]
+
+
 def run_desk(llm, store: KnowledgeStore, now: Optional[datetime] = None, max_llm_calls: int = 8,
              only: Optional[str] = None, opener: Callable = urllib.request.urlopen,
              directory: Path = DEFAULT_KNOWLEDGE_DIR) -> dict:
-    """Refresh the season snapshot and ingest the newest episodes that have a summary now. Returns a report."""
+    """Refresh the season snapshot and ingest the newest episodes that have a summary now. Returns a report.
+
+    1. Free sources (Wikipedia, fan wiki) for every airing show whose newest episode is not told yet.
+    2. Web search (Tavily, Exa) for the shows still without one, in fair turns (search_queue), within the day's budget.
+    3. Anime vs manga comparisons (pipeline.adaptation) and "loved X? watch this" bridges (pipeline.bridge).
+    """
     now = now or datetime.now(timezone.utc)
     state = load_state(directory)
     shows = season_snapshot(now, opener)
     state["updated_at"] = now.isoformat(timespec="seconds")
     state["shows"] = shows
     state.setdefault("episodes", {})
-    report = {"shows": len(shows), "ingested": {}, "pending": [], "errors": []}
-    calls = searches = 0
+    report = {"shows": len(shows), "ingested": {}, "pending": [], "searched": [], "errors": []}
+    calls = 0
     wanted = [s for s in shows if not only or normalize(only) in {normalize(n) for n in [s["name"], *s["aliases"]]}]
+    untold: List[Tuple[dict, List[Tuple[int, int]]]] = []  # shows whose newest episode is still untold -> web search
     for show in wanted:
-        if calls >= max_llm_calls or not show.get("last_episode"):
+        if not show.get("last_episode"):
             continue
+        if (state["episodes"].get(f"{show['anilist_id']}:{show['last_episode']}") or {}).get("facts"):
+            continue  # the newest episode is told
         broadcasts = [(show["last_episode"], show["last_aired_at"])]
         if show["last_episode"] > 1:  # the newest summary is often written a few days late: the one before is still news
             try:
@@ -598,8 +669,10 @@ def run_desk(llm, store: KnowledgeStore, now: Optional[datetime] = None, max_llm
             seen = state["episodes"].get(key) or {}
             if seen.get("facts"):
                 break  # the newest one we can tell is already in the library
-            tried = seen.get("tried_at")
-            if tried and now - datetime.fromisoformat(tried) < timedelta(hours=RETRY_HOURS):
+            if calls >= max_llm_calls:
+                break
+            tried = _when(seen.get("tried_at"))
+            if tried and now - tried < timedelta(hours=RETRY_HOURS):
                 continue
             record = state["episodes"].setdefault(key, {"show": show["name"], "episode": episode, "aired_at": aired_at})
             record["tried_at"] = now.isoformat(timespec="seconds")
@@ -608,12 +681,6 @@ def run_desk(llm, store: KnowledgeStore, now: Optional[datetime] = None, max_llm
             except Exception as exc:
                 report["errors"].append(f"{show['name']}: {type(exc).__name__}: {str(exc)[:120]}")
                 continue
-            searched = record.get("searched_at")
-            if not source and search_available() and searches < SEARCHES_PER_RUN and \
-                    (not searched or now - datetime.fromisoformat(searched) >= timedelta(hours=SEARCH_HOURS)):
-                searches += 1
-                record["searched_at"] = now.isoformat(timespec="seconds")
-                source = web_episode(show, episode, aired_at, opener)
             if not source:
                 report["pending"].append(f"{show['name']} ep {episode}")
                 continue
@@ -627,6 +694,53 @@ def run_desk(llm, store: KnowledgeStore, now: Optional[datetime] = None, max_llm
             record.update(facts=[f["id"] for f in facts], url=source["url"], source=source["source"])
             report["ingested"][f"{show['name']} ep {episode}"] = len(facts)
             break
+        if not (state["episodes"].get(f"{show['anilist_id']}:{show['last_episode']}") or {}).get("facts"):
+            untold.append((show, broadcasts))  # even when the episode before is told: the newest is the news
+    if search_available():
+        allowance = min(SEARCHES_PER_RUN, search_allowance(state, now))
+        for show, episode, aired_at in search_queue(untold, state, now):
+            if allowance <= 0 or calls >= max_llm_calls:
+                break
+            allowance -= 1
+            spend_search(state, now)
+            key = f"{show['anilist_id']}:{episode}"
+            record = state["episodes"].setdefault(key, {"show": show["name"], "episode": episode, "aired_at": aired_at})
+            record["searched_at"] = now.isoformat(timespec="seconds")
+            record["searches"] = record.get("searches", 0) + 1
+            try:
+                source = web_episode(show, episode, aired_at, opener)
+            except Exception as exc:
+                record["search_result"] = f"error: {type(exc).__name__}"
+                report["errors"].append(f"search {show['name']}: {type(exc).__name__}: {str(exc)[:120]}")
+                continue
+            if not source:
+                record["search_result"] = "no page that names this episode"
+                report["searched"].append(f"{show['name']} ep {episode}: nothing usable")
+                continue
+            record["search_result"] = f"found: {source['source']}"
+            try:
+                calls += 1
+                facts = ingest_episode(llm, store, show, episode, aired_at, source)
+            except Exception as exc:
+                report["errors"].append(f"{show['name']}: {type(exc).__name__}: {str(exc)[:120]}")
+                break
+            record.update(facts=[f["id"] for f in facts], url=source["url"], source=source["source"])
+            report["searched"].append(f"{show['name']} ep {episode}: {len(facts)} facts from {source['source']}")
+            report["ingested"][f"{show['name']} ep {episode}"] = len(facts)
+    try:  # what the anime changed from the manga / light novel (fan wiki first, then the search budget left)
+        from .adaptation import run_adaptations
+
+        report["adaptation"] = run_adaptations(llm, store, wanted, state, now, opener,
+                                               max_calls=max(0, max_llm_calls - calls) if not only else 1)
+    except Exception as exc:
+        report["errors"].append(f"adaptation: {type(exc).__name__}: {str(exc)[:120]}")
+    if not only:
+        try:  # "loved X? watch this": older hits that share real traits with an airing show (AniList, once a day)
+            from .bridge import refresh_bridges
+
+            report["bridges"] = refresh_bridges(state, now, opener)
+        except Exception as exc:
+            report["errors"].append(f"bridges: {type(exc).__name__}: {str(exc)[:120]}")
     import time as _time
 
     for show in [s for s in shows if s.get("last_episode")][:FAN_TALK_SHOWS]:  # what fans say about the newest episode
@@ -650,6 +764,15 @@ def run_desk(llm, store: KnowledgeStore, now: Optional[datetime] = None, max_llm
                                  if f.get("id") in ids][:7]
             except Exception:
                 show["beats"] = []
+        try:
+            from .adaptation import adaptation_summary
+
+            show["adaptation"] = adaptation_summary(state, show)
+        except Exception:
+            show["adaptation"] = None
+    state["last_run"] = {"at": now.isoformat(timespec="seconds"), "only": only or None,
+                         "ingested": report["ingested"], "searched": report["searched"],
+                         "search_budget": state.get("search_budget"), "errors": report["errors"][:10]}
     save_state(state, directory)
     return report
 
@@ -670,6 +793,11 @@ def airing_now(state: Optional[dict] = None, now: Optional[datetime] = None, lim
             parts.append(f"ep {s['last_episode']}{' (FINALE)' if s.get('finale') else ''} aired {ago}, {ready}")
             if s.get("beats"):
                 parts.append("what happens: " + "; ".join(s["beats"]))
+        if s.get("adaptation"):  # Anime vs Manga material exists (pipeline.adaptation)
+            parts.append(s["adaptation"])
+        bridge = ((state.get("bridges") or {}).get("pairs") or {}).get(str(s.get("anilist_id")))
+        if bridge and bridge.get("line"):  # Loved X? Watch This material exists (pipeline.bridge)
+            parts.append(bridge["line"])
         if s.get("next_episode") and s.get("next_airing_at"):
             parts.append(f"ep {s['next_episode']} airs {datetime.fromtimestamp(s['next_airing_at'], IST).strftime('%a %d %b %H:%M IST')}")
         parts.append(f"popularity {s.get('popularity', 0):,}, trending {s.get('trending', 0)}")

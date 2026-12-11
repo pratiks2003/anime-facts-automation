@@ -2427,6 +2427,337 @@
    ]
   }
  },
+ "blueboxseason2": {
+  "bangumi": {
+   "aliases": {
+    "107702": [
+     "猪股大喜",
+     "猪股大喜",
+     "猪股 大喜",
+     "いのまた たいき",
+     "Inomata Taiki",
+     "男",
+     "1月15日",
+     "O型"
+    ],
+    "107703": [
+     "鹿野千夏",
+     "鹿野千夏",
+     "鹿野 千夏",
+     "かの ちなつ",
+     "Kano Chinatsu",
+     "女",
+     "8月26日",
+     "A型",
+     "162cm"
+    ],
+    "107704": [
+     "蝶野雛",
+     "蝶野雏",
+     "蝶野 雛",
+     "ちょうの ひな",
+     "Chōno Hina",
+     "女",
+     "3月2日",
+     "B型"
+    ],
+    "107705": [
+     "笠原匡",
+     "笠原匡",
+     "かさはら きょう",
+     "男"
+    ],
+    "107706": [
+     "針生健吾",
+     "针生建吾",
+     "はりゅう けんご",
+     "男"
+    ],
+    "107707": [
+     "西田諒介",
+     "西田谅介",
+     "にしだ",
+     "男"
+    ],
+    "107708": [
+     "船見渚",
+     "船见渚",
+     "なぎさ",
+     "Nagisa",
+     "女"
+    ],
+    "107712": [
+     "守屋花戀",
+     "守屋花恋",
+     "女"
+    ],
+    "116179": [
+     "守屋菖蒲",
+     "守屋菖蒲",
+     "女"
+    ],
+    "164529": [
+     "島崎にいな",
+     "岛崎仁奈",
+     "女"
+    ],
+    "165282": [
+     "猪股由紀子",
+     "猪股由纪子",
+     "女"
+    ],
+    "165283": [
+     "千夏の母",
+     "千夏的妈妈",
+     "女"
+    ]
+   },
+   "at": "2026-12-11T18:23:34+00:00",
+   "characters": [
+    {
+     "id": 107702,
+     "image": "https://lain.bgm.tv/pic/crt/l/21/8f/107702_crt_FfMEf.jpg?r=1700406573",
+     "name": "猪股大喜",
+     "relation": "主角"
+    },
+    {
+     "id": 107703,
+     "image": "https://lain.bgm.tv/pic/crt/l/ed/47/107703_crt_RPYPP.jpg?r=1730807297",
+     "name": "鹿野千夏",
+     "relation": "主角"
+    },
+    {
+     "id": 107704,
+     "image": "https://lain.bgm.tv/pic/crt/l/a0/3b/107704_crt_7BoQI.jpg?r=1702703720",
+     "name": "蝶野雛",
+     "relation": "主角"
+    },
+    {
+     "id": 107705,
+     "image": "https://lain.bgm.tv/pic/crt/l/e6/83/107705_crt_IVEIc.jpg?r=1711200662",
+     "name": "笠原匡",
+     "relation": "配角"
+    },
+    {
+     "id": 107706,
+     "image": "https://lain.bgm.tv/pic/crt/l/c8/d5/107706_crt_QayhH.jpg?r=1711200693",
+     "name": "針生健吾",
+     "relation": "配角"
+    },
+    {
+     "id": 107707,
+     "image": "https://lain.bgm.tv/pic/crt/l/a1/ef/107707_crt_bmZbn.jpg?r=1727575174",
+     "name": "西田諒介",
+     "relation": "配角"
+    },
+    {
+     "id": 107708,
+     "image": "https://lain.bgm.tv/pic/crt/l/e3/e4/107708_crt_0rbGQ.jpg?r=1727575215",
+     "name": "船見渚",
+     "relation": "配角"
+    },
+    {
+     "id": 107712,
+     "image": "https://lain.bgm.tv/pic/crt/l/ba/d1/107712_crt_4atP4.jpg?r=1734155912",
+     "name": "守屋花戀",
+     "relation": "配角"
+    },
+    {
+     "id": 116179,
+     "image": "https://lain.bgm.tv/pic/crt/l/5d/70/116179_crt_kzfcc.jpg",
+     "name": "守屋菖蒲",
+     "relation": "配角"
+    },
+    {
+     "id": 164529,
+     "image": "https://lain.bgm.tv/pic/crt/l/e7/e6/164529_crt_B942o.jpg?r=1727575123",
+     "name": "島崎にいな",
+     "relation": "配角"
+    },
+    {
+     "id": 165282,
+     "image": "https://lain.bgm.tv/pic/crt/l/e8/d1/165282_crt_29xIm.jpg?r=1727974201",
+     "name": "猪股由紀子",
+     "relation": "配角"
+    },
+    {
+     "id": 165283,
+     "image": "https://lain.bgm.tv/pic/crt/l/f4/dc/165283_crt_NNivd.jpg?r=1727974213",
+     "name": "千夏の母",
+     "relation": "配角"
+    },
+    {
+     "id": 165325,
+     "image": "https://lain.bgm.tv/pic/crt/l/c1/f7/165325_crt_P6Uzr.jpg?r=1728576373",
+     "name": "大喜の父",
+     "relation": "配角"
+    },
+    {
+     "id": 165326,
+     "image": "https://lain.bgm.tv/pic/crt/l/0c/7c/165326_crt_S97Ao.jpg?r=1728576392",
+     "name": "大喜の祖父",
+     "relation": "配角"
+    },
+    {
+     "id": 171923,
+     "image": "https://lain.bgm.tv/pic/crt/l/27/85/171923_crt_NzKX5.jpg?r=1740323023",
+     "name": "松岡一馬",
+     "relation": "配角"
+    },
+    {
+     "id": 206735,
+     "image": "https://lain.bgm.tv/pic/crt/l/74/b9/206735_crt_zapz0.jpg",
+     "name": "木戸夢佳",
+     "relation": "配角"
+    },
+    {
+     "id": 224524,
+     "image": "https://lain.bgm.tv/pic/crt/l/cc/e8/224524_crt_6JbgY.jpg",
+     "name": "横村",
+     "relation": "配角"
+    },
+    {
+     "id": 225290,
+     "image": "https://lain.bgm.tv/pic/crt/l/dc/13/225290_crt_kIvGk.jpg",
+     "name": "宗介",
+     "relation": "配角"
+    },
+    {
+     "id": 225291,
+     "image": "https://lain.bgm.tv/pic/crt/l/a0/85/225291_crt_0jJfQ.jpg",
+     "name": "女バス顧問",
+     "relation": "闲角"
+    },
+    {
+     "id": 225292,
+     "image": "https://lain.bgm.tv/pic/crt/l/1d/23/225292_crt_0Bi2y.jpg",
+     "name": "妊婦",
+     "relation": "闲角"
+    },
+    {
+     "id": 225293,
+     "image": "https://lain.bgm.tv/pic/crt/l/49/d6/225293_crt_EEp8g.jpg",
+     "name": "ゆな",
+     "relation": "闲角"
+    },
+    {
+     "id": 226064,
+     "image": "https://lain.bgm.tv/pic/crt/l/a1/65/226064_crt_f5dDd.jpg",
+     "name": "歯医者の受付",
+     "relation": "闲角"
+    },
+    {
+     "id": 226065,
+     "image": "https://lain.bgm.tv/pic/crt/l/68/ad/226065_crt_z32Ns.jpg",
+     "name": "菊池",
+     "relation": "配角"
+    },
+    {
+     "id": 226066,
+     "image": "https://lain.bgm.tv/pic/crt/l/be/cd/226066_crt_aS0a5.jpg",
+     "name": "夢佳の母",
+     "relation": "闲角"
+    },
+    {
+     "id": 226067,
+     "image": "https://lain.bgm.tv/pic/crt/l/04/b8/226067_crt_9E5N5.jpg",
+     "name": "裕奈",
+     "relation": "配角"
+    },
+    {
+     "id": 226068,
+     "image": "https://lain.bgm.tv/pic/crt/l/37/eb/226068_crt_6cLr6.jpg",
+     "name": "男バス監督",
+     "relation": "闲角"
+    },
+    {
+     "id": 226727,
+     "image": "https://lain.bgm.tv/pic/crt/l/0b/af/226727_crt_tR98R.jpg",
+     "name": "夢佳の父",
+     "relation": "闲角"
+    },
+    {
+     "id": 226728,
+     "image": "https://lain.bgm.tv/pic/crt/l/64/a9/226728_crt_Xt1Jl.jpg",
+     "name": "女バス監督",
+     "relation": "闲角"
+    },
+    {
+     "id": 227826,
+     "image": "https://lain.bgm.tv/pic/crt/l/c8/44/227826_crt_S822d.jpg",
+     "name": "サモエドボーカル",
+     "relation": "闲角"
+    },
+    {
+     "id": 228866,
+     "image": "https://lain.bgm.tv/pic/crt/l/b9/c2/228866_crt_UgGKm.jpg",
+     "name": "大喜の叔父",
+     "relation": "闲角"
+    },
+    {
+     "id": 228867,
+     "image": "https://lain.bgm.tv/pic/crt/l/9a/05/228867_crt_3v7rz.jpg",
+     "name": "大喜の叔母",
+     "relation": "闲角"
+    },
+    {
+     "id": 228868,
+     "image": "https://lain.bgm.tv/pic/crt/l/34/d3/228868_crt_VRRjt.jpg",
+     "name": "千夏の祖父",
+     "relation": "配角"
+    },
+    {
+     "id": 228869,
+     "image": "https://lain.bgm.tv/pic/crt/l/c6/e0/228869_crt_SSXt8.jpg",
+     "name": "千夏の祖母",
+     "relation": "配角"
+    },
+    {
+     "id": 229715,
+     "image": "https://lain.bgm.tv/pic/crt/l/35/d3/229715_crt_IbP4h.jpg",
+     "name": "千夏の父",
+     "relation": "闲角"
+    }
+   ],
+   "id": 548156
+  },
+  "shikimori": {
+   "at": "2026-12-11T18:23:34+00:00",
+   "id": 61323,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/bb1f68375ee667b50d1c69767cb4706212cfd026.jpg",
+    "https://shikimori.io/system/screenshots/original/b1930c72a81673dda35662d15c3542a220c143da.jpg",
+    "https://shikimori.io/system/screenshots/original/4a63d0f6e2a49e5b7309d7292042e437aa48867e.jpg",
+    "https://shikimori.io/system/screenshots/original/bc0e9c7486a9700f496864a08dcd17067c26e825.jpg",
+    "https://shikimori.io/system/screenshots/original/d39836806acf615c264044fd117b6c8d6cea1d68.jpg",
+    "https://shikimori.io/system/screenshots/original/18d2f4d9d78961758e374d50fb8ab3ad80fde06f.jpg",
+    "https://shikimori.io/system/screenshots/original/a7182ad7163ecbf3c741206d279fdc9cd9f3e147.jpg",
+    "https://shikimori.io/system/screenshots/original/3d21799216e0006056461424376910848fbe0367.jpg",
+    "https://shikimori.io/system/screenshots/original/1406c13edf706a9e1655d52545382d64ca8aea0e.jpg",
+    "https://shikimori.io/system/screenshots/original/87861b2cbb7c543e1cc3aa00cfb2f56d2136b131.jpg",
+    "https://shikimori.io/system/screenshots/original/8aa5e966e67a5174b3423d43f17615e265681792.jpg",
+    "https://shikimori.io/system/screenshots/original/6359e1ac583219c6fa0580bb772e19c5a1f36749.jpg",
+    "https://shikimori.io/system/screenshots/original/58e087e72815b0641bcefc1f3b74686f0d01b03b.jpg",
+    "https://shikimori.io/system/screenshots/original/f94518dd56509729ad6a4cbbd41879c166e72be6.jpg",
+    "https://shikimori.io/system/screenshots/original/621ff05f21745bb7c857e10cc7f00ecfefb427a7.jpg",
+    "https://shikimori.io/system/screenshots/original/1d23529fdc16950fd365cd925b78242a2612a94c.jpg",
+    "https://shikimori.io/system/screenshots/original/3ee7c196239639faca0bff8d108480074301a8be.jpg",
+    "https://shikimori.io/system/screenshots/original/17c821093d68ec324fada25194661d28853b9ef5.jpg",
+    "https://shikimori.io/system/screenshots/original/e8869c3aed1c12f8b8200cb6cf42caccc791e348.jpg",
+    "https://shikimori.io/system/screenshots/original/1d0eb0c97fb10e67a2ff83b3a64a036226843356.jpg",
+    "https://shikimori.io/system/screenshots/original/fe5fabf2a72d9507a0a05b282d13c89b51a3e0e7.jpg",
+    "https://shikimori.io/system/screenshots/original/1aa44997ee19a42c5bfc3c950e997418077b8252.jpg",
+    "https://shikimori.io/system/screenshots/original/41ad364fe24b10ed7f85148d1f876ad69757b832.jpg",
+    "https://shikimori.io/system/screenshots/original/f7d87f328e86512e2a1b7e3500cf6466e2d9b598.jpg",
+    "https://shikimori.io/system/screenshots/original/159cf746bfe43ed328bc1df0e266ab81ad5b98a3.jpg",
+    "https://shikimori.io/system/screenshots/original/6ba677bf4a7d7dd1dae939046ebf57096c6196e2.jpg",
+    "https://shikimori.io/system/screenshots/original/9427f0c8e31ddc7ff8e14c095bf872f2c4763fe4.jpg",
+    "https://shikimori.io/system/screenshots/original/83a3c504b64e51527c261c4141d2682d7ec8c4f6.jpg",
+    "https://shikimori.io/system/screenshots/original/54b5c5066a9d28ba75a93be5dcb2b3383cba0fcd.jpg",
+    "https://shikimori.io/system/screenshots/original/a724ad5a5404a6a3a80b58bf40d362fa08a10d7e.jpg"
+   ]
+  }
+ },
  "detectiveconan": {
   "bangumi": {
    "aliases": {

@@ -1,0 +1,177 @@
+# Senpai Secrets: end-to-end system process (living document)
+
+> **What this is:** how one Reel is made today, step by step, who decides each step (an agent or code), and what is
+> known to be weak. Every session that changes the system updates the step it touched AND adds a line to the
+> Change log at the bottom. Read after CLAUDE.md, before SESSION_HANDOFF.md.
+> First written 11 Dec 2026 from a full code scan (scripts, pictures/edits, voice, agents, mascot).
+
+## 0. Owner direction (11 Dec 2026, do not re-argue)
+- **The Agentforce agents do the smart work. The GitHub pipeline only does the manual work** (fetch, cut, render,
+  encode, upload). Any decision still made by Python code or by Gemini inside Python is a gap to move to the agents.
+- Wanted: the most detailed, well-told scripts; the best pictures plus small edits; a mascot whose face matches the
+  feeling of each line and does NOT look like a sticker; no voice-over breaks; agents that know the whole arsenal and
+  can command all of it.
+- Standing: hands-off rules, posting limit 6/24 h + 90 min gap, legal video sources only (CLAUDE.md).
+
+**Legend:** `[AGENT]` decided by an Agentforce agent or prompt template. `[CODE]` decided by Python/Apex logic.
+`[GEMINI-PY]` decided by a Gemini call inside the Python pipeline (smart work outside Salesforce = migration gap).
+
+---
+
+## 1. The loop at a glance
+```
+ReelQueue.heartbeat (Apex, every 10 min)
+  ├─ expire / serveSlots (bank Reel -> slot -> Approved -> publish.yml)
+  └─ fill (bank < 7) -> new Q-id -> EVENT plan_due -> Planner agent -> bank_reel/submit_plan
+                                                                         │
+GitHub reel.yml  (pipeline/run_reel.py generate)  <───────────────────────┘
+  plan -> facts -> SCRIPT STUDIO (Salesforce templates) -> script gate -> voice -> pictures -> render
+  -> visual QA rounds -> cover/mix/encode -> quality gate -> bank (Rendered/Pending/Queue)
+Held? -> EVENT reel_held -> Editor agent (remake <= 2 or approve). Failed? -> Ops agent.
+Posted -> metrics -> Scoreboard -> Strategist (playbook, schedule, experiments) -> next plans
+```
+
+---
+
+## 2. Step by step
+
+### 2.1 Bank and planning
+| Step | Who | Where |
+|---|---|---|
+| Keep 7 Reels in the bank, one per anime, never skip a slot | [CODE] owner's numbers | `ReelQueue.cls` (TARGET, duplicateShow, LATE_HOURS) |
+| Slot times, Carousel time | [AGENT] Strategist (playbook `slot_times`) | `Playbook.cls` |
+| What the Reel is about: show, topic, format, brief, 3 hooks, share reason, style, edits, prediction | [AGENT] Planner (GPT-6.1 Terra) | `ShowrunnerEvents.cls:37-191`, `ShowrunnerSubmitPlan.cls:94-136` |
+| Evidence the Planner sees | scoreboard, playbook, `airing_now` (episode facts, anime-vs-manga, bridges), `fan_talk`, ALREADY COVERED, mission progress, audience voice, libraries | `ShowrunnerEvents.cls:120-154` |
+| No plan arrived | [AGENT] Creative Strategist template (fallback), else [CODE] picks a hot topic / current-season / backlog | `run_reel.py:1448-1534` |
+
+### 2.2 Facts
+| Step | Who | Where |
+|---|---|---|
+| Fact pack: RAG over `knowledge/*.jsonl`, drop recently used, cap 14, Wikipedia top-up | [CODE] | `pipeline/planner.py:128-156, 387-484` |
+| Episode facts (Wikipedia episode lists, fan wiki, Tavily/Exa recaps), quote-verified | [CODE] episode desk | `pipeline/episodes.py`, `knowledge/season.json` |
+| Fan talk | Planner only; never reaches the writer | `episodes.py:353` |
+
+### 2.3 Script (Salesforce "script studio", `ScriptStudio.cls:41-226`)
+1. **Script Writer** [AGENT] Claude Sonnet 5.5, `Insta_Script_Writer`: scenes with role, headline, narration,
+   `delivery` (how the line is said), `face` (Senpai's expression), shots.
+2. **Creative Director** [AGENT] GPT-5.4: scores 9 criteria and usually REWRITES the whole script (up to 3 calls),
+   plus up to 2 Writer remakes.
+3. **Fact Checker** [AGENT] GPT-5.4: up to 3 repair rounds; then a blank-page rewrite.
+4. **Caption Writer** [AGENT] Claude Sonnet 5.5; **Visual Director** [AGENT] GPT-5.4 adds a shot list per line.
+5. Python: `normalise` (drops unknown faces), citations, length, `script_gate` (Director revise until >= 8.0 and
+   facts pass, 3 tries), ProcessTalk refusal, repeat-topic check (`run_reel.py:848-940, 1616-1722`).
+6. Fallback only if the studio throws: `writer.write_script` (Agentforce JSON task, then Cloudflare), then
+   `templates.template_script` (no face, no delivery).
+- Prompt templates are deployed ONLY with `tools/deploy_prompts.py` (it creates a new version id). A plain deploy
+  with an unchanged `versionIdentifier` keeps the OLD text in the org.
+
+### 2.4 Voice (`video/tts.py`)
+- Engine chain [CODE]: Gemini TTS (3 keys) -> Qwen -> Pocket -> Chatterbox -> Kokoro. One engine voices the whole Reel
+  (no mixed voices). Voice name, gender and default instruction: [AGENT] via style (manifest only).
+- Gemini: ONE request, one turn per scene with its `delivery` note (`prepare` :525-552).
+- Cut back into scenes with Whisper tiny.en word times (`split_at_scenes` :428-458, `align.py`).
+- Each piece trimmed at 4% of its peak, NO fades, joined with fixed gaps 0.18 s / 0.30 s (`_narrate` :1060-1104).
+- `check_take`: whole-Reel only (>= 75% words heard, <= 1.35x words).
+- Mix (`render.py:93-113`): music ducked (sidechain ratio 10, release 350 ms); SFX NOT ducked; Senpai "psst" + twist
+  hit placed AT the twist scene's first word (`render.py:785-798`, `audio_library.py:198-203`); -14 LUFS.
+
+### 2.5 Pictures (`video/render.py:575-869`)
+1. AniList character portrait = scene's primary picture [CODE].
+2. Picture library [GEMINI-PY]: harvest (official stills, fan wiki episode page, wiki moments, per-subject, show-wide;
+   <= 180), Gemini describes each picture once, Gemini text call matches scenes to pictures (`picture_catalogue.py`).
+3. `resolve_shots` [CODE]: shots per scene = scene length / `image_interval` (2.6 s); ~3 candidates per shot from
+   11 sources in order (`shots.py:232-459`); CLIP inspector + reject list on every picture (`image_check.py`).
+4. Ranker [GEMINI-PY]: fit 0-10 per picture, covers/text/wrong character capped, < 4 rejected (`picture_ranker.py`).
+5. `no_repeats` [CODE]; render stops if < half the scenes have a picture.
+6. Drawing (Cloudflare, then local CPU) only for generic shots, never named characters [CODE].
+
+### 2.6 Edit (`video/cinematic.py`, `camera.py`, `house_style.py`)
+- Always on: motivated camera, glitch transition, flash on first shot, beat-snapped cuts, beat punch, shake on key
+  words, 2-3 word pop captions, **house art on every fetched picture**, then the grade + vignette.
+- Auto-added: impact_text from the plan's hook, spoiler label, Quiz hide/flash/zoom.
+- Only when an agent asks [AGENT via style/edits]: zoom_punch, shake, flash, glitch, freeze, impact_text, versus,
+  rank_badge, label, tints, letterbox, slow_zoom, hide, whip/zoom/mix transitions, 15 looks, scene_looks.
+- Draw order in `finish()`: punch/shake -> **Senpai** -> scene effects -> transition -> watermark -> captions -> CTA.
+
+### 2.7 Senpai, the mascot (`video/senpai_host.py`)
+- Design 2a drawn in code: black horned body, pink eyes, toothy grin; 7 faces (grin, sly, excited, shocked, sad,
+  angry, whisper); mouth follows narration loudness; blinks; pupils look at the subject.
+- Face per scene from the script's `face`; missing -> `default_face(role, mood)` [CODE], silently.
+- Placement: corner farthest from the subject's face; tucks half off-edge when crowded. Opening big, twist grows,
+  ending: frame dims, pops up big at the bottom.
+- Visual QA and the cover use clean frames: **no checker ever sees Senpai**.
+- Owner (11 Dec): does not like it, looks like a sticker. Mock-ups made of replacements: "eyes in the dark" (eyes +
+  grin live in each picture's own shadows) and "detective board" (pink marker annotates pinned pictures). Not chosen yet.
+
+### 2.8 Checks and gate
+- Visual QA [GEMINI-PY] (`visual_qa.py:175-224`): one middle frame per shot, no durations, no Senpai; up to 3
+  re-pick rounds; best round kept -> `Edit_Score__c`. Checker down -> score null -> Reel passes.
+- Salesforce gate: hold if under `Quality_Threshold__c` 8 -> Editor agent remakes (reshoot / rewrite / replan, max 2)
+  or approves; out of remakes -> best version posts. Hard holds: facts, wrong show/character, unsafe, length.
+
+### 2.9 Post and learn
+- Publish (IG, Story teaser, first comment, FB, YT) from GitHub only; posting limit in code.
+- Metrics -> Scoreboard (performance index) -> Strategist daily review, experiments, rollbacks.
+- Agents: Planner, Strategist (Claude Sonnet 5.5), Editor, Ops, Insights (GPT-6.1 Terra); journal, 4 Data 360
+  libraries (add_knowledge), predictions + check-ins, run_job.
+
+---
+
+## 3. Known gaps (11 Dec 2026 scan), by owner wish
+
+### A. Scripts
+1. ~~CRITICAL: today's script rules are NOT live~~ FIXED 11 Dec (Script Writer _19, Creative Director _9). Org check 11 Dec: active Script Writer `_18` and Creative Director
+   `_8` contain none of rule 10 (face), PAY IT OFF, NEWCOMER TEST, SHARE REASON, PAYOFF TEST. Commits 38936b0 and
+   7df3620 kept the old version ids. Fix: redeploy both with `tools/deploy_prompts.py`.
+2. The Creative Director (GPT-5.4) rewrites the Claude Writer's script almost every time and scores its own rewrite;
+   a forced second rewrite note says "below the 8.5 bar" even when it is not (`ScriptStudio.cls:65, 336`).
+3. Kept script and stored score can belong to different versions (`ScriptStudio.cls:89-94, 192`).
+4. The Director never sees the format guide, spoiler context, hooks, share reason or lessons, so rewrites lose them.
+5. Writer is told to use the craft library but cannot reach it; fan talk never reaches the writer.
+6. Payoff / newcomer / share / face rules are prompt-only; no code check. Bars differ: Apex 8.5, Python 8.0.
+7. Fact repair cuts middle scenes silently (`studio.py:57-58`) and can orphan a setup or twist.
+
+### B. Pictures and edits
+1. One picture can stay 10+ s: renderer drops to one picture when candidates run out (`cinematic.py:176-178`);
+   no max hold, no re-crop; a hook clip freezes on its last frame (`cinematic.py:435`); QA never sees durations.
+2. Pale / white-background art gets a 55% pink tint (`house_style.py:335-369`) -> washed out; QA told the house
+   style "is not a fault".
+3. White-background full-body character sheets are preferred by wiki ranking (`wiki_art.py:28,168-173`) and nothing
+   rejects them (no CLIP label, no ranker tag).
+4. Missing small edits: speed ramps, several punch-ins/crops inside one picture, parallax (locked at 0).
+5. House art is forced and not a style key: agents cannot see or switch it off; clips only take dark/vivid grades.
+
+### C. Mascot
+1. Looks like a sticker: opaque body with outline on top of the picture; scene effects tint/blur it.
+2. `face` missing on every scene (see A1) -> default faces; one face per whole scene, not per feeling change.
+3. No checker sees Senpai.
+
+### D. Voice breaks (evidence: Reels Q-20261211-133902, -124503)
+1. Uneven scene gaps (0.6-1.5 s instead of ~0.5 s) with music swelling in each gap (4% trim keeps breaths; fast duck release).
+2. "psst" + twist hit land on the twist's first word ("Then" lost at 30.58 s); SFX not ducked.
+3. Hard cuts, no fades; soft word endings chopped.
+4. Long pauses / dragged words from delivery notes ("Quiet and weighty": 0.9-1.1 s pauses, words 0.7-1.0 s).
+5. Added / dropped words not caught (check is whole-Reel only).
+6. Blind spot: Gemini key errors dropped from logs; voice.wav and timeline not in the artifact.
+
+### E. Agents and the arsenal
+1. Planner post-mortems broken: check-in asks for `get_reel_report`, the Planner does not have it.
+2. Episode formats (owner's main direction) only appear in the plan_due event text; not in instructions or
+   submit_plan/remake_reel; music moods have none for them (fall back to "epic").
+3. Strategist owns style_defaults/format_mix but cannot see editor capabilities or get_trends.
+4. run_job: refresh_audio and episode_desk undocumented; `detail` input not wired.
+5. Host, voice_name, voice_instruct, sfx palette, camera, art_direction, image_model: 0 mentions in agent instructions.
+6. update_playbook key list out of date (watchlist, youtube_watchlist, experiments, ai_images_per_reel).
+7. Manifest contradicts itself on audio effects; says "word-by-word captions" (they are 2-3 word chunks).
+8. add_knowledge lessons invisible to get_lessons and the pipeline until a knowledge sync.
+
+### F. Smart work still outside Salesforce (owner's 11 Dec direction)
+Picture description, scene-picture matching, ranking, picture vet, visual QA and edit score ([GEMINI-PY]);
+default faces, shot counts, source order, house art, music mood, voice engine choice ([CODE]). To move: agents decide,
+Python executes and reports back.
+
+---
+
+## 4. Change log (newest first; one line per change, with commit)
+- 11 Dec 2026: Script Writer _19 + Creative Director _9 deployed with tools/deploy_prompts.py: face, PAY IT OFF, NEWCOMER, SHARE rules now live (verified by retrieving from the org).
+- 11 Dec 2026: document created from the full scan (no code changed).

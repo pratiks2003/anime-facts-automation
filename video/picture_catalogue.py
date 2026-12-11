@@ -96,6 +96,57 @@ def fingerprint(path: str) -> Optional[int]:
         return None
 
 
+REPEAT_BITS = 8  # of 64 dhash bits: the same picture re-saved, resized or from another site
+
+
+def no_repeats(scenes: List[List[str]], spares: Iterable[str] = ()) -> List[List[str]]:
+    """No picture twice in one Reel (owner, 11 Dec: "I don't want repeated shots"; the Black Clover test showed the
+    same Lucifero art 3 times - three copies from different sites). A repeat is the same file or a near-identical
+    picture. A scene left with nothing takes an unused spare; only when none is left does it keep one repeat."""
+    from .clips import is_clip
+    from .image_check import hamming
+
+    seen: List[int] = []
+    used = set()
+
+    def repeat(path: str, fp: Optional[int]) -> bool:
+        return path in used or (fp is not None and any(hamming(fp, s) <= REPEAT_BITS for s in seen))
+
+    def take(path: str, fp: Optional[int]) -> None:
+        used.add(path)
+        if fp is not None:
+            seen.append(fp)
+
+    spare_list = list(dict.fromkeys(spares))
+    out: List[List[str]] = []
+    dropped = 0
+    for paths in scenes:
+        keep: List[str] = []
+        for path in paths or []:
+            if not path or is_clip(path):
+                keep.append(path)
+                continue
+            fp = fingerprint(path)
+            if repeat(path, fp):
+                dropped += 1
+                continue
+            keep.append(path)
+            take(path, fp)
+        if paths and not keep:
+            for spare in spare_list:
+                fp = fingerprint(spare)
+                if not repeat(spare, fp):
+                    keep = [spare]
+                    take(spare, fp)
+                    break
+            else:
+                keep = [paths[0]]
+        out.append(keep)
+    if dropped:
+        log(f"no repeats: {dropped} repeated picture(s) taken out")
+    return out
+
+
 def described(entry: Optional[dict]) -> bool:
     return bool(entry and entry.get("what"))
 
@@ -220,6 +271,18 @@ def wanted_subjects(script: dict, extra_records: Optional[List[dict]] = None) ->
 def episode_pictures(script: dict, sources) -> List[str]:
     """Stills of the very episode a current-season Reel tells: its fan wiki episode page and gallery."""
     ep = script.get("episode") or {}
+    official: List[str] = []
+    try:  # the studio's own frames of this episode (official site story page) lead: 4-10 a week, the day it airs
+        from .official_stills import episode_stills
+
+        official = episode_stills(ep["show"], int(ep["number"]), Path(sources.cache) / "official")
+        log(f"episode {ep.get('number')}: {len(official)} official stills")
+    except Exception as exc:
+        log(f"official stills unavailable ({type(exc).__name__})")
+    return official + _fan_wiki_pictures(ep, sources)
+
+
+def _fan_wiki_pictures(ep: dict, sources) -> List[str]:
     try:
         from pipeline.episodes import fan_wiki_episode_page
 

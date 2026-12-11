@@ -705,7 +705,16 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
             rows = library["rows"]
             return [[p for p in row if p not in banned] for row in rows] if rows else None
 
+        def spares() -> List[str]:
+            rows = library.get("rows") or []
+            return [p for row in rows for p in row]
+
         def pick(banned=frozenset(), first: bool = False):
+            from .picture_catalogue import no_repeats
+
+            return no_repeats(_pick(banned, first), spares())
+
+        def _pick(banned=frozenset(), first: bool = False):
             """Rank-then-pick: a pool of ~3 candidates per shot, judged together, best per scene (picture_ranker).
             Falls back to the inspector's order + the one-by-one vet when the checker is busy."""
             from .picture_ranker import rank_pictures

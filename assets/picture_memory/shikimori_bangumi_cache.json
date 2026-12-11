@@ -2939,6 +2939,181 @@
    ]
   }
  },
+ "fireflywedding": {
+  "bangumi": {
+   "aliases": {
+    "137952": [
+     "後藤進平",
+     "后藤进平",
+     "後藤 進平",
+     "ごとう しんぺい",
+     "男"
+    ],
+    "137953": [
+     "桐ヶ谷紗都子",
+     "桐谷纱都子",
+     "桐ヶ谷 紗都子",
+     "きりがや さとこ",
+     "Kirigaya Satoko",
+     "女"
+    ],
+    "137954": [
+     "桐ヶ谷美和子",
+     "桐谷美和子",
+     "桐ヶ谷 美和子",
+     "きりがや みわこ",
+     "Kirigaya Miwako",
+     "女"
+    ],
+    "218490": [
+     "小川康太郎",
+     "小川康太郎",
+     "おがわ こうたろう",
+     "男"
+    ],
+    "218491": [
+     "三枝",
+     "三枝",
+     "みつえだ",
+     "男"
+    ],
+    "223078": [
+     "桐ケ桐十兵衛",
+     "桐谷十兵卫",
+     "きりがや じゅうべえ",
+     "Kirigaya Juubee",
+     "男"
+    ],
+    "223079": [
+     "桐ケ谷りえ",
+     "桐谷里江",
+     "きりがや りえ",
+     "Kirigaya Eri",
+     "女"
+    ],
+    "225967": [
+     "紫",
+     "紫",
+     "ゆかり",
+     "女"
+    ],
+    "226442": [
+     "新渡戸栄進",
+     "新渡户荣进",
+     "にとべ えいしん",
+     "男"
+    ],
+    "227799": [
+     "葵",
+     "葵",
+     "あおい",
+     "Aoi",
+     "女",
+     "https://hotaru-anime.com/character/?id=aoi"
+    ]
+   },
+   "at": "2026-12-11T08:18:15+00:00",
+   "characters": [
+    {
+     "id": 137952,
+     "image": "https://lain.bgm.tv/pic/crt/l/30/b8/137952_crt_ytDKZ.jpg",
+     "name": "後藤進平",
+     "relation": "主角"
+    },
+    {
+     "id": 137953,
+     "image": "https://lain.bgm.tv/pic/crt/l/c0/c2/137953_crt_qXL32.jpg",
+     "name": "桐ヶ谷紗都子",
+     "relation": "主角"
+    },
+    {
+     "id": 137954,
+     "image": "https://lain.bgm.tv/pic/crt/l/72/85/137954_crt_7s9rO.jpg",
+     "name": "桐ヶ谷美和子",
+     "relation": "配角"
+    },
+    {
+     "id": 218490,
+     "image": "https://lain.bgm.tv/pic/crt/l/93/09/218490_crt_1Em12.jpg",
+     "name": "小川康太郎",
+     "relation": "配角"
+    },
+    {
+     "id": 218491,
+     "image": "https://lain.bgm.tv/pic/crt/l/15/1a/218491_crt_dtEPZ.jpg",
+     "name": "三枝",
+     "relation": "配角"
+    },
+    {
+     "id": 223078,
+     "image": "https://lain.bgm.tv/pic/crt/l/d2/72/223078_crt_E5tzM.jpg",
+     "name": "桐ケ桐十兵衛",
+     "relation": "配角"
+    },
+    {
+     "id": 223079,
+     "image": "https://lain.bgm.tv/pic/crt/l/84/1d/223079_crt_2MqJm.jpg",
+     "name": "桐ケ谷りえ",
+     "relation": "配角"
+    },
+    {
+     "id": 225967,
+     "image": "https://lain.bgm.tv/pic/crt/l/1a/39/225967_crt_0xU6C.jpg",
+     "name": "紫",
+     "relation": "配角"
+    },
+    {
+     "id": 226442,
+     "image": "https://lain.bgm.tv/pic/crt/l/66/2d/226442_crt_77BuU.jpg",
+     "name": "新渡戸栄進",
+     "relation": "配角"
+    },
+    {
+     "id": 227799,
+     "image": "https://lain.bgm.tv/pic/crt/l/07/c7/227799_crt_B1VVv.jpg",
+     "name": "葵",
+     "relation": "配角"
+    }
+   ],
+   "id": 621108
+  },
+  "shikimori": {
+   "at": "2026-12-11T08:18:15+00:00",
+   "id": 63293,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/64c3213b80366dbcb333b5fbf8df7680dc81f5b5.jpg",
+    "https://shikimori.io/system/screenshots/original/b4a7bfddf1cf052617fab7b088b0484b581d82cd.jpg",
+    "https://shikimori.io/system/screenshots/original/6d370ba4e7f48c902832b4e42da6d2f2915bb0ec.jpg",
+    "https://shikimori.io/system/screenshots/original/9e19b8b5361de7582550b9bb724b2a0e71001087.jpg",
+    "https://shikimori.io/system/screenshots/original/49e2549b78fe798e367ee1d7442a59f94def83d8.jpg",
+    "https://shikimori.io/system/screenshots/original/8eb191886261d6d18ecee93de236625e9239e109.jpg",
+    "https://shikimori.io/system/screenshots/original/c5bd3b388050d59538942ee34078b6789cb68da1.jpg",
+    "https://shikimori.io/system/screenshots/original/c6031db2fda0bd5d15456b54358d0794fe4827ef.jpg",
+    "https://shikimori.io/system/screenshots/original/80a0cacc924f7c530e08fed2a029d9ed9219f3d3.jpg",
+    "https://shikimori.io/system/screenshots/original/37066dd8c20d5200af94e4c6f191bb40f6a2044e.jpg",
+    "https://shikimori.io/system/screenshots/original/b91b263cc1d24f866df4cfc682860912e204f488.jpg",
+    "https://shikimori.io/system/screenshots/original/8a20d325af028fa38e4dcd793f6b6309cf6daf57.jpg",
+    "https://shikimori.io/system/screenshots/original/4dfa5fcccd7c78a6542d6e41ffdeab61c24f4789.jpg",
+    "https://shikimori.io/system/screenshots/original/f6d07d8387891a1d664dc50adcf9b8d391d48e33.jpg",
+    "https://shikimori.io/system/screenshots/original/c347630473997b604665aa67d70aeba8f663e73b.jpg",
+    "https://shikimori.io/system/screenshots/original/bcd07d453ec3af85f01478b91827afe610876434.jpg",
+    "https://shikimori.io/system/screenshots/original/eba76a16f3ff47f81d2793c72f17834159d1d2b6.jpg",
+    "https://shikimori.io/system/screenshots/original/a7fb60487c1d3ba072bb40b2c4ec087c2cc7f9d4.jpg",
+    "https://shikimori.io/system/screenshots/original/2f0a43f574477a4ba800f38a39d9a7fe1f667607.jpg",
+    "https://shikimori.io/system/screenshots/original/86610db47cc3c1fb705b6767670582928ebb1cb5.jpg",
+    "https://shikimori.io/system/screenshots/original/764b2beb71728b9159cc920a21a734e5bcc94ada.jpg",
+    "https://shikimori.io/system/screenshots/original/1ce8aafb9dfda8977856dad9a1110d5b94582660.jpg",
+    "https://shikimori.io/system/screenshots/original/fd9cf77716327aa2de56bd4b6963970d08cbb4c4.jpg",
+    "https://shikimori.io/system/screenshots/original/80d79c029298da857ed3a580b2384e91c93cb550.jpg",
+    "https://shikimori.io/system/screenshots/original/0b561dd87aa9b8ff3de18983ccb8e9609cd1aef0.jpg",
+    "https://shikimori.io/system/screenshots/original/396be6a02ef83903a950c15fe78881af1908195c.jpg",
+    "https://shikimori.io/system/screenshots/original/75033053027d006946ceabfa71ef2297da568bf1.jpg",
+    "https://shikimori.io/system/screenshots/original/213dd0129df38e3ed88cdbc5f39fa6ada4e40446.jpg",
+    "https://shikimori.io/system/screenshots/original/1adbf96197005ee471828cbbc704b0bb551d0a27.jpg",
+    "https://shikimori.io/system/screenshots/original/1f4776414ace5a9d853d73099d6cc056f146a6b5.jpg"
+   ]
+  }
+ },
  "naruto": {
   "bangumi": {
    "aliases": {

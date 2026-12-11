@@ -376,6 +376,66 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Even the Student Council Has Its Holes!",
+      "aliases": [
+        "NamaAnaru",
+        "Seitokai ni mo Ana wa Aru!",
+        "สภานักเรียนฉบับรั่ว!",
+        "生穴る"
+      ],
+      "anilist_id": 191656,
+      "knowledge_file": "even_the_student_council_has_its_holes.jsonl",
+      "id_prefix": "ETSC",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+      "aliases": [
+        "Chii-Fuyo",
+        "The Exiled Cheating Magician Enjoys an Unrestrained Second Life.: I Can Give \"Strengthening Points\" Not Only to Weapons, But Also to Everything, and I Can Unlock the Effect at Any Time of My Will, But are the Rest Okay?",
+        "The Laid-Off Cheat-Granting Mage Enjoys a New Life",
+        "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru.: Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
+        "จอมเวทมอบพลังโกงผู้ถูกเนรเทศ กับชีวิตที่สองแสนสุข",
+        "チー付与"
+      ],
+      "anilist_id": 207329,
+      "knowledge_file": "the_laid_off_cheat_granting_mage_enjoys_a_second_lease_on_life.jsonl",
+      "id_prefix": "TLOC",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+      "aliases": [
+        "JoJo no Kimyou na Bouken: Steel Ball Run - 2nd & 3rd STAGE",
+        "JoJo's Bizarre Adventure: Part 7–Steel Ball Run",
+        "SBR",
+        "สตีล บอล รัน: โจโจ้ ล่าข้ามศตวรรษ ด่านที่ 2-3"
+      ],
+      "anilist_id": 210482,
+      "knowledge_file": "steel_ball_run_jojo_s_bizarre_adventure_2nd_3rd_stage.jsonl",
+      "id_prefix": "SBRJ",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "The Ramparts of Ice Season 2",
+      "aliases": [
+        "Koori no Jouheki 2nd Season",
+        "ปราการน้ำแข็งแห่งหัวใจ ซีซั่น 2"
+      ],
+      "anilist_id": 213805,
+      "knowledge_file": "the_ramparts_of_ice_season_2.jsonl",
+      "id_prefix": "TROI",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

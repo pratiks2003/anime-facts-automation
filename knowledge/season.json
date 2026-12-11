@@ -19,7 +19,7 @@
    ],
    "url": "https://anilist.co/anime/21",
    "popularity": 776698,
-   "trending": 97,
+   "trending": 116,
    "score": 87,
    "episodes": null,
    "status": "RELEASING",
@@ -62,8 +62,8 @@
     "สืบคดีปริศนา หมอยาตำรับโคมแดง ซีซั่น 3"
    ],
    "url": "https://anilist.co/anime/195516",
-   "popularity": 122156,
-   "trending": 46,
+   "popularity": 122413,
+   "trending": 45,
    "score": 85,
    "episodes": 12,
    "status": "RELEASING",
@@ -90,7 +90,7 @@
     "episode": 10,
     "thread": "[Spoilers] The Apothecary Diaries Season 3 - Episode 10 Discussion ",
     "replies": 24,
-    "views": 728,
+    "views": 730,
     "top": [
      "Are we sure Basen is alive? I didn't see him this episode",
      "I guess Jinshi killed Basen off-screen after the ending of last week's episode, because he was nowhere to be seen in this one LMAO It's funny how much of an unreliable narrator Mao",
@@ -108,7 +108,7 @@
     "Aylin asks Lahan for grain support",
     "Aylin hints at a wider crisis and possible defection"
    ],
-   "adaptation": null
+   "adaptation": "anime vs light novel: 3 verified changes for ep 10, chapter 14"
   },
   {
    "anilist_id": 195604,
@@ -118,8 +118,8 @@
     "Black Clover 2nd Season"
    ],
    "url": "https://anilist.co/anime/195604",
-   "popularity": 118937,
-   "trending": 39,
+   "popularity": 119182,
+   "trending": 53,
    "score": 88,
    "episodes": null,
    "status": "RELEASING",
@@ -146,7 +146,7 @@
     "episode": 10,
     "thread": "[Spoilers] Black Clover 2nd Season - Episode 10 Discussion ",
     "replies": 13,
-    "views": 463,
+    "views": 465,
     "top": [
      "WOAH, this episode was a rollecoaster of emotions",
      "that was so much better than I expected 😭",
@@ -179,8 +179,8 @@
     "โอเวอร์เกียร์"
    ],
    "url": "https://anilist.co/anime/212888",
-   "popularity": 85404,
-   "trending": 85,
+   "popularity": 86127,
+   "trending": 83,
    "score": 79,
    "episodes": 12,
    "status": "RELEASING",
@@ -209,7 +209,7 @@
     "episode": 11,
     "thread": "[Spoilers] Overgeared - Episode 11 Discussion",
     "replies": 6,
-    "views": 394,
+    "views": 397,
     "top": [
      "Never seen a pope so badass as this one lol the fight felt like one of those RPG bosses with so many phases that lasts for more than an entire hour, typical MMO RPG boss."
     ]
@@ -248,7 +248,7 @@
    ],
    "url": "https://anilist.co/anime/235",
    "popularity": 82211,
-   "trending": 7,
+   "trending": 14,
    "score": 82,
    "episodes": null,
    "status": "RELEASING",
@@ -297,8 +297,8 @@
     "เกิดใหม่เป็นอัศวินเกราะหนักผู้ถูกขับไล่แต่ใช้ความรู้จากเกมจนไร้เทียมทาน"
    ],
    "url": "https://anilist.co/anime/180136",
-   "popularity": 81578,
-   "trending": 236,
+   "popularity": 81845,
+   "trending": 187,
    "score": 68,
    "episodes": 26,
    "status": "RELEASING",
@@ -342,8 +342,8 @@
     "วิวาห์แห่งหิ่งห้อย"
    ],
    "url": "https://anilist.co/anime/205909",
-   "popularity": 66415,
-   "trending": 33,
+   "popularity": 66759,
+   "trending": 23,
    "score": 76,
    "episodes": 12,
    "status": "RELEASING",
@@ -370,7 +370,7 @@
     "episode": 9,
     "thread": "[Spoilers] Firefly Wedding - Episode 9 Discussion",
     "replies": 17,
-    "views": 407,
+    "views": 408,
     "top": [
      "I had to drop the series this episode. The continued dangerous and controlling behaviour being accepted and supported by the female lead is plain unhealthy. Without any sort of gro",
      "i agree that their relationship is toxic and she shouldnt date him and if i had a partner who treated me like him i would get out of it as soon as possible but tbh watching it kind",
@@ -401,8 +401,8 @@
     "สภานักเรียนฉบับรั่ว!"
    ],
    "url": "https://anilist.co/anime/191656",
-   "popularity": 63224,
-   "trending": 39,
+   "popularity": 63511,
+   "trending": 28,
    "score": 75,
    "episodes": 12,
    "status": "RELEASING",
@@ -430,7 +430,7 @@
     "episode": 9,
     "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 9 Discussion",
     "replies": 15,
-    "views": 663,
+    "views": 665,
     "top": [
      "Especially sweet episode. Well... except for Hisako's part, which was certainly appealing, but not so much \"sweet.\" I'm not sure why Ume was so worried about the date with Komaro. ",
      "I can't handle how cute and sweet Koma-chan is! I like how assertive (Do I use the right word?) she was when taking the ticket and going to the zoo with Ume.",
@@ -439,8 +439,16 @@
      "Otori is too powerfull, at least Arisu keeps him on check. Felt so long waiting 2 weeks for this episode, but I am glad its back, I am gonna miss it when itis gone, lets enjoy it w"
     ]
    },
-   "told_episode": null,
-   "latest_facts": 0,
+   "told_episode": 9,
+   "latest_facts": 6,
+   "beats": [
+    "The episode opens with the president's lustful mood.",
+    "A small talk about bugs turns into an awkward sexual misunderstanding.",
+    "Two zoo tickets set up a date between Michinoku and Ume.",
+    "The zoo outing focuses on cute couple-like moments.",
+    "A maid-related confrontation turns into a public standoff.",
+    "The ending reveals brief backstory for Arisu and Tan."
+   ],
    "adaptation": null
   },
   {
@@ -456,8 +464,8 @@
     "จอมเวทมอบพลังโกงผู้ถูกเนรเทศ กับชีวิตที่สองแสนสุข"
    ],
    "url": "https://anilist.co/anime/207329",
-   "popularity": 61263,
-   "trending": 77,
+   "popularity": 61603,
+   "trending": 56,
    "score": 73,
    "episodes": 12,
    "status": "RELEASING",
@@ -486,7 +494,7 @@
     "episode": 10,
     "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 10 Discussion ",
     "replies": 10,
-    "views": 250,
+    "views": 253,
     "top": [
      "another great episode that is over too fast. the details of electronics killing mana use is a great little world building detail. people having to live in entirely seperate worlds ",
      "WTF CLIFFHANGER???????",
@@ -495,8 +503,16 @@
      "so yeah WDYM TOKYO HAS THAT OLD GUY BEEN ISEKAI'D IS IT URBAN FANTASY"
     ]
    },
-   "told_episode": null,
-   "latest_facts": 0,
+   "told_episode": 10,
+   "latest_facts": 6,
+   "beats": [
+    "AJ begins Episode 10 and notes the party's comedic group dynamic",
+    "A new character appears to struggle with guilt tied to her past",
+    "The group confirms victims are alive and adjusts to cramped shared living",
+    "The Southern Cross Inn introduces Martina and her family resemblance",
+    "The episode deepens Martina's pressure-filled family background",
+    "The episode ends on intrigue about mana, skills, and slimes in town"
+   ],
    "adaptation": null
   },
   {
@@ -512,8 +528,8 @@
     "TENKEN - Reincarnato in una spada"
    ],
    "url": "https://anilist.co/anime/159042",
-   "popularity": 59791,
-   "trending": 54,
+   "popularity": 59930,
+   "trending": 55,
    "score": 75,
    "episodes": 12,
    "status": "RELEASING",
@@ -541,7 +557,7 @@
     "episode": 11,
     "thread": "[Spoilers] Reincarnated as a Sword Season 2 - Episode 11 Discussion",
     "replies": 9,
-    "views": 206,
+    "views": 209,
     "top": [
      "It's crazy how much this season one-upped season 1, like s1 was already peak, but s2 managed to completely surpass it in all categories; Characters, World Building, Plot, Fights, A",
      "This was definitely one of the best fights I seen this year and this season. This episode was really good and the animation was on point imo.",
@@ -568,8 +584,8 @@
     "アオのハコ 第2期"
    ],
    "url": "https://anilist.co/anime/189123",
-   "popularity": 57346,
-   "trending": 33,
+   "popularity": 57478,
+   "trending": 30,
    "score": 83,
    "episodes": 12,
    "status": "RELEASING",
@@ -597,7 +613,7 @@
     "episode": 9,
     "thread": "[Spoilers] Blue Box Season 2 – Episode 9 Discussion",
     "replies": 20,
-    "views": 441,
+    "views": 444,
     "top": [
      "PERVY CHINATSU!",
      "Chinatsu in this ep be like",
@@ -629,8 +645,8 @@
     "สตีล บอล รัน: โจโจ้ ล่าข้ามศตวรรษ ด่านที่ 2-3"
    ],
    "url": "https://anilist.co/anime/210482",
-   "popularity": 56928,
-   "trending": 24,
+   "popularity": 57054,
+   "trending": 28,
    "score": 86,
    "episodes": 11,
    "status": "FINISHED",
@@ -659,7 +675,7 @@
     "episode": 11,
     "thread": " [Spoilers] JoJo's Bizarre Adventure STEEL BALL RUN: 2nd/3rd Stage - Episode 11 Discussion ",
     "replies": 14,
-    "views": 881,
+    "views": 882,
     "top": [
      "~~~ Nice episode to finish, one of the most JoJo feeling episodes of the season. Now we wait. ~~~",
      "What a fantastic episode! It felt so short but at the same time, it felt like it went on and on and on. 10/10 Can't wait to see Ringo in 6 months.",
@@ -668,8 +684,15 @@
      "RINGO! bababbytyy! :DD dkmlsnfklnewklfnewklfn ....I mean.... cool, don't care thaaat much Hot Pants too! :D see u all in June!"
     ]
    },
-   "told_episode": null,
-   "latest_facts": 0,
+   "told_episode": 11,
+   "latest_facts": 5,
+   "beats": [
+    "Valentine used the race to search for corpse parts",
+    "Valentine's past is revealed",
+    "The heart led to his rise to power",
+    "Valentine says he will not harm the racers yet",
+    "The ending frames the race against Valentine"
+   ],
    "adaptation": null
   },
   {
@@ -681,7 +704,7 @@
     "ปราการน้ำแข็งแห่งหัวใจ ซีซั่น 2"
    ],
    "url": "https://anilist.co/anime/213805",
-   "popularity": 45399,
+   "popularity": 45693,
    "trending": 151,
    "score": 83,
    "episodes": 13,
@@ -711,7 +734,7 @@
     "episode": 11,
     "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 11 Discussion ",
     "replies": 13,
-    "views": 329,
+    "views": 357,
     "top": [
      "Miki's expression also changes in the ED omg!! Her voice acting at the river scene got me bawling daaamn",
      "I loved that this episode focused on Miki and Yota's relationship, and that it didn't kill the mood. That said, I feel like they're rushing the ending a bit, and they skipped Koyuk",
@@ -720,8 +743,16 @@
      "AAAAAAAAAAAAAAAAAAAAAA PEEEEEEEEEEEEEEEEEEEEEEEEEEEAKKKKKKKKKKKKKK!!!!!!"
     ]
    },
-   "told_episode": null,
-   "latest_facts": 0,
+   "told_episode": 11,
+   "latest_facts": 6,
+   "beats": [
+    "Y hears the relationship news and masks mixed feelings",
+    "The couples prepare for new dating experiences",
+    "A romantic moment is interrupted after her confession",
+    "He admits he does not know how to feel",
+    "The first date exposes how nervous he really is",
+    "He opens up about self-expression and they recover by the end"
+   ],
    "adaptation": null
   },
   {
@@ -734,8 +765,8 @@
     "Tokyo Revengers: Wojna trzech tytanów"
    ],
    "url": "https://anilist.co/anime/178083",
-   "popularity": 43031,
-   "trending": 18,
+   "popularity": 43114,
+   "trending": 23,
    "score": 78,
    "episodes": 13,
    "status": "RELEASING",
@@ -785,8 +816,8 @@
     "สวัสดีค่ะ ฉันคือแม่มดที่ถูกคนที่แอบชอบขอร้องให้ทำยาเสน่ห์"
    ],
    "url": "https://anilist.co/anime/207191",
-   "popularity": 39140,
-   "trending": 18,
+   "popularity": 39316,
+   "trending": 21,
    "score": 76,
    "episodes": 12,
    "status": "RELEASING",
@@ -824,8 +855,8 @@
     "พลังขั้นเทพของจอมเวทจุติใหม่ ซีซั่น 2"
    ],
    "url": "https://anilist.co/anime/172192",
-   "popularity": 39050,
-   "trending": 40,
+   "popularity": 39228,
+   "trending": 45,
    "score": 69,
    "episodes": 12,
    "status": "RELEASING",
@@ -862,8 +893,8 @@
     "คุณหนูจอมคลั่ง เนีย ลิสตัน"
    ],
    "url": "https://anilist.co/anime/206949",
-   "popularity": 36895,
-   "trending": 33,
+   "popularity": 37031,
+   "trending": 40,
    "score": 74,
    "episodes": 25,
    "status": "RELEASING",
@@ -901,8 +932,8 @@
     "ตื่นมาพร้อมอุปกรณ์ขั้นเทพกับยานอวกาศรอบนี้ พี่ขอเป็นทหารรับจ้างเสรี หาที่ซื้อบ้านเดี่ยวสักหลัง"
    ],
    "url": "https://anilist.co/anime/186541",
-   "popularity": 35467,
-   "trending": 19,
+   "popularity": 35557,
+   "trending": 22,
    "score": 68,
    "episodes": 13,
    "status": "RELEASING",
@@ -941,9 +972,9 @@
     "Diários de uma Apotecária: O Tesouro da Falecida Dama"
    ],
    "url": "https://anilist.co/anime/200929",
-   "popularity": 35087,
-   "trending": 11,
-   "score": null,
+   "popularity": 35188,
+   "trending": 6,
+   "score": 75,
    "episodes": 1,
    "status": "FINISHED",
    "season": "FALL 2026",
@@ -981,8 +1012,8 @@
     "Dark Summoner to Dekiteiru"
    ],
    "url": "https://anilist.co/anime/208025",
-   "popularity": 34940,
-   "trending": 15,
+   "popularity": 35022,
+   "trending": 11,
    "score": 66,
    "episodes": 12,
    "status": "RELEASING",
@@ -1019,8 +1050,8 @@
     "ดราก้อนบอล ซูเปอร์: บีรุส"
    ],
    "url": "https://anilist.co/anime/206814",
-   "popularity": 34649,
-   "trending": 23,
+   "popularity": 34714,
+   "trending": 18,
    "score": 80,
    "episodes": null,
    "status": "RELEASING",
@@ -1058,8 +1089,8 @@
     "เกิดใหม่เป็นขุนนางขึ้นเป็นใหญ่ด้วยสกิลประเมิน ซีซัน 3"
    ],
    "url": "https://anilist.co/anime/185756",
-   "popularity": 33939,
-   "trending": 25,
+   "popularity": 33998,
+   "trending": 24,
    "score": 68,
    "episodes": 12,
    "status": "RELEASING",
@@ -1105,8 +1136,8 @@
     "พลังเวทที่ให้ยืมไปจะถูกบังคับเรียกเก็บผ่าน \"การผ่อนชำระ\""
    ],
    "url": "https://anilist.co/anime/202250",
-   "popularity": 31382,
-   "trending": 18,
+   "popularity": 31453,
+   "trending": 11,
    "score": 62,
    "episodes": 12,
    "status": "RELEASING",
@@ -1146,8 +1177,8 @@
     "แมจิคัล เอกซ์พลอเรอร์"
    ],
    "url": "https://anilist.co/anime/169581",
-   "popularity": 30749,
-   "trending": 18,
+   "popularity": 30818,
+   "trending": 14,
    "score": 69,
    "episodes": 13,
    "status": "RELEASING",
@@ -1185,8 +1216,8 @@
     "AOASHI แข้งเด็กหัวใจนักสู้ ซีซัน 2"
    ],
    "url": "https://anilist.co/anime/191788",
-   "popularity": 30619,
-   "trending": 13,
+   "popularity": 30691,
+   "trending": 14,
    "score": 82,
    "episodes": 24,
    "status": "RELEASING",
@@ -1222,8 +1253,8 @@
     "พิชิตต่างโลกกับท่านเทพธิดาผู้ไร้สาวก"
    ],
    "url": "https://anilist.co/anime/205896",
-   "popularity": 29126,
-   "trending": 15,
+   "popularity": 29255,
+   "trending": 23,
    "score": 65,
    "episodes": null,
    "status": "RELEASING",
@@ -1262,8 +1293,8 @@
     "たんもし 2"
    ],
    "url": "https://anilist.co/anime/152677",
-   "popularity": 28472,
-   "trending": 8,
+   "popularity": 28535,
+   "trending": 12,
    "score": 69,
    "episodes": 13,
    "status": "RELEASING",
@@ -1308,8 +1339,8 @@
     "อุบัติการณ์ลาสบอสสุดแกร่ง ซีซัน 2"
    ],
    "url": "https://anilist.co/anime/204389",
-   "popularity": 27917,
-   "trending": 8,
+   "popularity": 28026,
+   "trending": 12,
    "score": 74,
    "episodes": null,
    "status": "RELEASING",
@@ -1349,8 +1380,8 @@
     "คุณซาโต้ยอดนักเมิน เธอหวานใส่ผมแค่คนเดียว"
    ],
    "url": "https://anilist.co/anime/209502",
-   "popularity": 26878,
-   "trending": 14,
+   "popularity": 26950,
+   "trending": 11,
    "score": 66,
    "episodes": 12,
    "status": "RELEASING",
@@ -1388,8 +1419,8 @@
     "Tengobu"
    ],
    "url": "https://anilist.co/anime/209219",
-   "popularity": 26833,
-   "trending": 19,
+   "popularity": 26900,
+   "trending": 22,
    "score": 64,
    "episodes": 12,
    "status": "RELEASING",
@@ -1431,9 +1462,9 @@
     "แม่มดสุดแกร่งแห่งปฐพี ออกโรงแล้วค่ะ"
    ],
    "url": "https://anilist.co/anime/211778",
-   "popularity": 26638,
-   "trending": 41,
-   "score": 70,
+   "popularity": 26845,
+   "trending": 38,
+   "score": 71,
    "episodes": null,
    "status": "RELEASING",
    "season": "FALL 2026",
@@ -1469,8 +1500,8 @@
     "САЙРЕН"
    ],
    "url": "https://anilist.co/anime/204011",
-   "popularity": 26605,
-   "trending": 2,
+   "popularity": 26678,
+   "trending": 6,
    "score": 69,
    "episodes": null,
    "status": "RELEASING",
@@ -1508,8 +1539,8 @@
     "เรย์ไวท์ จอมเวทดาบเหมันต์ เด็กหนุ่มจอมเวทผู้แข็งแกร่งที่สุดในโลกได้เข้าร่ำเรียนในโรงเรียนเวทมนตร์ ภาคที่ 2"
    ],
    "url": "https://anilist.co/anime/212503",
-   "popularity": 26175,
-   "trending": 62,
+   "popularity": 26356,
+   "trending": 50,
    "score": 65,
    "episodes": null,
    "status": "RELEASING",
@@ -1558,7 +1589,7 @@
     "โปเกมอน เดอะซีรีส์ สุดขอบฟ้า"
    ],
    "url": "https://anilist.co/anime/158871",
-   "popularity": 25317,
+   "popularity": 25323,
    "trending": 2,
    "score": 73,
    "episodes": 162,
@@ -1578,10 +1609,10 @@
     "Captain Pikachu",
     "Hogator"
    ],
-   "next_episode": 161,
-   "next_airing_at": 1796982900,
-   "last_episode": 160,
-   "last_aired_at": 1796378100,
+   "next_episode": 162,
+   "next_airing_at": 1797587700,
+   "last_episode": 161,
+   "last_aired_at": 1796982900,
    "finale": false,
    "told_episode": null,
    "latest_facts": 0,
@@ -1598,8 +1629,8 @@
     "Tougen Anki: Arco das Cataratas Kegon em Nikko"
    ],
    "url": "https://anilist.co/anime/204650",
-   "popularity": 24615,
-   "trending": 3,
+   "popularity": 24674,
+   "trending": 6,
    "score": 73,
    "episodes": 12,
    "status": "RELEASING",
@@ -1647,8 +1678,8 @@
     "บันทึกสงครามโรเมเลีย"
    ],
    "url": "https://anilist.co/anime/180894",
-   "popularity": 23678,
-   "trending": 15,
+   "popularity": 23763,
+   "trending": 10,
    "score": 74,
    "episodes": 12,
    "status": "RELEASING",
@@ -1687,8 +1718,8 @@
     "สตรีศักดิ์สิทธิ์เกิดใหม่ แต่ไม่ขอบอกใครนะคะ"
    ],
    "url": "https://anilist.co/anime/187402",
-   "popularity": 22567,
-   "trending": 7,
+   "popularity": 22599,
+   "trending": 5,
    "score": 70,
    "episodes": null,
    "status": "RELEASING",
@@ -1726,8 +1757,8 @@
     "คุรุมิจัง นักสู้ FX"
    ],
    "url": "https://anilist.co/anime/206401",
-   "popularity": 21531,
-   "trending": 27,
+   "popularity": 21671,
+   "trending": 37,
    "score": 67,
    "episodes": 12,
    "status": "RELEASING",
@@ -1762,7 +1793,7 @@
     "Crayon Shin-chan"
    ],
    "url": "https://anilist.co/anime/966",
-   "popularity": 20594,
+   "popularity": 20596,
    "trending": 1,
    "score": 77,
    "episodes": null,
@@ -1800,8 +1831,8 @@
     "หน้ากากสีชาด"
    ],
    "url": "https://anilist.co/anime/195571",
-   "popularity": 20521,
-   "trending": 6,
+   "popularity": 20566,
+   "trending": 8,
    "score": 67,
    "episodes": null,
    "status": "RELEASING",
@@ -1956,25 +1987,51 @@
    "show": "Even the Student Council Has Its Holes!",
    "episode": 9,
    "aired_at": 1796484600,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00",
+   "searched_at": "2026-12-11T10:57:57+00:00",
+   "searches": 1,
+   "search_result": "found: www.youtube.com (found by Tavily)",
+   "facts": [
+    "ETSC-001",
+    "ETSC-002",
+    "ETSC-003",
+    "ETSC-004",
+    "ETSC-005",
+    "ETSC-006"
+   ],
+   "url": "https://www.youtube.com/watch?v=3se8-i9B8oY",
+   "source": "www.youtube.com (found by Tavily)"
   },
   "191656:8": {
    "show": "Even the Student Council Has Its Holes!",
    "episode": 8,
    "aired_at": 1795275000,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "207329:10": {
    "show": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
    "episode": 10,
    "aired_at": 1796742000,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00",
+   "searched_at": "2026-12-11T10:57:57+00:00",
+   "searches": 1,
+   "search_result": "found: www.youtube.com (found by Tavily)",
+   "facts": [
+    "TLOC-001",
+    "TLOC-002",
+    "TLOC-003",
+    "TLOC-004",
+    "TLOC-005",
+    "TLOC-006"
+   ],
+   "url": "https://www.youtube.com/watch?v=t8opW4MSOdc",
+   "source": "www.youtube.com (found by Tavily)"
   },
   "207329:9": {
    "show": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
    "episode": 9,
    "aired_at": 1796137200,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "159042:11": {
    "show": "Reincarnated as a Sword Season 2",
@@ -2016,25 +2073,50 @@
    "show": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
    "episode": 11,
    "aired_at": 1796371200,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00",
+   "searched_at": "2026-12-11T10:57:57+00:00",
+   "searches": 1,
+   "search_result": "found: www.netflix.com (found by Tavily)",
+   "facts": [
+    "SBRJ-001",
+    "SBRJ-002",
+    "SBRJ-003",
+    "SBRJ-004",
+    "SBRJ-005"
+   ],
+   "url": "https://www.netflix.com/tudum/articles/steel-ball-run-jojos-bizarre-adventure-2nd-3rd-stage-episode-12-recap",
+   "source": "www.netflix.com (found by Tavily)"
   },
   "210482:10": {
    "show": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
    "episode": 10,
    "aired_at": 1795766400,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "213805:11": {
    "show": "The Ramparts of Ice Season 2",
    "episode": 11,
    "aired_at": 1796914560,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00",
+   "searched_at": "2026-12-11T10:57:57+00:00",
+   "searches": 1,
+   "search_result": "found: www.youtube.com (found by Tavily)",
+   "facts": [
+    "TROI-001",
+    "TROI-002",
+    "TROI-003",
+    "TROI-004",
+    "TROI-005",
+    "TROI-006"
+   ],
+   "url": "https://www.youtube.com/watch?v=aMdEneIjMJs",
+   "source": "www.youtube.com (found by Tavily)"
   },
   "213805:10": {
    "show": "The Ramparts of Ice Season 2",
    "episode": 10,
    "aired_at": 1796309760,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "178083:10": {
    "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -2055,49 +2137,49 @@
    "show": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
    "episode": 10,
    "aired_at": 1796646600,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "207191:9": {
    "show": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
    "episode": 9,
    "aired_at": 1796041800,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "172192:10": {
    "show": "A Returner's Magic Should be Special Season 2",
    "episode": 10,
    "aired_at": 1796831100,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "172192:9": {
    "show": "A Returner's Magic Should be Special Season 2",
    "episode": 9,
    "aired_at": 1796226300,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "206949:10": {
    "show": "Nia Liston: The Merciless Maiden",
    "episode": 10,
    "aired_at": 1796732700,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "206949:9": {
    "show": "Nia Liston: The Merciless Maiden",
    "episode": 9,
    "aired_at": 1796127900,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "186541:10": {
    "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
    "episode": 10,
    "aired_at": 1796560200,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "186541:9": {
    "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
    "episode": 9,
    "aired_at": 1795955400,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "200929:1": {
    "show": "The Apothecary Diaries: The Late Lady’s Treasure",
@@ -2118,25 +2200,25 @@
    "show": "I'm Dating a Dark Summoner",
    "episode": 10,
    "aired_at": 1796574000,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "208025:9": {
    "show": "I'm Dating a Dark Summoner",
    "episode": 9,
    "aired_at": 1795969200,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "206814:9": {
    "show": "Dragon Ball Super: Beerus",
    "episode": 9,
    "aired_at": 1796566500,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "206814:8": {
    "show": "Dragon Ball Super: Beerus",
    "episode": 8,
    "aired_at": 1795961700,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "185756:11": {
    "show": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
@@ -2156,49 +2238,49 @@
    "show": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
    "episode": 10,
    "aired_at": 1796488200,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "202250:9": {
    "show": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
    "episode": 9,
    "aired_at": 1795883400,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "169581:11": {
    "show": "Magical Explorer",
    "episode": 11,
    "aired_at": 1796482800,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "169581:10": {
    "show": "Magical Explorer",
    "episode": 10,
    "aired_at": 1795878000,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "191788:10": {
    "show": "Aoashi Season 2",
    "episode": 10,
    "aired_at": 1796544000,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "191788:9": {
    "show": "Aoashi Season 2",
    "episode": 9,
    "aired_at": 1795939200,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "205896:9": {
    "show": "Full Clearing Another World under a Goddess with Zero Believers",
    "episode": 9,
    "aired_at": 1796567400,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "205896:8": {
    "show": "Full Clearing Another World under a Goddess with Zero Believers",
    "episode": 8,
    "aired_at": 1795962600,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "152677:10": {
    "show": "The Detective Is Already Dead Season 2",
@@ -2219,79 +2301,79 @@
    "show": "A Wild Last Boss Appeared! Season 2",
    "episode": 11,
    "aired_at": 1796477400,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "204389:10": {
    "show": "A Wild Last Boss Appeared! Season 2",
    "episode": 10,
    "aired_at": 1795872600,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "209502:10": {
    "show": "The Cold Sato-san is Only Sweet to Me",
    "episode": 10,
    "aired_at": 1796734800,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "209502:9": {
    "show": "The Cold Sato-san is Only Sweet to Me",
    "episode": 9,
    "aired_at": 1796130000,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "209219:10": {
    "show": "So What's Wrong with Getting Reborn as a Goblin?",
    "episode": 10,
    "aired_at": 1796648400,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "209219:9": {
    "show": "So What's Wrong with Getting Reborn as a Goblin?",
    "episode": 9,
    "aired_at": 1796043600,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "211778:10": {
    "show": "The World's Strongest Witch",
    "episode": 10,
    "aired_at": 1796821200,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "211778:9": {
    "show": "The World's Strongest Witch",
    "episode": 9,
    "aired_at": 1796216400,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "204011:7": {
    "show": "PSYREN",
    "episode": 7,
    "aired_at": 1796652000,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "204011:6": {
    "show": "PSYREN",
    "episode": 6,
    "aired_at": 1794837600,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "212503:10": {
    "show": "The Iceblade Sorcerer Shall Rule the World II",
    "episode": 10,
    "aired_at": 1796920080,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "212503:9": {
    "show": "The Iceblade Sorcerer Shall Rule the World II",
    "episode": 9,
    "aired_at": 1796315280,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "158871:160": {
    "show": "Pokémon Horizons: The Series",
    "episode": 160,
    "aired_at": 1796378100,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "158871:159": {
    "show": "Pokémon Horizons: The Series",
@@ -2319,64 +2401,70 @@
    "show": "Romelia War Chronicle",
    "episode": 10,
    "aired_at": 1796472000,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "180894:9": {
    "show": "Romelia War Chronicle",
    "episode": 9,
    "aired_at": 1795867200,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "187402:11": {
    "show": "A Tale of the Secret Saint",
    "episode": 11,
    "aired_at": 1796475600,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "187402:10": {
    "show": "A Tale of the Secret Saint",
    "episode": 10,
    "aired_at": 1795870800,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "206401:11": {
    "show": "FX Fighter Kurumi-chan",
    "episode": 11,
    "aired_at": 1796905800,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "206401:10": {
    "show": "FX Fighter Kurumi-chan",
    "episode": 10,
    "aired_at": 1796301000,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "966:1364": {
    "show": "Shin Chan",
    "episode": 1364,
    "aired_at": 1796455800,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "966:1363": {
    "show": "Shin Chan",
    "episode": 1363,
    "aired_at": 1795851000,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "195571:9": {
    "show": "The Vermilion Mask",
    "episode": 9,
    "aired_at": 1796459400,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
   },
   "195571:8": {
    "show": "The Vermilion Mask",
    "episode": 8,
    "aired_at": 1795854600,
-   "tried_at": "2026-12-11T03:24:13+00:00"
+   "tried_at": "2026-12-11T10:57:57+00:00"
+  },
+  "158871:161": {
+   "show": "Pokémon Horizons: The Series",
+   "episode": 161,
+   "aired_at": 1796982900,
+   "tried_at": "2026-12-11T10:57:57+00:00"
   }
  },
- "updated_at": "2026-12-11T08:12:52+00:00",
+ "updated_at": "2026-12-11T10:57:57+00:00",
  "adaptations": {
   "178083:10": {
    "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -2417,21 +2505,440 @@
    "url": "https://animeartmagazine.com/firefly-wedding-episode-9-fan-reactions/",
    "source": "animeartmagazine.com (found by Exa)",
    "changes": 0
+  },
+  "195516:10": {
+   "show": "The Apothecary Diaries Season 3",
+   "episode": 10,
+   "tried_at": "2026-12-11T10:57:57+00:00",
+   "chapters": "|source_ln = Volume 5：Chapters 14-15",
+   "searched_at": "2026-12-11T10:57:57+00:00",
+   "searches": 1,
+   "facts": [
+    "TADS-006",
+    "TADS-007",
+    "TADS-008",
+    "TADS-009",
+    "TADS-010"
+   ],
+   "url": "https://www.youtube.com/watch?v=w7t8KDNq4r8",
+   "source": "www.youtube.com (found by Tavily)",
+   "changes": 3
+  },
+  "195604:10": {
+   "show": "Black Clover Season 2",
+   "episode": 10,
+   "tried_at": "2026-12-11T10:57:57+00:00",
+   "chapters": "Chapter 304, Chapter 305, Chapter 306, Chapter 307, Chapter 308",
+   "facts": [
+    "BCS-007"
+   ],
+   "url": "https://blackclover.fandom.com/wiki/Episode_178",
+   "source": "fan wiki",
+   "changes": 0
+  },
+  "212888:11": {
+   "show": "Overgeared",
+   "episode": 11,
+   "tried_at": "2026-12-11T10:57:57+00:00"
+  },
+  "235:1222": {
+   "show": "Detective Conan",
+   "episode": 1222,
+   "tried_at": "2026-12-11T10:57:57+00:00"
+  },
+  "180136:24": {
+   "show": "The Exiled Heavy Knight Knows How to Game the System",
+   "episode": 24,
+   "tried_at": "2026-12-11T10:57:57+00:00"
+  },
+  "191656:9": {
+   "show": "Even the Student Council Has Its Holes!",
+   "episode": 9,
+   "tried_at": "2026-12-11T10:57:57+00:00"
+  },
+  "207329:10": {
+   "show": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+   "episode": 10
+  },
+  "159042:11": {
+   "show": "Reincarnated as a Sword Season 2",
+   "episode": 11
+  },
+  "189123:9": {
+   "show": "Blue Box Season 2",
+   "episode": 9
+  },
+  "210482:11": {
+   "show": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+   "episode": 11
+  },
+  "213805:11": {
+   "show": "The Ramparts of Ice Season 2",
+   "episode": 11
+  },
+  "207191:10": {
+   "show": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+   "episode": 10
+  },
+  "206949:10": {
+   "show": "Nia Liston: The Merciless Maiden",
+   "episode": 10
+  },
+  "186541:10": {
+   "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+   "episode": 10
+  },
+  "208025:10": {
+   "show": "I'm Dating a Dark Summoner",
+   "episode": 10
+  },
+  "202250:10": {
+   "show": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+   "episode": 10
+  },
+  "169581:11": {
+   "show": "Magical Explorer",
+   "episode": 11
+  },
+  "191788:10": {
+   "show": "Aoashi Season 2",
+   "episode": 10
+  },
+  "205896:9": {
+   "show": "Full Clearing Another World under a Goddess with Zero Believers",
+   "episode": 9
+  },
+  "152677:10": {
+   "show": "The Detective Is Already Dead Season 2",
+   "episode": 10
+  },
+  "204389:11": {
+   "show": "A Wild Last Boss Appeared! Season 2",
+   "episode": 11
+  },
+  "209502:10": {
+   "show": "The Cold Sato-san is Only Sweet to Me",
+   "episode": 10
+  },
+  "209219:10": {
+   "show": "So What's Wrong with Getting Reborn as a Goblin?",
+   "episode": 10
+  },
+  "211778:10": {
+   "show": "The World's Strongest Witch",
+   "episode": 10
+  },
+  "204011:7": {
+   "show": "PSYREN",
+   "episode": 7
+  },
+  "212503:10": {
+   "show": "The Iceblade Sorcerer Shall Rule the World II",
+   "episode": 10
+  },
+  "204650:10": {
+   "show": "TOUGEN ANKI: Nikko Kegon Falls Arc",
+   "episode": 10
+  },
+  "180894:10": {
+   "show": "Romelia War Chronicle",
+   "episode": 10
+  },
+  "187402:11": {
+   "show": "A Tale of the Secret Saint",
+   "episode": 11
+  },
+  "206401:11": {
+   "show": "FX Fighter Kurumi-chan",
+   "episode": 11
+  },
+  "966:1364": {
+   "show": "Shin Chan",
+   "episode": 1364
+  },
+  "195571:9": {
+   "show": "The Vermilion Mask",
+   "episode": 9
   }
  },
  "last_run": {
-  "at": "2026-12-11T08:12:52+00:00",
-  "only": "Firefly Wedding",
-  "ingested": {},
-  "searched": [],
+  "at": "2026-12-11T10:57:57+00:00",
+  "only": null,
+  "ingested": {
+   "Even the Student Council Has Its Holes! ep 9": 6,
+   "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life ep 10": 6,
+   "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE ep 11": 5,
+   "The Ramparts of Ice Season 2 ep 11": 6
+  },
+  "searched": [
+   "Even the Student Council Has Its Holes! ep 9: 6 facts from www.youtube.com (found by Tavily)",
+   "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life ep 10: 6 facts from www.youtube.com (found by Tavily)",
+   "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE ep 11: 5 facts from www.netflix.com (found by Tavily)",
+   "The Ramparts of Ice Season 2 ep 11: 6 facts from www.youtube.com (found by Tavily)"
+  ],
   "search_budget": {
    "day": "2026-12-11",
-   "used": 2
+   "used": 7
   },
   "errors": []
  },
  "search_budget": {
   "day": "2026-12-11",
-  "used": 2
+  "used": 7
+ },
+ "bridges": {
+  "updated_at": "2026-12-11T10:57:57+00:00",
+  "pairs": {
+   "21": {
+    "old": "Dragon Ball",
+    "old_id": 223,
+    "traits": {
+     "recommendations": 405,
+     "studios": [
+      "Toei Animation"
+     ],
+     "staff": [],
+     "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Fantasy"
+     ],
+     "tags": [
+      "Travel",
+      "Shounen",
+      "Super Power",
+      "Anachronism",
+      "Anthropomorphism"
+     ]
+    },
+    "line": "bridge: loved Dragon Ball? (405 AniList recommendation votes; same studio Toei Animation; both Action, Adventure, Comedy, Travel, Shounen, Super Power)"
+   },
+   "195516": {
+    "old": "Yona of the Dawn",
+    "old_id": 20770,
+    "traits": {
+     "recommendations": 8,
+     "studios": [],
+     "staff": [],
+     "genres": [
+      "Drama"
+     ],
+     "tags": [
+      "Politics",
+      "Historical",
+      "Ancient China",
+      "Royal Affairs"
+     ]
+    },
+    "line": "bridge: loved Yona of the Dawn? (8 AniList recommendation votes; both Drama, Politics, Historical, Ancient China)"
+   },
+   "195604": {
+    "old": "Naruto",
+    "old_id": 20,
+    "traits": {
+     "recommendations": 27,
+     "studios": [
+      "Studio Pierrot"
+     ],
+     "staff": [],
+     "genres": [
+      "Action",
+      "Fantasy"
+     ],
+     "tags": [
+      "Shounen"
+     ]
+    },
+    "line": "bridge: loved Naruto? (27 AniList recommendation votes; same studio Studio Pierrot; both Action, Fantasy, Shounen)"
+   },
+   "212888": {
+    "old": "Shangri-La Frontier",
+    "old_id": 151970,
+    "traits": {
+     "recommendations": 107,
+     "studios": [],
+     "staff": [],
+     "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Fantasy"
+     ],
+     "tags": [
+      "Virtual World",
+      "Slapstick",
+      "Video Games",
+      "Swordplay"
+     ]
+    },
+    "line": "bridge: loved Shangri-La Frontier? (107 AniList recommendation votes; both Action, Adventure, Comedy, Virtual World, Slapstick, Video Games)"
+   },
+   "235": {
+    "old": "Moriarty the Patriot",
+    "old_id": 114124,
+    "traits": {
+     "recommendations": 46,
+     "studios": [],
+     "staff": [],
+     "genres": [
+      "Mystery",
+      "Psychological"
+     ],
+     "tags": [
+      "Detective",
+      "Crime"
+     ]
+    },
+    "line": "bridge: loved Moriarty the Patriot? (46 AniList recommendation votes; both Mystery, Psychological, Detective, Crime)"
+   },
+   "180136": {
+    "old": "The Rising of the Shield Hero",
+    "old_id": 99263,
+    "traits": {
+     "recommendations": 19,
+     "studios": [],
+     "staff": [],
+     "genres": [
+      "Action",
+      "Fantasy"
+     ],
+     "tags": [
+      "Exiled",
+      "Isekai",
+      "Swordplay",
+      "Magic"
+     ]
+    },
+    "line": "bridge: loved The Rising of the Shield Hero? (19 AniList recommendation votes; both Action, Fantasy, Exiled, Isekai, Swordplay)"
+   },
+   "205909": {
+    "old": "The Apothecary Diaries",
+    "old_id": 161645,
+    "traits": {
+     "recommendations": 12,
+     "studios": [],
+     "staff": [],
+     "genres": [
+      "Drama"
+     ],
+     "tags": [
+      "Historical",
+      "Survival"
+     ]
+    },
+    "line": "bridge: loved The Apothecary Diaries? (12 AniList recommendation votes; both Drama, Historical, Survival)"
+   },
+   "191656": {
+    "old": "SHIMONETA: A Boring World Where the Concept of Dirty Jokes Doesn’t Exist",
+    "old_id": 20910,
+    "traits": {
+     "recommendations": 61,
+     "studios": [],
+     "staff": [
+      [
+       "Masahiro Yokotani",
+       "Series Composition",
+       "Series Composition"
+      ]
+     ],
+     "genres": [
+      "Comedy",
+      "Ecchi"
+     ],
+     "tags": [
+      "Nudity"
+     ]
+    },
+    "line": "bridge: loved SHIMONETA: A Boring World Where the Concept of Dirty Jokes Doesn’t Exist? (61 AniList recommendation votes; same series composition Masahiro Yokotani; both Comedy, Ecchi, Nudity)"
+   },
+   "207329": {
+    "old": "KONOSUBA -God's blessing on this wonderful world!",
+    "old_id": 21202,
+    "traits": {
+     "recommendations": 73,
+     "studios": [],
+     "staff": [],
+     "genres": [
+      "Adventure",
+      "Comedy",
+      "Fantasy"
+     ],
+     "tags": [
+      "Slapstick",
+      "Magic",
+      "Parody"
+     ]
+    },
+    "line": "bridge: loved KONOSUBA -God's blessing on this wonderful world!? (73 AniList recommendation votes; both Adventure, Comedy, Fantasy, Slapstick, Magic, Parody)"
+   },
+   "159042": {
+    "old": "Log Horizon",
+    "old_id": 17265,
+    "traits": {
+     "recommendations": 0,
+     "studios": [],
+     "staff": [
+      [
+       "Shinji Ishihira",
+       "Director",
+       "Director"
+      ]
+     ],
+     "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+     ],
+     "tags": [
+      "Magic",
+      "Isekai"
+     ]
+    },
+    "line": "bridge: loved Log Horizon? (same director Shinji Ishihira; both Action, Adventure, Fantasy, Magic, Isekai)"
+   },
+   "189123": {
+    "old": "Asobi Asobase - workshop of fun -",
+    "old_id": 101001,
+    "traits": {
+     "recommendations": 0,
+     "studios": [],
+     "staff": [
+      [
+       "Yuuko Kakihara",
+       "Series Composition",
+       "Series Composition"
+      ]
+     ],
+     "genres": [
+      "Slice of Life"
+     ],
+     "tags": [
+      "School"
+     ]
+    },
+    "line": "bridge: loved Asobi Asobase - workshop of fun -? (same series composition Yuuko Kakihara; both Slice of Life, School)"
+   },
+   "210482": {
+    "old": "Fire Force",
+    "old_id": 105310,
+    "traits": {
+     "recommendations": 0,
+     "studios": [
+      "david production"
+     ],
+     "staff": [],
+     "genres": [
+      "Action",
+      "Drama",
+      "Supernatural"
+     ],
+     "tags": [
+      "Super Power"
+     ]
+    },
+    "line": "bridge: loved Fire Force? (same studio david production; both Action, Drama, Supernatural, Super Power)"
+   }
+  }
  }
 }

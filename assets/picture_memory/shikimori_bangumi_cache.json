@@ -6545,6 +6545,205 @@
    ]
   }
  },
+ "theapothecarydiariesthelateladystreasure": {
+  "bangumi": {
+   "aliases": {
+    "127275": [
+     "沐清",
+     "沐清",
+     "ムーチン",
+     "男"
+    ],
+    "138913": [
+     "李白",
+     "李白",
+     "リハク",
+     "男"
+    ],
+    "142308": [
+     "馬閃",
+     "马闪",
+     "バセン",
+     "男"
+    ],
+    "143346": [
+     "漢羅漢",
+     "汉罗汉",
+     "カン・ラカン",
+     "男"
+    ],
+    "143501": [
+     "漢羅半",
+     "汉罗半",
+     "カン・ラハン",
+     "男"
+    ],
+    "143502": [
+     "陸孫",
+     "陆孙",
+     "リクソン",
+     "男"
+    ],
+    "219875": [
+     "若晴",
+     "若晴",
+     "ルオチン",
+     "女"
+    ],
+    "219876": [
+     "銀山",
+     "银山",
+     "インシャン",
+     "女"
+    ],
+    "219877": [
+     "青々",
+     "青青",
+     "セイセイ",
+     "女"
+    ],
+    "61330": [
+     "猫猫",
+     "猫猫",
+     "マオマオ",
+     "Maomao",
+     "女",
+     "https://kusuriyanohitorigoto.jp/#chara"
+    ],
+    "61331": [
+     "壬氏",
+     "壬氏",
+     "ジンシ",
+     "Jinshi",
+     "男",
+     "https://kusuriyanohitorigoto.jp/#chara"
+    ],
+    "61333": [
+     "高順",
+     "高顺",
+     "男",
+     "https://kusuriyanohitorigoto.jp/#chara"
+    ]
+   },
+   "at": "2026-12-11T20:35:03+00:00",
+   "characters": [
+    {
+     "id": 61330,
+     "image": "https://lain.bgm.tv/pic/crt/l/63/84/61330_crt_GRcpk.jpg?r=1738768905",
+     "name": "猫猫",
+     "relation": "主角"
+    },
+    {
+     "id": 61331,
+     "image": "https://lain.bgm.tv/pic/crt/l/ef/15/61331_crt_p75Xe.jpg?r=1692970256",
+     "name": "壬氏",
+     "relation": "主角"
+    },
+    {
+     "id": 127275,
+     "image": "https://lain.bgm.tv/pic/crt/l/24/ce/127275_crt_TF390.jpg",
+     "name": "沐清",
+     "relation": "主角"
+    },
+    {
+     "id": 61333,
+     "image": "https://lain.bgm.tv/pic/crt/l/87/fb/61333_crt_2A8kq.jpg?r=1692970325",
+     "name": "高順",
+     "relation": "配角"
+    },
+    {
+     "id": 138913,
+     "image": "https://lain.bgm.tv/pic/crt/l/d0/20/138913_crt_wmBiD.jpg?r=1738396177",
+     "name": "李白",
+     "relation": "配角"
+    },
+    {
+     "id": 142308,
+     "image": "https://lain.bgm.tv/pic/crt/l/e7/18/142308_crt_prR2S.jpg",
+     "name": "馬閃",
+     "relation": "配角"
+    },
+    {
+     "id": 143346,
+     "image": "https://lain.bgm.tv/pic/crt/l/8c/7e/143346_crt_f4I41.jpg?r=1703686959",
+     "name": "漢羅漢",
+     "relation": "配角"
+    },
+    {
+     "id": 143501,
+     "image": "https://lain.bgm.tv/pic/crt/l/32/26/143501_crt_8xSwj.jpg",
+     "name": "漢羅半",
+     "relation": "配角"
+    },
+    {
+     "id": 143502,
+     "image": "https://lain.bgm.tv/pic/crt/l/30/83/143502_crt_7Ppr2.jpg",
+     "name": "陸孫",
+     "relation": "配角"
+    },
+    {
+     "id": 219875,
+     "image": "https://lain.bgm.tv/pic/crt/l/68/13/219875_crt_QQXx1.jpg",
+     "name": "若晴",
+     "relation": "配角"
+    },
+    {
+     "id": 219876,
+     "image": "https://lain.bgm.tv/pic/crt/l/a4/5a/219876_crt_dNtIe.jpg",
+     "name": "銀山",
+     "relation": "配角"
+    },
+    {
+     "id": 219877,
+     "image": "https://lain.bgm.tv/pic/crt/l/cf/3c/219877_crt_llHFX.jpg",
+     "name": "青々",
+     "relation": "配角"
+    },
+    {
+     "id": 219878,
+     "image": "https://lain.bgm.tv/pic/crt/l/e7/35/219878_crt_9447F.jpg",
+     "name": "水蛇",
+     "relation": "配角"
+    },
+    {
+     "id": 225330,
+     "image": "https://lain.bgm.tv/pic/crt/l/91/7e/225330_crt_hggvn.jpg",
+     "name": "未滝",
+     "relation": "配角"
+    },
+    {
+     "id": 225331,
+     "image": "https://lain.bgm.tv/pic/crt/l/ef/cf/225331_crt_2axhV.jpg",
+     "name": "秋雨",
+     "relation": "配角"
+    },
+    {
+     "id": 225332,
+     "image": "https://lain.bgm.tv/pic/crt/l/e1/94/225332_crt_d99WD.jpg",
+     "name": "未泉",
+     "relation": "配角"
+    },
+    {
+     "id": 225419,
+     "image": "https://lain.bgm.tv/pic/crt/l/bb/c3/225419_crt_U50H2.jpg",
+     "name": "永昌",
+     "relation": "配角"
+    },
+    {
+     "id": 225420,
+     "image": "https://lain.bgm.tv/pic/crt/l/3a/71/225420_crt_7I8F1.jpg",
+     "name": "化蛇",
+     "relation": "配角"
+    }
+   ],
+   "id": 599894
+  },
+  "shikimori": {
+   "at": "2026-12-11T20:35:03+00:00",
+   "id": 62844,
+   "screens": []
+  }
+ },
  "therampartsoficeseason2": {
   "bangumi": {
    "aliases": {

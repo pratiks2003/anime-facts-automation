@@ -1,3 +1,51 @@
+# Session handoff: 11 Dec 2026, late night (recap rotation, Anime vs Manga, bridges, HQ share)
+
+**Why only 13 of ~40 airing shows had episode facts (found in season.json + the run logs):**
+1. episodes.yml's GitHub cron never fired: every desk run in its history was started by hand or inside a Reel job.
+2. Each run's 3 searches went to the most popular untold shows, in order, and the previous episode of the same show
+   took a search too. Shows lower down were never reached (searched_at empty on all 27).
+3. An episode tried on Wikipedia/fan wiki got tried_at and was locked for 6 h, searched or not.
+
+**Built (pipeline/episodes.py run_desk):** free sources first, then a fair search queue (`search_queue`): shows never
+told first, then the show searched longest ago, then popularity. One search per show per run, 4 per run, 24 per day
+(`search_budget` in season.json, UTC day; ~720/month), 3 per episode, not before 3 h after the broadcast; the episode
+before is searched when the newest is resting. Each episode keeps `searches` + `search_result`; `last_run` keeps the run.
+AniList season pages raised to 6 (8 days of broadcasts already needed 3 of 3).
+
+**Anime vs Manga (pipeline/adaptation.py):** for shows AniList says adapt a manga / light novel: the fan wiki episode
+page (by air date) gives the infobox chapters ("| manga chapter = ...") and any "Manga and Anime Differences"-style
+section; else Tavily/Exa "<show> episode N anime vs manga differences" (1 per run, inside the day budget, after recaps;
+the page must name the show, the episode and the source and read as a comparison). Chapters are read by code; changes
+are LLM-proposed and quote-checked. Facts tagged adaptation / ep-N / cut|added|changed|expanded|reordered|chapters
+(no "episode" tag, so they never mix into Episode Breakdown). Offered only with >= 2 changes: airing_now line
+"anime vs manga: N verified changes for ep E, chapters A-B". Live check: Tokyo Revengers ep 60 page has chapters
+229-233 + a differences section; Black Clover ep 178 has chapters only (not offered); Blue Box no page.
+
+**Loved X? Watch This (pipeline/bridge.py):** AniList only. A pair needs a real link (>= 3 users' recommendation votes,
+or the same main studio, or the same person in a key role) plus >= 2 shared genres / non-spoiler, non-generic tags;
+same franchise excluded. The older show: >= 150k AniList list-adds, aired >= 2 years ago. Facts are written by code
+from the data (recommendation votes, studio, staff, genres, tags, premise, first air year, schedule). The desk
+refreshes pairs once a day (2 batched AniList calls) into airing_now ("bridge: loved Naruto? (27 AniList
+recommendation votes; same studio Studio Pierrot; ...)"). Live: 12 of the top 12 airing shows got a pair. The team
+names the airing show, or "Loved <older show>?" in the topic, or nothing (strongest pair).
+
+**Salesforce (deployed 11 Dec, 54 tests passing):** HqController.seasonShare + HQ Now-tab tile (posted and made, last
+7 days: current / bridge / older; invented formats count as current when the script carries the episode; carousels,
+dry runs, R-TEST left out). Live: 2 of 28 posted were current season (7%), 5 of 51 made. ShowrunnerEvents.airingNow
+offers both formats. "InstaAgent Admin" published.
+
+**Open:**
+- **"Senpai Secrets" site NOT published** (the HQ page lives there, /senpai/): the tile appears after
+  `sf community publish -n "Senpai Secrets" -o InstaAgent` (my publish was blocked by the session's permission check).
+- **Commit c579de2 NOT deployed** (owner's OK needed: it changes the hourly scheduler): EpisodeDeskDispatch starts
+  episodes.yml every ~3 h from ReelScheduler while automation is on, and ShowrunnerRunJob gets an `episode_desk` job.
+  Validated with --dry-run (57 tests pass). Without it the desk still runs only by hand or inside Reel jobs.
+- Neither new format has been through a real Reel yet. The agent bundle's format lists were not touched (the formats
+  reach the Planner through airingNow, like the other current-season formats); no agent republish.
+- The adaptation search has not been live-tested with the keys (unit tests mock Tavily/Exa).
+
+---
+
 # Session handoff: 11 Dec 2026, night (CURRENT SEASON build; read this first)
 
 **State:** the owner switched making + posting OFF ("we make all the final fixes then we start"). Automation stays OFF

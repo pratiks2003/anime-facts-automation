@@ -1,8 +1,6 @@
 import copy
 import json
 import shutil
-import subprocess
-import tempfile
 import unittest
 from unittest import mock
 from pathlib import Path
@@ -10,10 +8,8 @@ from pathlib import Path
 import numpy as np
 
 from video.script import full_caption, knowledge_ids, load_script, validate_script
-from video.sfx import SR, build_sfx_track
 from video.tts import (Word, apply_pronunciations, caption_chunks, distribute_words, find_pauses,
                        speech_span, split_clauses, split_sentences, time_sentence, to_srt, SceneTiming)
-from video.validate import top_level_atoms, validate_video
 
 SAMPLE = Path(__file__).resolve().parent.parent / "content" / "samples" / "one_piece_luffy.json"
 
@@ -92,39 +88,6 @@ class TimingTests(unittest.TestCase):
     def test_pronunciations_whole_word_only(self):
         respell = {"Oda": "Oh-dah"}
         self.assertEqual(apply_pronunciations("Oda drew it. Odaiba is a place.", respell), "Oh-dah drew it. Odaiba is a place.")
-
-
-class SfxTests(unittest.TestCase):
-    def test_track_length_and_level(self):
-        track = build_sfx_track(10.0, [0.15, 3.0, 7.0], ["hook", "fact", "outro"])
-        self.assertEqual(len(track), 10 * SR)
-        self.assertLess(np.abs(track).max(), 1.5)
-        self.assertGreater(np.abs(track[: SR // 2]).max(), 0.1)  # impact at the start
-
-
-@unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg not installed")
-class ValidateVideoTests(unittest.TestCase):
-    def make(self, tmp, name, size="1080x1920", extra=()):
-        path = Path(tmp) / name
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=s={size}:r=30:d=4",
-                        "-f", "lavfi", "-i", "sine=sample_rate=48000:duration=4",
-                        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", *extra, "-shortest", str(path)], check=True)
-        return path
-
-    def test_good_video_passes(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            p = self.make(tmp, "ok.mp4", extra=("-movflags", "+faststart"))
-            errors, warnings, summary = validate_video(str(p), target=(3, 5))
-            self.assertEqual(errors, [])
-            self.assertEqual((summary["width"], summary["height"]), (1080, 1920))
-            self.assertLess(top_level_atoms(p).index("moov"), top_level_atoms(p).index("mdat"))
-
-    def test_wrong_resolution_and_no_faststart(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            p = self.make(tmp, "bad.mp4", size="1280x720")
-            errors, _, _ = validate_video(str(p))
-            self.assertTrue(any("resolution" in e for e in errors))
-            self.assertTrue(any("moov" in e for e in errors))
 
 
 if __name__ == "__main__":
@@ -213,55 +176,6 @@ class ShotPlanTests(unittest.TestCase):
         self.assertEqual(shot_plan({}, script, 1)[0]["subject"], "One Piece")
         director = shot_plan({"shots": [{"subject": "Zoro", "source": "wiki"}, "junk"]}, script, 2)
         self.assertEqual([s["subject"] for s in director], ["Zoro", "Zoro"])
-
-
-class CinematicRendererTests(unittest.TestCase):
-    def test_frames_render_with_and_without_images(self):
-        import tempfile
-        from PIL import Image
-        from video.cinematic import CinematicRenderer
-        from video.style import resolve_style
-        from video.tts import Narration, SceneTiming, Word
-        with tempfile.TemporaryDirectory() as tmp:
-            wide = Path(tmp) / "wide.jpg"
-            Image.new("RGB", (1600, 900), (200, 40, 40)).save(wide)
-            tall = Path(tmp) / "tall.jpg"
-            Image.new("RGB", (700, 1200), (40, 200, 40)).save(tall)
-            scenes = [SceneTiming(0, "hook", "Luffy can not swim", 0.0, 3.0,
-                                  [Word("Luffy", 0.1, 0.5), Word("can", 0.5, 0.8), Word("not", 0.8, 1.1), Word("swim", 1.1, 1.6)]),
-                      SceneTiming(1, "outro", "Follow", 3.0, 6.0, [Word("Follow", 3.1, 3.6)])]
-            narration = Narration(audio=np.zeros(6 * 24000), sample_rate=24000, scenes=scenes)
-            script = {"id": "T-1", "anime": "One Piece", "scenes": [{"emphasis": ["swim"]}, {}]}
-            r = CinematicRenderer(script, narration, resolve_style({"image_interval": 1.5}), [[str(wide), str(tall)], []],
-                                  handle="@x")
-            self.assertGreaterEqual(len(r.shots), 4)
-            for t in (0.0, 0.05, 1.3, 2.9, 4.0, 5.9):
-                frame = r.frame(t)
-                self.assertEqual(frame.size, (1080, 1920))
-            self.assertTrue(dict((w.text, k) for w, k in r.words)["Luffy"] is False)  # first word isn't "proper noun" coloured
-            self.assertTrue(dict((w.text, k) for w, k in r.words)["swim"])
-
-    def test_final_inventory_counts_only_the_shots_that_will_be_encoded(self):
-        from types import SimpleNamespace
-        from video.render import final_shot_inventory
-        from video.shots import resolve_shots
-        from video.tts import Narration
-
-        scenes = [SceneTiming(0, "hook", "One", 0.0, 3.0, []),
-                  SceneTiming(1, "outro", "Two", 3.0, 6.0, [])]
-        narration = Narration(audio=np.zeros(6 * 24000), sample_rate=24000, scenes=scenes)
-        renderer = SimpleNamespace(shots=[
-            SimpleNamespace(start=0.5, source="/tmp/boxed.jpg"),
-            SimpleNamespace(start=3.5, source="/tmp/full.jpg"),
-        ])
-        resolve_shots.boxed_paths = {"/tmp/boxed.jpg"}
-        try:
-            inventory = final_shot_inventory(renderer, narration)
-        finally:
-            resolve_shots.boxed_paths = set()
-        self.assertEqual(inventory["shots"], [1, 1])
-        self.assertEqual(inventory["shots_boxed"], 1)
-        self.assertEqual([s["layout"] for s in inventory["final_shots"]], ["boxed", "full_bleed"])
 
 
 class AudioLibraryTests(unittest.TestCase):
@@ -374,17 +288,6 @@ class ImageInspectorTests(unittest.TestCase):
         for w, h in [(800, 450), (960, 500), (800, 800), (540, 1260)]:
             self.assertFalse(full_bleed_ok(w, h), f"{w}x{h} would have to be cropped to fit")
 
-    def test_label_matches_what_the_renderer_does(self):
-        """10 Dec: the report said 8 of 9 shots were boxed, but the renderer panned the tall wide ones full screen,
-        and boxed a 480x864 picture the label called full screen. Both now follow cinematic.prepare."""
-        from PIL import Image
-        from video import cinematic
-        from video.image_check import full_bleed_ok
-        for w, h in [(1600, 900), (1280, 720), (1024, 768), (960, 540)]:
-            self.assertTrue(full_bleed_ok(w, h), f"{w}x{h} is panned full screen")
-        frame = cinematic.prepare(Image.new("RGB", (480, 864), (200, 100, 50)), "none")
-        self.assertEqual(frame.getpixel((10, frame.height // 2)), (200, 100, 50), "a 9:16 picture fills the frame")
-
     def test_drawn_frame_with_invented_lettering_is_rejected(self):
         """10 Dec: a locally drawn frame had gibberish katakana at the bottom. Drawn frames are checked as "scene"
         (no anime-vs-photo rule), so lettering needs its own rule: cover + text + logo above 0.6 is rejected."""
@@ -436,29 +339,6 @@ class ClipTests(unittest.TestCase):
         self.assertTrue(mentions("The Apothecary Diaries S3 is here!", ["The Apothecary Diaries Season 3"]))
         self.assertFalse(mentions("Beam appreciation post", ["Black Clover"]))
 
-    def test_renderer_plays_clip_frames(self):
-        import tempfile
-        from PIL import Image
-        from video.cinematic import CinematicRenderer
-        from video.style import resolve_style
-        from video.tts import Narration, SceneTiming, Word
-        with tempfile.TemporaryDirectory() as tmp:
-            clip = Path(tmp) / "clip_test"
-            clip.mkdir()
-            for k in range(36):
-                Image.new("RGB", (1080, 1920), (k * 7, 50, 90)).save(clip / f"{k:03d}.jpg")
-            still = Path(tmp) / "s.jpg"
-            Image.new("RGB", (1200, 1900), (10, 200, 10)).save(still)
-            scenes = [SceneTiming(0, "hook", "x", 0.0, 3.0, [Word("Hi", 0.1, 0.5)])]
-            narration = Narration(audio=np.zeros(3 * 24000), sample_rate=24000, scenes=scenes)
-            r = CinematicRenderer({"id": "C", "anime": "X", "scenes": [{}]}, narration,
-                                  resolve_style({"image_interval": 1.5}), [[str(clip), str(still)]])
-            self.assertIsNotNone(r.shots[0].clip)
-            early, late = r.frame(0.2), r.frame(1.0)
-            self.assertNotEqual(early.getpixel((540, 200))[0], late.getpixel((540, 200))[0])  # it moves
-            self.assertEqual(r.frame(2.5).size, (1080, 1920))
-
-
 class NamedInTests(unittest.TestCase):
     def test_only_characters_the_narration_names(self):
         from video.shots import named_in
@@ -488,24 +368,6 @@ class VisualQATests(unittest.TestCase):
     def test_secrets_are_redacted(self):
         from video.visual_qa import SECRET_RE
         self.assertEqual(SECRET_RE.sub("[x]", "token EAAB" + "a" * 30 + " ok"), "token [x] ok")
-
-
-class CoverTests(unittest.TestCase):
-    def test_design_fits_grid_and_title(self):
-        import tempfile
-        from types import SimpleNamespace
-        from PIL import Image
-        from video.cover import GRID_BOTTOM, GRID_TOP, cover_title, grid_view, make_cover
-        script = {"anime": "One Piece", "title": "t", "scenes": [{"headline": "Robin's secret power revealed today now"}]}
-        self.assertEqual(cover_title(script), "Robin's secret power revealed today")
-        with tempfile.TemporaryDirectory() as tmp:
-            pic = Path(tmp) / "p.jpg"
-            Image.new("RGB", (900, 1400), (120, 40, 200)).save(pic)
-            info = make_cover(SimpleNamespace(shots=[SimpleNamespace(source=str(pic))]), script, Path(tmp))
-            cover = Image.open(Path(tmp) / "cover.jpg")
-            self.assertEqual(cover.size, (1080, 1920))
-            self.assertEqual(grid_view(cover).size, (1080, GRID_BOTTOM - GRID_TOP))
-            self.assertEqual(info["source"], str(pic))
 
 
 class WrongCharacterTests(unittest.TestCase):

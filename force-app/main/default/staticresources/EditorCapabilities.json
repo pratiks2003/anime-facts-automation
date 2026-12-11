@@ -1,253 +1,189 @@
 {
- "always_on": [
-  "word-by-word captions synced to the voice",
-  "cuts snapped to the music beat",
-  "official clips mixed with stills (clip_ratio)",
-  "every picture checked for wrong show / duplicates / text / photos before use",
-  "designed cover picked by the quality checker",
-  "AI voice (speed from style.voice_speed)",
-  "music from the licensed library, ducked under the voice"
+ "always": [
+  "every word appears as it is said (one voice take, each word timed)",
+  "original pictures only: cropped and slowly pushed in, never filtered, tinted, blurred or upscaled past 1.6x (a wide still is shown as a sharp band instead)",
+  "no picture repeats across recent Reels; pictures ranked by story fit, then quality",
+  "words stay inside the platforms' safe area and off faces; the page checks itself at several moments",
+  "no two Reels in a row share the same form and layout",
+  "each form has its own sound (pen, keys, typewriter, rain, sea, tape, chimes, stamps)",
+  "Kon's ending: the letter is folded, sealed and carried off; UNSENT shows in his lantern light"
  ],
- "camera": {
-  "classic": "The old camera: a random slow zoom in or out around the middle, wide pictures swept edge to edge.",
-  "motivated": "Each shot gets a move that suits what it shows and ends on the subject: push in on faces, pull out on wide shots and groups, snap in on action and the hook, pan across a wide picture to land on the subject, tilt up from body to face, a slow drift between bigger moves; tense or dark shots settle out of a slight roll. Never the same move twice in a row."
- },
- "cannot_do_yet": [
-  "custom fonts per Reel",
-  "user-uploaded footage",
-  "lip-sync",
-  "music chosen by name",
-  "audio effects beyond whoosh/impact/pop",
-  "any request not listed here: ask anyway - it is logged as a feature request for the developers"
+ "cannot": [
+  "video clips (stills only)",
+  "more than one letter in a Reel",
+  "text over a face"
  ],
- "edit_director": "Built scenes (since 11 Dec 2026). After the pictures are chosen, the Edit Director (an Agentforce prompt agent, Claude Sonnet 5.5) reads the voiced script, every word's timing, the plan's brief, share_reason, hook and each scene's planned effects, and decides per scene: keep the classic picture edit, or BUILD the scene as live motion design (an evidence board with photos, red string and stamps; a dossier that types facts; a versus split; a timeline; a manga page whose panels slam in; anything it invents) timed to the spoken words. It builds most scenes from 32 finished scene types it fills with a short brief (board, mask, redacted, dossier, timeline, web, versus, before_after, ranking, manga, chat, wanted, still, quote, news, power, map, action, guess, poll, truefalse, clue, status, tier, family, breaking, bignumber, newspaper, title, comments, notebook, rewind) or writes a custom scene. Up to 4 built scenes a Reel. Every built scene is measured by the kit (nothing in the caption band or Senpai's corner, no covered faces, readable text, a filled screen) and looked at by the picture checker, fixed up to 3 times, and if it is still not clean that scene keeps the classic edit. To steer it: say in the brief what the viewer should SEE (who links to whom, the reveal moment, the number that matters); keep the planned effects for the classic scenes. The result is in the Reel manifest under edit_director (built scenes with their type, ideas, fallbacks and why).",
- "effect_colors": [
-  "cyan",
-  "green",
-  "orange",
-  "pink",
-  "red",
-  "white",
-  "yellow"
- ],
- "effects": {
-  "blue_tint": "Cold blue grade for the whole scene (sad, lonely, mystery).",
-  "bw": "Black-and-white grade for the whole scene (flashback, death, past).",
-  "flash": "White flash as the scene starts.",
-  "freeze": "Freeze-frame record-scratch: the first 0.7 s holds still, desaturated, with a white flash and a slow push-in (for 'wait... what?' moments).",
-  "glitch": "Glitch hit (RGB split + slices) as the scene starts, whatever the global transition.",
-  "hide": "Hides who is on screen for the whole scene: heavy blur + dark silhouette + a big '?' (Guess Who hint scenes; reveal in the next scene with flash / zoom_punch).",
-  "impact_text": "Huge slam-in text over the scene's first ~1.4 s (e.g. 'EXPOSED', 'NOBODY NOTICED'). Uses 'text', else the scene headline. Params: text, color.",
-  "label": "Small tag at the top for the whole scene (e.g. 'EP 10 SPOILERS', 'NEW EPISODE', 'FINALE'). Up to 28 characters. Params: text, color.",
-  "letterbox": "Cinematic black bars for the whole scene (epic / backstory moments).",
-  "rank_badge": "Big rank number badge in the top corner for the whole scene (e.g. '#3'). Params: text.",
-  "red_tint": "Blood-red danger grade for the whole scene (villain, threat, horror).",
-  "shake": "Strong camera shake as the scene starts.",
-  "slow_zoom": "Strong continuous push-in on every picture of the scene (tension).",
-  "versus": "Split screen: the scene's first two pictures stacked top/bottom with a VS badge (for Who Would Win / comparisons). Needs 2+ pictures in the scene.",
-  "zoom_punch": "Hard zoom punch as the scene starts."
- },
- "how_to_request": "submit_plan / remake_reel take 'style' (JSON object of Style Spec keys) and 'edits' (JSON object: role or scene number -> list of effects). Roles: hook, fact, twist, theory, what_if, rank, outro, all. To target ONE scene use its number from get_reel_report (\"3\" or \"scene_3\"). 'transition' is a style key, not a role.",
- "senpai": "Senpai, our narrator, is a pair of glowing eyes in a shadow in one corner of the screen (never over a face; the corner moves away from the subject). His expression follows the story word by word: the Edit Director picks the faces (grin, sly, excited, shocked, sad, angry, whisper); the script's per-scene 'face' is the fallback. His mouth moves with the voice. When the last word ends, he gobbles the final frame (1.4 s: the picture shrinks into his jaws, chomp, gulp) - every Reel ends that way. A whisper sting plays at the open and in the pause before the twist.",
- "style": {
-  "booleans": [
-   "keyword_color",
-   "show_headline",
-   "show_tags",
-   "show_brand",
-   "show_progress",
-   "outro_cta",
-   "speed_lines"
-  ],
-  "choices": {
-   "camera": [
-    "motivated",
-    "classic"
-   ],
-   "caption_mode": [
-    "chunk",
-    "none"
-   ],
-   "grading": [
-    "none",
-    "dark",
-    "vivid",
-    "cinematic",
-    "duotone",
-    "screentone",
-    "neon",
-    "pencil",
-    "watercolor",
-    "pop_art",
-    "vhs",
-    "bloom",
-    "noir",
-    "sunset",
-    "ink_wash"
-   ],
-   "host": [
-    "senpai"
-   ],
-   "landscape": [
-    "pan",
-    "framed"
-   ],
-   "layout": [
-    "cinematic",
-    "classic"
-   ],
-   "sfx_density": [
-    "low",
-    "medium",
-    "high"
-   ],
-   "sfx_palette": [
-    "cinematic",
-    "epic",
-    "mystery",
-    "emotional",
-    "playful",
-    "off"
-   ],
-   "transition": [
-    "cut",
-    "flash",
-    "glitch",
-    "whip",
-    "zoom",
-    "mix"
-   ],
-   "voice_gender": [
-    "male",
-    "female"
-   ]
+ "editor": "Unsent letter Reels: one letter a character never sent, read aloud while it is written on screen, over original stills of the moment; Kon the fox courier takes it at the end.",
+ "forms": [
+  {
+   "best_for": "the classic: a handwritten paper letter. Mentors, parents, lovers, anyone writing slowly and carefully.",
+   "intro_seconds": 0.45,
+   "layouts": 3,
+   "move": "the ink writes itself word by word as it is read",
+   "name": "letter"
   },
-  "defaults": {
-   "art_direction": "",
-   "beat_punch": 0.6,
-   "camera": "motivated",
-   "caption_mode": "chunk",
-   "caption_size": 118,
-   "caption_y": 0.5,
-   "clip_ratio": 0.5,
-   "grading": "dark",
-   "host": "senpai",
-   "image_interval": 2.6,
-   "image_model": "",
-   "keyword_color": true,
-   "landscape": "pan",
-   "layout": "cinematic",
-   "motion": 0.7,
-   "music_gain_db": -7.0,
-   "name": "Cinematic Story",
-   "outro_cta": true,
-   "parallax": 0.0,
-   "scene_looks": {},
-   "sfx_density": "medium",
-   "sfx_palette": "cinematic",
-   "shake": 0.5,
-   "show_brand": false,
-   "show_headline": false,
-   "show_progress": false,
-   "show_tags": false,
-   "speed_lines": true,
-   "target_seconds": 45,
-   "transition": "glitch",
-   "voice_gender": "male",
-   "voice_instruct": "",
-   "voice_name": "",
-   "voice_speed": 1.1,
-   "watermark": "SENPAI SECRETS"
+  {
+   "best_for": "modern shows, school life, romance, friends: a text typed and never sent; ends saved to drafts.",
+   "intro_seconds": 0.4,
+   "layouts": 3,
+   "move": "typed with a cursor, the send button never pressed",
+   "name": "phone"
   },
-  "looks": {
-   "bloom": "Bright areas glow softly, colours a little richer. Dreamy and hopeful; suits victories, friendship, romance, endings.",
-   "cinematic": "Film grade: teal shadows, warm highlights, grain, vignette; real colours kept. Safe default for any story or backstory.",
-   "dark": "Darker, more contrast, slightly richer colour, vignette. Suits tension, villains, night scenes, serious lore.",
-   "duotone": "The whole frame in one ink colour taken from the picture, dark navy to cream. Bold and graphic; suits a single-character focus, quotes, a poster-like hook.",
-   "ink_wash": "Four grey ink tones on old paper, like a brush painting. Suits samurai/historical shows, legends, ancient lore, calm wisdom.",
-   "neon": "Frame darkened, every outline glows pink with a cyan core, like a neon sign. Very loud; suits a hook, a reveal, a power moment, a cyber/futuristic show. Detail inside faces is lost - use for a beat, not a Reel.",
-   "noir": "High-contrast black and white where only strong reds keep their colour (eyes, blood, red cloaks). Suits villains, betrayals, deaths, Sharingan/red-eyed characters, dark twists.",
-   "none": "The picture as it is. Use only for frames we drew ourselves.",
-   "pencil": "A graphite sketch on warm paper, no colour. Suits origins, memories, 'how it was drawn', author/creator facts, early-concept talk.",
-   "pop_art": "Six bold flat colours, comic-book dots, thick black outlines. Suits comedy, gag facts, hype lists, 'did you know' fun. Busy - keep captions short.",
-   "screentone": "Black-and-white manga page with fine dot shading. Suits manga-vs-anime facts, chapter talk, 'in the manga...' scenes. Colour gone.",
-   "sunset": "Warm purple shadows and orange highlights, golden hour. Suits farewells, last episodes, nostalgia, a hero's final moment.",
-   "vhs": "Old videotape: red/blue edges split, scanlines, noise. Suits nostalgia, 90s/2000s anime, 'this aired in 2002', retro facts, glitchy horror.",
-   "vivid": "Brighter, punchier colour. Suits hype, power-ups, rankings, happy or funny moments.",
-   "watercolor": "Soft painted colour with gentle outlines and paper grain. Suits emotional, gentle, healing or slice-of-life moments, a sad backstory told softly."
+  {
+   "best_for": "a wish for someone: a wooden shrine plaque. Japanese settings, festivals, prayers, promises. Give ema_kanji (one kanji: \u9858 wish, \u611b love, \u53cb friend, \u5922 dream, \u7d04 promise, \u5fc3 heart).",
+   "intro_seconds": 0.55,
+   "layouts": 3,
+   "move": "the plaque drops on its red cord and sways; marker writing",
+   "name": "ema"
   },
-  "ranges": {
-   "beat_punch": [
-    0.0,
-    1.0
-   ],
-   "caption_size": [
-    60,
-    150
-   ],
-   "caption_y": [
-    0.3,
-    0.7
-   ],
-   "clip_ratio": [
-    0.0,
-    1.0
-   ],
-   "image_interval": [
-    1.2,
-    8.0
-   ],
-   "motion": [
-    0.0,
-    1.0
-   ],
-   "music_gain_db": [
-    -20.0,
-    -4.0
-   ],
-   "parallax": [
-    0.0,
-    0.0
-   ],
-   "shake": [
-    0.0,
-    1.0
-   ],
-   "target_seconds": [
-    15,
-    90
-   ],
-   "voice_speed": [
-    0.95,
-    1.15
-   ]
+  {
+   "best_for": "the sea, pirates, voyages, people far away: a message in a bottle.",
+   "intro_seconds": 0.95,
+   "layouts": 3,
+   "move": "the bottle floats in, the cork pops, the paper unrolls",
+   "name": "bottle"
   },
-  "scene_looks": "Optional: a different look for some scenes, as {role or scene number: look}, e.g. {\"hook\": \"neon\", \"3\": \"noir\", \"outro\": \"bloom\"}. Everything else uses 'grading'. One or two accents read as deliberate; a new look every scene reads as random.",
-  "sfx_palette": "The sound effects for this Reel. You cannot hear them, so 'sounds' says what each palette sounds like. Match the story's feel: a sparkle chime under a death scene, or a boxing punch under a quiet secret, is what makes a Reel feel cheap. sfx_density sets how many cuts get one.",
-  "sounds": {
-   "cinematic": "Film-trailer feel, the default. A deep sub boom opens; soft air whooshes on scene changes; a reverse-cymbal swell rises for a second into the twist and lands on a big reverberant cinematic hit. No chimes, no cartoon sounds. Fits lore, reveals, facts, most Reels.",
-   "emotional": "Almost silent so the voice and music carry it. Soft wind between scenes and a gentle swell into the twist, no hits at all. Fits deaths, sacrifices, farewells, bittersweet backstories.",
-   "epic": "Battle energy. Taiko drum hits and booms, sword swishes on cuts, a dark tension riser into the twist that lands on a taiko + boom. Fits fights, power-ups, rankings, hype moments.",
-   "mystery": "Quiet and uneasy. A low boom, wind gusts between scenes, a heartbeat that builds before the twist, then one low reveal hit. Fits villains, secrets, dark theories, horror.",
-   "off": "No sound effects, only voice and music.",
-   "playful": "Light and bouncy. Cartoon whooshes, glitch blips, a ding on each rank, a sparkle chime at the end. Fits comedy, cute characters, gags. Wrong for anything serious."
+  {
+   "best_for": "game worlds, isekai, hunters, system users (Solo Leveling, Sword Art Online): a status window. Lines with kind \"system\" pop up as system messages (e.g. \"Quest failed: tell her.\").",
+   "intro_seconds": 0.5,
+   "layouts": 3,
+   "move": "typed in a glowing window; ends MESSAGE NOT SENT / RECIPIENT UNREACHABLE",
+   "name": "system"
   },
-  "text": {
-   "art_direction": "max 300 chars. How the art we DRAW should look. Characters are NOT drawn - we draw them badly, and a face a fan does not recognise costs more than a fetched one, so any scene showing a named character gets real anime art and the Neurons go on places, objects, weather and mood (owner, 9 Dec). Write this for those: model - medium, shading, palette, lighting, composition. Real show pictures are used first and edited in our house style (owner, 10 Dec 2026); a frame is drawn only for a shot nothing real covers, so this reaches only those frames, and nothing on a day the Neuron allocation is gone - the render report says frames_drawn and could_not_draw. '' = the house look, which is 'high quality anime key visual illustration, cel shading, vibrant saturated colors, dramatic cinematic lighting, dynamic composition, detailed background'. These are always added for you and are not yours to change: vertical 9:16 framing, no text, no letters, no watermark, no logo, no speech bubbles.",
-   "grading_note": "grading runs over EVERY picture - fetched frame, official clip and drawn shot alike - so a Reel cannot end up in two visual languages. One floor you cannot switch off: when a Reel is built entirely from fetched pictures, 'none' becomes 'cinematic', the gentlest house look. Other people's frames published untouched are not ours; a light grade makes the Reel read as one piece without pushing the art far enough to disfigure a face (owner, 9 Dec). Pick any other grade and it stands, and on a Reel we drew ourselves 'none' stands too.",
-   "image_model": "which model draws the frames: flux-1-schnell (~65 Neurons a portrait), flux-2-klein-4b (~142 Neurons a portrait), flux-2-dev (~820 Neurons a portrait), flux-2-klein-9b (~1442 Neurons a portrait). '' = flux-2-klein-4b. The account shares 10000 free Neurons a day (reset 00:00 UTC) across every Reel and carousel - get_playbook image_budget_today shows what is left. Named characters always use flux-1-schnell whatever you pick, because FLUX.2 refuses to draw recognisable ones.",
-   "name": "max 40 chars",
-   "voice_instruct": "max 200 chars, '' = off (the default). A delivery note for the whole Reel in plain words, e.g. 'a gripping storyteller, low and dramatic'. The Gemini narrator (first voice) acts it, and each scene's own 'delivery' note (Script Writer) beats it for that scene; Qwen reads it too. The other voices read plainly. The render report's voice_engine says who voiced it.",
-   "voice_name": "'' = the default narrator (Fenrir, or Kore for the female voice). One of Gemini's voices of the voice_gender: male Fenrir, Charon, Puck, Orus, Enceladus, Algenib; female Kore, Aoede, Leda, Zephyr, Callirrhoe, Despina. Only Gemini uses it.",
-   "watermark": "max 40 chars, '' for none"
+  {
+   "best_for": "ninja, samurai, demon hunters, old Japan, clans: a hanging scroll.",
+   "intro_seconds": 0.8,
+   "layouts": 3,
+   "move": "the scroll unrolls, brush writing, a red seal stamped at the end",
+   "name": "scroll"
+  },
+  {
+   "best_for": "a private feeling written only for oneself: shy, lonely or grieving characters, school and slice of life.",
+   "intro_seconds": 0.5,
+   "layouts": 3,
+   "move": "the diary page opens, ink writes, a pressed flower, one tear dries by the signature",
+   "name": "diary"
+  },
+  {
+   "best_for": "small everyday things between roommates, families, co-workers. Each line is its own sticky note: keep every line short (about 60 characters).",
+   "intro_seconds": 0.4,
+   "layouts": 3,
+   "move": "notes slapped on one by one in marker",
+   "name": "sticky"
+  },
+  {
+   "best_for": "a journey, someone far away, travel and adventure, a farewell.",
+   "intro_seconds": 0.55,
+   "layouts": 3,
+   "move": "the card flips over, handwriting on the back, a postmark stamped UNSENT",
+   "name": "postcard"
+  },
+  {
+   "best_for": "readers, librarians, scholars, quiet love, a secret kept for years: a note hidden in a book.",
+   "intro_seconds": 0.9,
+   "layouts": 3,
+   "move": "the note slides out from between the pages and unfolds",
+   "name": "book"
+  },
+  {
+   "best_for": "classmates, school crushes, rivals in class, teachers.",
+   "intro_seconds": 0.7,
+   "layouts": 3,
+   "move": "a folded note pops open, doodles in the margin",
+   "name": "classnote"
+  },
+  {
+   "best_for": "childhood friends, hope, letting go, dreams, flying and sky shows.",
+   "intro_seconds": 0.95,
+   "layouts": 3,
+   "move": "a paper plane flies in and unfolds into the letter",
+   "name": "plane"
+  },
+  {
+   "best_for": "a wish for someone's health or peace, grief, patience, Japanese tradition.",
+   "intro_seconds": 0.95,
+   "layouts": 3,
+   "move": "an origami crane hovers, then unfolds: the words were inside",
+   "name": "crane"
+  },
+  {
+   "best_for": "a wish under the stars: lovers kept apart, summer festivals, longing for a reunion.",
+   "intro_seconds": 0.6,
+   "layouts": 3,
+   "move": "a paper wish strip drops onto a bamboo branch and sways; brush writing",
+   "name": "tanabata"
+  },
+  {
+   "best_for": "rain, loneliness, waiting for someone, city nights, melancholy.",
+   "intro_seconds": 0.5,
+   "layouts": 3,
+   "move": "written with a finger on a fogged, rainy window; the fog slowly takes it back",
+   "name": "window"
+  },
+  {
+   "best_for": "summer, the beach, something that will not last, a last day together.",
+   "intro_seconds": 0.45,
+   "layouts": 3,
+   "move": "carved into the sand; one wave comes close at the end and stops",
+   "name": "sand"
+  },
+  {
+   "best_for": "a call never made: modern shows, family, someone who cannot say it to their face.",
+   "intro_seconds": 0.45,
+   "layouts": 3,
+   "move": "a waveform moves while it is said, the transcript appears; ends 'Delete this voicemail?' and Keep",
+   "name": "voicemail"
+  },
+  {
+   "best_for": "funny or heartbreaking: what a character secretly looked up. Each line is one search, typed: keep lines short, like real searches (about 60 characters).",
+   "intro_seconds": 0.4,
+   "layouts": 3,
+   "move": "each line typed in a search bar, then kept in the history; ends 'Clear search history?' and Cancel",
+   "name": "search"
+  },
+  {
+   "best_for": "a modern character's thoughts kept to themselves; awkward love, apologies, lists.",
+   "intro_seconds": 0.35,
+   "layouts": 3,
+   "move": "typed into a phone note; ends 'Not shared, kept in Notes'",
+   "name": "notes"
+  },
+  {
+   "best_for": "friends, teammates, gamers (layout 1 is a game's party chat). Each line is one message: keep lines short (about 70 characters).",
+   "intro_seconds": 0.4,
+   "layouts": 3,
+   "move": "one bubble per line, typed live; ends 'Not delivered'",
+   "name": "chat"
+  },
+  {
+   "best_for": "detectives, soldiers, reports, the old world, a formal man who cannot say it plainly.",
+   "intro_seconds": 0.5,
+   "layouts": 3,
+   "move": "typed on an old typewriter, the carriage moves, stamped NOT SENT",
+   "name": "typewriter"
+  },
+  {
+   "best_for": "music shows, the 80s and 90s, a mixtape for someone, a recorded goodbye.",
+   "intro_seconds": 0.6,
+   "layouts": 3,
+   "move": "the reels turn while it is said, transcript below; ends STOPPED, never given",
+   "name": "cassette"
+  },
+  {
+   "best_for": "pirates, bounty hunters, outlaws, rivals, a chase (the picture is inside the poster, the recipient's name under it).",
+   "intro_seconds": 0.55,
+   "layouts": 3,
+   "move": "the poster slaps onto the wall, the message is scribbled on it, stamped UNSENT",
+   "name": "wanted"
   }
- },
- "transitions": {
-  "cut": "hard cut on the beat",
-  "flash": "a white flash into each shot",
-  "glitch": "an RGB split and torn slices into each shot",
-  "mix": "clean cuts inside a scene, a whip-pan at every new scene - pace with structure",
-  "whip": "a fast smeared whip-pan into each shot (direction alternates)",
-  "zoom": "each shot lands out of a fast zoom-blur push"
- }
+ ],
+ "how_to_request": "Steer a Reel through submit_plan: show, topic and notes (e.g. \"Yami to Julius, as a typewriter letter\"). The Letter Writer picks the form and layout that fit the character and the show unless your notes name one; the Critic checks every story fact.",
+ "kinds": [
+  "unsent",
+  "last night",
+  "complaint",
+  "to you",
+  "recommendation",
+  "lore"
+ ]
 }

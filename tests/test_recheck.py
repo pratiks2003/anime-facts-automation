@@ -3,7 +3,6 @@ import unittest
 import urllib.error
 from unittest import mock
 
-from pipeline import run_reel
 from video import visual_qa
 from video.visual_qa import Gemini
 
@@ -21,28 +20,6 @@ class FakeSf:
     def query(self, soql):
         self.soql.append(soql)
         return [{"Script_JSON__c": json.dumps({"picture_hashes": ["h1"], "scenes": [{"role": "hook", "shots": [{"subject": "Rukia"}]}]})}]
-
-
-class RecheckTest(unittest.TestCase):
-    def test_checker_still_down_puts_the_reel_back_exactly_as_it_was(self):
-        sf = FakeSf()
-        hold = "QA issues: " + run_reel.UNCHECKED
-        self.assertEqual(run_reel.checker_still_down(sf, "Q-1", "J-1", {"mode": "recheck", "held_reason": hold}), 0)
-        cid, fields = sf.reels[-1]
-        self.assertEqual(fields, {"Status__c": "Rendered", "Approval_Status__c": "Pending", "Hold_Reason__c": hold})
-        self.assertEqual(sf.jobs[-1][1]["Status__c"], "Succeeded")
-
-    def test_a_recheck_keeps_its_own_pictures_and_shots(self):
-        sf = FakeSf()
-        run_reel.recent_pictures(sf, exclude="Q-1")
-        self.assertIn("External_Id__c != 'Q-1'", sf.soql[-1])
-        script = run_reel.previous_script(sf, "Q-1", keep_shots=True)
-        self.assertEqual(script["scenes"][0]["shots"], [{"subject": "Rukia"}])
-        self.assertNotIn("shots", run_reel.previous_script(sf, "Q-1")["scenes"][0])  # a reshoot still picks again
-
-    def test_no_key_means_nothing_to_wait_for(self):
-        with mock.patch.dict("os.environ", {"GEMINI_API_KEY": ""}):
-            self.assertTrue(run_reel.checker_available())
 
 
 class GeminiFailFastTest(unittest.TestCase):

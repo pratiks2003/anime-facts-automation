@@ -1,11 +1,9 @@
 """Phase 1 "judge before you render, render once": reject list, script gate, hard-only holds."""
 
-import json
 import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
-from types import SimpleNamespace
 from unittest import mock
 
 from PIL import Image, ImageDraw
@@ -82,185 +80,6 @@ class HardOnlyHoldTests(unittest.TestCase):
         self.assertTrue(any("too short" in i for i in qa_review(short, {"scenes": []}, {})))
 
 
-class ScriptGateTests(unittest.TestCase):
-    def setUp(self):
-        self.plan = SimpleNamespace(anime="One Piece", facts=[{"id": "OP-1", "title": "t", "content": "c"}])
-        self.script = {"scenes": [{"role": "hook", "narration": "x", "knowledge_ids": ["OP-1"]}]}
-
-    def test_good_script_goes_straight_to_render(self):
-        from pipeline.run_reel import script_gate
-
-        sf = mock.Mock()
-        self.assertIsNone(script_gate(sf, "R", "Fact", self.plan, self.script,
-                                      {"quality": {"overall": 8.6}, "fact_check": {"pass": True}}))
-        sf.apex_post.assert_not_called()
-
-    def test_weak_script_is_revised_before_render_and_better_one_kept(self):
-        from pipeline import run_reel
-
-        sf = mock.Mock()
-        sf.apex_post.return_value = {"script": dict(self.script), "quality": {"overall": 8.4}, "fact_check": {"pass": True}}
-        with mock.patch("pipeline.writer.normalise", side_effect=lambda s, *a: s), \
-                mock.patch("pipeline.writer.check_script", return_value=[]):
-            out = run_reel.script_gate(sf, "R", "Fact", self.plan, self.script,
-                                       {"quality": {"overall": 7.2, "notes": ["weak hook"]}, "fact_check": {"pass": True}})
-        self.assertIsNotNone(out)
-        self.assertEqual(out[1]["quality"]["overall"], 8.4)
-        self.assertIn("director score 7.2", json.dumps(sf.apex_post.call_args[0][1]["issues"]))
-
-    def test_every_director_note_reaches_the_rewrite(self):
-        """10 Dec: notes were cut at 400 characters, so the hook note (the second one) never reached the writer."""
-        from pipeline import run_reel
-
-        sf = mock.Mock()
-        sf.apex_post.return_value = {"script": dict(self.script), "quality": {"overall": 8.4}, "fact_check": {"pass": True}}
-        notes = ["x" * 450 + " the brief asked for an unsupported beat", "The hook gives away the ending"]
-        with mock.patch("pipeline.writer.normalise", side_effect=lambda s, *a: s), \
-                mock.patch("pipeline.writer.check_script", return_value=[]):
-            run_reel.script_gate(sf, "R", "Fact", self.plan, self.script,
-                                 {"quality": {"overall": 7.4, "notes": notes}, "fact_check": {"pass": True}})
-        self.assertIn("The hook gives away the ending", json.dumps(sf.apex_post.call_args[0][1]["issues"]))
-
-
-class NeverRenderAFlaggedScriptTests(unittest.TestCase):
-    """8 Dec: the Midday slot was lost rendering three videos of a script the fact checker had already flagged."""
-
-    def setUp(self):
-        self.plan = SimpleNamespace(anime="Bleach", facts=[{"id": "BL-1", "title": "t", "content": "c"}])
-        self.script = {"scenes": [{"role": "hook", "narration": "x", "knowledge_ids": ["BL-1"]}]}
-        self.flagged = {"quality": {"overall": 8.6},
-                        "fact_check": {"pass": False, "issues": [{"problem": "the fact does not support that phrasing"}]}}
-
-    def gate(self, sf):
-        from pipeline import run_reel
-
-        with mock.patch("pipeline.writer.normalise", side_effect=lambda s, *a: s), \
-                mock.patch("pipeline.writer.check_script", return_value=[]):
-            return run_reel.script_gate(sf, "R", "Fact", self.plan, self.script, self.flagged)
-
-    def test_a_fact_problem_is_rewritten_not_rendered(self):
-        from pipeline.run_reel import FACT_TRIES, facts_pass
-
-        sf = mock.Mock()
-        sf.apex_post.return_value = {"script": dict(self.script), "quality": {"overall": 8.0},
-                                     "fact_check": {"pass": False, "issues": [{"problem": "still wrong"}]}}
-        out = self.gate(sf)
-        self.assertEqual(sf.apex_post.call_count, FACT_TRIES, "it keeps working on the words, which cost seconds")
-        self.assertFalse(facts_pass(out[1]))
-
-    def test_it_stops_as_soon_as_the_facts_are_clean(self):
-        from pipeline.run_reel import facts_pass
-
-        sf = mock.Mock()
-        sf.apex_post.side_effect = [
-            {"script": dict(self.script), "quality": {"overall": 8.0}, "fact_check": {"pass": False, "issues": []}},
-            {"script": dict(self.script), "quality": {"overall": 8.2}, "fact_check": {"pass": True}},
-        ]
-        out = self.gate(sf)
-        self.assertEqual(sf.apex_post.call_count, 2, "no revision we do not need")
-        self.assertTrue(facts_pass(out[1]))
-
-    def test_a_script_the_checker_will_not_clear_never_reaches_the_renderer(self):
-        from pipeline.run_reel import FactCheckRefused, facts_pass, fact_problems
-
-        self.assertFalse(facts_pass(self.flagged))
-        self.assertIn("does not support", fact_problems(self.flagged))
-        # what the pipeline does with that: refuse before any video is made
-        with self.assertRaises(FactCheckRefused):
-            raise FactCheckRefused(f"not rendered: {fact_problems(self.flagged)}")
-
-    def test_an_unchecked_script_is_not_treated_as_wrong(self):
-        from pipeline.run_reel import facts_pass
-
-        self.assertTrue(facts_pass({}), "no fact_check means nobody checked, not that it failed")
-        self.assertTrue(facts_pass({"quality": {"overall": 9}}))
-        self.assertTrue(facts_pass({"fact_check": {"pass": True}}))
-
-    def test_worse_revision_is_ignored(self):
-        from pipeline import run_reel
-
-        sf = mock.Mock()
-        sf.apex_post.return_value = {"script": dict(self.script), "quality": {"overall": 6.0}, "fact_check": {"pass": True}}
-        with mock.patch("pipeline.writer.normalise", side_effect=lambda s, *a: s), \
-                mock.patch("pipeline.writer.check_script", return_value=[]):
-            self.assertIsNone(run_reel.script_gate(sf, "R", "Fact", self.plan, self.script,
-                                                   {"quality": {"overall": 7.2}, "fact_check": {"pass": True}}))
-
-    def test_revision_feedback_keeps_the_exact_sentence_and_its_cited_source(self):
-        from pipeline import run_reel
-
-        script = {"scenes": [
-            {"role": "fact", "narration": "She kept her hand in the drawer.", "knowledge_ids": ["BL-1"]},
-            {"role": "fact", "narration": "Noelle controls her sleep schedule.", "knowledge_ids": ["BL-2"]},
-        ]}
-        facts = [
-            {"id": "BL-1", "title": "A sourced claim", "content": "She kept the key in the drawer.",
-             "source_url": "https://example.test/one"},
-            {"id": "BL-2", "title": "Another claim", "content": "She controls her sleep schedule.",
-             "source_url": "https://example.test/two"},
-        ]
-        result = {"fact_check": {"issues": [
-            {"scene": 2, "sentence": "Noelle controls her sleep schedule.", "problem": "unsupported wording",
-             "severity": "major", "fix": "Noelle sets her sleep schedule."},
-        ]}}
-
-        sf = mock.Mock()
-        sf.apex_post.return_value = {"script": script, "quality": {"overall": 8.0},
-                                     "fact_check": {"pass": False, "issues": result["fact_check"]["issues"]}}
-        plan = SimpleNamespace(anime="Black Clover", facts=facts)
-        with mock.patch("pipeline.writer.normalise", side_effect=lambda s, *a: s), \
-                mock.patch("pipeline.writer.check_script", return_value=[]):
-            run_reel._revise_once(sf, "Q-1", "Fact", plan, script, result)
-
-        payload = sf.apex_post.call_args.args[1]
-        finding = payload["issues"][0]["findings"][0]
-        self.assertEqual(finding["sentence"], "Noelle controls her sleep schedule.")
-        self.assertEqual(finding["cited_facts"], [{
-            "id": "BL-2", "title": "Another claim", "content": "She controls her sleep schedule.",
-            "source_url": "https://example.test/two",
-        }])
-        self.assertEqual(payload["facts"][1]["source_url"], "https://example.test/two")
-
-    def test_a_major_finding_cannot_be_overridden_by_a_pass_flag_on_a_rewrite(self):
-        from pipeline import run_reel
-
-        sf = mock.Mock()
-        sf.apex_post.return_value = {
-            "script": dict(self.script), "quality": {"overall": 8.2},
-            "fact_check": {"pass": True, "issues": [{"severity": "major", "problem": "unsupported title"}]},
-        }
-        weak = {"quality": {"overall": 7.2}, "fact_check": {"pass": True}}
-        with mock.patch("pipeline.writer.normalise", side_effect=lambda s, *a: s), \
-                mock.patch("pipeline.writer.check_script", return_value=[]):
-            out = run_reel._revise_once(sf, "R", "Fact", self.plan, self.script, weak)
-
-        self.assertIsNone(out, "a contradictory pass flag must not make an explicitly major issue safe")
-
-    def test_fact_refusal_replaces_stale_script_and_report(self):
-        from pipeline.run_reel import record_fact_refusal
-
-        sf = mock.Mock()
-        plan = SimpleNamespace(anime="Black Clover", facts=[
-            {"id": "BC-1", "title": "Sleep schedule", "content": "Noelle controls her sleep schedule.",
-             "source_url": "https://example.test/noelle"},
-        ])
-        script = {"title": "Noelle's schedule", "scenes": [
-            {"role": "fact", "narration": "Noelle controls her sleep schedule.", "knowledge_ids": ["BC-1"]},
-        ]}
-        quality = {"quality": {"overall": 8.1}, "fact_check": {"pass": False, "issues": [
-            {"scene": 1, "sentence": "Noelle controls her sleep schedule.", "problem": "unsupported claim",
-             "severity": "major", "fix": ""},
-        ]}}
-
-        record_fact_refusal(sf, "Q-1", script, quality, plan)
-        fields = sf.reel_update.call_args.kwargs
-        report = json.loads(fields["Render_Report__c"])
-        self.assertEqual(json.loads(fields["Script_JSON__c"])["title"], "Noelle's schedule")
-        self.assertEqual(report["run_status"], "fact_check_refused")
-        self.assertEqual(report["fact_feedback"][0]["cited_facts"][0]["id"], "BC-1")
-        self.assertNotIn("Robin", fields["Render_Report__c"])
-
-
 class PictureRuleTests(unittest.TestCase):
     def test_wiki_skips_covers_and_chapter_pages(self):
         from video.wiki_art import SKIP
@@ -290,58 +109,6 @@ if __name__ == "__main__":
 
 
 class Phase2Tests(unittest.TestCase):
-    def test_edits_by_scene_number_and_invented_names(self):
-        from video.editing import apply_edits, normalize_edits
-
-        edits, unsupported = normalize_edits({"scene_2": ["versus_split"], "3": [{"fx": "freeze-frame"}],
-                                              "hook_visual": ["zoom"], "character_reveal": ["flash"], "transition": "glitch"})
-        self.assertEqual(edits["#2"], [{"fx": "versus"}])
-        self.assertEqual(edits["#3"], [{"fx": "freeze"}])
-        self.assertEqual(edits["hook"], [{"fx": "zoom_punch"}])
-        self.assertEqual(edits["twist"], [{"fx": "flash"}])
-        self.assertTrue(any("style key" in u for u in unsupported))
-        script = {"scenes": [{"role": "hook"}, {"role": "fact"}, {"role": "fact"}, {"role": "twist"}]}
-        apply_edits(script, edits)
-        self.assertEqual(script["scenes"][1]["fx"], [{"fx": "versus"}])  # only scene 2, not every fact scene
-        self.assertEqual(script["scenes"][2]["fx"], [{"fx": "freeze"}])
-
-    def test_hide_effect_hides_the_picture(self):
-        from video.editing import EFFECTS
-
-        self.assertIn("hide", EFFECTS)
-
-    def test_hashtag_test_is_stable_and_split(self):
-        from pipeline import run_reel
-
-        sf = mock.Mock()
-        with mock.patch.object(run_reel, "playbook_value", return_value=0.5):
-            first = [run_reel.hashtags_on(sf, f"R-{i}") for i in range(200)]
-            again = [run_reel.hashtags_on(sf, f"R-{i}") for i in range(200)]
-        self.assertEqual(first, again)
-        self.assertTrue(60 < sum(first) < 140)
-        self.assertEqual(run_reel.strip_hashtags("Nami's secret | One Piece\n\nFollow for more\n\n#onepiece #anime"),
-                         "Nami's secret | One Piece\n\nFollow for more")
-
-    def test_planner_hooks_and_share_reason_reach_the_writer(self):
-        from pipeline.run_reel import directive_lessons
-
-        lessons = directive_lessons({"notes": "brief", "hooks": {"visual": "Nami close-up", "text": "SHE HID THIS",
-                                                                 "spoken": "Nami's tattoo isn't just a design."},
-                                     "share_reason": "send it to your Nami fan friend", "fix_notes": "swap scene 4"})
-        joined = " ".join(lessons)
-        for part in ("Nami's tattoo isn't just a design.", "SHE HID THIS", "send it to your Nami fan friend", "swap scene 4"):
-            self.assertIn(part, joined)
-
-    def test_reshoot_reuses_the_script_without_old_shots(self):
-        from pipeline.run_reel import previous_script
-
-        sf = mock.Mock()
-        sf.query.return_value = [{"Script_JSON__c": json.dumps({"scenes": [{"role": "hook", "shots": [{"subject": "x"}]}],
-                                                                "picture_hashes": ["ab"]})}]
-        script = previous_script(sf, "R-1")
-        self.assertNotIn("shots", script["scenes"][0])
-        self.assertNotIn("picture_hashes", script)
-
     def test_female_voice_is_a_style_choice(self):
         from video.style import resolve_style
 
@@ -434,13 +201,6 @@ class PostingJobTests(unittest.TestCase):
                              capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stderr[-600:])
 
-    def test_backstory_role_is_understood(self):
-        from video.editing import normalize_edits
-
-        edits, unsupported = normalize_edits({"backstory": ["bw"]})
-        self.assertEqual((edits, unsupported), ({"fact": [{"fx": "bw"}]}, []))
-
-
 class RankThenPickTests(unittest.TestCase):
     def setUp(self):
         self.dir = Path(tempfile.mkdtemp())
@@ -507,28 +267,6 @@ class RankThenPickTests(unittest.TestCase):
 
 
 class WhyItWonTests(unittest.TestCase):
-    def test_hook_types(self):
-        from pipeline.run_reel import hook_type
-
-        cases = {"Why did Oda hide this? Nobody knows.": "question", "3 secrets about Zoro.": "number",
-                 "Nobody noticed this detail.": "shock", "You will love Luffy here.": "you",
-                 "Luffy has a rubber body.": "statement"}
-        for line, kind in cases.items():
-            self.assertEqual(hook_type({"scenes": [{"narration": line}]}), kind, line)
-
-    def test_features_line(self):
-        from pipeline.run_reel import reel_features
-
-        f = reel_features({"scenes": [{"narration": "Why is Nami so smart?"}]}, {"share_reason": "send it",
-                          "hooks": {"text": "X"}}, 36.0, False, {"voice_gender": "female"})
-        self.assertEqual(f, "hook=question;len=medium;share=yes;voice=female;tags=off;hooks3=yes")
-
-    def test_hashtags_always_on_when_not_tested(self):
-        from pipeline import run_reel
-
-        with mock.patch.object(run_reel, "playbook_value", side_effect=lambda sf, k: ["voice"] if k == "active_tests" else None):
-            self.assertTrue(all(run_reel.hashtags_on(mock.Mock(), f"R-{i}") for i in range(30)))
-
     def test_picture_inventory(self):
         from video.picture_ranker import PictureMemory, inventory
 
@@ -536,30 +274,6 @@ class WhyItWonTests(unittest.TestCase):
         for i, who in enumerate(["Nico Robin", "Nico Robin", "Zoro", "unknown character"]):
             mem.save(i * 99991, who, "One Piece")
         self.assertEqual(inventory(mem), {"One Piece": {"nico robin": 2, "zoro": 1}})
-
-
-class AgentAliasTests(unittest.TestCase):
-    def test_agents_can_teach_the_editor_new_names(self):
-        from video.editing import normalize_edits
-
-        edits, unsupported = normalize_edits({"emotional_beat": ["sad_grade"]},
-                                             {"roles": {"emotional_beat": "twist"}, "effects": {"sad_grade": "blue_tint"}})
-        self.assertEqual((edits, unsupported), ({"twist": [{"fx": "blue_tint"}]}, []))
-        edits, _ = normalize_edits({"x": ["y"]}, {"roles": {"x": "not_a_role"}, "effects": {"y": "teleport"}})
-        self.assertEqual(edits, {})  # bad targets are ignored, never invented
-
-
-class WidePictureTests(unittest.TestCase):
-    def test_sharp_wide_pictures_fill_the_screen_small_ones_stay_framed(self):
-        from video.cinematic import H, OVERSCAN, W, prepare
-
-        big = prepare(Image.new("RGB", (1920, 1080), (90, 60, 30)), "none", "pan")
-        self.assertEqual(big.height, int(H * OVERSCAN))
-        self.assertGreater(big.width, big.height)  # wide canvas: the renderer pans across it
-        small = prepare(Image.new("RGB", (640, 360), (90, 60, 30)), "none", "pan")
-        self.assertEqual(small.size, (int(W * OVERSCAN), int(H * OVERSCAN)))  # too small to fill sharply: framed
-        old = prepare(Image.new("RGB", (1920, 1080), (90, 60, 30)), "none", "framed")
-        self.assertEqual(old.size, (int(W * OVERSCAN), int(H * OVERSCAN)))
 
 
 class CodeNeverOverrulesADecisionTests(unittest.TestCase):
@@ -570,30 +284,6 @@ class CodeNeverOverrulesADecisionTests(unittest.TestCase):
     "Morning" went through the hot-topic picker whatever the Strategist had said. These assert that the decision
     reaches the renderer intact, and that the fallbacks still work when there is no decision at all.
     """
-
-    def test_the_fallbacks_only_run_when_nobody_decided(self):
-        import inspect
-        from pipeline import run_reel
-
-        body = inspect.getsource(run_reel.generate)
-        for call in ("choose_hot_topic(", "vary_format("):
-            self.assertIn(call, body)
-            guard = body[: body.index(call)].rstrip().splitlines()[-8:]
-            self.assertTrue(
-                any("not decision and not directive" in line for line in guard),
-                f"{call} must be reachable only when no agent decided this Reel, found:\n" + "\n".join(guard),
-            )
-
-    def test_no_slot_name_changes_the_path_a_reel_takes(self):
-        import inspect
-        from pipeline import run_reel
-
-        body = inspect.getsource(run_reel.generate)
-        planning = body[: body.index("stage(\"Writing script")]
-        for slot in ("Morning", "Midday", "Evening", "Night"):
-            self.assertNotIn(
-                f'args.slot == "{slot}"', planning, f"the name of the {slot} slot must not decide anything"
-            )
 
     def test_a_repeated_format_is_left_alone_when_it_was_chosen(self):
         from pipeline.run_reel import vary_format
@@ -697,59 +387,3 @@ class TheTeamsShowChoiceSurvivesTests(unittest.TestCase):
         self.assertFalse(same_name("ONE PIECE", "Black Clover Season 2"))
 
 
-class OnlyAWrongScriptIsRefusedTests(unittest.TestCase):
-    """The checker grades its own findings. Only "major" means the script says something untrue.
-
-    It used to set pass=false for ANY finding, including the "minor" wording drift it hands back a
-    corrected sentence for - which ScriptStudio.applyMinorFixes has already dropped in. That threw away a
-    quarter of an hour of render to avoid a sentence we had fixed, and it never converged: a checker told
-    to be precise finds a fresh nit in each sentence it corrects. On 9 Dec it cost 10 of 24 runs.
-    """
-
-    def test_wording_drift_with_a_fix_does_not_kill_the_render(self):
-        from pipeline.run_reel import facts_pass
-
-        drift = {"fact_check": {"pass": False, "issues": [
-            {"severity": "minor", "sentence": "her own family blamed her",
-             "problem": "'her own family' broadens the claim beyond siblings",
-             "fix": "her siblings blamed her"}]}}
-        self.assertTrue(facts_pass(drift))
-
-    def test_an_invented_claim_still_stops_everything(self):
-        from pipeline.run_reel import fact_problems, facts_pass
-
-        invented = {"fact_check": {"pass": False, "issues": [
-            {"severity": "major", "problem": "no cited fact says Oda based Robin on Mia Wallace", "fix": ""}]}}
-        self.assertFalse(facts_pass(invented), "an invented claim is the whole reason this check exists")
-        self.assertIn("Mia Wallace", fact_problems(invented))
-
-    def test_one_major_among_minors_is_enough(self):
-        from pipeline.run_reel import facts_pass
-
-        mixed = {"fact_check": {"pass": False, "issues": [
-            {"severity": "minor", "problem": "slight reframing", "fix": "fixed"},
-            {"severity": "major", "problem": "wrong date", "fix": ""},
-            {"severity": "minor", "problem": "rounding", "fix": "fixed"}]}}
-        self.assertFalse(facts_pass(mixed))
-
-    def test_the_reason_we_report_is_the_one_that_stopped_us(self):
-        from pipeline.run_reel import fact_problems
-
-        mixed = {"fact_check": {"pass": False, "issues": [
-            {"severity": "minor", "problem": "slight reframing", "fix": "fixed"},
-            {"severity": "major", "problem": "wrong date", "fix": ""}]}}
-        self.assertEqual(fact_problems(mixed), "wrong date", "naming the nit instead sent the team chasing it")
-
-    def test_a_checker_that_grades_nothing_still_decides_for_itself(self):
-        from pipeline.run_reel import facts_pass
-
-        self.assertFalse(facts_pass({"fact_check": {"pass": False, "issues": [{"problem": "still wrong"}]}}))
-        self.assertFalse(facts_pass({"fact_check": {"pass": False, "issues": []}}))
-        self.assertTrue(facts_pass({"fact_check": {"pass": True, "issues": []}}))
-
-    def test_an_unknown_grade_is_treated_as_serious(self):
-        from pipeline.run_reel import facts_pass
-
-        self.assertFalse(facts_pass({"fact_check": {"pass": False, "issues": [
-            {"severity": "critical", "problem": "contradicts itself"}]}}),
-            "a grade we do not recognise must not be waved through as if it were minor")

@@ -1,0 +1,33 @@
+/* Ties the letter form, Kon's ending and the checks together. See engine.js for CONFIG. */
+'use strict';
+(function () {
+  const C = window.CONFIG, stage = $('stage');
+  window.BUILD_ERRORS = [];
+  let F = null;
+  // web fonts load only when something uses them: load every face now, before any text is measured
+  const faces = ['600 20px Hand', '400 20px Marker', '400 20px Mincho', '700 20px Mincho', '500 20px Ui', '700 20px Ui', '400 20px Type'];
+  window.ready = Promise.all(faces.map(f => document.fonts.load(f, 'Aa秘願'))).then(() => document.fonts.ready).then(() => {
+    if (!FORMS[C.form]) throw new Error(`unknown form ${C.form}`);
+    F = FORMS[C.form](stage, C);
+    const imgs = [...document.images].filter(i => i.src);
+    return Promise.all(imgs.map(i => i.decode().catch(() => window.BUILD_ERRORS.push(`picture did not load: ${i.src.slice(-60)}`))));
+  }).then(() => {
+    window.INTRO = F.intro;
+    window.TOTAL = C.take - KON.start + KON.END;
+    window.draw(0);
+    return true;
+  }).catch(e => { window.BUILD_ERRORS.push(String(e && e.stack || e)); return false; });
+  let snap = null;
+  window.setSnapshot = url => { snap = url; };
+  window.draw = (t, opts = {}) => {
+    if (!F) return;
+    const u = t - (C.take - KON.start);
+    stage.style.opacity = u >= KON.start && snap ? 0 : 1;   // not visibility: rows set their own visibility, which beats a hidden parent
+    if (u < KON.start + .05) F.draw(Math.min(t, C.take));
+    $('night').innerHTML = u >= KON.start - .02 ? KON.night(u, C) : '';
+    $('front').innerHTML = u >= 0 && !opts.noKon ? KON.front(u, C, snap) : '';
+  };
+  window.audit = t => { const r = []; if (F) { F.draw(t); F.audit(t, r); } else r.push('form did not build'); return r; };
+  window.pictureUpscale = () => F ? Math.max(1, ...F.pictures.map(P => P.upscale())) : 99;
+  window.layoutInfo = () => F ? { size: F.writer.size, rows: F.writer.rows.length, lineH: F.writer.lineH, view: F.writer.o.box.h, total: F.writer.total } : null;
+})();

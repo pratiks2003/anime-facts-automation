@@ -1,0 +1,165 @@
+"""The Letter Writer's JSON: read it strictly, repair only what is mechanical, refuse what would show on screen wrong.
+
+The agent decides everything a viewer notices; this decides nothing. It only makes sure what the agent wrote can be
+rendered and is honest: every line cites verified facts that exist, the form is one the editor can build, lines fit
+the screen, and the frame is not the one the last Reel used.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from typing import Iterable, List, Tuple
+
+from . import catalog
+
+MAX_LINE = 110
+MAX_TITLE = 46
+MIN_LINES, MAX_LINES = 3, 10
+AGES = ("child", "young", "adult", "older")
+PITCHES = ("low", "medium", "high")
+TAG_RE = re.compile(r"<[^<>]{1,30}>")
+ALLOWED_TAGS = {"<sigh>", "<short pause>", "<laugh>"}
+
+
+class LetterError(ValueError):
+    """The letter cannot be rendered as written (the message says why, for the writer's revision)."""
+
+
+def parse(text) -> dict:
+    if isinstance(text, dict):
+        return text
+    s = str(text or "")
+    s = re.sub(r"^```(?:json)?|```$", "", s.strip(), flags=re.M)
+    a, b = s.find("{"), s.rfind("}")
+    if a < 0 or b <= a:
+        raise LetterError("the reply had no JSON object")
+    try:
+        value = json.loads(s[a:b + 1])
+    except ValueError as exc:
+        raise LetterError(f"the reply was not valid JSON ({exc})") from None
+    if not isinstance(value, dict):
+        raise LetterError("the reply was not a JSON object")
+    return value
+
+
+def clean_say(say: str, text: str) -> str:
+    """Only the voice tags the TTS understands; the spoken words must be the shown words."""
+    say = str(say or "").strip()
+    if not say:
+        return text
+    kept = TAG_RE.sub(lambda m: m.group(0) if m.group(0).lower() in ALLOWED_TAGS else " ", say)
+    words = lambda s: re.findall(r"[a-z0-9']+", TAG_RE.sub(" ", s).casefold())
+    return " ".join(kept.split()) if words(kept) == words(text) else text
+
+
+def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) -> Tuple[dict, List[str]]:
+    """(letter, notes). Raises LetterError when it cannot be used; notes list the mechanical repairs made."""
+    d = parse(raw)
+    notes: List[str] = []
+    known = {str(f) for f in fact_ids}
+    form = str(d.get("form") or "").strip().lower()
+    if form not in catalog.names():
+        raise LetterError(f"form {form!r} is not one the editor can build ({', '.join(catalog.names())})")
+    try:
+        layout = int(d.get("layout") or 0)
+    except (TypeError, ValueError):
+        layout = 0
+    count = catalog.layouts(form)
+    if not 0 <= layout < count:
+        notes.append(f"layout {layout} does not exist for {form}; using {layout % count}")
+        layout %= count
+    avoid = set(avoid_frames or ())
+    if f"{form}/{layout}" in avoid:
+        free = [k for k in range(count) if f"{form}/{k}" not in avoid]
+        if free:
+            notes.append(f"{form}/{layout} was the last Reel's frame; using {form}/{free[0]}")
+            layout = free[0]
+    title = " ".join(str(d.get("title") or "").split())
+    if not title:
+        raise LetterError("no title")
+    if len(title) > MAX_TITLE:
+        raise LetterError(f"title is {len(title)} characters; at most {MAX_TITLE} so it reads in one second")
+    lines = []
+    for i, ln in enumerate(d.get("lines") or []):
+        if not isinstance(ln, dict):
+            continue
+        text = " ".join(TAG_RE.sub(" ", str(ln.get("text") or "")).split())
+        if not text:
+            continue
+        if len(text) > MAX_LINE:
+            raise LetterError(f"line {i + 1} is {len(text)} characters; at most {MAX_LINE} on screen")
+        ids = [str(x).strip() for x in (ln.get("fact_ids") or []) if str(x).strip()]
+        unknown = [x for x in ids if x not in known]
+        if unknown:
+            raise LetterError(f"line {i + 1} cites facts that are not in the verified list: {unknown}")
+        kind = str(ln.get("kind") or "").strip().lower()
+        kind = kind if kind in ("ps", "system") else ""
+        if kind == "system" and form != "system":
+            kind = ""
+        lines.append({"text": text, "say": clean_say(ln.get("say"), text),
+                      "emotion": " ".join(str(ln.get("emotion") or "").split())[:120],
+                      "character": str(ln.get("character") or d.get("from") or "").strip()[:60],
+                      "moment": " ".join(str(ln.get("moment") or "").split())[:160],
+                      "fact_ids": ids, "kind": kind})
+    if not MIN_LINES <= len(lines) <= MAX_LINES:
+        raise LetterError(f"{len(lines)} lines; a letter has {MIN_LINES} to {MAX_LINES}")
+    if not any(ln["fact_ids"] for ln in lines):
+        raise LetterError("no line cites a verified fact: the story must rest on at least one")
+    v = d.get("voice") if isinstance(d.get("voice"), dict) else {}
+    gender = str(v.get("gender") or "").lower()
+    voice = {"gender": gender if gender in ("male", "female") else "neutral",
+             "age": str(v.get("age") or "adult").lower() if str(v.get("age") or "").lower() in AGES else "adult",
+             "pitch": str(v.get("pitch") or "medium").lower() if str(v.get("pitch") or "").lower() in PITCHES else "medium",
+             "accent": str(v.get("accent") or "any")[:20], "words": " ".join(str(v.get("words") or "").split())[:80]}
+    songs = [{"title": str(s.get("title") or "").strip()[:80], "artist": str(s.get("artist") or "").strip()[:80]}
+             for s in (d.get("songs") or []) if isinstance(s, dict) and str(s.get("title") or "").strip()][:3]
+    tags = [("#" + re.sub(r"[^\w]", "", str(t).lstrip("#")))[:40] for t in (d.get("hashtags") or [])]
+    letter = {
+        "title": title, "from": str(d.get("from") or "").strip()[:60], "to": str(d.get("to") or "").strip()[:30],
+        "signature": " ".join(str(d.get("signature") or "").split())[:40], "kind": str(d.get("kind") or "unsent")[:20],
+        "form": form, "layout": layout, "lines": lines, "voice": voice, "songs": songs,
+        "music_mood": str(d.get("music_mood") or "emotional").strip().lower()[:20],
+        "ema_kanji": (str(d.get("ema_kanji") or "").strip() or "願")[:1],
+        "caption": str(d.get("caption") or "").strip()[:2000],
+        "hashtags": [t for t in tags if len(t) > 2][:6],
+        "first_comment": " ".join(str(d.get("first_comment") or "").split())[:200],
+        "youtube_title": " ".join(str(d.get("youtube_title") or "").split())[:90], "why": str(d.get("why") or "")[:600],
+    }
+    if not letter["signature"]:
+        raise LetterError("no signature: the character signs the letter")
+    if not letter["caption"]:
+        raise LetterError("no caption")
+    return letter, notes
+
+
+def caption_text(letter: dict) -> str:
+    tags = " ".join(letter.get("hashtags") or [])
+    return (letter["caption"].rstrip() + ("\n\n" + tags if tags else ""))[:2200]
+
+
+def spoken_words(letter: dict) -> int:
+    return sum(len(TAG_RE.sub(" ", ln["say"]).split()) for ln in letter["lines"])
+
+
+def frame_of(letter: dict) -> str:
+    return f"{letter['form']}/{letter['layout']}"
+
+
+def brief_of(letter: dict) -> dict:
+    """The casting brief for video/letters/voice.cast (no names: Google's guidance for the style prompt)."""
+    v = letter["voice"]
+    age_words = {"child": "child young", "young": "young", "adult": "", "older": "mature older"}[v["age"]]
+    return {"gender": v["gender"], "pitch": v["pitch"], "accent": v["accent"], "words": f"{v['words']} {age_words}".strip()}
+
+
+def recent_frames(rows: List[dict]) -> List[str]:
+    out = []
+    for r in rows or []:
+        try:
+            s = json.loads(r.get("Script_JSON__c") or "{}")
+        except (TypeError, ValueError):
+            continue
+        if s.get("form"):
+            out.append(f"{s['form']}/{int(s.get('layout') or 0)}")
+    return out

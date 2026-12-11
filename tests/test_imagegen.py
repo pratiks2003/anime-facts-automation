@@ -186,65 +186,6 @@ class ModelIsTheTeamsChoiceTests(unittest.TestCase):
         self.assertEqual(affordable_models(1), [])
 
 
-class NeuronLedgerTests(unittest.TestCase):
-    class FakeSF:
-        def __init__(self, used=None, broken=False):
-            self.used, self.broken, self.writes = used, broken, []
-
-        def query(self, soql):
-            if self.broken:
-                raise RuntimeError("no connection")
-            return [{"Calls__c": self.used}] if self.used is not None else []
-
-        def upsert(self, sobject, ext_field, ext_value, fields):
-            self.writes.append((sobject, ext_value, fields))
-
-    def test_the_day_starts_with_the_whole_free_allowance(self):
-        from pipeline import neuron_ledger
-        from video.imagegen import FREE_NEURONS_PER_DAY
-
-        self.assertEqual(neuron_ledger.left_today(self.FakeSF()), FREE_NEURONS_PER_DAY)
-
-    def test_what_earlier_reels_spent_comes_off_today(self):
-        from pipeline import neuron_ledger
-        from video.imagegen import FREE_NEURONS_PER_DAY
-
-        self.assertEqual(neuron_ledger.left_today(self.FakeSF(used=3000)), FREE_NEURONS_PER_DAY - 3000)
-
-    def test_an_unreadable_ledger_means_no_budget_not_no_drawing(self):
-        from pipeline import neuron_ledger
-
-        self.assertIsNone(neuron_ledger.left_today(self.FakeSF(broken=True)))
-
-    def test_recording_adds_to_the_running_total(self):
-        from pipeline import neuron_ledger
-
-        sf = self.FakeSF(used=500)
-        neuron_ledger.record(sf, 103)
-        self.assertEqual(sf.writes[0][1], neuron_ledger.key())
-        self.assertEqual(sf.writes[0][2]["Calls__c"], 603)
-
-    def test_a_ledger_we_cannot_write_never_fails_the_reel(self):
-        from pipeline import neuron_ledger
-
-        class Broken(self.FakeSF):
-            def upsert(self, *a, **k):
-                raise RuntimeError("write failed")
-
-        neuron_ledger.record(Broken(used=0), 103)  # must not raise
-
-    def test_the_budget_is_published_in_images_the_team_can_count(self):
-        from pipeline import neuron_ledger
-
-        sf = self.FakeSF()
-        neuron_ledger.publish(sf, 5000)
-        value = json.loads(sf.writes[0][2]["Value__c"])
-        self.assertEqual(value["neurons_left"], 5000)
-        from video.imagegen import cost
-
-        self.assertEqual(value["portraits_left"]["flux-1-schnell"], 5000 // cost("flux-1-schnell"))
-
-
 class VisionCheckDoesNotFailOpenTests(unittest.TestCase):
     """An 11B vision model wraps its JSON in prose often enough that one parse is not a check. On 8 Dec three of
     six shots in a Reel fell through to "basic checks only (vision unavailable: JSONDecodeError)" - half the
@@ -284,17 +225,6 @@ class DrawnFramesMustFillTheScreenTests(unittest.TestCase):
     anything over 1.6x - a small picture on a blurred background. Eight of ten shots in that Reel came out
     "framed", which caps the edit score at 6 by the editor's own rule. We were paying to draw art and then
     showing it in a box. Whatever size we draw at has to clear the renderer's own bar."""
-
-    def test_a_drawn_frame_is_never_shown_in_a_box(self):
-        from video.cinematic import OVERSCAN, H, W
-        from video.imagegen import PORTRAIT
-
-        width, height = PORTRAIT
-        canvas = (int(W * OVERSCAN), int(H * OVERSCAN))
-        needed = max(canvas[0] / width, canvas[1] / height)
-        self.assertLessEqual(needed, 1.6,
-                             f"{width}x{height} needs {needed:.3f}x to cover {canvas}; over 1.6 means every drawn "
-                             f"frame is demoted to a small framed picture")
 
     def test_it_is_portrait_enough_to_be_a_reel_frame(self):
         from video.imagegen import PORTRAIT

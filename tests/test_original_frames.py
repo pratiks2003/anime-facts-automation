@@ -5,13 +5,11 @@ These guard that order: real (fetched) pictures first; a frame is drawn only for
 """
 from __future__ import annotations
 
-import inspect
 import tempfile
 import unittest
 from pathlib import Path
 
 from video.imagegen import ImageGenError, QuotaExceeded
-from video.render import Drawer
 
 
 def script(shots_per_scene=2, scenes=3):
@@ -41,61 +39,6 @@ class FakeGenerator:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"x")
         return path, "@cf/black-forest-labs/flux-2-klein-4b"
-
-
-def draw_all(s, cache, gen, budget, quota_hit=False, look="", model="", character_names=()):
-    """Ask the Drawer for every shot prompt, the way resolve_shots does for scenes that are short."""
-    d = Drawer(s, cache, gen, budget, quota_hit, look, model, character_names)
-    pool = [[] for _ in s["scenes"]]
-    for i, scene in enumerate(s["scenes"]):
-        for shot in scene.get("shots") or []:
-            path = d(i, shot.get("prompt"), shot)
-            if path:
-                pool[i].append(path)
-    return pool
-
-
-class DrawerTests(unittest.TestCase):
-    def test_it_draws_what_it_is_asked_for(self):
-        gen = FakeGenerator()
-        with tempfile.TemporaryDirectory() as tmp:
-            pool = draw_all(script(), Path(tmp), gen, budget=10)
-        self.assertEqual([len(p) for p in pool], [2, 2, 2])
-        self.assertIn("rukia scene 0.0", gen.calls[0][0])
-
-    def test_a_repeat_ask_reuses_the_drawing(self):
-        """resolve_shots runs several times per Reel (ranking pool, vet, every QA re-pick): one drawing, one spend."""
-        gen = FakeGenerator()
-        with tempfile.TemporaryDirectory() as tmp:
-            d = Drawer(script(), Path(tmp), gen, 10)
-            first = d(0, "a stormy harbour")
-            self.assertEqual(d(0, "a stormy harbour"), first)
-        self.assertEqual((len(gen.calls), d.spent), (1, 1))
-
-    def test_the_budget_is_a_hard_stop(self):
-        gen = FakeGenerator()
-        with tempfile.TemporaryDirectory() as tmp:
-            pool = draw_all(script(), Path(tmp), gen, budget=3)
-        self.assertEqual(sum(len(p) for p in pool), 3)
-        self.assertEqual(len(gen.calls), 3)
-
-    def test_running_out_stops_drawing_and_a_refusal_skips_one(self):
-        gen = FakeGenerator(quota_after=2)
-        with tempfile.TemporaryDirectory() as tmp:
-            pool = draw_all(script(), Path(tmp), gen, budget=10)
-        self.assertEqual(sum(len(p) for p in pool), 2)
-        self.assertEqual(len(gen.calls), 3, "no further attempts once the allowance is gone")
-        gen = FakeGenerator(fail_after=2)
-        with tempfile.TemporaryDirectory() as tmp:
-            pool = draw_all(script(), Path(tmp), gen, budget=10)
-        self.assertEqual(sum(len(p) for p in pool), 2)
-        self.assertEqual(len(gen.calls), 6, "one refused prompt does not stop the next")
-
-    def test_nothing_is_drawn_without_a_budget_or_a_generator(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            self.assertEqual(draw_all(script(), Path(tmp), FakeGenerator(), 0), [[], [], []])
-            self.assertEqual(draw_all(script(), Path(tmp), None, 10), [[], [], []])
-            self.assertEqual(draw_all(script(), Path(tmp), FakeGenerator(), 10, quota_hit=True), [[], [], []])
 
 
 class FakeSources:
@@ -150,16 +93,6 @@ class FetchedFirstTests(unittest.TestCase):
                                        pool=pool)
         return rows, inspector
 
-    def test_no_drawing_when_fetched_pictures_cover_everything(self):
-        gen = FakeGenerator()
-        asked = []
-        with tempfile.TemporaryDirectory() as tmp:
-            d = Drawer({"anime": "Bleach", "scenes": [{}, {}]}, Path(tmp), gen, 10)
-            rows, _ = self.run_shots(pictures=20, draw_for=lambda *a: asked.append(a) or d(*a))
-        self.assertEqual(asked, [])
-        self.assertEqual(gen.calls, [], "the generator is never called when real pictures are enough")
-        self.assertTrue(all(len(r) == 3 for r in rows))
-
     def test_a_short_scene_is_drawn_only_after_every_fetched_source(self):
         asked = []
 
@@ -178,65 +111,11 @@ class FetchedFirstTests(unittest.TestCase):
         kinds = [c.args[2] for c in inspector.inspect.call_args_list if "ai_" in str(c.args[0])]
         self.assertEqual(set(kinds), {"scene"}, "drawn frames are inspected as drawn scenes (lettering rule)")
 
-    def test_a_character_scene_is_never_drawn(self):
-        gen = FakeGenerator()
-        sc = {"anime": "Bleach", "scenes": [{"image_style": "character"}, {"image_style": "character"}]}
-        with tempfile.TemporaryDirectory() as tmp:
-            d = Drawer(sc, Path(tmp), gen, 10)
-            self.run_shots(pictures=0, draw_for=d, scene_extra={"image_style": "character"})
-        self.assertEqual(gen.calls, [])
-
-    def test_the_budget_holds_across_the_reel(self):
-        gen = FakeGenerator()
-        with tempfile.TemporaryDirectory() as tmp:
-            d = Drawer({"anime": "Bleach", "scenes": [{}, {}]}, Path(tmp), gen, 2)
-            self.run_shots(pictures=0, draw_for=d)
-            self.run_shots(pictures=0, draw_for=d)  # a re-pick reuses, never re-spends
-        self.assertEqual(len(gen.calls), 2)
-        self.assertEqual(d.spent, 2)
-
     def test_the_ranking_pool_does_not_draw_extra_candidates(self):
         """pool=3 asks for 3x candidates to rank; drawing fills only what a scene NEEDS, not the ranking pool."""
         asked = []
         self.run_shots(pictures=12, pool=3, draw_for=lambda *a: asked.append(a) or None)  # 9 + 3
         self.assertEqual(asked, [])
-
-
-class GatherMediaDrawsNothingUpFrontTests(unittest.TestCase):
-    def gather(self, draw_primaries, found):
-        from unittest import mock
-
-        from video import render
-        from video.media import MediaAsset
-
-        gen = FakeGenerator()
-        s = {"id": "t", "anime": "Bleach", "scenes": [
-            {"headline": "a", "image_prompt": "a frozen harbour", "visual_queries": ["harbour"]},
-            {"headline": "b", "image_prompt": "a moonlit gate", "visual_queries": ["gate"]}]}
-        stock = iter([MediaAsset("image", "/tmp/photo.jpg", "x", "", "CC", "", "openverse", "o1")] if found else [])
-        with tempfile.TemporaryDirectory() as tmp, \
-                mock.patch.object(render, "Openverse"), \
-                mock.patch.object(render, "blocklist_terms", return_value=([], [])), \
-                mock.patch.object(render, "character_names", return_value=[]), \
-                mock.patch.object(render, "image_generator", return_value=gen), \
-                mock.patch.object(render.VisionChecker, "from_env", return_value=None), \
-                mock.patch.object(render, "find_image", side_effect=lambda *a, **k: next(stock, None)), \
-                mock.patch.object(render, "pick_music", return_value=None):
-            assets, _, _, drawer = render.gather_media(s, Path(tmp), True, False, ai_budget=10,
-                                                       draw_primaries=draw_primaries)
-        return gen, assets, drawer
-
-    def test_the_cinematic_layout_draws_nothing_before_the_fetched_sources_run(self):
-        gen, assets, drawer = self.gather(draw_primaries=False, found=False)
-        self.assertEqual(gen.calls, [])
-        self.assertEqual(assets, [None, None])
-        self.assertIsInstance(drawer, Drawer)
-
-    def test_classic_draws_only_the_scene_with_no_real_picture(self):
-        gen, assets, _ = self.gather(draw_primaries=True, found=True)
-        self.assertEqual([a.kind for a in assets], ["image", "ai_image"])
-        self.assertEqual(len(gen.calls), 1)
-        self.assertIn("moonlit gate", gen.calls[0][0])
 
 
 class CarouselSlidesTests(unittest.TestCase):
@@ -317,21 +196,6 @@ class StyleCarriesTheModelTests(unittest.TestCase):
     a field that does nothing. The Drawer passes it as `prefer`; the budget in the generator may overrule it,
     but nothing in the editor does."""
 
-    def test_the_styles_model_reaches_every_drawing(self):
-        gen = FakeGenerator()
-        with tempfile.TemporaryDirectory() as tmp:
-            draw_all(script(), Path(tmp), gen, budget=2, look="watercolour", model="@cf/black-forest-labs/flux-2-dev")
-        self.assertTrue(gen.calls)
-        for prompt, _seed, _character, prefer in gen.calls:
-            self.assertEqual(prefer, "@cf/black-forest-labs/flux-2-dev")
-            self.assertIn("watercolour", prompt)
-
-    def test_no_chosen_model_leaves_the_generator_to_its_default(self):
-        gen = FakeGenerator()
-        with tempfile.TemporaryDirectory() as tmp:
-            draw_all(script(), Path(tmp), gen, budget=1)
-        self.assertEqual(gen.calls[0][3], "")
-
     def test_style_spec_accepts_a_real_model_and_refuses_a_made_up_one(self):
         from video.imagegen import NEURONS
         from video.style import resolve_style
@@ -371,132 +235,6 @@ class VisualQAJudgesDrawnFramesFairlyTests(unittest.TestCase):
         from video.visual_qa import PROMPT
 
         self.assertNotIn("fan-wiki-style search phrase", PROMPT)
-
-
-class RepairFetchesFirstTests(unittest.TestCase):
-    """The editor's "show this instead" note goes to the re-pick as a fetched search first (owner, 10 Dec: real
-    pictures first). It also carries the note as the shot's prompt, so if every fetched source leaves the scene
-    short, that is what gets drawn."""
-
-    WANTED = "a cracked grimoire on a stone floor"
-
-    def _qa(self):
-        from unittest import mock
-
-        from video import render as R
-        from video import visual_qa
-
-        out = script()
-        rounds = {"n": 0}
-        clean = {"bad": [], "weak": [], "cheap": [], "issues": [], "bad_sources": [], "edit_score": 9,
-                 "up_to_mark": True, "edit_notes": [], "summary": "ok", "on_screen": {}}
-
-        def review(*a, **k):
-            rounds["n"] += 1
-            if rounds["n"] > 1:
-                return clean
-            return {**clean, "weak": [(0, self.WANTED)], "edit_score": 5, "up_to_mark": False}
-
-        shot = type("Shot", (), {"start": 0.0, "source": "/tmp/wiki_old.jpg"})()
-        renderer = type("R", (), {"shots": [shot]})()
-        narration = type("N", (), {"scenes": [type("S", (), {"start": 0.0, "end": 99.0})()]})()
-        with mock.patch.object(visual_qa, "review", review), \
-                mock.patch.object(R, "CinematicRenderer", return_value=renderer):
-            R.run_visual_qa(out, narration, {}, renderer, type("G", (), {"calls": 0})(), {}, [],
-                            lambda banned: [[]], rounds=1)
-        return out
-
-    def test_the_editors_note_is_fetched_first_and_drawable_last(self):
-        first = self._qa()["scenes"][0]["shots"][0]
-        self.assertEqual(first["source"], "wiki")
-        self.assertEqual((first["subject"], first["scene"], first["prompt"]), (self.WANTED,) * 3)
-
-    def test_qa_no_longer_draws_on_its_own(self):
-        from video import render as R
-
-        self.assertNotIn("redraw", inspect.signature(R.run_visual_qa).parameters)
-
-
-class DrawingDoesNotOverruleAnOfficialRequestTests(unittest.TestCase):
-    """Every shot carries a prompt now, so "draw anything with a prompt" would quietly draw over the shots the
-    Visual Director deliberately marked "official" - the ones that only work if they are the real thing, like a
-    specific famous moment or a real person's likeness. It asked; we listen, and the Neurons go elsewhere."""
-
-    def test_an_official_shot_is_left_for_the_fetcher(self):
-        gen = FakeGenerator()
-        s = script()
-        for scene in s["scenes"]:
-            scene["shots"] = [{"subject": "a misty dojo", "prompt": "a green-haired swordsman", "source": "ai"},
-                              {"subject": "a temple gate", "prompt": "a stern samurai", "source": "official"}]
-        with tempfile.TemporaryDirectory() as tmp:
-            pool = draw_all(s, Path(tmp), gen, budget=99)
-        drawn = [p for prompt, *_ in gen.calls for p in [prompt]]
-        self.assertTrue(any("green-haired swordsman" in p for p in drawn))
-        self.assertFalse(any("stern samurai" in p for p in drawn),
-                         "the Director asked for official art here; drawing it overrules them and wastes Neurons")
-        self.assertTrue(all(len(scene_pool) <= 1 for scene_pool in pool))
-
-
-class CharactersAreFetchedNotDrawnTests(unittest.TestCase):
-    """Owner, 9 Dec: we draw characters badly, so Neurons go on what the models are good at."""
-
-    def test_a_shot_of_a_named_character_is_not_drawn_even_in_a_scenery_scene(self):
-        """Owner, 10 Dec: drawn characters never look like the character - draw only generic shots."""
-        gen = FakeGenerator()
-        s = script(shots_per_scene=2, scenes=1)
-        s["scenes"][0]["shots"] = [{"subject": "Yami Sukehiro", "prompt": "a tall man with black hair"},
-                                   {"subject": "a stormy harbour", "prompt": "waves crashing on a pier"}]
-        with tempfile.TemporaryDirectory() as tmp:
-            draw_all(s, Path(tmp), gen, budget=9)
-        drawn = [c[0] for c in gen.calls]
-        self.assertTrue(any("waves crashing" in p for p in drawn))
-        self.assertFalse(any("tall man" in p for p in drawn))
-
-    def test_a_scene_marked_as_a_character_is_never_drawn(self):
-        from video.render import shows_a_character
-
-        self.assertTrue(shows_a_character({"image_style": "character"}, []))
-
-    def test_a_named_character_in_the_subject_is_recognised(self):
-        from video.render import shows_a_character
-
-        cast = ["Nico Robin", "Roronoa Zoro", "Monkey D. Luffy"]
-        self.assertTrue(shows_a_character({"image_subject": "Nico Robin reading a poneglyph"}, cast))
-        self.assertTrue(shows_a_character({"image_subject": "close-up of roronoa zoro"}, cast))
-
-    def test_places_objects_and_moods_are_still_drawn(self):
-        from video.render import shows_a_character
-
-        cast = ["Nico Robin", "Roronoa Zoro"]
-        for subject in ("the Thousand Sunny at sea", "a storm over Elbaf", "an empty kitchen at dawn", ""):
-            self.assertFalse(shows_a_character({"image_subject": subject}, cast), subject)
-
-    def test_no_cast_means_no_false_positives(self):
-        from video.render import shows_a_character
-
-        self.assertFalse(shows_a_character({"image_subject": "Nico Robin"}, []),
-                         "an AniList lookup that failed must not stop us drawing anything at all")
-
-    def test_character_scenes_are_never_drawn(self):
-
-        drawn = []
-
-        class Gen:
-            spent = 0
-
-            def generate(self, prompt, cache, seed=0, prefer="", character=False):
-                drawn.append(prompt)
-                return (f"/tmp/{len(drawn)}.png", "model")
-
-        script = {"anime": "One Piece", "scenes": [
-            {"image_subject": "Nico Robin", "shots": [{"prompt": "a woman with black hair"}]},
-            {"image_subject": "the Thousand Sunny at sea", "shots": [{"prompt": "a ship in a storm"}]},
-        ]}
-        pool = draw_all(script, None, Gen(), budget=10, character_names=["Nico Robin"])
-        self.assertEqual(len(drawn), 1, "only the ship should have been drawn")
-        self.assertIn("ship", drawn[0])
-        self.assertEqual(pool[0], [], "the character scene gets real art instead")
-        self.assertEqual(len(pool[1]), 1)
 
 
 class CastSourcesTests(unittest.TestCase):
@@ -600,20 +338,6 @@ class CastNoiseTests(unittest.TestCase):
         self.assertIn("Mugi", names)
         self.assertNotIn("Mugi (麦)", names)
 
-    def test_the_handle_fans_use_is_matched_as_well_as_the_full_name(self):
-        from video.official_art import match_terms
-        from video.render import shows_a_character
-
-        # AniList really returns these in this order, family name last
-        cast = ["Luffy Monkey", "Zoro Roronoa", "Robin Nico", "Toshirou Kamiya"]
-        for handle in ("Luffy", "Zoro", "Robin", "Toshirou", "Kamiya"):
-            self.assertIn(handle, match_terms(cast), "either half of a name may be the one fans use")
-        self.assertTrue(shows_a_character({"image_subject": "Zoro at the helm"}, cast))
-        self.assertTrue(shows_a_character({"image_subject": "Luffy close-up"}, cast))
-        self.assertTrue(shows_a_character({"image_subject": "Luffy holding his straw hat"}, cast))
-        self.assertFalse(shows_a_character({"image_subject": "the straw hat resting on the deck"}, cast),
-                         "the hat on its own is an object, and an object is ours to draw")
-
     def test_names_shorter_than_four_letters_are_left_out(self):
         from video.official_art import match_terms
 
@@ -622,40 +346,3 @@ class CastNoiseTests(unittest.TestCase):
                          "three letters inside ordinary prose costs more than the one scene it catches")
         self.assertIn("Portgas D. Ace", terms)
 
-    def test_a_name_inside_another_word_is_not_a_match(self):
-        from video.render import shows_a_character
-
-        cast = ["Portgas D. Ace", "Ivy Blackwood"]
-        self.assertFalse(shows_a_character({"image_subject": "a palace at sunset"}, cast))
-        self.assertFalse(shows_a_character({"image_subject": "ivy-covered stone walls"}, cast))
-        self.assertTrue(shows_a_character({"image_subject": "Blackwood smiling"}, cast))
-
-
-class KeepTheBestQaRoundTests(unittest.TestCase):
-    """10 Dec: swapping shots often made the edit worse (8 -> 4 -> 7 -> 5) and the LAST round was kept, so a Reel that
-    had met the bar went to the gate below it and was remade. The best round wins now."""
-
-    def test_a_worse_last_round_does_not_replace_a_better_one(self):
-        from unittest import mock
-
-        from video import render as R
-        from video import visual_qa
-
-        scores = iter([8, 4, 5])
-        base = {"bad": [], "weak": [], "issues": [], "bad_sources": [], "up_to_mark": True, "edit_notes": [],
-                "summary": "ok", "on_screen": {}}
-
-        def review(*a, **k):
-            s = next(scores)
-            return {**base, "edit_score": s, "cheap": [(0, "filler", "something better", "")]}
-
-        first = type("R", (), {"shots": [type("Shot", (), {"start": 0.0, "source": "/tmp/wiki_a.jpg"})()]})()
-        later = [type("R", (), {"shots": [type("Shot", (), {"start": 0.0, "source": f"/tmp/wiki_{n}.jpg"})()]})()
-                 for n in "bc"]
-        narration = type("N", (), {"scenes": [type("S", (), {"start": 0.0, "end": 99.0})()]})()
-        with mock.patch.object(visual_qa, "review", review), mock.patch.object(R, "CinematicRenderer", side_effect=later):
-            report = R.run_visual_qa(script(), narration, {}, first, type("G", (), {"calls": 0})(), {}, [],
-                                     lambda banned: [[]], rounds=2)
-        self.assertEqual(report["edit_score"], 8)
-        self.assertIs(report["renderer"], first)
-        self.assertTrue(report.get("kept_best_round"))

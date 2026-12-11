@@ -164,7 +164,7 @@ def set_thumbnail_from_url(video_id: str, cover_url: str, opener=urllib.request.
     try:
         if not cover_url:
             return "skipped: no cover"
-        with opener(urllib.request.Request(cover_url, headers={"User-Agent": "senpai-secrets"}), timeout=60) as r:
+        with opener(urllib.request.Request(cover_url, headers={"User-Agent": "unsent-anime"}), timeout=60) as r:
             data = r.read()
     except Exception as exc:
         return f"failed: cover download {type(exc).__name__}"

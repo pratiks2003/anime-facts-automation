@@ -1,0 +1,434 @@
+"""One Unsent Reel, end to end: a letter an anime character never sent.
+
+    python -m pipeline.run_reel generate ...   (run_reel.generate hands every video slot to generate() here)
+
+Who decides what (owner, 11 Dec: "agents think, pipeline executes"):
+  Showrunner (plan, show, topic, notes) -> verified facts (planner) -> Letter Writer agent (the whole letter: who to
+  whom, form, lines, voice brief, pictures wanted, songs, caption) <-> Letter Critic agent (story facts strict, craft)
+  -> voice (Gemini, cast from the writer's brief; Kokoro if Gemini is down) -> pictures (library: story fit, then
+  quality, never repeated) -> the letter page recorded frame by frame + Kon's ending -> a visual check of the finished
+  frames (Gemini) -> upload -> the Salesforce quality gate -> bank or publish.
+Instagram gets the Reel with the first of the writer's songs that Instagram can license (searched by exact name, on
+GitHub Actions only); YouTube and Facebook get the free-music cut.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+from typing import Dict, List, Optional
+
+MAX_REVISIONS = 3
+LIBRARY_MOODS = ["emotional", "epic", "mystery", "playful", "hype", "battle", "trailer", "phonk"]
+MOOD_TO_LIBRARY = {"bittersweet": "emotional", "nostalgic": "emotional", "hopeful": "emotional", "romantic": "emotional",
+                   "calm": "emotional", "dark": "mystery", "sad": "emotional"}
+SONG_VOLUME = {"audio_volume": 32, "video_volume": 100}   # the letter is the point: the song sits under the voice
+
+
+def log(msg: str) -> None:
+    print(f"[letter] {msg}", file=sys.stderr, flush=True)
+
+
+# ------------------------------------------------------------------ agents
+def studio(sf, payload: dict) -> str:
+    reply = sf.apex_post("insta/studio/letter", payload)
+    if not isinstance(reply, dict) or "error" in reply or not reply.get("text"):
+        raise RuntimeError(f"letter studio unavailable: {str(reply)[:300]}")
+    return reply["text"]
+
+
+def recent_letters(sf, exclude: str = "", limit: int = 8) -> List[dict]:
+    """The last letters (newest first) with how they did: the writer varies and learns from them."""
+    try:
+        rows = sf.query("SELECT External_Id__c, Script_JSON__c, Performance_Index__c, YouTube_Views__c, YouTube_Likes__c, "
+                        "YouTube_Comments__c, YouTube_Shares__c, YouTube_Avg_View_Pct__c, Status__c FROM Anime_Content__c "
+                        "WHERE Format__c = 'Letter' "
+                        "AND Status__c IN ('Rendered','Approved','Publishing','Published') "
+                        f"ORDER BY CreatedDate DESC LIMIT {int(limit) + 1}") or []
+    except Exception as exc:
+        log(f"recent letters unavailable ({type(exc).__name__}); writing without them")
+        return []
+    out = []
+    for r in rows:
+        if r.get("External_Id__c") == exclude:
+            continue
+        try:
+            s = json.loads(r.get("Script_JSON__c") or "{}")
+        except ValueError:
+            continue
+        out.append({"from": s.get("from"), "to": s.get("to"), "title": s.get("title"), "form": s.get("form"),
+                    "layout": s.get("layout"), "kind": s.get("kind"), "anime": s.get("anime"), "status": r.get("Status__c"),
+                    "results": {k: r.get(f) for k, f in (("performance_index", "Performance_Index__c"),
+                                                         ("yt_views", "YouTube_Views__c"), ("yt_likes", "YouTube_Likes__c"),
+                                                         ("yt_comments", "YouTube_Comments__c"), ("yt_shares", "YouTube_Shares__c"),
+                                                         ("yt_avg_view_pct", "YouTube_Avg_View_Pct__c"))
+                                if r.get(f) is not None}})
+    return out[:limit]
+
+
+def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str]) -> tuple:
+    """(letter, critic review, calls). The writer writes, the critic reads, the writer revises up to MAX_REVISIONS."""
+    from video.letters.catalog import FORMS
+    from video.letters.spec import LetterError, normalise
+
+    calls = 0
+    previous, notes = None, None
+    best = None
+    for attempt in range(MAX_REVISIONS + 1):
+        payload = dict(request, task="write" if previous is None else "revise")
+        if previous is not None:
+            payload.update(previous=previous, notes=notes)
+        text = studio(sf, payload)
+        calls += 1
+        try:
+            letter, repairs = normalise(text, fact_ids, avoid)
+        except LetterError as exc:
+            log(f"letter {attempt + 1} cannot be used: {exc}")
+            previous, notes = text[:6000], {"pass": False, "problems": [{"line": 0, "kind": "format", "issue": str(exc),
+                                                                         "fix": "return the whole letter again, fixed"}]}
+            continue
+        for r in repairs:
+            log(f"repaired: {r}")
+        review_text = studio(sf, {"task": "review", "anime": request["anime"], "facts": request["facts"],
+                                  "episode": request.get("episode"), "recent": request.get("recent"), "letter": letter,
+                                  "forms": FORMS})
+        calls += 1
+        from video.letters.spec import parse
+
+        try:
+            review = parse(review_text)
+        except LetterError:
+            review = {"pass": False, "facts_ok": False, "score": 0, "notes": "the critic's reply was unreadable"}
+        score = _num(review.get("score"))
+        # A fact problem counts only when the critic quotes words the facts do not support; a "fact" note that ends
+        # with "so the fact holds" must not block a letter (dry run, 12 Dec: four true letters refused that way).
+        flagged = [p for p in (review.get("problems") or []) if isinstance(p, dict) and p.get("kind") == "fact"]
+        wrong = [p for p in flagged if str(p.get("unsupported") or "").strip()
+                 and str(p.get("severity") or "invented").lower() != "stretch"]   # a stretch is a note, not a block
+        review["facts_ok"] = False if wrong else (True if flagged else bool(review.get("facts_ok")))
+        review["pass"] = bool(review["facts_ok"] and (review.get("pass") or score >= 8))
+        log(f"letter {attempt + 1}: {letter['form']}/{letter['layout']} '{letter['title']}' - critic {score} "
+            f"facts_ok={review.get('facts_ok')} pass={review.get('pass')}")
+        for prob in (review.get("problems") or [])[:6]:
+            if isinstance(prob, dict):
+                log(f"  critic, line {prob.get('line')} ({prob.get('kind')}): {str(prob.get('issue'))[:200]}")
+        if review.get("facts_ok") and (best is None or score > _num(best[1].get("score"))):
+            best = (letter, review)
+        if review.get("pass") and review.get("facts_ok"):
+            return letter, review, calls
+        previous, notes = letter, review
+    if best is not None:
+        log("no letter passed outright; using the best one whose facts the critic confirmed (the gate decides)")
+        return best[0], best[1], calls
+    raise RuntimeError("no letter with confirmed facts after revisions: " + str((notes or {}).get("problems"))[:600])
+
+
+def _num(v) -> float:
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+# ------------------------------------------------------------------ the finished Reel, looked at
+LOOK_PROMPT = """You are the last pair of eyes on an Instagram Reel before it is posted: "{title}", a letter {who} never sent,
+read aloud while the words appear over stills from {anime}. Below: frames from the finished video, in order, each
+labelled with the line being read and the moment the writer wanted the picture to show.
+Judge only what a viewer would notice:
+- Is every word readable (size, contrast) and is no text over a face?
+- Does each picture show what its line is about (the right character, the right moment), with no other creator's
+  watermark, logo or burned-in subtitles, and no awkward crop (a face cut in half, the subject out of frame)?
+- Does anything look broken (overlapping elements, empty boxes, text cut off)?
+Return ONLY JSON: {{"score": 0-10, "problems": [{{"frame": n, "issue": str}}], "ok": bool}}
+Frames:
+{frames}"""
+
+
+def look(video: str, letter: dict, config: dict, anime: str, gemini) -> Optional[dict]:
+    """Gemini looks at the finished frames. None when it is not available (never blocks: the gate reads the score)."""
+    if gemini is None:
+        return None
+    import subprocess
+    from io import BytesIO
+
+    from PIL import Image
+
+    from video.visual_qa import jpeg_part
+
+    moments, labels = [], []
+    for i, (line, cfg_line) in enumerate(zip(letter["lines"], config["lines"])):
+        w = cfg_line["words"]
+        moments.append((w[0]["s"] + w[-1]["e"]) / 2 + .3)
+        labels.append(f"{len(moments)}: line \"{line['text'][:80]}\" - wanted: {line.get('character') or ''} "
+                      f"{line.get('moment') or ''}".strip())
+    moments.append(config["sign_at"][1] + .2)
+    labels.append(f"{len(moments)}: the signed letter")
+    parts = []
+    try:
+        for t in moments:
+            png = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", video, "-frames:v", "1", "-f", "image2pipe",
+                                  "-vcodec", "png", "-"], capture_output=True, check=True).stdout
+            parts.append(jpeg_part(Image.open(BytesIO(png)), width=540))
+    except Exception as exc:
+        log(f"could not grab frames to check ({type(exc).__name__})")
+        return None
+    prompt = LOOK_PROMPT.format(title=letter["title"], who=letter.get("from") or "a character", anime=anime,
+                                frames="\n".join(labels))
+    result = gemini.json([{"text": prompt}] + parts)
+    if not isinstance(result, dict) or "score" not in result:
+        log("the visual check is unavailable (Gemini busy); the gate decides on the critic's score")
+        return None
+    log(f"visual check: {result.get('score')} - " + "; ".join(str(p.get('issue'))[:80] for p in result.get("problems") or [])[:400])
+    return result
+
+
+# ------------------------------------------------------------------ music
+def library_music(mood: str, seed: str, cache: Path, recent: List[str]):
+    from video.audio_library import pick_music
+
+    lib = MOOD_TO_LIBRARY.get(mood, mood if mood in LIBRARY_MOODS else "emotional")
+    return pick_music("Letter", lib, seed, cache, recent)
+
+
+def instagram_song(letter: dict, sf, cid: str) -> Optional[dict]:
+    """The writer's songs, by exact name in Instagram's licensed catalogue (GitHub Actions only, rule 3); then a licensed
+    track of the letter's mood from the daily trending list; None = the free-music cut."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        log("not on GitHub Actions: no Instagram calls from here; the free-music cut is used")
+        return None
+    try:
+        from integrations.instagram import client_from_env
+        from pipeline.songs import licensed
+
+        hit = licensed(client_from_env(), letter.get("songs") or [])
+        if hit:
+            return dict(hit, **SONG_VOLUME)
+    except Exception as exc:
+        log(f"song search unavailable ({type(exc).__name__}: {str(exc)[:120]})")
+    try:
+        from pipeline.growth import choose_trending
+        from pipeline.run_reel import recent_music
+
+        mood = MOOD_TO_LIBRARY.get(letter.get("music_mood"), letter.get("music_mood") or "emotional")
+        t = choose_trending(sf, [mood, "emotional"], recent_music(sf), cid)
+        return dict(t, **SONG_VOLUME) if t else None
+    except Exception as exc:
+        log(f"trending fallback unavailable ({type(exc).__name__})")
+        return None
+
+
+# ------------------------------------------------------------------ the run
+def generate(args, sf) -> int:
+    from pipeline.github_release import ReleaseStore
+    from pipeline.llm import AgentforceLLM, ChainLLM, LLM
+    from pipeline.planner import named_fact_ids, plan_reel
+    from pipeline.run_reel import (OUTPUT, QUEUE_SLOT, SpacingHold, TrialNotAvailable, bank_in_queue, bank_shows,
+                                   current_season_pick, ensure_anime, gate_decision, now_iso, post_first_comment,
+                                   publish_to_instagram, recent_pictures, recent_usage, run_url, showrunner_directive,
+                                   sync_facts, truthy, wait_for_posting_window)
+    from pipeline.songs import scout
+    from video.letters import spec
+    from video.letters.catalog import FORMS, INTRO, KINDS
+    from video.letters.pictures import choose
+    from video.letters.render import render_letter
+    from video.letters.voice import voice_letter
+    from video.visual_qa import Gemini
+    from integrations.salesforce import NullSalesforce
+
+    cid, job = args.content_id, args.job_id
+    os.environ["REEL_ID"] = job or cid
+    from pipeline.live_log import install
+
+    live = install(sf, job)
+
+    def stage(name: str, detail: str = "") -> None:
+        sf.job_update(job, Stage__c=name)
+        if live:
+            live.add("stage", name, detail)
+
+    sf.job_update(job, Status__c="Running", Started_At__c=now_iso(), Run_URL__c=run_url(),
+                  GitHub_Run_Id__c=os.environ.get("GITHUB_RUN_ID"), Stage__c="Planning")
+    sf.reel_update(cid, Status__c="Generating")
+    stage("Planning", "Reading the Showrunner's plan and the verified facts")
+
+    # 1. what this letter is about: the Showrunner's plan, else the newest told episode of an airing show
+    directive = showrunner_directive(sf, cid)
+    in_bank = bank_shows(sf, exclude=cid) if args.slot == QUEUE_SLOT else []
+    anime_hint = directive.get("show") or args.anime or ""
+    topic = directive.get("topic") or args.topic or ""
+    if not anime_hint and not topic:
+        anime_hint = current_season_pick(in_bank) or ""
+        if anime_hint:
+            log(f"no plan for this slot: the newest told episode of an airing show, {anime_hint}")
+    try:
+        cloudflare = LLM.from_env()
+    except ValueError:
+        cloudflare = None
+    llm = ChainLLM([None if isinstance(sf, NullSalesforce) else AgentforceLLM(sf), cloudflare])
+    recent_ids, recent_anime = recent_usage(sf, exclude=cid)
+    wanted = named_fact_ids(" ".join(str(directive.get(k) or "") for k in ("topic", "notes", "fix_notes"))) if directive else set()
+    plan = plan_reel(llm, "Letter", anime_hint=anime_hint, topic=topic, recent_ids=recent_ids, recent_anime=recent_anime,
+                     slot_seed=cid, avoid_anime=in_bank, wanted_ids=wanted)
+    log(f"plan: a letter about {plan.anime} from {len(plan.facts)} verified facts")
+
+    # 2. the letter (agents)
+    stage("Writing the letter", f"{plan.anime}: the Letter Writer and the Critic")
+    try:
+        songs = scout(sf)
+    except Exception as exc:
+        log(f"song scout unavailable ({type(exc).__name__}: {str(exc)[:160]}); the writer picks a mood only")
+        songs = []
+    recent = recent_letters(sf, exclude=cid)
+    avoid = spec.recent_frames([{"Script_JSON__c": json.dumps(r)} for r in recent[:1]])
+    facts = [{"id": f["id"], "title": f.get("title") or "", "text": f.get("content") or f.get("fact") or f.get("text") or "",
+              "characters": f.get("characters") or [], "spoiler": f.get("spoiler_level") or ""} for f in plan.facts]
+    request = {"anime": plan.anime, "plan": {k: directive.get(k) for k in ("topic", "notes", "fix_notes", "hooks", "share_reason") if directive.get(k)},
+               "facts": facts, "episode": plan.episode, "context": (plan.context or "")[:3000], "recent": recent,
+               "forms": FORMS, "kinds": KINDS, "songs": songs[:40], "music_moods": LIBRARY_MOODS}
+    letter, review, calls = write_letter(sf, request, [f["id"] for f in facts], avoid)
+    letter["anime"] = plan.anime
+    log(f"letter: {letter['from']} to {letter['to']} as {spec.frame_of(letter)}, {len(letter['lines'])} lines, "
+        f"{spec.spoken_words(letter)} words ({calls} agent calls)")
+
+    # 3. voice, pictures, render
+    work = OUTPUT / cid
+    work.mkdir(parents=True, exist_ok=True)
+    stage("Voicing", "Casting a voice from the writer's brief")
+    voice = voice_letter([{"text": l["text"], "say": l["say"], "emotion": l["emotion"]} for l in letter["lines"]],
+                         spec.brief_of(letter), INTRO[letter["form"]], work, seed=int(cid[-6:], 36) if cid[-6:].isalnum() else 0)
+    log(f"voice: {voice.engine} {voice.voice}" + (f" (after: {' | '.join(voice.notes)})" if voice.notes else ""))
+    stage("Pictures", "Story fit first, then quality; never a picture used before")
+    gemini = Gemini.from_env()
+    pictures = choose(letter, plan.anime, work / "pictures", gemini, recent_pictures(sf, limit=20, exclude=cid),
+                      extra_records=plan.extra_records)
+    for i, line in enumerate(letter["lines"]):
+        line["pic"] = i
+    stage("Rendering", f"{spec.frame_of(letter)} with Kon's ending")
+    from pipeline.run_reel import recent_music
+
+    music = library_music(letter["music_mood"], cid, work / "music", recent_music(sf))
+    seed = sum(map(ord, cid)) % 997
+    result = render_letter(letter, pictures, voice, work / "render", music=Path(music.path) if music else None,
+                           seed=seed, avoid=avoid)
+    letter["layout"] = result["config"]["layout"]
+    checked = look(result["video"], letter, result["config"], plan.anime, gemini)
+
+    # 4. caption, song, upload
+    caption = spec.caption_text(letter)
+    if music and music.license.upper().startswith("CC BY"):
+        caption = f"{caption}\n\nMusic: {music.credit()}"[:2200]
+    song = instagram_song(letter, sf, cid)
+    stage("Uploading preview")
+    urls: Dict[str, str] = {}
+    store = ReleaseStore.from_env()
+    if store:
+        try:
+            assets = {f"{cid}.mp4": Path(result["video"]), f"{cid}.jpg": Path(result["cover"])}
+            if song:
+                assets[f"{cid}-voice.mp4"] = Path(result["voice_cut"])
+            from pipeline.growth import story_teaser_cut
+
+            teaser = work / "story.mp4"
+            if story_teaser_cut(result["video"], str(teaser)):
+                assets[f"{cid}-story.mp4"] = teaser
+            urls = store.upload(assets)
+            store.prune()
+        except Exception as exc:
+            log(f"warning: preview upload failed ({type(exc).__name__}: {str(exc)[:160]})")
+    if song and not urls.get(f"{cid}-voice.mp4"):
+        song = None   # Instagram needs the voice cut at a public URL to lay its track under
+
+    # 5. record it in Salesforce
+    used_ids = sorted({i for l in letter["lines"] for i in l["fact_ids"]})
+    linked = ensure_anime(sf, plan.anime, plan.anilist_id)
+    sync_facts(sf, [f for f in plan.facts if f["id"] in used_ids], plan.anilist_id if linked else None)
+    letter["picture_hashes"] = [p["hash"] for p in pictures if p.get("hash")]
+    letter["voice_engine"] = f"{voice.engine}:{voice.voice}"
+    planned_yt = directive.get("youtube") if isinstance(directive.get("youtube"), dict) else {}
+    letter["youtube"] = dict(planned_yt, **({"title": letter["youtube_title"]} if letter.get("youtube_title") else {})) or None
+    report = {"format": "Letter", "frame": spec.frame_of(letter), "duration": result["duration"], "voice": letter["voice_engine"],
+              "voice_notes": voice.notes, "critic": review, "visual_check": checked, "songs_wanted": letter["songs"],
+              "music": music.credit() if music else None, "pictures": [{k: p.get(k) for k in ("path", "size", "focus")} for p in pictures],
+              "urls": {"video": urls.get(f"{cid}.mp4"), "cover": urls.get(f"{cid}.jpg"), "voice": urls.get(f"{cid}-voice.mp4")},
+              "trending_audio": dict(song, video_url=urls.get(f"{cid}-voice.mp4")) if song else None}
+    hook = letter["lines"][0]["text"]
+    fields = {
+        "Name": letter["title"][:80], "Topic__c": letter["title"][:255], "Hook__c": hook[:250], "Format__c": "Letter",
+        "Script_JSON__c": json.dumps(letter, ensure_ascii=False)[:131000], "Caption__c": caption[:5000],
+        "Hashtags__c": " ".join(letter["hashtags"])[:255], "Knowledge_Ids__c": ",".join(used_ids)[:255],
+        "Cover_URL__c": urls.get(f"{cid}.jpg"), "Video_URL__c": urls.get(f"{cid}.mp4"),
+        "Duration_Seconds__c": result["duration"], "Status__c": "Rendered", "Error_Message__c": None,
+        "Script_Source__c": "Agentforce", "Music_Choice__c": (music.credit() if music else None),
+        "Quality_Score__c": _num(review.get("score")) or None,
+        "Edit_Score__c": _num(checked.get("score")) if checked else None,
+        "QA_Issues__c": None,
+        "Render_Report__c": json.dumps(report, ensure_ascii=False)[:131000],
+        "Features__c": json.dumps({"form": letter["form"], "layout": letter["layout"], "kind": letter["kind"],
+                                   "voice": voice.engine, "song": bool(song), "lines": len(letter["lines"])})[:255],
+    }
+    if linked:
+        fields["Anime__r"] = {"AniList_Id__c": plan.anilist_id}
+
+    # 6. approval, the gate, the bank or publishing (same rules as every Reel)
+    if not truthy(args.auto_approve):
+        fields["Approval_Status__c"] = "Pending"
+        sf.reel_update(cid, **fields)
+        sf.job_update(job, Status__c="Succeeded", Stage__c="Waiting for approval", Completed_At__c=now_iso())
+        log("rendered; waiting for approval")
+        return 0
+    fields["Approval_Status__c"] = "Auto-Approved"
+    if truthy(args.dry_run):
+        fields["Error_Message__c"] = "Dry run: rendered, not posted."
+    sf.reel_update(cid, **fields)
+    hold, trial = gate_decision(sf, cid)
+    if hold:
+        sf.job_update(job, Status__c="Succeeded", Stage__c="Held for review by the quality gate", Completed_At__c=now_iso())
+        log("held by the quality gate (the Showrunner takes it from here)")
+        return 0
+    if args.slot == QUEUE_SLOT:
+        return bank_in_queue(sf, cid, job)
+    if truthy(args.dry_run):
+        sf.job_update(job, Status__c="Succeeded", Stage__c="Dry run complete", Completed_At__c=now_iso())
+        return 0
+    try:
+        wait_for_posting_window(sf)
+    except SpacingHold as exc:
+        reason = f"Posting limit: {exc}. Posts automatically when the window opens."
+        sf.reel_update(cid, Status__c="Rendered", Approval_Status__c="Pending", Hold_Reason__c=reason)
+        sf.job_update(job, Status__c="Succeeded", Stage__c="Waiting: post spacing", Completed_At__c=now_iso())
+        log(reason)
+        return 0
+    stage("Publishing to Instagram" + (" as a Trial Reel" if trial else ""))
+    sf.reel_update(cid, Status__c="Publishing")
+    args_pub = dict(cover_url=urls.get(f"{cid}.jpg"), audio=song, audio_video_url=urls.get(f"{cid}-voice.mp4"))
+    try:
+        media_id, permalink, audio_used = publish_to_instagram(Path(result["video"]), caption, result["thumb_offset_ms"],
+                                                               urls.get(f"{cid}.mp4"), trial=trial, **args_pub)
+    except TrialNotAvailable as exc:
+        log(f"Trial Reels not available ({exc}); posting as a normal Reel")
+        sf.reel_update(cid, Publish_As_Trial__c=False)
+        media_id, permalink, audio_used = publish_to_instagram(Path(result["video"]), caption, result["thumb_offset_ms"],
+                                                               urls.get(f"{cid}.mp4"), trial=False, **args_pub)
+    sf.record_post(cid, media_id, permalink, trial=trial)
+    sf.reel_update(cid, Status__c="Published", **({"Music_Choice__c": (f"Instagram: {song.get('title')} - {song.get('artist')} "
+                                                                       f"[{song['audio_id']}]")[:255]} if audio_used else {}))
+    from pipeline.growth import first_comment, post_story_teaser
+
+    post_first_comment(media_id, first_comment(letter, "Letter"))
+    post_story_teaser(urls.get(f"{cid}-story.mp4"))
+    from integrations.facebook import cross_post_reel
+
+    cross_post_reel(urls.get(f"{cid}.mp4"), caption)
+    from integrations.youtube import set_thumbnail, upload_short
+
+    video_id = upload_short(Path(result["video"]), caption, plan.anime, youtube=letter.get("youtube"))
+    sf.record_youtube(cid, video_id)
+    if video_id:
+        from pipeline.youtube_covers import mark as mark_cover
+
+        log(f"YouTube cover {mark_cover(sf, cid, set_thumbnail(video_id, Path(result['cover'])))}")
+    sf.job_update(job, Status__c="Succeeded", Stage__c="Published", Completed_At__c=now_iso())
+    log(f"published: {permalink}")
+    return 0

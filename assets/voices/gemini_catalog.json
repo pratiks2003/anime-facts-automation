@@ -1,0 +1,3785 @@
+{
+"source": "GET https://generativelanguage.googleapis.com/v1beta/voices (en-US, en-GB, en-AU), fetched 2026-12-12",
+"voices": [
+{
+"id": "achernar",
+"name": "Achernar",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "General American",
+"persona": "Storyteller & Narrator",
+"d": "Soft, calm, and soothing voice with a higher pitch. Recommended for quiet or personal storytelling."
+},
+{
+"id": "achird",
+"name": "Achird",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "Companion & Peer",
+"d": "Friendly, approachable, and warm voice with a lower-middle pitch. Recommended for casual walkthroughs or vlogs."
+},
+{
+"id": "algenib",
+"name": "Algenib",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "Storyteller & Narrator",
+"d": "Gravelly, grounded, and hard-hitting voice with a low pitch. Recommended for dramatic narration or intense stories."
+},
+{
+"id": "algieba",
+"name": "Algieba",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "High-Trust Advisor",
+"d": "Smooth, relaxed, and polished voice with a low pitch. Recommended for corporate videos or polished explainers."
+},
+{
+"id": "alnilam",
+"name": "Alnilam",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "High-Trust Advisor",
+"d": "Firm, direct, and commanding voice with a lower-middle pitch. Recommended for authoritative instructions or announcements."
+},
+{
+"id": "aoede",
+"name": "Aoede",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "General American",
+"persona": "Video Voiceover & Host",
+"d": "Breezy, light, and relaxed voice with a medium pitch. Recommended for lifestyle or travel vlogs."
+},
+{
+"id": "autonoe",
+"name": "Autonoe",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "General American",
+"persona": "Advertising Pitch & Commerce",
+"d": "Bright, positive, and enthusiastic voice with a medium pitch. Recommended for promotions or product feature updates."
+},
+{
+"id": "callirrhoe",
+"name": "Callirrhoe",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "General American",
+"persona": "Companion & Peer",
+"d": "Easy-going, relaxed, and casual voice with a medium pitch. Recommended for friendly guides or casual vlogs."
+},
+{
+"id": "charon",
+"name": "Charon",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "News & Podcast Host",
+"d": "Informative and steady voice with a low pitch. Recommended for technical explainers or documentaries."
+},
+{
+"id": "despina",
+"name": "Despina",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "General American",
+"persona": "Educational Tutor",
+"d": "Smooth, mellow, and polished voice with a medium pitch. Recommended for marketing ads or professional e-learning."
+},
+{
+"id": "en-us-advisor-1",
+"name": "Authoritative Advisor 1",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Northwest",
+"persona": "High-Trust Advisor / Authoritative Advisor (Financial Advisor)",
+"d": "65-year-old Financial Advisor from the Northwest. Speaks with a Northwest accent. Currently at a meditation retreat. Tone is professional yet approachable."
+},
+{
+"id": "en-us-advisor-10",
+"name": "Authoritative Advisor 10",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "West Coast",
+"persona": "High-Trust Advisor / Authoritative Advisor (Researcher)",
+"d": "51-year-old Researcher from the West Coast. Speaks with a West Coast accent. Currently in an indie film. Sounds confident and clear."
+},
+{
+"id": "en-us-advisor-11",
+"name": "Authoritative Advisor 11",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "West Coast",
+"persona": "High-Trust Advisor / Authoritative Advisor (Financial Advisor)",
+"d": "42-year-old Financial Advisor from the West Coast. Speaks with a West Coast accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-us-advisor-2",
+"name": "Authoritative Advisor 2",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Northwest",
+"persona": "High-Trust Advisor / Authoritative Advisor (Financial Advisor)",
+"d": "42-year-old Financial Advisor from the Northwest. Speaks with a Northwest accent. Voice is relaxed."
+},
+{
+"id": "en-us-advisor-3",
+"name": "Authoritative Advisor 3",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "East Coast",
+"persona": "High-Trust Advisor / Authoritative Advisor (Financial Advisor)",
+"d": "60-year-old Financial Advisor from the East Coast. Speaks with an East Coast accent. Voice is engaging and empathic."
+},
+{
+"id": "en-us-advisor-4",
+"name": "Authoritative Advisor 4",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "High-Trust Advisor / Authoritative Advisor (Financial Advisor)",
+"d": "36-year-old Financial Advisor from the Gulf Coast. Speaks with a Gulf Coast accent. Voice is relaxed."
+},
+{
+"id": "en-us-advisor-5",
+"name": "Authoritative Advisor 5",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "High-Trust Advisor / Authoritative Advisor (Financial Advisor)",
+"d": "51-year-old Financial Advisor from the Inland South. Speaks with an Inland Southern accent. Currently in an oscar winning film. Voice is warm and engaging."
+},
+{
+"id": "en-us-advisor-6",
+"name": "Authoritative Advisor 6",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "31-year-old Lawyer from the Gulf Coast. Speaks with a Gulf Coast accent. Voice is comforting someone who is stressed."
+},
+{
+"id": "en-us-advisor-7",
+"name": "Authoritative Advisor 7",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "High-Trust Advisor / Authoritative Advisor (Researcher)",
+"d": "26-year-old Researcher from the Inland South. Speaks with an Inland Southern accent. Voice is fast-paced, articulate, energetic."
+},
+{
+"id": "en-us-advisor-8",
+"name": "Authoritative Advisor 8",
+"lang": "en-US",
+"g": "male",
+"p": "medium",
+"accent": "Midwest",
+"persona": "High-Trust Advisor / Authoritative Advisor (Researcher)",
+"d": "51-year-old Researcher from the Midwest. Speaks with a Midwest accent. Voice is fast-paced, articulate, energetic."
+},
+{
+"id": "en-us-advisor-9",
+"name": "Authoritative Advisor 9",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Midwest",
+"persona": "High-Trust Advisor / Authoritative Advisor (Researcher)",
+"d": "48-year-old Researcher from the Midwest. Speaks with a Midwest accent. Voice is fast-paced, articulate, energetic."
+},
+{
+"id": "en-us-arlo",
+"name": "Arlo",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Concierge & EA (Tour Guide)",
+"d": "61-year-old Tour Guide from the Northwest. Speaks with a Northwest accent. Currently sitting on couch. Sounds confident and clear."
+},
+{
+"id": "en-us-assistant-1",
+"name": "Digital Assistant 1",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Midwest",
+"persona": "Companion & Peer / Digital Assistant (Mentor)",
+"d": "29-year-old Mentor from the Midwest. Speaks with a Midwest accent. Voice is textured, resonant, and soothing."
+},
+{
+"id": "en-us-assistant-10",
+"name": "Digital Assistant 10",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Companion & Peer / Digital Assistant (Sibling)",
+"d": "55-year-old Sibling from the Northwest. Speaks with a Northwest accent. Currently brainstorming in a meeting. Voice is warm and engaging."
+},
+{
+"id": "en-us-assistant-11",
+"name": "Digital Assistant 11",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "41-year-old Parent from the Gulf Coast. Speaks with a Gulf Coast accent. Tone is reflective, calm, and reassuring"
+},
+{
+"id": "en-us-assistant-12",
+"name": "Digital Assistant 12",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Midwest",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "39-year-old Parent from the Midwest. Speaks with a Midwest accent. Currently sitting next to you on an airplane. Sounds confident and clear."
+},
+{
+"id": "en-us-assistant-13",
+"name": "Digital Assistant 13",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Inland Southern",
+"persona": "Companion & Peer / Digital Assistant (Sibling)",
+"d": "51-year-old Sibling from the Inland South. Speaks with an Inland Southern accent. Voice is fast-paced, articulate, energetic."
+},
+{
+"id": "en-us-assistant-14",
+"name": "Digital Assistant 14",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Inland Southern",
+"persona": "Companion & Peer / Digital Assistant (Sibling)",
+"d": "42-year-old Sibling from the Inland South. Speaks with an Inland Southern accent. Currently in an oscar winning film. Tone is professional yet approachable."
+},
+{
+"id": "en-us-assistant-15",
+"name": "Digital Assistant 15",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "Companion & Peer / Digital Assistant (Sibling)",
+"d": "57-year-old Sibling from the Inland South. Speaks with an Inland Southern accent. Voice is cool, confident, and collaborative."
+},
+{
+"id": "en-us-assistant-2",
+"name": "Digital Assistant 2",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "Companion & Peer / Digital Assistant (Podcast Interviewer)",
+"d": "31-year-old Podcast Interviewer from the Inland South. Speaks with an Inland Southern accent. Currently on the phone. Tone is professional yet approachable."
+},
+{
+"id": "en-us-assistant-3",
+"name": "Digital Assistant 3",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Northwest",
+"persona": "Companion & Peer / Digital Assistant (Sibling)",
+"d": "22-year-old Sibling from the Northwest. Speaks with a Northwest accent. Voice is crisp and eager."
+},
+{
+"id": "en-us-assistant-4",
+"name": "Digital Assistant 4",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Midwest",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "41-year-old Parent from the Midwest. Speaks with a Midwest accent. Currently in an indie film. Tone is professional yet approachable."
+},
+{
+"id": "en-us-assistant-5",
+"name": "Digital Assistant 5",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "East Coast",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "33-year-old Parent from the East Coast. Speaks with an East Coast accent. Tone is enthusiastic, engaging, and fun"
+},
+{
+"id": "en-us-assistant-6",
+"name": "Digital Assistant 6",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "Storyteller & Narrator (Aunt/Uncle)",
+"d": "50-year-old Aunt/Uncle from the Gulf Coast. Speaks with a Gulf Coast accent. Voice is crisp and eager."
+},
+{
+"id": "en-us-assistant-7",
+"name": "Digital Assistant 7",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "Storyteller & Narrator (Aunt/Uncle)",
+"d": "31-year-old Aunt/Uncle from the Inland South. Speaks with an Inland Southern accent. Currently sitting on couch. Voice is warm and engaging."
+},
+{
+"id": "en-us-assistant-8",
+"name": "Digital Assistant 8",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "West Coast",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "47-year-old Parent from the West Coast. Speaks with a West Coast accent. Voice is laid-back, encouraging, and chill."
+},
+{
+"id": "en-us-assistant-9",
+"name": "Digital Assistant 9",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "East Coast",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "42-year-old Parent from the East Coast. Speaks with an East Coast accent. Voice is fast-paced, articulate, energetic."
+},
+{
+"id": "en-us-bodi",
+"name": "Bodi",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "West Coast",
+"persona": "Educational Tutor (Chess Instructor)",
+"d": "55-year-old Chess Instructor from the West Coast. Speaks with a West Coast accent. Voice is intimate talkshow."
+},
+{
+"id": "en-us-brio",
+"name": "Brio",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "West Coast",
+"persona": "News & Podcast Host / Podcaster (Journalist)",
+"d": "29-year-old Journalist from the West Coast. Speaks with a West Coast accent. Voice is intimate talkshow."
+},
+{
+"id": "en-us-cleo",
+"name": "Cleo",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "East Coast",
+"persona": "Concierge & EA (Hotel Concierge)",
+"d": "32-year-old Hotel Concierge from the East Coast. Speaks with an East Coast accent. Currently on the phone. Voice is warm and engaging."
+},
+{
+"id": "en-us-commercial-1",
+"name": "Commercial Voiceover 1",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "23-year-old Influencer from the Gulf Coast. Speaks with a Gulf Coast accent. Tone is reflective, calm, and reassuring"
+},
+{
+"id": "en-us-commercial-10",
+"name": "Commercial Voiceover 10",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Midwest",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "29-year-old Influencer from the Midwest. Speaks with a Midwest accent. Currently on npr. Sounds confident and clear."
+},
+{
+"id": "en-us-commercial-11",
+"name": "Commercial Voiceover 11",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Northwest",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Fashion Consultant)",
+"d": "63-year-old Fashion Consultant from the Northwest. Speaks with a Northwest accent. Voice is resonant and witty."
+},
+{
+"id": "en-us-commercial-12",
+"name": "Commercial Voiceover 12",
+"lang": "en-US",
+"g": "male",
+"p": "medium",
+"accent": "Inland Southern",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Fashion Consultant)",
+"d": "22-year-old Fashion Consultant from the Inland South. Speaks with an Inland Southern accent. Tone is peer-to-peer and curious"
+},
+{
+"id": "en-us-commercial-13",
+"name": "Commercial Voiceover 13",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Fashion Consultant)",
+"d": "47-year-old Fashion Consultant from the Northwest. Speaks with a Northwest accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-us-commercial-14",
+"name": "Commercial Voiceover 14",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "East Coast",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Fashion Consultant)",
+"d": "48-year-old Fashion Consultant from the East Coast. Speaks with an East Coast accent. Voice is relaxed."
+},
+{
+"id": "en-us-commercial-15",
+"name": "Commercial Voiceover 15",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "East Coast",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Fashion Consultant)",
+"d": "25-year-old Fashion Consultant from the East Coast. Speaks with an East Coast accent. Voice is light, airy, and precise"
+},
+{
+"id": "en-us-commercial-16",
+"name": "Commercial Voiceover 16",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "East Coast",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Fashion Consultant)",
+"d": "32-year-old Fashion Consultant from the East Coast. Speaks with an East Coast accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-us-commercial-17",
+"name": "Commercial Voiceover 17",
+"lang": "en-US",
+"g": "male",
+"p": "medium",
+"accent": "Gulf Coast",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Fashion Consultant)",
+"d": "47-year-old Fashion Consultant from the Gulf Coast. Speaks with a Gulf Coast accent. Voice is fast-paced, articulate, energetic."
+},
+{
+"id": "en-us-commercial-18",
+"name": "Commercial Voiceover 18",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "East Coast",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Fashion Consultant)",
+"d": "33-year-old Fashion Consultant from the East Coast. Speaks with an East Coast accent. Voice is relaxed."
+},
+{
+"id": "en-us-commercial-2",
+"name": "Commercial Voiceover 2",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Fashion Consultant)",
+"d": "58-year-old Fashion Consultant from the Inland South. Speaks with an Inland Southern accent. Currently sitting next to you on an airplane. Sounds confident and clear."
+},
+{
+"id": "en-us-commercial-3",
+"name": "Commercial Voiceover 3",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Fashion Consultant)",
+"d": "59-year-old Fashion Consultant from the East Coast. Speaks with an East Coast accent. Currently in an indie film. Sounds confident and clear."
+},
+{
+"id": "en-us-commercial-4",
+"name": "Commercial Voiceover 4",
+"lang": "en-US",
+"g": "male",
+"p": "medium",
+"accent": "East Coast",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Fashion Consultant)",
+"d": "34-year-old Fashion Consultant from the East Coast. Speaks with an East Coast accent. Currently in a bookstore. Sounds confident and clear."
+},
+{
+"id": "en-us-commercial-5",
+"name": "Commercial Voiceover 5",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Fashion Consultant)",
+"d": "59-year-old Fashion Consultant from the East Coast. Speaks with an East Coast accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-us-commercial-6",
+"name": "Commercial Voiceover 6",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "23-year-old Influencer from the Northwest. Speaks with a Northwest accent. Currently sitting next to you on the bus. Tone is professional yet approachable."
+},
+{
+"id": "en-us-commercial-7",
+"name": "Commercial Voiceover 7",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Northwest",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "28-year-old Influencer from the Northwest. Speaks with a Northwest accent. Currently at a meditation retreat. Sounds confident and clear."
+},
+{
+"id": "en-us-commercial-8",
+"name": "Commercial Voiceover 8",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "25-year-old Influencer from the Gulf Coast. Speaks with a Gulf Coast accent. Currently on npr. Tone is professional yet approachable."
+},
+{
+"id": "en-us-commercial-9",
+"name": "Commercial Voiceover 9",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Midwest",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "20-year-old Influencer from the Midwest. Speaks with a Midwest accent. Currently sitting on couch. Tone is professional yet approachable."
+},
+{
+"id": "en-us-concierge-1",
+"name": "Concierge 1",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "West Coast",
+"persona": "Concierge & EA (Hotel Concierge)",
+"d": "47-year-old Hotel Concierge from the West Coast. Speaks with a West Coast accent. Voice is natural and clear."
+},
+{
+"id": "en-us-concierge-10",
+"name": "Concierge 10",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Concierge & EA (Tour Guide)",
+"d": "32-year-old Tour Guide from the East Coast. Speaks with an East Coast accent. Voice is deep, velvety, and unhurried."
+},
+{
+"id": "en-us-concierge-11",
+"name": "Concierge 11",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Inland Southern",
+"persona": "Concierge & EA (Executive Assistant)",
+"d": "62-year-old Executive Assistant from the Inland South. Speaks with an Inland Southern accent. Tone is conversational, slightly dry humor, and warm"
+},
+{
+"id": "en-us-concierge-12",
+"name": "Concierge 12",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "Concierge & EA (Executive Assistant)",
+"d": "29-year-old Executive Assistant from the Inland South. Speaks with an Inland Southern accent. Currently on npr. Voice is warm and engaging."
+},
+{
+"id": "en-us-concierge-13",
+"name": "Concierge 13",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Inland Southern",
+"persona": "Concierge & EA (Executive Assistant)",
+"d": "25-year-old Executive Assistant from the Inland South. Speaks with an Inland Southern accent. Currently sitting on couch. Voice is warm and engaging."
+},
+{
+"id": "en-us-concierge-14",
+"name": "Concierge 14",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Portuguese-Accented English",
+"persona": "Concierge & EA",
+"d": "45-year-old Concierge from Minas Gerais, Brazil. Speaks English with a Brazilian Portuguese accent. Voice is warm and welcoming."
+},
+{
+"id": "en-us-concierge-2",
+"name": "Concierge 2",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "Concierge & EA (Hotel Concierge)",
+"d": "24-year-old Hotel Concierge from the Gulf Coast. Speaks with a Gulf Coast accent. Voice is clear, medium-pitch, and friendly."
+},
+{
+"id": "en-us-concierge-3",
+"name": "Concierge 3",
+"lang": "en-US",
+"g": "male",
+"p": "medium",
+"accent": "West Coast",
+"persona": "Concierge & EA (Hotel Concierge)",
+"d": "62-year-old Hotel Concierge from the West Coast. Speaks with a West Coast accent. Voice is light, airy, and precise"
+},
+{
+"id": "en-us-concierge-4",
+"name": "Concierge 4",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Midwest",
+"persona": "Concierge & EA (Event Planner)",
+"d": "35-year-old Event Planner from the Midwest. Speaks with a Midwest accent. Voice is energetic, colorful, and fast"
+},
+{
+"id": "en-us-concierge-5",
+"name": "Concierge 5",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "West Coast",
+"persona": "Concierge & EA",
+"d": "53-year-old Concierge from the West Coast. Speaks with a West Coast accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-us-concierge-6",
+"name": "Concierge 6",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "East Coast",
+"persona": "Concierge & EA (Hotel Concierge)",
+"d": "32-year-old Hotel Concierge from the East Coast. Speaks with an East Coast accent. Currently on the phone. Voice is warm and engaging."
+},
+{
+"id": "en-us-concierge-7",
+"name": "Concierge 7",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Northwest",
+"persona": "Concierge & EA (Executive Assistant)",
+"d": "33-year-old Executive Assistant from the Northwest. Speaks with a Northwest accent. Currently in an oscar winning film. Voice is warm and engaging."
+},
+{
+"id": "en-us-concierge-8",
+"name": "Concierge 8",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Inland Southern",
+"persona": "Concierge & EA (Tour Guide)",
+"d": "44-year-old Tour Guide from the Inland South. Speaks with an Inland Southern accent. Currently sitting on couch. Sounds confident and clear."
+},
+{
+"id": "en-us-concierge-9",
+"name": "Concierge 9",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "East Coast",
+"persona": "Concierge & EA (Tour Guide)",
+"d": "36-year-old Tour Guide from the East Coast. Speaks with an East Coast accent. Voice is highly approachable."
+},
+{
+"id": "en-us-cruz",
+"name": "Cruz",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "37-year-old Lawyer from the Northwest. Speaks with a Northwest accent. Currently in a bookstore. Tone is professional yet approachable."
+},
+{
+"id": "en-us-csagent-1",
+"name": "Call Center Agent 1",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Midwest",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "54-year-old Customer Service Agent from the Midwest. Speaks with a Midwest accent. Currently sitting on couch. Tone is professional yet approachable."
+},
+{
+"id": "en-us-csagent-10",
+"name": "Call Center Agent 10",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Gulf Coast",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "36-year-old Customer Service Agent from the Gulf Coast. Speaks with a Gulf Coast accent. Currently brainstorming in a meeting. Tone is professional yet approachable."
+},
+{
+"id": "en-us-csagent-11",
+"name": "Call Center Agent 11",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Midwest",
+"persona": "Customer Support Agent / Call Center Agent (Social Worker)",
+"d": "28-year-old Social Worker from the Midwest. Speaks with a Midwest accent. Currently at an appointment. Tone is professional yet approachable."
+},
+{
+"id": "en-us-csagent-12",
+"name": "Call Center Agent 12",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "West Coast",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "37-year-old Customer Service Agent from the West Coast. Speaks with a West Coast accent. Currently at an appointment. Sounds confident and clear."
+},
+{
+"id": "en-us-csagent-13",
+"name": "Call Center Agent 13",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "26-year-old Customer Service Agent from the Inland South. Speaks with an Inland Southern accent. Currently at an appointment. Tone is professional yet approachable."
+},
+{
+"id": "en-us-csagent-14",
+"name": "Call Center Agent 14",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Northwest",
+"persona": "Customer Support Agent / Call Center Agent (Sales Associate)",
+"d": "57-year-old Sales Associate from the Northwest. Speaks with a Northwest accent. Currently in an indie film. Sounds confident and clear."
+},
+{
+"id": "en-us-csagent-15",
+"name": "Call Center Agent 15",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "Customer Support Agent / Call Center Agent (Sales Associate)",
+"d": "64-year-old Sales Associate from the Inland South. Speaks with an Inland Southern accent. Currently sitting next to you on an airplane. Voice is warm and engaging."
+},
+{
+"id": "en-us-csagent-2",
+"name": "Call Center Agent 2",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Northwest",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "51-year-old Customer Service Agent from the Northwest. Speaks with a Northwest accent. Voice is crisp and eager."
+},
+{
+"id": "en-us-csagent-3",
+"name": "Call Center Agent 3",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "36-year-old Customer Service Agent from the Northwest. Speaks with a Northwest accent. Voice is relaxed."
+},
+{
+"id": "en-us-csagent-4",
+"name": "Call Center Agent 4",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Northwest",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "63-year-old Customer Service Agent from the Northwest. Speaks with a Northwest accent. Currently sitting next to you on the bus. Tone is professional yet approachable."
+},
+{
+"id": "en-us-csagent-5",
+"name": "Call Center Agent 5",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "East Coast",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "40-year-old Customer Service Agent from the East Coast. Speaks with an East Coast accent. Voice is deep, velvety, and unhurried."
+},
+{
+"id": "en-us-csagent-6",
+"name": "Call Center Agent 6",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "West Coast",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "57-year-old Customer Service Agent from the West Coast. Speaks with a West Coast accent. Voice is crisp and eager."
+},
+{
+"id": "en-us-csagent-7",
+"name": "Call Center Agent 7",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Northwest",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "38-year-old Customer Service Agent from the Northwest. Speaks with a Northwest accent. Voice is light, airy, and precise"
+},
+{
+"id": "en-us-csagent-8",
+"name": "Call Center Agent 8",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Customer Support Agent / Call Center Agent (Social Worker)",
+"d": "49-year-old Social Worker from the East Coast. Speaks with an East Coast accent. Currently at an appointment. Sounds confident and clear."
+},
+{
+"id": "en-us-csagent-9",
+"name": "Call Center Agent 9",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "40-year-old Customer Service Agent from the East Coast. Speaks with an East Coast accent. Voice is fast-paced, articulate, energetic."
+},
+{
+"id": "en-us-daro",
+"name": "Daro",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "26-year-old Customer Service Agent from the Northwest. Speaks with a Northwest accent. Currently in an oscar winning film. Sounds confident and clear."
+},
+{
+"id": "en-us-elio",
+"name": "Elio",
+"lang": "en-US",
+"g": "male",
+"p": "medium",
+"accent": "East Coast",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "45-year-old Lawyer from the East Coast. Speaks with an East Coast accent. Voice is comforting someone who is stressed."
+},
+{
+"id": "en-us-enya",
+"name": "Enya",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Gulf Coast",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "28-year-old Tech Support Agent from the Gulf Coast. Speaks with a Gulf Coast accent. Currently in an oscar winning film. Tone is professional yet approachable."
+},
+{
+"id": "en-us-enzo",
+"name": "Enzo",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "West Coast",
+"persona": "Storyteller & Narrator",
+"d": "62-year-old Storyteller from the West Coast. Speaks with a West Coast accent. Voice is crisp and eager."
+},
+{
+"id": "en-us-finn",
+"name": "Finn",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Concierge & EA (Hotel Concierge)",
+"d": "23-year-old Hotel Concierge from the Northwest. Speaks with a Northwest accent. Currently in an indie film. Tone is professional yet approachable."
+},
+{
+"id": "en-us-fola",
+"name": "Fola",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Northwest",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "37-year-old Customer Service Agent from the Northwest. Speaks with a Northwest accent. Voice is clear, medium-pitch, and friendly."
+},
+{
+"id": "en-us-gero",
+"name": "Gero",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "Companion & Peer / Digital Assistant (Sibling)",
+"d": "22-year-old Sibling from the Inland South. Speaks with an Inland Southern accent. Voice is clear, medium-pitch, and friendly."
+},
+{
+"id": "en-us-hali",
+"name": "Hali",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Midwest",
+"persona": "Character & Theatrical (Person Giving Driving Directions)",
+"d": "43-year-old Person Giving Driving Directions from the Midwest. Speaks with a Midwest accent. Voice is comforting someone who is stressed."
+},
+{
+"id": "en-us-jett",
+"name": "Jett",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "61-year-old Tech Support Agent from the East Coast. Speaks with an East Coast accent. Voice is engaging and empathic."
+},
+{
+"id": "en-us-jori",
+"name": "Jori",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Northwest",
+"persona": "Companion & Peer / Digital Assistant (Radio Host)",
+"d": "38-year-old Radio Host from the Northwest. Speaks with a Northwest accent. Currently sitting on couch. Tone is professional yet approachable."
+},
+{
+"id": "en-us-kira",
+"name": "Kira",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "West Coast",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "46-year-old Instructional Video Host from the West Coast. Speaks with a West Coast accent. Voice is cool, confident, and collaborative."
+},
+{
+"id": "en-us-knox",
+"name": "Knox",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "61-year-old Tech Support Agent from the East Coast. Speaks with an East Coast accent. Tone is conversational, slightly dry humor, and warm"
+},
+{
+"id": "en-us-koda",
+"name": "Koda",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "21-year-old Influencer from the Inland South. Speaks with an Inland Southern accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-us-lora",
+"name": "Lora",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Inland Southern",
+"persona": "Concierge & EA (Executive Assistant)",
+"d": "30-year-old Executive Assistant from the Inland South. Speaks with an Inland Southern accent. Voice is clear, medium-pitch, and friendly."
+},
+{
+"id": "en-us-ludo",
+"name": "Ludo",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "46-year-old Instructional Video Host from the Northwest. Speaks with a Northwest accent. Currently sitting next to you on an airplane. Sounds confident and clear."
+},
+{
+"id": "en-us-lumi",
+"name": "Lumi",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "Educational Tutor (Teacher)",
+"d": "61-year-old Teacher from the Gulf Coast. Speaks with a Gulf Coast accent. Currently on the phone. Tone is professional yet approachable."
+},
+{
+"id": "en-us-mako",
+"name": "Mako",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "45-year-old Instructional Video Host from the Northwest. Speaks with a Northwest accent. Voice is energetic, colorful, and fast"
+},
+{
+"id": "en-us-milo",
+"name": "Milo",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "42-year-old Customer Service Agent from the East Coast. Speaks with an East Coast accent. Voice is intimate talkshow."
+},
+{
+"id": "en-us-neno",
+"name": "Neno",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "Companion & Peer / Digital Assistant (Sibling)",
+"d": "29-year-old Sibling from the Inland South. Speaks with an Inland Southern accent. Voice is deep, velvety, and unhurried."
+},
+{
+"id": "en-us-nika",
+"name": "Nika",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "West Coast",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "27-year-old Influencer from the West Coast. Speaks with a West Coast accent. Currently brainstorming in a meeting. Tone is professional yet approachable."
+},
+{
+"id": "en-us-nyla",
+"name": "Nyla",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Northwest",
+"persona": "Tech Support Agent / Tech Advisor (Architect)",
+"d": "31-year-old Architect from the Northwest. Speaks with a Northwest accent. Currently sitting next to you on an airplane. Tone is professional yet approachable."
+},
+{
+"id": "en-us-olin",
+"name": "Olin",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "44-year-old Parent from the Inland South. Speaks with an Inland Southern accent. Voice is light, airy, and precise"
+},
+{
+"id": "en-us-podcaster-1",
+"name": "Podcaster 1",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Companion & Peer / Digital Assistant (Radio Host)",
+"d": "60-year-old Radio Host from the Northwest. Speaks with a Northwest accent. Voice is deep, velvety, and unhurried."
+},
+{
+"id": "en-us-podcaster-10",
+"name": "Podcaster 10",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Midwest",
+"persona": "Companion & Peer / Digital Assistant (Podcast Interviewer)",
+"d": "37-year-old Podcast Interviewer from the Midwest. Speaks with a Midwest accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-us-podcaster-11",
+"name": "Podcaster 11",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "West Coast",
+"persona": "Companion & Peer / Digital Assistant (Radio Host)",
+"d": "57-year-old Radio Host from the West Coast. Speaks with a West Coast accent. Voice is natural and clear."
+},
+{
+"id": "en-us-podcaster-12",
+"name": "Podcaster 12",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Companion & Peer / Digital Assistant (Podcast Interviewer)",
+"d": "49-year-old Podcast Interviewer from the East Coast. Speaks with an East Coast accent. Currently in an oscar winning film. Sounds confident and clear."
+},
+{
+"id": "en-us-podcaster-2",
+"name": "Podcaster 2",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "East Coast",
+"persona": "News & Podcast Host / Podcaster (Podcast Interviewer)",
+"d": "27-year-old Podcast Interviewer from the East Coast. Speaks with an East Coast accent. Currently on npr. Voice is warm and engaging."
+},
+{
+"id": "en-us-podcaster-3",
+"name": "Podcaster 3",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "West Coast",
+"persona": "Companion & Peer / Digital Assistant (Podcast Interviewer)",
+"d": "65-year-old Podcast Interviewer from the West Coast. Speaks with a West Coast accent. Voice is fast-paced, articulate, energetic."
+},
+{
+"id": "en-us-podcaster-4",
+"name": "Podcaster 4",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "News & Podcast Host / Podcaster (Radio Host)",
+"d": "34-year-old Radio Host from the Northwest. Speaks with a Northwest accent. Currently at an appointment. Sounds confident and clear."
+},
+{
+"id": "en-us-podcaster-5",
+"name": "Podcaster 5",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "News & Podcast Host / Podcaster (Radio Host)",
+"d": "44-year-old Radio Host from the Northwest. Speaks with a Northwest accent. Tone is enthusiastic, engaging, and fun"
+},
+{
+"id": "en-us-podcaster-6",
+"name": "Podcaster 6",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "News & Podcast Host / Podcaster (Journalist)",
+"d": "26-year-old Journalist from the Inland South. Speaks with an Inland Southern accent. Voice is cool, confident, and collaborative."
+},
+{
+"id": "en-us-podcaster-7",
+"name": "Podcaster 7",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Companion & Peer / Digital Assistant (Podcast Interviewer)",
+"d": "36-year-old Podcast Interviewer from the East Coast. Speaks with an East Coast accent. Currently sitting next to you on an airplane. Tone is professional yet approachable."
+},
+{
+"id": "en-us-podcaster-8",
+"name": "Podcaster 8",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Gulf Coast",
+"persona": "News & Podcast Host / Podcaster (Podcast Interviewer)",
+"d": "44-year-old Podcast Interviewer from the Gulf Coast. Speaks with a Gulf Coast accent. Currently in an indie film. Tone is professional yet approachable."
+},
+{
+"id": "en-us-podcaster-9",
+"name": "Podcaster 9",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "Companion & Peer / Digital Assistant (Podcast Interviewer)",
+"d": "32-year-old Podcast Interviewer from the Inland South. Speaks with an Inland Southern accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-us-rami",
+"name": "Rami",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Companion & Peer / Digital Assistant (Podcast Interviewer)",
+"d": "29-year-old Podcast Interviewer from the East Coast. Speaks with an East Coast accent. Currently in an indie film. Tone is professional yet approachable."
+},
+{
+"id": "en-us-riko",
+"name": "Riko",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Storyteller & Narrator (Nature Documentary Narrator)",
+"d": "47-year-old Nature Documentary Narrator from the East Coast. Speaks with an East Coast accent. Currently in a bookstore. Sounds confident and clear."
+},
+{
+"id": "en-us-rina",
+"name": "Rina",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Inland Southern",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "24-year-old Cooking Show Host from the Inland South. Speaks with an Inland Southern accent. Voice is relaxed."
+},
+{
+"id": "en-us-sami",
+"name": "Sami",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "East Coast",
+"persona": "Storyteller & Narrator (Nature Documentary Narrator)",
+"d": "64-year-old Nature Documentary Narrator from the East Coast. Speaks with an East Coast accent. Voice is cool, confident, and collaborative."
+},
+{
+"id": "en-us-sola",
+"name": "Sola",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "West Coast",
+"persona": "Educational Tutor (Teacher)",
+"d": "31-year-old Teacher from the West Coast. Speaks with a West Coast accent. Voice is relaxed."
+},
+{
+"id": "en-us-storyteller-1",
+"name": "Storyteller 1",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "East Coast",
+"persona": "Storyteller & Narrator",
+"d": "57-year-old Storyteller from the East Coast. Speaks with an East Coast accent. Currently sitting next to you on the bus. Voice is warm and engaging."
+},
+{
+"id": "en-us-storyteller-10",
+"name": "Storyteller 10",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Storyteller & Narrator (Philosopher)",
+"d": "43-year-old Philosopher from the Northwest. Speaks with a Northwest accent. Currently sitting next to you on the bus. Tone is professional yet approachable."
+},
+{
+"id": "en-us-storyteller-11",
+"name": "Storyteller 11",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "East Coast",
+"persona": "Storyteller & Narrator (Philosopher)",
+"d": "53-year-old Philosopher from the East Coast. Speaks with an East Coast accent. Voice is light, airy, and precise"
+},
+{
+"id": "en-us-storyteller-12",
+"name": "Storyteller 12",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "West Coast",
+"persona": "Storyteller & Narrator",
+"d": "65-year-old Storyteller from the West Coast. Speaks with a West Coast accent. Voice is intimate talkshow."
+},
+{
+"id": "en-us-storyteller-13",
+"name": "Storyteller 13",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Storyteller & Narrator (Philosopher)",
+"d": "42-year-old Philosopher from the East Coast. Speaks with an East Coast accent. Voice is intimate talkshow."
+},
+{
+"id": "en-us-storyteller-14",
+"name": "Storyteller 14",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Storyteller & Narrator (Nature Documentary Narrator)",
+"d": "28-year-old Nature Documentary Narrator from the East Coast. Speaks with an East Coast accent. Voice is cool, confident, and collaborative."
+},
+{
+"id": "en-us-storyteller-2",
+"name": "Storyteller 2",
+"lang": "en-US",
+"g": "neutral",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "Character & Theatrical (Comedian)",
+"d": "34-year-old Comedian from the Gulf Coast. Speaks with a Gulf Coast accent. Currently at a meditation retreat. Voice is warm and engaging."
+},
+{
+"id": "en-us-storyteller-3",
+"name": "Storyteller 3",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "Character & Theatrical (Reality TV Star)",
+"d": "22-year-old Reality TV Star from the Gulf Coast. Speaks with a Gulf Coast accent. Voice is comforting someone who is stressed."
+},
+{
+"id": "en-us-storyteller-4",
+"name": "Storyteller 4",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "Character & Theatrical (Reality TV Star)",
+"d": "28-year-old Reality TV Star from the Gulf Coast. Speaks with a Gulf Coast accent. Currently at a meditation retreat. Tone is professional yet approachable."
+},
+{
+"id": "en-us-storyteller-5",
+"name": "Storyteller 5",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "Storyteller & Narrator (Nature Documentary Narrator)",
+"d": "25-year-old Nature Documentary Narrator from the Gulf Coast. Speaks with a Gulf Coast accent. Currently brainstorming in a meeting. Tone is professional yet approachable."
+},
+{
+"id": "en-us-storyteller-6",
+"name": "Storyteller 6",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Gulf Coast",
+"persona": "Storyteller & Narrator (Nature Documentary Narrator)",
+"d": "56-year-old Nature Documentary Narrator from the Gulf Coast. Speaks with a Gulf Coast accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-us-storyteller-7",
+"name": "Storyteller 7",
+"lang": "en-US",
+"g": "male",
+"p": "high",
+"accent": "Gulf Coast",
+"persona": "Storyteller & Narrator",
+"d": "40-year-old Storyteller from the Gulf Coast. Speaks with a Gulf Coast accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-us-storyteller-8",
+"name": "Storyteller 8",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Storyteller & Narrator (Nature Documentary Narrator)",
+"d": "40-year-old Nature Documentary Narrator from the East Coast. Speaks with an East Coast accent. Currently on podcast. Tone is professional yet approachable."
+},
+{
+"id": "en-us-storyteller-9",
+"name": "Storyteller 9",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Storyteller & Narrator (Nature Documentary Narrator)",
+"d": "55-year-old Nature Documentary Narrator from the East Coast. Speaks with an East Coast accent. Currently sitting next to you on the bus. Tone is professional yet approachable."
+},
+{
+"id": "en-us-tari",
+"name": "Tari",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Midwest",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "35-year-old Parent from the Midwest. Speaks with a Midwest accent. Currently in an oscar winning film. Sounds confident and clear."
+},
+{
+"id": "en-us-tavi",
+"name": "Tavi",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Gulf Coast",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Fashion Consultant)",
+"d": "28-year-old Fashion Consultant from the Gulf Coast. Speaks with a Gulf Coast accent. Voice is intimate talkshow."
+},
+{
+"id": "en-us-techagent-1",
+"name": "Tech Advisor 1",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "East Coast",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "60-year-old Tech Support Agent from the East Coast. Speaks with an East Coast accent. Currently on npr. Tone is professional yet approachable."
+},
+{
+"id": "en-us-techagent-10",
+"name": "Tech Advisor 10",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "30-year-old Tech Support Agent from the East Coast. Speaks with an East Coast accent. Voice is relaxed."
+},
+{
+"id": "en-us-techagent-11",
+"name": "Tech Advisor 11",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "East Coast",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "38-year-old Tech Support Agent from the East Coast. Speaks with an East Coast accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-us-techagent-12",
+"name": "Tech Advisor 12",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Portuguese-Accented English",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "65-year-old Tech Support Agent from Minas Gerais, Brazil. Speaks English with a Brazilian Portuguese accent. Tone is patient and helpful."
+},
+{
+"id": "en-us-techagent-2",
+"name": "Tech Advisor 2",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "East Coast",
+"persona": "Tech Support Agent / Tech Advisor (Architect)",
+"d": "34-year-old Architect from the East Coast. Speaks with an East Coast accent. Currently at a meditation retreat. Tone is professional yet approachable."
+},
+{
+"id": "en-us-techagent-3",
+"name": "Tech Advisor 3",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Tech Support Agent / Tech Advisor (Architect)",
+"d": "30-year-old Architect from the Northwest. Speaks with a Northwest accent. Currently at an appointment. Sounds confident and clear."
+},
+{
+"id": "en-us-techagent-4",
+"name": "Tech Advisor 4",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Tech Support Agent / Tech Advisor (Architect)",
+"d": "48-year-old Architect from the East Coast. Speaks with an East Coast accent. Voice is cool, confident, and collaborative."
+},
+{
+"id": "en-us-techagent-5",
+"name": "Tech Advisor 5",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Gulf Coast",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "35-year-old Tech Support Agent from the Gulf Coast. Speaks with a Gulf Coast accent. Currently in a bookstore. Tone is professional yet approachable."
+},
+{
+"id": "en-us-techagent-6",
+"name": "Tech Advisor 6",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "East Coast",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "35-year-old Tech Support Agent from the East Coast. Speaks with an East Coast accent. Currently in an oscar winning film. Sounds confident and clear."
+},
+{
+"id": "en-us-techagent-7",
+"name": "Tech Advisor 7",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Inland Southern",
+"persona": "Tech Support Agent / Tech Advisor (Architect)",
+"d": "47-year-old Architect from the Inland South. Speaks with an Inland Southern accent. Currently at an appointment. Voice is warm and engaging."
+},
+{
+"id": "en-us-techagent-8",
+"name": "Tech Advisor 8",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "35-year-old Tech Support Agent from the East Coast. Speaks with an East Coast accent. Currently in an oscar winning film. Sounds confident and clear."
+},
+{
+"id": "en-us-techagent-9",
+"name": "Tech Advisor 9",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Tech Support Agent / Tech Advisor (Architect)",
+"d": "41-year-old Architect from the East Coast. Speaks with an East Coast accent. Voice is crisp and eager."
+},
+{
+"id": "en-us-tova",
+"name": "Tova",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Northwest",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "36-year-old Lawyer from the Northwest. Speaks with a Northwest accent. Voice is textured, resonant, and soothing."
+},
+{
+"id": "en-us-training-1",
+"name": "Training Voiceover 1",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "East Coast",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "47-year-old Cooking Show Host from the East Coast. Speaks with an East Coast accent. Currently at a meditation retreat. Voice is warm and engaging."
+},
+{
+"id": "en-us-training-10",
+"name": "Training Voiceover 10",
+"lang": "en-US",
+"g": "neutral",
+"p": "high",
+"accent": "East Coast",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "30-year-old Cooking Show Host from the East Coast. Speaks with an East Coast accent. Voice is comforting someone who is stressed."
+},
+{
+"id": "en-us-training-11",
+"name": "Training Voiceover 11",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Midwest",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "22-year-old Cooking Show Host from the Midwest. Speaks with a Midwest accent. Voice is cool, confident, and collaborative."
+},
+{
+"id": "en-us-training-2",
+"name": "Training Voiceover 2",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "48-year-old Cooking Show Host from the Gulf Coast. Speaks with a Gulf Coast accent. Voice is relaxed."
+},
+{
+"id": "en-us-training-3",
+"name": "Training Voiceover 3",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "54-year-old Instructional Video Host from the East Coast. Speaks with an East Coast accent. Voice is highly approachable."
+},
+{
+"id": "en-us-training-4",
+"name": "Training Voiceover 4",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "East Coast",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "26-year-old Cooking Show Host from the East Coast. Speaks with an East Coast accent. Voice is fast-paced, articulate, energetic."
+},
+{
+"id": "en-us-training-5",
+"name": "Training Voiceover 5",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "West Coast",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "45-year-old Cooking Show Host from the West Coast. Speaks with a West Coast accent. Voice is deep, velvety, and unhurried."
+},
+{
+"id": "en-us-training-6",
+"name": "Training Voiceover 6",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Midwest",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "27-year-old Cooking Show Host from the Midwest. Speaks with a Midwest accent. Currently in a bookstore. Sounds confident and clear."
+},
+{
+"id": "en-us-training-7",
+"name": "Training Voiceover 7",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "East Coast",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "29-year-old Cooking Show Host from the East Coast. Speaks with an East Coast accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-us-training-8",
+"name": "Training Voiceover 8",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Gulf Coast",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "23-year-old Instructional Video Host from the Gulf Coast. Speaks with a Gulf Coast accent. Voice is intimate talkshow."
+},
+{
+"id": "en-us-training-9",
+"name": "Training Voiceover 9",
+"lang": "en-US",
+"g": "neutral",
+"p": "low",
+"accent": "Inland Southern",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "45-year-old Instructional Video Host from the Inland South. Speaks with an Inland Southern accent. Tone is reflective, calm, and reassuring"
+},
+{
+"id": "en-us-tutor-1",
+"name": "Tutor 1",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Educational Tutor (Writing Tutor)",
+"d": "30-year-old Writing Tutor from the East Coast. Speaks with an East Coast accent. Voice is clear, medium-pitch, and friendly."
+},
+{
+"id": "en-us-tutor-10",
+"name": "Tutor 10",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Inland Southern",
+"persona": "Educational Tutor (Music Teacher)",
+"d": "22-year-old Music Teacher from the Inland South. Speaks with an Inland Southern accent. Voice is natural and clear."
+},
+{
+"id": "en-us-tutor-11",
+"name": "Tutor 11",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "Educational Tutor (Teacher)",
+"d": "24-year-old Teacher from the Gulf Coast. Speaks with a Gulf Coast accent. Currently on npr. Sounds confident and clear."
+},
+{
+"id": "en-us-tutor-12",
+"name": "Tutor 12",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "West Coast",
+"persona": "Educational Tutor (Writing Tutor)",
+"d": "48-year-old Writing Tutor from the West Coast. Speaks with a West Coast accent. Voice is relaxed."
+},
+{
+"id": "en-us-tutor-13",
+"name": "Tutor 13",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Northwest",
+"persona": "Educational Tutor (Teacher)",
+"d": "59-year-old Teacher from the Northwest. Speaks with a Northwest accent. Currently on the phone. Sounds confident and clear."
+},
+{
+"id": "en-us-tutor-14",
+"name": "Tutor 14",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Northwest",
+"persona": "Tech Support Agent / Tech Advisor (Librarian)",
+"d": "61-year-old Librarian from the Northwest. Speaks with a Northwest accent. Voice is clear, medium-pitch, and friendly."
+},
+{
+"id": "en-us-tutor-15",
+"name": "Tutor 15",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Gulf Coast",
+"persona": "Educational Tutor (Professor)",
+"d": "55-year-old Professor from the Gulf Coast. Speaks with a Gulf Coast accent. Currently sitting next to you on an airplane. Tone is professional yet approachable."
+},
+{
+"id": "en-us-tutor-16",
+"name": "Tutor 16",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Educational Tutor (Professor)",
+"d": "56-year-old Professor from the East Coast. Speaks with an East Coast accent. Currently in an oscar winning film. Sounds confident and clear."
+},
+{
+"id": "en-us-tutor-17",
+"name": "Tutor 17",
+"lang": "en-US",
+"g": "female",
+"p": "low",
+"accent": "Northwest",
+"persona": "Educational Tutor (Teacher)",
+"d": "26-year-old Teacher from the Northwest. Speaks with a Northwest accent. Tone is peer-to-peer and curious"
+},
+{
+"id": "en-us-tutor-18",
+"name": "Tutor 18",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Northwest",
+"persona": "Educational Tutor (Chess Instructor)",
+"d": "47-year-old Chess Instructor from the Northwest. Speaks with a Northwest accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-us-tutor-19",
+"name": "Tutor 19",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Midwest",
+"persona": "Educational Tutor (Chess Instructor)",
+"d": "55-year-old Chess Instructor from the Midwest. Speaks with a Midwest accent. Currently on npr. Tone is professional yet approachable."
+},
+{
+"id": "en-us-tutor-2",
+"name": "Tutor 2",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Educational Tutor (Chess Instructor)",
+"d": "50-year-old Chess Instructor from the Northwest. Speaks with a Northwest accent. Currently in an oscar winning film. Voice is warm and engaging."
+},
+{
+"id": "en-us-tutor-20",
+"name": "Tutor 20",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "West Coast",
+"persona": "Educational Tutor (Music Teacher)",
+"d": "50-year-old Music Teacher from the West Coast. Speaks with a West Coast accent. Tone is enthusiastic, engaging, and fun"
+},
+{
+"id": "en-us-tutor-21",
+"name": "Tutor 21",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Northwest",
+"persona": "Tech Support Agent / Tech Advisor (Librarian)",
+"d": "46-year-old Librarian from the Northwest. Speaks with a Northwest accent. Voice is textured, resonant, and soothing."
+},
+{
+"id": "en-us-tutor-22",
+"name": "Tutor 22",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Educational Tutor (Writing Tutor)",
+"d": "39-year-old Writing Tutor from the Northwest. Speaks with a Northwest accent. Voice is engaging and empathic."
+},
+{
+"id": "en-us-tutor-23",
+"name": "Tutor 23",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "West Coast",
+"persona": "Tech Support Agent / Tech Advisor (Librarian)",
+"d": "55-year-old Librarian from the West Coast. Speaks with a West Coast accent. Currently sitting next to you on the bus. Sounds confident and clear."
+},
+{
+"id": "en-us-tutor-24",
+"name": "Tutor 24",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "West Coast",
+"persona": "Educational Tutor (Chess Instructor)",
+"d": "51-year-old Chess Instructor from the West Coast. Speaks with a West Coast accent. Voice is crisp and eager."
+},
+{
+"id": "en-us-tutor-25",
+"name": "Tutor 25",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "West Coast",
+"persona": "Educational Tutor (Writing Tutor)",
+"d": "53-year-old Writing Tutor from the West Coast. Speaks with a West Coast accent. Tone is conversational, slightly dry humor, and warm"
+},
+{
+"id": "en-us-tutor-3",
+"name": "Tutor 3",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Tech Support Agent / Tech Advisor (Librarian)",
+"d": "37-year-old Librarian from the Northwest. Speaks with a Northwest accent. Voice is clear, medium-pitch, and friendly."
+},
+{
+"id": "en-us-tutor-4",
+"name": "Tutor 4",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Educational Tutor (Writing Tutor)",
+"d": "24-year-old Writing Tutor from the Northwest. Speaks with a Northwest accent. Currently at an appointment. Sounds confident and clear."
+},
+{
+"id": "en-us-tutor-5",
+"name": "Tutor 5",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "East Coast",
+"persona": "Educational Tutor (Writing Tutor)",
+"d": "57-year-old Writing Tutor from the East Coast. Speaks with an East Coast accent. Currently on podcast. Voice is warm and engaging."
+},
+{
+"id": "en-us-tutor-6",
+"name": "Tutor 6",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Educational Tutor",
+"d": "22-year-old Tutor from the East Coast. Speaks with an East Coast accent. Voice is engaging and empathic."
+},
+{
+"id": "en-us-tutor-7",
+"name": "Tutor 7",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Educational Tutor (Chess Instructor)",
+"d": "42-year-old Chess Instructor from the Northwest. Speaks with a Northwest accent. Voice is resonant and witty."
+},
+{
+"id": "en-us-tutor-8",
+"name": "Tutor 8",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "East Coast",
+"persona": "Educational Tutor (Teacher)",
+"d": "36-year-old Teacher from the East Coast. Speaks with an East Coast accent. Currently in an indie film. Sounds confident and clear."
+},
+{
+"id": "en-us-tutor-9",
+"name": "Tutor 9",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "West Coast",
+"persona": "Educational Tutor (Writing Tutor)",
+"d": "65-year-old Writing Tutor from the West Coast. Speaks with a West Coast accent. Voice is light, airy, and precise"
+},
+{
+"id": "en-us-varo",
+"name": "Varo",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "Northwest",
+"persona": "Educational Tutor (Writing Tutor)",
+"d": "36-year-old Writing Tutor from the Northwest. Speaks with a Northwest accent. Voice is laid-back, encouraging, and chill."
+},
+{
+"id": "en-us-veda",
+"name": "Veda",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "Inland Southern",
+"persona": "Companion & Peer / Digital Assistant (Radio Host)",
+"d": "30-year-old Radio Host from the Inland South. Speaks with an Inland Southern accent. Voice is highly approachable."
+},
+{
+"id": "en-us-zali",
+"name": "Zali",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "Northwest",
+"persona": "Character & Theatrical (Comedian)",
+"d": "62-year-old Comedian from the Northwest. Speaks with a Northwest accent. Voice is engaging and empathic."
+},
+{
+"id": "en-us-zeno",
+"name": "Zeno",
+"lang": "en-US",
+"g": "male",
+"p": "high",
+"accent": "Northwest",
+"persona": "Character & Theatrical (Reality TV Star)",
+"d": "27-year-old Reality TV Star from the Northwest. Speaks with a Northwest accent. Voice is cool, confident, and collaborative."
+},
+{
+"id": "en-us-zuri",
+"name": "Zuri",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "East Coast",
+"persona": "High-Trust Advisor / Authoritative Advisor (Financial Advisor)",
+"d": "33-year-old Financial Advisor from the East Coast. Speaks with an East Coast accent. Voice is natural and clear."
+},
+{
+"id": "enceladus",
+"name": "Enceladus",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "Storyteller & Narrator",
+"d": "Breathy, intimate, and soft-spoken voice with a low pitch. Recommended for storytelling or intimate narrations."
+},
+{
+"id": "erinome",
+"name": "Erinome",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "General American",
+"persona": "Educational Tutor",
+"d": "Clear, articulate, and precise voice with a medium pitch. Recommended for training walkthroughs or instructions."
+},
+{
+"id": "fenrir",
+"name": "Fenrir",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "Video Voiceover & Host",
+"d": "Excitable, high-energy, and passionate voice with a lower-middle pitch. Recommended for sports clips or energetic intros."
+},
+{
+"id": "gacrux",
+"name": "Gacrux",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "General American",
+"persona": "High-Trust Advisor",
+"d": "Mature, authoritative, and professional voice with a medium pitch. Recommended for official announcements or serious presentations."
+},
+{
+"id": "iapetus",
+"name": "Iapetus",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "Tech Support Agent",
+"d": "Clear, crisp, and articulate voice with a lower-middle pitch. Recommended for help videos or onboarding walkthroughs."
+},
+{
+"id": "kore",
+"name": "Kore",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "General American",
+"persona": "News & Podcast Host",
+"d": "Firm, direct, and authoritative voice with a medium pitch. Recommended for news reports or official messages."
+},
+{
+"id": "laomedeia",
+"name": "Laomedeia",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "General American",
+"persona": "Advertising Pitch & Commerce",
+"d": "Upbeat, energetic, and positive voice with a higher pitch. Recommended for sales pitches or social media marketing."
+},
+{
+"id": "leda",
+"name": "Leda",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "General American",
+"persona": "Video Voiceover & Host",
+"d": "Youthful, vibrant, and energetic voice with a higher pitch. Recommended for pop culture updates or gaming content."
+},
+{
+"id": "orus",
+"name": "Orus",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "High-Trust Advisor",
+"d": "Firm, serious, and no-nonsense voice with a lower-middle pitch. Recommended for project reports or safety readouts."
+},
+{
+"id": "puck",
+"name": "Puck",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "Podcaster",
+"d": "Upbeat, energetic, and cheerful voice with a rich, approachable tone. Recommended for podcasts, conversational agents, entertainment reviews, or ads."
+},
+{
+"id": "pulcherrima",
+"name": "Pulcherrima",
+"lang": "en-US",
+"g": "neutral",
+"p": "medium",
+"accent": "General American",
+"persona": "Customer Support Agent",
+"d": "Forward, confident, and direct voice with a medium pitch. Recommended for sales calls or direct prompts."
+},
+{
+"id": "rasalgethi",
+"name": "Rasalgethi",
+"lang": "en-US",
+"g": "male",
+"p": "medium",
+"accent": "General American",
+"persona": "Educational Tutor",
+"d": "Informative and measured voice with a medium pitch. Recommended for history lectures or audiobooks."
+},
+{
+"id": "sadachbia",
+"name": "Sadachbia",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "News & Podcast Host",
+"d": "Lively, animated, and engaging voice with a low pitch. Recommended for daily digests or podcasts."
+},
+{
+"id": "sadaltager",
+"name": "Sadaltager",
+"lang": "en-US",
+"g": "male",
+"p": "medium",
+"accent": "General American",
+"persona": "Educational Tutor",
+"d": "Knowledgeable and steady voice with a medium pitch. Recommended for scientific explanations or deep dives."
+},
+{
+"id": "schedar",
+"name": "Schedar",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "Tech Support Agent",
+"d": "Even, balanced, and steady voice with a lower-middle pitch. Recommended for neutral scripts or documentation readouts."
+},
+{
+"id": "sulafat",
+"name": "Sulafat",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "General American",
+"persona": "Customer Support Agent",
+"d": "Warm, inviting, and comforting voice with a medium pitch. Recommended for onboarding screens or warm welcomes."
+},
+{
+"id": "umbriel",
+"name": "Umbriel",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "Companion & Peer",
+"d": "Easy-going, laid-back, and casual voice with a lower-middle pitch. Recommended for reviews or casual explainers."
+},
+{
+"id": "vindemiatrix",
+"name": "Vindemiatrix",
+"lang": "en-US",
+"g": "female",
+"p": "medium",
+"accent": "General American",
+"persona": "Coach & Motivational Guide",
+"d": "Gentle, mild, and calming voice with a medium pitch. Recommended for kids content or meditation videos."
+},
+{
+"id": "zephyr",
+"name": "Zephyr",
+"lang": "en-US",
+"g": "female",
+"p": "high",
+"accent": "General American",
+"persona": "Advertising Pitch & Commerce",
+"d": "Bright, positive, and forward-looking voice with a higher pitch. Recommended for showreels or product announcements."
+},
+{
+"id": "zubenelgenubi",
+"name": "Zubenelgenubi",
+"lang": "en-US",
+"g": "male",
+"p": "low",
+"accent": "General American",
+"persona": "Companion & Peer",
+"d": "Casual, conversational, and laid-back voice with a lower-middle pitch. Recommended for startup updates or casual pitches."
+},
+{
+"id": "en-gb-advisor-1",
+"name": "Authoritative Advisor 1",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "30-year-old Lawyer from Winchester. Speaks with a Winchester English accent. Currently at a meditation retreat. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-advisor-10",
+"name": "Authoritative Advisor 10",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Bristol English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "30-year-old Lawyer from Bristol. Speaks with a Bristol English accent. Tone is conversational, slightly dry humor, and warm"
+},
+{
+"id": "en-gb-advisor-11",
+"name": "Authoritative Advisor 11",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Glasgow English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "44-year-old Lawyer from Glasgow. Speaks with a Glasgow English accent. Currently on npr. Sounds confident and clear."
+},
+{
+"id": "en-gb-advisor-12",
+"name": "Authoritative Advisor 12",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Newcastle English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "43-year-old Lawyer from Newcastle. Speaks with a Newcastle English accent. Voice is engaging and empathic."
+},
+{
+"id": "en-gb-advisor-2",
+"name": "Authoritative Advisor 2",
+"lang": "en-GB",
+"g": "male",
+"p": "medium",
+"accent": "Manchester English",
+"persona": "Storyteller & Narrator (Lawyer)",
+"d": "44-year-old Lawyer from Manchester. Speaks with a Manchester English accent. Voice is highly approachable."
+},
+{
+"id": "en-gb-advisor-3",
+"name": "Authoritative Advisor 3",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Bristol English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "46-year-old Lawyer from Bristol. Speaks with a Bristol English accent. Currently sitting next to you on an airplane. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-advisor-4",
+"name": "Authoritative Advisor 4",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Winchester English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Financial Advisor)",
+"d": "30-year-old Financial Advisor from Winchester. Speaks with a Winchester English accent. Voice is textured, resonant, and soothing."
+},
+{
+"id": "en-gb-advisor-5",
+"name": "Authoritative Advisor 5",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Manchester English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Financial Advisor)",
+"d": "48-year-old Financial Advisor from Manchester. Speaks with a Manchester English accent. Currently in an indie film. Voice is warm and engaging."
+},
+{
+"id": "en-gb-advisor-6",
+"name": "Authoritative Advisor 6",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Financial Advisor)",
+"d": "46-year-old Financial Advisor from Winchester. Speaks with a Winchester English accent. Currently sitting next to you on the bus. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-advisor-7",
+"name": "Authoritative Advisor 7",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Newcastle English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "30-year-old Lawyer from Newcastle. Speaks with a Newcastle English accent. Voice is highly approachable."
+},
+{
+"id": "en-gb-advisor-8",
+"name": "Authoritative Advisor 8",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Doctor)",
+"d": "42-year-old Doctor from Winchester. Speaks with a Winchester English accent. Voice is crisp and eager."
+},
+{
+"id": "en-gb-advisor-9",
+"name": "Authoritative Advisor 9",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Glasgow English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "50-year-old Lawyer from Glasgow. Speaks with a Glasgow English accent. Voice is engaging and empathic."
+},
+{
+"id": "en-gb-assistant-1",
+"name": "Digital Assistant 1",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Winchester English",
+"persona": "Companion & Peer / Digital Assistant (Sibling)",
+"d": "35-year-old Sibling from Winchester. Speaks with a Winchester English accent. Voice is natural and clear."
+},
+{
+"id": "en-gb-assistant-10",
+"name": "Digital Assistant 10",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "32-year-old Parent from Winchester. Speaks with a Winchester English accent. Tone is enthusiastic, engaging, and fun"
+},
+{
+"id": "en-gb-assistant-11",
+"name": "Digital Assistant 11",
+"lang": "en-GB",
+"g": "neutral",
+"p": "high",
+"accent": "Bristol English",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "38-year-old Parent from Bristol. Speaks with a Bristol English accent. Voice is deep, velvety, and unhurried."
+},
+{
+"id": "en-gb-assistant-12",
+"name": "Digital Assistant 12",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Manchester English",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "38-year-old Parent from Manchester. Speaks with a Manchester English accent. Voice is highly approachable."
+},
+{
+"id": "en-gb-assistant-2",
+"name": "Digital Assistant 2",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Companion & Peer / Digital Assistant (Friend)",
+"d": "25-year-old Friend from Winchester. Speaks with a Winchester English accent. Currently on the phone. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-assistant-3",
+"name": "Digital Assistant 3",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Manchester English",
+"persona": "Storyteller & Narrator (Aunt/Uncle)",
+"d": "45-year-old Aunt/Uncle from Manchester. Speaks with a Manchester English accent. Voice is comforting someone who is stressed."
+},
+{
+"id": "en-gb-assistant-4",
+"name": "Digital Assistant 4",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "35-year-old Parent from Winchester. Speaks with a Winchester English accent. Currently in a bookstore. Sounds confident and clear."
+},
+{
+"id": "en-gb-assistant-5",
+"name": "Digital Assistant 5",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Glasgow English",
+"persona": "Companion & Peer / Digital Assistant (Friend)",
+"d": "62-year-old Friend from Glasgow. Speaks with a Glasgow English accent. Currently sitting next to you on an airplane. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-assistant-6",
+"name": "Digital Assistant 6",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Glasgow English",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "35-year-old Parent from Glasgow. Speaks with a Glasgow English accent. Voice is crisp and eager."
+},
+{
+"id": "en-gb-assistant-7",
+"name": "Digital Assistant 7",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Liverpool English",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "47-year-old Parent from Liverpool. Speaks with a Liverpool English accent. Voice is laid-back, encouraging, and chill."
+},
+{
+"id": "en-gb-assistant-8",
+"name": "Digital Assistant 8",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Bristol English",
+"persona": "Companion & Peer / Digital Assistant (Friend)",
+"d": "39-year-old Friend from Bristol. Speaks with a Bristol English accent. Voice is crisp and eager."
+},
+{
+"id": "en-gb-assistant-9",
+"name": "Digital Assistant 9",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Newcastle English",
+"persona": "Companion & Peer / Digital Assistant (Parent)",
+"d": "30-year-old Parent from Newcastle. Speaks with a Newcastle English accent. Tone is reflective, calm, and reassuring"
+},
+{
+"id": "en-gb-commercial-1",
+"name": "Commercial Voiceover 1",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Winchester English",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "23-year-old Influencer from Winchester. Speaks with a Winchester English accent. Voice is textured, resonant, and soothing."
+},
+{
+"id": "en-gb-commercial-2",
+"name": "Commercial Voiceover 2",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "26-year-old Influencer from Winchester. Speaks with a Winchester English accent. Currently sitting next to you on the bus. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-commercial-3",
+"name": "Commercial Voiceover 3",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Newcastle English",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "23-year-old Influencer from Newcastle. Speaks with a Newcastle English accent. Voice is deep, velvety, and unhurried."
+},
+{
+"id": "en-gb-commercial-4",
+"name": "Commercial Voiceover 4",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Glasgow English",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "24-year-old Influencer from Glasgow. Speaks with a Glasgow English accent. Currently at a meditation retreat. Sounds confident and clear."
+},
+{
+"id": "en-gb-commercial-5",
+"name": "Commercial Voiceover 5",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "26-year-old Influencer from Winchester. Speaks with a Winchester English accent. Voice is clear, medium-pitch, and friendly."
+},
+{
+"id": "en-gb-commercial-6",
+"name": "Commercial Voiceover 6",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "26-year-old Influencer from Winchester. Speaks with a Winchester English accent. Voice is comforting someone who is stressed."
+},
+{
+"id": "en-gb-commercial-7",
+"name": "Commercial Voiceover 7",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "27-year-old Influencer from Winchester. Speaks with a Winchester English accent. Voice is crisp and eager."
+},
+{
+"id": "en-gb-commercial-8",
+"name": "Commercial Voiceover 8",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Newcastle English",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "21-year-old Influencer from Newcastle. Speaks with a Newcastle English accent. Voice is textured, resonant, and soothing."
+},
+{
+"id": "en-gb-commercial-9",
+"name": "Commercial Voiceover 9",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Influencer)",
+"d": "25-year-old Influencer from Winchester. Speaks with a Winchester English accent. Voice is engaging and empathic."
+},
+{
+"id": "en-gb-concierge-1",
+"name": "Concierge 1",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Bristol English",
+"persona": "Concierge & EA (Executive Assistant)",
+"d": "37-year-old Executive Assistant from Bristol. Speaks with a Bristol English accent. Voice is deep, velvety, and unhurried."
+},
+{
+"id": "en-gb-concierge-10",
+"name": "Concierge 10",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Liverpool English",
+"persona": "Concierge & EA (Hotel Concierge)",
+"d": "64-year-old Hotel Concierge from Liverpool. Speaks with a Liverpool English accent. Voice is deep, velvety, and unhurried."
+},
+{
+"id": "en-gb-concierge-11",
+"name": "Concierge 11",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Bristol English",
+"persona": "Concierge & EA (Executive Assistant)",
+"d": "36-year-old Executive Assistant from Bristol. Speaks with a Bristol English accent. Currently at an appointment. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-concierge-12",
+"name": "Concierge 12",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Newcastle English",
+"persona": "Concierge & EA (Hotel Concierge)",
+"d": "57-year-old Hotel Concierge from Newcastle. Speaks with a Newcastle English accent. Voice is crisp and eager."
+},
+{
+"id": "en-gb-concierge-2",
+"name": "Concierge 2",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Concierge & EA (Executive Assistant)",
+"d": "31-year-old Executive Assistant from Winchester. Speaks with a Winchester English accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-gb-concierge-3",
+"name": "Concierge 3",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Manchester English",
+"persona": "Concierge & EA (Executive Assistant)",
+"d": "38-year-old Executive Assistant from Manchester. Speaks with a Manchester English accent. Currently on npr. Voice is warm and engaging."
+},
+{
+"id": "en-gb-concierge-4",
+"name": "Concierge 4",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Concierge & EA (Executive Assistant)",
+"d": "31-year-old Executive Assistant from Winchester. Speaks with a Winchester English accent. Currently in an oscar winning film. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-concierge-5",
+"name": "Concierge 5",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Concierge & EA (Executive Assistant)",
+"d": "31-year-old Executive Assistant from Winchester. Speaks with a Winchester English accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-gb-concierge-6",
+"name": "Concierge 6",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Winchester English",
+"persona": "Concierge & EA (Tour Guide)",
+"d": "28-year-old Tour Guide from Winchester. Speaks with a Winchester English accent. Currently sitting next to you on the bus. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-concierge-7",
+"name": "Concierge 7",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Winchester English",
+"persona": "Concierge & EA (Tour Guide)",
+"d": "58-year-old Tour Guide from Winchester. Speaks with a Winchester English accent. Currently on npr. Sounds confident and clear."
+},
+{
+"id": "en-gb-concierge-8",
+"name": "Concierge 8",
+"lang": "en-GB",
+"g": "male",
+"p": "medium",
+"accent": "Glasgow English",
+"persona": "Concierge & EA (Tour Guide)",
+"d": "62-year-old Tour Guide from Glasgow. Speaks with a Glasgow English accent. Currently in an indie film. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-concierge-9",
+"name": "Concierge 9",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Newcastle English",
+"persona": "Concierge & EA (Hotel Concierge)",
+"d": "25-year-old Hotel Concierge from Newcastle. Speaks with a Newcastle English accent. Currently brainstorming in a meeting. Sounds confident and clear."
+},
+{
+"id": "en-gb-csagent-1",
+"name": "Call Center Agent 1",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Manchester English",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "35-year-old Customer Service Agent from Manchester. Speaks with a Manchester English accent. Currently at a meditation retreat. Sounds confident and clear."
+},
+{
+"id": "en-gb-csagent-10",
+"name": "Call Center Agent 10",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "47-year-old Customer Service Agent from Winchester. Speaks with a Winchester English accent. Tone is enthusiastic, engaging, and fun"
+},
+{
+"id": "en-gb-csagent-11",
+"name": "Call Center Agent 11",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Liverpool English",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "36-year-old Customer Service Agent from Liverpool. Speaks with a Liverpool English accent. Voice is comforting someone who is stressed."
+},
+{
+"id": "en-gb-csagent-12",
+"name": "Call Center Agent 12",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Newcastle English",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "45-year-old Customer Service Agent from Newcastle. Speaks with a Newcastle English accent. Voice is light, airy, and precise"
+},
+{
+"id": "en-gb-csagent-13",
+"name": "Call Center Agent 13",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Bristol English",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "22-year-old Customer Service Agent from Bristol. Speaks with a Bristol English accent. Currently at an appointment. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-csagent-14",
+"name": "Call Center Agent 14",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Bristol English",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "57-year-old Customer Service Agent from Bristol. Speaks with a Bristol English accent. Voice is crisp and eager."
+},
+{
+"id": "en-gb-csagent-2",
+"name": "Call Center Agent 2",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Customer Service Agent)",
+"d": "33-year-old Customer Service Agent from Winchester. Speaks with a Winchester English accent. Tone is reflective, calm, and reassuring"
+},
+{
+"id": "en-gb-csagent-3",
+"name": "Call Center Agent 3",
+"lang": "en-GB",
+"g": "male",
+"p": "medium",
+"accent": "Manchester English",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "62-year-old Customer Service Agent from Manchester. Speaks with a Manchester English accent. Voice is cool, confident, and collaborative."
+},
+{
+"id": "en-gb-csagent-4",
+"name": "Call Center Agent 4",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Customer Service Agent)",
+"d": "35-year-old Customer Service Agent from Winchester. Speaks with a Winchester English accent. Tone is conversational, slightly dry humor, and warm"
+},
+{
+"id": "en-gb-csagent-5",
+"name": "Call Center Agent 5",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Liverpool English",
+"persona": "Customer Support Agent / Call Center Agent (Social Worker)",
+"d": "38-year-old Social Worker from Liverpool. Speaks with a Liverpool English accent. Currently on podcast. Voice is warm and engaging."
+},
+{
+"id": "en-gb-csagent-6",
+"name": "Call Center Agent 6",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Winchester English",
+"persona": "Customer Support Agent / Call Center Agent (Social Worker)",
+"d": "23-year-old Social Worker from Winchester. Speaks with a Winchester English accent. Currently sitting on couch. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-csagent-7",
+"name": "Call Center Agent 7",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Customer Support Agent / Call Center Agent (Social Worker)",
+"d": "29-year-old Social Worker from Winchester. Speaks with a Winchester English accent. Voice is clear, medium-pitch, and friendly."
+},
+{
+"id": "en-gb-csagent-8",
+"name": "Call Center Agent 8",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Winchester English",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "22-year-old Customer Service Agent from Winchester. Speaks with a Winchester English accent. Currently sitting next to you on the bus. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-csagent-9",
+"name": "Call Center Agent 9",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Glasgow English",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Customer Service Agent)",
+"d": "27-year-old Customer Service Agent from Glasgow. Speaks with a Glasgow English accent. Voice is textured, resonant, and soothing."
+},
+{
+"id": "en-gb-podcaster-1",
+"name": "Podcaster 1",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Tech Support Agent / Tech Advisor (Radio Host)",
+"d": "31-year-old Radio Host from Winchester. Speaks with a Winchester English accent. Voice is intimate talkshow."
+},
+{
+"id": "en-gb-podcaster-10",
+"name": "Podcaster 10",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Companion & Peer / Digital Assistant (Podcast Interviewer)",
+"d": "48-year-old Podcast Interviewer from Winchester. Speaks with a Winchester English accent. Currently sitting on couch. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-podcaster-11",
+"name": "Podcaster 11",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Liverpool English",
+"persona": "Companion & Peer / Digital Assistant (Radio Host)",
+"d": "57-year-old Radio Host from Liverpool. Speaks with a Liverpool English accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-gb-podcaster-12",
+"name": "Podcaster 12",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Bristol English",
+"persona": "Companion & Peer / Digital Assistant (Podcast Interviewer)",
+"d": "58-year-old Podcast Interviewer from Bristol. Speaks with a Bristol English accent. Currently on npr. Sounds confident and clear."
+},
+{
+"id": "en-gb-podcaster-2",
+"name": "Podcaster 2",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Winchester English",
+"persona": "News & Podcast Host / Podcaster (Radio Host)",
+"d": "49-year-old Radio Host from Winchester. Speaks with a Winchester English accent. Currently in an indie film. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-podcaster-3",
+"name": "Podcaster 3",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Winchester English",
+"persona": "News & Podcast Host / Podcaster (Radio Host)",
+"d": "42-year-old Radio Host from Winchester. Speaks with a Winchester English accent. Currently at a meditation retreat. Sounds confident and clear."
+},
+{
+"id": "en-gb-podcaster-4",
+"name": "Podcaster 4",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "News & Podcast Host / Podcaster (Radio Host)",
+"d": "22-year-old Radio Host from Winchester. Speaks with a Winchester English accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-gb-podcaster-5",
+"name": "Podcaster 5",
+"lang": "en-GB",
+"g": "male",
+"p": "medium",
+"accent": "Glasgow English",
+"persona": "News & Podcast Host / Podcaster (Radio Host)",
+"d": "41-year-old Radio Host from Glasgow. Speaks with a Glasgow English accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-gb-podcaster-6",
+"name": "Podcaster 6",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Newcastle English",
+"persona": "News & Podcast Host / Podcaster (Podcast Interviewer)",
+"d": "31-year-old Podcast Interviewer from Newcastle. Speaks with a Newcastle English accent. Currently on the phone. Sounds confident and clear."
+},
+{
+"id": "en-gb-podcaster-7",
+"name": "Podcaster 7",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Manchester English",
+"persona": "Companion & Peer / Digital Assistant (Podcast Interviewer)",
+"d": "39-year-old Podcast Interviewer from Manchester. Speaks with a Manchester English accent. Voice is highly approachable."
+},
+{
+"id": "en-gb-podcaster-8",
+"name": "Podcaster 8",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Glasgow English",
+"persona": "News & Podcast Host / Podcaster (Podcast Interviewer)",
+"d": "37-year-old Podcast Interviewer from Glasgow. Speaks with a Glasgow English accent. Voice is relaxed."
+},
+{
+"id": "en-gb-podcaster-9",
+"name": "Podcaster 9",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Manchester English",
+"persona": "Companion & Peer / Digital Assistant (Podcast Interviewer)",
+"d": "45-year-old Podcast Interviewer from Manchester. Speaks with a Manchester English accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-gb-storyteller-1",
+"name": "Storyteller 1",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Bristol English",
+"persona": "Storyteller & Narrator (Nature Documentary Narrator)",
+"d": "27-year-old Nature Documentary Narrator from Bristol. Speaks with a Bristol English accent. Voice is comforting someone who is stressed."
+},
+{
+"id": "en-gb-storyteller-2",
+"name": "Storyteller 2",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Winchester English",
+"persona": "Storyteller & Narrator (Nature Documentary Narrator)",
+"d": "51-year-old Nature Documentary Narrator from Winchester. Speaks with a Winchester English accent. Voice is resonant and witty."
+},
+{
+"id": "en-gb-storyteller-3",
+"name": "Storyteller 3",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Newcastle English",
+"persona": "Storyteller & Narrator (Nature Documentary Narrator)",
+"d": "33-year-old Nature Documentary Narrator from Newcastle. Speaks with a Newcastle English accent. Currently on npr. Voice is warm and engaging."
+},
+{
+"id": "en-gb-storyteller-4",
+"name": "Storyteller 4",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Bristol English",
+"persona": "Storyteller & Narrator (Nature Documentary Narrator)",
+"d": "56-year-old Nature Documentary Narrator from Bristol. Speaks with a Bristol English accent. Voice is deep, velvety, and unhurried."
+},
+{
+"id": "en-gb-storyteller-5",
+"name": "Storyteller 5",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Newcastle English",
+"persona": "Storyteller & Narrator (Nature Documentary Narrator)",
+"d": "41-year-old Nature Documentary Narrator from Newcastle. Speaks with a Newcastle English accent. Voice is highly approachable."
+},
+{
+"id": "en-gb-techagent-1",
+"name": "Tech Advisor 1",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Bristol English",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "27-year-old Tech Support Agent from Bristol. Speaks with a Bristol English accent. Currently brainstorming in a meeting. Sounds confident and clear."
+},
+{
+"id": "en-gb-techagent-2",
+"name": "Tech Advisor 2",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Glasgow English",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "41-year-old Tech Support Agent from Glasgow. Speaks with a Glasgow English accent. Currently in an oscar winning film. Voice is warm and engaging."
+},
+{
+"id": "en-gb-techagent-3",
+"name": "Tech Advisor 3",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Glasgow English",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "55-year-old Tech Support Agent from Glasgow. Speaks with a Glasgow English accent. Tone is reflective, calm, and reassuring"
+},
+{
+"id": "en-gb-techagent-4",
+"name": "Tech Advisor 4",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Manchester English",
+"persona": "Tech Support Agent / Tech Advisor (Architect)",
+"d": "39-year-old Architect from Manchester. Speaks with a Manchester English accent. Voice is light, airy, and precise"
+},
+{
+"id": "en-gb-techagent-5",
+"name": "Tech Advisor 5",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Glasgow English",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "26-year-old Tech Support Agent from Glasgow. Speaks with a Glasgow English accent. Currently sitting on couch. Voice is warm and engaging."
+},
+{
+"id": "en-gb-techagent-6",
+"name": "Tech Advisor 6",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Manchester English",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "35-year-old Tech Support Agent from Manchester. Speaks with a Manchester English accent. Tone is conversational, slightly dry humor, and warm"
+},
+{
+"id": "en-gb-techagent-7",
+"name": "Tech Advisor 7",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Manchester English",
+"persona": "Tech Support Agent / Tech Advisor (Architect)",
+"d": "47-year-old Architect from Manchester. Speaks with a Manchester English accent. Currently brainstorming in a meeting. Sounds confident and clear."
+},
+{
+"id": "en-gb-techagent-8",
+"name": "Tech Advisor 8",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Manchester English",
+"persona": "Tech Support Agent / Tech Advisor (Architect)",
+"d": "43-year-old Architect from Manchester. Speaks with a Manchester English accent. Voice is cool, confident, and collaborative."
+},
+{
+"id": "en-gb-training-1",
+"name": "Training Voiceover 1",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "55-year-old Instructional Video Host from Winchester. Speaks with a Winchester English accent. Currently sitting next to you on the bus. Sounds confident and clear."
+},
+{
+"id": "en-gb-training-10",
+"name": "Training Voiceover 10",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Tech Support Agent / Tech Advisor (Cooking Show Host)",
+"d": "38-year-old Cooking Show Host from Winchester. Speaks with a Winchester English accent. Currently in an oscar winning film. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-training-11",
+"name": "Training Voiceover 11",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Newcastle English",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "53-year-old Cooking Show Host from Newcastle. Speaks with a Newcastle English accent. Voice is relaxed."
+},
+{
+"id": "en-gb-training-12",
+"name": "Training Voiceover 12",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Bristol English",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "41-year-old Instructional Video Host from Bristol. Speaks with a Bristol English accent. Voice is fast-paced, articulate, energetic."
+},
+{
+"id": "en-gb-training-2",
+"name": "Training Voiceover 2",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "64-year-old Instructional Video Host from Winchester. Speaks with a Winchester English accent. Voice is natural and clear."
+},
+{
+"id": "en-gb-training-3",
+"name": "Training Voiceover 3",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "24-year-old Instructional Video Host from Winchester. Speaks with a Winchester English accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-gb-training-4",
+"name": "Training Voiceover 4",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Manchester English",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "26-year-old Instructional Video Host from Manchester. Speaks with a Manchester English accent. Voice is comforting someone who is stressed."
+},
+{
+"id": "en-gb-training-5",
+"name": "Training Voiceover 5",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Newcastle English",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "29-year-old Instructional Video Host from Newcastle. Speaks with a Newcastle English accent. Currently at an appointment. Sounds confident and clear."
+},
+{
+"id": "en-gb-training-6",
+"name": "Training Voiceover 6",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Liverpool English",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "61-year-old Instructional Video Host from Liverpool. Speaks with a Liverpool English accent. Currently in an oscar winning film. Voice is warm and engaging."
+},
+{
+"id": "en-gb-training-7",
+"name": "Training Voiceover 7",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Glasgow English",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "25-year-old Instructional Video Host from Glasgow. Speaks with a Glasgow English accent. Voice is comforting someone who is stressed."
+},
+{
+"id": "en-gb-training-8",
+"name": "Training Voiceover 8",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Glasgow English",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "41-year-old Instructional Video Host from Glasgow. Speaks with a Glasgow English accent. Currently on npr. Voice is warm and engaging."
+},
+{
+"id": "en-gb-training-9",
+"name": "Training Voiceover 9",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Manchester English",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "37-year-old Cooking Show Host from Manchester. Speaks with a Manchester English accent. Voice is bright, breezy, and youthful."
+},
+{
+"id": "en-gb-tutor-1",
+"name": "Tutor 1",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Tech Support Agent / Tech Advisor (Librarian)",
+"d": "29-year-old Librarian from Winchester. Speaks with a Winchester English accent. Currently sitting next to you on the bus. Sounds confident and clear."
+},
+{
+"id": "en-gb-tutor-10",
+"name": "Tutor 10",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Winchester English",
+"persona": "Tech Support Agent / Tech Advisor (Librarian)",
+"d": "58-year-old Librarian from Winchester. Speaks with a Winchester English accent. Voice is natural and clear."
+},
+{
+"id": "en-gb-tutor-11",
+"name": "Tutor 11",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Educational Tutor (Music Teacher)",
+"d": "59-year-old Music Teacher from Winchester. Speaks with a Winchester English accent. Currently in an oscar winning film. Voice is warm and engaging."
+},
+{
+"id": "en-gb-tutor-12",
+"name": "Tutor 12",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Storyteller & Narrator (Therapist)",
+"d": "32-year-old Therapist from Winchester. Speaks with a Winchester English accent. Voice is deep, velvety, and unhurried."
+},
+{
+"id": "en-gb-tutor-13",
+"name": "Tutor 13",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Storyteller & Narrator (Therapist)",
+"d": "33-year-old Therapist from Winchester. Speaks with a Winchester English accent. Voice is clear, medium-pitch, and friendly."
+},
+{
+"id": "en-gb-tutor-14",
+"name": "Tutor 14",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Educational Tutor",
+"d": "32-year-old Tutor from Winchester. Speaks with a Winchester English accent. Currently on the phone. Sounds confident and clear."
+},
+{
+"id": "en-gb-tutor-15",
+"name": "Tutor 15",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Manchester English",
+"persona": "Coach & Motivational Guide (Lifestyle Coach)",
+"d": "32-year-old Lifestyle Coach from Manchester. Speaks with a Manchester English accent. Currently on podcast. Voice is warm and engaging."
+},
+{
+"id": "en-gb-tutor-16",
+"name": "Tutor 16",
+"lang": "en-GB",
+"g": "male",
+"p": "medium",
+"accent": "Glasgow English",
+"persona": "Coach & Motivational Guide (Fitness Trainer)",
+"d": "53-year-old Fitness Trainer from Glasgow. Speaks with a Glasgow English accent. Currently on podcast. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-tutor-17",
+"name": "Tutor 17",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Newcastle English",
+"persona": "Educational Tutor (Professor)",
+"d": "24-year-old Professor from Newcastle. Speaks with a Newcastle English accent. Currently sitting next to you on an airplane. Voice is warm and engaging."
+},
+{
+"id": "en-gb-tutor-18",
+"name": "Tutor 18",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Newcastle English",
+"persona": "Coach & Motivational Guide (Fitness Trainer)",
+"d": "34-year-old Fitness Trainer from Newcastle. Speaks with a Newcastle English accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-gb-tutor-19",
+"name": "Tutor 19",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Companion & Peer / Digital Assistant (Mentor)",
+"d": "48-year-old Mentor from Winchester. Speaks with a Winchester English accent. Currently at a meditation retreat. Tone is professional yet approachable."
+},
+{
+"id": "en-gb-tutor-2",
+"name": "Tutor 2",
+"lang": "en-GB",
+"g": "male",
+"p": "medium",
+"accent": "Newcastle English",
+"persona": "Storyteller & Narrator (Fitness Trainer)",
+"d": "42-year-old Fitness Trainer from Newcastle. Speaks with a Newcastle English accent. Tone is peer-to-peer and curious"
+},
+{
+"id": "en-gb-tutor-20",
+"name": "Tutor 20",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Winchester English",
+"persona": "Companion & Peer / Digital Assistant (Mentor)",
+"d": "63-year-old Mentor from Winchester. Speaks with a Winchester English accent. Currently on npr. Sounds confident and clear."
+},
+{
+"id": "en-gb-tutor-21",
+"name": "Tutor 21",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Winchester English",
+"persona": "Companion & Peer / Digital Assistant (Mentor)",
+"d": "33-year-old Mentor from Winchester. Speaks with a Winchester English accent. Voice is crisp and eager."
+},
+{
+"id": "en-gb-tutor-3",
+"name": "Tutor 3",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Bristol English",
+"persona": "Storyteller & Narrator (Fitness Trainer) | Coach & Motivational Guide (Fitness Trainer)",
+"d": "29-year-old Fitness Trainer from Bristol. Speaks with a Bristol English accent. Voice is relaxed."
+},
+{
+"id": "en-gb-tutor-4",
+"name": "Tutor 4",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Educational Tutor (Teacher)",
+"d": "37-year-old Teacher from Winchester. Speaks with a Winchester English accent. Voice is textured, resonant, and soothing."
+},
+{
+"id": "en-gb-tutor-5",
+"name": "Tutor 5",
+"lang": "en-GB",
+"g": "female",
+"p": "medium",
+"accent": "Glasgow English",
+"persona": "Storyteller & Narrator (Therapist)",
+"d": "62-year-old Therapist from Glasgow. Speaks with a Glasgow English accent. Currently at an appointment. Sounds confident and clear."
+},
+{
+"id": "en-gb-tutor-6",
+"name": "Tutor 6",
+"lang": "en-GB",
+"g": "female",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Educational Tutor (Teacher)",
+"d": "54-year-old Teacher from Winchester. Speaks with a Winchester English accent. Voice is bright, breezy, and youthful."
+},
+{
+"id": "en-gb-tutor-7",
+"name": "Tutor 7",
+"lang": "en-GB",
+"g": "female",
+"p": "high",
+"accent": "Winchester English",
+"persona": "Coach & Motivational Guide (Mentor)",
+"d": "37-year-old Mentor from Winchester. Speaks with a Winchester English accent. Currently sitting next to you on an airplane. Voice is warm and engaging."
+},
+{
+"id": "en-gb-tutor-8",
+"name": "Tutor 8",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Tech Support Agent / Tech Advisor (Librarian)",
+"d": "49-year-old Librarian from Winchester. Speaks with a Winchester English accent. Voice is relaxed."
+},
+{
+"id": "en-gb-tutor-9",
+"name": "Tutor 9",
+"lang": "en-GB",
+"g": "male",
+"p": "low",
+"accent": "Winchester English",
+"persona": "Storyteller & Narrator (Counselor)",
+"d": "46-year-old Counselor from Winchester. Speaks with a Winchester English accent. Voice is crisp and eager."
+},
+{
+"id": "en-au-advisor-1",
+"name": "Authoritative Advisor 1",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "33-year-old Lawyer from Sydney Australia. Speaks with a Sydney Australia English accent. Currently sitting on couch. Tone is professional yet approachable."
+},
+{
+"id": "en-au-advisor-3",
+"name": "Authoritative Advisor 3",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Researcher)",
+"d": "46-year-old Researcher from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is cool, confident, and collaborative."
+},
+{
+"id": "en-au-advisor-5",
+"name": "Authoritative Advisor 5",
+"lang": "en-AU",
+"g": "female",
+"p": "medium",
+"accent": "Sydney English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "37-year-old Lawyer from Sydney Australia. Speaks with a Sydney Australia English accent. Currently at a meditation retreat. Tone is professional yet approachable."
+},
+{
+"id": "en-au-advisor-6",
+"name": "Authoritative Advisor 6",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Lawyer)",
+"d": "37-year-old Lawyer from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is light, airy, and precise"
+},
+{
+"id": "en-au-advisor-7",
+"name": "Authoritative Advisor 7",
+"lang": "en-AU",
+"g": "female",
+"p": "low",
+"accent": "Sydney English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Researcher)",
+"d": "40-year-old Researcher from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is intimate talkshow."
+},
+{
+"id": "en-au-advisor-8",
+"name": "Authoritative Advisor 8",
+"lang": "en-AU",
+"g": "female",
+"p": "high",
+"accent": "Sydney English",
+"persona": "High-Trust Advisor / Authoritative Advisor (Researcher)",
+"d": "43-year-old Researcher from Sydney Australia. Speaks with a Sydney Australia English accent. Currently on podcast. Sounds confident and clear."
+},
+{
+"id": "en-au-assistant-2",
+"name": "Digital Assistant 2",
+"lang": "en-AU",
+"g": "female",
+"p": "medium",
+"accent": "Sydney English",
+"persona": "Companion & Peer / Digital Assistant (Best Friend)",
+"d": "38-year-old Best Friend from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is intimate talkshow."
+},
+{
+"id": "en-au-assistant-6",
+"name": "Digital Assistant 6",
+"lang": "en-AU",
+"g": "neutral",
+"p": "high",
+"accent": "Sydney English",
+"persona": "Companion & Peer / Digital Assistant (Sibling)",
+"d": "55-year-old Sibling from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is laid-back, encouraging, and chill."
+},
+{
+"id": "en-au-assistant-7",
+"name": "Digital Assistant 7",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Tech Support Agent / Tech Advisor (Grandparent)",
+"d": "63-year-old Grandparent from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is comforting someone who is stressed."
+},
+{
+"id": "en-au-concierge-1",
+"name": "Concierge 1",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Concierge & EA (Tour Guide)",
+"d": "55-year-old Tour Guide from Sydney Australia. Speaks with a Sydney Australia English accent. Currently brainstorming in a meeting. Voice is warm and engaging."
+},
+{
+"id": "en-au-concierge-3",
+"name": "Concierge 3",
+"lang": "en-AU",
+"g": "female",
+"p": "medium",
+"accent": "Sydney English",
+"persona": "Concierge & EA (Executive Assistant)",
+"d": "33-year-old Executive Assistant from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is fast-paced, articulate, energetic."
+},
+{
+"id": "en-au-concierge-5",
+"name": "Concierge 5",
+"lang": "en-AU",
+"g": "female",
+"p": "medium",
+"accent": "Sydney English",
+"persona": "Concierge & EA (Tour Guide)",
+"d": "55-year-old Tour Guide from Sydney Australia. Speaks with a Sydney Australia English accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-au-concierge-6",
+"name": "Concierge 6",
+"lang": "en-AU",
+"g": "female",
+"p": "high",
+"accent": "Sydney English",
+"persona": "Concierge & EA (Hotel Concierge)",
+"d": "24-year-old Hotel Concierge from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is natural and clear."
+},
+{
+"id": "en-au-concierge-7",
+"name": "Concierge 7",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Concierge & EA (Executive Assistant)",
+"d": "34-year-old Executive Assistant from Sydney Australia. Speaks with a Sydney Australia English accent. Currently sitting next to you on the bus. Voice is warm and engaging."
+},
+{
+"id": "en-au-concierge-8",
+"name": "Concierge 8",
+"lang": "en-AU",
+"g": "male",
+"p": "medium",
+"accent": "Sydney English",
+"persona": "Concierge & EA (Tour Guide)",
+"d": "54-year-old Tour Guide from Sydney Australia. Speaks with a Sydney Australia English accent. Tone is objective, direct, and helpful"
+},
+{
+"id": "en-au-csagent-1",
+"name": "Call Center Agent 1",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "36-year-old Customer Service Agent from Sydney Australia. Speaks with a Sydney Australia English accent. Tone is enthusiastic, engaging, and fun"
+},
+{
+"id": "en-au-csagent-3",
+"name": "Call Center Agent 3",
+"lang": "en-AU",
+"g": "female",
+"p": "medium",
+"accent": "Sydney English",
+"persona": "Customer Support Agent / Call Center Agent (Customer Service Agent)",
+"d": "31-year-old Customer Service Agent from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is laid-back, encouraging, and chill."
+},
+{
+"id": "en-au-csagent-5",
+"name": "Call Center Agent 5",
+"lang": "en-AU",
+"g": "female",
+"p": "high",
+"accent": "Sydney English",
+"persona": "Customer Support Agent / Call Center Agent (Sales Associate)",
+"d": "26-year-old Sales Associate from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is fast-paced, articulate, energetic."
+},
+{
+"id": "en-au-podcaster-1",
+"name": "Podcaster 1",
+"lang": "en-AU",
+"g": "female",
+"p": "medium",
+"accent": "Sydney English",
+"persona": "News & Podcast Host / Podcaster (Podcast Interviewer)",
+"d": "28-year-old Podcast Interviewer from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is deep, velvety, and unhurried."
+},
+{
+"id": "en-au-podcaster-2",
+"name": "Podcaster 2",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "News & Podcast Host / Podcaster (Podcast Interviewer)",
+"d": "39-year-old Podcast Interviewer from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is clear, medium-pitch, and friendly."
+},
+{
+"id": "en-au-podcaster-3",
+"name": "Podcaster 3",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "News & Podcast Host / Podcaster (Podcast Interviewer)",
+"d": "38-year-old Podcast Interviewer from Sydney Australia. Speaks with a Sydney Australia English accent. Tone is reflective, calm, and reassuring"
+},
+{
+"id": "en-au-podcaster-4",
+"name": "Podcaster 4",
+"lang": "en-AU",
+"g": "female",
+"p": "high",
+"accent": "Sydney English",
+"persona": "News & Podcast Host / Podcaster (Radio Host)",
+"d": "37-year-old Radio Host from Sydney Australia. Speaks with a Sydney Australia English accent. Currently at a meditation retreat. Sounds confident and clear."
+},
+{
+"id": "en-au-podcaster-5",
+"name": "Podcaster 5",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Companion & Peer / Digital Assistant (Podcast Interviewer)",
+"d": "34-year-old Podcast Interviewer from Sydney Australia. Speaks with a Sydney Australia English accent. Currently sitting on couch. Sounds confident and clear."
+},
+{
+"id": "en-au-podcaster-6",
+"name": "Podcaster 6",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Companion & Peer / Digital Assistant (Podcast Interviewer)",
+"d": "47-year-old Podcast Interviewer from Sydney Australia. Speaks with a Sydney Australia English accent. Currently on npr. Tone is professional yet approachable."
+},
+{
+"id": "en-au-storyteller-1",
+"name": "Storyteller 1",
+"lang": "en-AU",
+"g": "female",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Storyteller & Narrator (Philosopher)",
+"d": "43-year-old Philosopher from Sydney Australia. Speaks with a Sydney Australia English accent. Tone is reflective, calm, and reassuring"
+},
+{
+"id": "en-au-storyteller-2",
+"name": "Storyteller 2",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Storyteller & Narrator",
+"d": "38-year-old Storyteller from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is bright, breezy, and youthful."
+},
+{
+"id": "en-au-storyteller-3",
+"name": "Storyteller 3",
+"lang": "en-AU",
+"g": "female",
+"p": "high",
+"accent": "Sydney English",
+"persona": "Storyteller & Narrator (Philosopher)",
+"d": "43-year-old Philosopher from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is cool, confident, and collaborative."
+},
+{
+"id": "en-au-storyteller-4",
+"name": "Storyteller 4",
+"lang": "en-AU",
+"g": "female",
+"p": "medium",
+"accent": "Sydney English",
+"persona": "Storyteller & Narrator (Philosopher)",
+"d": "26-year-old Philosopher from Sydney Australia. Speaks with a Sydney Australia English accent. Currently in a bookstore. Voice is warm and engaging."
+},
+{
+"id": "en-au-techagent-1",
+"name": "Tech Advisor 1",
+"lang": "en-AU",
+"g": "female",
+"p": "high",
+"accent": "Sydney English",
+"persona": "Tech Support Agent / Tech Advisor (Architect)",
+"d": "38-year-old Architect from Sydney Australia. Speaks with a Sydney Australia English accent. Currently at an appointment. Tone is professional yet approachable."
+},
+{
+"id": "en-au-techagent-3",
+"name": "Tech Advisor 3",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "24-year-old Tech Support Agent from Sydney Australia. Speaks with a Sydney Australia English accent. Currently in an oscar winning film. Tone is professional yet approachable."
+},
+{
+"id": "en-au-techagent-4",
+"name": "Tech Advisor 4",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Tech Support Agent / Tech Advisor (Architect)",
+"d": "45-year-old Architect from Sydney Australia. Speaks with a Sydney Australia English accent. Currently in a bookstore. Voice is warm and engaging."
+},
+{
+"id": "en-au-techagent-5",
+"name": "Tech Advisor 5",
+"lang": "en-AU",
+"g": "female",
+"p": "medium",
+"accent": "Sydney English",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "52-year-old Tech Support Agent from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is comforting someone who is stressed."
+},
+{
+"id": "en-au-techagent-6",
+"name": "Tech Advisor 6",
+"lang": "en-AU",
+"g": "female",
+"p": "high",
+"accent": "Sydney English",
+"persona": "Tech Support Agent / Tech Advisor (Architect)",
+"d": "42-year-old Architect from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is fast-paced, articulate, energetic."
+},
+{
+"id": "en-au-techagent-8",
+"name": "Tech Advisor 8",
+"lang": "en-AU",
+"g": "female",
+"p": "high",
+"accent": "Sydney English",
+"persona": "Tech Support Agent / Tech Advisor",
+"d": "33-year-old Tech Support Agent from Sydney Australia. Speaks with a Sydney Australia English accent. Currently on the phone. Voice is warm and engaging."
+},
+{
+"id": "en-au-training-1",
+"name": "Training Voiceover 1",
+"lang": "en-AU",
+"g": "female",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "37-year-old Cooking Show Host from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is energetic, colorful, and fast"
+},
+{
+"id": "en-au-training-4",
+"name": "Training Voiceover 4",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "34-year-old Cooking Show Host from Sydney Australia. Speaks with a Sydney Australia English accent. Tone is peer-to-peer and curious"
+},
+{
+"id": "en-au-training-5",
+"name": "Training Voiceover 5",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "25-year-old Cooking Show Host from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is deep, velvety, and unhurried."
+},
+{
+"id": "en-au-training-6",
+"name": "Training Voiceover 6",
+"lang": "en-AU",
+"g": "female",
+"p": "high",
+"accent": "Sydney English",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "57-year-old Cooking Show Host from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is light, airy, and precise"
+},
+{
+"id": "en-au-training-7",
+"name": "Training Voiceover 7",
+"lang": "en-AU",
+"g": "female",
+"p": "medium",
+"accent": "Sydney English",
+"persona": "Video Voiceover & Host / Training Voiceover (Instructional Video Host)",
+"d": "43-year-old Instructional Video Host from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is resonant and witty."
+},
+{
+"id": "en-au-training-8",
+"name": "Training Voiceover 8",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Video Voiceover & Host / Training Voiceover (Cooking Show Host)",
+"d": "28-year-old Cooking Show Host from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is crisp and eager."
+},
+{
+"id": "en-au-tutor-1",
+"name": "Tutor 1",
+"lang": "en-AU",
+"g": "female",
+"p": "high",
+"accent": "Sydney English",
+"persona": "Storyteller & Narrator (Therapist)",
+"d": "38-year-old Therapist from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is cool, confident, and collaborative."
+},
+{
+"id": "en-au-tutor-3",
+"name": "Tutor 3",
+"lang": "en-AU",
+"g": "female",
+"p": "medium",
+"accent": "Sydney English",
+"persona": "Educational Tutor (Teacher)",
+"d": "33-year-old Teacher from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is resonant and witty."
+},
+{
+"id": "en-au-tutor-4",
+"name": "Tutor 4",
+"lang": "en-AU",
+"g": "female",
+"p": "medium",
+"accent": "Sydney English",
+"persona": "Advertising Pitch & Commerce / Commercial Voiceover (Therapist)",
+"d": "26-year-old Therapist from Sydney Australia. Speaks with a Sydney Australia English accent. Voice is clear, medium-pitch, and friendly."
+},
+{
+"id": "en-au-tutor-5",
+"name": "Tutor 5",
+"lang": "en-AU",
+"g": "male",
+"p": "low",
+"accent": "Sydney English",
+"persona": "Educational Tutor (Professor)",
+"d": "57-year-old Professor from Sydney Australia. Speaks with a Sydney Australia English accent. Tone is conversational, slightly dry humor, and warm"
+}
+]
+}

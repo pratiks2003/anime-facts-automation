@@ -7,7 +7,7 @@ import vote from '@salesforce/apex/PublicSiteController.vote';
 import suggest from '@salesforce/apex/PublicSiteController.suggest';
 import { errorMessage, instagramEmbedUrl } from 'c/instaUtils';
 
-const INSTAGRAM = 'https://www.instagram.com/senpai.secrets.official/';
+const INSTAGRAM = 'https://www.instagram.com/unsent.anime/';
 const VOTED_KEY = 'senpai-voted-ideas';
 
 export default class InstaPublicSite extends LightningElement {
@@ -177,7 +177,7 @@ export default class InstaPublicSite extends LightningElement {
         this.suggestError = undefined;
         try {
             await suggest({ anime: this.suggestAnime, idea: this.suggestIdea });
-            this.suggestMessage = 'Thanks! Senpai will review your idea 👀';
+            this.suggestMessage = 'Thanks! Kon will carry your idea to the team 🦊✉️';
             this.suggestAnime = '';
             this.suggestIdea = '';
         } catch (e) {

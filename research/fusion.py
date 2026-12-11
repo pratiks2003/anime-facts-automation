@@ -26,7 +26,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from typing import Callable, Dict, List, Optional
 
-UA = {"User-Agent": "senpai-secrets-research/0.2 (anime trend research; personal)"}
+UA = {"User-Agent": "unsent-anime-research/0.2 (anime trend research; personal)"}
 
 def log(msg: str) -> None:
     print(f"[fusion] {msg}", file=sys.stderr, flush=True)

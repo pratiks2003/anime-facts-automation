@@ -1,0 +1,283 @@
+"""The Unsent letter Reel: spec checks, form catalogue, songs, the writer/critic loop, timing, pictures, and every
+form + layout built in a real browser (skipped where no browser is installed)."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+ROOT = Path(__file__).resolve().parent.parent
+FACTS = ["NAR-001", "NAR-002", "NAR-003"]
+
+
+def letter_json(**over):
+    d = {"title": "The letter Jiraiya never sent", "from": "Jiraiya", "to": "Naruto", "signature": "— Jiraiya",
+         "kind": "unsent", "form": "letter", "layout": 1,
+         "lines": [{"text": "Dear Naruto,", "emotion": "warm", "character": "Jiraiya", "moment": "Jiraiya smiling",
+                    "fact_ids": []},
+                   {"text": "Your name came from the hero of my first book.", "say": "Your name came from <sigh> the hero of my first book.",
+                    "emotion": "quiet", "character": "Naruto Uzumaki", "moment": "young Naruto", "fact_ids": ["NAR-001"]},
+                   {"text": "He is. He's you.", "emotion": "proud, breaking", "fact_ids": ["NAR-002"]}],
+         "voice": {"gender": "male", "age": "older", "pitch": "low", "accent": "any", "words": "gravelly warm"},
+         "songs": [{"title": "Blue Bird", "artist": "Ikimono-gakari"}], "music_mood": "bittersweet",
+         "caption": "Jiraiya's letter to Naruto\nWhat would you say back?", "hashtags": ["naruto", "#jiraiya"],
+         "first_comment": "He knew all along.", "youtube_title": "The letter Jiraiya never sent | Naruto"}
+    d.update(over)
+    return d
+
+
+class SpecTest(unittest.TestCase):
+    def test_a_good_letter_reads_clean(self):
+        from video.letters.spec import brief_of, caption_text, normalise
+
+        letter, notes = normalise(json.dumps(letter_json()), FACTS)
+        self.assertEqual(notes, [])
+        self.assertEqual(letter["form"], "letter")
+        self.assertEqual(letter["lines"][1]["say"], "Your name came from <sigh> the hero of my first book.")
+        self.assertEqual(letter["hashtags"], ["#naruto", "#jiraiya"])
+        self.assertIn("#naruto #jiraiya", caption_text(letter))
+        brief = brief_of(letter)
+        self.assertEqual((brief["gender"], brief["pitch"]), ("male", "low"))
+        self.assertNotIn("Jiraiya", json.dumps(brief), "no names in the voice brief (Google's guidance)")
+
+    def test_refuses_what_would_be_wrong_on_screen_or_untrue(self):
+        from video.letters.spec import LetterError, normalise
+
+        cases = {
+            "cites facts": letter_json(lines=[dict(l, fact_ids=["NAR-999"]) for l in letter_json()["lines"]]),
+            "no line cites": letter_json(lines=[dict(l, fact_ids=[]) for l in letter_json()["lines"]]),
+            "characters; at most": letter_json(lines=letter_json()["lines"][:2] + [{"text": "x " * 70, "fact_ids": ["NAR-001"]}]),
+            "not one the editor": letter_json(form="hologram"),
+            "title is": letter_json(title="A title far far too long to read in one single second on a phone"),
+            "lines; a letter": letter_json(lines=letter_json()["lines"][:2]),
+            "signature": letter_json(signature=""),
+        }
+        for why, d in cases.items():
+            with self.assertRaises(LetterError, msg=why) as ctx:
+                normalise(d, FACTS)
+            self.assertIn(why, str(ctx.exception))
+
+    def test_mechanical_repairs(self):
+        from video.letters.spec import normalise
+
+        d = letter_json(layout=7, lines=[dict(l, kind="system") for l in letter_json()["lines"]])
+        d["lines"][2]["say"] = "Something else entirely <whisper>"
+        letter, notes = normalise(d, FACTS)
+        self.assertEqual(letter["layout"], 1)                       # 7 % 3
+        self.assertTrue(all(l["kind"] == "" for l in letter["lines"]), "system popups only in the system form")
+        self.assertEqual(letter["lines"][2]["say"], "He is. He's you.", "the voice says what the screen shows")
+        letter, notes = normalise(letter_json(layout=1), FACTS, avoid_frames=["letter/1"])
+        self.assertEqual(letter["layout"], 0)
+        self.assertTrue(any("last Reel" in n for n in notes))
+
+    def test_recent_frames(self):
+        from video.letters.spec import recent_frames
+
+        rows = [{"Script_JSON__c": json.dumps({"form": "ema", "layout": 2})}, {"Script_JSON__c": "{}"}, {"Script_JSON__c": "x"}]
+        self.assertEqual(recent_frames(rows), ["ema/2"])
+
+
+class CatalogTest(unittest.TestCase):
+    def test_catalogue_matches_the_page(self):
+        from video.letters import catalog
+
+        js = (ROOT / "video/letters/forms.js").read_text() + (ROOT / "video/letters/forms_more.js").read_text()
+        layouts = catalog.page_layouts()
+        self.assertEqual(len(layouts), 23, "the owner's 23 forms (12 Dec)")
+        self.assertEqual(layouts, {f["name"]: f["layouts"] for f in catalog.FORMS})
+        self.assertEqual(set(catalog.INTRO), set(layouts))
+        for name in layouts:
+            self.assertRegex(js, rf"\n  {name}\(stage, C\)", f"forms.js builds {name}")
+
+    def test_prompt_templates_exist_and_take_the_request(self):
+        for name in ("Insta_Letter_Writer", "Insta_Letter_Critic", "Insta_Song_Scout"):
+            xml = (ROOT / f"force-app/main/default/genAiPromptTemplates/{name}.genAiPromptTemplate-meta.xml").read_text()
+            self.assertIn("{!$Input:request}", xml)
+            self.assertIn("Claude55Sonnet", xml)
+        perm = (ROOT / "force-app/main/default/permissionsets/InstaAgent_Integration.permissionset-meta.xml").read_text()
+        self.assertIn("<apexClass>LetterStudioResource</apexClass>", perm)
+
+
+class SongsTest(unittest.TestCase):
+    PAGES = [{"n": 1, "url": "https://x", "title": "Top edit songs", "text": "This month edits use Blue Bird by Ikimono-gakari "
+                                                                             "and Die With A Smile by Lady Gaga and Bruno Mars."}]
+
+    def test_only_songs_the_page_names_survive(self):
+        from pipeline.songs import verified
+
+        rows = [{"title": "Blue Bird", "artist": "Ikimono-gakari", "moods": ["nostalgic", "jazz"], "page": 1},
+                {"title": "Die With A Smile", "artist": "Lady Gaga", "page": 1},
+                {"title": "Unravel", "artist": "TK", "page": 1},                 # not on the page: invented
+                {"title": "Blue Bird", "artist": "Ikimono-gakari", "page": 1}]   # duplicate
+        out = verified(rows, self.PAGES)
+        self.assertEqual([s["title"] for s in out], ["Blue Bird", "Die With A Smile"])
+        self.assertEqual(out[0]["moods"], ["nostalgic"])
+
+    def test_instagram_match_is_exact(self):
+        from pipeline.songs import exact, licensed
+
+        self.assertTrue(exact({"title": "Blue Bird", "display_artist": "Ikimono-gakari"}, "Blue Bird", "Ikimono-gakari"))
+        self.assertTrue(exact({"title": "Blue Bird (Slowed)", "display_artist": "ikimono gakari"}, "Blue Bird", "Ikimono-gakari"))
+        self.assertFalse(exact({"title": "Blue Birds Fly", "display_artist": "Someone"}, "Blue Bird", "Ikimono-gakari"))
+        self.assertFalse(exact({"title": "Blue Bird", "display_artist": "Cover Band"}, "Blue Bird", "Ikimono-gakari"))
+
+        class IG:
+            calls = []
+
+            def search_audio(self, q):
+                self.calls.append(q)
+                return [{"audio_id": "9", "title": "Die With A Smile", "display_artist": "Lady Gaga, Bruno Mars",
+                         "duration_in_ms": 250000}] if "Smile" in q else []
+
+        ig = IG()
+        hit = licensed(ig, [{"title": "Blue Bird", "artist": "Ikimono-gakari"}, {"title": "Die With A Smile", "artist": "Lady Gaga"}])
+        self.assertEqual(hit["audio_id"], "9")
+        self.assertEqual(len(ig.calls), 2)
+
+    def test_scout_keeps_a_fresh_list_and_stores_proven_songs(self):
+        from datetime import datetime, timezone
+
+        from pipeline import songs
+
+        class SF:
+            def __init__(self, stored=None):
+                self.stored, self.put, self.posts = stored, None, []
+
+            def query(self, q):
+                return [{"Value__c": json.dumps(self.stored)}] if self.stored else []
+
+            def upsert(self, obj, key, val, fields):
+                self.put = json.loads(fields["Value__c"])
+
+            def apex_post(self, path, body):
+                self.posts.append(body)
+                return {"text": json.dumps({"songs": [{"title": "Blue Bird", "artist": "Ikimono-gakari", "page": 1}]})}
+
+        fresh = SF({"fetched_at": datetime.now(timezone.utc).isoformat(), "songs": [{"title": "A"}]})
+        self.assertEqual(songs.scout(fresh, engines=[lambda q, s: 1 / 0]), [{"title": "A"}])
+        self.assertEqual(fresh.posts, [])
+        old = SF()
+        engine = lambda q, since: [{"url": "https://x", "title": "t", "text": self.PAGES[0]["text"] * 3}]
+        out = songs.scout(old, engines=[engine])
+        self.assertEqual(out[0]["title"], "Blue Bird")
+        self.assertEqual(old.posts[0]["task"], "songs")
+        self.assertEqual(old.put["songs"][0]["artist"], "Ikimono-gakari")
+
+
+class WriterLoopTest(unittest.TestCase):
+    def test_writes_reviews_revises(self):
+        from pipeline.letter_reel import write_letter
+
+        replies = [json.dumps(letter_json(title="")),                                   # unusable: revised
+                   json.dumps(letter_json()),
+                   json.dumps({"pass": False, "facts_ok": True, "score": 6.5, "problems": [{"line": 2, "issue": "flat"}]}),
+                   json.dumps(letter_json(title="What Jiraiya never told Naruto")),
+                   json.dumps({"pass": True, "facts_ok": True, "score": 8.4})]
+        sent = []
+
+        class SF:
+            def apex_post(self, path, body):
+                sent.append(body)
+                return {"text": replies.pop(0)}
+
+        letter, review, calls = write_letter(SF(), {"anime": "Naruto", "facts": []}, FACTS, [])
+        self.assertEqual(letter["title"], "What Jiraiya never told Naruto")
+        self.assertEqual(review["score"], 8.4)
+        self.assertEqual([b["task"] for b in sent], ["write", "revise", "review", "revise", "review"])
+        self.assertEqual(sent[3]["notes"]["problems"][0]["issue"], "flat", "the critic's notes reach the writer")
+
+    def test_never_ships_unconfirmed_facts(self):
+        from pipeline.letter_reel import write_letter
+
+        class SF:
+            def apex_post(self, path, body):
+                return {"text": json.dumps(letter_json()) if body["task"] != "review" else
+                        json.dumps({"pass": False, "facts_ok": False, "score": 9})}
+
+        with self.assertRaises(RuntimeError):
+            write_letter(SF(), {"anime": "Naruto", "facts": []}, FACTS, [])
+
+        class Quoted(SF):
+            def apex_post(self, path, body):
+                return {"text": json.dumps(letter_json()) if body["task"] != "review" else json.dumps(
+                    {"pass": True, "facts_ok": True, "score": 9, "problems": [
+                        {"line": 2, "kind": "fact", "unsupported": "in the rain", "issue": "not in the facts"}]})}
+
+        with self.assertRaises(RuntimeError, msg="quoted unsupported words block the letter, whatever facts_ok says"):
+            write_letter(Quoted(), {"anime": "Naruto", "facts": []}, FACTS, [])
+
+    def test_a_fact_note_that_quotes_nothing_does_not_block(self):
+        from pipeline.letter_reel import write_letter
+
+        class SF:
+            def apex_post(self, path, body):
+                return {"text": json.dumps(letter_json()) if body["task"] != "review" else json.dumps(
+                    {"pass": False, "facts_ok": False, "score": 8.2, "problems": [
+                        {"line": 4, "kind": "fact", "issue": "BCS-001 supports this, so the fact holds"},
+                        {"line": 2, "kind": "fact", "unsupported": "kept their distance", "severity": "stretch",
+                         "issue": "the facts say unsettled"}]})}
+
+        letter, review, calls = write_letter(SF(), {"anime": "Naruto", "facts": []}, FACTS, [])
+        self.assertTrue(review["facts_ok"])
+        self.assertEqual(calls, 2, "passes at once: true facts, score 8.2")
+
+
+class TimingAndPicturesTest(unittest.TestCase):
+    def test_signed_before_kon_takes_it(self):
+        from video.letters.render import plan_timing
+
+        voice = SimpleNamespace(lines=[[{"w": "a", "s": 1.0, "e": 1.4}], [{"w": "b", "s": 2.0, "e": 9.0}]])
+        t = plan_timing({"signature": "— Jiraiya"}, voice)
+        self.assertGreater(t["sign_at"][0], 9.0)
+        self.assertGreaterEqual(t["take"], t["sign_at"][1] + 1.0)
+
+    def test_chooser_ranks_fit_then_quality_and_never_repeats(self):
+        from PIL import Image
+
+        from video.letters.pictures import Chooser, hex_hash
+
+        with tempfile.TemporaryDirectory() as d:
+            paths = []
+            for i, size in enumerate([(960, 540), (1920, 1080), (1920, 1080)]):
+                import numpy as np
+
+                noise = np.random.default_rng(i).integers(0, 255, (9, 16, 3), dtype=np.uint8)  # distinct fingerprints
+                im = Image.fromarray(noise).resize(size)
+                p = Path(d) / f"p{i}.jpg"
+                im.save(p)
+                paths.append(str(p))
+            pick = Chooser(recent=[hex_hash(paths[2])])
+            self.assertEqual(pick.best(paths), paths[1], "a sharper picture one place lower wins; a recent one never")
+            pick.take(paths[1])
+            self.assertEqual(pick.best(paths), paths[0])
+
+
+class PagesBuildTest(unittest.TestCase):
+    """Every form and layout builds in Chromium and passes its own checks (words in the safe area, fonts, pictures)."""
+
+    def test_every_layout(self):
+        try:
+            from playwright.sync_api import sync_playwright
+
+            from video.letters.render import browser_channel
+
+            with sync_playwright() as p:
+                p.chromium.launch(channel=browser_channel()).close()
+        except Exception as exc:
+            self.skipTest(f"no browser here ({type(exc).__name__})")
+        from PIL import Image
+
+        from video.letters.preview import run
+
+        with tempfile.TemporaryDirectory() as d:
+            for i, size in enumerate([(1280, 720), (1080, 1350), (1920, 1080), (900, 900), (1280, 720)]):
+                Image.new("RGB", size, (40 * i, 90, 160)).save(Path(d) / f"p{i}.jpg")
+            report = run(pics_dir=Path(d), out=Path(d) / "out")
+        self.assertTrue(report)
+        bad = {k: v for k, v in report.items() if v}
+        self.assertEqual(bad, {})
+
+
+if __name__ == "__main__":
+    unittest.main()

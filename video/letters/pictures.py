@@ -1,0 +1,164 @@
+"""Pictures for a letter Reel: one per line, chosen for the story, the best quality, never seen before.
+
+Owner, 12 Dec 2026: "don't repeat, choose the highest quality, rank them according to story fit and use those" and
+"no editing the image or transforming as we have plenty of original content". So a picture is only ever cropped to its
+frame (around its subject) and pushed in slowly by the page. No filters, tints, grades or blur.
+
+How
+---
+1. The letter becomes a "script" the existing picture library understands: one scene per line, its sentence and the
+   moment / character the Script Writer said it should show.
+2. video/picture_catalogue does the heavy lifting already proven on the old Reels: harvest() from every source (fan
+   wiki, official stills, AniList, MyAnimeList, ...), describe() each new picture once (Gemini looks at it and stores
+   who, what, period, shot, focus point, quality problems), match() picks per line the best fits (fit 6-10).
+3. Here: drop what the last Reels showed and anything repeated in this Reel, then rank each line's candidates by
+   story fit first, then quality (pixels on the side that has to fill the frame). A line that the library could not
+   match takes the best unused picture of the same character, then of the show.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional
+
+MIN_SHORT_SIDE = 720       # below this a picture shows its pixels at 1080 wide
+GOOD_SHORT_SIDE = 1080
+REPEAT_BITS = 8            # same as picture_catalogue.no_repeats
+
+
+def log(msg: str) -> None:
+    print(f"[letter pictures] {msg}", file=sys.stderr, flush=True)
+
+
+def as_script(letter: dict, anime: str) -> dict:
+    """The letter as the picture library's script: scene i = line i."""
+    scenes = []
+    for line in letter.get("lines") or []:
+        who = str(line.get("character") or letter.get("from") or "").strip()
+        moment = str(line.get("moment") or "").strip()
+        scenes.append({"narration": str(line.get("text") or ""), "image_subject": who,
+                       "shots": [{"subject": who, "scene": moment}] if (who or moment) else []})
+    script = {"anime": anime, "scenes": scenes,
+              "direction": {"topic": letter.get("title") or "", "brief": letter.get("picture_brief") or ""}}
+    if letter.get("episode"):
+        script["episode"] = letter["episode"]
+    return script
+
+
+def size_of(path: str) -> tuple:
+    from PIL import Image
+
+    try:
+        with Image.open(path) as im:
+            return im.size
+    except Exception:
+        return (0, 0)
+
+
+def quality(path: str) -> float:
+    """0..1: how well the picture survives 1080x1920 (its short side), with a small step for very small ones."""
+    w, h = size_of(path)
+    short = min(w, h)
+    if short < MIN_SHORT_SIDE * .55:
+        return 0.0
+    return min(1.0, short / GOOD_SHORT_SIDE)
+
+
+def focus_of(path: str) -> List[float]:
+    """Where the face / subject is (stored by the picture library when it described the picture)."""
+    from video.picture_catalogue import info
+
+    e = info(path) or {}
+    f = e.get("focus") or [.5, .4]
+    try:
+        return [min(.95, max(.05, float(f[0]))), min(.95, max(.05, float(f[1])))]
+    except (TypeError, ValueError, IndexError):
+        return [.5, .4]
+
+
+def hex_hash(path: str) -> Optional[str]:
+    from video.picture_catalogue import fingerprint
+
+    h = fingerprint(path)
+    return format(h, "016x") if h is not None else None
+
+
+class Chooser:
+    """Remembers what is taken (this Reel) and what the last Reels showed; ranks candidates."""
+
+    def __init__(self, recent: Iterable[str] = ()):
+        self.seen: List[int] = []
+        for h in recent or ():
+            try:
+                self.seen.append(int(str(h), 16))
+            except ValueError:
+                continue
+        self.used: set = set()
+
+    def fresh(self, path: str) -> bool:
+        from video.image_check import hamming
+        from video.picture_catalogue import fingerprint
+
+        if not path or path in self.used:
+            return False
+        fp = fingerprint(path)
+        return fp is not None and not any(hamming(fp, s) <= REPEAT_BITS for s in self.seen)
+
+    def take(self, path: str) -> None:
+        from video.picture_catalogue import fingerprint
+
+        self.used.add(path)
+        fp = fingerprint(path)
+        if fp is not None:
+            self.seen.append(fp)
+
+    def best(self, ranked: List[str]) -> Optional[str]:
+        """`ranked` is in story-fit order. Among the fresh ones, fit leads and quality breaks near-ties: a picture
+        one place lower that is much sharper wins; a sharp picture of the wrong moment never does (it is not listed)."""
+        fresh = [p for p in ranked if self.fresh(p) and quality(p) > 0]
+        if not fresh:
+            return None
+        score = {p: -i * .35 + quality(p) for i, p in enumerate(fresh)}
+        return max(fresh, key=lambda p: score[p])
+
+
+def choose(letter: dict, anime: str, cache: Path, gemini=None, recent: Iterable[str] = (),
+           sources=None, extra_records: Optional[List[dict]] = None) -> List[Dict]:
+    """[{path, focus, hash}] one per letter line, or raises LookupError when the Reel cannot be pictured well."""
+    from video import picture_catalogue as cat
+
+    script = as_script(letter, anime)
+    n = len(script["scenes"])
+    if sources is None:
+        from video.shots import ShotSources
+
+        sources = ShotSources(script, Path(cache), widen=2)
+    paths = cat.harvest(script, sources, extra_records)
+    if not paths:
+        raise LookupError(f"no usable pictures for {anime}")
+    cat.describe(paths, gemini, anime)
+    matched = cat.match(script, paths, gemini, [1] * n) or [[] for _ in range(n)]
+    usable = [p for p in paths if not (cat.info(p) or {}).get("quality")]
+    ok = set(usable)
+    matched = [[p for p in m if p in ok] for m in matched]   # a picture flagged text/watermark/cover never goes on screen
+    pick = Chooser(recent)
+    out: List[Optional[str]] = [None] * n
+    # the hook line first, then the rest in order: the first picture is what stops a thumb
+    for i in range(n):
+        out[i] = pick.best(matched[i])
+        if out[i]:
+            pick.take(out[i])
+    for i in range(n):
+        if out[i]:
+            continue
+        who = script["scenes"][i]["image_subject"].casefold()
+        same = [p for p in usable if who and any(who.split()[0] in c.casefold() for c in (cat.info(p) or {}).get("characters") or [])]
+        out[i] = pick.best(sorted(same, key=quality, reverse=True)) or pick.best(sorted(usable, key=quality, reverse=True))
+        if out[i]:
+            pick.take(out[i])
+            log(f"line {i + 1}: no exact match; best unused picture of {'the character' if out[i] in same else 'the show'}")
+    missing = [i + 1 for i, p in enumerate(out) if not p]
+    if missing:
+        raise LookupError(f"lines {missing} have no fresh picture")
+    return [{"path": p, "focus": focus_of(p), "hash": hex_hash(p), "size": list(size_of(p))} for p in out]

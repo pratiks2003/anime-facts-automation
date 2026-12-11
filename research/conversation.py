@@ -19,7 +19,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from typing import Callable, Dict, List
 
-UA = {"User-Agent": "Mozilla/5.0 (compatible; senpai-secrets-research/0.2)"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; unsent-anime-research/0.2)"}
 
 
 def log(msg: str) -> None:

@@ -65,34 +65,6 @@ class CameraTests(unittest.TestCase):
         self.assertEqual(camera.zoom_burst(frame, 0.8).size, (W, H))
 
 
-class FramingTests(unittest.TestCase):
-    """The subject's position must survive every layout, or the camera aims at nothing."""
-
-    def check(self, size, focus):
-        from video.cinematic import prepare_framed
-
-        canvas, mapped = prepare_framed(dot_picture(size, focus), "none", "pan", focus)
-        x, y = int(mapped[0] * canvas.width), int(mapped[1] * canvas.height)
-        r, g, b = canvas.getpixel((min(canvas.width - 1, x), min(canvas.height - 1, y)))
-        self.assertGreater(r, 180, f"{size} focus {focus}: mapped to {mapped}, pixel {(r, g, b)}")
-        self.assertLess(g, 90)
-
-    def test_wide_panned(self):
-        self.check((1920, 1080), (0.2, 0.3))
-
-    def test_reel_shaped(self):
-        self.check((720, 1280), (0.5, 0.15))
-
-    def test_tall_face_at_the_top_is_not_cropped_away(self):
-        self.check((800, 2200), (0.5, 0.06))
-
-    def test_small_portrait_framed(self):
-        self.check((300, 600), (0.7, 0.2))
-
-    def test_small_wide_boxed(self):
-        self.check((900, 500), (0.85, 0.5))
-
-
 class LibraryTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

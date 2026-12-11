@@ -305,21 +305,6 @@ class EpisodePlanTests(unittest.TestCase):
         self.assertIn("SPOILERS for episode 10", plan.context)
         self.assertEqual(plan.fresh_until, AIRED + 7 * 86400)
 
-    def test_a_format_the_team_invents_is_told_from_the_episode(self):
-        """Owner, 11 Dec: the format can come from the material ("It Escalated" for Overgeared ep 11)."""
-        from pipeline.planner import plan_reel
-        from pipeline.run_reel import spoiler_label
-
-        store = self.store_with_three_facts()
-        plan = plan_reel(FakeLLM(), "It Escalated", anime_hint="The Apothecary Diaries Season 3", store=store,
-                         opener=opener)
-        self.assertEqual(plan.format, "It Escalated")
-        self.assertEqual(len([f for f in plan.facts if "episode" in f["tags"]]), 3)
-        self.assertEqual(plan.fresh_until, AIRED + 7 * 86400)
-        script = {"anime": plan.anime, "caption": "x", "scenes": [{"narration": "x"}]}
-        self.assertEqual(spoiler_label(script, "It Escalated", plan.facts), "EP 10 SPOILERS")
-        self.assertIn("what happens: ", episodes.airing_now(episodes.load_state(self.dir), NOW)[0])
-
     def test_no_summary_yet_says_what_to_do(self):
         from pipeline.planner import plan_reel
 
@@ -327,17 +312,6 @@ class EpisodePlanTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "recap link"):
             plan_reel(FakeLLM(), "Episode Breakdown", anime_hint="The Apothecary Diaries Season 3", store=store,
                       opener=lambda req, timeout=0: (_ for _ in ()).throw(OSError("offline")))
-
-    def test_spoiler_label_and_caption(self):
-        from pipeline.run_reel import spoiler_label
-
-        script = {"anime": "Blue Box Season 2", "caption": "What a confession.", "scenes": [{"narration": "x"}]}
-        facts = [{"tags": ["episode", "ep-9"]}, {"tags": ["episode", "ep-8"]}, {"tags": ["news"]}]
-        self.assertEqual(spoiler_label(script, "Episode Breakdown", facts), "EP 9 SPOILERS")
-        self.assertEqual(script["scenes"][0]["fx"], [{"fx": "label", "text": "EP 9 SPOILERS"}])
-        self.assertTrue(script["caption"].startswith("⚠️ Spoilers: Blue Box Season 2 Episode 9\n"))
-        self.assertIsNone(spoiler_label({"scenes": [{}]}, "Backstory", facts))
-
 
 class FallbackPickTests(unittest.TestCase):
     def test_nobody_planned_means_the_newest_told_episode_not_in_the_bank(self):

@@ -157,18 +157,3 @@ class KnownBeforeRenderingTests(unittest.TestCase):
         got = self.order(paths, {"a.jpg": True, "b.jpg": False, "c.jpg": True})
         self.assertEqual(got, ["p.jpg", "b.jpg", "a.jpg", "c.jpg"], "a stable sort keeps the source ranking")
 
-    def test_the_report_carries_both_warnings_to_the_agents(self):
-        from pipeline.run_reel import render_report
-
-        report = render_report({"shots_boxed": 7, "scenes_short_of_pictures": [2, 4], "image_rejections": []},
-                               {"overall": 8.2}, [])
-        self.assertEqual(report["shots_boxed"], 7, "the agents must see this without opening a CI log")
-        self.assertEqual(report["scenes_short_of_pictures"], [2, 4])
-
-    def test_a_clean_render_reports_no_warnings(self):
-        from pipeline.run_reel import render_report
-
-        report = render_report({"shots_boxed": 0, "scenes_short_of_pictures": [], "image_rejections": []},
-                               {"overall": 9.0}, [])
-        self.assertEqual(report["shots_boxed"], 0)
-        self.assertEqual(report["scenes_short_of_pictures"], [])

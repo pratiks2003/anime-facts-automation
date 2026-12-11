@@ -40,7 +40,7 @@ MIN_SIDE = 400           # resolve_shots never uses smaller pictures either
 SHOT_TYPES = ("close-up", "medium", "wide", "group", "action", "setting", "object")
 BAD_QUALITY = ("cover", "text", "lowres", "watermark", "merch", "collage", "photo")
 
-DESCRIBE_PROMPT = """You are the picture librarian of "Senpai Secrets", an anime edit channel. These are candidate pictures for
+DESCRIBE_PROMPT = """You are the picture librarian of "Unsent", an anime Reels channel. These are candidate pictures for
 Reels about {anime}. Look at each numbered picture itself (ignore any file name) and describe it so an editor who cannot
 see it can pick it for the right sentence.
 For EVERY picture return:
@@ -51,13 +51,14 @@ For EVERY picture return:
 - "shot": one of close-up, medium, wide, group, action, setting, object.
 - "mood": one or two words (tense, sad, funny, triumphant, calm, dark...).
 - "focus": [x, y] - where the main face or subject is, as fractions 0-1 of the picture's width and height.
-- "quality": null, or one of cover (book/volume/poster with title), text (mostly text), lowres (blurry/pixelated),
+- "quality": null, or one of cover (book/volume/poster with title), text (mostly text, OR a title card, logo, episode
+  title or big lettering laid over the picture, in any language), lowres (blurry/pixelated),
   watermark (another creator's logo or burned-in subtitles), merch, collage (several panels/pictures in one), photo
   (real-world photo / live action).
 Return ONLY JSON: {{"pictures": [{{"n": number, "characters": [str], "what": str, "period": str, "shot": str,
 "mood": str, "focus": [x, y], "quality": str|null}}]}}"""
 
-MATCH_PROMPT = """You are the photo editor of "Senpai Secrets", cutting a Reel about {anime}.
+MATCH_PROMPT = """You are the photo editor of "Unsent", cutting a Reel about {anime}.
 The Planner's direction: {direction}
 Below are the Reel's scenes - the sentence spoken over each and the shots the Visual Director asked for - and the
 picture library: every picture we have for this show, described by someone who looked at it.

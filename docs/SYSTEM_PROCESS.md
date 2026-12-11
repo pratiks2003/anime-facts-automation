@@ -1,4 +1,4 @@
-# Senpai Secrets: end-to-end system process (living document)
+# Unsent (was Senpai Secrets): end-to-end system process (living document)
 
 > **What this is:** how one Reel is made today, step by step, who decides each step (an agent or code), and what is
 > known to be weak. Every session that changes the system updates the step it touched AND adds a line to the
@@ -17,6 +17,27 @@
 `[GEMINI-PY]` decided by a Gemini call inside the Python pipeline (smart work outside Salesforce = migration gap).
 
 ---
+
+## 0b. Since 12 Dec 2026: Unsent (@unsent.anime), letter Reels
+Every Reel slot except Carousel now runs `pipeline/letter_reel.py` (run_reel.generate dispatches to it). Sections 2.3-2.7
+below describe the old fact Reels and stay only until the old code is removed.
+1. Direction `[AGENT]`: the Showrunner's directive (show, topic, notes, hooks); else the current-season pick `[CODE]`.
+2. Facts `[CODE]`: `plan_reel(..., "Letter")` gathers verified facts with ids.
+3. Songs `[AGENT]`: `pipeline/songs.py` searches the web (Tavily/Exa) for songs used in anime edits (anime and normal
+   songs); template Insta_Song_Scout keeps only titles found in the cited pages; stored in playbook `edit_songs`, refreshed after 6 days.
+4. Letter `[AGENT]`: LetterStudioResource (`/insta/studio/letter`). Insta_Letter_Writer writes (form, layout, lines with
+   fact ids, emotion notes, voice brief, signature, caption); Insta_Letter_Critic checks facts strictly (a fact problem
+   blocks only when it quotes "invented" words; "stretch" is a note) and craft; up to 3 revisions. `video/letters/spec.py`
+   checks the shape (lengths, fact ids, allowed voice tags, frame not the same as the newest letter).
+5. Voice `[CODE]`: `video/letters/voice.py`, Gemini TTS with emotion notes (no names/ages/accents in the style, per Google's
+   guide); Kokoro locally. One take, every word timed.
+6. Pictures `[CODE]`: `video/letters/pictures.py`: originals only, no repeats (fingerprints of recent Reels), ranked by
+   story fit then quality, never upscaled past 1.6x (a wide still becomes a sharp band).
+7. Page `[CODE]`: `video/letters/` (engine.js, forms.js, forms_more.js, kon.js): 23 forms x 3 layouts
+   (`catalog.py` is what the writer reads), per-form sound (`render.py` foley/sound_events), Kon's ending.
+   `python -m video.letters.preview --pics DIR` renders contact sheets of every layout with the page's own checks.
+8. Look `[GEMINI-PY]`: Gemini looks at frames of the finished Reel (Edit_Score). Then the same gate, bank and publish as before.
+   Instagram gets an exact licensed match for a scouted song (Actions only); YouTube/Facebook keep the library music.
 
 ## 1. The loop at a glance
 ```
@@ -216,6 +237,7 @@ Python executes and reports back.
 ---
 
 ## 4. Change log (newest first; one line per change, with commit)
+- 12 Dec 2026: Unsent letter Reels (section 0b): letter engine with 23 forms (owner's list) x 3 layouts, Kon ending, sounds per form, letter writer/critic/song scout templates, LetterStudioResource, song scout + Instagram licensed match, picture chooser, Format "Letter", rebrand text (site, admin, Community Manager), Showrunner mission for Unsent. Critic fact rule: only quoted "invented" words block a letter.
 - 11 Dec 2026: Scene types: 32 types in video/webkit/types.js (House.use / House.catalogue), audit counts panels and skips motion in face checks, House.map screen maps sent with revise notes, Gemini checker judges viewer-visible faults only, template Insta_Edit_Director _4 (screen maps, fill rule) and _5 (types, briefs), render report records the type per scene, tests/test_scene_types.py. Time budget: 20 min for the whole Edit Director (EDIT_DIRECTOR_BUDGET); past it, no more fix rounds and unclean scenes keep the classic edit (a local test took 62 min; reel.yml allows 75 for everything). Manga panels wait as blurred teasers instead of blank frames.
 - 11 Dec 2026: Edit Director live: template Insta_Edit_Director _3, EditStudioResource (+test, permission set), kit audit/grid/strings, recorder, composite renderer, Senpai eyes + gobble ending replace the sticker, reel.yml installs Chromium, EditorCapabilities (edit_director, senpai), render report edit_director, Showrunner v59 (Planner brief steers built scenes; Editor reads edit_director).
 - 11 Dec 2026: Script Writer _19 + Creative Director _9 deployed with tools/deploy_prompts.py: face, PAY IT OFF, NEWCOMER, SHARE rules now live (verified by retrieving from the org).

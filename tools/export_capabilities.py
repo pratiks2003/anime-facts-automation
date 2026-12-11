@@ -1,4 +1,4 @@
-"""Write the editor capability manifest (video/editing.py) into the Salesforce static resource the agents read.
+"""Write the letter editor capability manifest (video/editing.py) into the Salesforce static resource the agents read.
 
   python -m tools.export_capabilities   # then deploy force-app/main/default/staticresources/EditorCapabilities.*
 """

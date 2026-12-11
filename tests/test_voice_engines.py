@@ -686,15 +686,6 @@ class YouTubeCreditTests(unittest.TestCase):
         self.assertLessEqual(len(long["snippet"]["description"]), 4800)
         self.assertTrue(long["snippet"]["description"].endswith("Voice: X"))
 
-    def test_credit_survives_to_posting_time(self):
-        from pipeline.run_reel import render_report, stored_voice_credit
-        report = render_report({"voice_engine": "pocket", "voice_credit": tts.voice_credit("pocket")}, {}, [])
-        row = {"Render_Report__c": json.dumps(report)}
-        self.assertEqual(stored_voice_credit(row), "Voice: Kyutai Pocket TTS (CC BY 4.0)")
-        self.assertEqual(stored_voice_credit({"Render_Report__c": json.dumps(render_report({"voice_engine": "qwen"}, {}, []))}), "")
-        self.assertEqual(stored_voice_credit({"Render_Report__c": "not json"}), "")
-        self.assertEqual(stored_voice_credit({}), "")
-
     def test_upload_passes_credit_to_metadata(self):
         from integrations import youtube
         with mock.patch.object(youtube, "access_token", return_value="t"), \
@@ -703,13 +694,6 @@ class YouTubeCreditTests(unittest.TestCase):
                 youtube.upload_short(Path(f.name), "cap", "One Piece", opener=mock.Mock(side_effect=RuntimeError("offline")),
                                      credit="Voice: X")
         self.assertEqual(meta.call_args[0][3], "Voice: X")
-
-
-class FeatureTagTests(unittest.TestCase):
-    def test_engine_lands_in_scoreboard_features(self):
-        from pipeline.run_reel import reel_features
-        tags = reel_features({"scenes": [{"narration": "Hi."}]}, {}, 40.0, False, {}, "", "edge")
-        self.assertIn("engine=edge", tags)
 
 
 if __name__ == "__main__":

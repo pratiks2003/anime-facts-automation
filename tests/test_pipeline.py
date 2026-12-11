@@ -268,65 +268,11 @@ class StudioAndQATests(unittest.TestCase):
         return {"script": script, "quality": {"overall": 8.7}, "fact_check": {"pass": True, "issues": []}, "calls": 4,
                 "production": {"voice": "bm_george", "speed": 1.15, "music_mood": "mystery", "music_keywords": "dark ambient"}}
 
-    def test_agent_script_applies_production_brief(self):
-        from pipeline.studio import agent_script
-
-        class SF:
-            def apex_post(s, path, payload):
-                self.assertEqual(path, "insta/studio/script")
-                self.assertEqual(payload["facts"][0]["id"], "NEWS-001")
-                return self.studio_reply()
-
-        r = agent_script(SF(), "R-1", "This Week's Drops", "Anime", self.facts())
-        s = r["script"]
-        self.assertEqual((s["voice"], s["speed"], s["mood"], s["music_keywords"]), ("bm_george", 1.15, "mystery", "dark ambient"))
-        self.assertEqual(s["id"], "R-1")
-
-    def test_agent_script_rejected_when_code_rules_fail(self):
-        from pipeline.studio import StudioError, agent_script
-
-        class SF:
-            def apex_post(s, path, payload):
-                reply = self.studio_reply()
-                reply["script"]["scenes"][1]["knowledge_ids"] = ["MADE-UP-1"]
-                return reply
-
-        with self.assertRaises(StudioError):
-            agent_script(SF(), "R-1", "This Week's Drops", "Anime", self.facts())
-
     def short_reply(self):
         reply = self.studio_reply()
         for scene in reply["script"]["scenes"]:
             scene["narration"] = "Short line here, fans."
         return reply
-
-    def test_agent_script_revises_once_when_only_length_misses(self):
-        from pipeline.studio import agent_script
-
-        calls = []
-
-        class SF:
-            def apex_post(s, path, payload):
-                calls.append(path)
-                if path == "insta/studio/script":
-                    return self.short_reply()
-                self.assertIn("narration has 12 words", payload["issues"][0])
-                return {"script": self.studio_reply()["script"], "quality": {"overall": 8.1}, "fact_check": {"pass": True}}
-
-        r = agent_script(SF(), "R-1", "This Week's Drops", "Anime", self.facts())
-        self.assertEqual(calls, ["insta/studio/script", "insta/studio/revise"])
-        self.assertEqual(r["quality"]["overall"], 8.1)
-        self.assertEqual(r["script"]["voice"], "bm_george")  # production brief kept from the first reply
-
-    def test_agent_script_length_revise_still_short_raises(self):
-        from pipeline.studio import StudioError, agent_script
-
-        class SF:
-            def apex_post(s, path, payload):
-                return self.short_reply()
-
-        with self.assertRaises(StudioError):
-            agent_script(SF(), "R-1", "This Week's Drops", "Anime", self.facts())
 
     def test_qa_review(self):
         from pipeline.run_reel import qa_review
@@ -416,57 +362,6 @@ class VisualVarietyTests(unittest.TestCase):
         self.assertNotIn("tag", s["scenes"][3])
 
 
-class RepairAfterQATests(unittest.TestCase):
-    def plan(self):
-        from pipeline.planner import Plan
-        return Plan("Fact", "One Piece", 21, [{"id": "OP-1", "anime": "One Piece", "title": "t", "content": "c", "characters": [], "spoiler_level": "none"}])
-
-    def script(self):
-        return {"id": "R-1", "anime": "One Piece", "mode": "fact", "format": "Fact", "title": "T", "voice": "am_fenrir", "scenes": [
-            {"role": "hook", "headline": "Hook", "narration": "Big secret incoming today. " * 6, "image_source": "official", "image_subject": "One Piece", "image_prompt": "p"},
-            {"role": "fact", "headline": "Fact", "narration": "Luffy is rubber and cannot swim at all. " * 4, "knowledge_ids": ["OP-1"], "image_source": "ai", "image_prompt": "p"},
-            {"role": "outro", "headline": "Outro", "narration": "Comment your pick below and follow.", "image_source": "ai", "image_prompt": "p"}],
-            "caption": "c", "hashtags": ["#a", "#b", "#c", "#d", "#e"]}
-
-    def test_missing_official_image_switches_to_ai_without_llm(self):
-        from integrations.salesforce import NullSalesforce
-        from pipeline.run_reel import repair_after_qa
-        fixed, quality = repair_after_qa(NullSalesforce(), "R-1", "Fact", self.plan(), self.script(),
-                                         {"images": [None, {"x": 1}, None]}, ["1 of 1 official images missing"])
-        self.assertEqual(fixed["scenes"][0]["image_source"], "ai")
-        self.assertIsNone(quality)
-
-    def test_length_issue_goes_to_the_director(self):
-        from pipeline.run_reel import repair_after_qa
-        shorter = self.script()
-        shorter["scenes"][0]["narration"] = "Big secret incoming. " * 14
-
-        class SF:
-            calls = []
-
-            def apex_post(self, path, payload):
-                SF.calls.append((path, payload["issues"]))
-                return {"script": shorter, "quality": {"overall": 8.6}, "fact_check": {"pass": True}}
-
-        fixed, quality = repair_after_qa(SF(), "R-1", "Fact", self.plan(), self.script(), {"images": [{"x": 1}, {"x": 1}, None]},
-                                         ["too long (52s; target 28-45s)"])
-        self.assertEqual(SF.calls[0], ("insta/studio/revise", ["too long (52s; target 28-45s)"]))
-        self.assertEqual(fixed["voice"], "am_fenrir")
-        self.assertEqual(quality["quality"]["overall"], 8.6)
-
-
-class OfficialSubjectTests(unittest.TestCase):
-    def test_objects_become_ai_art(self):
-        from pipeline.studio import enforce_official_subjects
-        script = {"scenes": [
-            {"image_source": "official", "image_subject": "Nico Robin"},
-            {"image_source": "official", "image_subject": "One Piece"},
-            {"image_source": "official", "image_subject": "Alarm clock, moonlight, books"},
-            {"image_source": "official", "image_subject": ""}]}
-        enforce_official_subjects(script, "One Piece", [{"anime": "One Piece", "characters": ["Nico Robin"]}])
-        self.assertEqual([s["image_source"] for s in script["scenes"]], ["official", "official", "ai", "ai"])
-
-
 class RoleRepairTests(unittest.TestCase):
     def test_invented_roles_are_mapped(self):
         from pipeline.writer import normalise
@@ -477,20 +372,6 @@ class RoleRepairTests(unittest.TestCase):
             {"role": "cta", "headline": "d", "narration": "w"}]}
         roles = [s["role"] for s in normalise(raw, "R-1", "One Piece", "Fact")["scenes"]]
         self.assertEqual(roles, ["hook", "fact", "twist", "outro"])
-
-
-class CitationRepairTests(unittest.TestCase):
-    def test_attach_or_drop(self):
-        from pipeline.studio import attach_citations
-        facts = [{"id": "OP-1", "title": "Luffy swim", "content": "Devil Fruit users like Luffy cannot swim in the ocean."}]
-        script = {"scenes": [
-            {"role": "hook", "narration": "Wait for it"},
-            {"role": "fact", "narration": "Luffy cannot swim because of his Devil Fruit."},
-            {"role": "twist", "narration": "Zoro secretly owns a bakery in Wano."},
-            {"role": "outro", "narration": "Follow"}]}
-        attach_citations(script, facts)
-        self.assertEqual([s["role"] for s in script["scenes"]], ["hook", "fact", "outro"])
-        self.assertEqual(script["scenes"][1]["knowledge_ids"], ["OP-1"])
 
 
 class QualityGateTests(unittest.TestCase):
@@ -506,20 +387,6 @@ class QualityGateTests(unittest.TestCase):
             self.assertEqual(qa_review(self._manifest({"status": "checked", "issues": [], "up_to_mark": True}), {"scenes": []}, {}), [])
             low = qa_review(self._manifest({"status": "checked", "issues": [], "up_to_mark": False, "edit_score": 5}), {"scenes": []}, {})
             self.assertEqual(low, [], "a low edit score is advisory: cheap shots are swapped during the render")
-
-
-class HotTopicRepeatTests(unittest.TestCase):
-    def test_covered_topic_moves_to_next_hottest(self):
-        import json as _json
-        from pipeline.run_reel import uncovered_hot_topic
-        brief = {"hot_topics": [
-            {"topic": "Elbaf mural's horned figure and Loki", "anime": "ONE PIECE", "heat": 10},
-            {"topic": "Imu's return and Blackbeard's move", "anime": "ONE PIECE", "heat": 9}]}
-        sf = type("SF", (), {"query": lambda self, q: [{"Brief_JSON__c": _json.dumps(brief)}]})()
-        covered = ["Did you spot the horned figure on Elbaf's mural? This could flip everything"]
-        got = uncovered_hot_topic(sf, brief["hot_topics"][0], covered)
-        self.assertIn("Imu", got["topic"])
-        self.assertIs(uncovered_hot_topic(sf, brief["hot_topics"][1], covered), brief["hot_topics"][1])
 
 
 class QualityLoopholeTests(unittest.TestCase):
@@ -577,36 +444,6 @@ class VarietyRulesTests(unittest.TestCase):
         import json as _json
         return type("SF", (), {"query": lambda self, q: [{"Brief_JSON__c": _json.dumps(brief)}]})()
 
-    def test_booming_show_repeats_but_never_four_times(self):
-        from pipeline.run_reel import choose_hot_topic
-        brief = {"hot_topics": [
-            {"topic": "Fool Night Netflix release and cast reveal", "anime": "Fool Night", "heat": 9},
-            {"topic": "Gear 5 animation in the new episode", "anime": "ONE PIECE", "heat": 8}],
-            "show_ranking": [{"anime": "Overgeared", "hot": True, "score": 6, "headline": {"title": "Overgeared climax trailer"}}]}
-        recent = [{"anime": "Fool Night", "format": "Quiz", "age_h": 3, "text": "Can you crack Netflix's plant mystery"}]
-        got = choose_hot_topic(self._sf(brief), brief["hot_topics"][0], recent)
-        self.assertEqual(got["anime"], "Fool Night", "a booming show gets a second Reel on a new angle")
-        recent2 = [{"anime": "Fool Night", "format": "Fact", "age_h": 1, "text": "netflix release cast reveal"}] + recent
-        got2 = choose_hot_topic(self._sf(brief), brief["hot_topics"][0], recent2)
-        self.assertEqual(got2["anime"], "ONE PIECE", "two Fool Night Reels today -> no third")
-
-    def test_breaking_allows_second_reel_same_day_on_new_topic(self):
-        from pipeline.run_reel import choose_hot_topic
-        hot = {"topic": "Fool Night season 2 announced", "anime": "Fool Night", "heat": 10}
-        recent = [{"anime": "ONE PIECE", "format": "Fact", "age_h": 2, "text": "gear 5"},
-                  {"anime": "Fool Night", "format": "Quiz", "age_h": 6, "text": "plant mystery quiz"}]
-        self.assertIs(choose_hot_topic(self._sf({}), hot, recent, breaking=True), hot)
-        mild = dict(hot, heat=6)
-        self.assertIsNone(choose_hot_topic(self._sf({}), mild, recent, breaking=False))
-
-    def test_an_anime_already_in_the_bank_is_never_picked(self):
-        from pipeline.run_reel import choose_hot_topic
-        brief = {"hot_topics": [
-            {"topic": "Gear 5 animation in the new episode", "anime": "ONE PIECE", "heat": 9},
-            {"topic": "Kaiju No. 8 season 3 date", "anime": "Kaiju No. 8", "heat": 7}]}
-        got = choose_hot_topic(self._sf(brief), None, [], avoid=["One Piece"])
-        self.assertEqual(got["anime"], "Kaiju No. 8", "owner: one Reel per anime in the bank")
-
     def test_choose_anime_never_picks_a_bank_anime(self):
         from pipeline import planner
         store = type("Store", (), {"metadata": [{"name": "One Piece", "active": True}, {"name": "Bleach", "active": True}]})()
@@ -632,22 +469,6 @@ class VarietyRulesTests(unittest.TestCase):
         self.assertEqual(vary_format("Quiz", "Fact"), "Quiz")
         self.assertNotEqual(vary_format("Quiz", "Quiz", "seed"), "Quiz")
         self.assertIn(vary_format("Why It's Trending", "Why It's Trending"), ("Just Announced", "Hype Check"))
-
-
-class RenderReportTests(unittest.TestCase):
-    def test_report_has_what_the_agents_need(self):
-        from pipeline.run_reel import render_report
-        manifest = {"visual_qa": {"status": "checked", "edit_score": 6.0, "up_to_mark": False, "issues": ["shot 3: wrong"],
-                                  "renderer": object()},
-                    "validation": {"summary": {"duration": 31.5}}, "shots": [2, 3], "image_rejections": ["a", "b"],
-                    "designed_cover": {"title": "X"}, "music": {"title": "Song"}}
-        r = render_report(manifest, {"fact_check": {"pass": False}, "quality": {"overall": 7.5, "notes": ["n"]}}, ["visual QA: x"])
-        self.assertEqual(r["visual_qa"]["edit_score"], 6.0)
-        self.assertNotIn("renderer", r["visual_qa"])
-        self.assertFalse(r["fact_check"]["pass"])
-        self.assertEqual(r["pictures_rejected"], 2)
-        import json
-        json.dumps(r)  # must be storable
 
 
 class WordRangeTests(unittest.TestCase):

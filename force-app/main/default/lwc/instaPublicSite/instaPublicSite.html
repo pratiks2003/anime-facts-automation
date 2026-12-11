@@ -8,7 +8,7 @@
         <header class="nav">
             <div class="brand">
                 <div class="logo">先輩</div>
-                <span class="brand-name">Senpai Secrets</span>
+                <span class="brand-name">Unsent</span>
             </div>
             <nav class="links">
                 <a href="#reels">Reels</a>
@@ -111,7 +111,7 @@
                 <h3>Suggest an idea</h3>
                 <input class="search" placeholder="Anime (optional)" value={suggestAnime} oninput={handleSuggestAnime} aria-label="Anime" maxlength="120" />
                 <input class="search" placeholder="e.g. Zoro gets lost in every arc" value={suggestIdea} oninput={handleSuggestIdea} aria-label="Your idea" maxlength="140" />
-                <button class="btn btn_primary" onclick={handleSuggest}>Send to Senpai</button>
+                <button class="btn btn_primary" onclick={handleSuggest}>Send to Kon</button>
                 <template lwc:if={suggestMessage}><p class="ok">{suggestMessage}</p></template>
                 <template lwc:if={suggestError}><p class="error">{suggestError}</p></template>
             </div>
@@ -120,7 +120,7 @@
         <section id="privacy" class="section privacy">
             <h2>Privacy policy</h2>
             <p class="muted small">Last updated: 28 November 2026</p>
-            <p>Senpai Secrets is a fan channel that publishes short anime videos on Instagram, Facebook and YouTube.</p>
+            <p>Unsent (@unsent.anime) is a fan channel of letters anime characters never sent, published as short videos on Instagram, Facebook and YouTube.</p>
             <h3>What this site collects</h3>
             <p>Nothing that identifies you. Votes and idea suggestions are stored anonymously, without accounts, names or emails.
                 We do not use advertising trackers and we do not sell or share data.</p>
@@ -132,11 +132,11 @@
                 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</p>
             <h3>Contact</h3>
             <p>Questions or removal requests: send a direct message to
-                <a href={instagramUrl} target="_blank" rel="noopener">@senpai.secrets.official</a> on Instagram.</p>
+                <a href={instagramUrl} target="_blank" rel="noopener">@unsent.anime</a> on Instagram.</p>
         </section>
 
         <footer class="footer">
-            <p>Senpai Secrets is an unofficial fan channel. Anime titles, characters and key art belong to their creators and studios.
+            <p>Unsent is an unofficial fan channel. Anime titles, characters and key art belong to their creators and studios.
                 Facts link to their sources; illustrations are AI-generated fan art.</p>
             <p><a href="#privacy">Privacy policy</a> · <a href="#status" class="status-link">Status</a></p>
         </footer>

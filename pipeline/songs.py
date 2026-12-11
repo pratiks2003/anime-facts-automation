@@ -1,0 +1,182 @@
+"""Songs that edits use right now, found on the web every week, attached on Instagram by their exact name.
+
+Owner, 12 Dec 2026: "An agent searches the web for trending anime songs. Not just anime songs: normal songs that go
+with anime and are frequently used in edits."
+
+1. scout(): a few web searches (Tavily / Exa, free tiers, keys already used for episode recaps) for pages about the
+   songs edits use this month. The Song Scout agent (Salesforce, Insta_Song_Scout) reads the pages and lists the
+   songs they name. A song is kept only if its title really appears in the page the agent cites: never from memory.
+   Stored in Agent_Playbook__c "edit_songs" (small: at most 60 songs), refreshed when older than 6 days.
+2. The Letter Writer picks up to 3 of them for its letter, best first (it sees the list in its request).
+3. licensed(): at publish time, on GitHub Actions, Instagram's own licensed catalogue is searched for each pick by
+   title and artist; the first exact match is attached with audio_configuration. No match for any pick -> a licensed
+   track of the letter's mood from the daily trending list -> otherwise the Reel keeps its free library music.
+   YouTube and Facebook always get the free-music cut.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unicodedata
+from datetime import date, datetime, timedelta, timezone
+from typing import Callable, Dict, List, Optional
+
+KEY = "edit_songs"
+MAX_SONGS = 60
+MAX_AGE_DAYS = 6
+PAGE_CHARS = 5000
+MOODS = ["emotional", "bittersweet", "nostalgic", "hopeful", "romantic", "dark", "epic", "hype", "calm"]
+QUERIES = [
+    "most used songs in anime edits this month",
+    "trending songs for anime edits TikTok Instagram",
+    "sad songs used in anime edits trending",
+    "viral edit audios this week songs",
+]
+
+
+def log(msg: str) -> None:
+    print(f"[songs] {msg}", file=sys.stderr, flush=True)
+
+
+def norm(text: str) -> str:
+    text = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode().casefold()
+    text = re.sub(r"\((?:feat|ft|with|slowed|sped|remix|reverb)[^)]*\)", " ", text)
+    return " ".join(re.findall(r"[a-z0-9]+", text))
+
+
+def stored(sf) -> dict:
+    from pipeline.growth import _get
+
+    value = _get(sf, KEY)
+    return value if isinstance(value, dict) else {}
+
+
+def fresh(value: dict, now: Optional[datetime] = None) -> bool:
+    try:
+        age = (now or datetime.now(timezone.utc)) - datetime.fromisoformat(value["fetched_at"])
+        return age < timedelta(days=MAX_AGE_DAYS) and bool(value.get("songs"))
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def search_pages(engines=None, since: Optional[date] = None) -> List[dict]:
+    from pipeline.episodes import SEARCH_ENGINES
+
+    engines = engines or SEARCH_ENGINES
+    since = since or (datetime.now(timezone.utc) - timedelta(days=45)).date()
+    pages, seen = [], set()
+    for query in QUERIES:
+        for engine in engines:
+            try:
+                hits = engine(query, since)
+            except Exception as exc:
+                log(f"{getattr(engine, '__name__', 'search')} failed for {query!r}: {type(exc).__name__}")
+                continue
+            for h in hits:
+                url = h.get("url") or ""
+                if url and url not in seen and len(h.get("text") or "") > 200:
+                    seen.add(url)
+                    pages.append({"n": len(pages) + 1, "url": url, "title": h.get("title") or "",
+                                  "text": re.sub(r"\s+", " ", h["text"])[:PAGE_CHARS]})
+            if hits:
+                break  # one engine per query is enough; the second is the fallback
+    return pages
+
+
+def verified(rows: List[dict], pages: List[dict]) -> List[dict]:
+    """Only songs whose title (and artist, when given) appear in the page the agent cited."""
+    by_n = {p["n"]: norm(p["title"] + " " + p["text"]) for p in pages}
+    out, seen = [], set()
+    for r in rows or []:
+        if not isinstance(r, dict):
+            continue
+        title, artist = str(r.get("title") or "").strip(), str(r.get("artist") or "").strip()
+        try:
+            text = by_n.get(int(r.get("page")), "")
+        except (TypeError, ValueError):
+            text = ""
+        nt, na = norm(title), norm(artist)
+        if len(nt) < 2 or nt not in text or (na and na.split()[0] not in text):
+            continue
+        key = (nt, na)
+        if key in seen:
+            continue
+        seen.add(key)
+        moods = [m for m in (r.get("moods") or []) if m in MOODS][:3]
+        out.append({"title": title[:80], "artist": artist[:80], "moods": moods or ["emotional"],
+                    "energy": str(r.get("energy") or "")[:10], "evidence": str(r.get("evidence") or "")[:140]})
+    return out[:MAX_SONGS]
+
+
+def scout(sf, force: bool = False, engines=None) -> List[dict]:
+    """Refresh the list when it is old (or force). Returns the songs now stored."""
+    current = stored(sf)
+    if fresh(current) and not force:
+        return current["songs"]
+    pages = search_pages(engines)
+    if not pages:
+        log("no pages found (search keys missing or engines down); keeping the old list")
+        return current.get("songs") or []
+    known = [f"{s['title']} - {s['artist']}" for s in current.get("songs") or []]
+    reply = sf.apex_post("insta/studio/letter", {"task": "songs", "pages": pages[:10], "moods": MOODS, "known": known[:40]})
+    rows = parse_json((reply or {}).get("text") if isinstance(reply, dict) else None).get("songs")
+    songs = verified(rows, pages)
+    if not songs:
+        log("the scout found no song it could prove from the pages; keeping the old list")
+        return current.get("songs") or []
+    from pipeline.growth import _put
+
+    _put(sf, KEY, {"fetched_at": datetime.now(timezone.utc).isoformat(), "songs": songs,
+                   "sources": [p["url"] for p in pages[:10]]})
+    log(f"{len(songs)} songs used in edits now: " + ", ".join(f"{s['title']} ({s['artist']})" for s in songs[:6]))
+    return songs
+
+
+def parse_json(text) -> dict:
+    if isinstance(text, dict):
+        return text
+    s = str(text or "")
+    a, b = s.find("{"), s.rfind("}")
+    if a < 0 or b <= a:
+        return {}
+    try:
+        value = json.loads(s[a:b + 1])
+        return value if isinstance(value, dict) else {}
+    except ValueError:
+        return {}
+
+
+# ------------------------------------------------------------------ publish time (GitHub Actions only)
+
+def exact(row: dict, title: str, artist: str) -> bool:
+    nt, na = norm(title), norm(artist)
+    rt, ra = norm(row.get("title")), norm(row.get("display_artist") or row.get("artist"))
+    if not nt or not rt:
+        return False
+    same_title = rt == nt or rt.startswith(nt + " ") and len(rt) - len(nt) < 12
+    same_artist = not na or (ra and (na in ra or ra in na or na.split()[0] == ra.split()[0]))
+    return bool(same_title and same_artist)
+
+
+def licensed(ig, picks: List[dict], max_searches: int = 3) -> Optional[dict]:
+    """The first pick Instagram can license, as {audio_id, title, artist}. At most `max_searches` light read calls."""
+    for pick in (picks or [])[:max_searches]:
+        title, artist = str(pick.get("title") or ""), str(pick.get("artist") or "")
+        if not title:
+            continue
+        try:
+            rows = ig.search_audio(f"{title} {artist}".strip())
+        except Exception as exc:
+            log(f"Instagram audio search failed for {title!r} ({str(exc)[:120]})")
+            if "blocked" in str(exc).lower():
+                return None
+            continue
+        for row in rows or []:
+            if row.get("audio_id") and exact(row, title, artist) and (row.get("duration_in_ms") or 30000) >= 15000:
+                log(f"licensed on Instagram: {row.get('title')} - {row.get('display_artist')} [{row['audio_id']}]")
+                return {"audio_id": str(row["audio_id"]), "title": row.get("title"), "artist": row.get("display_artist"),
+                        "mood": "song", "picked": True}
+        log(f"not in Instagram's licensed catalogue: {title} - {artist}")
+    return None

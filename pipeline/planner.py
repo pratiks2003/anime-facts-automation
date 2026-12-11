@@ -51,6 +51,7 @@ CATEGORY_PREFS: Dict[str, Set[str]] = {
     "Hidden Details": {"trivia", "world_building", "ability"},
     "Who Would Win": {"ability", "character_profile"},
     "Quiz": {"character_profile", "ability", "backstory", "character_goal"},
+    "Letter": {"relationship", "backstory", "character_goal", "character_profile"},  # what a letter between two people rests on
 }
 MIN_FACTS = 8
 MAX_FACTS = 14

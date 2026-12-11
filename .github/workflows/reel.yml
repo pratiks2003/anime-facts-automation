@@ -24,7 +24,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 75 # 45 + up to 10 min of local drawing + up to ~12 min of Qwen narration + setup
+    timeout-minutes: 75 # letter + pictures + render, up to ~12 min of fallback narration (Qwen), setup
     env:
       # each narration engine keeps its own Hugging Face cache, so actions/cache can save exactly that folder
       QWEN_HF_HOME: /home/runner/.cache/tts/qwen
@@ -68,8 +68,7 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
-      # The Edit Director's scenes are recorded in a headless browser (video/web_scene.py). Playwright's own Chromium,
-      # cached; if this step fails the Reel still renders with the classic edit (continue-on-error).
+      # The letter page is recorded in a headless browser (video/letters/render.py): Playwright's own Chromium, cached.
       - name: Cache headless browser
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -77,7 +76,6 @@ jobs:
           key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
 
       - name: Install headless browser
-        continue-on-error: true
         run: python -m playwright install --with-deps chromium
 
       - name: Cache Kokoro model
@@ -88,35 +86,6 @@ jobs:
 
       - name: Fetch model (checksum verified)
         run: python -m video.fetch_models
-
-      # Local drawing (video/localdraw.py): the runner's own CPU draws frames when Cloudflare's free Neurons are spent
-      # or it is down, up to LOCAL_DRAW_BUDGET_S a Reel. Own venv (its pins clash with requirements.txt); if any of
-      # this fails the Reel simply fetches pictures as before.
-      - name: Install local drawing (own venv)
-        continue-on-error: true
-        run: |
-          python -m venv .venv-localdraw
-          .venv-localdraw/bin/pip install -q -r requirements-localdraw.txt \
-            || { rm -rf .venv-localdraw; echo "local drawing install failed: fetched pictures stay the fallback"; }
-
-      - name: Cache local drawing model
-        id: localdraw-model
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/localdraw/meinamix-lcm-ov
-          key: localdraw-meinamix-lcm-ov-v1
-
-      - name: Prepare local drawing model (only when not cached)
-        if: steps.localdraw-model.outputs.cache-hit != 'true'
-        continue-on-error: true
-        env:
-          HF_HOME: /tmp/hf # the raw download is not kept; only the prepared OpenVINO model is cached
-          HF_HUB_DISABLE_TELEMETRY: "1"
-        run: |
-          if [ -x .venv-localdraw/bin/python ]; then
-            .venv-localdraw/bin/python -I video/localdraw_worker.py --model-dir ~/.cache/localdraw --prepare
-            rm -rf /tmp/hf
-          fi
 
       # Narration voices, in order: Qwen3-TTS "Ryan" -> Pocket TTS "stuart_bell" -> Chatterbox Turbo -> Kokoro.
       # Qwen and Pocket share one venv (.venv-voices); Chatterbox has its own. Each step may fail: the next voice narrates.
@@ -204,8 +173,6 @@ jobs:
 
       - name: Generate, render and publish
         env:
-          LOCAL_DRAW: "1" # draw on the runner when Cloudflare cannot (video/localdraw.py)
-          LOCAL_DRAW_BUDGET_S: "600" # at most 10 minutes of local drawing a Reel, model load included
           QWEN_TTS_BUDGET_S: "720" # Qwen gets 12 minutes for the whole Reel, model load included; then Pocket re-voices it
           IN_CONTENT_ID: ${{ inputs.content_id }}
           IN_JOB_ID: ${{ inputs.job_id }}

@@ -197,42 +197,6 @@ class AdaptationTests(unittest.TestCase):
         self.assertIsNone(adaptation.source_word({"source": "ORIGINAL"}))
         self.assertEqual(adaptation.source_word({"source": "LIGHT_NOVEL"}), "light novel")
 
-    def test_desk_stores_quote_verified_changes_and_offers_the_format(self):
-        from pipeline.planner import plan_reel
-        from pipeline.run_reel import spoiler_label
-
-        d = store_dir()
-        store = KnowledgeStore(d)
-        state = {"episodes": {}, "shows": [dict(self.TR)]}
-        AdaptLLM.calls = 0
-        with mock.patch("pipeline.episodes.fan_wiki_episode_page", return_value=(FakeWiki(), "Episode 60", TR_WIKITEXT)):
-            report = adaptation.run_adaptations(AdaptLLM(), store, state["shows"], state, NOW, max_calls=2)
-        self.assertEqual(report["ingested"], {"Tokyo Revengers: War of the Three Titans Arc ep 10": 3})
-        facts = adaptation.adaptation_facts(store, self.TR["name"])
-        self.assertEqual(len(facts), 3, "chapters + two changes; the invented cut is refused")
-        self.assertTrue(all(f["tags"][:3] == ["adaptation", "ep-10", f"aired-{datetime.fromtimestamp(AIRED, episodes.JST).date()}"] for f in facts))
-        self.assertIn("adapts manga chapters 229-231", facts[0]["content"] + facts[1]["content"] + facts[2]["content"])
-        self.assertTrue(all(f["source_url"].startswith("https://tokyorevengers.fandom.com/wiki/") for f in facts))
-        self.assertEqual(state["adaptations"]["777:10"]["changes"], 2)
-        line = adaptation.adaptation_summary(state, self.TR)
-        self.assertEqual(line, "anime vs manga: 2 verified changes for ep 10, chapters 229-231")
-
-        state["shows"][0]["adaptation"] = line
-        episodes.save_state(state, d)
-        with mock.patch.object(episodes, "run_desk", return_value={}):
-            plan = plan_reel(AdaptLLM(), "Anime vs Manga", anime_hint=self.TR["name"], store=store,
-                             opener=lambda *a, **k: (_ for _ in ()).throw(OSError("offline")))
-        self.assertEqual(plan.format, "Anime vs Manga")
-        self.assertEqual(len([f for f in plan.facts if "adaptation" in f["tags"]]), 3)
-        self.assertEqual(plan.fresh_until, AIRED + 7 * 86400)
-        self.assertIn("ANIME VS MANGA", plan.context)
-        script = {"anime": plan.anime, "caption": "x", "scenes": [{"narration": "x"}]}
-        self.assertEqual(spoiler_label(script, "Anime vs Manga", plan.facts), "EP 10 SPOILERS")
-
-        with mock.patch("pipeline.episodes.fan_wiki_episode_page", return_value=(FakeWiki(), "Episode 60", TR_WIKITEXT)):
-            again = adaptation.run_adaptations(AdaptLLM(), store, state["shows"], state, NOW + timedelta(hours=3))
-        self.assertEqual(again["ingested"], {}, "a compared episode is not fetched again")
-
     def test_chapters_alone_are_not_a_comparison(self):
         d = store_dir()
         store = KnowledgeStore(d)

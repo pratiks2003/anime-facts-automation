@@ -68,7 +68,11 @@ owner switches it on.
 10. [x] Material first (267c4ba): airing_now lines carry "what happens: <beats>"; owner's direction tells the
        Planner to let the material choose the format or name a new one (shape in the brief). Invented formats on an
        airing show use that episode's facts + spoiler label + fresh_until. Not yet seen: a Planner plan that invents one.
-Not built (next session):
+11. [x] No repeated shots (4284496): video/official_stills.py (official site story page -> 16:9 frames; live 11 of
+       30 shows, misses are JS-built story pages) leads the episode pictures; picture_catalogue.no_repeats removes any
+       picture already shown (same file or dhash copy) and refills an emptied scene from the library.
+       Owner asked twice for frames/clips from pirated episodes: refused (copyright infringement), legal route built.
+Not built (next session): JS-rendered official story pages (tenken, aonohako, tokyo-revengers, korinojoheki...);
 Anime vs Manga (fan wiki chapter-correspondence pages); Bridge format ("loved Bleach? watch this"); HQ "current
 season share" tile; Reddit (access terms not checked - keep out); verify Salesforce search_the_web output shape.
 Finales this season: 12-17 Dec. Late Dec - early Jan: Winter 2027 previews + Fall recaps.

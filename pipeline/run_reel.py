@@ -53,18 +53,18 @@ def salesforce():
 
 
 def recent_usage(sf, exclude: str = "") -> tuple:
-    """(knowledge ids used in recent Reels, anime names of recent Reels) from Salesforce, leaving out `exclude` - a
-    Reel's own earlier builds are not "another Reel" whose facts it must avoid."""
+    """(knowledge ids and anime names from the last 30 days) from Salesforce, leaving out `exclude` - a Reel's own
+    earlier builds are not "another Reel" whose facts it must avoid."""
     if isinstance(sf, NullSalesforce):
         return set(), []
     try:
         rows = sf.query("SELECT Knowledge_Ids__c, Anime__r.Name FROM Anime_Content__c "
                         "WHERE Status__c IN ('Rendered','Approved','Publishing','Published') "
+                        "AND CreatedDate = LAST_N_DAYS:30 "
                         f"AND External_Id__c != {soql_str(exclude)} "
-                        "ORDER BY Scheduled_For__c DESC NULLS LAST LIMIT 20")
+                        "ORDER BY CreatedDate DESC LIMIT 500")
     except Exception as exc:
-        log(f"warning: could not read recent Reels ({exc})")
-        return set(), []
+        raise RuntimeError(f"cannot check 30-day fact coverage before writing: {exc}") from exc
     ids: Set[str] = set()
     anime: List[str] = []
     for r in rows:

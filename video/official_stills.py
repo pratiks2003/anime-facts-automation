@@ -105,7 +105,13 @@ def episode_page(site: str, n: int, opener: Callable = urllib.request.urlopen) -
             page = _page(index, opener)
         except Exception:
             continue
-        found = [u for u, t in _links(page, index) if _same_site(u, site) and _names_episode(u, t, n)]
+        links = [(u, t) for u, t in _links(page, index) if _same_site(u, site)]
+        found = [u for u, t in links if _names_episode(u, t, n)]
+        numbers = sorted({int(m) for u, t in links for m in re.findall(r"(?:#|第)\s*(\d{1,4})", t)})
+        if numbers and numbers[0] > n:
+            # numbered across seasons (Apothecary Diaries S3 ep 10 = "#58"; this season's list starts at #49)
+            overall = numbers[0] + n - 1
+            found = [u for u, t in links if _names_episode(u, t, overall)] + found
         story = [u for u in found if STORY_WORDS.search(u)]
         if story:
             return story[0]

@@ -51,6 +51,14 @@ class OfficialStillsTests(unittest.TestCase):
         got = o.stills(SITE, 10, Path(tempfile.mkdtemp()), opener)
         self.assertEqual(len(got), 2, "16:9 episode frames only: no poster, no logo")
 
+    def test_numbered_across_seasons(self):
+        site = "https://saga.example/season3/"
+        pages = {site: '<a href="/season3/episodes/">Episodes</a>',
+                 "https://saga.example/season3/episodes/": "".join(
+                     f'<a href="{k}.php">#{k} title</a>' for k in range(59, 48, -1))}
+        op = lambda req, timeout=0: Resp(pages.get(req.full_url, "").encode())
+        self.assertEqual(o.episode_page(site, 10, op), "https://saga.example/season3/episodes/58.php")
+
     def test_episode_numbers(self):
         self.assertTrue(o._names_episode(SITE + "story/11.html", "", 11))
         self.assertTrue(o._names_episode(SITE + "episodes/?ep=9", "", 9))

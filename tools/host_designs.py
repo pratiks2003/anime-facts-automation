@@ -17,19 +17,20 @@ STYLE = ("original character design, anime illustration, clean cel shading, bold
          "facing the viewer, friendly confident expression, plain light gradient background, high quality, "
          "no text, no logo, not based on any existing character")
 
-DESIGNS = {
-    "1_hoodie_guy": "a cheerful young man anime host with messy dark-teal hair, round glasses pushed up on his head, "
-                    "an oversized black hoodie with a small cherry-blossom pin, holding a glowing smartphone, grinning",
-    "2_mysterious_girl": "a sly young woman anime host with silver bob hair and violet eyes, a long navy coat with gold "
-                         "buttons, one finger raised to her lips like she is sharing a secret, a knowing smile",
-    "3_senpai_student": "a confident upperclassman anime host in a dark school blazer with a loosened red tie, spiky "
-                        "chestnut hair, one hand in his pocket, pointing at the viewer with a smirk",
-    "4_fox_mascot": "a cute chibi anime fox spirit mascot with a fluffy white tail, wearing a tiny black headset and "
-                    "a red scarf, big expressive eyes, excited pose with paws up",
-    "5_storyteller": "a calm young storyteller anime host with long black hair tied back, a dark kimono-style jacket "
-                     "over a modern shirt, holding an open glowing book, gentle mysterious smile",
-    "6_gamer_girl": "an energetic young woman anime host with pink twin tails and cat-ear headphones, a cropped "
-                    "jacket with neon trim, giving a thumbs up and a wink",
+DESIGNS = {  # round 2 (owner: "out of the box personas"): each has a gimmick and a voice
+    "1_spoiler_ghost": "a small cute anime ghost girl floating, translucent pale-blue body fading into a wispy tail, "
+                       "short white hair with a tiny film-reel hair clip, one finger to her lips, mischievous smile",
+    "2_ink_spirit": "an anime character made of living black ink brush strokes, half-sketched with unfinished pencil "
+                    "lines at the edges, glowing amber eyes, holding a giant calligraphy brush, playful grin",
+    "3_retired_villain": "a dramatic retired anime final boss with a tattered purple cape, one broken horn, long silver "
+                         "hair, sitting relaxed with a cup of tea, smug unimpressed expression",
+    "4_delivery_robot": "a tiny cute delivery robot shaped like a cardboard box with a small screen for a face showing "
+                        "happy pixel eyes, little antenna, short legs, carrying a glowing film canister",
+    "5_cat_detective": "an anime cat detective standing upright, wearing a deerstalker cap and a small trench coat, "
+                       "holding a magnifying glass and a case file folder, sly confident smirk",
+    "6_light_shadow_twins": "anime twins side by side, a cheerful girl in white and gold with light hair and a calm "
+                            "boy in black and violet with dark hair, back to back, he grins mischievously and she "
+                            "covers his mouth with her hand",
 }
 
 

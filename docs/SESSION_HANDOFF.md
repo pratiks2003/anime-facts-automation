@@ -61,6 +61,13 @@ owner switches it on.
        Terms read 11 Dec: Tavily = internal business use, API automation allowed; Exa 4.2(a) bars publishing info
        obtained through it - owner accepted that risk. Gemini Google-search grounding: not on free tier (429 tested).
        NOT live-tested yet: needs the keys. Test: gh workflow run episodes.yml -f only="<show>" and read the log.
+9. [x] Search live (11 Dec, keys added): Overgeared ep 11 (Exa podcast transcript, 6 facts), Detective Conan 1222
+       (conannews.org), Exiled Heavy Knight 24 (allsnsrank.com), Firefly Wedding 9 (indiatimes.com). 13 shows have
+       episode facts now. Owner: "don't block anything" - only streaming/piracy hosts are blocked (rule 6).
+       Weak case kept by owner's choice: Reincarnated as a Sword S2 ep 11 = 3 vague review facts (ANN /views).
+10. [x] Material first (267c4ba): airing_now lines carry "what happens: <beats>"; owner's direction tells the
+       Planner to let the material choose the format or name a new one (shape in the brief). Invented formats on an
+       airing show use that episode's facts + spoiler label + fresh_until. Not yet seen: a Planner plan that invents one.
 Not built (next session):
 Anime vs Manga (fan wiki chapter-correspondence pages); Bridge format ("loved Bleach? watch this"); HQ "current
 season share" tile; Reddit (access terms not checked - keep out); verify Salesforce search_the_web output shape.

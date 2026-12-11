@@ -5387,6 +5387,385 @@
    ]
   }
  },
+ "steelballrunjojosbizarreadventure2nd3rdstage": {
+  "bangumi": {
+   "aliases": {
+    "18573": [
+     "ジャイロ・ツェペリ",
+     "杰洛·齐贝林",
+     "尤利乌斯·卡耶萨尔·齐贝林",
+     "朱利亚斯·恺撒·齐贝林",
+     "ジュリアス・シーザー・ツェペリ",
+     "贾尼诺·谢皮利",
+     "Gyro Zeppeli",
+     "ユリウス・カエサル・ツェペリ",
+     "杰洛",
+     "男",
+     "1866",
+     "那不勒斯王国",
+     "Scan（扫描），Ball Breaker（铁球破坏者）"
+    ],
+    "18574": [
+     "ジョニィ・ジョースター",
+     "乔尼·乔斯达",
+     "乔纳森·乔斯达",
+     "Johnny Joestar",
+     "jojo，残尼",
+     "男",
+     "1872",
+     "美国",
+     "Tusk（牙）"
+    ],
+    "18580": [
+     "ディエゴ・ブランドー",
+     "迪亚哥·布兰多",
+     "Diego Brando",
+     "Dio",
+     "男",
+     "1870",
+     "英国",
+     "Scary Monsters（骇人恶兽）"
+    ],
+    "18599": [
+     "ファニー・ヴァレンタイン",
+     "法尼·瓦伦泰",
+     "Funny Valentine",
+     "男",
+     "1847-09-20",
+     "美国",
+     "Dirty Deeds Done Dirt Cheap (D4C)，D4C Love Train"
+    ],
+    "19186": [
+     "ルーシー・スティール",
+     "露西·史提尔",
+     "Lucy Steel",
+     "Rūshī Sutīru",
+     "女",
+     "1876年",
+     "ルーシー・ペンドルトン／露西・班鲁多",
+     "14岁",
+     "美国",
+     "Ticket to Ride（泪之乘车券）"
+    ],
+    "19187": [
+     "サンドマン",
+     "沙男",
+     "Soundman",
+     "音男",
+     "砂男",
+     "Sandman",
+     "サウンドマン",
+     "男",
+     "美洲原住民",
+     "In a Silent Way（寂静之路）"
+    ],
+    "20894": [
+     "リンゴォ・ロードアゲイン",
+     "林可·罗德艾根",
+     "Ringo Roadagain",
+     "男",
+     "美国",
+     "Mandam（男人领域）"
+    ],
+    "21154": [
+     "スティーブン・スティール",
+     "史蒂芬·史特尔",
+     "史蒂芬·史提尔",
+     "Stephen Steel",
+     "男",
+     "190cm",
+     "美国"
+    ],
+    "67153": [
+     "マウンテン・ティム",
+     "曼登·提姆",
+     "Mountain Tim",
+     "男",
+     "~1859",
+     "美国",
+     "Oh! Lonesome Me（喔！寂寞的我）"
+    ],
+    "67155": [
+     "ドット・ハーン",
+     "托德·汗",
+     "Dot Han",
+     "男",
+     "蒙古"
+    ],
+    "67156": [
+     "ポコロコ",
+     "波克洛克",
+     "Pocoloco",
+     "男",
+     "Hey Ya!",
+     "美国"
+    ],
+    "67157": [
+     "ホット・パンツ",
+     "赫特·潘兹",
+     "HP",
+     "Hot Pants",
+     "女",
+     "~1867",
+     "美国",
+     "Cream Starter（护霜旅行者）"
+    ]
+   },
+   "at": "2026-12-11T16:38:29+00:00",
+   "characters": [
+    {
+     "id": 18573,
+     "image": "https://lain.bgm.tv/pic/crt/l/fe/78/18573_crt_411KP.jpg?r=1666059381",
+     "name": "ジャイロ・ツェペリ",
+     "relation": "主角"
+    },
+    {
+     "id": 18574,
+     "image": "https://lain.bgm.tv/pic/crt/l/19/8e/18574_crt_KJjAK.jpg?r=1674007461",
+     "name": "ジョニィ・ジョースター",
+     "relation": "主角"
+    },
+    {
+     "id": 18580,
+     "image": "https://lain.bgm.tv/pic/crt/l/42/a7/18580_crt_asBav.jpg?r=1666060512",
+     "name": "ディエゴ・ブランドー",
+     "relation": "配角"
+    },
+    {
+     "id": 18599,
+     "image": "https://lain.bgm.tv/pic/crt/l/78/d9/18599_crt_Wa6Ol.jpg?r=1666052269",
+     "name": "ファニー・ヴァレンタイン",
+     "relation": "配角"
+    },
+    {
+     "id": 19186,
+     "image": "https://lain.bgm.tv/pic/crt/l/b4/57/19186_crt_end33.jpg?r=1675048666",
+     "name": "ルーシー・スティール",
+     "relation": "配角"
+    },
+    {
+     "id": 19187,
+     "image": "https://lain.bgm.tv/pic/crt/l/44/16/19187_crt_LTH0l.jpg?r=1666059302",
+     "name": "サンドマン",
+     "relation": "配角"
+    },
+    {
+     "id": 20894,
+     "image": "https://lain.bgm.tv/pic/crt/l/f7/3f/20894_crt_QsTZ5.jpg?r=1666059660",
+     "name": "リンゴォ・ロードアゲイン",
+     "relation": "客串"
+    },
+    {
+     "id": 21154,
+     "image": "https://lain.bgm.tv/pic/crt/l/9a/af/21154_crt_HU992.jpg?r=1670971000",
+     "name": "スティーブン・スティール",
+     "relation": "配角"
+    },
+    {
+     "id": 67153,
+     "image": "https://lain.bgm.tv/pic/crt/l/fc/42/67153_crt_lFM6m.jpg?r=1666059288",
+     "name": "マウンテン・ティム",
+     "relation": "配角"
+    },
+    {
+     "id": 67155,
+     "image": "https://lain.bgm.tv/pic/crt/l/7d/c6/67155_crt_4YQ5A.jpg?r=1666059039",
+     "name": "ドット・ハーン",
+     "relation": "闲角"
+    },
+    {
+     "id": 67156,
+     "image": "https://lain.bgm.tv/pic/crt/l/f7/72/67156_crt_qQo5E.jpg",
+     "name": "ポコロコ",
+     "relation": "配角"
+    },
+    {
+     "id": 67157,
+     "image": "https://lain.bgm.tv/pic/crt/l/1c/50/67157_crt_9VV8t.jpg?r=1666059773",
+     "name": "ホット・パンツ",
+     "relation": "配角"
+    },
+    {
+     "id": 118085,
+     "image": "https://lain.bgm.tv/pic/crt/l/02/15/118085_crt_WfT93.jpg?r=1666059024",
+     "name": "ベンジャミン・ブンブーン",
+     "relation": "配角"
+    },
+    {
+     "id": 118235,
+     "image": "https://lain.bgm.tv/pic/crt/l/14/43/118235_crt_Gkom1.jpg?r=1666059448",
+     "name": "アンドレ・ブンブーン",
+     "relation": "配角"
+    },
+    {
+     "id": 118236,
+     "image": "https://lain.bgm.tv/pic/crt/l/3f/32/118236_crt_uxuQ1.jpg?r=1666059439",
+     "name": "L.A.ブンブーン",
+     "relation": "配角"
+    },
+    {
+     "id": 118243,
+     "image": "https://lain.bgm.tv/pic/crt/l/67/56/118243_crt_1tn3w.jpg?r=1666058950",
+     "name": "ミセス・ロビンスン",
+     "relation": "配角"
+    },
+    {
+     "id": 118244,
+     "image": "https://lain.bgm.tv/pic/crt/l/17/11/118244_crt_UnFu7.jpg?r=1666059903",
+     "name": "オエコモバ",
+     "relation": "配角"
+    },
+    {
+     "id": 118245,
+     "image": "https://lain.bgm.tv/pic/crt/l/1f/ff/118245_crt_N5ak6.jpg?r=1666059012",
+     "name": "ポーク・パイ・ハット小僧",
+     "relation": "配角"
+    },
+    {
+     "id": 118246,
+     "image": "https://lain.bgm.tv/pic/crt/l/97/13/118246_crt_NFnn1.jpg?r=1761543463",
+     "name": "フェルディナンド博士",
+     "relation": "配角"
+    },
+    {
+     "id": 118247,
+     "image": "https://lain.bgm.tv/pic/crt/l/86/39/118247_crt_z4Dmy.jpg?r=1666058898",
+     "name": "フリッツ・フォン・シュトロハイム",
+     "relation": "配角"
+    },
+    {
+     "id": 118256,
+     "image": "https://lain.bgm.tv/pic/crt/l/83/81/118256_crt_eWtj6.jpg",
+     "name": "グレゴリオ・ツェペリ",
+     "relation": "配角"
+    },
+    {
+     "id": 118259,
+     "image": "https://lain.bgm.tv/pic/crt/l/84/89/118259_crt_qd104.jpg?r=1666060067",
+     "name": "マルコ",
+     "relation": "配角"
+    },
+    {
+     "id": 118260,
+     "image": "https://lain.bgm.tv/pic/crt/l/1f/1b/118260_crt_h97CK.jpg?r=1666059883",
+     "name": "ガウチョ",
+     "relation": "闲角"
+    },
+    {
+     "id": 223766,
+     "image": "https://lain.bgm.tv/pic/crt/l/23/b6/223766_crt_Gnm2M.jpg",
+     "name": "秘書",
+     "relation": "配角"
+    },
+    {
+     "id": 223767,
+     "image": "https://lain.bgm.tv/pic/crt/l/08/9a/223767_crt_b2KIv.jpg",
+     "name": "保安官",
+     "relation": "闲角"
+    },
+    {
+     "id": 223769,
+     "image": "https://lain.bgm.tv/pic/crt/l/2b/c8/223769_crt_ZhDaE.jpg",
+     "name": "係員",
+     "relation": "闲角"
+    },
+    {
+     "id": 226503,
+     "image": "https://lain.bgm.tv/pic/crt/l/e0/6d/226503_crt_ItM8l.jpg",
+     "name": "王の使い",
+     "relation": "配角"
+    },
+    {
+     "id": 226504,
+     "image": "https://lain.bgm.tv/pic/crt/l/4b/a2/226504_crt_oPPlO.jpg",
+     "name": "ジャイロの母",
+     "relation": "配角"
+    },
+    {
+     "id": 226505,
+     "image": "https://lain.bgm.tv/pic/crt/l/74/fe/226505_crt_NoWNw.jpg",
+     "name": "ナレーション",
+     "relation": "旁白"
+    },
+    {
+     "id": 227102,
+     "image": "https://lain.bgm.tv/pic/crt/l/5f/bc/227102_crt_sgp8Z.jpg",
+     "name": "ルーク",
+     "relation": "配角"
+    },
+    {
+     "id": 228729,
+     "image": "https://lain.bgm.tv/pic/crt/l/56/16/228729_crt_NhiU4.jpg",
+     "name": "ディエゴの母",
+     "relation": "配角"
+    },
+    {
+     "id": 228730,
+     "image": "https://lain.bgm.tv/pic/crt/l/fe/dd/228730_crt_9y429.jpg",
+     "name": "ディエゴの父",
+     "relation": "闲角"
+    },
+    {
+     "id": 228731,
+     "image": "https://lain.bgm.tv/pic/crt/l/81/e9/228731_crt_lk0De.jpg",
+     "name": "男",
+     "relation": "配角"
+    },
+    {
+     "id": 229175,
+     "image": "https://lain.bgm.tv/pic/crt/l/91/0f/229175_crt_AxG7o.jpg",
+     "name": "眼球に宿るスタンド",
+     "relation": "配角"
+    }
+   ],
+   "id": 639938
+  },
+  "shikimori": {
+   "at": "2026-12-11T16:38:29+00:00",
+   "id": 61469,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/767498a53be31a460d66f9231b6e9ad852288efe.jpg?1773934597",
+    "https://shikimori.io/system/screenshots/original/a289b0fc1f9ebcd75c27a13d570e8ca85d4d117a.jpg?1773934598",
+    "https://shikimori.io/system/screenshots/original/d445d3950e532c7df6eaf42944a9a405df8aa47e.jpg?1773934598",
+    "https://shikimori.io/system/screenshots/original/1ec5ae0c5d7d01fcd686285d6304fc8803363aa0.jpg?1773934599",
+    "https://shikimori.io/system/screenshots/original/3a46434761ffdd0f2f29d63fa3f506cf45e08615.jpg?1773934599",
+    "https://shikimori.io/system/screenshots/original/ff063a4f2012f7284c24e5d3b5855eecb0423b33.jpg?1773934600",
+    "https://shikimori.io/system/screenshots/original/d49ed0ad64cf9e8d105c4834b1cde13fccae9a72.jpg?1773934600",
+    "https://shikimori.io/system/screenshots/original/079fd72f544d773a3233b1befd16de735d9b1326.jpg?1773934601",
+    "https://shikimori.io/system/screenshots/original/c9faf207f90c0289c4f828c92a123fd25b52f034.jpg?1773934601",
+    "https://shikimori.io/system/screenshots/original/2127a7a054a303640a4f7aca72a68f3703924bb9.jpg?1773934602",
+    "https://shikimori.io/system/screenshots/original/7face4465e34d2e4e4cb7e2a5e628e416c80cd97.jpg?1773934603",
+    "https://shikimori.io/system/screenshots/original/689b7c57639f793a176a3bc11f6f32a898c6b183.jpg?1773934603",
+    "https://shikimori.io/system/screenshots/original/a2f1e6078b6921c1384200b7b573f49029f21f94.jpg?1773934604",
+    "https://shikimori.io/system/screenshots/original/38a2d3e683d5cedbaf939dd1f79ed7402efba038.jpg?1773934604",
+    "https://shikimori.io/system/screenshots/original/5f7becb37acbde7eb83bcae4b86c7731da020d44.jpg?1773934605",
+    "https://shikimori.io/system/screenshots/original/4417346bc78f5fe58f14de8b2e0add6e9fd06be3.jpg?1773934605",
+    "https://shikimori.io/system/screenshots/original/60a110b1d46c16e993d1ee5cb1a0f202e4462a7c.jpg?1773934606",
+    "https://shikimori.io/system/screenshots/original/8344acd6954f251562b3587f1bdb40a936423d04.jpg?1773934606",
+    "https://shikimori.io/system/screenshots/original/09368ea5adcd507bcc0185ce3aeab3aa09ff207d.jpg?1773934607",
+    "https://shikimori.io/system/screenshots/original/94ee28e2ca26a4eaa80cff2a8b67561e3f58b380.jpg?1773934607",
+    "https://shikimori.io/system/screenshots/original/ea254244197b5a114fa74bf3b1cef6f669de61ad.jpg?1773934608",
+    "https://shikimori.io/system/screenshots/original/b982b6f1fec4b5f4ed7946dcd3c45c3c149fa92c.jpg?1773934608",
+    "https://shikimori.io/system/screenshots/original/f2a72511b170a28cffb602916e55ffae15273dc7.jpg?1773934609",
+    "https://shikimori.io/system/screenshots/original/fab89b93111b27037fe808e4a4104534aeb2e121.jpg?1773934609",
+    "https://shikimori.io/system/screenshots/original/8e5210d9fb3906dce01ab5ee312f0beab4eb411e.jpg?1773934610",
+    "https://shikimori.io/system/screenshots/original/f409389fd3fa8cc3a7c0e14b5c6667679e486b2f.jpg?1773934610",
+    "https://shikimori.io/system/screenshots/original/0bdc17bc9993a8ed4b2b2abac96f146ed874a5ec.jpg?1773934611",
+    "https://shikimori.io/system/screenshots/original/a6064516b1a2338d8058cd0aa9d0915c6dccceb2.jpg?1773934611",
+    "https://shikimori.io/system/screenshots/original/a900d7edff27cc9a4f5fe47cead1ca5aa243ac43.jpg?1773934612",
+    "https://shikimori.io/system/screenshots/original/2c60538975c93a5184077092b224cfc77d651aa0.jpg?1773934612",
+    "https://shikimori.io/system/screenshots/original/fde64a9dd55a934fe42435ffbd66ff7fb5089493.jpg?1773934613",
+    "https://shikimori.io/system/screenshots/original/c9a769b12966778df723f876ec8727b2f723e929.jpg?1773934613",
+    "https://shikimori.io/system/screenshots/original/26438da29abee2ac93cdf54c0ccd80e1728a0bb1.jpg?1773934614",
+    "https://shikimori.io/system/screenshots/original/ac8d745622aebcdea3453190087353ca2f9bb566.jpg?1773934614",
+    "https://shikimori.io/system/screenshots/original/c3fee6c8cced4c00172e64c3833aad92d0d3d022.jpg?1773934615",
+    "https://shikimori.io/system/screenshots/original/a549e89e5d4a19e31e140d3b72f4f9dd64dfa78d.jpg?1773934616",
+    "https://shikimori.io/system/screenshots/original/d2dd1be28fcf17f0394a4918aab133d07e4568dc.jpg?1773934616",
+    "https://shikimori.io/system/screenshots/original/24d88398b79ba3a89a18130260b80e53407fa233.jpg?1773934617",
+    "https://shikimori.io/system/screenshots/original/f39a89a254fb5ba4391fd7faf5d6585eb398a5bb.jpg?1773934617"
+   ]
+  }
+ },
  "theapothecarydiariesseason3": {
   "bangumi": {
    "aliases": {

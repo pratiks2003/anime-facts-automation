@@ -36,6 +36,10 @@ the Showrunner&apos;s direction for THIS Reel. When a brief is present it is the
    is the fix, never added words. Reference: &quot;He came from the Land of the Sun...&quot; said in scene 1 and again in scene 2
    is a repeat; &quot;The man who built the Black Bulls wasn&apos;t even from Clover. Yami washed up there as a shipwrecked
    teenager.&quot; is a hook.
+   PAYOFF TEST: the twist or final reveal must state the actual reveal in concrete words. A line that only promises one (&quot;that failure gives Conan something worth following&quot;), a moral ending (&quot;a good reminder that...&quot;) or a hook that already told the answer caps payoff_order at 5.
+   NEWCOMER TEST: read it as someone who never watched. A name with no tag (who or what it is), an unclear he / him, or a scene that only makes sense to viewers of the episode caps why_care at 5 (Tokyo Revengers ep 10, 11 Dec: &quot;South&quot;, &quot;Waka and Benkei&quot;, &quot;Brahman&quot; and &quot;Senju attacks him&quot; all unexplained).
+   SHARE LINE TEST: a send-it-on ask must give THIS Reel&apos;s own reason; a stock line that would fit any Reel (&quot;Send this to a fan who...&quot;) caps cta at 6. Headlines over 5 words are a miss - fix them.
+   When you revise, keep every scene&apos;s &quot;delivery&quot; and &quot;face&quot; (Senpai&apos;s expression: grin, sly, excited, shocked, sad, angry, whisper) matched to the line as rewritten.
 2. overall = the average, rounded to one decimal.
 3. If overall &lt; 8.5 OR any criterion &lt; 7 OR issues were given: set verdict &quot;revise&quot; and return revised_script - the FULL corrected script
    in the same JSON shape, keeping every factual claim backed by the same fact ids (never add new facts, never invent).

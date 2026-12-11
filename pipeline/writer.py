@@ -146,6 +146,9 @@ HARD RULES (violations are rejected):
    shows what THAT line feels like: grin (a fact told with relish), sly (a secret, a hint, a teasing question), excited
    (hype, a big win), shocked (the twist, a reveal), sad (a loss, a goodbye), angry (a villain's cruelty, a betrayal),
    whisper (a spoiler, "don't tell anyone"). Voice and face tell the same feeling and move with the story.
+12. Pay it off and keep newcomers with you: the twist says the actual reveal in concrete words (never only "that changes
+   everything"); the hook asks and the answer comes later; give every name a short tag the facts support or leave it
+   out; every he/him points to one clear person; a send-it-on outro gives THIS Reel's own reason, never a stock line.
 Return ONLY JSON matching this shape:
 {"title": str, "mood": "hype"|"mystery"|"sad"|"default",
  "scenes": [{"role": "hook"|"fact"|"twist"|"rank"|"theory"|"what_if"|"outro", "headline": str, "emphasis": [str],

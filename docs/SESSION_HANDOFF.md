@@ -1,4 +1,32 @@
-# Session handoff: 11 Dec 2026, afternoon (SENPAI narrator, script quality, 4 ideas; read this first)
+# Session handoff: 11 Dec 2026, evening (Edit Director + 32 scene types; read this first)
+
+**What happened this evening (owner OK'd: "configure our agent with detailed steps no mistakes", "yes do all",
+then "do whatever seems fit"):**
+- The Edit Director (template Insta_Edit_Director, Apex insta/studio/edit) plans built scenes; Senpai is now glowing
+  eyes in a shadow corner that gobble the last frame (sticker retired). See SYSTEM_PROCESS 2.6b / 2.7.
+- Writing whole scenes blind failed in live tests (0-1 of 2-3 scenes clean: empty halves, covered faces; fixes broke
+  other things). Owner chose "option 1" (screen maps) then the hybrid: **32 scene types** in video/webkit/types.js
+  that the agent fills with a short brief (House.use('board', {...})); custom code still allowed. Template _4 (maps,
+  fill rule) and _5 (types) are live in the org.
+- Types are tested across 13 layouts (caption_y 0.3/0.5/0.7 x 4 corners + FOLLOW pill): no visual faults; only
+  "make it shorter / leave it out" brief messages in the tightest layouts (the agent fixes them in revise).
+- Real-agent local runs (EDIT_DIRECTOR_SF_ORG=InstaAgent, Aristocrat twist Reel): before types 0-1 built; with types
+  2 built (board, manga) + 1 fallback on a checker false alarm (label still typing) -> fixed: stills are taken at
+  rest (web_scene.Recorder.inspect steps past anything moving).
+- Lessons: CSS `font:` shorthand resets line-height (Poppins text was 1.5x tall); text inside a panel needs
+  `.card > * {position:absolute}`; the checker must never judge a frame mid-animation; labels/stamps must avoid
+  faces AND each other.
+
+## Next session, first things
+1. Read the first live Reel's render report `edit_director` (built / fallback + type + why). If types fall back on
+   brief limits often, raise the room or lower the limits in that type; if Gemini notes are false alarms, tune
+   CHECK_PROMPT.
+2. Owner decisions still open: publish the site, EpisodeDeskDispatch deploy (e2a64ca), the per-Reel AI label, one
+   fixed Senpai voice; possibly more than 4 built scenes per Reel (MAX_BUILT in edit_director.py + template Step 2).
+3. ShowrunnerRunJob.cls in the working tree is the org's OLDER copy (sf agent publish retrieved it; it drops the
+   episode_desk job). Never commit or deploy it; restoring it with git checkout needs the owner's OK.
+
+# Earlier: 11 Dec 2026, afternoon (SENPAI narrator, script quality, 4 ideas)
 
 **State now:** automation is ON (the owner turned it on this morning: "keep monitoring the reel been created").
 Posting limit ON (6 / 24 h, 90 min gap). Agent Senpai_Showrunner v58 active. Everything below is pushed to main

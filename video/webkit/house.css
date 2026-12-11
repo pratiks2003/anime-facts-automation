@@ -42,3 +42,64 @@ html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; backgro
 .stamp { font-family: 'Anton'; color: var(--red); border: 12px solid var(--red); border-radius: 18px; padding: 4px 26px; z-index: 36;
   letter-spacing: 2px; white-space: nowrap; }
 .flash { left: 0; top: 0; width: 1080px; height: 1920px; z-index: 90; pointer-events: none; }
+/* ------------------------------------------------------------------ scene types (types.js) */
+.card { z-index: 6; border-radius: 22px; box-sizing: border-box; }
+.card.dark { background: linear-gradient(160deg, rgba(34,22,40,.92), rgba(10,8,14,.94)); border: 3px solid #ffffff1c; box-shadow: 0 18px 44px rgba(0,0,0,.55); }
+.card.paper { background: var(--paper); box-shadow: 0 20px 50px rgba(0,0,0,.6); border-radius: 8px; }
+.card.paper.lines { background-image: linear-gradient(90deg, #0000 0 70px, #e0606066 70px 73px, #0000 73px), repeating-linear-gradient(#0000 0 88px, #7aa7d866 88px 91px); }
+.card.paper.news { background-color: #ece6d6; border-radius: 4px; }
+.card.poster { background: #e9d7a8; border-radius: 6px; box-shadow: 0 20px 50px rgba(0,0,0,.65), inset 0 0 70px rgba(120,80,20,.45); }
+.card.glass { background: linear-gradient(160deg, rgba(14,34,70,.88), rgba(8,16,36,.92)); border: 4px solid #5fd7ff; box-shadow: 0 0 34px #5fd7ff55, inset 0 0 30px #5fd7ff22; border-radius: 14px; }
+.card.phone { background: #121018; border: 10px solid #2a2733; border-radius: 48px; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+.card.white { background: #fff; border: 8px solid #111; border-radius: 4px; }
+.card.black { background: #000; border-radius: 6px; }
+.card.map { background-color: #e8d6a6; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.6), inset 0 0 90px rgba(110,70,20,.55);
+  background-image: radial-gradient(ellipse at 30% 30%, #b9c98d55 0 18%, transparent 19%), radial-gradient(ellipse at 75% 65%, #9fbad155 0 16%, transparent 17%); }
+.card.action { background: repeating-linear-gradient(-30deg, #1b0f12 0 34px, #2a1318 34px 68px); border: 4px solid #ffd84a55; }
+.card.tierlab { border-radius: 10px; }
+.card.tierrow { background: rgba(255,255,255,.06); border: 2px solid #ffffff22; border-radius: 10px; }
+.text.head { font-family: 'Anton'; color: #1b1512; letter-spacing: 1px; }
+.text.ink { font: 800 60px 'Poppins'; color: #1d1a2a; }
+.text.hand { font-family: 'Marker'; color: #1d3a8a; }
+.text.game { font: 800 60px 'Poppins'; color: #e8fbff; text-shadow: 0 0 16px #5fd7ff; }
+.text.num { font-family: 'Anton'; color: #fff; -webkit-text-stroke: 8px #000; paint-order: stroke fill; }
+.text.chip { font: 800 56px 'Poppins'; color: #fff; background: #e0182d; padding: 4px 16px; border-radius: 14px; }
+.text.bubble { font: 800 56px 'Poppins'; color: #111; background: #fff; border: 5px solid #111; border-radius: 44px; padding: 10px 28px; }
+.text.msg-a, .text.msg-b { font: 800 56px 'Poppins'; color: #fff; border-radius: 34px; padding: 14px 30px; }
+.text.msg-a { background: #ff2e7e; } .text.msg-b { background: #34303f; }
+.text.quote { font-family: 'Marker'; color: #fff; text-shadow: 0 4px 0 #000; }
+.text.soft { font: 800 80px 'Poppins'; color: #fff; letter-spacing: 6px; text-shadow: 0 6px 30px #000; }
+.text.comment { font: 800 56px 'Poppins'; color: #1d1a2a; background: #fff; padding: 12px 28px; border-radius: 26px; }
+.text.osd { font: 800 60px 'Poppins'; color: #fff; text-shadow: 3px 3px 0 #000; letter-spacing: 3px; }
+.qmark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 400 220px 'Anton';
+  color: #ff3b4e; text-shadow: 0 0 40px #000; pointer-events: none; }
+.half { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; display: none; }
+.photo.shadow { filter: drop-shadow(0 0 16px #ff46aa) drop-shadow(0 0 4px #ff46aa); }
+.bar { z-index: 20; background: #0009; border-radius: 16px; overflow: hidden; border: 3px solid #ffffff33; display: flex; }
+.bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ff2e7e, #ffaa6e); }
+.bar.game { border-color: #5fd7ff88; }
+.redbar { z-index: 37; background: #111; border-radius: 4px; }
+.wipe-bar { z-index: 30; background: #fff; box-shadow: 0 0 20px #fff; border-radius: 6px; }
+.tl-line { z-index: 7; background: #ffffff44; border-radius: 4px; }
+.tl-dot { z-index: 8; border-radius: 50%; background: #3a3340; border: 5px solid #ffffff66; box-sizing: border-box; }
+.tl-dot.on { background: #ff2e7e; border-color: #fff; box-shadow: 0 0 18px #ff2e7e; }
+.lvl { z-index: 7; border-radius: 12px; background: #ffffff10; border: 2px solid #ffffff22; box-sizing: border-box; }
+.lvl.on { background: linear-gradient(90deg, #ff2e7e, #ffaa6e); border-color: #fff8; }
+.lvl.top { box-shadow: 0 0 30px #ffd84a; border-color: #ffd84a; }
+.ring { z-index: 20; border-radius: 50%; background: conic-gradient(#ffd84a calc(var(--p, 1) * 360deg), #ffffff22 0); }
+.btn { z-index: 7; border-radius: 26px; box-sizing: border-box; border: 5px solid #fff3; }
+.btn.yes { background: #1f8f50; } .btn.no { background: #b3121f; }
+.btn.lit { border-color: #fff; box-shadow: 0 0 40px #fff8; }
+.ticker { z-index: 20; overflow: hidden; background: #fff; white-space: nowrap; font: 800 56px 'Poppins'; color: #b3121f; line-height: 92px; }
+.ticker span { display: inline-block; }
+.typing { z-index: 20; border-radius: 30px; background: #34303f; }
+.typing::after { content: '• • •'; color: #fff; font: 800 44px 'Poppins'; position: absolute; left: 30px; top: 2px; }
+.typing.a { background: #ff2e7e; }
+.mapdot { z-index: 22; border-radius: 50%; background: #b3121f; border: 6px solid #fff; box-sizing: border-box; }
+.tape { z-index: 25; background: #f5f0dcd0; box-shadow: 0 2px 6px #0005; }
+.vhs { z-index: 60; pointer-events: none; background: repeating-linear-gradient(#ffffff14 0 3px, #0000 3px 8px); }
+/* the font shorthand above resets line-height: keep every text style tight, so boxes are the size of the words */
+.text.label, .text.typed, .text.ink, .text.game, .text.chip, .text.bubble, .text.msg-a, .text.msg-b, .text.soft, .text.comment, .text.osd { line-height: 1.12; }
+.card > * { position: absolute; }
+/* labels, chips and bubbles in the narrow display face: more letters fit at a readable size */
+.text.label, .text.chip, .text.bubble { font-family: 'Anton'; font-weight: 400; letter-spacing: 1px; }

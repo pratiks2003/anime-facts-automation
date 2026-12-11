@@ -100,18 +100,30 @@ behind Apex REST `insta/studio/edit` (`EditStudioResource.cls`, tasks direct / s
    scene-relative timings + the Planner's planned effects/emphasis, each scene's pictures with `about` + `focus`
    from the picture library ("unsure" when the checker was not sure who it is), the caption band (+ FOLLOW pill in
    the last scene) and named slots measured from the kit.
-2. [AGENT] `direct`: per scene build vs classic (max 4 builds), one idea per built scene, Senpai's corner per scene,
-   Senpai's faces at words (`senpai` track).
-3. [AGENT] `scene` (parallel): writes HTML/CSS/JS with the House kit (photos, slots, `House.grid`, string, circle,
+2. [AGENT] `direct`: per scene build vs classic (max 4 builds), a scene type per built scene (or "custom"), one
+   idea per built scene, Senpai's corner per scene, Senpai's faces at words (`senpai` track). The request carries
+   the type catalogue (`House.catalogue()`, fields + limits, no examples).
+3. [AGENT] `scene` (parallel): with a type, writes a short brief: `House.use('board', {...})`; the request carries
+   only that type + its example. Without one ("custom"), writes HTML/CSS/JS with the House kit (photos, slots, `House.grid`, string, circle,
    stamp, text, camera, punch, shake, flash). Sandboxed: Chromium only, every request outside `http://scene.local/`
    aborted, forbidden APIs refused before the page opens (`web_scene.FORBIDDEN`), no file:// or env.
 4. [CODE] Review: the kit measures itself (`House.audit`: caption band, Senpai's corner, faces covered by text/stamps/
-   ink/photos, text < 54 px or cut off, > 4 photos, < 30% of the free screen used, empty first frame; judged at rest,
-   not mid-animation). When clean, [GEMINI-PY] looks at 6 stills with the words spoken. Notes -> [AGENT] `revise`,
-   up to 3 rounds. Still not clean -> that scene keeps the classic edit ("no mistakes").
+   ink/photos, text < 54 px or cut off, > 4 photos, < 40% of the free screen used or < 20% above/below the captions,
+   empty first frame; judged at rest, not mid-animation; panels count as filled). When clean, [GEMINI-PY] looks at
+   the stills with the words spoken (viewer-visible faults only; text still typing in is not a fault). Notes + text
+   screen maps of those moments (`House.map`: 12x20 cells, letters = elements, `=` band, `@` corner) -> [AGENT]
+   `revise`, up to 3 rounds. A brief that breaks a limit fails with a message naming the field. Still not clean -> that scene keeps the classic edit ("no mistakes").
 5. [CODE] Records clean scenes frame by frame (30 fps, `House.seek(t)`, CSS animations paused at t), checks page
    errors, slow and blank frames. `CompositeRenderer`: built frames or classic frames, then eyes, captions, FOLLOW pill.
 6. Result in the manifest + render report (`edit_director`: built, fallback + why, note, calls) -> get_reel_report.
+- Scene types (`video/webkit/types.js`, since 11 Dec): 32 finished designs the agent fills with a brief: board, mask,
+  redacted, dossier, timeline, web, versus, before_after, ranking, manga, chat, wanted, still, quote, news, power,
+  map, action, guess, poll, truefalse, clue, status, tier, family, breaking, bignumber, newspaper, title, comments,
+  notebook, rewind. Each lays itself out from the caption band and Senpai's corner (A = bigger free area, B = the
+  other, side strips beside the corner), shows something in both halves from frame 0 (face-down "?" cards, empty
+  panels), places labels/stamps/bubbles away from faces (tries several spots, else a clear error), and fits text at
+  >= 54 px (else an error naming the field). Built after fonts load (first seek). Official clips are not a type:
+  they stay in the classic edit. `tests/test_scene_types.py` renders every type (fixture briefs) in a real browser.
 - Kit rules: strings run under the photos and attach to the facing sides with pins at both ends; pins vanish with
   their photo. Switch off in an emergency: env `EDIT_DIRECTOR=off` (classic edit, eyes stay).
 - CI: `reel.yml` installs Playwright's own Chromium (cached); if that fails the Reel renders classic.
@@ -204,6 +216,7 @@ Python executes and reports back.
 ---
 
 ## 4. Change log (newest first; one line per change, with commit)
+- 11 Dec 2026: Scene types: 32 types in video/webkit/types.js (House.use / House.catalogue), audit counts panels and skips motion in face checks, House.map screen maps sent with revise notes, Gemini checker judges viewer-visible faults only, template Insta_Edit_Director _4 (screen maps, fill rule) and _5 (types, briefs), render report records the type per scene, tests/test_scene_types.py. Time budget: 20 min for the whole Edit Director (EDIT_DIRECTOR_BUDGET); past it, no more fix rounds and unclean scenes keep the classic edit (a local test took 62 min; reel.yml allows 75 for everything). Manga panels wait as blurred teasers instead of blank frames.
 - 11 Dec 2026: Edit Director live: template Insta_Edit_Director _3, EditStudioResource (+test, permission set), kit audit/grid/strings, recorder, composite renderer, Senpai eyes + gobble ending replace the sticker, reel.yml installs Chromium, EditorCapabilities (edit_director, senpai), render report edit_director, Showrunner v59 (Planner brief steers built scenes; Editor reads edit_director).
 - 11 Dec 2026: Script Writer _19 + Creative Director _9 deployed with tools/deploy_prompts.py: face, PAY IT OFF, NEWCOMER, SHARE rules now live (verified by retrieving from the org).
 - 11 Dec 2026: document created from the full scan (no code changed).

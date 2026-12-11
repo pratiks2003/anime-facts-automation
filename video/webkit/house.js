@@ -230,6 +230,7 @@
       const glyphs = 'ABCDEFGHJKLMNPQRSTUVWXYZ#%&@';
       this.track((t) => {
         const p = (t - t0) / dur, gone = t >= t1;
+        d.dataset.moving = p >= 0 && p < 1 && !gone ? '1' : '';  // still typing / writing / popping in
         d.style.opacity = p < 0 || gone ? 0 : 1;
         if (p < 0 || gone) return;
         if (how === 'write') d.style.clipPath = `inset(0 ${100 - ease.smooth(p) * 100}% 0 0)`;
@@ -304,9 +305,10 @@
       const shown = (el) => { for (let n = el; n && n.id !== 'stage'; n = n.parentElement) { const cs = getComputedStyle(n);
         if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.15) return false; } return true; };
       const name = (el) => el.classList.contains('photo') ? 'photo ' + el.dataset.pic : el.classList.contains('stamp') ? 'stamp "' + el.textContent + '"'
-        : el.classList.contains('text') ? 'text "' + el.textContent.slice(0, 24) + '"' : (el.tagName || 'element').toLowerCase();
+        : el.classList.contains('text') ? 'text "' + el.textContent.slice(0, 24) + '"' : el.classList.contains('card') ? 'panel' : (el.tagName || 'element').toLowerCase();
       const rectOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
-      const items = [...document.querySelectorAll('#stage .photo, #stage .text, #stage .stamp, #stage .tag')].filter(shown);
+      const items = [...document.querySelectorAll('#stage .photo, #stage .text, #stage .stamp, #stage .tag, #stage .card')].filter(shown);
+      const moving = (el) => el.dataset.moving === '1' || (el.parentElement && el.parentElement.dataset.moving === '1');
       for (const el of items) {
         const r = rectOf(el); if (r.w < 2 || r.h < 2) continue; vis.push({ el, r });
         if (el.dataset.moving === '1' || (el.parentElement && el.parentElement.dataset.moving === '1')) continue;  // judged once it lands
@@ -329,6 +331,7 @@
         const face = { x: ir.x + ir.w * f[0] - ir.w * 0.16, y: ir.y + ir.h * f[1] - ir.h * 0.14, w: ir.w * 0.32, h: ir.h * 0.28 };
         for (const v of vis) {
           if (v.el === ph.el || ph.el.contains(v.el) || v.el.classList.contains('tag')) continue;
+          if (v.el.classList.contains('card') || moving(v.el) || moving(ph.el)) continue;  // panels sit under photos; motion is judged once it lands
           const over = v.el.classList.contains('photo') ? all.indexOf(v.el) > all.indexOf(ph.el) : true;
           if (over && inter(v.r, face) > 0.18 * area(face)) out.push(`${name(v.el)} covers the face in photo ${ph.el.dataset.pic}`);
         }
@@ -341,17 +344,62 @@
         }
       }
       // an unfinished screen: share of the usable screen (outside band and corner) covered by photos or text
-      let used = 0, total = 0;
+      let used = 0, total = 0; const half = { above: [0, 0], below: [0, 0] };
       for (let y = 20; y < H; y += 40) for (let x = 20; x < W; x += 40) {
         if (y >= S.band.top && y <= S.band.bottom) continue;
         if (x >= eyes.x && x <= eyes.x + eyes.w && y >= eyes.y && y <= eyes.y + eyes.h) continue;
-        total++; if (vis.some((v) => x >= v.r.x && x <= v.r.x + v.r.w && y >= v.r.y && y <= v.r.y + v.r.h)) used++;
+        const hit = vis.some((v) => x >= v.r.x && x <= v.r.x + v.r.w && y >= v.r.y && y <= v.r.y + v.r.h), side = half[y < S.band.top ? 'above' : 'below'];
+        total++; side[1]++; if (hit) { used++; side[0]++; }
       }
+      const bgAny = [...document.querySelectorAll('#stage .bg-picture, #stage .bg-blur')].some(shown);
+      if (!bgAny && t > 0.6) for (const [k, [u, n]] of Object.entries(half))
+        if (n > 40 && u / n < 0.2) out.push(`the area ${k} the captions is empty (${Math.round(100 * u / n)}% used): put a photo, text or a picture background there`);
       const bgPic = [...document.querySelectorAll('#stage .bg-picture, #stage .bg-blur')].some(shown);
       if (!bgPic && !vis.length) out.push('the screen is empty: show something from the first frame (a photo or a picture background at 0)');
-      else if (!bgPic && t > 0.6 && used / Math.max(1, total) < 0.3)
+      else if (!bgPic && t > 0.6 && used / Math.max(1, total) < 0.4)
         out.push(`only ${Math.round(100 * used / Math.max(1, total))}% of the free screen is used: the frame looks empty (fill it: bigger photos, House.grid, a picture background)`);
       return [...new Set(out)];
+    },
+
+    // A text picture of the screen at time t (at rest, camera calm), for a designer who cannot see the frames:
+    // 12 x 20 cells of 90 x 96 px. Letters = the element covering the cell centre (legend below), '=' caption band,
+    // '@' Senpai's corner, '.' empty (',' empty but a picture/blur background is showing).
+    map(t) {
+      this._calm = true; this._applyCamera(t);
+      try { return this._map(t); } finally { this._calm = false; this._applyCamera(t); }
+    },
+    _map(t) {
+      const eyes = this.eyesBox(), CW = 90, CH = 96;
+      const shown = (el) => { for (let n = el; n && n.id !== 'stage'; n = n.parentElement) { const cs = getComputedStyle(n);
+        if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.15) return false; } return true; };
+      const items = [...document.querySelectorAll('#stage .card, #stage .photo, #stage .text, #stage .stamp')].filter(shown).map((el) => {
+        const r = el.getBoundingClientRect(); return { el, r: { x: r.left, y: r.top, w: r.width, h: r.height } };
+      }).filter((v) => v.r.w >= 2 && v.r.h >= 2);
+      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', legend = [];
+      items.forEach((v, i) => {
+        v.c = letters[i % 26]; const el = v.el, r = v.r;
+        const what = el.classList.contains('card') ? 'panel' : el.classList.contains('photo') ? 'photo ' + el.dataset.pic : el.classList.contains('stamp') ? 'stamp "' + el.textContent.trim().slice(0, 20) + '"'
+          : 'text "' + el.textContent.trim().slice(0, 24) + '"';
+        legend.push(`${v.c} = ${what} (x ${Math.round(r.x)}-${Math.round(r.x + r.w)}, y ${Math.round(r.y)}-${Math.round(r.y + r.h)})`);
+      });
+      const bg = [...document.querySelectorAll('#stage .bg-picture, #stage .bg-blur')].some(shown);
+      const rows = [];
+      for (let ry = 0; ry < Math.ceil(H / CH); ry++) {
+        let line = ''; const y = ry * CH + CH / 2;
+        for (let cx = 0; cx < Math.ceil(W / CW); cx++) {
+          const x = cx * CW + CW / 2;
+          let ch = bg ? ',' : '.';
+          for (const v of items) if (x >= v.r.x && x <= v.r.x + v.r.w && y >= v.r.y && y <= v.r.y + v.r.h) ch = v.c;  // topmost wins
+          if (ch === '.' || ch === ',') {
+            if (y >= S.band.top && y <= S.band.bottom) ch = '=';
+            else if (x >= eyes.x && x <= eyes.x + eyes.w && y >= eyes.y && y <= eyes.y + eyes.h) ch = '@';
+          }
+          line += ch;
+        }
+        rows.push(String(ry * CH).padStart(4) + ' ' + line);
+      }
+      return `screen at t=${t.toFixed(2)}s (cells 90x96 px, y on the left):\n` + rows.join('\n') +
+        '\n' + (legend.length ? legend.join('\n') : 'nothing on screen') + `\n= caption band, @ Senpai's corner, . empty${bg ? ", , empty over the background picture" : ''}`;
     },
 
     seek(t) {

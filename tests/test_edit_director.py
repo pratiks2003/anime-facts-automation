@@ -107,6 +107,41 @@ class PlanTest(unittest.TestCase):
         self.assertEqual(plan.spots[1], "top-left")
         self.assertEqual(plan.track[0]["face"], "shocked")
 
+    def test_out_of_time_means_no_more_fix_rounds(self):
+        replies = iter(['{"scenes":[{"index":2,"treatment":"build","idea":"board","corner":"top-left"}],"note":"n"}'] +
+                       ["<scene><script>House.background('board')</script></scene><note>v</note>"] * 10)
+        calls = []
+
+        def post(path, payload):
+            calls.append(payload["task"])
+            return {"text": next(replies)}
+
+        class Rec:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def slots(self, spec):
+                return {}
+
+            def inspect(self, frag, spec, times):
+                return [], ["t=1.00s: photo p1 reaches into the caption band"]
+
+            def record(self, *a):
+                raise AssertionError("not clean")
+
+        old = ed.BUDGET_SECONDS
+        ed.BUDGET_SECONDS = -1
+        try:
+            plan = ed.plan_edit({"scenes": [{}, {}]}, self.n, {}, NS(shots=[]), ed.EditDirector(post), None, Path("."),
+                                recorder_factory=Rec)
+        finally:
+            ed.BUDGET_SECONDS = old
+        self.assertEqual(calls, ["direct", "scene"])
+        self.assertEqual(plan.report["fallback"][0]["why"], "out of time")
+
     def test_a_clean_scene_is_recorded(self):
         replies = iter(['{"scenes":[{"index":1,"treatment":"build","idea":"x","corner":"bottom-right"}],"senpai":[]}',
                         "<scene><script>House.background('board')</script></scene><note>v</note>"])
@@ -197,6 +232,25 @@ class KitTest(unittest.TestCase):
                 "const [c] = House.grid(1, 'lower'); House.photo('p1', {box:c, at:0, how:'cut'});</script>")
         _, notes = self.rec.inspect(frag, self.spec(), [2.0])
         self.assertEqual(notes, [])
+
+    def test_screen_map_shows_elements_band_corner_and_empty(self):
+        frag = ("<script>House.background('board'); const [a] = House.grid(1, 'upper');"
+                "House.photo('p1', {box:a, at:0, how:'cut'});</script>")
+        self.rec.inspect(frag, self.spec(), [2.0])
+        m = self.rec.maps[2.0]
+        rows = [r[5:] for r in m.splitlines()[1:21]]
+        self.assertEqual(len(rows), 20)
+        self.assertIn("A = photo p1", m)
+        self.assertTrue(any("A" in r for r in rows[:9]))           # the photo sits above the captions
+        self.assertTrue(all(set(r) == {"="} for r in rows[9:11]))  # band rows 864-1056 px centres 912/1008
+        self.assertIn("@", "".join(rows[15:]))                    # Senpai's corner
+        self.assertTrue(all(set(r) <= {".", "@"} for r in rows[12:]))  # the lower half is empty and the map says so
+
+    def test_screens_for_picks_the_noted_moments(self):
+        maps = {0.5: "m0", 1.2: "m1", 2.0: "m2", 2.8: "m3"}
+        self.assertEqual(ed.screens_for(maps, ["t=1.21s: x", "t=2.80s: y", "t=1.2s: z"]), ["m1", "m3"])
+        self.assertEqual(ed.screens_for(maps, ["no time"], n=2), ["m0", "m1"])
+        self.assertEqual(ed.screens_for({}, ["t=1s: x"]), [])
 
     def test_slots_keep_clear_of_band_and_corner(self):
         slots = self.rec.slots(self.spec())

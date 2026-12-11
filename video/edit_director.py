@@ -13,7 +13,10 @@ classic edit everywhere (Senpai's eyes, captions and the gobble ending stay).
 from __future__ import annotations
 
 import json
+import os
 import re
+import subprocess
+import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -24,6 +27,9 @@ from .senpai_eyes import SPOTS
 FACES = ("grin", "sly", "excited", "shocked", "sad", "angry", "whisper")
 MAX_BUILT = 4
 REVISE_ROUNDS = 3
+# the whole Edit Director round must fit in the Reel job (reel.yml: 75 min for everything); past this, no more fix
+# rounds: a scene not clean by then keeps the classic edit
+BUDGET_SECONDS = int(os.environ.get("EDIT_DIRECTOR_BUDGET", "1200"))
 H = 1920
 
 
@@ -68,6 +74,14 @@ class EditDirector:
 
     @classmethod
     def from_env(cls) -> Optional["EditDirector"]:
+        org = os.environ.get("EDIT_DIRECTOR_SF_ORG")  # local tests only: reach the agent through the sf CLI login
+        if org:
+            def post(path: str, payload: dict) -> Optional[dict]:
+                r = subprocess.run(["sf", "api", "request", "rest", "/services/apexrest/" + path, "--method", "POST",
+                                    "--body", json.dumps(payload), "-o", org], capture_output=True, text=True, timeout=700)
+                return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip().startswith("{") else {"error": r.stderr[-300:]}
+
+            return cls(post)
         try:
             from integrations.salesforce import SalesforceClient
 
@@ -101,9 +115,12 @@ class EditDirector:
                 last = exc
         raise last
 
-    def revise(self, request: dict, scene: dict, idea: str, fragment: str, notes: List[str]) -> Tuple[str, str]:
-        return parse_scene(self.ask({"task": "revise", **request, "scene": scene, "idea": idea,
-                                     "your_scene": fragment, "checker_notes": notes}))
+    def revise(self, request: dict, scene: dict, idea: str, fragment: str, notes: List[str],
+               screens: Optional[List[str]] = None) -> Tuple[str, str]:
+        payload = {"task": "revise", **request, "scene": scene, "idea": idea, "your_scene": fragment, "checker_notes": notes}
+        if screens:
+            payload["screen_maps"] = screens
+        return parse_scene(self.ask(payload))
 
 
 # ---------------------------------------------------------------------------------------------- the checker
@@ -119,7 +136,10 @@ Report every real problem a viewer would notice, with the time it happens:
 - a picture so small or so tinted/washed-out that you cannot tell who it is;
 - big empty or dark areas that make the frame look unfinished; everything squeezed into one half;
 - a frame that is blank, broken or obviously glitched; things that do not match the words spoken at that time.
-Do not report style choices that work. Reply JSON: {{"ok": bool, "notes": [{{"t": seconds, "problem": str, "fix": str}}]}}"""
+Judge only what a viewer would notice as a fault. Things animate: text may still be typing itself out, a photo or stamp may
+still be sliding or fading in at that moment; that is not a problem unless it still looks wrong in the next frame. The idea is
+the designer's plan, not a checklist: a detail it mentions but the frames do not show is not a problem if the frames still tell
+the story. Do not report style choices that work. Reply JSON: {{"ok": bool, "notes": [{{"t": seconds, "problem": str, "fix": str}}]}}"""
 
 
 def check_frames(gemini, stills: List, times: List[float], said: List[str], layout: dict, idea: str) -> Optional[dict]:
@@ -243,9 +263,47 @@ def said_at(words: List[dict], t: float) -> str:
     return " ".join(near[-6:])
 
 
-def review(rec, frag: str, spec, layout: dict, idea: str, gemini) -> List[str]:
+def scene_types(factory) -> List[dict]:
+    """The kit's scene types (types.js House.catalogue()). Empty when the browser or the kit cannot say."""
+    try:
+        with factory() as rec:
+            get = getattr(rec, "catalogue", None)
+            return list(get() or []) if get else []
+    except Exception as exc:
+        log(f"scene types unavailable ({exc}); custom scenes only")
+        return []
+
+
+def used_type(fragment: str) -> Optional[str]:
+    """Which scene type a fragment uses (House.use('board', ...)), if any."""
+    m = re.search(r"House\.use\(\s*['\"]([a-z_]+)['\"]", fragment or "")
+    return m.group(1) if m else None
+
+
+def screens_for(maps: Dict[float, str], notes: List[str], n: int = 3) -> List[str]:
+    """The screen maps (House.map) of the moments the notes talk about, so the designer, who cannot see the frames,
+    can read where everything sits. At most n; the first moments when no note names a time."""
+    if not maps:
+        return []
+    keys = sorted(maps)
+    picked: List[float] = []
+    for note in notes:
+        m = re.match(r"\s*t=([0-9.]+)", note)
+        if m:
+            try:
+                k = min(keys, key=lambda k: abs(k - float(m.group(1))))
+            except ValueError:
+                continue
+            if k not in picked:
+                picked.append(k)
+    picked = picked or keys
+    return [maps[k] for k in sorted(picked[:n])]
+
+
+def review(rec, frag: str, spec, layout: dict, idea: str, gemini, screens: Optional[List[str]] = None) -> List[str]:
     """Every problem in a scene: it does not run, the kit's measurements (band, corner, faces, text, empty screen),
-    then the picture checker's eyes. An empty list means clean."""
+    then the picture checker's eyes. An empty list means clean. With problems, `screens` gets the text maps of the
+    screen at the moments they happen."""
     from . import web_scene
 
     try:
@@ -253,13 +311,19 @@ def review(rec, frag: str, spec, layout: dict, idea: str, gemini) -> List[str]:
         stills, notes = rec.inspect(frag, spec, times)
     except web_scene.SceneError as exc:
         return [f"the scene did not run: {exc}"]
-    if notes:  # fix the measurable problems first; the checker looks once they are gone
-        return notes
-    verdict = check_frames(gemini, stills, times,
-                           [said_at(spec.words, t) for t in times], layout, idea)
-    if verdict is None:
-        return []
-    return [f"t={n.get('t')}s: {n.get('problem')} -> {n.get('fix', '')}" for n in verdict["notes"]]
+    maps = dict(getattr(rec, "maps", None) or {})
+    real = list(getattr(rec, "times", None) or [])
+    if len(real) == len(stills):  # the stills were taken at rest, a little after the asked moments
+        times = real
+    if not notes:  # the measurable problems first; the checker looks once they are gone
+        verdict = check_frames(gemini, stills, times,
+                               [said_at(spec.words, t) for t in times], layout, idea)
+        if verdict is None:
+            return []
+        notes = [f"t={n.get('t')}s: {n.get('problem')} -> {n.get('fix', '')}" for n in verdict["notes"]]
+    if notes and screens is not None:
+        screens[:] = screens_for(maps, notes)
+    return notes
 
 
 
@@ -269,13 +333,15 @@ def plan_edit(script: dict, narration, style: dict, base, director: Optional[Edi
     from . import web_scene
 
     plan = EditPlan(spots=[None] * len(narration.scenes))
+    deadline = time.monotonic() + BUDGET_SECONDS
     report: dict = {"agent": "Insta_Edit_Director", "built": [], "fallback": [], "calls": 0}
     plan.report = report
     if director is None:
         report["skipped"] = "no Salesforce connection"
-        return plan
-    if recorder_factory is None and not web_scene.available():
+    elif recorder_factory is None and not web_scene.available():
         report["skipped"] = "no headless browser (playwright) on this machine"
+    if report.get("skipped"):
+        log(f"skipped: {report['skipped']}; classic edit for every scene")
         return plan
     band = band_for(style)
     scenes, pictures = [], {}
@@ -293,10 +359,14 @@ def plan_edit(script: dict, narration, style: dict, base, director: Optional[Edi
             "mood": script.get("mood"), "brief": str(direction_.get("brief") or "")[:600],
             "share_reason": str(direction_.get("share_reason") or "")[:300],
             "hook": {k: str(hooks.get(k) or "")[:200] for k in ("text", "visual")} if hooks else {}}
+    factory = recorder_factory or web_scene.Recorder
+    catalogue = scene_types(factory)
     request = {"reel": reel, "scenes": scenes,
                "pictures": {str(i + 1): [{k: p[k] for k in ("id", "w", "h", "focus", "about")} for p in pics]
                             for i, pics in pictures.items()},
                "layout": {"band": band}}
+    if catalogue:  # the finished scene types (House.use); the plan picks one per built scene, or "custom"
+        request["scene_types"] = [{k: v for k, v in e.items() if k != "example"} for e in catalogue]
     try:
         direction = director.direct(request)
     except Exception as exc:
@@ -333,16 +403,25 @@ def plan_edit(script: dict, narration, style: dict, base, director: Optional[Edi
                                    pics={p["id"]: p for p in pictures[i]})
 
     # 1) all scenes written in parallel (network calls)
+    by_type = {e.get("type"): e for e in catalogue}
+    request.pop("scene_types", None)
+
+    def req_for(i: int, row: dict) -> dict:
+        req = dict(request, layout=dict(layout_for(i), slots=slots_cache.get(i)))
+        if row.get("type") in by_type:
+            req["scene_type"] = by_type[row["type"]]
+        return req
+
     def write(row):
         i = int(row["index"]) - 1
         try:
-            req = dict(request, layout=dict(layout_for(i), slots=slots_cache.get(i)))
+            req = req_for(i, row)
             return i, row.get("idea", ""), director.scene(req, scenes[i] | {"pictures": request["pictures"][str(i + 1)]},
                                                           row.get("idea", ""))
         except Exception as exc:
             return i, row.get("idea", ""), exc
 
-    factory = recorder_factory or web_scene.Recorder
+    rows = {int(r["index"]) - 1: r for r in builds}
     try:
         with factory() as rec:
             slots_cache = {int(r["index"]) - 1: rec.slots(spec_for(int(r["index"]) - 1)) for r in builds}
@@ -353,23 +432,27 @@ def plan_edit(script: dict, narration, style: dict, base, director: Optional[Edi
                     report["fallback"].append({"scene": i + 1, "why": f"write: {result}"[:200]})
                     continue
                 frag, note = result
+                if time.monotonic() > deadline:
+                    report["fallback"].append({"scene": i + 1, "type": used_type(frag) or "custom", "why": "out of time"})
+                    log(f"scene {i + 1}: out of time; classic edit")
+                    continue
                 spec = spec_for(i)
-                req = dict(request, layout=dict(layout_for(i), slots=slots_cache.get(i)))
-                rounds, notes = 0, []
+                req = req_for(i, rows[i])
+                rounds, notes, screens = 0, [], []
                 while True:
-                    notes = review(rec, frag, spec, layout_for(i), idea, gemini)
-                    if not notes or rounds >= REVISE_ROUNDS:
+                    notes = review(rec, frag, spec, layout_for(i), idea, gemini, screens)
+                    if not notes or rounds >= REVISE_ROUNDS or time.monotonic() > deadline:
                         break
                     rounds += 1
                     log(f"scene {i + 1}: fix round {rounds} ({len(notes)} notes)")
                     try:
                         frag, note = director.revise(req, scenes[i] | {"pictures": request["pictures"][str(i + 1)]},
-                                                     idea, frag, notes)
+                                                     idea, frag, notes, screens)
                     except Exception as exc:
                         notes = [f"revise failed: {exc}"]
                         break
                 if notes:  # "no mistakes": a scene that is not clean keeps the classic edit
-                    report["fallback"].append({"scene": i + 1, "why": "; ".join(notes)[:400], "fix_rounds": rounds})
+                    report["fallback"].append({"scene": i + 1, "type": used_type(frag) or "custom", "why": "; ".join(notes)[:400], "fix_rounds": rounds})
                     log(f"scene {i + 1}: still {len(notes)} problem(s) after {rounds} fix round(s); classic edit")
                     continue
                 try:
@@ -380,7 +463,7 @@ def plan_edit(script: dict, narration, style: dict, base, director: Optional[Edi
                 plan.web[i] = frames
                 plan.spots[i] = spec.eyes  # Senpai sits in the corner this scene kept empty
                 (out_dir / "scenes" / f"scene_{i + 1:02d}.html").write_text(frag, encoding="utf-8")
-                report["built"].append({"scene": i + 1, "idea": idea[:200], "note": note[:200], "fix_rounds": rounds})
+                report["built"].append({"scene": i + 1, "type": used_type(frag) or "custom", "idea": idea[:200], "note": note[:200], "fix_rounds": rounds})
     except Exception as exc:  # the browser itself failed: classic edit everywhere
         report["error"] = f"recorder: {type(exc).__name__}: {exc}"[:300]
         log(f"recorder failed ({exc}); classic edit")

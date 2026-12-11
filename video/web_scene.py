@@ -35,7 +35,7 @@ FORBIDDEN = re.compile(r"setTimeout|setInterval|requestAnimationFrame|Date\.now|
                        r"sessionStorage|indexedDB|document\.cookie|window\.open|<iframe|<object|<embed|<link|<base|http[s]?://",
                        re.I)
 SVG_NS = re.compile(r"http://www\.w3\.org/(?:2000/svg|1999/xlink|1999/xhtml)")  # namespaces, not requests
-STATIC = {"house.css": KIT / "house.css", "house.js": KIT / "house.js",
+STATIC = {"house.css": KIT / "house.css", "house.js": KIT / "house.js", "types.js": KIT / "types.js",
           "PermanentMarker-Regular.ttf": KIT / "PermanentMarker-Regular.ttf",
           "Anton-Regular.ttf": FONTS / "Anton-Regular.ttf", "Poppins-ExtraBold.ttf": FONTS / "Poppins-ExtraBold.ttf"}
 TYPES = {".css": "text/css", ".js": "text/javascript", ".ttf": "font/ttf", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
@@ -64,7 +64,7 @@ def check_fragment(fragment: str) -> None:
 
 def page_html(fragment: str) -> str:
     return ("<!DOCTYPE html><html><head><meta charset='utf-8'><link rel='stylesheet' href='house.css'>"
-            "<script src='house.js'></script></head><body><div id='viewport'><div id='stage'></div></div>\n"
+            "<script src='house.js'></script><script src='types.js'></script></head><body><div id='viewport'><div id='stage'></div></div>\n"
             f"{fragment}\n</body></html>")
 
 
@@ -97,6 +97,8 @@ class Recorder:
 
     def __init__(self):
         self._pw = self._browser = None
+        self.maps: Dict[float, str] = {}  # screen maps (House.map) from the last inspect, by time
+        self.times: List[float] = []      # the moments the last inspect really looked at (at rest)
 
     def __enter__(self):
         from playwright.sync_api import sync_playwright
@@ -160,6 +162,7 @@ class Recorder:
             raise SceneError("kit not loaded")
         return ctx, page, errors
 
+    MOVING = "() => !!document.querySelector('#stage [data-moving=\"1\"]')"
     SEEK = "t => { window.House.seek(t); for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; } return true; }"
 
     def stills(self, fragment: str, spec: SceneSpec, times: Sequence[float]) -> List[Image.Image]:
@@ -170,10 +173,17 @@ class Recorder:
         import io
 
         ctx, page, errors = self._open(fragment, spec)
+        self.maps, self.times = {}, []
         try:
             out, notes, seen = [], [], set()
-            for t in times:
-                page.evaluate(self.SEEK, float(t))
+            for t0 in times:
+                # look at rest: when something is still typing, sliding or slamming in, step on (up to 0.75 s)
+                t = float(t0)
+                for _ in range(7):
+                    page.evaluate(self.SEEK, t)
+                    if errors or not page.evaluate(self.MOVING) or t + 0.12 > spec.duration - 0.05:
+                        break
+                    t += 0.12
                 if errors:
                     raise SceneError("page error at %.2fs: %s" % (t, errors[0][:300]))
                 out.append(Image.open(io.BytesIO(page.screenshot(type="jpeg", quality=90))).convert("RGB"))
@@ -181,6 +191,8 @@ class Recorder:
                     if problem not in seen:
                         seen.add(problem)
                         notes.append(f"t={t:.2f}s: {problem}")
+                self.maps[round(float(t), 2)] = page.evaluate("t => window.House.map(t)", float(t))
+                self.times.append(round(t, 2))
             return out, notes
         finally:
             ctx.close()
@@ -192,6 +204,15 @@ class Recorder:
         try:
             out = page.evaluate("() => window.House.slots()")
             return {k: {kk: int(round(v[kk])) for kk in ("x", "y", "w", "h") if kk in v} for k, v in (out or {}).items()}
+        finally:
+            ctx.close()
+
+    def catalogue(self) -> List[dict]:
+        """The kit's scene types (House.catalogue(): type, good_for, fields, example) for the Edit Director."""
+        spec = SceneSpec(index=0, duration=5.0, words=[], band={"top": 848, "bottom": 1072}, eyes="bottom-left")
+        ctx, page, _ = self._open("<div></div>", spec)
+        try:
+            return list(page.evaluate("() => window.House.catalogue()") or [])
         finally:
             ctx.close()
 

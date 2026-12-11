@@ -91,12 +91,15 @@ def manifest() -> Dict[str, Any]:
             "hook and each scene's planned effects, and decides per scene: keep the classic picture edit, or BUILD the "
             "scene as live motion design (an evidence board with photos, red string and stamps; a dossier that types "
             "facts; a versus split; a timeline; a manga page whose panels slam in; anything it invents) timed to the "
-            "spoken words. Up to 4 built scenes a Reel. Every built scene is measured by the kit (nothing in the "
+            "spoken words. It builds most scenes from 32 finished scene types it fills with a short brief (board, mask, "
+            "redacted, dossier, timeline, web, versus, before_after, ranking, manga, chat, wanted, still, quote, news, "
+            "power, map, action, guess, poll, truefalse, clue, status, tier, family, breaking, bignumber, newspaper, "
+            "title, comments, notebook, rewind) or writes a custom scene. Up to 4 built scenes a Reel. Every built scene is measured by the kit (nothing in the "
             "caption band or Senpai's corner, no covered faces, readable text, a filled screen) and looked at by the "
             "picture checker, fixed up to 3 times, and if it is still not clean that scene keeps the classic edit. "
             "To steer it: say in the brief what the viewer should SEE (who links to whom, the reveal moment, the "
             "number that matters); keep the planned effects for the classic scenes. The result is in the Reel "
-            "manifest under edit_director (built scenes, ideas, fallbacks and why)."),
+            "manifest under edit_director (built scenes with their type, ideas, fallbacks and why)."),
         "senpai": (
             "Senpai, our narrator, is a pair of glowing eyes in a shadow in one corner of the screen (never over a "
             "face; the corner moves away from the subject). His expression follows the story word by word: the Edit "

@@ -13,24 +13,24 @@ from pathlib import Path
 
 from video.imagegen import CloudflareImageGenerator
 
-STYLE = ("original character design, anime illustration, clean cel shading, bold line art, vibrant colors, upper body, "
-         "facing the viewer, friendly confident expression, plain light gradient background, high quality, "
-         "no text, no logo, not based on any existing character")
+STYLE = ("original character design, anime illustration, cel shading, bold ink line art, dark moody night palette, "
+         "near-black navy background, hot pink (#FF5FAE) and white as the only accent colors, pink rim light, "
+         "mysterious secret-keeper vibe, cinematic shadows, upper body, high quality, no text, no logo, "
+         "not based on any existing character")
 
-DESIGNS = {  # round 2 (owner: "out of the box personas"): each has a gimmick and a voice
-    "1_spoiler_ghost": "a small cute anime ghost girl floating, translucent pale-blue body fading into a wispy tail, "
-                       "short white hair with a tiny film-reel hair clip, one finger to her lips, mischievous smile",
-    "2_ink_spirit": "an anime character made of living black ink brush strokes, half-sketched with unfinished pencil "
-                    "lines at the edges, glowing amber eyes, holding a giant calligraphy brush, playful grin",
-    "3_retired_villain": "a dramatic retired anime final boss with a tattered purple cape, one broken horn, long silver "
-                         "hair, sitting relaxed with a cup of tea, smug unimpressed expression",
-    "4_delivery_robot": "a tiny cute delivery robot shaped like a cardboard box with a small screen for a face showing "
-                        "happy pixel eyes, little antenna, short legs, carrying a glowing film canister",
-    "5_cat_detective": "an anime cat detective standing upright, wearing a deerstalker cap and a small trench coat, "
-                       "holding a magnifying glass and a case file folder, sly confident smirk",
-    "6_light_shadow_twins": "anime twins side by side, a cheerful girl in white and gold with light hair and a calm "
-                            "boy in black and violet with dark hair, back to back, he grins mischievously and she "
-                            "covers his mouth with her hand",
+DESIGNS = {  # round 3 (owner: "doesn't follow our page theme"): the page is dark, white + hot pink, "secrets"
+    "1_the_whisper": "a hooded figure whose face is hidden in shadow except glowing hot pink eyes and a sly grin, "
+                     "one gloved finger raised to the lips, black hoodie with pink drawstrings",
+    "2_living_shadow": "a cute living shadow creature, a pure black silhouette blob with two big glowing pink eyes and "
+                       "a wide white toothy grin, small horns of smoke, leaning in as if telling a secret",
+    "3_half_mask_senpai": "a young man wearing a cracked white half fox mask with pink markings over one side of his "
+                          "face, the visible eye winking, black high-collar coat lined in hot pink, messy white hair",
+    "4_secret_letter": "a cool young woman with black hair and a single hot pink streak, black school uniform, holding "
+                       "up a sealed black envelope with a pink wax seal shaped like the letter S, smirking",
+    "5_neon_alley": "a young man leaning on a wall in a rainy dark alley lit by a pink neon sign, hood down, earpiece, "
+                    "half his face in shadow, glancing sideways as if he knows something",
+    "6_shadow_cat": "a sleek black anime cat with glowing pink eyes and a pink scarf, sitting on a stack of old "
+                    "sealed files in the dark, tail curled like a question mark, smug look",
 }
 
 

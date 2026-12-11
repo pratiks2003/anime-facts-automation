@@ -405,7 +405,13 @@ def ingest_url(llm, store: KnowledgeStore, anime: str, url: str, episode: Option
     if BLOCKED_HOSTS.search(urllib.parse.urlparse(url).netloc or ""):
         log(f"skipped {url}: not a source we use")
         return []
-    text = page_text(url, opener)
+    try:
+        text = page_text(url, opener)
+    except Exception as exc:  # 11 Dec: Anime News Network refuses our reader (HTTP 403)
+        log(f"{url}: our reader was refused ({type(exc).__name__}); asking Exa for the page text")
+        text = ""
+    if len(text) < MIN_SUMMARY:
+        text = engine_text(url, opener) or text
     show_words = [w for w in re.findall(r"[a-z0-9]+", normalize(base_name(anime)[0])) if len(w) > 2][:3]
     if len(text) < MIN_SUMMARY or (show_words and not all(w in normalize(text) for w in show_words)):
         log(f"skipped {url}: no article text about {anime}")
@@ -474,16 +480,36 @@ def find_page(described: str, opener: Callable = urllib.request.urlopen) -> Opti
     """The address of a page the agents described by title and site (11 Dec: Salesforce's trust layer turns links the
     agents write into "URL_Redacted", so they name the page instead and we look it up)."""
     since = (datetime.now(timezone.utc) - timedelta(days=30)).date()
+    site = re.sub(r"[^a-z0-9]", "", normalize(described.split(" - ")[0])) if " - " in described else ""
     for engine in SEARCH_ENGINES:
         try:
-            for hit in engine(described.strip(), since, opener):
-                host = urllib.parse.urlparse(hit["url"]).netloc
-                if host and not BLOCKED_HOSTS.search(host):
-                    log(f"source {described[:80]!r} -> {hit['url']} ({hit['engine']})")
-                    return hit["url"]
+            hits = [h for h in engine(described.strip(), since, opener)
+                    if urllib.parse.urlparse(h["url"]).netloc and not BLOCKED_HOSTS.search(urllib.parse.urlparse(h["url"]).netloc)]
+            # the site the agent named first ("Anime News Network" -> animenewsnetwork.com), and a page that is an
+            # article (11 Dec: a tavily.com company page and an episode-date index came back first)
+            hits.sort(key=lambda h: (not (site and site in re.sub(r"[^a-z0-9]", "", urllib.parse.urlparse(h["url"]).netloc)),
+                                     len(urllib.parse.urlparse(h["url"]).path.strip("/")) < 12))
+            if hits:
+                log(f"source {described[:80]!r} -> {hits[0]['url']} ({hits[0]['engine']})")
+                return hits[0]["url"]
         except Exception as exc:
             log(f"{engine.__name__} could not look up {described[:60]!r}: {type(exc).__name__}")
     return None
+
+
+def engine_text(url: str, opener: Callable = urllib.request.urlopen) -> str:
+    """The text of one page through Exa's contents endpoint, for sites that refuse our own reader."""
+    key = os.environ.get("EXA_API_KEY", "").strip()
+    if not key:
+        return ""
+    try:
+        data = _search_post("https://api.exa.ai/contents", {"urls": [url], "text": {"maxCharacters": 12000}},
+                            {"x-api-key": key}, opener)
+        rows = data.get("results") or []
+        return re.sub(r"[ \t]+", " ", (rows[0].get("text") or "") if rows else "")[:12000]
+    except Exception as exc:
+        log(f"Exa could not read {url}: {type(exc).__name__}")
+        return ""
 
 
 def search_available() -> bool:

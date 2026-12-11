@@ -4,6 +4,7 @@ import io
 import json
 import tempfile
 import unittest
+import urllib.error
 import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
@@ -233,6 +234,32 @@ class WebSearchTests(unittest.TestCase):
         op, _ = self._opener({})
         self.assertEqual(episodes.find_page("Anime News Network - Overgeared Episode 11 review", op),
                          "https://example.org/other-show")  # first result that is not a blocked site
+
+    def test_the_named_site_wins_and_a_refused_page_is_read_through_exa(self):
+        import os
+        os.environ["EXA_API_KEY"] = "exa-test"
+        try:
+            def op(req, timeout=0):
+                if "api.tavily.com" in req.full_url:
+                    return Resp(json.dumps({"results": [
+                        {"url": "https://tavily.com/knowledge/company/x"},
+                        {"url": "https://www.animenewsnetwork.com/encyclopedia/anime/episodes/2026-12-04"},
+                        {"url": "https://www.animenewsnetwork.com/review/the-apothecary-diaries/episode-10/.2"}]}).encode())
+                if "api.exa.ai/contents" in req.full_url:
+                    self.assertEqual(json.loads(req.data)["urls"], ["https://example.org/refused-recap"])
+                    return Resp(json.dumps({"results": [{"text": "The Apothecary Diaries Episode 10. " + SUMMARY}]}).encode())
+                raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, None)
+
+            url = episodes.find_page("Anime News Network - The Apothecary Diaries Episode 10 review", op)
+            self.assertIn("animenewsnetwork.com/", url)
+            self.assertNotIn("tavily.com", url)
+            d = Path(tempfile.mkdtemp())
+            (d / "anime_metadata.json").write_text(json.dumps({"anime": []}))
+            facts = episodes.ingest_url(FakeLLM(), KnowledgeStore(d), "The Apothecary Diaries Season 3",
+                                        "https://example.org/refused-recap", episode=10, aired_at=AIRED, opener=op)
+            self.assertEqual(len(facts), 1, "the page our reader was refused from is read through Exa")
+        finally:
+            os.environ.pop("EXA_API_KEY", None)
 
     def test_no_keys_no_search(self):
         import os

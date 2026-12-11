@@ -372,7 +372,10 @@ def fan_talk(show: dict, episode: int, opener: Callable = urllib.request.urlopen
 # Never a source: streaming / piracy sites (repo rule 6), social feeds and video sites (no stable text to quote).
 BLOCKED_HOSTS = re.compile(r"(crunchyroll|netflix|hidive|funimation|aniwatch|9anime|gogoanime|zoro\.|hianime|animepahe|"
                            r"kissanime|youtube|youtu\.be|tiktok|instagram|facebook|twitter|x\.com|bilibili|"
-                           r"reddit|pinterest|mangadex|mangakakalot|manganato)", re.I)
+                           r"reddit|pinterest|mangadex|mangakakalot|manganato|"
+                           r"anicrush|animesama|anime-sama|animekai|aniwave|animesuge|kaido|animixplay|animeflv|"
+                           r"jkanime|animefire|animeunity|gogoanimes|anitaku|kickassanime|anix\.|animeheaven|"
+                           r"mangafire|mangapark|mangareader|bato\.to)", re.I)
 URL_RE = re.compile(r"https?://[^\s\"'<>)\]]+")
 
 ARTICLE_SYSTEM = """You extract verifiable facts about an anime from a web article (episode recap, review or news).

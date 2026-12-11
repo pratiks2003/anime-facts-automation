@@ -222,7 +222,10 @@ def spoiler_label(script: dict, format_name: str, facts: List[dict]) -> Optional
     Fans who have not watched yet scroll on; fans who have stay (owner, 11 Dec: spoiler warning on screen + caption)."""
     from pipeline.planner import SPOILER_FORMATS, _episode_no
 
-    if format_name not in SPOILER_FORMATS or not script.get("scenes"):
+    from pipeline.writer import FORMAT_GUIDE
+
+    invented = format_name not in FORMAT_GUIDE  # a format the team made up for this episode's material
+    if (format_name not in SPOILER_FORMATS and not invented) or not script.get("scenes"):
         return None
     eps = sorted({_episode_no(f) for f in facts if "episode" in (f.get("tags") or [])} - {0})
     if not eps:

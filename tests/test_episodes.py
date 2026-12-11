@@ -257,6 +257,21 @@ class EpisodePlanTests(unittest.TestCase):
         self.assertIn("SPOILERS for episode 10", plan.context)
         self.assertEqual(plan.fresh_until, AIRED + 7 * 86400)
 
+    def test_a_format_the_team_invents_is_told_from_the_episode(self):
+        """Owner, 11 Dec: the format can come from the material ("It Escalated" for Overgeared ep 11)."""
+        from pipeline.planner import plan_reel
+        from pipeline.run_reel import spoiler_label
+
+        store = self.store_with_three_facts()
+        plan = plan_reel(FakeLLM(), "It Escalated", anime_hint="The Apothecary Diaries Season 3", store=store,
+                         opener=opener)
+        self.assertEqual(plan.format, "It Escalated")
+        self.assertEqual(len([f for f in plan.facts if "episode" in f["tags"]]), 3)
+        self.assertEqual(plan.fresh_until, AIRED + 7 * 86400)
+        script = {"anime": plan.anime, "caption": "x", "scenes": [{"narration": "x"}]}
+        self.assertEqual(spoiler_label(script, "It Escalated", plan.facts), "EP 10 SPOILERS")
+        self.assertIn("what happens: ", episodes.airing_now(episodes.load_state(self.dir), NOW)[0])
+
     def test_no_summary_yet_says_what_to_do(self):
         from pipeline.planner import plan_reel
 

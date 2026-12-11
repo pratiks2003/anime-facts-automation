@@ -318,7 +318,7 @@ def episode_plan(llm, format_name: str, anime_hint: str, topic: str, store: Know
     for i, r in enumerate(extra):  # one numbering across the schedule and AniList facts
         r["id"] = f"NEWS-{i + 1:03d}"
     spoiler = format_name in SPOILER_FORMATS
-    context = (f"CURRENT SEASON: {entry['name']}, episode {newest} ({format_name}: {EPISODE_FORMATS[format_name]}). "
+    context = (f"CURRENT SEASON: {entry['name']}, episode {newest} ({format_name}: {EPISODE_FORMATS.get(format_name) or "a format the team made for this episode - deliver what its name and the brief promise"}). "
                + (f"SPOILERS for episode {newest}: the Reel opens with a spoiler label. " if spoiler and newest else "")
                + " ".join(f["content"] for f in extra[:2]))
     fresh = show.get("next_airing_at") if format_name != "Hidden Gem" else None
@@ -342,6 +342,15 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
               hot_topic: Optional[dict] = None, avoid_anime: Optional[List[str]] = None,
               wanted_ids: Optional[Set[str]] = None, urls: Optional[List[str]] = None) -> Plan:
     recent_ids = recent_ids or set()
+    from . import episodes
+    from .writer import FORMAT_GUIDE
+
+    if format_name not in FORMAT_GUIDE and anime_hint and \
+            (_season_show(episodes.load_state((store or KnowledgeStore()).dir), anime_hint) or {}).get("told_episode"):
+        # Owner, 11 Dec: the format can come from the material. A format the team invented for an airing show
+        # ("It Escalated" for an episode that goes from a shield errand to fighting the Pope) is told from that
+        # episode's facts, like the current-season formats.
+        return episode_plan(llm, format_name, anime_hint, topic, store or KnowledgeStore(), opener, avoid_anime, urls)
     if format_name in EPISODE_FORMATS:
         return episode_plan(llm, format_name, anime_hint, topic, store or KnowledgeStore(), opener, avoid_anime, urls)
     hot_anime = str((hot_topic or {}).get("anime") or "").strip()

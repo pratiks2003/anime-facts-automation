@@ -128,7 +128,12 @@ public with sharing class ShowrunnerEvents {
             + 'Before Next Episode, Predictions, Season So Far, Hidden Gem, Week In Anime (format field, exact name). They are '
             + 'built from verified episode facts: pick a show below whose line has facts ready, or search_the_web for a '
             + 'recap of its newest episode and put the links in your plan\'s brief - the pipeline reads those pages and keeps '
-            + 'only what it can quote. Never on a streaming site.';
+            + 'only what it can quote. Never on a streaming site. '
+            + 'Let the material choose the format: read what happens in the episode (the "what happens" part of each line '
+            + 'below) and ask what kind of Reel that story makes - a chain that keeps escalating, one big reveal, a '
+            + 'question fans will argue about, or something else. Use one of the formats above when it fits; when none '
+            + 'does, name a new format for this Reel in the format field and describe its shape in the brief. It is told '
+            + 'from the same verified episode facts.';
         try {
             List<Agent_Playbook__c> rows = [SELECT Value__c FROM Agent_Playbook__c WHERE Key__c = 'airing_now' LIMIT 1];
             Object v = rows.isEmpty() ? null : ShowrunnerSupport.parse(rows[0].Value__c);

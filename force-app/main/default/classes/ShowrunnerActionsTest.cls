@@ -85,6 +85,7 @@ private class ShowrunnerActionsTest {
             + '"fan_talk":["The Apothecary Diaries Season 3 ep 10 thread (24 replies, 722 views): \\"Are we sure Basen is alive?\\""]}');
         String ev = ShowrunnerEvents.planningEvidence();
         Assert.isTrue(ev.contains('OWNER\'S DIRECTION') && ev.contains('Episode Breakdown'), ev);
+        Assert.isTrue(ev.contains('Let the material choose the format'), 'the Planner may invent a format that fits the story');
         Assert.isTrue(ev.contains('AIRING NOW') && ev.contains('ep 11 airs Sat 12 Dec'), ev);
         Assert.isTrue(ev.contains('FANS ARE SAYING') && ev.contains('Basen is alive'), ev);
     }

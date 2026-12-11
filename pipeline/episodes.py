@@ -598,6 +598,13 @@ def run_desk(llm, store: KnowledgeStore, now: Optional[datetime] = None, max_llm
         newest = max(told, key=lambda t: t[0]) if told else None
         show["told_episode"] = newest[0] if newest else None
         show["latest_facts"] = len(newest[1]["facts"]) if newest else 0
+        if newest:  # the story itself, so the agents can see what kind of Reel this material makes
+            ids = set(newest[1]["facts"])
+            try:
+                show["beats"] = [re.sub(r"^Ep \d+:\s*", "", f["title"]) for f in store.facts_for(show["name"])
+                                 if f.get("id") in ids][:7]
+            except Exception:
+                show["beats"] = []
     save_state(state, directory)
     return report
 
@@ -616,6 +623,8 @@ def airing_now(state: Optional[dict] = None, now: Optional[datetime] = None, lim
             ready = (f"{s['latest_facts']} verified facts for ep {s['told_episode']}" if s.get("latest_facts")
                      else "no episode summary yet")
             parts.append(f"ep {s['last_episode']}{' (FINALE)' if s.get('finale') else ''} aired {ago}, {ready}")
+            if s.get("beats"):
+                parts.append("what happens: " + "; ".join(s["beats"]))
         if s.get("next_episode") and s.get("next_airing_at"):
             parts.append(f"ep {s['next_episode']} airs {datetime.fromtimestamp(s['next_airing_at'], IST).strftime('%a %d %b %H:%M IST')}")
         parts.append(f"popularity {s.get('popularity', 0):,}, trending {s.get('trending', 0)}")

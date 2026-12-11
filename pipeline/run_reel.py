@@ -1328,6 +1328,10 @@ def render_report(manifest: dict, quality: dict, qa_issues: List[str], assets: d
         "manifest_asset": manifest.get("manifest"),
         "final_assets": dict(manifest.get("final_assets") or {}, **({"public": dict(assets)} if assets else {})),
         "effects_used": manifest.get("effects_used"),
+        # built scenes: which scenes the Edit Director built (idea, fix rounds), which fell back to the classic edit and why
+        "edit_director": {k: (manifest.get("edit_director") or {}).get(k)
+                          for k in ("built", "fallback", "note", "skipped", "error", "senpai", "calls")
+                          if (manifest.get("edit_director") or {}).get(k) not in (None, [], "")},
         "music": (manifest.get("music") or {}).get("title") if isinstance(manifest.get("music"), dict) else manifest.get("music"),
         "voice_engine": manifest.get("voice_engine"),
         "voice_credit": manifest.get("voice_credit") or "",  # read back at posting time for the YouTube description

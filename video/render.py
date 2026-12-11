@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -492,6 +493,68 @@ def _gemini_calls() -> int:
     return Gemini.total_calls
 
 
+def direct_the_edit(script: dict, narration, style: dict, base, gemini, out: Path):
+    """The Edit Director (Agentforce, video/edit_director.py) builds the scenes it chooses to build; Senpai's eyes,
+    the captions and the gobble ending go over the whole Reel. Returns (renderer, report). Never raises: without
+    Salesforce, a browser or a working scene, the classic edit stays and only the eyes are added."""
+    from .senpai_eyes import SenpaiEyes
+    from .web_scene import CompositeRenderer
+
+    report: dict = {}
+    web: dict = {}
+    spots = [None] * len(narration.scenes)
+    track: list = []
+    if os.environ.get("EDIT_DIRECTOR", "on").lower() != "off":  # an emergency switch, not a strategy knob
+        try:
+            from .edit_director import EditDirector, plan_edit
+
+            plan = plan_edit(script, narration, style, base, EditDirector.from_env(), gemini, out)
+            web, spots, track, report = plan.web, plan.spots, plan.track, plan.report
+        except Exception as exc:
+            report = {"error": f"{type(exc).__name__}: {exc}"[:300]}
+            log(f"warning: the Edit Director failed ({report['error']}); classic edit")
+    else:
+        report = {"skipped": "EDIT_DIRECTOR=off"}
+    eyes = None
+    if style.get("host") == "senpai":
+        faces = [((script["scenes"][s.index] if s.index < len(script["scenes"]) else {}) or {}).get("face", "")
+                 for s in narration.scenes]
+
+        def focus_at(t: float):
+            try:
+                return getattr(base.shot_at(t)[1], "focus", None)
+            except Exception:
+                return None
+
+        eyes = SenpaiEyes([(s.start, s.end, s.role) for s in narration.scenes], narration.duration, narration.audio,
+                          narration.sample_rate, track=track, spots=spots, scene_faces=faces,
+                          mood=script.get("mood", ""), focus_at=focus_at, seed=script["id"])
+        base.host = None  # the corner sticker is retired: Senpai lives in the eyes
+    if eyes is None and not web:
+        return base, report
+    report["senpai"] = "eyes + gobble" if eyes is not None else "off"
+    return CompositeRenderer(base, narration, eyes, web, gobble=eyes is not None), report
+
+
+def senpai_sounds(renderer, narration) -> list:
+    """(seconds, sound) for Senpai: a whisper at the open and just before the twist (in the pause, never on a word),
+    then the gulp and the chomp of the gobble ending."""
+    from .senpai_eyes import CHOMP_AT, chomp, gulp
+    from .senpai_host import psst
+
+    out = [(0.0, psst(SFX_SR))]
+    for k, sc in enumerate(narration.scenes):
+        if sc.role == "twist" and k > 0:
+            prev_end = narration.scenes[k - 1].end
+            at = max(prev_end + 0.05, sc.start - 0.45)
+            if at + 0.25 < sc.start:  # only when the pause is long enough to hold it
+                out.append((at, psst(SFX_SR)))
+            break
+    if getattr(renderer, "gobble_on", False):
+        out += [(renderer.spoken + 0.25, gulp(SFX_SR)), (renderer.spoken + CHOMP_AT, chomp(SFX_SR))]
+    return out
+
+
 def final_shot_inventory(renderer, narration) -> dict:
     """Describe the shots and layouts that are in the renderer which actually encoded the Reel."""
     boxed_paths = set(getattr(resolve_shots, "boxed_paths", set()) or ())
@@ -650,6 +713,7 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
     on_screen_sources = sources_note if channel.get("show_sources_on_video") else ""
     image_rejections: List[str] = []
     visual_qa: dict = {}
+    edit_director: dict = {}
     gemini = None
     if cinematic:
         cache = Path(out_root) / "_media_cache"
@@ -754,6 +818,8 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         visual_qa = run_visual_qa(script, narration, style, renderer, gemini, channel, beats,
                                   lambda banned: pick(banned))
         renderer = visual_qa.pop("renderer", renderer)
+        renderer, edit_director = direct_the_edit(script, narration, style, renderer, gemini, out)
+        duration = renderer.duration  # + the gobble ending after the last word
     else:
         renderer = FrameRenderer(script, narration, handle=channel.get("handle", ""), sources_note=on_screen_sources,
                                  images=image_specs)
@@ -784,12 +850,16 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         log(f"sfx: {len(events)} library effects ({style.get('sfx_palette', 'cinematic')}, {style['sfx_density']})" if sfx_track is not None else "sfx: synthesized")
     sfx_track = sfx_track if sfx_track is not None else build_sfx_track(duration, scene_starts, roles)
     host = getattr(renderer, "host", None)
-    if host is not None:  # Senpai's whisper sting at the open and the twist: the same sound in every Reel
+    sounds = []
+    if host is not None:  # the old sticker host: whisper sting at the open and the twist
         from .senpai_host import psst
 
-        sting = psst(SFX_SR)
+        sounds = [(at, psst(SFX_SR)) for at in host.sound_times()]
+    elif getattr(renderer, "eyes", None) is not None:  # Senpai's eyes: whispers in the pauses, gulp + chomp at the end
+        sounds = senpai_sounds(renderer, narration)
+    if sounds:
         sfx_track = np.array(sfx_track, dtype=np.float32, copy=True)
-        for at in host.sound_times():
+        for at, sting in sounds:
             k = int(at * SFX_SR)
             if 0 <= k < len(sfx_track):
                 part = sting[: len(sfx_track) - k]
@@ -859,6 +929,7 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         "image_rejections": image_rejections,
         "picture_hashes": picture_hashes(renderer) if cinematic else [],
         "visual_qa": visual_qa,
+        "edit_director": edit_director,
         "gemini_calls": _gemini_calls(),
         "shots": final_shots["shots"] if cinematic else None,
         "final_shots": final_shots["final_shots"] if cinematic else [],

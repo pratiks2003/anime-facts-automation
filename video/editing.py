@@ -85,6 +85,25 @@ def manifest() -> Dict[str, Any]:
                       "official clips mixed with stills (clip_ratio)", "every picture checked for wrong show / "
                       "duplicates / text / photos before use", "designed cover picked by the quality checker",
                       "AI voice (speed from style.voice_speed)", "music from the licensed library, ducked under the voice"],
+        "edit_director": (
+            "Built scenes (since 11 Dec 2026). After the pictures are chosen, the Edit Director (an Agentforce prompt "
+            "agent, Claude Sonnet 5.5) reads the voiced script, every word's timing, the plan's brief, share_reason, "
+            "hook and each scene's planned effects, and decides per scene: keep the classic picture edit, or BUILD the "
+            "scene as live motion design (an evidence board with photos, red string and stamps; a dossier that types "
+            "facts; a versus split; a timeline; a manga page whose panels slam in; anything it invents) timed to the "
+            "spoken words. Up to 4 built scenes a Reel. Every built scene is measured by the kit (nothing in the "
+            "caption band or Senpai's corner, no covered faces, readable text, a filled screen) and looked at by the "
+            "picture checker, fixed up to 3 times, and if it is still not clean that scene keeps the classic edit. "
+            "To steer it: say in the brief what the viewer should SEE (who links to whom, the reveal moment, the "
+            "number that matters); keep the planned effects for the classic scenes. The result is in the Reel "
+            "manifest under edit_director (built scenes, ideas, fallbacks and why)."),
+        "senpai": (
+            "Senpai, our narrator, is a pair of glowing eyes in a shadow in one corner of the screen (never over a "
+            "face; the corner moves away from the subject). His expression follows the story word by word: the Edit "
+            "Director picks the faces (grin, sly, excited, shocked, sad, angry, whisper); the script's per-scene "
+            "'face' is the fallback. His mouth moves with the voice. When the last word ends, he gobbles the final "
+            "frame (1.4 s: the picture shrinks into his jaws, chomp, gulp) - every Reel ends that way. A whisper "
+            "sting plays at the open and in the pause before the twist."),
         "cannot_do_yet": ["custom fonts per Reel", "user-uploaded footage", "lip-sync", "music chosen by name",
                           "audio effects beyond whoosh/impact/pop", "any request not listed here: ask anyway - "
                           "it is logged as a feature request for the developers"],

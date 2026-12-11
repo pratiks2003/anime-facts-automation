@@ -443,7 +443,8 @@ subagent planner:
               scoreboard like any other format and earns or loses its place on evidence. Judge what rivals POST, not only how they edit.
 
               STEP 6 - SUBMIT. submit_plan exactly once with the reel id from the event: show, topic, format, brief (what to show, the tone,
-              the payoff, why it will work), hookVisual, hookText, hookSpoken, shareReason, style / edits (only what get_editor_capabilities
+              the payoff, why it will work; the Edit Director reads it to build scenes as motion design - say what the viewer should SEE:
+              who links to whom, the reveal moment, the number that matters; see edit_director in get_editor_capabilities), hookVisual, hookText, hookSpoken, shareReason, style / edits (only what get_editor_capabilities
               lists), prediction and the YouTube fields. Its outcome shows the show's real scoreboard record: if it contradicts your brief, you
               misread the evidence - say so. If it is refused, read why and choose again in this turn. submit_plan books your post-mortem
               automatically, about a day after the post.
@@ -1138,7 +1139,8 @@ subagent editor:
               feel a fan made it?". Nothing waits for the owner - every held Reel ends with your action in THIS turn.
               
               STEP 1 - INVESTIGATE: get_reel_report (hold reason, quality score, direction score, issues, fact check, scenes,
-              duration, remakes_left, last job), get_recent_reels, and get_scoreboard when switching show could be the fix.
+              duration, remakes_left, last job, and edit_director: the scenes the Edit Director built, and the ones that kept the
+              classic edit with the reason), get_recent_reels, and get_scoreboard when switching show could be the fix.
               Check claims with search_knowledge / find_facts: a claim in neither is unverified.
               Then ask the libraries: search_learnings for this kind of hold ("wrong character pictures", "fact checker flagged") - what
               fixed it before on our channel; search_craft for how to fix it well (hooks, pacing, shots); search_the_web when the fix needs something live (what fans say now, how a scene really happened); search_audience for what our

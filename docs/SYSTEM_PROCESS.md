@@ -93,7 +93,38 @@ Posted -> metrics -> Scoreboard -> Strategist (playbook, schedule, experiments) 
   rank_badge, label, tints, letterbox, slow_zoom, hide, whip/zoom/mix transitions, 15 looks, scene_looks.
 - Draw order in `finish()`: punch/shake -> **Senpai** -> scene effects -> transition -> watermark -> captions -> CTA.
 
-### 2.7 Senpai, the mascot (`video/senpai_host.py`)
+### 2.6b Built scenes: the Edit Director (`video/edit_director.py`, `video/web_scene.py`, `video/webkit/`) - since 11 Dec
+Runs after Visual QA, inside `render.direct_the_edit()`. Agent: prompt template `Insta_Edit_Director` (Claude Sonnet 5.5)
+behind Apex REST `insta/studio/edit` (`EditStudioResource.cls`, tasks direct / scene / revise).
+1. [CODE] Builds the request: reel (anime, title, format, mood, brief, share_reason, hook), every scene's words with
+   scene-relative timings + the Planner's planned effects/emphasis, each scene's pictures with `about` + `focus`
+   from the picture library ("unsure" when the checker was not sure who it is), the caption band (+ FOLLOW pill in
+   the last scene) and named slots measured from the kit.
+2. [AGENT] `direct`: per scene build vs classic (max 4 builds), one idea per built scene, Senpai's corner per scene,
+   Senpai's faces at words (`senpai` track).
+3. [AGENT] `scene` (parallel): writes HTML/CSS/JS with the House kit (photos, slots, `House.grid`, string, circle,
+   stamp, text, camera, punch, shake, flash). Sandboxed: Chromium only, every request outside `http://scene.local/`
+   aborted, forbidden APIs refused before the page opens (`web_scene.FORBIDDEN`), no file:// or env.
+4. [CODE] Review: the kit measures itself (`House.audit`: caption band, Senpai's corner, faces covered by text/stamps/
+   ink/photos, text < 54 px or cut off, > 4 photos, < 30% of the free screen used, empty first frame; judged at rest,
+   not mid-animation). When clean, [GEMINI-PY] looks at 6 stills with the words spoken. Notes -> [AGENT] `revise`,
+   up to 3 rounds. Still not clean -> that scene keeps the classic edit ("no mistakes").
+5. [CODE] Records clean scenes frame by frame (30 fps, `House.seek(t)`, CSS animations paused at t), checks page
+   errors, slow and blank frames. `CompositeRenderer`: built frames or classic frames, then eyes, captions, FOLLOW pill.
+6. Result in the manifest + render report (`edit_director`: built, fallback + why, note, calls) -> get_reel_report.
+- Kit rules: strings run under the photos and attach to the facing sides with pins at both ends; pins vanish with
+  their photo. Switch off in an emergency: env `EDIT_DIRECTOR=off` (classic edit, eyes stay).
+- CI: `reel.yml` installs Playwright's own Chromium (cached); if that fails the Reel renders classic.
+- Live test 11 Dec (Aristocrat twist): v1 template failed the checker 2/2 (pixel boxes, X on a face, empty half);
+  after the kit audit + grid + v2 template, 1 note left after 3 rounds, then fixed in the kit (strings).
+
+### 2.7 Senpai, the mascot (`video/senpai_eyes.py`; old sticker `video/senpai_host.py` retired 11 Dec)
+- NOW (11 Dec, owner: "not a sticker", "gobble up the last frame"): glowing eyes in a soft shadow pocket in one
+  corner; 7 faces; mouth from the voice loudness; blinks; corner from the Edit Director per scene, else away from
+  the subject's focus. Faces word by word from the Edit Director's track, else the script's per-scene `face`.
+- Ending: after the last word, 1.4 s gobble: the final frame shrinks into toothed jaws, chomp at 0.78 s, gulp.
+  Sounds: whisper at 0 s and in the pause before the twist (never on a word), gulp + chomp at the end.
+- Only when style `host` = "senpai". The OLD notes below describe the retired sticker.
 - Design 2a drawn in code: black horned body, pink eyes, toothy grin; 7 faces (grin, sly, excited, shocked, sad,
   angry, whisper); mouth follows narration loudness; blinks; pupils look at the subject.
 - Face per scene from the script's `face`; missing -> `default_face(role, mood)` [CODE], silently.
@@ -141,7 +172,7 @@ Posted -> metrics -> Scoreboard -> Strategist (playbook, schedule, experiments) 
 4. Missing small edits: speed ramps, several punch-ins/crops inside one picture, parallax (locked at 0).
 5. House art is forced and not a style key: agents cannot see or switch it off; clips only take dark/vivid grades.
 
-### C. Mascot
+### C. Mascot (11 Dec: replaced by the eyes + gobble, see 2.7; items below were about the sticker)
 1. Looks like a sticker: opaque body with outline on top of the picture; scene effects tint/blur it.
 2. `face` missing on every scene (see A1) -> default faces; one face per whole scene, not per feeling change.
 3. No checker sees Senpai.
@@ -173,5 +204,6 @@ Python executes and reports back.
 ---
 
 ## 4. Change log (newest first; one line per change, with commit)
+- 11 Dec 2026: Edit Director live: template Insta_Edit_Director _3, EditStudioResource (+test, permission set), kit audit/grid/strings, recorder, composite renderer, Senpai eyes + gobble ending replace the sticker, reel.yml installs Chromium, EditorCapabilities (edit_director, senpai), render report edit_director, Showrunner v59 (Planner brief steers built scenes; Editor reads edit_director).
 - 11 Dec 2026: Script Writer _19 + Creative Director _9 deployed with tools/deploy_prompts.py: face, PAY IT OFF, NEWCOMER, SHARE rules now live (verified by retrieving from the org).
 - 11 Dec 2026: document created from the full scan (no code changed).

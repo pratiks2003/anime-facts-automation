@@ -147,9 +147,9 @@ class DeskTests(unittest.TestCase):
 
 
 class ArticleTests(unittest.TestCase):
-    def test_streaming_sites_are_never_read(self):
+    def test_meta_sites_are_never_read(self):
         store = KnowledgeStore.__new__(KnowledgeStore)
-        self.assertEqual(episodes.ingest_url(FakeLLM(), store, "One Piece", "https://www.crunchyroll.com/watch/x"), [])
+        self.assertEqual(episodes.ingest_url(FakeLLM(), store, "One Piece", "https://www.instagram.com/p/x"), [])
 
     def test_quotes_must_be_on_the_page(self):
         d = Path(tempfile.mkdtemp())
@@ -179,7 +179,7 @@ class WebSearchTests(unittest.TestCase):
             if "api.tavily.com" in req.full_url:
                 self.assertEqual(req.headers.get("Authorization"), "Bearer tvly-test")
                 return Resp(json.dumps({"results": [
-                    {"url": "https://www.crunchyroll.com/news/x", "content": "blocked"},
+                    {"url": "https://www.facebook.com/x", "content": "blocked"},
                     {"url": "https://example.org/other-show", "raw_content": "Some other show episode 10. " * 20},
                     {"url": "https://example.org/recap", "raw_content": ""}]}).encode())
             if "api.exa.ai" in req.full_url:
@@ -206,7 +206,7 @@ class WebSearchTests(unittest.TestCase):
         self.assertEqual(src["url"], "https://example.org/recap")
         self.assertIn("Tavily", src["source"])
         self.assertIn("Maomao", src["text"])
-        self.assertFalse(any("crunchyroll" in c for c in calls), "streaming sites are never opened")
+        self.assertFalse(any("facebook" in c for c in calls), "Meta's sites are never opened (rule 3)")
 
     def test_nothing_about_this_episode_means_no_source(self):
         page = "<html><p>The Apothecary Diaries Episode 9 recap. " + SUMMARY + "</p></html>"

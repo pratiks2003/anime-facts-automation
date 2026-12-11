@@ -128,7 +128,7 @@ public with sharing class ShowrunnerEvents {
             + 'Before Next Episode, Predictions, Season So Far, Hidden Gem, Week In Anime (format field, exact name). They are '
             + 'built from verified episode facts: pick a show below whose line has facts ready, or search_the_web for a '
             + 'recap of its newest episode and put the links in your plan\'s brief - the pipeline reads those pages and keeps '
-            + 'only what it can quote. Never on a streaming site. '
+            + 'only what it can quote. Any site that tells the story in text works (not Instagram or Facebook). '
             + 'Let the material choose the format: read what happens in the episode (the "what happens" part of each line '
             + 'below) and ask what kind of Reel that story makes - a chain that keeps escalating, one big reveal, a '
             + 'question fans will argue about, or something else. Use one of the formats above when it fits; when none '

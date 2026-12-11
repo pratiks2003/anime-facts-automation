@@ -369,13 +369,10 @@ def fan_talk(show: dict, episode: int, opener: Callable = urllib.request.urlopen
 
 # ------------------------------------------------------------------------------------------------ any web page
 
-# Never a source: streaming / piracy sites (repo rule 6), social feeds and video sites (no stable text to quote).
-BLOCKED_HOSTS = re.compile(r"(crunchyroll|netflix|hidive|funimation|aniwatch|9anime|gogoanime|zoro\.|hianime|animepahe|"
-                           r"kissanime|youtube|youtu\.be|tiktok|instagram|facebook|twitter|x\.com|bilibili|"
-                           r"reddit|pinterest|mangadex|mangakakalot|manganato|"
-                           r"anicrush|animesama|anime-sama|animekai|aniwave|animesuge|kaido|animixplay|animeflv|"
-                           r"jkanime|animefire|animeunity|gogoanimes|anitaku|kickassanime|anix\.|animeheaven|"
-                           r"mangafire|mangapark|mangareader|bato\.to)", re.I)
+# Owner, 11 Dec: "discard my rule, block nothing" - the TEXT of any page may be read and quoted. Only Meta's own sites
+# stay out (repo rule 3: Instagram/Meta traffic stays minimal and only through the API, to protect the account).
+# Pictures and video clips are not taken from these pages: clips still come from official accounts only.
+BLOCKED_HOSTS = re.compile(r"(^|\.)(instagram\.com|facebook\.com|fb\.com|threads\.net)$", re.I)
 URL_RE = re.compile(r"https?://[^\s\"'<>)\]]+")
 
 ARTICLE_SYSTEM = """You extract verifiable facts about an anime from a web article (episode recap, review or news).
@@ -498,7 +495,7 @@ def web_episode(show: dict, episode: int, aired_at: int, opener: Callable = urll
             f"({', '.join(urllib.parse.urlparse(h['url']).netloc for h in hits[:6]) or '-'})")
         for hit in hits:
             host = urllib.parse.urlparse(hit["url"]).netloc
-            if not host or BLOCKED_HOSTS.search(host):  # streaming/piracy only (repo rule 6); owner: block nothing else
+            if not host or BLOCKED_HOSTS.search(host):  # Meta's sites only (rule 3); owner: block nothing else
                 continue
             try:
                 text = page_text(hit["url"], opener)

@@ -25,8 +25,9 @@ Owner goal: a channel people love (views, followers, reach, monetization on the 
    blocked", stop immediately.
 4. **Posting limit stays ON:** 6 per 24 h, 90-minute gap. It is the only fixed ceiling on the agents' schedule (`Playbook.MAX_POSTS_PER_DAY` / `POST_GAP_MINUTES`).
 5. Commit as **pratiks2003** (repo-local git config), with the Co-Authored-By trailer. Public repo: no secrets, no personal data.
-6. No piracy or streaming-site scraping, no YouTube downloads, cookies or proxies, no reposting other creators' videos. Clips come
-   from official accounts only.
+6. Text from any web page may be read and quoted (owner, 11 Dec: "discard my rule, block nothing"; Meta's sites stay out
+   per rule 3). Video stays strict: no YouTube downloads, cookies or proxies, no reposting other creators' videos, no
+   footage from streaming or piracy sites. Clips come from official accounts only (copyright strikes would hit the channel).
 7. Answer questions directly. The owner reads on an iPhone 13 mini: plain words, short.
 
 ## Everyday commands

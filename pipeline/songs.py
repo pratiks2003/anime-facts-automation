@@ -21,7 +21,7 @@ import re
 import sys
 import unicodedata
 from datetime import date, datetime, timedelta, timezone
-from typing import Callable, Dict, List, Optional
+from typing import List, Optional
 
 KEY = "edit_songs"
 MAX_SONGS = 60
@@ -160,25 +160,36 @@ def exact(row: dict, title: str, artist: str) -> bool:
     return bool(same_title and same_artist)
 
 
-def licensed(ig, picks: List[dict], max_searches: int = 3) -> Optional[dict]:
-    """The first pick Instagram can license, as {audio_id, title, artist}. At most `max_searches` light read calls."""
-    for pick in (picks or [])[:max_searches]:
+def licensed(ig, picks: List[dict], max_searches: int = 4) -> Optional[dict]:
+    """The first pick Instagram can license, as {audio_id, title, artist}. At most `max_searches` light read calls.
+    The title alone first: Instagram's search found nothing for "title artist" for every song tried on 12 Dec, while
+    one-word mood searches return dozens of tracks."""
+    calls = 0
+    for pick in (picks or [])[:3]:
         title, artist = str(pick.get("title") or ""), str(pick.get("artist") or "")
         if not title:
             continue
-        try:
-            rows = ig.search_audio(f"{title} {artist}".strip())
-        except Exception as exc:
-            log(f"Instagram audio search failed for {title!r} ({str(exc)[:120]})")
-            if "blocked" in str(exc).lower():
+        rows: List[dict] = []
+        for query in dict.fromkeys([title.strip(), f"{title} {artist}".strip()]):
+            if calls >= max_searches:
                 return None
-            continue
-        for row in rows or []:
-            if row.get("audio_id") and exact(row, title, artist) and (row.get("duration_in_ms") or 30000) >= 15000:
-                log(f"licensed on Instagram: {row.get('title')} - {row.get('display_artist')} [{row['audio_id']}]")
-                return {"audio_id": str(row["audio_id"]), "title": row.get("title"), "artist": row.get("display_artist"),
-                        "mood": "song", "picked": True}
-        seen = "; ".join(f"{r.get('title')} - {r.get('display_artist')}" for r in (rows or [])[:3])
+            calls += 1
+            try:
+                rows = ig.search_audio(query)
+            except Exception as exc:
+                log(f"Instagram audio search failed for {query!r} ({str(exc)[:120]})")
+                if "blocked" in str(exc).lower():
+                    return None
+                rows = []
+            for row in rows or []:
+                if row.get("audio_id") and exact(row, title, artist) and (row.get("duration_in_ms") or 30000) >= 15000:
+                    shown = row.get("display_artist") or row.get("artist")
+                    log(f"licensed on Instagram: {row.get('title')} - {shown} [{row['audio_id']}]")
+                    return {"audio_id": str(row["audio_id"]), "title": row.get("title"), "artist": shown,
+                            "mood": "song", "picked": True}
+            if rows:
+                break   # results came back but none is this song: the longer query will not find it either
+        seen = "; ".join(f"{r.get('title')} - {r.get('display_artist') or r.get('artist')}" for r in (rows or [])[:3])
         log(f"not in Instagram's licensed catalogue: {title} - {artist} ({len(rows or [])} results"
             + (f": {seen[:200]}" if seen else "") + ")")
     return None

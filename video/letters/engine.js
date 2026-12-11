@@ -122,7 +122,10 @@ class Writer {
     return rows;
   }
   layout(lines, signature, signAt) {
-    const o = this.o, b = o.box, width = b.w - o.pad[0] * 2 - (o.indent || 0);
+    const o = this.o, b = o.box;
+    // never under the side buttons: wherever the form put the paper, the text stops at SAFE.x1
+    const r0 = this.root.getBoundingClientRect(), over = Math.max(0, r0.left + b.w - o.pad[0] - (SAFE.x1 - 4));
+    const width = b.w - o.pad[0] * 2 - (o.indent || 0) - (o.align === 'center' ? 0 : over);
     const view = b.h - o.pad[1] * 2;
     // biggest size that keeps the scrolling gentle: at most ~1.6 views of text, never under minSize
     let size = o.size;

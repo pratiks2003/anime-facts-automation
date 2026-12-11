@@ -56,6 +56,10 @@ def clean_say(say: str, text: str) -> str:
 def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) -> Tuple[dict, List[str]]:
     """(letter, notes). Raises LetterError when it cannot be used; notes list the mechanical repairs made."""
     d = parse(raw)
+    if not d.get("lines"):   # the letter wrapped in another object ({"letter": {...}}): take the inner one
+        inner = [v for v in d.values() if isinstance(v, dict) and v.get("lines")]
+        if len(inner) == 1:
+            d = inner[0]
     notes: List[str] = []
     known = {str(f) for f in fact_ids}
     form = str(d.get("form") or "").strip().lower()

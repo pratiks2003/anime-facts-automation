@@ -177,6 +177,9 @@ def tighten(audio: np.ndarray, words: List[List[dict]]) -> np.ndarray:
     return np.concatenate(keep)
 
 
+STALL = 4.0   # seconds on one word: Gemini stalled (12 Dec: held words of 1.6-3 s were breaths and pauses)
+
+
 def check_take(lines: List[dict], words: List[List[dict]], audio: np.ndarray) -> None:
     """A take that skipped words, stalls or runs on is not used."""
     from video.align import take_quality
@@ -192,8 +195,10 @@ def check_take(lines: List[dict], words: List[List[dict]], audio: np.ndarray) ->
     trim_pauses(words, audio)
     for line in words:
         for w in line:
-            if w["e"] - w["s"] > 1.6:
-                raise RuntimeError(f"a dragged word in the take: {w['w']!r} ({w['e'] - w['s']:.1f} s)")
+            if w["e"] - w["s"] > STALL:
+                raise RuntimeError(f"the take stalls on {w['w']!r} ({w['e'] - w['s']:.1f} s)")
+            # a word held long (a breath, a sigh the recogniser gave it) is written at reading pace, not stretched
+            w["e"] = round(min(w["e"], w["s"] + .35 + .1 * len(w["w"])), 3)
 
 
 def trim_pauses(words: List[List[dict]], audio: np.ndarray, frame: float = .02) -> None:

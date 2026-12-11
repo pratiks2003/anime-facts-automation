@@ -133,7 +133,8 @@ class SongsTest(unittest.TestCase):
         ig = IG()
         hit = licensed(ig, [{"title": "Blue Bird", "artist": "Ikimono-gakari"}, {"title": "Die With A Smile", "artist": "Lady Gaga"}])
         self.assertEqual(hit["audio_id"], "9")
-        self.assertEqual(len(ig.calls), 2)
+        self.assertEqual(ig.calls, ["Blue Bird", "Blue Bird Ikimono-gakari", "Die With A Smile"],
+                         "the title alone first, title + artist only when the title found nothing")
 
     def test_scout_keeps_a_fresh_list_and_stores_proven_songs(self):
         from datetime import datetime, timezone

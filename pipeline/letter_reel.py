@@ -85,7 +85,7 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str]) -> tu
         try:
             letter, repairs = normalise(text, fact_ids, avoid)
         except LetterError as exc:
-            log(f"letter {attempt + 1} cannot be used: {exc}")
+            log(f"letter {attempt + 1} cannot be used: {exc} (reply began: {' '.join(str(text).split())[:160]!r})")
             previous, notes = text[:6000], {"pass": False, "problems": [{"line": 0, "kind": "format", "issue": str(exc),
                                                                          "fix": "return the whole letter again, fixed"}]}
             continue
@@ -172,6 +172,7 @@ def _num(v) -> float:
 LOOK_PROMPT = """You are the last pair of eyes on an Instagram Reel before it is posted: "{title}", a letter {who} never sent,
 read aloud while the words appear over stills from {anime}. Below: frames from the finished video, in order, each
 labelled with the line being read and the moment the writer wanted the picture to show.
+Kon, the channel's masked fox courier with a lantern, may appear: he is part of the design, never a problem.
 Judge only what a viewer would notice:
 - Is every word readable (size, contrast) and is no text over a face?
 - Does each picture show the right character for its line? That matters most. The exact moment is a wish: another
@@ -199,7 +200,7 @@ def look(video: str, letter: dict, config: dict, anime: str, gemini) -> Optional
     moments, labels = [], []
     for i, (line, cfg_line) in enumerate(zip(letter["lines"], config["lines"])):
         w = cfg_line["words"]
-        moments.append((w[0]["s"] + w[-1]["e"]) / 2 + .3)
+        moments.append(min((w[0]["s"] + w[-1]["e"]) / 2 + .3, config["take"] - 2.3))   # before Kon walks in
         labels.append(f"{len(moments)}: line \"{line['text'][:80]}\" - wanted: {line.get('character') or ''} "
                       f"{line.get('moment') or ''}".strip())
     moments.append(config["sign_at"][1] + .2)

@@ -11,8 +11,10 @@ from pipeline.writer import FORMAT_GUIDE, guide_for
 class Sf:
     def __init__(self, rows):
         self.rows = rows
+        self.queries = []
 
     def query(self, soql):
+        self.queries.append(soql)
         return self.rows
 
 
@@ -41,6 +43,24 @@ class RepeatCheckTest(unittest.TestCase):
         self.assertIsNone(run_reel.covered_before(sf, "Q-1", ["AD-1", "AD-2"], ledger_path=self.ledger, show="Naruto"))
         self.assertIsNotNone(run_reel.covered_before(sf, "Q-1", ["AD-1", "AD-2"], ledger_path=self.ledger,
                                                      show="The Apothecary Diaries"))
+
+    def test_recent_usage_reads_the_full_30_day_fact_window(self):
+        rows = [{"Knowledge_Ids__c": "OP-020,OP-024", "Anime__r": {"Name": "One Piece"}}]
+        sf = Sf(rows)
+        ids, shows = run_reel.recent_usage(sf, exclude="Q-current")
+        self.assertEqual(ids, {"OP-020", "OP-024"})
+        self.assertEqual(shows, ["One Piece"])
+        self.assertIn("CreatedDate = LAST_N_DAYS:30", sf.queries[0])
+        self.assertIn("External_Id__c != 'Q-current'", sf.queries[0])
+        self.assertIn("LIMIT 500", sf.queries[0])
+
+    def test_recent_usage_fails_closed_when_coverage_cannot_be_read(self):
+        class BrokenSf:
+            def query(self, soql):
+                raise OSError("Salesforce unavailable")
+
+        with self.assertRaisesRegex(RuntimeError, "30-day fact coverage"):
+            run_reel.recent_usage(BrokenSf())
 
 
 class FormatGuideTest(unittest.TestCase):

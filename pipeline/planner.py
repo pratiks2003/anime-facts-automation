@@ -124,19 +124,17 @@ def usable_facts(store: KnowledgeStore, anime: str, recent_ids: Set[str], format
                  wanted: Optional[Set[str]] = None) -> List[dict]:
     """The verified facts the writer gets, best for the topic first.
 
-    Facts used by recent Reels are skipped only when nobody chose a topic (then they are a variety guard). When the team
-    did choose one, the facts that carry it are the point: on 9 Dec the Planner planned Itachi's crow from NAR-011/013/015,
-    the writer never received them (an earlier build of the same Reel had used them), and the fact checker refused the
-    script three rewrites running for claims the facts would have supported.
+    Facts used by another Reel in the coverage window are never passed to the writer. For a planned topic, only
+    verified facts that actually match that topic are eligible; a thin or unsupported story must be dropped, not padded
+    with unrelated facts from the same show.
     """
     limit = SPOILER_RANK[MAX_SPOILER]
-    skip = set() if topic else set(recent_ids)
+    skip = set(recent_ids)
     wanted = set(wanted or ())
     # Facts the team named in its plan always reach the writer, whatever their spoiler level: the cap is a default for
-    # Reels nobody planned, not a rule over the team's choice. 10 Dec: the Itachi crow Reel's plan said "Spoilers:
-    # NAR-011/013/015"; all three are 'high', the cap dropped them, the writer left the crow out and the checker then
-    # held the edit for a crow the narration never mentions.
-    chosen = [r for r in store.facts_for(anime) if r["id"] in wanted and r["verified"] and r["canon_status"] != "theory"]
+    # Reels nobody planned, not a rule over the team's choice. Recent-use exclusion still applies.
+    chosen = [r for r in store.facts_for(anime) if r["id"] in wanted and r["id"] not in skip
+              and r["verified"] and r["canon_status"] != "theory"]
     facts = [r for r in store.facts_for(anime)
              if r["verified"] and r["canon_status"] != "theory" and SPOILER_RANK[r["spoiler_level"]] <= limit
              and r["id"] not in skip and r["id"] not in wanted]
@@ -145,6 +143,7 @@ def usable_facts(store: KnowledgeStore, anime: str, recent_ids: Set[str], format
         rag = AnimeRAG(records=facts) if facts else None
         hits = rag.retrieve(topic, top_k=MAX_FACTS, max_spoiler=MAX_SPOILER).results if rag else []
         order = {h.knowledge_id: i for i, h in enumerate(hits)}
+        facts = [r for r in facts if r["id"] in order]
         facts.sort(key=lambda r: order.get(r["id"], len(order)))
     else:
         seed = _daily_seed(anime, format_name)
@@ -383,6 +382,7 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
     entry = store.ensure_anime(anime["name"], anime.get("anilist_id"), anime.get("aliases"))
     facts = usable_facts(store, entry["name"], recent_ids, format_name, topic, wanted_ids)
     ingested: Dict[str, int] = {}
+    planned_story = bool(topic.strip() or wanted_ids)
     if len(facts) < MIN_FACTS:
         try:
             ingested = top_up(llm, store, anime, entry, opener)
@@ -390,13 +390,13 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
             ingested = {"error": 1}
             print(f"[planner] knowledge top-up skipped: {type(exc).__name__}: {str(exc)[:160]}")
         facts = usable_facts(store, entry["name"], recent_ids, format_name, topic, wanted_ids)
-    if len(facts) < 6 and hot_anime:
+    if len(facts) < 6 and hot_anime and not planned_story:
         # the hot topic is about a show we know too little about (< 6 verified facts): tell it as news
-        # (live, sourced facts) - no quizzes/backstories built on thin material
+        # (live, sourced facts) only when nobody selected a specific story; no quizzes/backstories on thin material
         # instead of switching to another show - the topic is the point of this Reel
         print(f"[planner] only {len(facts)} verified facts for {entry['name']}; telling the hot topic as news")
         return hot_news_plan("Why It's Trending", hot_topic, opener)
-    if len(facts) < 3 and not hot_anime:
+    if len(facts) < 3 and not hot_anime and not planned_story:
         # We simply have not learned much about this show yet. Research it, rather than quietly making a
         # Reel about a show we happen to know better - which is what used to happen, and is why an underdog
         # show could never actually get covered however often it came up.
@@ -411,7 +411,7 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
                              entry["name"], topic, opener)
         except Exception as exc:
             print(f"[planner] no live facts for {entry['name']!r} ({type(exc).__name__}); falling back")
-    if len(facts) < 3 and (not anime_hint or not strict_anime):
+    if len(facts) < 3 and not planned_story and (not anime_hint or not strict_anime):
         # Last resort, and only after live research above has already failed: fall back to the
         # best-covered show we know, so a slot is never lost. (Only an anime the owner asked for
         # explicitly is strict.)
@@ -422,15 +422,10 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
                 print(f"[planner] {entry['name']} has too few verified facts; switching to {alt['name']}")
                 entry, facts = alt, alt_facts
                 break
-    if len(facts) < 3 and anime_hint and strict_anime:
-        # the Showrunner chose this show on purpose: its recently used facts may come back with a fresh angle
-        reused = usable_facts(store, entry["name"], set(), format_name, topic, wanted_ids)
-        if len(reused) >= 3:
-            print(f"[planner] {entry['name']}: fresh facts used up; reusing {len(reused)} older facts with a new angle")
-            facts = reused
     if len(facts) < 3:
         total = len([r for r in store.facts_for(entry["name"]) if r["verified"]])
         raise RuntimeError(f"only {len(facts)} verified facts available for {entry['name']} ({total} in total, the rest were "
-                           f"used by recent Reels or are spoilers/theories). This show is exhausted for now: plan or remake "
-                           f"with a DIFFERENT show (see fact counts on the scoreboard).")
+                           f"used by recent Reels, do not support the planned topic, or are spoilers/theories). "
+                           f"This {'planned topic' if planned_story else 'show'} is unsupported for now: drop/refill it with a different supported story "
+                           f"(see the 30-day coverage and fact inventory).")
     return Plan(format_name, entry["name"], entry.get("anilist_id"), facts, ingested=ingested)

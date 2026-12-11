@@ -130,17 +130,26 @@ class PlannerAndNewsTests(unittest.TestCase):
         self.assertNotIn("NAR-105", ids)  # used recently
         self.assertEqual(ids, {"NAR-101"})
 
-    def test_a_chosen_topic_keeps_the_facts_recent_reels_used(self):
+    def test_a_chosen_topic_cannot_reuse_facts_from_recent_reels(self):
         store = KnowledgeStore(FIXTURES)
         facts = usable_facts(store, "Naruto", recent_ids={"NAR-105"}, format_name="Backstory", topic="anything")
-        self.assertIn("NAR-105", {f["id"] for f in facts},
-                      "the team chose the topic; the facts that carry it must reach the writer")
+        self.assertNotIn("NAR-105", {f["id"] for f in facts},
+                         "a planned topic must not override the 30-day fact exclusion")
+
+    def test_topic_only_passes_verified_matching_facts_to_the_writer(self):
+        store = KnowledgeStore(FIXTURES)
+        facts = usable_facts(store, "One Piece", set(), "Fact", "rubber body")
+        self.assertEqual({f["id"] for f in facts}, {"OP-101"})
+        self.assertEqual(usable_facts(store, "One Piece", {"OP-101"}, "Fact", "rubber body"), [],
+                         "if the topic's supporting fact was covered recently, do not pad with another story")
 
     def test_facts_the_plan_names_reach_the_writer_even_above_the_spoiler_cap(self):
         """10 Dec: "Spoilers: NAR-011/013/015" - all 'high', all dropped, the crow never reached the script."""
         store = KnowledgeStore(FIXTURES)
         facts = usable_facts(store, "Naruto", recent_ids=set(), format_name="Backstory", topic="x", wanted={"NAR-102"})
         self.assertEqual(facts[0]["id"], "NAR-102")
+        self.assertEqual(usable_facts(store, "Naruto", {"NAR-102"}, "Backstory", "x", wanted={"NAR-102"}), [],
+                         "explicitly named facts are still excluded when another Reel used them recently")
         ids = {f["id"] for f in usable_facts(store, "Naruto", set(), "Backstory", "x", wanted={"NAR-103", "NAR-104"})}
         self.assertNotIn("NAR-103", ids, "never an unverified fact")
         self.assertNotIn("NAR-104", ids, "never a theory as fact")
@@ -150,6 +159,33 @@ class PlannerAndNewsTests(unittest.TestCase):
 
         self.assertEqual(named_fact_ids("Spoilers: NAR-011/013/015. Use the crow."), {"NAR-011", "NAR-013", "NAR-015"})
         self.assertEqual(named_fact_ids("Do not use OP-020, OP-024, or OP-025. Cite OP-037."), {"OP-037"})
+
+    def test_unsupported_planned_story_is_not_replaced_with_another_show(self):
+        from pipeline import planner
+
+        store = KnowledgeStore(FIXTURES)
+        old_choose, old_top_up, old_live_plan, old_hot_news = (
+            planner.choose_anime, planner.top_up, planner.live_plan, planner.hot_news_plan
+        )
+        planner.choose_anime = lambda *a, **k: {
+            "name": "Naruto", "anilist_id": None, "aliases": [], "characters": []
+        }
+        planner.top_up = lambda *a, **k: {}
+
+        def unexpected_fallback(*a, **k):
+            self.fail("unsupported planned stories must not pivot to another story")
+
+        planner.live_plan = unexpected_fallback
+        planner.hot_news_plan = unexpected_fallback
+        try:
+            with self.assertRaisesRegex(RuntimeError, "planned topic|unsupported"):
+                planner.plan_reel(None, "Fact", anime_hint="Naruto", topic="Finral devil contract",
+                                  hot_topic={"anime": "Naruto", "topic": "Itachi's crow", "headline": "Itachi's crow"},
+                                  store=store, opener=lambda *a, **k: None)
+        finally:
+            planner.choose_anime, planner.top_up, planner.live_plan, planner.hot_news_plan = (
+                old_choose, old_top_up, old_live_plan, old_hot_news
+            )
 
     def test_media_facts_are_valid_records(self):
         media = {"id": 1, "title": {"english": "Test Show", "romaji": "Tesuto"}, "siteUrl": "https://anilist.co/anime/1",

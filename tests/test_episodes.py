@@ -166,6 +166,60 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class WebSearchTests(unittest.TestCase):
+    """Owner, 11 Dec: Exa + Tavily find recap pages for episodes Wikipedia and the fan wiki have not written up."""
+
+    SHOW = {"name": "The Apothecary Diaries Season 3", "anilist_id": 195516, "aliases": []}
+
+    def _opener(self, pages):
+        calls = []
+
+        def op(req, timeout=0):
+            calls.append(req.full_url)
+            if "api.tavily.com" in req.full_url:
+                self.assertEqual(req.headers.get("Authorization"), "Bearer tvly-test")
+                return Resp(json.dumps({"results": [
+                    {"url": "https://www.crunchyroll.com/news/x", "content": "blocked"},
+                    {"url": "https://example.org/other-show", "raw_content": "Some other show episode 10. " * 20},
+                    {"url": "https://example.org/recap", "raw_content": ""}]}).encode())
+            if "api.exa.ai" in req.full_url:
+                return Resp(json.dumps({"results": []}).encode())
+            return Resp(pages.get(req.full_url, "").encode())
+        return op, calls
+
+    def setUp(self):
+        import os
+        self._env = {k: os.environ.pop(k, None) for k in ("TAVILY_API_KEY", "EXA_API_KEY")}
+        os.environ["TAVILY_API_KEY"] = "tvly-test"
+
+    def tearDown(self):
+        import os
+        os.environ.pop("TAVILY_API_KEY", None)
+        for k, v in self._env.items():
+            if v is not None:
+                os.environ[k] = v
+
+    def test_finds_the_recap_and_reads_the_page_itself(self):
+        page = "<html><p>The Apothecary Diaries Episode 10 recap. " + SUMMARY + "</p></html>"
+        op, calls = self._opener({"https://example.org/recap": page})
+        src = episodes.web_episode(self.SHOW, 10, AIRED, op)
+        self.assertEqual(src["url"], "https://example.org/recap")
+        self.assertIn("Tavily", src["source"])
+        self.assertIn("Maomao", src["text"])
+        self.assertFalse(any("crunchyroll" in c for c in calls), "streaming sites are never opened")
+
+    def test_nothing_about_this_episode_means_no_source(self):
+        page = "<html><p>The Apothecary Diaries Episode 9 recap. " + SUMMARY + "</p></html>"
+        op, _ = self._opener({"https://example.org/recap": page})
+        self.assertIsNone(episodes.web_episode(self.SHOW, 10, AIRED, op))
+
+    def test_no_keys_no_search(self):
+        import os
+        os.environ.pop("TAVILY_API_KEY", None)
+        self.assertFalse(episodes.search_available())
+        self.assertEqual(episodes.tavily_search("x", NOW.date(), lambda *a, **k: 1 / 0), [])
+
+
 class EpisodePlanTests(unittest.TestCase):
     def setUp(self):
         self.dir = Path(tempfile.mkdtemp())

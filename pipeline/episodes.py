@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -39,6 +40,9 @@ MIN_POPULARITY = 8000    # AniList list-adds: below this a show has almost no au
 MAX_SHOWS = 40
 MIN_SUMMARY = 200        # characters; shorter is a stub ("TBA", a one-liner) with nothing to tell
 RETRY_HOURS = 6          # an episode whose summary was not written yet is looked for again after this
+SEARCH_HOURS = 24        # a web search for one episode's recap at most once a day (free search allowances)
+SEARCHES_PER_RUN = 3     # 8 desk runs a day -> at most ~720 searches a month (Tavily free: 1,000; Exa free: $10)
+SEARCH_RESULTS = 6
 JST = timezone(timedelta(hours=9))
 
 SHOW_FIELDS = """id title { romaji english } synonyms siteUrl popularity trending averageScore episodes status format
@@ -423,6 +427,88 @@ def ingest_url(llm, store: KnowledgeStore, anime: str, url: str, episode: Option
     return accepted
 
 
+# ------------------------------------------------------------------------------------------------ web search
+# Owner, 11 Dec 2026: use Exa and Tavily (free tiers) for episodes Wikipedia and the fan wiki have not written up.
+# They only FIND recap pages: we open the page ourselves and keep only facts quoted from it (build_records), as
+# with the agents' links. A search engine's own summary never reaches a script.
+
+def _search_post(url: str, body: dict, headers: dict, opener: Callable) -> dict:
+    req = urllib.request.Request(url, json.dumps(body).encode("utf-8"),
+                                 {"Content-Type": "application/json", **headers})
+    with opener(req, timeout=40) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def tavily_search(query: str, since: date, opener: Callable = urllib.request.urlopen) -> List[dict]:
+    key = os.environ.get("TAVILY_API_KEY", "").strip()
+    if not key:
+        return []
+    data = _search_post("https://api.tavily.com/search",
+                        {"query": query, "search_depth": "basic", "max_results": SEARCH_RESULTS,
+                         "include_raw_content": "text", "start_date": since.isoformat()},
+                        {"Authorization": f"Bearer {key}"}, opener)
+    return [{"url": r.get("url") or "", "title": r.get("title") or "", "engine": "Tavily",
+             "text": r.get("raw_content") or r.get("content") or ""} for r in data.get("results") or []]
+
+
+def exa_search(query: str, since: date, opener: Callable = urllib.request.urlopen) -> List[dict]:
+    key = os.environ.get("EXA_API_KEY", "").strip()
+    if not key:
+        return []
+    data = _search_post("https://api.exa.ai/search",
+                        {"query": query, "type": "auto", "numResults": SEARCH_RESULTS,
+                         "startPublishedDate": f"{since.isoformat()}T00:00:00Z",
+                         "contents": {"text": {"maxCharacters": 12000}}},
+                        {"x-api-key": key}, opener)
+    return [{"url": r.get("url") or "", "title": r.get("title") or "", "engine": "Exa",
+             "text": r.get("text") or ""} for r in data.get("results") or []]
+
+
+SEARCH_ENGINES = (tavily_search, exa_search)
+
+
+def search_available() -> bool:
+    return any(os.environ.get(k, "").strip() for k in ("TAVILY_API_KEY", "EXA_API_KEY"))
+
+
+def about_episode(text: str, show_name: str, episode: int) -> bool:
+    """The page is about this show (its name's words) and names this episode number."""
+    norm = normalize(text)
+    words = [w for w in re.findall(r"[a-z0-9]+", normalize(base_name(show_name)[0])) if len(w) > 2][:3]
+    if words and not all(w in norm for w in words):
+        return False
+    return bool(re.search(rf"\b(episode|ep\.?|#)\s*{episode}\b", norm))
+
+
+def web_episode(show: dict, episode: int, aired_at: int, opener: Callable = urllib.request.urlopen,
+                engines=None) -> Optional[dict]:
+    """A recap page for this episode found by web search, its text read from the page itself when we can."""
+    since = datetime.fromtimestamp(aired_at, JST).date() - timedelta(days=1)
+    query = f"{base_name(show['name'])[0]} episode {episode} recap"
+    for engine in engines or SEARCH_ENGINES:
+        try:
+            hits = engine(query, since, opener)
+        except Exception as exc:
+            log(f"{engine.__name__} failed for {show['name']} ep {episode}: {type(exc).__name__}: {str(exc)[:120]}")
+            continue
+        for hit in hits:
+            host = urllib.parse.urlparse(hit["url"]).netloc
+            if not host or BLOCKED_HOSTS.search(host):
+                continue
+            try:
+                text = page_text(hit["url"], opener)
+            except Exception:
+                text = ""
+            if len(text) < MIN_SUMMARY:  # the site refused our reader: the engine's copy of the same page
+                text = re.sub(r"[ \t]+", " ", hit["text"] or "")[:12000]
+            if len(text) < MIN_SUMMARY or not about_episode(text, show["name"], episode):
+                continue
+            log(f"{show['name']} ep {episode}: recap found by {hit['engine']} at {host}")
+            return {"url": hit["url"], "source": f"{host} (found by {hit['engine']})", "license": None,
+                    "source_type": "news", "title": "", "text": text[:8000]}
+    return None
+
+
 # ------------------------------------------------------------------------------------------------ the desk
 
 def load_state(directory: Path = DEFAULT_KNOWLEDGE_DIR) -> dict:
@@ -447,7 +533,7 @@ def run_desk(llm, store: KnowledgeStore, now: Optional[datetime] = None, max_llm
     state["shows"] = shows
     state.setdefault("episodes", {})
     report = {"shows": len(shows), "ingested": {}, "pending": [], "errors": []}
-    calls = 0
+    calls = searches = 0
     wanted = [s for s in shows if not only or normalize(only) in {normalize(n) for n in [s["name"], *s["aliases"]]}]
     for show in wanted:
         if calls >= max_llm_calls or not show.get("last_episode"):
@@ -475,6 +561,12 @@ def run_desk(llm, store: KnowledgeStore, now: Optional[datetime] = None, max_llm
             except Exception as exc:
                 report["errors"].append(f"{show['name']}: {type(exc).__name__}: {str(exc)[:120]}")
                 continue
+            searched = record.get("searched_at")
+            if not source and search_available() and searches < SEARCHES_PER_RUN and \
+                    (not searched or now - datetime.fromisoformat(searched) >= timedelta(hours=SEARCH_HOURS)):
+                searches += 1
+                record["searched_at"] = now.isoformat(timespec="seconds")
+                source = web_episode(show, episode, aired_at, opener)
             if not source:
                 report["pending"].append(f"{show['name']} ep {episode}")
                 continue

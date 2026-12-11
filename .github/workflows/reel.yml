@@ -52,6 +52,8 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} # Visual QA agent + the narrator (Gemini TTS, free tier)
       GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }} # optional: narrator key from ANOTHER Google project (limits are per project)
       GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }} # optional: a third project
+      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }} # optional: finds episode recap pages (free 1,000/month)
+      EXA_API_KEY: ${{ secrets.EXA_API_KEY }} # optional: second recap finder (free $10/month)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

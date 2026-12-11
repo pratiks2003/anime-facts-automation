@@ -53,7 +53,15 @@ verified fact" so the agents' search findings never reach scripts.
        (few episode stills in the first days). Test records have no Slot, so the bank never posts them.
 Live state: agent v55, Script Writer v18, Trend Analyst v7, episodes.yml every 3 h. Automation stays OFF until the
 owner switches it on.
-Not built (next session): SerpApi recap search for shows with no summary (250 free/month, shared with images);
+8. [x] Web search for recaps (owner, 11 Dec: "use both Exa and Tavily, it's a fun project, I can take the risk").
+       pipeline.episodes.web_episode: when Wikipedia + fan wiki have no summary, Tavily then Exa search
+       "<show> episode N recap" (published since air date); we open the page ourselves (engine's copy only if the site
+       refuses us), it must name the show + episode N, then the usual quote check. Max 3 searches a run, one per episode
+       a day (~720/month max). Keys TAVILY_API_KEY / EXA_API_KEY (GitHub secrets, owner adds; no key = skipped).
+       Terms read 11 Dec: Tavily = internal business use, API automation allowed; Exa 4.2(a) bars publishing info
+       obtained through it - owner accepted that risk. Gemini Google-search grounding: not on free tier (429 tested).
+       NOT live-tested yet: needs the keys. Test: gh workflow run episodes.yml -f only="<show>" and read the log.
+Not built (next session):
 Anime vs Manga (fan wiki chapter-correspondence pages); Bridge format ("loved Bleach? watch this"); HQ "current
 season share" tile; Reddit (access terms not checked - keep out); verify Salesforce search_the_web output shape.
 Finales this season: 12-17 Dec. Late Dec - early Jan: Winter 2027 previews + Fall recaps.

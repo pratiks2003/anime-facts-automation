@@ -78,6 +78,17 @@
                         <div class="stat-l">next heartbeat · {nextBeat.inText}</div>
                         <div class="stat-l">{nextBeat.last}</div>
                     </div>
+                    <template lwc:if={season.show}>
+                        <div class="stat beat season">
+                            <div class="stat-n">{season.pct}</div>
+                            <div class="stat-l">{season.label}</div>
+                            <div class="bar season-bar"><span style={season.fill}></span><i style={season.bridgeFill}></i></div>
+                            <div class="stat-l">{season.split}</div>
+                            <template lwc:if={season.made}>
+                                <div class="stat-l">{season.made}</div>
+                            </template>
+                        </div>
+                    </template>
                 </section>
 
                 <!-- controls -->

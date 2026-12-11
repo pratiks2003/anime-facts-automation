@@ -226,3 +226,7 @@ input { font: inherit; font-size: 16px; background: var(--card2); border: 1px so
 .player-top b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .player-top .link { padding: 0; }
 .player video { width: 100%; max-height: 72vh; aspect-ratio: 9 / 16; background: #000; border-radius: 12px; }
+/* current-season share: pink = current season, blue = bridges, the rest = older stories */
+.season-bar { display: flex; }
+.season-bar span { border-radius: 99px 0 0 99px; }
+.season-bar i { display: block; height: 100%; background: var(--blue); }

@@ -24,7 +24,93 @@ public without sharing class HqController {
         try { out.put('audienceHours', audienceHours()); } catch (Exception e) { out.put('audienceHours', new Map<String, Object>()); }
         try { out.put('prs', pullRequests()); } catch (Exception e) { out.put('prs', new Map<String, Object>()); }
         try { out.put('failures', failures()); } catch (Exception e) { out.put('failures', new List<Object>()); }
+        try { out.put('season', seasonShare(Datetime.now())); } catch (Exception e) { out.put('season', new Map<String, Object>()); }
         return out;
+    }
+
+    // ------------------------------------------------------------------------------------------------ current season
+
+    /** Formats told from an airing show's newest episode (pipeline/planner.py EPISODE_FORMATS). */
+    public static final Set<String> CURRENT_FORMATS = new Set<String>{ 'Episode Breakdown', 'Fans Are Asking',
+        'Before Next Episode', 'Predictions', 'Season So Far', 'Hidden Gem', 'Week In Anime', 'Anime vs Manga' };
+    /** An older story as the way into an airing show (pipeline/planner.py BRIDGE_FORMAT). */
+    public static final String BRIDGE_FORMAT = 'Loved X? Watch This';
+    /** Evergreen / news formats: never about an episode, so their script need not be read. */
+    static final Set<String> OLDER_FORMATS = new Set<String>{ 'Fact', 'Hidden Details', 'Backstory', 'Fan Theory',
+        'What If', 'Who Would Win', 'Ranking', 'Quiz', 'Behind the Scenes', 'This Week\'s Drops', 'Why It\'s Trending',
+        'Hype Check', 'Season Preview', 'Just Announced' };
+    public static final Integer SEASON_DAYS = 7;
+    static final Set<String> MADE_STATUSES = new Set<String>{ 'Rendered', 'Approved', 'Publishing', 'Published' };
+
+    /**
+     * Owner, 11 Dec: the agents choose the mix (a goal, not a number); HQ shows it. Of the Reels posted and made in the
+     * last 7 days, how many were about an airing show's latest episodes ("current"), how many bridged an older show to
+     * an airing one ("bridge"), and how many were older stories. A format the team invented for an airing episode
+     * counts as current: its script carries the episode (pipeline/run_reel.py writes "episode" / "fresh_until_utc").
+     * Carousels, dry runs and test Reels are left out.
+     */
+    public static Map<String, Object> seasonShare(Datetime now) {
+        Datetime since = now.addDays(-SEASON_DAYS);
+        Map<Id, Anime_Content__c> made = new Map<Id, Anime_Content__c>([
+            SELECT Id, External_Id__c, Format__c, Status__c, Topic__c, Anime__r.Name FROM Anime_Content__c
+            WHERE CreatedDate >= :since AND Status__c IN :MADE_STATUSES AND Dry_Run__c = false
+            AND (Slot__c = null OR Slot__c != :ReelSlotPlanner.CAROUSEL) AND (NOT External_Id__c LIKE 'R-TEST%')
+            ORDER BY CreatedDate DESC LIMIT 200]);
+        Set<Id> posted = new Set<Id>();
+        Map<Id, Datetime> postedAt = new Map<Id, Datetime>();
+        for (Social_Post__c p : [SELECT Content__c, Content__r.Slot__c, Content__r.Dry_Run__c, Content__r.External_Id__c, Published_At__c
+                                 FROM Social_Post__c WHERE Published_At__c >= :since AND Content__c != null
+                                 ORDER BY Published_At__c DESC LIMIT 300]) {
+            if (p.Content__r.Slot__c == ReelSlotPlanner.CAROUSEL || p.Content__r.Dry_Run__c == true
+                || String.valueOf(p.Content__r.External_Id__c).startsWith('R-TEST')) continue;
+            posted.add(p.Content__c);
+            if (!postedAt.containsKey(p.Content__c)) postedAt.put(p.Content__c, p.Published_At__c);
+        }
+        Set<Id> missing = posted.clone();
+        missing.removeAll(made.keySet());
+        if (!missing.isEmpty()) {  // posted this week, made before it
+            made.putAll([SELECT Id, External_Id__c, Format__c, Status__c, Topic__c, Anime__r.Name FROM Anime_Content__c WHERE Id IN :missing]);
+        }
+        Set<Id> unknown = new Set<Id>();
+        for (Anime_Content__c c : made.values()) {
+            if (c.Format__c != BRIDGE_FORMAT && !CURRENT_FORMATS.contains(c.Format__c) && !OLDER_FORMATS.contains(c.Format__c)) unknown.add(c.Id);
+        }
+        Set<Id> episodeScripts = new Set<Id>();
+        if (!unknown.isEmpty()) {  // a format the team invented: was it told from an airing episode?
+            for (Anime_Content__c c : [SELECT Id, Script_JSON__c FROM Anime_Content__c WHERE Id IN :unknown LIMIT 50]) {
+                String s = c.Script_JSON__c;
+                if (s != null && (s.contains('"fresh_until_utc"') || s.contains('"episode": {') || s.contains('"episode":{'))) {
+                    episodeScripts.add(c.Id);
+                }
+            }
+        }
+        Map<String, Integer> madeCounts = new Map<String, Integer>{ 'current' => 0, 'bridge' => 0, 'older' => 0 };
+        Map<String, Integer> postedCounts = new Map<String, Integer>{ 'current' => 0, 'bridge' => 0, 'older' => 0 };
+        List<Map<String, Object>> recent = new List<Map<String, Object>>();
+        for (Anime_Content__c c : made.values()) {
+            String k = seasonKind(c.Format__c, episodeScripts.contains(c.Id));
+            if (MADE_STATUSES.contains(c.Status__c) && !missing.contains(c.Id)) madeCounts.put(k, madeCounts.get(k) + 1);
+            if (posted.contains(c.Id)) {
+                postedCounts.put(k, postedCounts.get(k) + 1);
+                recent.add(new Map<String, Object>{ 'id' => c.External_Id__c, 'kind' => k, 'format' => c.Format__c,
+                    'show' => clean(c.Anime__r == null ? c.Topic__c : c.Anime__r.Name, 80), 'at' => postedAt.get(c.Id) });
+            }
+        }
+        return new Map<String, Object>{ 'days' => SEASON_DAYS, 'made' => shareOf(madeCounts), 'posted' => shareOf(postedCounts),
+            'recent' => recent };
+    }
+
+    @TestVisible
+    static String seasonKind(String format, Boolean episodeScript) {
+        if (format == BRIDGE_FORMAT) return 'bridge';
+        if (CURRENT_FORMATS.contains(format) || episodeScript == true) return 'current';
+        return 'older';
+    }
+
+    static Map<String, Object> shareOf(Map<String, Integer> counts) {
+        Integer total = counts.get('current') + counts.get('bridge') + counts.get('older');
+        return new Map<String, Object>{ 'total' => total, 'current' => counts.get('current'), 'bridge' => counts.get('bridge'),
+            'older' => counts.get('older'), 'pct' => total == 0 ? null : Math.round(100.0 * counts.get('current') / total) };
     }
 
     static String clean(Object value, Integer max) {

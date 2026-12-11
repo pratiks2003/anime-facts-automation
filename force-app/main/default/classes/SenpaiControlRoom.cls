@@ -230,6 +230,7 @@ public without sharing class SenpaiControlRoom {
         try { out.put('problems', problems(now)); } catch (Exception e) { out.put('problems', new List<Object>()); }
         try { out.put('feed', feed()); } catch (Exception e) { out.put('feed', new List<Object>()); }
         try { out.put('journal', HqController.journal()); } catch (Exception e) { out.put('journal', new List<Object>()); }
+        try { out.put('season', HqController.seasonShare(now)); } catch (Exception e) { out.put('season', new Map<String, Object>()); }
         out.put('verdict', verdict(out));
         return out;
     }

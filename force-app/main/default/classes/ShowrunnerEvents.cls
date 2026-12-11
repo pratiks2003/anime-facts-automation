@@ -134,7 +134,13 @@ public with sharing class ShowrunnerEvents {
             + 'below) and ask what kind of Reel that story makes - a chain that keeps escalating, one big reveal, a '
             + 'question fans will argue about, or something else. Use one of the formats above when it fits; when none '
             + 'does, name a new format for this Reel in the format field and describe its shape in the brief. It is told '
-            + 'from the same verified episode facts.';
+            + 'from the same verified episode facts. Anime vs Manga (format field, exact name): what the newest episode '
+            + 'changed, cut or added compared with the manga or light novel - ready for a show whose line below says '
+            + '"anime vs manga: N verified changes" (from the fan wiki or a comparison article). Loved X? Watch This (exact '
+            + 'name): an older story as a bridge - a well-known older show and an airing show that AniList\'s data links '
+            + '(fans\' recommendations, the same studio or people, shared themes). A line\'s "bridge: loved X?" is a pair '
+            + 'that is ready; or name the airing show, or put "Loved <older show>?" in the topic, and the pipeline finds '
+            + 'the other half from the data.';
         try {
             List<Agent_Playbook__c> rows = [SELECT Value__c FROM Agent_Playbook__c WHERE Key__c = 'airing_now' LIMIT 1];
             Object v = rows.isEmpty() ? null : ShowrunnerSupport.parse(rows[0].Value__c);

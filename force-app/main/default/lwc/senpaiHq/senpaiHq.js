@@ -337,6 +337,27 @@ export default class SenpaiHq extends LightningElement {
         }
         return tiles;
     }
+    /** Current-season share of the last 7 days (owner, 11 Dec: the agents choose the mix; HQ shows it). */
+    get season() {
+        const s = (this.data && this.data.season) || {};
+        const posted = s.posted || {};
+        const made = s.made || {};
+        const main = posted.total ? posted : made;
+        if (!main.total) {
+            return { show: false };
+        }
+        const pct = main.pct || 0;
+        const part = (n, word) => `${n || 0} ${word}`;
+        return {
+            show: true,
+            pct: pct + '%',
+            label: `of ${posted.total ? 'posted' : 'made'} Reels were current season (${main.current || 0} of ${main.total}, last ${s.days || 7} days)`,
+            fill: `width:${pct}%`,
+            bridgeFill: `width:${Math.round(((main.bridge || 0) / main.total) * 100)}%`,
+            split: [part(main.current, 'current'), part(main.bridge, 'bridge'), part(main.older, 'older')].join(' · '),
+            made: posted.total && made.total ? `Made: ${made.pct || 0}% current (${made.current || 0} of ${made.total})` : ''
+        };
+    }
     get bankSummary() {
         const b = this.bank;
         const total = (b.items || []).length;

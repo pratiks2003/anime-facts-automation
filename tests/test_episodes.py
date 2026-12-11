@@ -16,7 +16,7 @@ AIRED = int(datetime(2026, 12, 4, 14, 0, tzinfo=timezone.utc).timestamp())  # 23
 
 SUMMARY = ("Maomao learns that the mysterious man connected to the White Lady has resurfaced in the Western Capital, "
            "posing as a servant for Shaoh's foreign traders. Lahan recruits her to attend the upcoming banquets disguised "
-           "as a La Clan princess. At the next banquet, Maomao and Lahan meet with the foreign emissary Ayla.")
+           "as a La Clan princess. At the next banquet, Maomao and Lahan meet with the foreign emissary Aylin.")
 
 WIKITEXT = """{{Episode list
 | EpisodeNumber   = 57
@@ -145,6 +145,19 @@ class DeskTests(unittest.TestCase):
         self.assertIn("1 verified facts for ep 10", lines[0])
         self.assertIn("ep 11 airs", lines[0])
 
+    def test_envoy_name_is_consistent_in_episode_pack(self):
+        season = json.loads((Path("knowledge") / "season.json").read_text())
+        self.assertFalse(any("Ayla" in beat for show in season["shows"] for beat in show.get("beats", [])))
+
+        fact_lines = (Path("knowledge") / "the_apothecary_diaries_season_3.jsonl").read_text().splitlines()
+        facts = [json.loads(line) for line in fact_lines if line.strip()]
+        envoy = [fact for fact in facts if fact["id"] in ("TADS-004", "TADS-005")]
+        self.assertEqual(len(envoy), 2)
+        for fact in envoy:
+            packed = json.dumps(fact)
+            self.assertNotIn("Ayla", packed)
+            self.assertIn("Aylin", packed)
+
 
 class ArticleTests(unittest.TestCase):
     def test_meta_sites_are_never_read(self):
@@ -233,7 +246,7 @@ class EpisodePlanTests(unittest.TestCase):
         entry = store.anime("The Apothecary Diaries Season 3")
         extra = []
         for i, quote in enumerate(["Lahan recruits her to attend the upcoming banquets disguised as a La Clan princess",
-                                   "Maomao and Lahan meet with the foreign emissary Ayla"]):
+                                   "Maomao and Lahan meet with the foreign emissary Aylin"]):
             extra.append({"id": "TMP-000", "anime": entry["name"], "title": f"Ep 10: beat {i}", "content": quote + ".",
                           "characters": ["Maomao"], "category": "plot_event", "canon_status": "canon",
                           "spoiler_level": "high", "source_url": "https://en.wikipedia.org/wiki/x",

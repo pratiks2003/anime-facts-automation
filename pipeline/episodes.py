@@ -465,7 +465,6 @@ def exa_search(query: str, since: date, opener: Callable = urllib.request.urlope
 
 
 SEARCH_ENGINES = (tavily_search, exa_search)
-ENGINE_HOSTS = re.compile(r"(^|\.)(exa\.ai|tavily\.com)$", re.I)  # the engines' own pages are not recap sources
 
 
 def search_available() -> bool:
@@ -496,8 +495,8 @@ def web_episode(show: dict, episode: int, aired_at: int, opener: Callable = urll
             f"({', '.join(urllib.parse.urlparse(h['url']).netloc for h in hits[:6]) or '-'})")
         for hit in hits:
             host = urllib.parse.urlparse(hit["url"]).netloc
-            if not host or BLOCKED_HOSTS.search(host) or ENGINE_HOSTS.search(host):
-                continue  # 11 Dec: Exa returned a podcast transcript it hosts itself (exa.ai/library/podcast/...)
+            if not host or BLOCKED_HOSTS.search(host):  # streaming/piracy only (repo rule 6); owner: block nothing else
+                continue
             try:
                 text = page_text(hit["url"], opener)
             except Exception:

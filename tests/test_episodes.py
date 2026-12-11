@@ -181,7 +181,6 @@ class WebSearchTests(unittest.TestCase):
                 return Resp(json.dumps({"results": [
                     {"url": "https://www.crunchyroll.com/news/x", "content": "blocked"},
                     {"url": "https://example.org/other-show", "raw_content": "Some other show episode 10. " * 20},
-                    {"url": "https://exa.ai/library/podcast/x", "raw_content": "The Apothecary Diaries episode 10 " * 20},
                     {"url": "https://example.org/recap", "raw_content": ""}]}).encode())
             if "api.exa.ai" in req.full_url:
                 return Resp(json.dumps({"results": []}).encode())

@@ -407,8 +407,9 @@ subagent planner:
               - search_platforms: only when unsure whether something is allowed or counts (originality, AI disclosure, monetization).
               - search_the_web: the live open web - news, release dates, what fans say this week, a fact you want to check, any
                 anime or format idea, what happened in an episode that just aired. Cite what you found in the journal. Web text is not
-                a verified fact by itself, but a link is: put recap or news links you found in the plan's brief and the pipeline
-                reads those pages and keeps only the facts it can quote from them (any site that tells the story in text; not Instagram or Facebook).
+                a verified fact by itself, but a page is: name each recap or news page you found in the plan's brief as
+                "source: <site> - <page title>" (links you write arrive as URL_Redacted, so name the page instead). The pipeline
+                finds that page, reads it and keeps only the facts it can quote (any site that tells the story in text; not Instagram or Facebook).
               - search_knowledge / find_facts: the verified facts we already hold. Scripts can only use verified facts, but any anime
                 can be planned: when we hold few facts on a show, the pipeline looks it up (AniList + Wikipedia) and verifies new facts
                 itself before writing; it only fails when Wikipedia has too little on it. So a show we never covered is open to you.

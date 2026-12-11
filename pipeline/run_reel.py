@@ -1542,6 +1542,15 @@ def generate(args, sf) -> int:
     # links the agents found with their own search (plan notes): the pipeline reads them and keeps only quoted facts
     found_urls = list(dict.fromkeys(u.rstrip(".,;") for u in URL_RE.findall(
         " ".join(str(directive.get(k) or "") for k in ("topic", "notes", "fix_notes", "sources"))))) if directive else []
+    if directive:  # pages the agents named by title (their links arrive as "URL_Redacted"): look them up
+        from pipeline.episodes import SOURCE_RE, find_page, search_available
+
+        named = SOURCE_RE.findall(" ".join(str(directive.get(k) or "") for k in ("topic", "notes", "fix_notes", "sources")))
+        if named and search_available():
+            for described in named[:3]:
+                url = find_page(described)
+                if url and url not in found_urls:
+                    found_urls.append(url)
     if found_urls:
         log(f"links from the plan to read: {', '.join(found_urls[:4])}")
     plan = plan_reel(llm, args.format, anime_hint=anime_hint, topic=topic, wanted_ids=wanted_ids,

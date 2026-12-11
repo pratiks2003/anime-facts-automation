@@ -226,6 +226,14 @@ class WebSearchTests(unittest.TestCase):
         op, _ = self._opener({"https://example.org/recap": page})
         self.assertIsNone(episodes.web_episode(self.SHOW, 10, AIRED, op))
 
+    def test_a_page_named_by_title_is_looked_up(self):
+        """Salesforce turns the agents' links into URL_Redacted: they name the page, we find it."""
+        notes = "Spoilers ahead. URL_Redacted source: Anime News Network - Overgeared Episode 11 review; keep it fun"
+        self.assertEqual(episodes.SOURCE_RE.findall(notes), ["Anime News Network - Overgeared Episode 11 review"])
+        op, _ = self._opener({})
+        self.assertEqual(episodes.find_page("Anime News Network - Overgeared Episode 11 review", op),
+                         "https://example.org/other-show")  # first result that is not a blocked site
+
     def test_no_keys_no_search(self):
         import os
         os.environ.pop("TAVILY_API_KEY", None)

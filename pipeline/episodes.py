@@ -467,6 +467,25 @@ def exa_search(query: str, since: date, opener: Callable = urllib.request.urlope
 SEARCH_ENGINES = (tavily_search, exa_search)
 
 
+SOURCE_RE = re.compile(r"(?i)\bsource:\s*([^;|\n]{8,160})")
+
+
+def find_page(described: str, opener: Callable = urllib.request.urlopen) -> Optional[str]:
+    """The address of a page the agents described by title and site (11 Dec: Salesforce's trust layer turns links the
+    agents write into "URL_Redacted", so they name the page instead and we look it up)."""
+    since = (datetime.now(timezone.utc) - timedelta(days=30)).date()
+    for engine in SEARCH_ENGINES:
+        try:
+            for hit in engine(described.strip(), since, opener):
+                host = urllib.parse.urlparse(hit["url"]).netloc
+                if host and not BLOCKED_HOSTS.search(host):
+                    log(f"source {described[:80]!r} -> {hit['url']} ({hit['engine']})")
+                    return hit["url"]
+        except Exception as exc:
+            log(f"{engine.__name__} could not look up {described[:60]!r}: {type(exc).__name__}")
+    return None
+
+
 def search_available() -> bool:
     return any(os.environ.get(k, "").strip() for k in ("TAVILY_API_KEY", "EXA_API_KEY"))
 

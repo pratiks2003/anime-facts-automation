@@ -321,6 +321,61 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Detective Conan",
+      "aliases": [
+        "Case Closed",
+        "Detectiu Conan",
+        "Detektiv Conan",
+        "Detektyw Conan",
+        "Detetive Conan",
+        "Détective Conan",
+        "Meitantei Conan",
+        "Meitantei Conan: Keisaku Gakkou Hen - Wild Police Story",
+        "Thám Tử Lừng Danh Conan",
+        "הבלש קונאן",
+        "المحقق كونان",
+        "ยอดนักสืบจิ๋วโคนัน",
+        "名侦探柯南",
+        "名探偵コナン 警察学校編 Wild Police Story"
+      ],
+      "anilist_id": 235,
+      "knowledge_file": "detective_conan.jsonl",
+      "id_prefix": "DC",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "The Exiled Heavy Knight Knows How to Game the System",
+      "aliases": [
+        "Juukishi",
+        "Kesatria Kelas Berat Tereinkarnasi yang Diasingkan Jadi Tanpa Tanding Dengan Pengetahuan Gimnya",
+        "The Exiled Reincarnated Heavy Knight Is Unrivaled in Game Knowledge",
+        "Tsuihou Sareta Tensei Juukishi wa Game Chishiki de Musou Suru",
+        "เกิดใหม่เป็นอัศวินเกราะหนักผู้ถูกขับไล่แต่ใช้ความรู้จากเกมจนไร้เทียมทาน"
+      ],
+      "anilist_id": 180136,
+      "knowledge_file": "the_exiled_heavy_knight_knows_how_to_game_the_system.jsonl",
+      "id_prefix": "TEHK",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "Firefly Wedding",
+      "aliases": [
+        "Hotaru no Yomeiri",
+        "Les Noces des Lucioles",
+        "วิวาห์แห่งหิ่งห้อย"
+      ],
+      "anilist_id": 205909,
+      "knowledge_file": "firefly_wedding.jsonl",
+      "id_prefix": "FW",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

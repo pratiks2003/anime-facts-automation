@@ -97,7 +97,14 @@
     ]
    },
    "told_episode": 10,
-   "latest_facts": 5
+   "latest_facts": 5,
+   "beats": [
+    "Maomao learns the suspect has returned",
+    "Lahan sends Maomao undercover",
+    "Maomao notices tension at the festivities",
+    "Ayla asks Lahan for grain support",
+    "Ayla hints at a wider crisis and possible defection"
+   ]
   },
   {
    "anilist_id": 195604,
@@ -144,7 +151,15 @@
     ]
    },
    "told_episode": 10,
-   "latest_facts": 6
+   "latest_facts": 6,
+   "beats": [
+    "Yami's past shapes the Black Bulls",
+    "Lucifero uses Yami and Vangeance to manifest",
+    "The Black Bulls deploy their giant form",
+    "Asta and Liebe cut down the manifested body",
+    "A new devil warns them before Lucifero returns",
+    "Lucifero overwhelms Asta until the captains join in"
+   ]
   },
   {
    "anilist_id": 212888,
@@ -193,7 +208,15 @@
     ]
    },
    "told_episode": 11,
-   "latest_facts": 6
+   "latest_facts": 6,
+   "beats": [
+    "Grid heads to the Church of Rebecca for his shield",
+    "A baron's daughter proposes to Grid",
+    "The Pope is revealed to be corrupted",
+    "Grid unlocks the sealed power of a spear",
+    "A paladin infiltrator fails to stop the Pope alone",
+    "Grid joins the battle against the Pope and Rebecca's followers"
+   ]
   },
   {
    "anilist_id": 235,
@@ -241,8 +264,16 @@
    "last_episode": 1222,
    "last_aired_at": 1796461200,
    "finale": false,
-   "told_episode": null,
-   "latest_facts": 0
+   "told_episode": 1222,
+   "latest_facts": 6,
+   "beats": [
+    "Agasa and the Detective Boys seek shelter at a mansion",
+    "Osamu Oyama is found hanged in the library",
+    "Police determine the killing method was staged indoors",
+    "The usual platform theories do not fit the room",
+    "The children's book-stack test gives Conan a clue",
+    "Conan solves the case and the motive is exposed"
+   ]
   },
   {
    "anilist_id": 180136,
@@ -279,8 +310,15 @@
    "last_episode": 24,
    "last_aired_at": 1796916360,
    "finale": false,
-   "told_episode": null,
-   "latest_facts": 0
+   "told_episode": 24,
+   "latest_facts": 5,
+   "beats": [
+    "Elymas defeats one Patchworque",
+    "Kelt risks himself to aid Ruche",
+    "The second Patchworque is defeated",
+    "They head toward the meet-up point",
+    "Kelt's Sixth Sense activates"
+   ]
   },
   {
    "anilist_id": 205909,
@@ -328,8 +366,15 @@
      "Shinpei sounds like he has a major case of attachment anxiety. I get that feeling since I experience it too. But this guy is just the definition of a red flag. Having attachment an"
     ]
    },
-   "told_episode": null,
-   "latest_facts": 0
+   "told_episode": 9,
+   "latest_facts": 5,
+   "beats": [
+    "Shinpei sets a trap for Kotaro",
+    "The drug is meant to break Kotaro's control",
+    "Kotaro hallucinates Satoko but resists",
+    "Jealousy drives Shinpei and Kotaro into violence",
+    "Satoko's confession changes the situation"
+   ]
   },
   {
    "anilist_id": 191656,
@@ -486,7 +531,12 @@
     ]
    },
    "told_episode": 11,
-   "latest_facts": 3
+   "latest_facts": 3,
+   "beats": [
+    "A major battle continues",
+    "The sides are evenly matched",
+    "The pressure rises during the fight"
+   ]
   },
   {
    "anilist_id": 189123,
@@ -536,7 +586,15 @@
     ]
    },
    "told_episode": 9,
-   "latest_facts": 6
+   "latest_facts": 6,
+   "beats": [
+    "Taiki returns after the confession",
+    "They agree to keep dating secret",
+    "A quiet gym lunch brings them closer",
+    "Karen learns about their relationship",
+    "Matsuoka warns Taiki after losing",
+    "Chinatsu asks Taiki to keep his birthday night free"
+   ]
   },
   {
    "anilist_id": 210482,
@@ -628,7 +686,7 @@
     "episode": 11,
     "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 11 Discussion ",
     "replies": 12,
-    "views": 266,
+    "views": 267,
     "top": [
      "I loved that this episode focused on Miki and Yota's relationship, and that it didn't kill the mood. That said, I feel like they're rushing the ending a bit, and they skipped Koyuk",
      "Now that our two couples have finally found happiness, I can say that this run of episodes is excellent in every way, and my appreciation for the anime has skyrocketed. The kiss be",
@@ -676,7 +734,14 @@
    "last_aired_at": 1796401380,
    "finale": false,
    "told_episode": 10,
-   "latest_facts": 5
+   "latest_facts": 5,
+   "beats": [
+    "Mikey stays inactive as the three-way conflict continues",
+    "South overwhelms Brahman's famed duo",
+    "Senju launches her full-force attack",
+    "Akashi realizes Senju had been holding back",
+    "Akashi admits he used Senju for money and breaks down"
+   ]
   },
   {
    "anilist_id": 207191,
@@ -861,7 +926,14 @@
    "last_aired_at": 1796914800,
    "finale": true,
    "told_episode": 1,
-   "latest_facts": 5
+   "latest_facts": 5,
+   "beats": [
+    "The Emperor gives Jinshi a mission",
+    "The consort wished to return home",
+    "Maomao joins the investigation",
+    "They reach a waterside city",
+    "A hidden treasure leads to a new mystery"
+   ]
   },
   {
    "anilist_id": 208025,
@@ -968,7 +1040,13 @@
    "last_aired_at": 1796567400,
    "finale": false,
    "told_episode": 11,
-   "latest_facts": 4
+   "latest_facts": 4,
+   "beats": [
+    "The group catches assassins sent against them",
+    "Varge helps save Kief during the fight",
+    "The assassins die before they can be questioned",
+    "Kief is revealed as Natasha, the assassin behind the plot"
+   ]
   },
   {
    "anilist_id": 202250,
@@ -1158,7 +1236,14 @@
    "last_aired_at": 1796819400,
    "finale": false,
    "told_episode": 10,
-   "latest_facts": 5
+   "latest_facts": 5,
+   "beats": [
+    "Kimizuka reunites with Siesta after a year",
+    "Kimizuka senses a contradiction in Siesta's return",
+    "Siesta refuses to give up on Nagisa",
+    "They go to Mia for answers about the revival",
+    "Mia begins explaining Natsunagi's resolve"
+   ]
   },
   {
    "anilist_id": 204389,
@@ -1470,7 +1555,15 @@
    "last_aired_at": 1796394600,
    "finale": false,
    "told_episode": 10,
-   "latest_facts": 6
+   "latest_facts": 6,
+   "beats": [
+    "Senritsu's love of music was blocked by his ability",
+    "Senritsu still chooses to reach people through music",
+    "Senritsu confronts the enemy to protect others",
+    "Senritsu's shout drives back Kougasaki",
+    "Captains and vice-captains move on other floors",
+    "Battles spread across the building"
+   ]
   },
   {
    "anilist_id": 180894,
@@ -1716,7 +1809,18 @@
    "show": "Detective Conan",
    "episode": 1222,
    "aired_at": 1796461200,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00",
+   "searched_at": "2026-12-11T03:24:13+00:00",
+   "facts": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006"
+   ],
+   "url": "https://conannews.org/episode-1222-mysterium-in-der-raritaetenbibliothek/61744",
+   "source": "conannews.org (found by Tavily)"
   },
   "235:1221": {
    "show": "Detective Conan",
@@ -1728,7 +1832,17 @@
    "show": "The Exiled Heavy Knight Knows How to Game the System",
    "episode": 24,
    "aired_at": 1796916360,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00",
+   "searched_at": "2026-12-11T03:24:13+00:00",
+   "facts": [
+    "TEHK-001",
+    "TEHK-002",
+    "TEHK-003",
+    "TEHK-004",
+    "TEHK-005"
+   ],
+   "url": "https://allsnsrank.com/youtube/video/bZxtcQ6YIzk",
+   "source": "allsnsrank.com (found by Exa)"
   },
   "180136:23": {
    "show": "The Exiled Heavy Knight Knows How to Game the System",
@@ -1740,7 +1854,17 @@
    "show": "Firefly Wedding",
    "episode": 9,
    "aired_at": 1796394600,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00",
+   "searched_at": "2026-12-11T03:24:13+00:00",
+   "facts": [
+    "FW-001",
+    "FW-002",
+    "FW-003",
+    "FW-004",
+    "FW-005"
+   ],
+   "url": "https://www.indiatimes.com/trending/firefly-wedding-episode-9-recap-will-satokos-love-confession-end-shinpei-and-kotaros-bloody-fight/articleshow/136465272.html",
+   "source": "www.indiatimes.com (found by Exa)"
   },
   "205909:8": {
    "show": "Firefly Wedding",
@@ -1752,25 +1876,25 @@
    "show": "Even the Student Council Has Its Holes!",
    "episode": 9,
    "aired_at": 1796484600,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "191656:8": {
    "show": "Even the Student Council Has Its Holes!",
    "episode": 8,
    "aired_at": 1795275000,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "207329:10": {
    "show": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
    "episode": 10,
    "aired_at": 1796742000,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "207329:9": {
    "show": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
    "episode": 9,
    "aired_at": 1796137200,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "159042:11": {
    "show": "Reincarnated as a Sword Season 2",
@@ -1812,25 +1936,25 @@
    "show": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
    "episode": 11,
    "aired_at": 1796371200,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "210482:10": {
    "show": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
    "episode": 10,
    "aired_at": 1795766400,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "213805:11": {
    "show": "The Ramparts of Ice Season 2",
    "episode": 11,
    "aired_at": 1796914560,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "213805:10": {
    "show": "The Ramparts of Ice Season 2",
    "episode": 10,
    "aired_at": 1796309760,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "178083:10": {
    "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -1851,49 +1975,49 @@
    "show": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
    "episode": 10,
    "aired_at": 1796646600,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "207191:9": {
    "show": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
    "episode": 9,
    "aired_at": 1796041800,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "172192:10": {
    "show": "A Returner's Magic Should be Special Season 2",
    "episode": 10,
    "aired_at": 1796831100,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "172192:9": {
    "show": "A Returner's Magic Should be Special Season 2",
    "episode": 9,
    "aired_at": 1796226300,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "206949:10": {
    "show": "Nia Liston: The Merciless Maiden",
    "episode": 10,
    "aired_at": 1796732700,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "206949:9": {
    "show": "Nia Liston: The Merciless Maiden",
    "episode": 9,
    "aired_at": 1796127900,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "186541:10": {
    "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
    "episode": 10,
    "aired_at": 1796560200,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "186541:9": {
    "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
    "episode": 9,
    "aired_at": 1795955400,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "200929:1": {
    "show": "The Apothecary Diaries: The Late Lady’s Treasure",
@@ -1914,25 +2038,25 @@
    "show": "I'm Dating a Dark Summoner",
    "episode": 10,
    "aired_at": 1796574000,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "208025:9": {
    "show": "I'm Dating a Dark Summoner",
    "episode": 9,
    "aired_at": 1795969200,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "206814:9": {
    "show": "Dragon Ball Super: Beerus",
    "episode": 9,
    "aired_at": 1796566500,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "206814:8": {
    "show": "Dragon Ball Super: Beerus",
    "episode": 8,
    "aired_at": 1795961700,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "185756:11": {
    "show": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
@@ -1952,49 +2076,49 @@
    "show": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
    "episode": 10,
    "aired_at": 1796488200,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "202250:9": {
    "show": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
    "episode": 9,
    "aired_at": 1795883400,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "169581:11": {
    "show": "Magical Explorer",
    "episode": 11,
    "aired_at": 1796482800,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "169581:10": {
    "show": "Magical Explorer",
    "episode": 10,
    "aired_at": 1795878000,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "191788:10": {
    "show": "Aoashi Season 2",
    "episode": 10,
    "aired_at": 1796544000,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "191788:9": {
    "show": "Aoashi Season 2",
    "episode": 9,
    "aired_at": 1795939200,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "205896:9": {
    "show": "Full Clearing Another World under a Goddess with Zero Believers",
    "episode": 9,
    "aired_at": 1796567400,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "205896:8": {
    "show": "Full Clearing Another World under a Goddess with Zero Believers",
    "episode": 8,
    "aired_at": 1795962600,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "152677:10": {
    "show": "The Detective Is Already Dead Season 2",
@@ -2015,85 +2139,85 @@
    "show": "A Wild Last Boss Appeared! Season 2",
    "episode": 11,
    "aired_at": 1796477400,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "204389:10": {
    "show": "A Wild Last Boss Appeared! Season 2",
    "episode": 10,
    "aired_at": 1795872600,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "209502:10": {
    "show": "The Cold Sato-san is Only Sweet to Me",
    "episode": 10,
    "aired_at": 1796734800,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "209502:9": {
    "show": "The Cold Sato-san is Only Sweet to Me",
    "episode": 9,
    "aired_at": 1796130000,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "209219:10": {
    "show": "So What's Wrong with Getting Reborn as a Goblin?",
    "episode": 10,
    "aired_at": 1796648400,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "209219:9": {
    "show": "So What's Wrong with Getting Reborn as a Goblin?",
    "episode": 9,
    "aired_at": 1796043600,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "211778:10": {
    "show": "The World's Strongest Witch",
    "episode": 10,
    "aired_at": 1796821200,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "211778:9": {
    "show": "The World's Strongest Witch",
    "episode": 9,
    "aired_at": 1796216400,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "204011:7": {
    "show": "PSYREN",
    "episode": 7,
    "aired_at": 1796652000,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "204011:6": {
    "show": "PSYREN",
    "episode": 6,
    "aired_at": 1794837600,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "212503:10": {
    "show": "The Iceblade Sorcerer Shall Rule the World II",
    "episode": 10,
    "aired_at": 1796920080,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "212503:9": {
    "show": "The Iceblade Sorcerer Shall Rule the World II",
    "episode": 9,
    "aired_at": 1796315280,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "158871:160": {
    "show": "Pokémon Horizons: The Series",
    "episode": 160,
    "aired_at": 1796378100,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "158871:159": {
    "show": "Pokémon Horizons: The Series",
    "episode": 159,
    "aired_at": 1795773300,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "204650:10": {
    "show": "TOUGEN ANKI: Nikko Kegon Falls Arc",
@@ -2115,62 +2239,62 @@
    "show": "Romelia War Chronicle",
    "episode": 10,
    "aired_at": 1796472000,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "180894:9": {
    "show": "Romelia War Chronicle",
    "episode": 9,
    "aired_at": 1795867200,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "187402:11": {
    "show": "A Tale of the Secret Saint",
    "episode": 11,
    "aired_at": 1796475600,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "187402:10": {
    "show": "A Tale of the Secret Saint",
    "episode": 10,
    "aired_at": 1795870800,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "206401:11": {
    "show": "FX Fighter Kurumi-chan",
    "episode": 11,
    "aired_at": 1796905800,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "206401:10": {
    "show": "FX Fighter Kurumi-chan",
    "episode": 10,
    "aired_at": 1796301000,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "966:1364": {
    "show": "Shin Chan",
    "episode": 1364,
    "aired_at": 1796455800,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "966:1363": {
    "show": "Shin Chan",
    "episode": 1363,
    "aired_at": 1795851000,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "195571:9": {
    "show": "The Vermilion Mask",
    "episode": 9,
    "aired_at": 1796459400,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   },
   "195571:8": {
    "show": "The Vermilion Mask",
    "episode": 8,
    "aired_at": 1795854600,
-   "tried_at": "2026-12-10T19:40:55+00:00"
+   "tried_at": "2026-12-11T03:24:13+00:00"
   }
  },
- "updated_at": "2026-12-11T03:11:36+00:00"
+ "updated_at": "2026-12-11T03:24:13+00:00"
 }

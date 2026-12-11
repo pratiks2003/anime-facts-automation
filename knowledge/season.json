@@ -90,7 +90,7 @@
     "episode": 11,
     "thread": "[Spoilers] The Apothecary Diaries Season 3 - Episode 11 Discussion ",
     "replies": 12,
-    "views": 267,
+    "views": 271,
     "top": [
      "Maybe just a theory, but Rikuson seems to know exactly what he is doing and that is to rile Jinshi up. Lahan himself incited MaoMao to have kids with Jinshi and it seems like they ",
      "Maomao unlocking bullet time like she's in Max Payne wasn't on my bingo card but sure lmao. It was very funny how judgemental she was about everything and everyone at the party.",
@@ -99,14 +99,14 @@
      "That episode was packed with drama! Maomao's ability to notice the smallest details never fails to impress me. The banquet scenes were especially intense, and that preview has defi"
     ]
    },
-   "told_episode": 10,
+   "told_episode": 11,
    "latest_facts": 5,
    "beats": [
-    "Maomao learns the suspect has returned",
-    "Lahan sends Maomao undercover",
-    "Maomao notices tension at the festivities",
-    "Aylin asks Lahan for grain support",
-    "Aylin hints at a wider crisis and possible defection"
+    "Maomao doubts the emissaries' motives",
+    "Rikuson points to Maomao's palace importance",
+    "The lion escapes after perfume is spilled",
+    "Maomao saves Lishu and Basen stops the lion",
+    "Maomao confirms Lishu's parentage"
    ],
    "adaptation": "anime vs light novel: 3 verified changes for ep 10, chapter 14"
   },
@@ -370,7 +370,7 @@
     "episode": 10,
     "thread": "[Spoilers] Firefly Wedding - Episode 10 Discussion",
     "replies": 2,
-    "views": 23,
+    "views": 27,
     "top": [
      "Honestly, I just had to think about this while watching the episode, but I think the discourse from last episode's discussion is so nonsensical imo. \"Oh, this is dangerous because "
     ]
@@ -426,7 +426,7 @@
     "episode": 9,
     "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 9 Discussion",
     "replies": 15,
-    "views": 678,
+    "views": 679,
     "top": [
      "Especially sweet episode. Well... except for Hisako's part, which was certainly appealing, but not so much \"sweet.\" I'm not sure why Ume was so worried about the date with Komaro. ",
      "I can't handle how cute and sweet Koma-chan is! I like how assertive (Do I use the right word?) she was when taking the ticket and going to the zoo with Ume.",
@@ -490,7 +490,7 @@
     "episode": 10,
     "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 10 Discussion ",
     "replies": 10,
-    "views": 268,
+    "views": 269,
     "top": [
      "another great episode that is over too fast. the details of electronics killing mana use is a great little world building detail. people having to live in entirely seperate worlds ",
      "WTF CLIFFHANGER???????",
@@ -2475,9 +2475,24 @@
    ],
    "url": "https://tokyorevengers.fandom.com/wiki/Episode_61",
    "source": "fan wiki"
+  },
+  "195516:11": {
+   "show": "The Apothecary Diaries Season 3",
+   "episode": 11,
+   "aired_at": 1796997600,
+   "tried_at": "2026-12-11T23:34:58+00:00",
+   "facts": [
+    "TADS-011",
+    "TADS-012",
+    "TADS-013",
+    "TADS-014",
+    "TADS-015"
+   ],
+   "url": "https://en.wikipedia.org/wiki/List_of_The_Apothecary_Diaries_episodes",
+   "source": "Wikipedia"
   }
  },
- "updated_at": "2026-12-11T23:21:38+00:00",
+ "updated_at": "2026-12-11T23:34:58+00:00",
  "adaptations": {
   "178083:10": {
    "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -2706,22 +2721,35 @@
    "url": "https://tokyorevengers.fandom.com/wiki/Episode_61",
    "source": "fan wiki",
    "changes": 5
+  },
+  "195516:11": {
+   "show": "The Apothecary Diaries Season 3",
+   "episode": 11,
+   "tried_at": "2026-12-11T23:34:58+00:00",
+   "searched_at": "2026-12-11T23:34:58+00:00",
+   "searches": 1,
+   "facts": [],
+   "url": "https://mangathrill.com/the-apothecary-diaries-season-3-episode-11/",
+   "source": "mangathrill.com (found by Exa)",
+   "changes": 0
   }
  },
  "last_run": {
-  "at": "2026-12-11T23:21:38+00:00",
-  "only": "Tokyo Revengers: War of the Three Titans Arc",
-  "ingested": {},
+  "at": "2026-12-11T23:34:58+00:00",
+  "only": "The Apothecary Diaries Season 3",
+  "ingested": {
+   "The Apothecary Diaries Season 3 ep 11": 5
+  },
   "searched": [],
   "search_budget": {
    "day": "2026-12-11",
-   "used": 12
+   "used": 13
   },
   "errors": []
  },
  "search_budget": {
   "day": "2026-12-11",
-  "used": 12
+  "used": 13
  },
  "bridges": {
   "updated_at": "2026-12-11T10:57:57+00:00",

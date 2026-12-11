@@ -250,6 +250,23 @@ class CinematicRenderer:
         self.fx: List[Dict[str, dict]] = [scene_fx(spec) for spec in script["scenes"]]
         self._versus: Dict[int, Optional[Image.Image]] = {}
         self.fx_used: List[str] = sorted({name for f in self.fx for name in f})
+        self.host = self.make_host() if style.get("host") == "senpai" else None
+
+    def make_host(self):
+        """Senpai, the narrator (video/senpai_host.py): a face per scene from the script, lips from the voice, and a
+        home in every shot away from the subject's face."""
+        from .senpai_host import FACES, SenpaiHost, default_face
+
+        mood = self.script.get("mood", "")
+        scenes = []
+        for sc in self.narration.scenes:
+            spec = self.script["scenes"][sc.index] if sc.index < len(self.script["scenes"]) else {}
+            face = str(spec.get("face") or "").strip().lower()
+            scenes.append((sc.start, sc.end, face if face in FACES else default_face(sc.role, mood)))
+        twist = next((sc.start for sc in self.narration.scenes if str(sc.role).lower() == "twist"), None)
+        cy = float(self.style["caption_y"])
+        return SenpaiHost(self.shots, scenes, self.duration, self.narration.audio, self.narration.sample_rate, (W, H),
+                          self.script.get("id", "reel"), text_bands=((cy - 0.06, cy + 0.06),), twist_at=twist)
 
     # -------------------------------------------------------------- scene effects
 
@@ -459,6 +476,8 @@ class CinematicRenderer:
 
     def finish(self, img: Image.Image, t: float, u: float, i: int, captions: bool = True) -> Image.Image:
         img = self.effects(img, t)
+        if self.host is not None and captions:  # under the hook text, labels and captions (words stay readable);
+            img = self.host.apply(img, t)         # not on the clean frames the picture checkers judge
         img = self.scene_effects(img, t)
         img = self.transition(img, u, i)
         d = ImageDraw.Draw(img)

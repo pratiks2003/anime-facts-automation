@@ -116,6 +116,9 @@ def guide_for(format_name: str) -> Dict[str, str]:
             + FREE_SHAPE, "tone": "the channel's voice: a friend who knows the show deeply"}
 
 
+SENPAI_FACES = ("grin", "sly", "excited", "shocked", "sad", "angry", "whisper")  # video/senpai_host.FACES
+
+
 SYSTEM = """You write viral Instagram Reel scripts for "Senpai Secrets", a fun, catchy anime channel.
 Voice: energetic anime fan, punchy short sentences, Gen-Z humor, zero fluff. The first 3 seconds must stop the scroll.
 
@@ -138,12 +141,18 @@ HARD RULES (violations are rejected):
 8. "hashtags": exactly 5, most effective mix: #anime, the show (e.g. #onepiece), a character tag, 2 niche/format tags.
 9. Avoid major spoilers unless the fact is already marked spoiler low/none - EXCEPT on a current-season Reel (CONTEXT says SPOILERS for episode N): the episode's beats are the point, the Reel carries a spoiler label, so tell them plainly. Say \"this week's episode\" / \"episode N\" only as the facts date it.
 10. Times: only mention a time if it matters, and write it as "Friday 9 PM IST" (never "India time").
+11. Senpai tells it: the channel's narrator is Senpai, a little shadow creature with glowing pink eyes and a toothy grin,
+   on screen in every Reel (owner, 11 Dec 2026). Give every scene a "delivery" (how the line is said) and a "face" that
+   shows what THAT line feels like: grin (a fact told with relish), sly (a secret, a hint, a teasing question), excited
+   (hype, a big win), shocked (the twist, a reveal), sad (a loss, a goodbye), angry (a villain's cruelty, a betrayal),
+   whisper (a spoiler, "don't tell anyone"). Voice and face tell the same feeling and move with the story.
 Return ONLY JSON matching this shape:
 {"title": str, "mood": "hype"|"mystery"|"sad"|"default",
  "scenes": [{"role": "hook"|"fact"|"twist"|"rank"|"theory"|"what_if"|"outro", "headline": str, "emphasis": [str],
              "tag": str (optional), "narration": str, "knowledge_ids": [str], "image_style": "character"|"scene",
              "image_source": "official"|"ai", "image_subject": str, "image_prompt": str,
-             "delivery": str (optional: how the narrator says this scene, in plain words)}],
+             "delivery": str (how the narrator says this scene, in plain words),
+             "face": "grin"|"sly"|"excited"|"shocked"|"sad"|"angry"|"whisper"}],
  "caption": str, "hashtags": [str]}
 The first scene's role is "hook" and the last is "outro"."""
 
@@ -329,6 +338,12 @@ def normalise(raw: dict, script_id: str, anime: str, format_name: str) -> dict:
                 scene[key] = clean_text(scene[key])
         if "delivery" in scene:  # how the narrator should say this scene (Gemini acts it); plain words, short
             scene["delivery"] = " ".join(str(scene.get("delivery") or "").split())[:300]
+        if "face" in scene:  # Senpai's expression for this scene (video/senpai_host.py); unknown -> chosen by role
+            face = str(scene.get("face") or "").strip().lower()
+            if face in SENPAI_FACES:
+                scene["face"] = face
+            else:
+                scene.pop("face")
         headline = str(scene.get("headline", "")).strip()
         scene["headline"] = headline[:HEADLINE_MAX]
         words = {w.strip(".,!?'\"").upper() for w in headline.split()}

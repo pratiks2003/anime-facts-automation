@@ -1,3 +1,25 @@
+# Session handoff: 11 Dec 2026, afternoon: SENPAI, the narrator character (read this first)
+
+**Owner direction (11 Dec, don't re-argue):** the page gets one face, everywhere: "something no one has done - oh,
+it's him again"; "let him have a face narrating the whole thing, with expressions"; "complete makeover of bio, profile
+pic, persona... nothing half-hearted"; never cover the main character's face (placement "dynamic and smart").
+He chose host design **2a** (tools/host_designs.py round 3): a black horned shadow creature, glowing pink eyes, toothy
+grin, hot-pink outline. Rejected on the way: design rounds 1-2, and a code-drawn "glow eyes" Shadow that ignored 2a.
+
+Built (video/senpai_host.py, tests/test_senpai_host.py):
+- Senpai is 2a redrawn in code (body, horns, smoke, eyes, mouth), so it is clean at any size and every part moves.
+- 7 faces: grin, sly, excited, shocked, sad, angry, whisper - each with its own eyes, mouth and body acting.
+- Lip-sync: the mouth opens with the narration's loudness, frame by frame. Blinks; pupils look at the character.
+- Placement: per shot, the free home (corners/edges) farthest from the subject's face. The face position comes from
+  the picture library's focus; without one, from the frame's most detailed area. Drawn UNDER hook text, labels and
+  captions. Not drawn on the clean frames the picture checkers judge (frame(captions=False)).
+- Opening: big, says the hook, settles. Twist: grows. Ending: frame dims, Senpai takes the middle. "psst" sting at
+  the open and the twist (render.py mixes it into sfx).
+- Style key "host": "senpai" (locked choice: the owner wants it on every Reel).
+- Writers: Insta_Script_Writer (Salesforce, the real one) rule 10 + Python fallback rule 11 give every scene a
+  "face" next to "delivery"; pipeline/writer.normalise keeps valid faces; the renderer falls back to role/mood.
+- profile_picture() draws the profile picture (same character, grin face, navy).
+
 # Session handoff: 11 Dec 2026, late night (recap rotation, Anime vs Manga, bridges, HQ share)
 
 **Why only 13 of ~40 airing shows had episode facts (found in season.json + the run logs):**

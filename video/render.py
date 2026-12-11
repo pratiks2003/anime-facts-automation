@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import List, Optional
 from urllib.parse import urlparse
 
+import numpy as np
 import soundfile as sf
 
 from .imagegen import BudgetExhausted, ImageGenError, QuotaExceeded, build_prompt
@@ -781,7 +782,22 @@ def render(script_path: str, out_root: str = "output", voice: Optional[str] = No
         sfx_track = audio_library.build_sfx_track(duration, events, script["id"], Path(out_root) / "_media_cache" / "audio", SFX_SR,
                                                   style=style)
         log(f"sfx: {len(events)} library effects ({style.get('sfx_palette', 'cinematic')}, {style['sfx_density']})" if sfx_track is not None else "sfx: synthesized")
-    sf.write(out / "sfx.wav", sfx_track if sfx_track is not None else build_sfx_track(duration, scene_starts, roles), SFX_SR)
+    sfx_track = sfx_track if sfx_track is not None else build_sfx_track(duration, scene_starts, roles)
+    host = getattr(renderer, "host", None)
+    if host is not None:  # Senpai's whisper sting at the open and the twist: the same sound in every Reel
+        from .senpai_host import psst
+
+        sting = psst(SFX_SR)
+        sfx_track = np.array(sfx_track, dtype=np.float32, copy=True)
+        for at in host.sound_times():
+            k = int(at * SFX_SR)
+            if 0 <= k < len(sfx_track):
+                part = sting[: len(sfx_track) - k]
+                if sfx_track.ndim > 1:
+                    sfx_track[k:k + len(part)] += part[:, None]
+                else:
+                    sfx_track[k:k + len(part)] += part
+    sf.write(out / "sfx.wav", sfx_track, SFX_SR)
     music = local_music or (Path(music_asset.path) if music_asset else None)
     log(f"mixing audio (music: {music_asset.credit() if music_asset else (music.name if music else 'none')})")
     # style music_gain_db: -10 dB ~ the classic 0.30 bed; reference Reels sit around -7 dB

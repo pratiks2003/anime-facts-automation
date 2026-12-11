@@ -50,6 +50,9 @@ DEFAULT_STYLE: Dict[str, Any] = {
     # afford and say so, rather than failing the Reel or spending the whole day on one frame.
     "image_model": "",            # "" = flux-2-klein-4b (video/imagegen.DEFAULT_MODEL)
     "scene_looks": {},            # role or scene number -> a look for just those scenes (overrides grading there)
+    # Senpai, the channel's narrator character (video/senpai_host.py): on every Reel, it is the page's face (owner,
+    # 11 Dec 2026). The writer gives each scene a "face"; the renderer keeps it off the characters' faces.
+    "host": "senpai",
 }
 
 _CHOICES = {
@@ -66,6 +69,7 @@ _CHOICES = {
     "sfx_palette": ("cinematic", "epic", "mystery", "emotional", "playful", "off"),
     "voice_gender": ("male", "female"),
     "landscape": ("pan", "framed"),
+    "host": ("senpai",),          # the page's identity: the owner wants Senpai in every Reel
 }
 _RANGES = {
     "caption_size": (60, 150),

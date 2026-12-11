@@ -83,6 +83,9 @@
     "sunset",
     "ink_wash"
    ],
+   "host": [
+    "senpai"
+   ],
    "landscape": [
     "pan",
     "framed"
@@ -126,6 +129,7 @@
    "caption_y": 0.5,
    "clip_ratio": 0.5,
    "grading": "dark",
+   "host": "senpai",
    "image_interval": 2.6,
    "image_model": "",
    "keyword_color": true,

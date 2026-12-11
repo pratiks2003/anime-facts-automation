@@ -30,6 +30,7 @@
     "Comedy",
     "Drama"
    ],
+   "source": "MANGA",
    "characters": [
     "Luffy Monkey",
     "Zoro Roronoa",
@@ -44,7 +45,8 @@
    "last_aired_at": null,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 195516,
@@ -70,6 +72,7 @@
     "Drama",
     "Mystery"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Maomao",
     "Jinshi",
@@ -104,7 +107,8 @@
     "Maomao notices tension at the festivities",
     "Aylin asks Lahan for grain support",
     "Aylin hints at a wider crisis and possible defection"
-   ]
+   ],
+   "adaptation": null
   },
   {
    "anilist_id": 195604,
@@ -124,6 +128,7 @@
     "Action",
     "Fantasy"
    ],
+   "source": "MANGA",
    "characters": [
     "Asta",
     "Noelle Silva",
@@ -159,7 +164,8 @@
     "Asta and Liebe cut down the manifested body",
     "A new devil warns them before Lucifero returns",
     "Lucifero overwhelms Asta until the captains join in"
-   ]
+   ],
+   "adaptation": null
   },
   {
    "anilist_id": 212888,
@@ -185,6 +191,7 @@
     "Comedy",
     "Fantasy"
    ],
+   "source": "MANGA",
    "characters": [
     "Yeong-U Sin",
     "Jishuka",
@@ -216,7 +223,8 @@
     "Grid unlocks the sealed power of a spear",
     "A paladin infiltrator fails to stop the Pope alone",
     "Grid joins the battle against the Pope and Rebecca's followers"
-   ]
+   ],
+   "adaptation": null
   },
   {
    "anilist_id": 235,
@@ -251,6 +259,7 @@
     "Mystery",
     "Psychological"
    ],
+   "source": "MANGA",
    "characters": [
     "Conan Edogawa",
     "Ran Mouri",
@@ -273,7 +282,8 @@
     "The usual platform theories do not fit the room",
     "The children's book-stack test gives Conan a clue",
     "Conan solves the case and the motive is exposed"
-   ]
+   ],
+   "adaptation": null
   },
   {
    "anilist_id": 180136,
@@ -297,6 +307,7 @@
     "Action",
     "Fantasy"
    ],
+   "source": "MANGA",
    "characters": [
     "Luce Rubis",
     "Elymas Edvan",
@@ -318,7 +329,8 @@
     "The second Patchworque is defeated",
     "They head toward the meet-up point",
     "Kelt's Sixth Sense activates"
-   ]
+   ],
+   "adaptation": null
   },
   {
    "anilist_id": 205909,
@@ -340,6 +352,7 @@
     "Drama",
     "Romance"
    ],
+   "source": "MANGA",
    "characters": [
     "Shinpei Gotou",
     "Satoko Kirigaya",
@@ -374,7 +387,8 @@
     "Kotaro hallucinates Satoko but resists",
     "Jealousy drives Shinpei and Kotaro into violence",
     "Satoko's confession changes the situation"
-   ]
+   ],
+   "adaptation": null
   },
   {
    "anilist_id": 191656,
@@ -398,6 +412,7 @@
     "Ecchi",
     "Slice of Life"
    ],
+   "source": "MANGA",
    "characters": [
     "Komaro Michinoku",
     "Tan Otori",
@@ -425,7 +440,8 @@
     ]
    },
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 207329,
@@ -452,6 +468,7 @@
     "Fantasy",
     "Slice of Life"
    ],
+   "source": "MANGA",
    "characters": [
     "Lily Flambert",
     "Margaret Ells",
@@ -479,7 +496,8 @@
     ]
    },
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 159042,
@@ -505,6 +523,7 @@
     "Adventure",
     "Fantasy"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Fran",
     "Shishou",
@@ -536,7 +555,8 @@
     "A major battle continues",
     "The sides are evenly matched",
     "The pressure rises during the fight"
-   ]
+   ],
+   "adaptation": null
   },
   {
    "anilist_id": 189123,
@@ -559,6 +579,7 @@
     "Slice of Life",
     "Sports"
    ],
+   "source": "MANGA",
    "characters": [
     "Chinatsu Kano",
     "Taiki Inomata",
@@ -594,7 +615,8 @@
     "Karen learns about their relationship",
     "Matsuoka warns Taiki after losing",
     "Chinatsu asks Taiki to keep his birthday night free"
-   ]
+   ],
+   "adaptation": null
   },
   {
    "anilist_id": 210482,
@@ -619,6 +641,7 @@
     "Drama",
     "Mystery"
    ],
+   "source": "MANGA",
    "characters": [
     "Gyro Zeppeli",
     "Johnny Joestar",
@@ -646,7 +669,8 @@
     ]
    },
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 213805,
@@ -669,6 +693,7 @@
     "Romance",
     "Slice of Life"
    ],
+   "source": "MANGA",
    "characters": [
     "Koyuki Hikawa",
     "Minato Amamiya",
@@ -686,7 +711,7 @@
     "episode": 11,
     "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 11 Discussion ",
     "replies": 13,
-    "views": 313,
+    "views": 315,
     "top": [
      "Miki's expression also changes in the ED omg!! Her voice acting at the river scene got me bawling daaamn",
      "I loved that this episode focused on Miki and Yota's relationship, and that it didn't kill the mood. That said, I feel like they're rushing the ending a bit, and they skipped Koyuk",
@@ -696,7 +721,8 @@
     ]
    },
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 178083,
@@ -720,6 +746,7 @@
     "Romance",
     "Supernatural"
    ],
+   "source": "MANGA",
    "characters": [
     "Takemichi Hanagaki",
     "Manjirou Sano",
@@ -741,7 +768,8 @@
     "Senju launches her full-force attack",
     "Akashi realizes Senju had been holding back",
     "Akashi admits he used Senju for money and breaks down"
-   ]
+   ],
+   "adaptation": "anime vs manga: 5 verified changes for ep 10, chapters 229-233"
   },
   {
    "anilist_id": 207191,
@@ -767,6 +795,7 @@
     "Fantasy",
     "Romance"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Rose",
     "Hariju Azumu",
@@ -780,7 +809,8 @@
    "last_aired_at": 1796646600,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 172192,
@@ -805,6 +835,7 @@
     "Adventure",
     "Fantasy"
    ],
+   "source": "OTHER",
    "characters": [
     "Desir Herrman",
     "Azest Kingscrown",
@@ -819,7 +850,8 @@
    "last_aired_at": 1796831100,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 206949,
@@ -840,6 +872,7 @@
     "Action",
     "Fantasy"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Nia Liston",
     "Lynokis Funk",
@@ -854,7 +887,8 @@
    "last_aired_at": 1796732700,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 186541,
@@ -879,6 +913,7 @@
     "Drama",
     "Mecha"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Elma",
     "Serena Halls",
@@ -893,7 +928,8 @@
    "last_aired_at": 1796560200,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 200929,
@@ -915,6 +951,7 @@
     "Drama",
     "Mystery"
    ],
+   "source": "ORIGINAL",
    "characters": [
     "Maomao",
     "Jinshi",
@@ -933,7 +970,8 @@
     "Maomao joins the investigation",
     "They reach a waterside city",
     "A hidden treasure leads to a new mystery"
-   ]
+   ],
+   "adaptation": null
   },
   {
    "anilist_id": 208025,
@@ -955,6 +993,7 @@
     "Fantasy",
     "Romance"
    ],
+   "source": "MANGA",
    "characters": [
     "Amona Jeane",
     "Roni Gardihaus",
@@ -968,7 +1007,8 @@
    "last_aired_at": 1796574000,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 206814,
@@ -990,6 +1030,7 @@
     "Adventure",
     "Sci-Fi"
    ],
+   "source": "OTHER",
    "characters": [
     "Gokuu Son",
     "Vegeta",
@@ -1004,7 +1045,8 @@
    "last_aired_at": 1796566500,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 185756,
@@ -1026,6 +1068,7 @@
     "Adventure",
     "Fantasy"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Charlotte Wraith",
     "Lycia Plaid",
@@ -1046,7 +1089,8 @@
     "Varge helps save Kief during the fight",
     "The assassins die before they can be questioned",
     "Kief is revealed as Natasha, the assassin behind the plot"
-   ]
+   ],
+   "adaptation": null
   },
   {
    "anilist_id": 202250,
@@ -1072,6 +1116,7 @@
     "Adventure",
     "Fantasy"
    ],
+   "source": "MANGA",
    "characters": [
     "Empee",
     "Lent",
@@ -1086,7 +1131,8 @@
    "last_aired_at": 1796488200,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 169581,
@@ -1112,6 +1158,7 @@
     "Ecchi",
     "Fantasy"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Nanami",
     "Ludivine Marie-Ange de la Trèfle",
@@ -1126,7 +1173,8 @@
    "last_aired_at": 1796482800,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 191788,
@@ -1146,6 +1194,7 @@
    "genres": [
     "Sports"
    ],
+   "source": "MANGA",
    "characters": [
     "Ashito  Aoi",
     "Hana Ichijou",
@@ -1160,7 +1209,8 @@
    "last_aired_at": 1796544000,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 205896,
@@ -1182,6 +1232,7 @@
     "Adventure",
     "Fantasy"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Noah Titan",
     "Makoto Takatsuki",
@@ -1196,7 +1247,8 @@
    "last_aired_at": 1796567400,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 152677,
@@ -1222,6 +1274,7 @@
     "Mystery",
     "Romance"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Siesta",
     "Nagisa Natsunagi",
@@ -1243,7 +1296,8 @@
     "Siesta refuses to give up on Nagisa",
     "They go to Mia for answers about the revival",
     "Mia begins explaining Natsunagi's resolve"
-   ]
+   ],
+   "adaptation": null
   },
   {
    "anilist_id": 204389,
@@ -1265,6 +1319,7 @@
     "Adventure",
     "Fantasy"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Lufas Maphaahl",
     "Dina",
@@ -1279,7 +1334,8 @@
    "last_aired_at": 1796477400,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 209502,
@@ -1303,6 +1359,7 @@
     "Comedy",
     "Romance"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Koharu Satou",
     "Souta Oshio",
@@ -1317,7 +1374,8 @@
    "last_aired_at": 1796734800,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 209219,
@@ -1342,6 +1400,7 @@
     "Comedy",
     "Drama"
    ],
+   "source": "MANGA",
    "characters": [
     "Karen",
     "Chloe",
@@ -1356,7 +1415,8 @@
    "last_aired_at": 1796648400,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 211778,
@@ -1382,6 +1442,7 @@
     "Comedy",
     "Fantasy"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Rona Hermit",
     "Elmina Manaflame",
@@ -1396,7 +1457,8 @@
    "last_aired_at": 1796821200,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 204011,
@@ -1418,6 +1480,7 @@
     "Adventure",
     "Sci-Fi"
    ],
+   "source": "MANGA",
    "characters": [
     "Sakurako Amamiya",
     "Ageha Yoshina",
@@ -1432,7 +1495,8 @@
    "last_aired_at": 1796652000,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 212503,
@@ -1455,6 +1519,7 @@
     "Adventure",
     "Fantasy"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Amelia Rose",
     "Ray White",
@@ -1469,7 +1534,8 @@
    "last_aired_at": 1796920080,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 158871,
@@ -1503,6 +1569,7 @@
     "Adventure",
     "Fantasy"
    ],
+   "source": "VIDEO_GAME",
    "characters": [
     "Liko",
     "Dot",
@@ -1517,7 +1584,8 @@
    "last_aired_at": 1796378100,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 204650,
@@ -1541,6 +1609,7 @@
     "Mystery",
     "Supernatural"
    ],
+   "source": "MANGA",
    "characters": [
     "Naito Mudano",
     "Shiki Ichinose",
@@ -1563,7 +1632,8 @@
     "Senritsu's shout drives back Kougasaki",
     "Captains and vice-captains move on other floors",
     "Battles spread across the building"
-   ]
+   ],
+   "adaptation": null
   },
   {
    "anilist_id": 180894,
@@ -1588,6 +1658,7 @@
     "Drama",
     "Fantasy"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Romélia von Graham",
     "Al",
@@ -1602,7 +1673,8 @@
    "last_aired_at": 1796472000,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 187402,
@@ -1626,6 +1698,7 @@
     "Adventure",
     "Fantasy"
    ],
+   "source": "LIGHT_NOVEL",
    "characters": [
     "Fia Ruud",
     "Zavilia",
@@ -1640,7 +1713,8 @@
    "last_aired_at": 1796475600,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 206401,
@@ -1662,6 +1736,7 @@
     "Drama",
     "Slice of Life"
    ],
+   "source": "MANGA",
    "characters": [
     "Kurumi Fukuga",
     "Yasuko Takane",
@@ -1676,7 +1751,8 @@
    "last_aired_at": 1796905800,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 966,
@@ -1697,6 +1773,7 @@
     "Ecchi",
     "Slice of Life"
    ],
+   "source": "MANGA",
    "characters": [
     "Shinnosuke Nohara",
     "Hiroshi Nohara",
@@ -1711,7 +1788,8 @@
    "last_aired_at": 1796455800,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   },
   {
    "anilist_id": 195571,
@@ -1733,6 +1811,7 @@
     "Drama",
     "Supernatural"
    ],
+   "source": "MANGA",
    "characters": [
     "Sonarue Maywood",
     "Peru D'Arrest",
@@ -1747,7 +1826,8 @@
    "last_aired_at": 1796459400,
    "finale": false,
    "told_episode": null,
-   "latest_facts": 0
+   "latest_facts": 0,
+   "adaptation": null
   }
  ],
  "episodes": {
@@ -2296,5 +2376,33 @@
    "tried_at": "2026-12-11T03:24:13+00:00"
   }
  },
- "updated_at": "2026-12-11T06:37:51+00:00"
+ "updated_at": "2026-12-11T06:51:33+00:00",
+ "adaptations": {
+  "178083:10": {
+   "show": "Tokyo Revengers: War of the Three Titans Arc",
+   "episode": 10,
+   "tried_at": "2026-12-11T06:51:33+00:00",
+   "chapters": "Chapter 229, Chapter 230, Chapter 231, Chapter 232, Chapter 233",
+   "facts": [
+    "TRWO-006",
+    "TRWO-007",
+    "TRWO-008",
+    "TRWO-009",
+    "TRWO-010",
+    "TRWO-011",
+    "TRWO-012"
+   ],
+   "url": "https://tokyorevengers.fandom.com/wiki/Episode_60",
+   "source": "fan wiki",
+   "changes": 5
+  }
+ },
+ "last_run": {
+  "at": "2026-12-11T06:51:33+00:00",
+  "only": "Tokyo Revengers: War of the Three Titans Arc",
+  "ingested": {},
+  "searched": [],
+  "search_budget": null,
+  "errors": []
+ }
 }

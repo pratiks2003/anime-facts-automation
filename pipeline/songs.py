@@ -10,7 +10,8 @@ with anime and are frequently used in edits."
 2. The Letter Writer picks up to 3 of them for its letter, best first (it sees the list in its request).
 3. licensed(): at publish time, on GitHub Actions, Instagram's own licensed catalogue is searched for each pick by
    title, artist and both, then the scout's other songs of the letter's mood (never the trending list); the first
-   exact match is attached with audio_configuration. None of the writer's songs licensed -> a fan upload of one of
+   exact match is attached with audio_configuration. None of the writer's songs licensed -> a licensed cover of one
+   (piano / instrumental by another artist), then a fan upload of one of
    them ("original_sound", 30 s or longer: owner, 12 Dec). No match -> the Reel keeps its free library music.
    YouTube and Facebook always get the free-music cut.
 """
@@ -161,7 +162,8 @@ def exact(row: dict, title: str, artist: str) -> bool:
     return bool(same_title and same_artist)
 
 
-def catalogue(ig, picks: List[dict], more: Optional[List[dict]] = None, max_searches: int = 12) -> Optional[dict]:
+def catalogue(ig, picks: List[dict], more: Optional[List[dict]] = None, max_searches: int = 12,
+              covers: Optional[list] = None) -> Optional[dict]:
     """The first song Instagram can license, as {audio_id, title, artist}. Owner, 12 Dec: never the trending list;
     search the whole catalogue. The writer's 5-6 picks are looked up by title + artist and by title, then by artist
     alone (Instagram's keyword search has no paging), then the scout's other songs (`more`); every row that comes
@@ -205,6 +207,8 @@ def catalogue(ig, picks: List[dict], more: Optional[List[dict]] = None, max_sear
             for rank, song in enumerate(wanted):
                 if exact(row, song["title"], song["artist"]) and (best is None or rank < best[0]):
                     best = (rank, row)
+                elif covers is not None and is_cover(row, song["title"], song["artist"]):
+                    covers.append((rank, row, song))
         if best and best[0] < len(picks or []):
             break   # one of the writer's own songs: nothing later can beat it
     if not best:
@@ -214,6 +218,22 @@ def catalogue(ig, picks: List[dict], more: Optional[List[dict]] = None, max_sear
     shown = row.get("display_artist") or row.get("artist")
     log(f"licensed on Instagram: {row.get('title')} - {shown} [{row['audio_id']}]")
     return {"audio_id": str(row["audio_id"]), "title": row.get("title"), "artist": shown, "mood": "song", "picked": True}
+
+
+COVER_WORDS = {"piano", "cover", "instrumental", "acoustic", "version", "lofi", "orchestral", "orchestra",
+               "music", "box", "strings", "guitar", "violin", "karaoke", "remake", "arrangement"}
+
+
+def is_cover(row: dict, title: str, artist: str) -> bool:
+    """A licensed recording of the song by another artist: "Shinunoga E-Wa (Piano Version)". Its title holds the
+    song's whole title plus a cover word or the original artist's name, so a different song that only shares a short
+    title ("Iris" by a stock artist) does not count. At least 30 s long."""
+    nt, rt = norm(title), norm(row.get("title"))
+    if len(nt) < 3 or f" {nt} " not in f" {rt} " or rt == nt or (row.get("duration_in_ms") or 0) < 30000:
+        return False
+    extra = set(f" {rt} ".replace(f" {nt} ", " ").split())
+    na = norm(artist)
+    return bool(extra & COVER_WORDS) or bool(na and na.split()[0] in extra)
 
 
 FAN_MIN_MS = 30000   # owner, 12 Dec: a fan upload only when it is 30 s or longer
@@ -257,13 +277,22 @@ def fan_upload(ig, picks: List[dict], max_searches: int = 6) -> Optional[dict]:
 def licensed(ig, picks: List[dict], more: Optional[List[dict]] = None, max_searches: int = 12) -> Optional[dict]:
     """The song attached on Instagram, in this order (owner, 12 Dec):
     1. one of the writer's 5-6 songs in Instagram's licensed library (the real recording, no risk);
-    2. else a fan upload of one of them, 30 s or longer;
-    3. else the scout's songs in the licensed library.  None = the Reel keeps its free library music.
-    At most max_searches + 6 light read calls."""
+    2. else a licensed cover of one of them (piano, instrumental... by another artist; owner, 12 Dec: "yes");
+    3. else a fan upload of one of them, 30 s or longer;
+    4. else the scout's songs in the licensed library.  None = the Reel keeps its free library music.
+    Covers come from the same searches as step 1: no extra calls. At most max_searches + 6 + 6 light read calls."""
     try:
-        hit = catalogue(ig, picks, None, max_searches) if picks else None
+        covers: list = []
+        hit = catalogue(ig, picks, None, max_searches, covers) if picks else None
         if hit:
             return hit
+        if covers:
+            rank, row, song = min(covers, key=lambda c: c[0])
+            shown = row.get("display_artist") or row.get("artist")
+            log(f"licensed cover on Instagram: {row.get('title')} - {shown} [{row['audio_id']}] "
+                f"(for {song['title']} - {song['artist']})")
+            return {"audio_id": str(row["audio_id"]), "title": row.get("title"), "artist": shown, "mood": "song",
+                    "picked": True, "cover_of": song["title"]}
         hit = fan_upload(ig, picks)
         if hit:
             return hit

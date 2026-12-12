@@ -155,6 +155,32 @@ class SongsTest(unittest.TestCase):
         self.assertIsNone(licensed(ig, [{"title": "Blue Bird", "artist": "Ikimono-gakari"}], max_searches=2))
         self.assertEqual(len(ig.calls), 3, "2 licensed searches, then one fan-upload search")
 
+    def test_licensed_cover_before_a_fan_upload(self):
+        from pipeline.songs import is_cover, licensed
+
+        self.assertTrue(is_cover({"title": "Shinunoga E-Wa (Piano Version)", "duration_in_ms": 120000}, "Shinunoga E-Wa", "Fujii Kaze"))
+        self.assertFalse(is_cover({"title": "Iris", "duration_in_ms": 120000}, "Iris", "The Goo Goo Dolls"), "same title only")
+        self.assertFalse(is_cover({"title": "Iris Morning Light", "duration_in_ms": 120000}, "Iris", "The Goo Goo Dolls"))
+        self.assertFalse(is_cover({"title": "Shinunoga E-Wa Piano", "duration_in_ms": 20000}, "Shinunoga E-Wa", "Fujii Kaze"))
+
+        class IG:
+            fan = 0
+
+            def search_audio(self, q, audio_type="music"):
+                if audio_type != "music":
+                    self.fan += 1
+                    return [{"audio_id": "f", "title": q, "duration_in_ms": 60000}]
+                if "Shinunoga" in q:
+                    return [{"audio_id": "c", "title": "Shinunoga E-Wa (Piano Cover)", "display_artist": "Piano Tribute",
+                             "duration_in_ms": 150000}]
+                return []
+
+        ig = IG()
+        hit = licensed(ig, [{"title": "Iris", "artist": "The Goo Goo Dolls"}, {"title": "Shinunoga E-Wa", "artist": "Fujii Kaze"}])
+        self.assertEqual(hit["audio_id"], "c")
+        self.assertEqual(hit["cover_of"], "Shinunoga E-Wa")
+        self.assertEqual(ig.fan, 0, "a licensed cover needs no fan-upload search")
+
     def test_fan_upload_of_30_seconds_when_not_licensed(self):
         """Owner, 12 Dec: "use fan uploads if 30s+, else licensed ... out of 6 if any are 30s or longer"."""
         from pipeline.songs import licensed

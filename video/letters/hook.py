@@ -3,8 +3,8 @@ hook the users ... just bring one").
 
 Only from official accounts (CLAUDE.md rule 6): the show's own Instagram (AniList external links), then the
 distributors in channel.json clip_accounts, whose caption must name the show. Their Reels are found with Instagram's
-business_discovery (GitHub Actions only, rule 3), downloaded without login (video.clips.download), cut inside one shot
-(1-2.4 s, original audio dropped) and the source deleted. Never YouTube (rule 6), never fan pages.
+business_discovery (GitHub Actions only, rule 3), downloaded without login (video.clips.download), cut from the middle
+(~2.6 s, square, original audio dropped) and the source deleted. Never YouTube (rule 6), never fan pages.
 At most 2 account lookups and 2 downloads per Reel. No clip -> the first screen keeps the still picture.
 """
 
@@ -50,12 +50,41 @@ def distributors() -> List[str]:
         return []
 
 
+HOOK_SECONDS = 2.6
+
+
+def span(total: float, length: float = HOOK_SECONDS) -> Optional[tuple]:
+    """(start, length) from the middle of an official Reel. Test Reel 12 Dec: one shot from near the end was 1.1 s of
+    Crunchyroll's title card. The middle is the story; the start (logo) and the end (title card, "watch on") are not.
+    Several shots in a row are fine here: it is a moving teaser, cuts included."""
+    if total < 2.0:
+        return None
+    length = min(length, total * .5)
+    start = max(.4, min(total * .35, total - length - total * .2))
+    return round(start, 2), round(length, 2)
+
+
+def middle_cut(url: str, cache: Path) -> Optional[Path]:
+    """Download one official Reel, cut the hook from its middle (square, whole width, no sound), delete the source."""
+    import shutil
+    import tempfile
+    from video.clips import cut, download, duration_of
+
+    work = Path(tempfile.mkdtemp(prefix="hooksrc_"))
+    try:
+        video = download(url, work)
+        part = span(duration_of(video)) if video else None
+        return cut(video, part[0], part[1], cache, "none", fit="square") if part else None
+    finally:
+        shutil.rmtree(work, ignore_errors=True)  # source videos are never kept
+
+
 def find(anime: str, anilist_id: Optional[int], names: Sequence[str], cache: Path) -> List[str]:
     """Frame files (30 fps, 1080x1920) of one clip, or [] (then the still stays)."""
     if not os.environ.get("GITHUB_ACTIONS"):
         log("not on GitHub Actions: no Instagram calls from here (rule 3); the first screen keeps its still")
         return []
-    from video.clips import clip_frames, collect_clips, instagram_sources
+    from video.clips import clip_frames, instagram_sources
 
     own = show_accounts(anilist_id)
     urls: List[str] = []
@@ -70,9 +99,14 @@ def find(anime: str, anilist_id: Optional[int], names: Sequence[str], cache: Pat
     if not urls:
         log("no official clip found; the first screen keeps its still")
         return []
-    clips = collect_clips(urls[:2], Path(cache), "none", None, max_clips=1, per_video=3, fit=True)
-    if not clips:
+    folder = None
+    for url in urls[:2]:
+        folder = middle_cut(url, Path(cache))
+        if folder:
+            break
+    if not folder:
+        log("the official Reels could not be cut; the first screen keeps its still")
         return []
-    frames = [str(p) for p in clip_frames(clips[0])]
+    frames = [str(p) for p in clip_frames(folder)]
     log(f"hook clip: {len(frames)} frames ({len(frames) / 30:.1f} s)")
     return frames

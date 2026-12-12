@@ -184,10 +184,15 @@ const REVEAL = (function () {
   /* owner, 12 Dec: "at least one clip of the anime at the start to hook the users". The clip (video/letters/hook.py)
    * plays on the canvas under this layer; the still and the dark backdrop fade in as it ends. Returns the clip's
    * share of the screen at t (1 = only the clip). */
+  /* the clip's own length, at most 60% of the opening: the container comes in after it (it hid the clip) */
+  function hookEnd(R) {
+    const H = window.HOOK || [];
+    return document.getElementById('hook') && H.length ? Math.min(H.length / 30, R * .6) : 0;
+  }
   function hookClip(t, R) {
     const cv = document.getElementById('hook'), H = window.HOOK || [];
     if (!cv) return 0;
-    const end = H.length / 30, a = !H.length || t >= R ? 0 : t < end ? 1 : 1 - Math.min(1, (t - end) / .35);
+    const end = hookEnd(R), a = !H.length || t >= R ? 0 : t < end ? 1 : 1 - Math.min(1, (t - end) / .35);
     cv.style.opacity = a;
     if (a > 0) {
       const img = H[Math.min(H.length - 1, Math.floor(t * 30))], ctx = cv.getContext('2d');
@@ -205,7 +210,10 @@ const REVEAL = (function () {
     // at y=300: under the name and episode, above where the container appears (~400)
     let img = `<image href="${first ? esc(first.src) : ''}" x="0" y="0" width="540" height="960" preserveAspectRatio="${align} slice" opacity="${fade.toFixed(3)}"/>`;
     if (first && first.w > 0 && first.h > 0) {
-      const sc = Math.max(540 / first.w, 960 / first.h) * 1.04, iw = first.w * sc, ih = first.h * sc;
+      // a wide picture filled to the screen height cannot move up: zoom in (at most 1.6x) until the face can reach y=300
+      // (test Reel 12 Dec, second time: the ema hung over Maomao's mouth)
+      const base = Math.max(540 / first.w, 960 / first.h);
+      const sc = Math.max(base * 1.04, Math.min(base * 1.6, 680 / (Math.max(.15, 1 - fy) * first.h))), iw = first.w * sc, ih = first.h * sc;
       const ix = Math.min(0, Math.max(540 - iw, 270 - fx * iw)), iy = Math.min(0, Math.max(960 - ih, 300 - fy * ih));
       img = `<image href="${esc(first.src)}" x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" preserveAspectRatio="none" opacity="${fade.toFixed(3)}"/>`;
     }
@@ -246,8 +254,11 @@ const REVEAL = (function () {
       if (layer.innerHTML) { layer.innerHTML = ''; stage.style.transform = ''; stage.style.boxShadow = ''; }
       return false;
     }
-    const P = phases(t, R), kind = DRAW[KIND[C.form] || 'envelope'];
-    const { svg, target } = kind(P, C);
+    const h0 = hookEnd(R), P = phases(Math.max(0, t - h0), R - h0), kind = DRAW[KIND[C.form] || 'envelope'];
+    // every container hangs 100 px lower than it draws itself: the band under the name is for the face (test Reel 12 Dec:
+    // the ema sat on Maomao's mouth); the page still grows out of where the container really is
+    const DROP = 100, drawn = kind(P, C), svg = `<g transform="translate(0 ${DROP})">${drawn.svg}</g>`;
+    const target = { ...drawn.target, y: drawn.target.y + DROP };
     // the page starts as the letter that came out and grows to the full screen
     const s0 = target.w / W, z = P.zoom, s = s0 + (1 - s0) * z;
     const cx0 = target.x + target.w / 2, cy0 = target.y + H * s0 / 2;
@@ -257,7 +268,7 @@ const REVEAL = (function () {
     stage.style.opacity = z <= 0 ? 0 : Math.min(1, z * 5).toFixed(3);   // the page sits above the scene (page.html)
     stage.style.boxShadow = z > 0 && z < 1 ? '0 20px 60px rgba(0,0,0,.7)' : '';
     const clip = hookClip(t, R);
-    layer.innerHTML = DEFS + `<rect width="540" height="960" fill="url(#rvBg)" opacity="${(1 - clip).toFixed(3)}"/>${cover(C, 1 - z, clip)}${motes(t, C.seed || 1)}${svg}`;
+    layer.innerHTML = DEFS + `<rect width="540" height="960" fill="url(#rvBg)" opacity="${(1 - clip).toFixed(3)}"/>${cover(C, 1 - z, clip)}${motes(t, C.seed || 1)}<g opacity="${t < h0 ? 0 : 1}">${svg}</g>`;
     return true;
   }
   return { draw, KIND };

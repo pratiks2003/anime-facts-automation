@@ -142,3 +142,14 @@ class HookClipTest(unittest.TestCase):
 
         with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": ""}):
             self.assertEqual(find("Naruto", 20, [], Path(tempfile.mkdtemp())), [])
+
+    def test_cut_from_the_middle(self):
+        from video.letters.hook import span
+
+        start, length = span(30.0)
+        self.assertEqual(length, 2.6)
+        self.assertGreaterEqual(start, 30 * .3, "not the logo at the start")
+        self.assertLessEqual(start + length, 30 * .8, "not the title card at the end")
+        start, length = span(4.0)
+        self.assertLessEqual(start + length, 4.0)
+        self.assertIsNone(span(1.5), "too short to use")

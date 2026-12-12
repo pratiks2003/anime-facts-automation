@@ -1,0 +1,200 @@
+{
+ "anime": "The Apothecary Diaries Season 3",
+ "from": "Lishu",
+ "to": "Maomao",
+ "episode": 11,
+ "fetched_at": "2026-12-12T15:18:52.130629+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Lishu",
+    "voice": [
+     {
+      "point": "She is frank and tends to act without caution, with a sheltered, princess-like way of speaking.",
+      "evidence": "Lishu possesses a very honest and straight forward personality. Similar to a spoiled princess, she often acted without caution at times,",
+      "page": 1
+     },
+     {
+      "point": "She is easily led and repeats others' guidance because she is unsure of herself.",
+      "evidence": "Because she was sent away at such a young age, she was still unsure of herself and often blindly followed the advice of others.",
+      "page": 1
+     },
+     {
+      "point": "She can become embarrassed by intimate topics and expected consort duties.",
+      "evidence": "She was overwhelmed with embarrassment when Maomao held a sex education class using her knowledge from the Red Light District",
+      "page": 1
+     }
+    ],
+    "core": [
+     {
+      "point": "She wants safety and a life where she is not used as a political pawn.",
+      "evidence": "so she could re-enter the Inner Court as a high consort at fourteen in title only to avoid her becoming another political pawn of her father",
+      "page": 1
+     },
+     {
+      "point": "She carries deep loneliness from having no allies in the Inner Court except Ah-Duo.",
+      "evidence": "She was essentially alone in the Inner Court with no allies except for Ah-Duo, who took on a motherly role",
+      "page": 1
+     },
+     {
+      "point": "She fears betrayal and manipulation because her own attendants bullied and controlled her.",
+      "evidence": "she became the target of bullying by her own ladies-in-waiting, who bossed her around under the guise of helping her.",
+      "page": 1
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She trusted Maomao enough to ask for help with the question of who her real father is.",
+      "evidence": "Consort Lishu approaches her with concerns about her biological father and asks whether Maomao can help establish the truth.",
+      "page": 5
+     },
+     {
+      "point": "She seems to feel Maomao may see through court lies that scare her.",
+      "evidence": "She wants the apothecary to help determine whether Uryuu, the man recognised as her father, is actually her biological parent.",
+      "page": 6
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Maomao",
+    "voice": [
+     {
+      "point": "She speaks and thinks in a practical, unsentimental way.",
+      "evidence": "Maomao's approach to life is very practical, focused on learning to survive and thrive in whatever way her environment demands her to.",
+      "page": 2
+     },
+     {
+      "point": "She usually follows orders without outward protest and keeps her reactions hidden.",
+      "evidence": "She often follows direct commands without outward protest and forces herself to not personally acknowledge",
+      "page": 2
+     },
+     {
+      "point": "She deflects closeness by keeping relationships transactional rather than warm.",
+      "evidence": "appearing to prefer having transactional relationships with people rather than those built on kindness.",
+      "page": 2
+     },
+     {
+      "point": "She addresses problems with calm judgment instead of romantic framing.",
+      "evidence": "Maomao, meanwhile, approaches the subject with her usual practical attitude rather than treating it like some major romantic development.",
+      "page": 5
+     }
+    ],
+    "core": [
+     {
+      "point": "She wants survival and understands how disposable a low-status person can be.",
+      "evidence": "she is a pragmatic individual who is well aware of her position in the world as someone with no status who can be considered expendable",
+      "page": 2
+     },
+     {
+      "point": "Curiosity drives her into other people's troubles even when she tries to stay detached.",
+      "evidence": "Despite her pragmatism, Maomao's insatiable curiosity often leads her to involve herself in the problems of others.",
+      "page": 2
+     },
+     {
+      "point": "She carries a strong sense of justice that makes it hard to ignore abuse once she sees it.",
+      "evidence": "she has a strong sense of justice, empathy, and compassion, which makes it very hard for her to ignore misdeeds and injustice once she has witnessed them.",
+      "page": 2
+     },
+     {
+      "point": "She resists attachment because closeness can become danger in her world.",
+      "evidence": "resistance to forming close relationships as a defense mechanism to protect herself from the (unfortunately high) possibility",
+      "page": 2
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She is irritated by Lishu's request, but Lishu's fear and mistreatment move her to help anyway.",
+      "evidence": "However, seeing how poorly Lishu is treated and understanding the genuine fear behind her question, she agrees to help.",
+      "page": 6
+     },
+     {
+      "point": "She has already shown that Lishu's treatment bothers her enough to interfere.",
+      "evidence": "interfering when the younger Lishu was being harassed by her own ladies-in-waiting.",
+      "page": 2
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "Maomao intervened when Lishu was being harassed by her attendants.",
+     "evidence": "interfering when the younger Lishu was being harassed by her own ladies-in-waiting.",
+     "page": 2
+    },
+    {
+     "point": "Maomao taught a sex education class that left Lishu deeply embarrassed.",
+     "evidence": "She was overwhelmed with embarrassment when Maomao held a sex education class using her knowledge from the Red Light District",
+     "page": 1
+    },
+    {
+     "point": "At the Western Capital, Lishu asked Maomao to help confirm her paternity.",
+     "evidence": "Consort Lishu approaches her with concerns about her biological father and asks whether Maomao can help establish the truth.",
+     "page": 5
+    },
+    {
+     "point": "Maomao sees the timing as dangerous because Lishu is being considered as a bride for Jinshi.",
+     "evidence": "The timing couldn’t be worse. Ah-Duo has already explained that the Western Capital gathering will also serve as an opportunity to find a suitable wife for Jinshi, with Lishu among the potential candidates.",
+     "page": 5
+    },
+    {
+     "point": "Maomao took the request despite not wanting another noble family problem.",
+     "evidence": "Maomao initially finds the request irritating, as she has little interest in becoming involved in another aristocratic family dispute.",
+     "page": 6
+    }
+   ],
+   "views": [
+    {
+     "point": "Lishu seems to see Maomao as someone capable of uncovering truth others will not tell her.",
+     "evidence": "She wants the apothecary to help determine whether Uryuu, the man recognised as her father, is actually her biological parent.",
+     "page": 6
+    },
+    {
+     "point": "Maomao sees Lishu as naive and manipulated by the women around her.",
+     "evidence": "Maomao noted that they often manipulated her by claiming everyone else is the enemy and Lishu could only trust them,",
+     "page": 1
+    },
+    {
+     "point": "Maomao also sees Lishu as a victim of mistreatment rather than just a difficult noble.",
+     "evidence": "seeing how poorly Lishu is treated and understanding the genuine fear behind her question, she agrees to help.",
+     "page": 6
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later material from Lishu's page such as her banishment, life in Red Plum Village, Basen developments, and any paternity resolution because the pages do not make clear that all of it is shown by episode 11."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://kusuriya-no-hitorigoto.fandom.com/wiki/Lishu",
+   "title": "Lishu (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://kusuriya-no-hitorigoto.fandom.com/wiki/Maomao",
+   "title": "Maomao (fan wiki)"
+  },
+  {
+   "n": 3,
+   "url": "https://anilist.co/search/characters?search=Lishu",
+   "title": "Riishu (AniList)"
+  },
+  {
+   "n": 4,
+   "url": "https://anilist.co/search/characters?search=Maomao",
+   "title": "Maomao (AniList)"
+  },
+  {
+   "n": 5,
+   "url": "https://fandomwire.com/the-apothecary-diaries-season-3-episode-9-recap",
+   "title": "The Apothecary Diaries Season 3 Gives Jinshi and Maomao's Romance an Unexpected Twist"
+  },
+  {
+   "n": 6,
+   "url": "https://www.indiatimes.com/trending/the-apothecary-diaries-season-3-episode-9-recap-maomao-investigates-lishus-real-father-as-the-white-ladys-opium-plot-creates-a-bigger-threat/articleshow/136259300.html",
+   "title": "The Apothecary Diaries season 3 episode 9 recap: Maomao investigates Lishu’s real father as the White Lady’s opium plot creates a bigger threat"
+  }
+ ]
+}

@@ -385,6 +385,8 @@ def generate(args, sf) -> int:
                "voices": classic_voices(), "narrators": narrators(sf)}
     letter, review, calls = write_letter(sf, request, [f["id"] for f in facts], avoid)
     letter["anime"] = plan.anime
+    if isinstance(plan.episode, dict) and plan.episode.get("number"):
+        letter["episode_no"] = plan.episode["number"]   # the first screen says which episode (owner, 12 Dec)
     log(f"letter: {letter['from']} to {letter['to']} as {spec.frame_of(letter)}, {len(letter['lines'])} lines, "
         f"{spec.spoken_words(letter)} words ({calls} agent calls)")
 

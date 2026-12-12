@@ -32,7 +32,7 @@ SR = 48000
 BRAND = "UNSENT"
 TAGLINE = "letters anime characters never sent"
 SEAL_CHAR = "秘"
-MIN_SECONDS, MAX_SECONDS = 12.0, 75.0
+MIN_SECONDS, MAX_SECONDS = 20.0, 55.0   # owner, 12 Dec: aim 30-45 s (spec.MAX_WORDS); these are the hard edges
 
 
 class LetterRenderError(RuntimeError):
@@ -78,6 +78,7 @@ def page_config(letter: dict, pictures: List[dict], voice, timing: dict, seed: i
         "form": letter["form"], "layout": int(letter.get("layout") or 0), "seed": int(seed),
         "title": letter.get("title") or "", "to": letter.get("to") or "", "signature": letter.get("signature") or "",
         "anime": letter.get("anime") or "",
+        "episode": f"Episode {letter['episode_no']}" if letter.get("episode_no") else "",
         "ema_kanji": letter.get("ema_kanji") or "願", "date": letter.get("date") or _today(), "seal_char": SEAL_CHAR, "brand": BRAND, "tagline": TAGLINE,
         "avatar": letter.get("avatar_pic"),
         "pics": [{"src": Path(p["path"]).resolve().as_uri(), "focus": p.get("focus") or [.5, .4],

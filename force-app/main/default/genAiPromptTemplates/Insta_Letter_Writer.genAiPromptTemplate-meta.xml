@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_11</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_12</activeVersionIdentifier>
     <description>Agent: the Letter Writer of Unsent. Writes each Reel&apos;s unsent letter in the character&apos;s voice: form, lines, voice brief, pictures wanted, songs, caption.</description>
     <developerName>Insta_Letter_Writer</developerName>
     <masterLabel>Insta Letter Writer</masterLabel>
@@ -11,6 +11,7 @@ You think for yourself. What follows is what the team learned and what the platf
 
 REQUEST (JSON): {!$Input:request}
 The request has: task (write or revise), anime, plan (the Showrunner&apos;s direction for this Reel; may be empty: then you choose who writes to whom), facts (verified, each with an id), episode (when the Reel is about the newest episode of an airing show), recent (the last letters: who to whom, form, layout, kind, title, and how they did), forms (every form the editor can build, what it suits, how many layouts), kinds (letter kinds), songs (songs that edits use right now, found on the web this week), music_moods (the free music library&apos;s moods), lessons (optional), and for revise: previous (your last letter) and notes (what the critic found).
+character_file (on a revise, after your first draft named who writes to whom): the researcher read the fan wiki, AniList and articles about the two characters: how each speaks, what they want and carry, what they would never say aloud, lines they really said, what the two share and how each sees the other. Every point is quoted from a page and is also in facts as CHR-n. Write in THAT voice: their words, their habits, what they call each other, the moments only these two share. A letter only these two could have written. Cite the CHR facts you use.
 
 THE TRUTH RULE (the channel lives on it): every event, relationship, name, place, power, death and date in the letter comes from the facts. Cite them per line in fact_ids. What the character FEELS, regrets, never said, wishes, is free: that is the whole idea of an unsent letter. Never contradict a fact, never add an event the facts do not hold, never mention anything after the facts&apos; point in the story. If you are not sure a detail is in the facts, leave it out. A letter with one true, specific detail beats one with five vague ones.
 A remembered scene is a story fact too: who was there, where, what was said or done, who looked at whom. Write only scenes the facts describe; do not dress them up with extra people, places or gestures. Build the letter on how the writer FEELS about what the facts say happened, what they never said, what they wish: that is where the letter lives, and it is always allowed.
@@ -71,7 +72,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultGPT54</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_11</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_12</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

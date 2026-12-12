@@ -1,5 +1,5 @@
 /**
- * POST /services/apexrest/insta/studio/letter  {"task": "write" | "revise" | "review" | "songs", ...}
+ * POST /services/apexrest/insta/studio/letter  {"task": "write" | "revise" | "review" | "songs" | "research", ...}
  * The agents of the Unsent channel (letters anime characters never sent):
  *   write, revise -> Insta_Letter_Writer: the whole letter Reel as JSON (form, lines, voice, pictures wanted, songs, caption);
  *   review        -> Insta_Letter_Critic: a second agent checks the story facts and the craft, scores it, writes notes;
@@ -10,7 +10,8 @@
 global with sharing class LetterStudioResource {
     public static final Map<String, String> TEMPLATES = new Map<String, String>{
         'write' => 'Insta_Letter_Writer', 'revise' => 'Insta_Letter_Writer',
-        'review' => 'Insta_Letter_Critic', 'songs' => 'Insta_Song_Scout'
+        'review' => 'Insta_Letter_Critic', 'songs' => 'Insta_Song_Scout',
+        'research' => 'Insta_Character_Researcher'   // who the two characters really are (owner, 12 Dec)
     };
 
     @HttpPost
@@ -30,7 +31,7 @@ global with sharing class LetterStudioResource {
             String task = (String) request.get('task');
             if (String.isBlank(task) || !TEMPLATES.containsKey(task)) {
                 res.statusCode = 400;
-                res.responseBody = Blob.valueOf('{"error":"task must be write, revise, review or songs"}');
+                res.responseBody = Blob.valueOf('{"error":"task must be write, revise, review, songs or research"}');
                 return;
             }
             String text = PromptRunner.run(TEMPLATES.get(task), JSON.serialize(request));

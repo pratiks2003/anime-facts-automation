@@ -77,15 +77,24 @@ def spec_words(letter: dict) -> int:
     return spoken_words(letter)
 
 
-def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str]) -> tuple:
-    """(letter, critic review, calls). The writer writes, the critic reads, the writer revises up to MAX_REVISIONS."""
+def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], research=None) -> tuple:
+    """(letter, critic review, calls). The writer writes, the critic reads, the writer revises up to MAX_REVISIONS.
+
+    research(from, to) -> {"file", "facts"} or None (pipeline.characters): after the first draft names the pair, the
+    two characters are researched and the writer rewrites the draft in their real voice before the critic reads it
+    (owner, 12 Dec: "do a proper research ... to get the essence of that anime or its character")."""
     from video.letters.catalog import FORMS
     from video.letters.spec import LetterError, normalise
 
+    request = dict(request)
     calls = 0
     previous, notes = None, None
     best = None
-    for attempt in range(MAX_REVISIONS + 1):
+    researched = research is None
+    limit = MAX_REVISIONS + 1   # one more when the draft is rewritten with the character file
+    attempt = -1
+    while attempt + 1 < limit:
+        attempt += 1
         payload = dict(request, task="write" if previous is None else "revise")
         if previous is not None:
             payload.update(previous=previous, notes=notes)
@@ -107,10 +116,31 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str]) -> tu
             continue
         for r in repairs:
             log(f"repaired: {r}")
+        if not researched:
+            researched = "tried"
+            found = None
+            try:
+                found = research(letter["from"], letter["to"])
+            except Exception as exc:
+                log(f"character research unavailable ({type(exc).__name__}: {str(exc)[:120]}); writing from the episode facts")
+            if found and found.get("facts"):
+                researched = True
+                request["facts"] = list(request.get("facts") or []) + found["facts"]
+                request["character_file"] = found["file"]
+                fact_ids.extend(f["id"] for f in found["facts"])
+                previous, notes = letter, {"pass": False, "problems": [{
+                    "line": 0, "kind": "craft",
+                    "issue": f"the character file on {letter['from']} and {letter['to']} is now in the request "
+                             f"(character_file; its points are facts CHR-n): who they really are",
+                    "fix": "rewrite the letter in their real voice: how they speak, what they carry, what they would "
+                           "never say aloud, what the two of them share. Cite the CHR facts you use. Keep it 30-45 s."}]}
+                log(f"rewriting the draft with the character file ({len(found['facts'])} quoted points)")
+                limit += 1
+                continue
         try:
             review_text = studio(sf, {"task": "review", "anime": request["anime"], "facts": request["facts"],
                                       "episode": request.get("episode"), "recent": request.get("recent"), "letter": letter,
-                                      "forms": FORMS})
+                                      "forms": FORMS, "character_file": request.get("character_file")})
         except (OSError, RuntimeError) as exc:
             if best is None:
                 raise
@@ -399,7 +429,15 @@ def generate(args, sf) -> int:
                "facts": facts, "episode": plan.episode, "context": (plan.context or "")[:3000], "recent": recent,
                "forms": FORMS, "kinds": KINDS, "songs": songs[:40], "music_moods": LIBRARY_MOODS,
                "voices": classic_voices(), "narrators": narrators(sf)}
-    letter, review, calls = write_letter(sf, request, [f["id"] for f in facts], avoid)
+    episode_no = plan.episode.get("number") if isinstance(plan.episode, dict) else None
+
+    def research(a: str, b: str):
+        from pipeline.characters import research as character_research
+
+        stage("Researching the characters", f"{a} and {b}: fan wiki, AniList, articles")
+        return character_research(sf, plan.anime, a, b, episode_no)
+
+    letter, review, calls = write_letter(sf, request, [f["id"] for f in facts], avoid, research=research)
     letter["anime"] = plan.anime
     if isinstance(plan.episode, dict) and plan.episode.get("number"):
         letter["episode_no"] = plan.episode["number"]   # the first screen says which episode (owner, 12 Dec)

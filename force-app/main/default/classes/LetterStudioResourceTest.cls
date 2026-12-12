@@ -12,7 +12,8 @@ private class LetterStudioResourceTest {
         PromptRunner.mock = new Map<String, List<String>>{
             'Insta_Letter_Writer' => new List<String>{ '{"title":"a"}', '{"title":"b"}' },
             'Insta_Letter_Critic' => new List<String>{ '{"pass":true}' },
-            'Insta_Song_Scout' => new List<String>{ '{"songs":[]}' }
+            'Insta_Song_Scout' => new List<String>{ '{"songs":[]}' },
+            'Insta_Character_Researcher' => new List<String>{ '{"characters":[]}' }
         };
         call('{"task":"write","anime":"Naruto"}');
         Assert.areEqual(200, RestContext.response.statusCode);
@@ -26,6 +27,8 @@ private class LetterStudioResourceTest {
         Assert.isTrue(PromptRunner.sent.get('Insta_Letter_Writer')[0].contains('"anime":"Naruto"'));
         Assert.areEqual(1, PromptRunner.sent.get('Insta_Letter_Critic').size());
         Assert.areEqual(1, PromptRunner.sent.get('Insta_Song_Scout').size());
+        call('{"task":"research","from":"Himmel"}');
+        Assert.areEqual(1, PromptRunner.sent.get('Insta_Character_Researcher').size());
     }
 
     @IsTest

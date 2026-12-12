@@ -29,6 +29,13 @@ below describe the old fact Reels and stay only until the old code is removed.
    fact ids, emotion notes, voice brief, signature, caption); Insta_Letter_Critic checks facts strictly (a fact problem
    blocks only when it quotes "invented" words; "stretch" is a note) and craft; up to 3 revisions. `video/letters/spec.py`
    checks the shape (lengths, fact ids, allowed voice tags, frame not the same as the newest letter).
+4b. Characters `[CODE]+[AGENT]` (since 12 Dec): the first draft names who writes to whom; `pipeline/characters.py`
+   gathers both characters' fan-wiki pages (Personality, Relationships, History, Quotes...; manga sections skipped),
+   AniList descriptions (spoiler blocks cut) and one web search; Insta_Character_Researcher (GPT-5.4) writes the
+   character file (voice, core, unsaid, quotes, shared moments), every point quoted from a page and nothing past the
+   Reel's episode; the code drops points whose quote is not on the page; they become facts CHR-n. The writer rewrites
+   the draft in their real voice, then the critic (Claude) reviews against the file. Files cached in
+   `knowledge/characters/` for 30 days, reused only for the same or a later episode.
 5. Voice `[CODE]`: `video/letters/voice.py`, Gemini TTS with emotion notes (no names/ages/accents in the style, per Google's
    guide); Kokoro locally. One take, every word timed.
 6. Pictures `[CODE]`: `video/letters/pictures.py`: originals only, no repeats (fingerprints of recent Reels), ranked by
@@ -268,3 +275,4 @@ Python executes and reports back.
 - 12 Dec 2026: The word limit is a note, not a wall: a letter over 100 spoken words goes back to the writer with its count and what to cut, but stays usable; only over 120 (~55 s) is it refused (a Reel failed at 127 -> 112 -> 107 -> 101 words). The 10% faster reading needs FFmpeg; a test runner without it keeps the take's pace.
 - 12 Dec 2026: Owner: "use the gpt model in SF to write the script". Letter Writer _11 runs on GPT-5.4 (sfdc_ai__DefaultGPT54); the Letter Critic stays on Claude Sonnet 5.5, so a second model family checks the writer's facts and craft. Live test (Frieren, 2 facts): valid letter in ~10 s, 103 words.
 - 12 Dec 2026: A Reel failed with the signature under the side buttons: the signature ignored the side-button margin and the tilted paper's corner reached further right than the straight edge. Both fixed (5 of 20 random letter papers failed before, 0 after; 0 of 69 form layouts). Choosing the layout now runs the page's own checks and skips a layout that would fail, instead of losing the Reel after recording.
+- 12 Dec 2026: Owner: "do a proper research on that reel topic to get the essence of that anime or its character, then write the script". New step 4b (character research, see 0b). Live test Himmel -> Frieren: 4 pages, 26 points kept, 2 dropped for quotes not on the page, ~14 s.

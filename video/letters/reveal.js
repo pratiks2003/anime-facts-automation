@@ -53,7 +53,7 @@ const REVEAL = (function () {
     envelope(P, C) {
       const y = 410 + (1 - P.enter) * 140, x = 110, w = 320, h = 200;
       const flap = 1 - 2 * P.open;   // 1 closed, -1 open (flipped up behind)
-      const py = y + 20 - P.out * 190, pw = 270, ph = 180;
+      const py = y + 20 - P.out * 150, pw = 270, ph = 180;   // stays under the anime's name
       const flapPts = `${x},${y} ${x + w},${y} ${CX},${y + 118 * flap}`;
       const seal = P.open < .35 ? `<g opacity="${1 - P.open / .35}"><circle cx="${CX}" cy="${y + 112}" r="21" fill="#a3182b"/><circle cx="${CX}" cy="${y + 112}" r="15" fill="none" stroke="#c8414f" stroke-width="2"/><text x="${CX}" y="${y + 119}" text-anchor="middle" font-family="Mincho" font-weight="700" font-size="18" fill="#f3dfcf">${esc(C.seal_char || '秘')}</text></g>` : '';
       const back = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#cdb894"/>`;
@@ -82,12 +82,12 @@ const REVEAL = (function () {
       return { svg: glass + cork + sheet, target: { x: CX - 140, y: y - 230 - 95, w: 280 } };
     },
     tube(P, C) {
-      const y = 330 + (1 - P.enter) * 140, cap = P.open;
+      const y = 430 + (1 - P.enter) * 140, cap = P.open;
       const case_ = `<rect x="${CX - 46}" y="${y}" width="92" height="300" rx="10" fill="#5a2f22"/><rect x="${CX - 46}" y="${y + 40}" width="92" height="10" fill="#c2913f"/><rect x="${CX - 46}" y="${y + 250}" width="92" height="10" fill="#c2913f"/>` +
         `<text x="${CX}" y="${y + 160}" text-anchor="middle" font-family="Mincho" font-weight="700" font-size="34" fill="#e9c98b" writing-mode="tb">${esc(C.seal_char || '秘')}</text>`;
       const capSvg = `<g transform="translate(${cap * 90} ${-cap * 70}) rotate(${cap * 25} ${CX} ${y})" opacity="${1 - cap}"><rect x="${CX - 52}" y="${y - 30}" width="104" height="44" rx="10" fill="#6b3a2a"/><rect x="${CX - 52}" y="${y - 4}" width="104" height="8" fill="#c2913f"/></g>`;
       const rise = ease(seg(P.out, 0, .5)), k = seg(P.out, .5, 1);
-      const sy = y + 110 - rise * 330;                       // the scroll's centre: inside the case, then above it
+      const sy = y + 110 - rise * 140;                       // the scroll's centre: inside the case, then up to just under the name
       const scroll = P.out > 0 ? unroll(CX, sy, 300, 200, k) : '';
       const caseFade = 1 - seg(P.out, .45, .8);
       return { svg: scroll + `<g opacity="${caseFade}">${case_}</g>` + (cap < 1 ? capSvg : ''), target: { x: CX - 150, y: sy - 100, w: 300 } };
@@ -139,8 +139,8 @@ const REVEAL = (function () {
       return { svg: shadow + mid + tf + bf + creases + label, target: { x: CX - w / 2, y: y - s * Math.max(0, top), w } };
     },
     hang(P, C) {
-      const sw = Math.sin(P.wob * 3) * 8 * Math.exp(-P.wob * .5) * (1 - P.zoom), y = 260 + (1 - P.enter) * -140;
-      const plank = `<g transform="rotate(${sw} ${CX} ${y - 120})"><line x1="${CX}" y1="${y - 160}" x2="${CX}" y2="${y}" stroke="#d8c08a" stroke-width="2"/>` +
+      const sw = Math.sin(P.wob * 3) * 8 * Math.exp(-P.wob * .5) * (1 - P.zoom), y = 350 + (1 - P.enter) * -50;   // a short drop: it never crosses the name
+      const plank = `<g transform="rotate(${sw} ${CX} ${y - 120})"><line x1="${CX}" y1="${y - 70}" x2="${CX}" y2="${y}" stroke="#d8c08a" stroke-width="2"/>` +
         `<path d="M${CX - 130} ${y + 40} L${CX} ${y} L${CX + 130} ${y + 40} L${CX + 130} ${y + 230} L${CX - 130} ${y + 230} Z" fill="#c8995b" stroke="#8e6232" stroke-width="3"/>` +
         `<text x="${CX}" y="${y + 150}" text-anchor="middle" font-family="Mincho" font-weight="700" font-size="56" fill="#7a2a1c" opacity="${1 - P.out}">${esc(C.ema_kanji || '願')}</text></g>`;
       return { svg: plank, target: { x: CX - 130, y: y + 20, w: 260 } };

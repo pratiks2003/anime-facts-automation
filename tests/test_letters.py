@@ -501,3 +501,23 @@ class BadPictureTest(unittest.TestCase):
         self.assertEqual(n, 1)
         self.assertEqual(added[0][0], "b.jpg")
         self.assertIn("not an anime still", added[0][1])
+
+
+class MangaLastTest(unittest.TestCase):
+    """Owner, 12 Dec: "manga picture should be our last resort"."""
+
+    def test_black_and_white_is_told_from_colour(self):
+        import numpy as np
+        from PIL import Image
+
+        from video.letters.pictures import colourful
+
+        with tempfile.TemporaryDirectory() as d:
+            rnd = np.random.default_rng(1)
+            grey = rnd.integers(0, 255, (300, 200), dtype=np.uint8)
+            Image.fromarray(np.stack([grey] * 3, 2)).save(f"{d}/manga.jpg")
+            sheet = np.full((300, 200, 3), 255, np.uint8)          # a character sheet: colour figure on white
+            sheet[100:200, 80:120] = (200, 120, 90)
+            Image.fromarray(sheet).save(f"{d}/sheet.jpg")
+            self.assertFalse(colourful(f"{d}/manga.jpg"))
+            self.assertTrue(colourful(f"{d}/sheet.jpg"))

@@ -12,7 +12,8 @@ How
    wiki, official stills, AniList, MyAnimeList, ...), describe() each new picture once (Gemini looks at it and stores
    who, what, period, shot, focus point, quality problems), match() picks per line the best fits (fit 6-10).
 3. Here: drop what the last Reels showed and anything repeated in this Reel, then rank each line's candidates by
-   story fit first, then quality (pixels on the side that has to fill the frame). A line that the library could not
+   story fit first, then quality (pixels on the side that has to fill the frame). Black-and-white manga panels go
+   last: one is used only when no colour picture of that line is left. A line that the library could not
    match takes the best unused picture of the same character, then of the show.
 """
 
@@ -63,6 +64,29 @@ def quality(path: str) -> float:
     if short < MIN_SHORT_SIDE * .55:
         return 0.0
     return min(1.0, short / GOOD_SHORT_SIDE)
+
+
+COLOUR_SHARE = .02   # under 2% clearly coloured pixels (white background left out): a manga panel / sketch
+
+
+def colourful(path: str) -> bool:
+    """False for a black-and-white picture (manga panel, sketch, grey frame). Owner, 12 Dec: "manga picture should
+    be our last resort": such a picture is used only when no colour picture of that line is left. Measured on 170
+    library pictures: every manga panel is under 1%, character sheets on white and colour stills are over 3%."""
+    import numpy as np
+    from PIL import Image
+
+    try:
+        with Image.open(path) as im:
+            im = im.convert("RGB")
+            im.thumbnail((160, 160))
+            px = np.asarray(im).astype(int).reshape(-1, 3)
+    except Exception:
+        return True
+    px = px[px.min(1) < 235]          # the white page / background says nothing
+    if len(px) < 50:
+        return False
+    return float(((px.max(1) - px.min(1)) > 28).mean()) >= COLOUR_SHARE
 
 
 def focus_of(path: str) -> List[float]:
@@ -143,6 +167,7 @@ def choose(letter: dict, anime: str, cache: Path, gemini=None, recent: Iterable[
 
     bad = shared()   # pictures a finished Reel's visual check caught (photo, watermark, title card...): never again
     usable = [p for p in paths if not (cat.info(p) or {}).get("quality") and not bad.blocked(fingerprint(p))]
+    log(f"{sum(not colourful(p) for p in usable)} of {len(usable)} pictures are black-and-white (used last)")
     ok = set(usable)
     matched = [[p for p in m if p in ok] for m in matched]   # a picture flagged text/watermark/cover never goes on screen
     pick = Chooser(recent)
@@ -158,7 +183,11 @@ def choose(letter: dict, anime: str, cache: Path, gemini=None, recent: Iterable[
         if who:
             theirs = [p for p in matched[i] if shows(p, who)]
             more = sorted((p for p in usable if shows(p, who) and p not in theirs), key=quality, reverse=True)
-            matched[i] = theirs + more + [p for p in matched[i] if p not in theirs]
+            rest = [p for p in matched[i] if p not in theirs]
+            # colour first, a black-and-white manga panel of them only after every colour one (owner, 12 Dec)
+            matched[i] = [p for g in (theirs + more, rest) for keep in (True, False) for p in g if colourful(p) == keep]
+        else:
+            matched[i] = [p for keep in (True, False) for p in matched[i] if colourful(p) == keep]
     # the hook line first, then the rest in order: the first picture is what stops a thumb
     for i in range(n):
         out[i] = pick.best(matched[i])
@@ -169,7 +198,8 @@ def choose(letter: dict, anime: str, cache: Path, gemini=None, recent: Iterable[
             continue
         who = script["scenes"][i]["image_subject"].casefold()
         same = [p for p in usable if shows(p, who)]
-        out[i] = pick.best(sorted(same, key=quality, reverse=True)) or pick.best(sorted(usable, key=quality, reverse=True))
+        best_first = lambda ps: sorted(ps, key=lambda p: (colourful(p), quality(p)), reverse=True)
+        out[i] = pick.best(best_first(same)) or pick.best(best_first(usable))
         if out[i]:
             pick.take(out[i])
             log(f"line {i + 1}: no exact match; best unused picture of {'the character' if out[i] in same else 'the show'}")

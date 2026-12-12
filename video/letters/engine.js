@@ -66,16 +66,23 @@ class Pictures {
   // how much of the frame is covered by pictures at time t (a band leaves the backdrop showing)
   banded(i) { return this.boxOf(i).band; }
   setCuts(cuts) { this.cuts = cuts.slice().sort((a, b) => a.t - b.t); }   // [{t, pic}]
-  place(i, k, drift) {
+  /* the camera on a still (owner, 12 Dec: "camera moving edits over the still, a cinematic effect"): each picture gets
+   * its own move, a push-in, a pull-back, a pan or a tilt, eased and ending on the face (the picture's focus point).
+   * The picture is never edited: only framed. Never an edge of the picture on screen. */
+  place(i, k, move) {
     const img = this.imgs[i], p = this.pics[i], f = this.boxOf(i);
     const [nw, nh] = this.size(i);
-    const zoom = 1.02 + .07 * k;                                   // slow push-in while the picture is on screen
+    const e = .5 - Math.cos(Math.PI * cl(k)) / 2;                   // ease in and out, like a camera operator
+    const M = Pictures.MOVES[move % Pictures.MOVES.length];
+    const zoom = M.z[0] + (M.z[1] - M.z[0]) * e;
     const s = Math.max(f.w / nw, f.h / nh) * zoom, w = nw * s, h = nh * s;
     const fx = (p.focus ? p.focus[0] : .5) * w, fy = (p.focus ? p.focus[1] : .4) * h;
     const tx = f.band ? .5 : this.target.x, ty = f.band ? .5 : this.target.y;
-    let x = tx * f.w - fx + drift, y = ty * f.h - fy;
+    // on the subject, then shifted along the move by up to the slack the zoom leaves: x/y go from `from` to 0
+    const sx = (w - f.w) * .5, sy = (h - f.h) * .5;
+    let x = tx * f.w - fx + M.pan * sx * (1 - e), y = ty * f.h - fy + M.tilt * sy * (1 - e);
     x = cl(x, f.w - w, 0); y = cl(y, f.h - h, 0);                    // never show an edge of the picture
-    Object.assign(img.style, { width: w + 'px', height: h + 'px', transform: `translate(${x}px,${y}px)` });
+    Object.assign(img.style, { width: w + 'px', height: h + 'px', transform: `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)` });
   }
   draw(t) {
     const cuts = this.cuts.length ? this.cuts : [{ t: 0, pic: 0 }];
@@ -91,12 +98,20 @@ class Pictures {
       if (o > 0) {
         const c = i === cur.pic ? cur : prev, end = (i === cur.pic ? (next ? next.t : c.t + 6) : cur.t + .5);
         const k = cl((t - c.t) / Math.max(2, end - c.t + .5));
-        this.place(i, k, Math.sin((t + i) * .35) * 4);
+        this.place(i, k, cuts.indexOf(c) + (this.seed || 0));
       }
     });
   }
 }
 Pictures.SOFT = 1.6;
+// z: zoom at the start and end of the shot; pan / tilt: where the frame starts, in units of the slack (+1 one side)
+Pictures.MOVES = [
+  { z: [1.04, 1.2], pan: 0, tilt: 0 },        // push in on the face
+  { z: [1.16, 1.16], pan: 1, tilt: 0 },       // pan across to the face
+  { z: [1.22, 1.05], pan: 0, tilt: 0 },       // pull back from the face to the scene
+  { z: [1.16, 1.16], pan: 0, tilt: -1 },      // tilt down onto the face
+  { z: [1.08, 1.2], pan: -1, tilt: 0 },       // push in while drifting the other way
+];
 
 /* ------------------------------------------------------------------ text
  * Rows are wrapped from the real font metrics, then written exactly as the voice says them: every word is revealed

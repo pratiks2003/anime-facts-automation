@@ -125,6 +125,21 @@ class MissionTest(unittest.TestCase):
         self.assertLessEqual(len(json.dumps(out)), mission.MAX_CHARS)
         self.assertEqual(out["history"][-1]["day"], "d119")  # newest kept
 
+    def test_youtube_reel_lookup_bypasses_the_recent_cap(self):
+        class LookupSF:
+            def __init__(self):
+                self.soql = None
+
+            def query(self, soql):
+                self.soql = soql
+                return [{"YouTube_Video_Id__c": "vid-old", "External_Id__c": "Q-20261211-230504"}]
+
+        sf = LookupSF()
+        rows = mission.youtube_reels(sf, "Q-20261211-230504")
+        self.assertIn("External_Id__c = 'Q-20261211-230504'", sf.soql)
+        self.assertIn("LIMIT 1", sf.soql)
+        self.assertEqual(rows["vid-old"]["External_Id__c"], "Q-20261211-230504")
+
 
 if __name__ == "__main__":
     unittest.main()

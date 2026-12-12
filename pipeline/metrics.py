@@ -108,7 +108,7 @@ def sync_youtube(sf, days: int = 30, stats_fn=None) -> dict:
         since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
         rows = sf.query("SELECT Id, YouTube_Video_Id__c, YouTube_Views__c, YouTube_Shares__c, "
                         "YouTube_Likes__c, YouTube_Comments__c, YouTube_Views_24h__c, YouTube_Shares_24h__c, "
-                        "YouTube_Metrics_Updated_At__c, Scheduled_For__c, CreatedDate "
+                        "YouTube_Metrics_Updated_At__c, YouTube_Metrics_24h_At__c, Scheduled_For__c, CreatedDate "
                         "FROM Anime_Content__c WHERE YouTube_Video_Id__c != null "
                         f"AND CreatedDate >= {since} ORDER BY CreatedDate DESC LIMIT 200")
         out["youtube_reels"] = len(rows)
@@ -136,6 +136,9 @@ def sync_youtube(sf, days: int = 30, stats_fn=None) -> dict:
                     changed = True
                 if "shares" in m:
                     record["YouTube_Shares_24h__c"] = m["shares"]
+                    changed = True
+                if "YouTube_Metrics_24h_At__c" in r:
+                    record["YouTube_Metrics_24h_At__c"] = now_iso()
                     changed = True
             if changed:
                 records.append(record)

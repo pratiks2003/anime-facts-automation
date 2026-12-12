@@ -22,6 +22,13 @@ private class ShowrunnerActionsTest {
 
     @IsTest
     static void readActions() {
+        Anime_Content__c reel = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'SR-1'];
+        reel.Showrunner_Directive__c = '{"by":"Planner","topic":"hook","hooks":{"text":"TRY THIS"}}';
+        update reel;
+        insert new Social_Post__c(Content__c = reel.Id, Status__c = 'Published', Platform__c = 'Instagram',
+            Instagram_Media_Id__c = 'ig-1', Permalink__c = 'https://instagram.com/p/ig-1',
+            Published_At__c = Datetime.now().addHours(-30), Views__c = 100, Views_24h__c = 90,
+            Metrics_Updated_At__c = Datetime.now().addHours(-1), Metrics_24h_At__c = Datetime.now().addHours(-6));
         ShowrunnerRecentReels.Request rq = new ShowrunnerRecentReels.Request();
         rq.count = 5;
         String recent = ShowrunnerRecentReels.run(new List<ShowrunnerRecentReels.Request>{ rq })[0].reelsJson;
@@ -32,6 +39,11 @@ private class ShowrunnerActionsTest {
         String report = ShowrunnerReelReport.run(new List<ShowrunnerReelReport.Request>{ q })[0].reportJson;
         Assert.isTrue(report.contains('remakes_left') && report.contains('edit_score') && report.contains('"youtube_views":4321'), report);
         Assert.isTrue(report.contains('"youtube_shares":12') && report.contains('"youtube_views_24h":4000') && report.contains('"youtube_shares_24h":10'), report);
+        Assert.isTrue(report.contains('"plan"') && report.contains('TRY THIS'), report);
+        Assert.isTrue(report.contains('"publication_receipts"') && report.contains('ig-1') && report.contains('snapshot_24h_at'), report);
+        q.reelId = 'Q-20261211-230504';
+        String exact = ShowrunnerReelReport.run(new List<ShowrunnerReelReport.Request>{ q })[0].reportJson;
+        Assert.isTrue(exact.contains('"error"') && exact.contains('Q-20261211-230504'), exact);
         Assert.isTrue(ShowrunnerTrends.run(new List<ShowrunnerTrends.Request>{ new ShowrunnerTrends.Request() })[0].trendsJson.contains('One Piece'));
         Assert.areEqual('[]', ShowrunnerLessons.run(new List<ShowrunnerLessons.Request>{ new ShowrunnerLessons.Request() })[0].lessonsJson);
     }

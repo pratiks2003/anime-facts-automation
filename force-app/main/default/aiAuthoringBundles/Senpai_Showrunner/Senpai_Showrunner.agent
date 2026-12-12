@@ -1032,7 +1032,7 @@ subagent editor:
             target: "retriever://File_Senpai_Knowledge_1Cx_W0q17064c29"
             source: "File_Senpai_Knowledge"
         get_reel_report:
-            description: "Full report for one Reel: scenes, scores, quality-checker and fact-check findings, hold reason, remakes left."
+            description: "Full report for one Reel by exact external ID: original plan, publication receipts, scenes, scores, quality-checker and timestamped 24 h platform results."
             inputs:
                 reelId: string
                     description: "External id of the Reel, e.g. R-20261128-AM"

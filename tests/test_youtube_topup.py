@@ -89,7 +89,7 @@ class YouTubeMetricsTests(unittest.TestCase):
         sf = FakeSF([{"Id": "a1", "YouTube_Video_Id__c": "y1", "YouTube_Views__c": 50,
                       "YouTube_Shares__c": 1, "YouTube_Likes__c": 4, "YouTube_Comments__c": 2,
                       "YouTube_Views_24h__c": None, "YouTube_Shares_24h__c": None,
-                      "YouTube_Metrics_Updated_At__c": None,
+                      "YouTube_Metrics_Updated_At__c": None, "YouTube_Metrics_24h_At__c": None,
                       "Scheduled_For__c": day_old, "CreatedDate": day_old}])
         out = sync_youtube(sf, stats_fn=lambda ids: {"y1": {"views": 50, "shares": 7, "likes": 8, "comments": 3}})
         self.assertEqual(out["youtube_updated"], 1)
@@ -98,6 +98,7 @@ class YouTubeMetricsTests(unittest.TestCase):
         self.assertEqual(record["YouTube_Likes__c"], 8)
         self.assertEqual(record["YouTube_Comments__c"], 3)
         self.assertEqual(record["YouTube_Shares_24h__c"], 7)
+        self.assertIn("YouTube_Metrics_24h_At__c", record)
 
     def test_a_24h_number_is_only_taken_near_24h(self):
         from datetime import datetime, timedelta, timezone

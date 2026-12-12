@@ -90,7 +90,7 @@
     "episode": 11,
     "thread": "[Spoilers] The Apothecary Diaries Season 3 - Episode 11 Discussion ",
     "replies": 15,
-    "views": 435,
+    "views": 436,
     "top": [
      "Maybe just a theory, but Rikuson seems to know exactly what he is doing and that is to rile Jinshi up. Lahan himself incited MaoMao to have kids with Jinshi and it seems like they ",
      "Maomao unlocking bullet time like she's in Max Payne wasn't on my bingo card but sure lmao. It was very funny how judgemental she was about everything and everyone at the party.",
@@ -274,15 +274,15 @@
    "last_episode": 1223,
    "last_aired_at": 1797066000,
    "finale": false,
-   "told_episode": 1222,
+   "told_episode": 1223,
    "latest_facts": 6,
    "beats": [
-    "Agasa and the Detective Boys seek shelter at a mansion",
-    "Osamu Oyama is found hanged in the library",
-    "Police determine the killing method was staged indoors",
-    "The usual platform theories do not fit the room",
-    "The children's book-stack test gives Conan a clue",
-    "Conan solves the case and the motive is exposed"
+    "Kogoro receives an invitation to Misohito Island",
+    "Hachikata is murdered before the trip",
+    "Conan and Ran arrive among Hanano's invited guests",
+    "The island becomes a trap",
+    "Hanano Sadakane is murdered on Misohito Island",
+    "The culprit and connection remain unresolved"
    ],
    "adaptation": null
   },
@@ -371,7 +371,7 @@
     "episode": 10,
     "thread": "[Spoilers] Firefly Wedding - Episode 10 Discussion",
     "replies": 3,
-    "views": 83,
+    "views": 84,
     "top": [
      "Honestly, I just had to think about this while watching the episode, but I think the discourse from last episode's discussion is so nonsensical imo. \"Oh, this is dangerous because "
     ]
@@ -491,7 +491,7 @@
     "episode": 10,
     "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 10 Discussion ",
     "replies": 10,
-    "views": 282,
+    "views": 283,
     "top": [
      "another great episode that is over too fast. the details of electronics killing mana use is a great little world building detail. people having to live in entirely seperate worlds ",
      "WTF CLIFFHANGER???????",
@@ -670,7 +670,7 @@
     "episode": 11,
     "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 11 Discussion ",
     "replies": 20,
-    "views": 572,
+    "views": 574,
     "top": [
      "I loved that this episode focused on Miki and Yota's relationship, and that it didn't kill the mood. That said, I feel like they're rushing the ending a bit, and they skipped Koyuk",
      "Miki's expression also changes in the ED omg!! Her voice acting at the river scene got me bawling daaamn",
@@ -2558,9 +2558,28 @@
    ],
    "url": "https://tougen-anki.fandom.com/wiki/Episode_35",
    "source": "fan wiki"
+  },
+  "235:1223": {
+   "show": "Detective Conan",
+   "episode": 1223,
+   "aired_at": 1797066000,
+   "tried_at": "2026-12-12T13:28:37+00:00",
+   "searched_at": "2026-12-12T13:28:37+00:00",
+   "searches": 1,
+   "search_result": "found: www.altbollywood.com (found by Exa)",
+   "facts": [
+    "DC-022",
+    "DC-023",
+    "DC-024",
+    "DC-025",
+    "DC-026",
+    "DC-027"
+   ],
+   "url": "https://www.altbollywood.com/post/detective-conan-episode-1223-explained-two-murders-and-the-misohito-island-boat-sabotage-cliffhange",
+   "source": "www.altbollywood.com (found by Exa)"
   }
  },
- "updated_at": "2026-12-12T13:12:01+00:00",
+ "updated_at": "2026-12-12T13:28:37+00:00",
  "adaptations": {
   "178083:10": {
    "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -2845,22 +2864,33 @@
    "url": "https://finalweapon.net/2026/12/11/tougen-anki-nikko-kegon-falls-arc-release-dates-schedule-episodes-streaming/",
    "source": "finalweapon.net (found by Exa)",
    "changes": 0
+  },
+  "235:1223": {
+   "show": "Detective Conan",
+   "episode": 1223,
+   "tried_at": "2026-12-12T13:28:37+00:00",
+   "searched_at": "2026-12-12T13:28:37+00:00",
+   "searches": 1
   }
  },
  "last_run": {
-  "at": "2026-12-12T13:12:01+00:00",
-  "only": "Tokyo Revengers: War of the Three Titans Arc",
-  "ingested": {},
-  "searched": [],
+  "at": "2026-12-12T13:28:37+00:00",
+  "only": "Detective Conan",
+  "ingested": {
+   "Detective Conan ep 1223": 6
+  },
+  "searched": [
+   "Detective Conan ep 1223: 6 facts from www.altbollywood.com (found by Exa)"
+  ],
   "search_budget": {
    "day": "2026-12-12",
-   "used": 9
+   "used": 11
   },
   "errors": []
  },
  "search_budget": {
   "day": "2026-12-12",
-  "used": 9
+  "used": 11
  },
  "bridges": {
   "updated_at": "2026-12-11T10:57:57+00:00",

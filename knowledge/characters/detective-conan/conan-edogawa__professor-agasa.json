@@ -1,0 +1,185 @@
+{
+ "anime": "Detective Conan",
+ "from": "Conan Edogawa",
+ "to": "Professor Agasa",
+ "episode": 1223,
+ "fetched_at": "2026-12-12T13:30:17.527436+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Conan Edogawa",
+    "voice": [
+     {
+      "point": "He puts on a child's voice with adults, then slips into adult logic when a case pulls him in.",
+      "evidence": "Conan tries to speak in a child-like manner when dealing with adults, but he often gets caught up in the current case and begins speaking like an adult",
+      "page": 1
+     },
+     {
+      "point": "When he slips, he covers by saying he heard it on TV or learned it from Kogoro, Agasa, or Shinichi.",
+      "evidence": "When this happens, he often tries to pass it off as \"something he heard on TV\" or \"taught by uncle Kogoro/Professor Agasa/Shinichi-niichan\".",
+      "page": 1
+     },
+     {
+      "point": "He calls Ran \"Ran-neechan\" and talks about Shinichi as \"Shinichi-niichan\" to keep the act going.",
+      "evidence": "He refers to Ran as \"Ran-neechan\" (nee-chan meaning older sister), and refers to Shinichi as \"Shinichi-niichan\" (nii-chan meaning older brother).",
+      "page": 1
+     },
+     {
+      "point": "He uses a childish clue-drop, \"Ah-Le-Le?\", to point people toward what he has noticed.",
+      "evidence": "Conan Edogawa often uses the expression \"Ah-Le-Le?\" when he is trying to point out a clue, something that is usually said by Japanese grade schoolers.",
+      "page": 1
+     }
+    ],
+    "core": [
+     {
+      "point": "He wants to investigate the Black Organization while staying hidden inside the Mouri home.",
+      "evidence": "now lives under the alias Conan Edogawa with his childhood friend and love interest Ran Mouri and her father, private detective Kogoro Mouri, in order to investigate the Black Organization",
+      "page": 1
+     },
+     {
+      "point": "His mind stays Shinichi's. He keeps solving cases even in a child's body.",
+      "evidence": "Shinichi's intelligence remains intact even though he has shrunken into a child.",
+      "page": 1
+     },
+     {
+      "point": "He carries the strain of hiding himself from Ran while staying close to her.",
+      "evidence": "However, because Ran is unaware of his true identity, Conan often finds himself in awkward situations with her",
+      "page": 1
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "Ran's confession hits him directly, but he has to absorb it in silence because she does not know it is him.",
+      "evidence": "This revelation makes Conan blush furiously, since Ran has inadvertently confessed her feelings for him.",
+      "page": 1
+     },
+     {
+      "point": "He is reluctant to live with Ran and Kogoro, but accepts it to keep pursuing the case behind his shrinking.",
+      "evidence": "Conan reluctantly agrees.",
+      "page": 1
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Professor Agasa",
+    "voice": [
+     {
+      "point": "He presents as warm and easy to approach, the kind of adult who can smooth over a cover story.",
+      "evidence": "Agasa is a jovial, caring and outgoing person and has many friends in his community",
+      "page": 2
+     },
+     {
+      "point": "He is proud of what he invents and likes being useful through gadgets and patents.",
+      "evidence": "Agasa is especially proud of his inventions, and their quality must have been recognized",
+      "page": 2
+     }
+    ],
+    "core": [
+     {
+      "point": "He becomes Conan's first confidant after the shrinking and pushes caution over recklessness.",
+      "evidence": "After having been convinced that the little boy was Shinichi, Agasa was also the first one to advise Shinichi to exercise caution in his pursuit of the Black Organization.",
+      "page": 2
+     },
+     {
+      "point": "He is driven to protect children in practical ways, building cover identities and tools for them.",
+      "evidence": "He also helped Shinichi in establishing his new identity as Conan Edogawa, including constructing several gadgets which help Shinichi in carrying on his detective work surreptitiously.",
+      "page": 2
+     },
+     {
+      "point": "He has a paternal streak and enjoys the Detective Boys, which shapes how he cares for Conan.",
+      "evidence": "While a bachelor, he is very paternal and enjoys the company of the Detective Boys.",
+      "page": 2
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "He treats Conan as someone to protect, not just a case to solve, and shoulders that quietly.",
+      "evidence": "Ever since these beginnings, Agasa has been an invaluable friend for Shinichi and the Detective Boys as a confidant, paternal friend, and someone to hang out with.",
+      "page": 4
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "After the shrinking, Conan went to Agasa first and trusted him with the truth.",
+     "evidence": "After Shinichi was shrunk by the APTX 4869, the first person he met and entrusted himself to was Agasa.",
+     "page": 2
+    },
+    {
+     "point": "Agasa helped create the alias Conan Edogawa and the cover around it.",
+     "evidence": "He also helped Shinichi in establishing his new identity as Conan Edogawa",
+     "page": 2
+    },
+    {
+     "point": "Agasa built gadgets so Conan could keep detecting without exposing himself.",
+     "evidence": "including constructing several gadgets which help Shinichi in carrying on his detective work surreptitiously.",
+     "page": 2
+    },
+    {
+     "point": "Agasa enrolled Conan in Teitan Elementary to complete the disguise.",
+     "evidence": "In order to perfect Conan's cover, he also enrolled him in Teitan Elementary",
+     "page": 2
+    },
+    {
+     "point": "Conan uses Agasa's gear to solve cases through Kogoro's sleeping act.",
+     "evidence": "As Conan, Shinichi helps Ran's father solve cases by putting him to sleep and simulating Kogoro's voice using the special bowtie gadget Professor Agasa made for him.",
+     "page": 3
+    },
+    {
+     "point": "To prove he was really Shinichi, Conan told Agasa an embarrassing secret only Shinichi knew.",
+     "evidence": "Conan Edogawa, while trying to persuade the Professor into believing that he is Shinichi Kudo, revealed that Agasa has a mole on his butt with a hair sticking on it",
+     "page": 2
+    }
+   ],
+   "views": [
+    {
+     "point": "Conan sees Agasa as the first safe person to trust with his real identity.",
+     "evidence": "the first person he met and entrusted himself to was Agasa.",
+     "page": 2
+    },
+    {
+     "point": "Conan once viewed Agasa as an eccentric inventor who made junk, even if he was wrong about that.",
+     "evidence": "Shinichi noted him as Eccentric Inventor and only invented junk.",
+     "page": 2
+    },
+    {
+     "point": "Agasa sees Conan as Shinichi and responds by urging caution about the Black Organization.",
+     "evidence": "After having been convinced that the little boy was Shinichi, Agasa was also the first one to advise Shinichi to exercise caution",
+     "page": 2
+    },
+    {
+     "point": "Agasa stands in Conan's life as a confidant and paternal friend, not just a gadget source.",
+     "evidence": "Agasa has been an invaluable friend for Shinichi and the Detective Boys as a confidant, paternal friend",
+     "page": 4
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later-arc plot listings, later relationship analysis sections, and any material whose timing relative to episode 1223 was not clear from the pages."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://detectiveconan.fandom.com/wiki/Conan_Edogawa",
+   "title": "Conan Edogawa (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://detectiveconan.fandom.com/wiki/Hiroshi_Agasa",
+   "title": "Hiroshi Agasa (fan wiki)"
+  },
+  {
+   "n": 3,
+   "url": "https://anilist.co/search/characters?search=Conan%20Edogawa",
+   "title": "Conan Edogawa (AniList)"
+  },
+  {
+   "n": 4,
+   "url": "https://www.detectiveconanworld.com/wiki/Hiroshi_Agasa",
+   "title": "Hiroshi Agasa - Detective Conan Wiki"
+  }
+ ]
+}

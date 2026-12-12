@@ -139,8 +139,9 @@ public without sharing class SenpaiControlRoom {
 
     /**
      * The owner sets how many Reels go out a day and when (owner, 12 Dec: "control from the HQ number of schedule and
-     * time"). The times become the schedule and the daily limit, and the agents cannot move them until the owner hands
-     * the schedule back (releaseSchedule). The carousel is switched off: the owner's count is every post of the day.
+     * time"). The times become the schedule; the safety limit stays 6 per 24 h ("keep limit 6 but we post 2") so a late
+     * Reel can still catch up. The agents cannot move the times until the owner hands the schedule back
+     * (releaseSchedule). The carousel is switched off: the owner's times are every post of the day.
      */
     @AuraEnabled
     public static Map<String, Object> setSchedule(String token, List<String> times) {
@@ -157,10 +158,7 @@ public without sharing class SenpaiControlRoom {
         clean.sort();
         Map<String, Object> slots = new Map<String, Object>{ 'Carousel' => 'off' };
         for (Integer i = 0; i < REEL_SLOTS.size(); i++) slots.put(REEL_SLOTS[i], i < clean.size() ? clean[i] : 'off');
-        InstaAgent_Settings__c s = settings();
-        s.Daily_Post_Limit__c = clean.size();
-        upsert s;
-        InstaAgentConfig.refresh();
+        InstaAgent_Settings__c s = settings();   // the safety limit (6 a day) stays: the times alone decide how many post
         String problem = Playbook.validate('slot_times', slots);
         if (problem != null) throw error(problem.capitalize());
         List<Agent_Playbook__c> rows = [SELECT Id, Value__c FROM Agent_Playbook__c WHERE Key__c = 'slot_times' LIMIT 1];

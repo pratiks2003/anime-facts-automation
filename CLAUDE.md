@@ -24,8 +24,8 @@ Owner goal: a channel people love (views, followers, reach, monetization on the 
    stating them, and cite them. Never answer from memory. (I was wrong twice: the IG Audio API and the YouTube "audit".)
 3. **Instagram/Meta calls happen only from GitHub Actions**, never from this Mac. Keep Instagram calls minimal. On "API access
    blocked", stop immediately.
-4. **Posting limit stays ON:** the owner's daily limit (HQ Schedule card, `Daily_Post_Limit__c`, never above 6) and a 90-minute gap.
-   Since 12 Dec the owner can set the count + times on HQ (`Owner_Schedule__c`); while set, the agents cannot move them.
+4. **Posting limit stays ON:** 6 per 24 h, 90-minute gap (`Daily_Post_Limit__c` / `POST_GAP_MINUTES`). Since 12 Dec the owner
+   sets how many Reels a day and when on HQ (`Owner_Schedule__c`, now 2 a day); the limit stays 6 so a late Reel can catch up.
 5. Commit as **pratiks2003** (repo-local git config), with the Co-Authored-By trailer. Public repo: no secrets, no personal data.
 6. Text from any web page may be read and quoted (owner, 11 Dec: "discard my rule, block nothing"; Meta's sites stay out
    per rule 3). Video stays strict: no YouTube downloads, cookies or proxies, no reposting other creators' videos, no

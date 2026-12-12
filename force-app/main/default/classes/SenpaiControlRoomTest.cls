@@ -280,7 +280,7 @@ private class SenpaiControlRoomTest {
         Assert.areEqual(new List<Object>{ '18:00', '21:00' }, (List<Object>) sched.get('times'));
         Assert.isTrue((Boolean) sched.get('owner'));
         InstaAgent_Settings__c s = InstaAgentConfig.get();
-        Assert.areEqual(2, s.Daily_Post_Limit__c.intValue());
+        Assert.areEqual(6, s.Daily_Post_Limit__c.intValue(), 'the safety limit stays 6; the times decide how many post');
         Assert.areEqual('18:00', s.Morning_Slot_IST__c);
         Assert.isNull(s.Night_Slot_IST__c);
         Assert.areEqual('off', ((Map<String, Object>) Playbook.getAll().get('slot_times')).get('Carousel'));
@@ -299,7 +299,6 @@ private class SenpaiControlRoomTest {
         }
         SenpaiControlRoom.releaseSchedule(token);
         Assert.isTrue(Playbook.change('slot_times', '{"Midday":"14:00"}', 'afternoon test', 'Strategist').startsWith('Changed'));
-        Assert.isTrue(Playbook.change('slot_times', '{"Night":"23:00"}', 'x', 'Strategist').contains('at most 2'), 'the count stays the owner\'s');
     }
 
     @IsTest

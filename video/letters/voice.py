@@ -1,12 +1,12 @@
 """The letter's voice: the writer of the letter reading it, in ONE take.
 
-Casting (owner, 12 Dec: "let the agent decide the voice from the voices' descriptions and the character; always the
-same voice for the same character"): the Letter Writer gets Gemini's classic expressive voices (classic_voices(): Puck,
-Fenrir, Leda, Kore... with Google's description of each; the ones the old Reels used, "you could feel the emotions")
-and picks one for the character. The first pick for a character is kept (Agent_Playbook__c "character_voices",
-pipeline/letter_reel.py) and used for every later letter from that character. cast() is only the fallback when the
-agent named no valid voice. The extended library personas and Voice design sounded flat in the tests and are not offered.
-Each line's style carries only its feeling plus "natural and expressive, never flat".
+Narrator (owner, 12 Dec: "not impersonating the character; narration, like a letter reader", then "one voice for the
+whole channel"): one narrator introduces the letter ("A letter Luffy wrote to Shanks, and never sent. It reads..."),
+reads the character's words with feeling, and may close it. The voice is one of Gemini's classic expressive voices
+(classic_voices(): Puck, Fenrir, Leda, Kore... with Google's description of each; the ones the old Reels used, "you
+could feel the emotions"). The Letter Writer chose it once; it is kept (Agent_Playbook__c "narrator_voice",
+pipeline/letter_reel.py) so every Reel sounds like Unsent. cast() is only the fallback when no valid voice is named.
+Each turn's style is its feeling plus how the narrator speaks it (NARRATION for the frame, READING for the letter).
 
 Gemini voices the whole letter in one request (one turn per line, each with its emotion), the take is kept whole
 (no cutting and re-gluing: that is what made the old Reels sound broken), and a small recogniser times every word
@@ -22,7 +22,7 @@ import re
 import zlib
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 import numpy as np
 
@@ -44,6 +44,8 @@ class VoiceTrack:
     engine: str = ""
     voice: str = ""
     notes: List[str] = field(default_factory=list)
+    opening: List[dict] = field(default_factory=list)   # the narrator's words before / after the letter (not drawn)
+    closing: List[dict] = field(default_factory=list)
 
     @property
     def end(self) -> float:
@@ -106,8 +108,10 @@ def cast(brief: dict, seed: int = 0) -> dict:
     return ranked[0] if ranked else {"id": "Charon", "name": "Charon", "g": gender, "p": pitch or "low"}
 
 
-LETTER_FRAME = ("speaking from the heart to the one this letter is for: natural and expressive, the feeling follows the "
-                "words, never flat or read out")
+NARRATION = ("the narrator telling the viewer about a letter that was never sent: natural and expressive, warm, "
+             "drawing them in, never flat or read out")
+READING = ("the narrator reading the letter aloud, with the writer's real feeling but not acting as them: natural and "
+           "expressive, the feeling follows the words, never flat or read out")
 
 
 # ------------------------------------------------------------------------------------------------ engines
@@ -122,7 +126,7 @@ def _gemini_take(lines: List[dict], voice: dict, delivery: str) -> np.ndarray:
     turns = []
     for line in lines:
         feeling = " ".join(str(line.get("emotion") or delivery or "").split())[:220] or "sincere, from the heart"
-        style = f"{feeling}; {LETTER_FRAME}"
+        style = f"{feeling}; {NARRATION if line.get('role') == 'narrator' else READING}"
         turns.append({"type": "text", "text": (line.get("say") or line["text"]).strip() + " ",
                       "annotations": [{"type": "speech_metadata", "style": style}]})
     errors = []
@@ -239,8 +243,10 @@ def trim_pauses(words: List[List[dict]], audio: np.ndarray, frame: float = .02) 
 
 
 def voice_letter(lines: List[dict], brief: dict, intro: float, work: Path, seed: int = 0,
-                 delivery: str = "") -> VoiceTrack:
-    """Voice the letter. lines: [{"text", "say" (optional, with inline tags like <sigh>), "emotion"}]."""
+                 delivery: str = "", opening: Optional[dict] = None, closing: Optional[dict] = None) -> VoiceTrack:
+    """Voice the letter in one take: the narrator's opening, the letter's lines, the narrator's closing.
+    lines: [{"text", "say" (optional, with inline tags like <sigh>), "emotion"}]. The letter's first word is placed no
+    earlier than `intro` (the form's opening animation), with the opening spoken over that animation."""
     import soundfile as sf
 
     work = Path(work)
@@ -250,24 +256,30 @@ def voice_letter(lines: List[dict], brief: dict, intro: float, work: Path, seed:
     kokoro_only = os.environ.get("LETTER_VOICE", "").lower() == "kokoro"
     # Gemini gets a second take before Kokoro: each take differs, and one bad word should not cost the real voice
     engines = ["kokoro"] if kokoro_only else ["gemini", "gemini", "kokoro"]
+    head = [dict(opening, role="narrator")] if opening else []
+    tail = [dict(closing, role="narrator")] if closing else []
+    spoken = head + [dict(ln, role="letter") for ln in lines] + tail
     for engine in engines:
         try:
-            audio = _gemini_take(lines, voice, delivery) if engine == "gemini" else _kokoro_take(lines, voice)
+            audio = _gemini_take(spoken, voice, delivery) if engine == "gemini" else _kokoro_take(spoken, voice)
             from video.tts import speech_span
 
             s, e = speech_span(audio, SR)
             audio = audio[max(0, s - int(.05 * SR)): e + int(.25 * SR)]
-            words = time_words(lines, audio)
+            words = time_words(spoken, audio)
             audio = tighten(audio, words)
-            check_take(lines, words, audio)
-            lead = np.zeros(int(intro * SR), dtype=np.float32)
+            check_take(spoken, words, audio)
+            first = words[len(head)][0]["s"] if words[len(head)] else 0.0
+            shift = max(.25, intro - first)   # the opening plays over the form appearing; the writing starts after
+            lead = np.zeros(int(shift * SR), dtype=np.float32)
             for line in words:
                 for w in line:
-                    w["s"], w["e"] = round(w["s"] + intro, 3), round(w["e"] + intro, 3)
+                    w["s"], w["e"] = round(w["s"] + shift, 3), round(w["e"] + shift, 3)
             wav = work / "voice.wav"
             sf.write(str(wav), np.concatenate([lead, audio]).astype(np.float32), SR)
             label = voice["id"] if engine == "gemini" else KOKORO.get((voice.get("g"), voice.get("p")), "am_michael")
-            return VoiceTrack(wav, words, engine, label, notes)
+            return VoiceTrack(wav, words[len(head):len(words) - len(tail)], engine, label, notes,
+                              opening=words[0] if head else [], closing=words[-1] if tail else [])
         except Exception as exc:
             notes.append(f"{engine}: {type(exc).__name__}: {str(exc)[:200]}")
             print(f"[letter voice] {engine} unavailable ({notes[-1]}); next engine")

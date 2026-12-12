@@ -33,7 +33,6 @@ BRAND = "UNSENT"
 TAGLINE = "letters anime characters never sent"
 SEAL_CHAR = "秘"
 MIN_SECONDS, MAX_SECONDS = 12.0, 75.0
-from .catalog import INTRO as FORM_INTRO  # seconds each form shows before the first word
 
 
 class LetterRenderError(RuntimeError):
@@ -57,8 +56,10 @@ def plan_timing(letter: dict, voice) -> dict:
     sig = str(letter.get("signature") or "")
     sign_len = min(1.1, max(.6, .06 * len(sig))) if sig else .7
     sign_at = [round(last + .2, 3), round(last + .2 + sign_len, 3)]
-    take = round(max(sign_at[1] + 1.0, last + 1.9), 3)
-    return {"sign_at": sign_at, "take": take, "voice_end": last}
+    spoken_end = max([last] + [w["e"] for w in getattr(voice, "closing", None) or []])
+    # the narrator's closing is spoken while the letter is signed and Kon comes for it; Kon leaves after it ends
+    take = round(max(sign_at[1] + 1.0, last + 1.9, spoken_end + .5), 3)
+    return {"sign_at": sign_at, "take": take, "voice_end": spoken_end}
 
 
 def _today() -> str:
@@ -80,7 +81,7 @@ def page_config(letter: dict, pictures: List[dict], voice, timing: dict, seed: i
         "avatar": letter.get("avatar_pic"),
         "pics": [{"src": Path(p["path"]).resolve().as_uri(), "focus": p.get("focus") or [.5, .4],
                   "w": p.get("w") or 0, "h": p.get("h") or 0} for p in pictures],
-        "lines": lines, "sign_at": timing["sign_at"], "take": timing["take"],
+        "lines": lines, "sign_at": timing["sign_at"], "take": timing["take"], "voice_end": timing["voice_end"],
     }
 
 
@@ -364,7 +365,7 @@ def mix(voice_wav: Path, config: dict, total: float, out_full: Path, out_voice: 
         _write_wav(dry, bed)
         loudnorm(dry, out_voice)
         if music:
-            v_end = config["sign_at"][0]
+            v_end = config.get("voice_end") or config["sign_at"][0]   # the music rises once the narrator is done
             # under the voice the music sits low and ducks; once the letter is said, it carries the ending
             vol = f"if(lt(t,{v_end:.2f}),0.24,0.24+0.22*min(1,(t-{v_end:.2f})/1.5))"
             graph = (f"[1:a]aresample={SR},atrim=0:{total:.3f},volume='{vol}':eval=frame,"

@@ -110,6 +110,13 @@ def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) ->
         raise LetterError(f"{len(lines)} lines; a letter has {MIN_LINES} to {MAX_LINES}")
     if not any(ln["fact_ids"] for ln in lines):
         raise LetterError("no line cites a verified fact: the story must rest on at least one")
+    narration = {}
+    for part in ("opening", "closing"):   # the narrator's words around the letter (spoken, never on the paper)
+        n = d.get(part) if isinstance(d.get(part), dict) else {"text": d.get(part)} if isinstance(d.get(part), str) else {}
+        text = " ".join(str(n.get("text") or "").split())[:200]
+        if text:
+            narration[part] = {"text": text, "say": clean_say(n.get("say"), text),
+                               "emotion": " ".join(str(n.get("emotion") or "").split())[:120]}
     v = d.get("voice") if isinstance(d.get("voice"), dict) else {}
     gender = str(v.get("gender") or "").lower()
     voice = {"gender": gender if gender in ("male", "female") else "neutral",
@@ -125,6 +132,7 @@ def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) ->
         "title": title, "from": str(d.get("from") or "").strip()[:60], "to": str(d.get("to") or "").strip()[:30],
         "signature": " ".join(str(d.get("signature") or "").split())[:40], "kind": str(d.get("kind") or "unsent")[:20],
         "form": form, "layout": layout, "lines": lines, "voice": voice, "songs": songs,
+        "opening": narration.get("opening"), "closing": narration.get("closing"),
         "music_mood": str(d.get("music_mood") or "emotional").strip().lower()[:20],
         "ema_kanji": (str(d.get("ema_kanji") or "").strip() or "願")[:1],
         "caption": str(d.get("caption") or "").strip()[:2000],
@@ -145,7 +153,8 @@ def caption_text(letter: dict) -> str:
 
 
 def spoken_words(letter: dict) -> int:
-    return sum(len(TAG_RE.sub(" ", ln["say"]).split()) for ln in letter["lines"])
+    parts = [letter.get("opening"), *letter["lines"], letter.get("closing")]
+    return sum(len(TAG_RE.sub(" ", ln["say"]).split()) for ln in parts if ln)
 
 
 def frame_of(letter: dict) -> str:
@@ -153,8 +162,8 @@ def frame_of(letter: dict) -> str:
 
 
 def brief_of(letter: dict) -> dict:
-    """The casting brief for video/letters/voice.cast: gender, pitch, accent, words and the writer's description of the
-    character's voice (owner 12 Dec: age, gender, close resemblance)."""
+    """The casting brief for video/letters/voice.cast: the channel narrator's voice (gender, pitch, accent, words,
+    description, and the narrator's voice id once chosen)."""
     v = letter["voice"]
     age_words = {"child": "child young", "young": "young", "adult": "", "older": "mature older"}[v["age"]]
     return {"gender": v["gender"], "pitch": v["pitch"], "accent": v["accent"], "words": f"{v['words']} {age_words}".strip(),

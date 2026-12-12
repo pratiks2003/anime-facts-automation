@@ -15,7 +15,6 @@ GitHub Actions only); YouTube and Facebook get the free-music cut.
 from __future__ import annotations
 
 import json
-import re
 import os
 import sys
 from pathlib import Path
@@ -258,35 +257,29 @@ def library_music(mood: str, seed: str, cache: Path, recent: List[str]):
     return pick_music("Letter", lib, seed, cache, recent)
 
 
-VOICES_KEY = "character_voices"
+NARRATOR_KEY = "narrator_voice"
 
 
-def _voice_key(anime: str, who: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", f"{anime}|{who}".lower()).strip()
-
-
-def kept_voices(sf, anime: str) -> Dict[str, str]:
-    """{character: voice id} for this show's characters who already have their voice."""
+def narrators(sf) -> Dict[str, str]:
+    """The channel's two narrators, {"male": voice id, "female": voice id}: a man's letter is read by the male narrator,
+    a woman's by the female one (owner, 12 Dec). Each is chosen once by the Letter Writer and kept."""
     from pipeline.growth import _get
 
-    stored = _get(sf, VOICES_KEY) or {}
-    prefix = _voice_key(anime, "") + " "
-    return {v["who"]: v["voice"] for k, v in stored.items() if k.startswith(prefix) and isinstance(v, dict) and v.get("voice")}
+    kept = _get(sf, NARRATOR_KEY) or {}
+    return {g: str(kept[g]) for g in ("male", "female") if isinstance(kept, dict) and kept.get(g)}
 
 
-def keep_voice(sf, anime: str, who: str, voice_id: str) -> None:
-    """The first voice a character was given is theirs from now on. Kept small: the oldest go first past ~28 KB."""
-    from pipeline.growth import _get, _put
+def keep_narrator(sf, gender: str, voice_id: str) -> None:
+    from pipeline.growth import _put
 
+    if gender not in ("male", "female"):
+        return
     try:
-        stored = _get(sf, VOICES_KEY) or {}
-        stored[_voice_key(anime, who)] = {"who": who, "voice": voice_id}
-        while len(json.dumps(stored)) > 28000 and len(stored) > 1:
-            stored.pop(next(iter(stored)))
-        _put(sf, VOICES_KEY, stored)
-        log(f"{who} keeps the voice {voice_id} from now on")
+        kept = dict(narrators(sf), **{gender: voice_id})
+        _put(sf, NARRATOR_KEY, kept)
+        log(f"the {gender} narrator is {voice_id} from now on")
     except Exception as exc:
-        log(f"could not keep {who}'s voice ({type(exc).__name__})")
+        log(f"could not keep the {gender} narrator ({type(exc).__name__})")
 
 
 def instagram_song(letter: dict, sf, cid: str) -> Optional[dict]:
@@ -376,7 +369,7 @@ def generate(args, sf) -> int:
     request = {"anime": plan.anime, "plan": {k: directive.get(k) for k in ("topic", "notes", "fix_notes", "hooks", "share_reason") if directive.get(k)},
                "facts": facts, "episode": plan.episode, "context": (plan.context or "")[:3000], "recent": recent,
                "forms": FORMS, "kinds": KINDS, "songs": songs[:40], "music_moods": LIBRARY_MOODS,
-               "voices": classic_voices(), "character_voices": kept_voices(sf, plan.anime)}
+               "voices": classic_voices(), "narrators": narrators(sf)}
     letter, review, calls = write_letter(sf, request, [f["id"] for f in facts], avoid)
     letter["anime"] = plan.anime
     log(f"letter: {letter['from']} to {letter['to']} as {spec.frame_of(letter)}, {len(letter['lines'])} lines, "
@@ -386,14 +379,16 @@ def generate(args, sf) -> int:
     work = OUTPUT / cid
     work.mkdir(parents=True, exist_ok=True)
     stage("Voicing", "Casting a voice from the writer's brief")
-    same = kept_voices(sf, plan.anime).get(letter["from"])
-    if same:   # this character already has a voice: always the same one (owner, 12 Dec)
+    gender = letter["voice"]["gender"]
+    same = narrators(sf).get(gender)
+    if same:   # the channel's narrator for this writer's gender: always the same voice
         letter["voice"]["voice_id"] = same
     voice = voice_letter([{"text": l["text"], "say": l["say"], "emotion": l["emotion"]} for l in letter["lines"]],
-                         spec.brief_of(letter), INTRO[letter["form"]], work, seed=int(cid[-6:], 36) if cid[-6:].isalnum() else 0)
+                         spec.brief_of(letter), INTRO[letter["form"]], work, seed=int(cid[-6:], 36) if cid[-6:].isalnum() else 0,
+                         opening=letter.get("opening"), closing=letter.get("closing"))
     log(f"voice: {voice.engine} {voice.voice}" + (f" (after: {' | '.join(voice.notes)})" if voice.notes else ""))
     if voice.engine == "gemini" and not same:
-        keep_voice(sf, plan.anime, letter["from"], voice.voice)
+        keep_narrator(sf, gender, voice.voice)
     stage("Pictures", "Story fit first, then quality; never a picture used before")
     gemini = Gemini.from_env()
     pictures = choose(letter, plan.anime, work / "pictures", gemini, recent_pictures(sf, limit=20, exclude=cid),

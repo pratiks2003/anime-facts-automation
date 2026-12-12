@@ -54,7 +54,7 @@ def sheet(form: str, layout: int, pictures: List[dict], work: Path, browser) -> 
     """(PIL image of 4 moments, [problems])."""
     from PIL import Image
 
-    from .render import FORM_INTRO
+    from .catalog import INTRO as FORM_INTRO
 
     letter = sample_letter(form, layout)
     voice = fake_voice(letter, FORM_INTRO.get(form, .6))

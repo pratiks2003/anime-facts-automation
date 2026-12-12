@@ -266,8 +266,8 @@ class CastingTest(unittest.TestCase):
         self.assertEqual(f["id"], f["name"].lower())
 
 
-class CharacterVoiceTest(unittest.TestCase):
-    def test_the_agents_pick_is_used_and_kept_per_character(self):
+class NarratorTest(unittest.TestCase):
+    def test_one_narrator_per_gender_chosen_once_and_kept(self):
         from unittest import mock
 
         from pipeline import letter_reel
@@ -282,10 +282,53 @@ class CharacterVoiceTest(unittest.TestCase):
         box = {}
         with mock.patch("pipeline.growth._get", side_effect=lambda sf, k: box.get(k)), \
                 mock.patch("pipeline.growth._put", side_effect=lambda sf, k, v: box.__setitem__(k, json.loads(json.dumps(v)))):
-            letter_reel.keep_voice(None, "One Piece", "Monkey D. Luffy", "fenrir")
-            letter_reel.keep_voice(None, "Blue Box", "Taiki Inomata", "enceladus")
-            self.assertEqual(letter_reel.kept_voices(None, "One Piece"), {"Monkey D. Luffy": "fenrir"})
-            self.assertEqual(letter_reel.kept_voices(None, "Naruto"), {})
+            letter_reel.keep_narrator(None, "male", "puck")
+            letter_reel.keep_narrator(None, "female", "leda")
+            letter_reel.keep_narrator(None, "neutral", "x")
+            self.assertEqual(letter_reel.narrators(None), {"male": "puck", "female": "leda"})
+
+    def test_the_opening_is_spoken_not_written(self):
+        from unittest import mock
+
+        import numpy as np
+
+        from video.letters import voice as V
+        from video.letters.spec import normalise, spoken_words
+
+        letter, _ = normalise(json.dumps(letter_json(opening={"text": "Jiraiya wrote this to Naruto. He never sent it.",
+                                                              "emotion": "warm"},
+                                                     closing="He never got the chance.")), FACTS)
+        self.assertEqual(letter["opening"]["text"], "Jiraiya wrote this to Naruto. He never sent it.")
+        self.assertEqual(letter["closing"]["text"], "He never got the chance.")
+        self.assertGreater(spoken_words(letter), sum(len(ln["text"].split()) for ln in letter["lines"]))
+
+        seen = {}
+
+        def take(spoken, voice, delivery):
+            seen["spoken"] = spoken
+            return np.zeros(V.SR * 20, dtype=np.float32)
+
+        def timed(spoken, audio):
+            t, out = 0.0, []
+            for ln in spoken:
+                out.append([{"w": w, "s": t + i * .3, "e": t + i * .3 + .25} for i, w in enumerate(ln["text"].split())])
+                t += len(ln["text"].split()) * .3 + .5
+            return out
+
+        with mock.patch.object(V, "_gemini_take", take), mock.patch.object(V, "time_words", timed), \
+                mock.patch.object(V, "tighten", lambda a, w: a), mock.patch.object(V, "check_take", lambda *a: None), \
+                mock.patch("video.tts.speech_span", lambda a, sr: (0, len(a))), mock.patch.dict("os.environ", {"LETTER_VOICE": ""}):
+            import tempfile
+
+            with tempfile.TemporaryDirectory() as tmp:
+                track = V.voice_letter(letter["lines"], {"gender": "male"}, 1.0, tmp, opening=letter["opening"],
+                                       closing=letter["closing"])
+        self.assertEqual(seen["spoken"][0]["role"], "narrator")
+        self.assertEqual(seen["spoken"][1]["role"], "letter")
+        self.assertEqual(len(track.lines), len(letter["lines"]), "only the letter's lines are drawn")
+        self.assertEqual(track.opening[0]["w"], "Jiraiya")
+        self.assertGreaterEqual(track.lines[0][0]["s"], 1.0, "the writing starts after the form's opening")
+        self.assertEqual(track.closing[-1]["w"], "chance.")
 
 
 class TakeTest(unittest.TestCase):

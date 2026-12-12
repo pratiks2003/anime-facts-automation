@@ -1,0 +1,143 @@
+{
+ "anime": "Firefly Wedding",
+ "from": "Asagiri",
+ "to": "Satoko Kirigaya",
+ "episode": 10,
+ "fetched_at": "2026-12-12T20:59:22.345883+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Asagiri",
+    "voice": [],
+    "core": [
+     {
+      "point": "She holds power at the brothel and knows how money and rank rule life there.",
+      "evidence": "She is the highest-ranking courtesan at the Isekichi brothel on Tennyo Island.",
+      "page": 1
+     },
+     {
+      "point": "She protects her right to choose her own future.",
+      "evidence": "Experienced and fiercely protective of her right to choose, she understands the money and power that govern life in the brothel.",
+      "page": 5
+     },
+     {
+      "point": "She becomes a confidante and ally to Satoko.",
+      "evidence": "She becomes Satoko’s confidante and ally.",
+      "page": 5
+     }
+    ],
+    "unsaid": [],
+    "quotes": []
+   },
+   {
+    "name": "Satoko Kirigaya",
+    "voice": [
+     {
+      "point": "She speaks with politeness and consideration for others.",
+      "evidence": "Her demeanor is marked by politeness, consideration for others, and an innate kindness.",
+      "page": 2
+     },
+     {
+      "point": "She tells suitors the truth about her illness rather than deceive them.",
+      "evidence": "Because of this, she tells every potential suitor about her illness so she does not deceive them",
+      "page": 4
+     }
+    ],
+    "core": [
+     {
+      "point": "She wants a prestigious marriage that will make her father proud.",
+      "evidence": "her one dream is to marry into a prestigious family and make her father proud.",
+      "page": 2
+     },
+     {
+      "point": "She is driven, intelligent, and determined to reach her goals.",
+      "evidence": "Satoko possesses exceptional intelligence and unwavering determination to achieve her goals.",
+      "page": 2
+     },
+     {
+      "point": "She carries self-loathing and feels like a burden because of her illness.",
+      "evidence": "Despite her outward confidence, Satoko harbors a profound self-loathing due to her illness.",
+      "page": 2
+     },
+     {
+      "point": "She tries to survive by using judgment under threat.",
+      "evidence": "In order to save her life, she proposes marriage to him.",
+      "page": 4
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "Her first proposal to Shinpei is survival, not open love.",
+      "evidence": "To survive, she proposed marriage to him, promising that marrying her would give him everything he could want.",
+      "page": 2
+     },
+     {
+      "point": "Her feelings for Shinpei later become real.",
+      "evidence": "Though her affection for him was initially feigned, Satoko gradually came to develop genuine feelings for him.",
+      "page": 2
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "Satoko is kidnapped, and that crisis brings her into Asagiri’s world on the island.",
+     "evidence": "During a brief trip into town, Satoko was kidnapped and taken to Celestial Maiden Isle",
+     "page": 2
+    },
+    {
+     "point": "Asagiri becomes someone Satoko can trust on the island.",
+     "evidence": "She becomes Satoko’s confidante and ally.",
+     "page": 5
+    }
+   ],
+   "views": [
+    {
+     "point": "Asagiri sees Satoko as someone she will confide in and support.",
+     "evidence": "She becomes Satoko’s confidante and ally.",
+     "page": 5
+    },
+    {
+     "point": "Satoko is presented as considerate and resourceful, which fits why Asagiri could trust her.",
+     "evidence": "Raised to marry for her family’s benefit, she is considerate and resourceful, but struggles to put her own wishes first.",
+     "page": 5
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later material about Asagiri’s lover, her later departure, later help to Satoko, and Satoko’s later marriage and relationship developments because the pages do not make clear whether those events happen by episode 10."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://firefly-wedding.fandom.com/wiki/Asagiri",
+   "title": "Asagiri (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://firefly-wedding.fandom.com/wiki/Satoko_Kirigaya",
+   "title": "Satoko Kirigaya (fan wiki)"
+  },
+  {
+   "n": 3,
+   "url": "https://anilist.co/search/characters?search=Asagiri",
+   "title": "Gen Asagiri (AniList)"
+  },
+  {
+   "n": 4,
+   "url": "https://anilist.co/search/characters?search=Satoko%20Kirigaya",
+   "title": "Satoko Kirigaya (AniList)"
+  },
+  {
+   "n": 5,
+   "url": "https://fireflywedding.space/characters",
+   "title": "Firefly Wedding Characters & Relationship Guide"
+  },
+  {
+   "n": 6,
+   "url": "https://fireflywedding.space/characters/satoko",
+   "title": "Satoko Kirigaya: Age, Voice & Story | Firefly Wedding"
+  }
+ ]
+}

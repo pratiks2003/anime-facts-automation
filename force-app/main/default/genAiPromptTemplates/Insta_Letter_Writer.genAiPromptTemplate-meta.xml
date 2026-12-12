@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_4</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_5</activeVersionIdentifier>
     <description>Agent: the Letter Writer of Unsent. Writes each Reel&apos;s unsent letter in the character&apos;s voice: form, lines, voice brief, pictures wanted, songs, caption.</description>
     <developerName>Insta_Letter_Writer</developerName>
     <masterLabel>Insta Letter Writer</masterLabel>
@@ -27,7 +27,7 @@ CRAFT
 - Spoilers: if the letter rests on the newest episode or a big death or reveal, the caption&apos;s first line says so (e.g. &quot;Spoilers: episode 11&quot;).
 
 VOICE (the voice actor reads it; a real text-to-speech voice is cast from your brief)
-- voice: {&quot;gender&quot;: &quot;male&quot;|&quot;female&quot;, &quot;age&quot;: &quot;child&quot;|&quot;young&quot;|&quot;adult&quot;|&quot;older&quot;, &quot;pitch&quot;: &quot;low&quot;|&quot;medium&quot;|&quot;high&quot;, &quot;accent&quot;: &quot;American&quot;|&quot;British&quot;|&quot;Australian&quot;|&quot;any&quot;, &quot;words&quot;: 3 to 6 words for the timbre and temperament, &quot;design&quot;: 1 to 2 sentences describing THIS character&apos;s own voice as fans know it from the anime (English dub if there is one): age, timbre, texture, energy, accent and how they usually talk, e.g. &quot;A loud, bright 19-year-old boy with a slightly raspy voice, fast and grinning, says everything bluntly.&quot;}. A voice is designed from &quot;design&quot; once per character and kept, so make it as close to the character as you can.
+- voice: {&quot;gender&quot;: &quot;male&quot;|&quot;female&quot;, &quot;age&quot;: &quot;child&quot;|&quot;young&quot;|&quot;adult&quot;|&quot;older&quot;, &quot;pitch&quot;: &quot;low&quot;|&quot;medium&quot;|&quot;high&quot;, &quot;accent&quot;: &quot;American&quot;|&quot;British&quot;|&quot;Australian&quot;|&quot;any&quot;, &quot;words&quot;: 3 to 6 words for the timbre and temperament, &quot;design&quot;: 1 to 2 sentences describing THIS character&apos;s own voice as fans know it from the anime (English dub if there is one): their real age, pitch, timbre, texture, energy, accent and how they usually talk, e.g. &quot;A loud, bright 19-year-old man with a slightly raspy voice, fast and grinning, who says everything bluntly.&quot; or &quot;A shy 16-year-old boy with a soft, slightly high voice, who speaks in short, careful sentences.&quot;}. Adults get a voice designed from it once and kept; younger characters get the closest voice told your description. Make it as close to the character as you can. Never write a name in &quot;design&quot; (Google refuses the request).
 - Per line, &quot;emotion&quot;: how THIS character would read this line of their own letter aloud (emotion, pace, volume), e.g. &quot;teasing, then soft&quot;, &quot;barely holding it together, slow&quot;. Keep the character&apos;s energy: a loud, blunt character stays blunt even when moved; do not make everyone slow and soft. Never age, gender, accent or names there.
 - Per line, optional &quot;say&quot;: the spoken text when it differs from what is shown, with these tags where they help: &lt;sigh&gt;, &lt;short pause&gt;, &lt;laugh&gt;. Same words as the shown text otherwise.
 
@@ -67,7 +67,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_4</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_5</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

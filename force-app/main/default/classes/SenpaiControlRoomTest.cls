@@ -256,4 +256,19 @@ private class SenpaiControlRoomTest {
         }
         Assert.areEqual('Rejected', [SELECT Approval_Status__c FROM Anime_Content__c WHERE Id = :ready.Id].Approval_Status__c);
     }
+
+    @IsTest
+    static void testReelsAreListedApartFromTheBank() {
+        InstaAgentTestUtil.settings(false, true);
+        insert new Anime_Content__c(Name = 'T', External_Id__c = 'UNSENT-CHECK-9', Format__c = 'Letter', Status__c = 'Rendered',
+            Approval_Status__c = 'Pending', Slot__c = 'Manual', Hook__c = 'I never told you.', Video_URL__c = 'https://x/v.mp4',
+            Script_JSON__c = '{"from":"Luffy","to":"Shanks","voice":{"design":"A loud, bright young man."}}',
+            Render_Report__c = '{"frame":"bottle/1","voice":"gemini:voice_x","visual_check":{"score":9,"problems":[{"issue":"fine"}]}}');
+        List<Map<String, Object>> items = SenpaiControlRoom.tests(Datetime.now());
+        Assert.areEqual(1, items.size());
+        Assert.areEqual('Luffy → Shanks', items[0].get('who'));
+        Assert.areEqual('A loud, bright young man.', items[0].get('voiceDesign'));
+        Assert.areEqual('https://x/v.mp4', items[0].get('video'));
+        Assert.isTrue(((List<Object>) SenpaiControlRoom.state(null).get('tests')).size() == 1);
+    }
 }

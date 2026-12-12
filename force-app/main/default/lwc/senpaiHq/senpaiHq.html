@@ -282,6 +282,53 @@
                 </div>
             </template>
 
+            <!-- ============================================================ TEST -->
+            <template lwc:if={onTest}>
+                <section class="card">
+                    <div class="card-h"><h2>Test Reels</h2></div>
+                    <p class="fine">Reels made by hand to check a change (last 7 days). They never post from here. Tap a Reel for the hook, the voice and the checks.</p>
+                </section>
+                <template lwc:if={hasTests}>
+                    <div class="grid">
+                        <template for:each={testItems} for:item="t">
+                            <div key={t.key} class={t.cls} data-id={t.id} onclick={toggleTile}>
+                                <template lwc:if={t.hasCover}>
+                                    <img class="cover" src={t.cover} alt="" loading="lazy"/>
+                                </template>
+                                <template lwc:else>
+                                    <div class="cover placeholder">{t.look.icon}</div>
+                                </template>
+                                <div class="tile-body">
+                                    <div class="tile-state">{t.look.icon} {t.look.label}</div>
+                                    <div class="tile-show">{t.title}</div>
+                                    <div class="tile-topic">{t.who}</div>
+                                    <template lwc:if={t.stageText}><div class="tile-stage">{t.stageText}</div></template>
+                                    <template lwc:if={t.scoreText}><div class="tile-score">{t.scoreText}</div></template>
+                                    <template lwc:if={t.video}>
+                                        <button class="btn small" data-id={t.id} onclick={watchTest}>👀 Watch</button>
+                                    </template>
+                                    <template lwc:if={t.open}>
+                                        <div class="tile-more">
+                                            <div>{t.id} · {t.show} · {t.frame} · {t.age}</div>
+                                            <template lwc:if={t.hook}><div><b>Hook:</b> {t.hook}</div></template>
+                                            <template lwc:if={t.voice}><div><b>Voice:</b> {t.voice}</div></template>
+                                            <template lwc:if={t.voiceDesign}><div><b>Voice brief:</b> {t.voiceDesign}</div></template>
+                                            <template lwc:if={t.lookNote}><div><b>Visual check:</b> {t.lookNote}</div></template>
+                                            <template lwc:if={t.hold}><div class="hold">{t.hold}</div></template>
+                                            <template lwc:if={t.error}><div class="hold">{t.error}</div></template>
+                                            <template lwc:if={t.run}><a href={t.run} target="_blank" rel="noopener">GitHub run ↗</a></template>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <section class="card"><p class="fine">No test Reels in the last 7 days.</p></section>
+                </template>
+            </template>
+
             <!-- ============================================================ POSTS -->
             <template lwc:if={onPosts}>
                 <section class="card">

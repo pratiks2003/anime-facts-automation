@@ -222,6 +222,7 @@ public without sharing class SenpaiControlRoom {
         Map<String, Object> out = new Map<String, Object>{ 'now' => now, 'admin' => isAdmin(token) };
         try { out.put('switches', switches()); } catch (Exception e) { out.put('switches', new Map<String, Object>()); }
         try { out.put('bank', bank(now)); } catch (Exception e) { out.put('bank', new Map<String, Object>{ 'error' => e.getMessage() }); }
+        try { out.put('tests', tests(now)); } catch (Exception e) { out.put('tests', new List<Object>()); }
         try { out.put('slots', slots(now)); } catch (Exception e) { out.put('slots', new List<Object>()); }
         try { out.put('making', making()); } catch (Exception e) { out.put('making', new List<Object>()); }
         try { out.put('posts', posts()); } catch (Exception e) { out.put('posts', new List<Object>()); }
@@ -288,6 +289,55 @@ public without sharing class SenpaiControlRoom {
         return new Map<String, Object>{ 'items' => items, 'target' => ReelQueue.TARGET, 'ready' => readyCount,
             'building' => building, 'held' => held, 'maxBuilding' => ReelQueue.MAX_BUILDING, 'ttlHours' => ReelQueue.TTL_HOURS,
             'lateHours' => ReelQueue.LATE_HOURS };
+    }
+
+    /**
+     * Test Reels (owner, 12 Dec: "a Test section in HQ where I can preview this test like in the bank"): Reels made by
+     * hand, outside the bank and the slots (Slot blank or Manual), from the last 7 days. Read-only: a test never posts.
+     */
+    public static List<Map<String, Object>> tests(Datetime now) {
+        List<Anime_Content__c> pool = [SELECT Id, External_Id__c, Topic__c, Hook__c, Format__c, Status__c, Approval_Status__c,
+                                              Hold_Reason__c, Edit_Score__c, Quality_Score__c, CreatedDate, LastModifiedDate,
+                                              Anime__r.Name, Cover_URL__c, Video_URL__c, Script_JSON__c, Render_Report__c, Error_Message__c
+                                       FROM Anime_Content__c
+                                       WHERE (Slot__c = null OR Slot__c = 'Manual') AND Format__c = 'Letter'
+                                       AND LastModifiedDate >= :now.addDays(-7)
+                                       ORDER BY LastModifiedDate DESC LIMIT 12];
+        Map<Id, Video_Job__c> jobs = new Map<Id, Video_Job__c>();
+        for (Video_Job__c j : [SELECT Content__c, Stage__c, Status__c, Run_URL__c FROM Video_Job__c
+                               WHERE Content__c IN :pool ORDER BY CreatedDate ASC]) {
+            jobs.put(j.Content__c, j);  // the latest job wins
+        }
+        List<Map<String, Object>> items = new List<Map<String, Object>>();
+        for (Anime_Content__c c : pool) {
+            Map<String, Object> letter = new Map<String, Object>();
+            Map<String, Object> report = new Map<String, Object>();
+            try { letter = (Map<String, Object>) JSON.deserializeUntyped(c.Script_JSON__c); } catch (Exception e) { letter = new Map<String, Object>(); }
+            try { report = (Map<String, Object>) JSON.deserializeUntyped(c.Render_Report__c); } catch (Exception e) { report = new Map<String, Object>(); }
+            Map<String, Object> voice = letter.get('voice') instanceof Map<String, Object> ? (Map<String, Object>) letter.get('voice') : new Map<String, Object>();
+            Map<String, Object> look = report.get('visual_check') instanceof Map<String, Object> ? (Map<String, Object>) report.get('visual_check') : new Map<String, Object>();
+            String lookNote = null;
+            if (look.get('problems') instanceof List<Object> && !((List<Object>) look.get('problems')).isEmpty()) {
+                Object first = ((List<Object>) look.get('problems'))[0];
+                lookNote = first instanceof Map<String, Object> ? String.valueOf(((Map<String, Object>) first).get('issue')) : String.valueOf(first);
+            }
+            Video_Job__c j = jobs.get(c.Id);
+            Boolean making = c.Status__c == 'Queued' || c.Status__c == 'Generating';
+            items.add(new Map<String, Object>{
+                'id' => c.External_Id__c, 'show' => clean(c.Anime__r == null ? letter.get('anime') : c.Anime__r.Name, 80),
+                'title' => clean(c.Topic__c, 120), 'hook' => clean(c.Hook__c, 250),
+                'who' => clean(letter.get('from') == null ? null : letter.get('from') + ' → ' + letter.get('to'), 120),
+                'frame' => clean(report.get('frame'), 40), 'voice' => clean(report.get('voice'), 80),
+                'voiceDesign' => clean(voice.get('design'), 300), 'look' => look.get('score'), 'lookNote' => clean(lookNote, 200),
+                'status' => c.Status__c, 'approval' => c.Approval_Status__c, 'making' => making,
+                'stage' => j == null ? null : clean(j.Stage__c, 120), 'run' => j == null ? null : j.Run_URL__c,
+                'hold' => clean(c.Hold_Reason__c, 300), 'error' => c.Status__c == 'Failed' ? clean(c.Error_Message__c, 300) : null,
+                'edit' => c.Edit_Score__c, 'quality' => c.Quality_Score__c,
+                'ageMin' => (now.getTime() - c.LastModifiedDate.getTime()) / 60000,
+                'cover' => making ? null : c.Cover_URL__c, 'video' => making ? null : c.Video_URL__c
+            });
+        }
+        return items;
     }
 
     /** Slots from 12 h ago (late ones still post) to 24 h ahead, and what each one got. */

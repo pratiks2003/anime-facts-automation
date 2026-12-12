@@ -13,6 +13,7 @@ const POLL_MS = 20000;
 const TABS = [
     { id: 'now', label: 'Now' },
     { id: 'bank', label: 'Bank' },
+    { id: 'test', label: 'Test' },
     { id: 'posts', label: 'Posts' },
     { id: 'agents', label: 'Agents' }
 ];
@@ -160,6 +161,7 @@ export default class SenpaiHq extends LightningElement {
     }
     get onNow() { return this.tab === 'now'; }
     get onBank() { return this.tab === 'bank'; }
+    get onTest() { return this.tab === 'test'; }
     get onPosts() { return this.tab === 'posts'; }
     get onAgents() { return this.tab === 'agents'; }
 
@@ -405,6 +407,38 @@ export default class SenpaiHq extends LightningElement {
         const id = e.currentTarget.dataset.id;
         if (!id) return;
         this.openTile = this.openTile === id ? null : id;
+    }
+
+    // ------------------------------------------------------------------ test Reels (made by hand; never posted from here)
+    get testItems() {
+        return ((this.data && this.data.tests) || []).map((t) => {
+            const open = this.openTile === t.id;
+            const look = t.making ? STATE_LOOK['being made']
+                : t.status === 'Failed' ? { label: 'Failed', cls: 'tile held', icon: '✕' }
+                : t.status === 'Published' ? { label: 'Posted', cls: 'tile ready', icon: '✓' }
+                : { label: 'Ready to watch', cls: 'tile ready', icon: '▶' };
+            return {
+                ...t,
+                key: 'test-' + t.id,
+                look,
+                cls: look.cls + (open ? ' open' : ''),
+                open,
+                title: t.title || t.show || t.id,
+                stageText: t.making ? (t.stage || 'Waiting to start') : null,
+                scoreText: [t.edit != null ? `Edit ${Number(t.edit).toFixed(1)}/10` : null,
+                    t.look != null ? `Visual ${t.look}/10` : null].filter((x) => x).join(' · ') || null,
+                age: inMins(t.ageMin) + ' ago',
+                hasCover: !!t.cover
+            };
+        });
+    }
+    get hasTests() {
+        return this.testItems.length > 0;
+    }
+    watchTest(e) {
+        e.stopPropagation();
+        const t = ((this.data && this.data.tests) || []).find((x) => x.id === e.currentTarget.dataset.id);
+        if (t && t.video) this.player = { src: t.video, id: t.id, title: t.title || t.id };
     }
 
     // ------------------------------------------------------------------ slots

@@ -237,6 +237,7 @@ Python executes and reports back.
 ---
 
 ## 4. Change log (newest first; one line per change, with commit)
+- 12 Dec 2026: Voice design is blocked by Google for any request that names a character or describes a minor (tested). Adults: designed voice (no name sent). Under 18: library voice + the writer's description in the style (owner's tip). Writer _5. HQ: new Test tab (hand-made Reels, last 7 days: watch, hook, voice, checks; never posts).
 - 12 Dec 2026: Voice: each character gets a voice designed from the writer's description (Gemini Voice design, once per character, id kept in Agent_Playbook__c "designed_voices"; library voice as fallback). Every line is read as "their own letter, never sent". Writer _4: hook = the thing never said (no recap opening), talk like the character (contractions, habits), voice.design field.
 - 12 Dec 2026: Pause hole closed. Automation off now also stops: finishOutOfRemakes auto-approve, the agents' decide_reel approve, and auto_approve on dispatched (re)makes. (UNSENT-CHECK-2, a test Reel, was remade by the Showrunner and posted by "no remakes left" at 05:46 IST while posting was paused.) Editor capabilities: a topic returns that part of the letter manifest, unknown = all.
 - 12 Dec 2026: Songs: the trending list is gone (owner: "search all over the API"). Each song is searched by title, artist and both; every result is checked against all wanted songs; the writer's picks first, then the scout's songs of the letter's mood (max 12 searches). No match = library music. Daily sync now fetches audience data only.

@@ -255,7 +255,7 @@ class LastResortTest(unittest.TestCase):
 
 class DesignedVoiceTest(unittest.TestCase):
     BRIEF = {"gender": "male", "pitch": "medium", "accent": "any", "words": "bright", "character": "Monkey D. Luffy",
-             "anime": "One Piece", "design": "A loud, bright 19-year-old boy with a slightly raspy voice."}
+             "anime": "One Piece", "design": "A loud, bright young man in his early twenties with a slightly raspy voice."}
 
     def test_the_request_describes_the_character(self):
         from video.letters.voice import design_body
@@ -264,7 +264,16 @@ class DesignedVoiceTest(unittest.TestCase):
         self.assertTrue(design_body(self.BRIEF)["store"])
         self.assertEqual((v["type"], v["gender"], v["language_code"]), ("prompted", "male", "en-US"))
         self.assertIn("raspy", v["prompted"]["input"])
-        self.assertIn("Monkey D. Luffy from the anime One Piece", v["prompted"]["input"])
+        self.assertNotIn("Luffy", json.dumps(v), "Google blocks a request that names a character (12 Dec)")
+
+    def test_names_and_minors_never_reach_google(self):
+        from video.letters.voice import designed_voice
+
+        def opener(req, timeout=0):
+            raise AssertionError("no request should be sent")
+
+        self.assertEqual(designed_voice(dict(self.BRIEF, design="A loud teenage boy, raspy."), None, opener), {})
+        self.assertEqual(designed_voice(dict(self.BRIEF, design="Raspy like Monkey D. Luffy."), None, opener), {})
 
     def test_one_design_per_character_then_kept(self):
         import io
@@ -285,6 +294,13 @@ class DesignedVoiceTest(unittest.TestCase):
             again = designed_voice(self.BRIEF, store, opener)
         self.assertEqual((first["id"], again["id"], len(calls)), ("voice_abc", "voice_abc", 1))
         self.assertEqual(designed_voice(dict(self.BRIEF, design=""), store, opener), {}, "no description: library voice")
+
+    def test_a_young_character_gets_a_library_voice_told_who_it_is(self):
+        from video.letters.voice import persona
+
+        p = persona(dict(self.BRIEF, character="Taiki Inomata", design="Taiki is a shy 16-year-old boy with a soft voice."))
+        self.assertNotIn("Taiki", p)
+        self.assertIn("16-year-old boy", p)
 
     def test_a_failed_design_falls_back_to_the_library(self):
         import os

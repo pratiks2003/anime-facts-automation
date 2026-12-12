@@ -6744,6 +6744,92 @@
    "screens": []
   }
  },
+ "thedetectiveisalreadydeadseason2": {
+  "bangumi": {
+   "at": "2026-12-12T10:45:44+00:00",
+   "characters": [
+    {
+     "id": 87295,
+     "image": "https://lain.bgm.tv/pic/crt/l/97/44/87295_crt_2S2iM.jpg?r=1625528554",
+     "name": "シエスタ",
+     "relation": "主角"
+    },
+    {
+     "id": 96312,
+     "image": "https://lain.bgm.tv/pic/crt/l/d3/01/96312_crt_9n7Hh.jpg?r=1621631391",
+     "name": "君塚君彦",
+     "relation": "主角"
+    },
+    {
+     "id": 96318,
+     "image": "https://lain.bgm.tv/pic/crt/l/48/5d/96318_crt_UQeU8.jpg?r=1621631692",
+     "name": "夏凪渚",
+     "relation": "主角"
+    },
+    {
+     "id": 96319,
+     "image": "https://lain.bgm.tv/pic/crt/l/0a/bc/96319_crt_irzIX.jpg?r=1621631794",
+     "name": "斎川唯",
+     "relation": "主角"
+    },
+    {
+     "id": 96320,
+     "image": "https://lain.bgm.tv/pic/crt/l/3b/4c/96320_crt_7iLSd.jpg?r=1621631908",
+     "name": "シャーロット・有坂・アンダーソン",
+     "relation": "主角"
+    },
+    {
+     "id": 190882,
+     "image": "https://lain.bgm.tv/pic/crt/l/e5/a4/190882_crt_k6H6z.jpg",
+     "name": "スカーレット",
+     "relation": "配角"
+    },
+    {
+     "id": 190883,
+     "image": "https://lain.bgm.tv/pic/crt/l/5f/c5/190883_crt_qcZdT.jpg",
+     "name": "ミア",
+     "relation": "配角"
+    }
+   ],
+   "id": 393010
+  },
+  "shikimori": {
+   "at": "2026-12-12T10:45:44+00:00",
+   "id": 52480,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/a423881e081e53d0a4d07ac4f7cf00e2558cd9e9.jpg",
+    "https://shikimori.io/system/screenshots/original/3257486bfb50c9fb22e713ecdca1f11a1b3b3a82.jpg",
+    "https://shikimori.io/system/screenshots/original/4294d1cf692292133c5f250bed11976bfbb6cd55.jpg",
+    "https://shikimori.io/system/screenshots/original/7280e18f65f6275b49867757bdf0b4c659d4532b.jpg",
+    "https://shikimori.io/system/screenshots/original/07af8f2cb58d19ae4c19819d4a178777deef8680.jpg",
+    "https://shikimori.io/system/screenshots/original/0e7c86055d42c91b592485afeadd226293ef5663.jpg",
+    "https://shikimori.io/system/screenshots/original/50fb22c0ec8dbdd471902b6259558f4c372cd65a.jpg",
+    "https://shikimori.io/system/screenshots/original/a3488d43bd174da2c695cbead1b38bf7061cb239.jpg",
+    "https://shikimori.io/system/screenshots/original/84255d0bd86a2d09097c8c467a4834bbb6eb4b5e.jpg",
+    "https://shikimori.io/system/screenshots/original/69faedb71767bfd99f752802f58e71885428ef53.jpg",
+    "https://shikimori.io/system/screenshots/original/2335351f19b9d1e613bc4503efc9196a2c1d395c.jpg",
+    "https://shikimori.io/system/screenshots/original/140b084d5378cfec7a56ee3f2df99daa2eceeaf1.jpg",
+    "https://shikimori.io/system/screenshots/original/d049b7fa34268d748d38f7ca15f5b5be5b8e5858.jpg",
+    "https://shikimori.io/system/screenshots/original/636afe7a168c2b5d64d61c21ca217e512acbd410.jpg",
+    "https://shikimori.io/system/screenshots/original/168e38ab2dd33f36b8ac6d58124b8a87e625a965.jpg",
+    "https://shikimori.io/system/screenshots/original/f2cab27724af743f78094c106660fe4f1c95f4de.jpg",
+    "https://shikimori.io/system/screenshots/original/3bc55b072f10df8fca869a4b7e1c0a54d82f162f.jpg",
+    "https://shikimori.io/system/screenshots/original/7b5bfec341b558988f8dd30cfa1e6a8f1e425660.jpg",
+    "https://shikimori.io/system/screenshots/original/650dd8da10036d91f3604a852aab21ca46329895.jpg",
+    "https://shikimori.io/system/screenshots/original/c824ce51b2c41ba5ad018e98cbc87899cf7016b7.jpg",
+    "https://shikimori.io/system/screenshots/original/f90d23050e8fb015dca6b6f152a5a2c9bfe550d5.jpg",
+    "https://shikimori.io/system/screenshots/original/e839d1b3bb31f03f0b8a977085d0526649b6616b.jpg",
+    "https://shikimori.io/system/screenshots/original/31204ef4ca5d05054ec39e84568db57416a12042.jpg",
+    "https://shikimori.io/system/screenshots/original/05d87757ff16023fa763010325dba9ac63079d19.jpg",
+    "https://shikimori.io/system/screenshots/original/9d363cd7d70788adcf592ea362341abbb1840bdc.jpg",
+    "https://shikimori.io/system/screenshots/original/00cfb19688c3c12880b80c81d2127e6ba5999803.jpg",
+    "https://shikimori.io/system/screenshots/original/0b488f6ef891601e022347ee5d7f1f8e579ab30d.jpg",
+    "https://shikimori.io/system/screenshots/original/25cb170c0084b7ce81decee58a9b6f56728bface.jpg",
+    "https://shikimori.io/system/screenshots/original/e3176d40eeadde86101dcf721c3559a344e9f8be.jpg",
+    "https://shikimori.io/system/screenshots/original/ccbd6c336423c877d2a04d58233b66aa507e8e76.jpg"
+   ]
+  }
+ },
  "therampartsoficeseason2": {
   "bangumi": {
    "aliases": {

@@ -48,16 +48,23 @@ class SpecTest(unittest.TestCase):
                 "emotion": "quiet", "fact_ids": ["NAR-001"]}
         sent = []
 
+        drafts = [letter_json(lines=[line] * 6), letter_json()]
+
         class SF:
+            n = 0
+
             def apex_post(self, path, body):
                 sent.append(body)
                 if body["task"] == "review":
-                    return {"text": json.dumps({"pass": True, "facts_ok": True, "score": 8.5})}
-                return {"text": json.dumps(letter_json(lines=[line] * 6))}
+                    return {"text": json.dumps({"pass": True, "facts_ok": True, "score": 8.5, "problems": []})}
+                draft = drafts[min(self.n, len(drafts) - 1)]
+                self.n += 1
+                return {"text": json.dumps(draft)}
 
         letter, review, calls = write_letter(SF(), {"anime": "Naruto", "facts": []}, FACTS, [])
-        self.assertEqual(len(letter["lines"]), 6, "the best letter is used, not a failed Reel")
+        self.assertEqual(len(letter["lines"]), 3, "the revised in-range letter is used")
         self.assertIn("spoken words", sent[2]["notes"]["problems"][0]["issue"], "the writer is told to cut")
+        self.assertEqual(review["attempts"], {"writer": 2, "critic": 2, "revisions": 1})
 
     def test_a_good_letter_reads_clean(self):
         from video.letters.spec import brief_of, caption_text, normalise
@@ -213,7 +220,7 @@ class FallbackLengthTest(unittest.TestCase):
             def apex_post(self, path, body):
                 if body["task"] == "review":
                     sc = scores[min(self.n - 1, 1)]
-                    return {"text": json.dumps({"pass": False, "facts_ok": True, "score": sc})}
+                    return {"text": json.dumps({"pass": False, "facts_ok": True, "score": sc, "problems": []})}
                 d = drafts[min(self.n, 1)]
                 self.n += 1
                 return {"text": json.dumps(d)}
@@ -431,7 +438,7 @@ class WriterLoopTest(unittest.TestCase):
                    json.dumps(letter_json()),
                    json.dumps({"pass": False, "facts_ok": True, "score": 6.5, "problems": [{"line": 2, "issue": "flat"}]}),
                    json.dumps(letter_json(title="What Jiraiya never told Naruto")),
-                   json.dumps({"pass": True, "facts_ok": True, "score": 8.4})]
+                   json.dumps({"pass": True, "facts_ok": True, "score": 8.4, "problems": []})]
         sent = []
 
         class SF:
@@ -450,7 +457,7 @@ class WriterLoopTest(unittest.TestCase):
         letter (facts confirmed, 7.4) already in hand."""
         from pipeline.letter_reel import write_letter
 
-        replies = [json.dumps(letter_json()), json.dumps({"pass": False, "facts_ok": True, "score": 7.4})]
+        replies = [json.dumps(letter_json()), json.dumps({"pass": False, "facts_ok": True, "score": 7.4, "problems": []})]
 
         class SF:
             def apex_post(self, path, body):
@@ -475,7 +482,7 @@ class WriterLoopTest(unittest.TestCase):
         class SF:
             def apex_post(self, path, body):
                 return {"text": json.dumps(letter_json()) if body["task"] != "review" else
-                        json.dumps({"pass": False, "facts_ok": False, "score": 9})}
+                        json.dumps({"pass": False, "facts_ok": False, "score": 9, "problems": []})}
 
         with self.assertRaises(RuntimeError):
             write_letter(SF(), {"anime": "Naruto", "facts": []}, FACTS, [])
@@ -495,14 +502,58 @@ class WriterLoopTest(unittest.TestCase):
         class SF:
             def apex_post(self, path, body):
                 return {"text": json.dumps(letter_json()) if body["task"] != "review" else json.dumps(
-                    {"pass": False, "facts_ok": False, "score": 8.2, "problems": [
+                    {"pass": True, "facts_ok": False, "score": 8.2, "problems": [
                         {"line": 4, "kind": "fact", "issue": "BCS-001 supports this, so the fact holds"},
                         {"line": 2, "kind": "fact", "unsupported": "kept their distance", "severity": "stretch",
                          "issue": "the facts say unsettled"}]})}
 
         letter, review, calls = write_letter(SF(), {"anime": "Naruto", "facts": []}, FACTS, [])
         self.assertTrue(review["facts_ok"])
+        self.assertTrue(review["pass"])
         self.assertEqual(calls, 2, "passes at once: true facts, score 8.2")
+
+    def test_invented_quote_overrules_facts_ok_and_full_feedback_is_kept(self):
+        from pipeline.letter_reel import LetterReviewError, write_letter
+
+        raw = {"pass": True, "facts_ok": True, "score": 9.5, "problems": [
+            {"line": 2, "kind": "fact", "claim_type": "fact", "unsupported": "he waited in the hospital",
+             "severity": "invented", "issue": "the supplied facts do not show this"}]}
+
+        class SF:
+            def apex_post(self, path, body):
+                return {"text": json.dumps(letter_json()) if body["task"] != "review" else json.dumps(raw)}
+
+        with self.assertRaises(LetterReviewError) as ctx:
+            write_letter(SF(), {"anime": "Naruto", "facts": []}, FACTS, [])
+        report = ctx.exception.report
+        self.assertEqual(report["attempts"], {"writer": 4, "critic": 4, "revisions": 3})
+        self.assertEqual(len(report["history"]), 4)
+        self.assertTrue(report["history"][0]["feedback"]["facts_ok"], "the original critic response is preserved")
+        self.assertIn("he waited in the hospital", report["history"][0]["raw"])
+
+    def test_feelings_and_stretches_do_not_become_invented_facts(self):
+        from pipeline.letter_reel import critic_facts_ok
+
+        self.assertFalse(critic_facts_ok({"facts_ok": True}), "a missing problems array is unchecked")
+        self.assertTrue(critic_facts_ok({"facts_ok": False, "problems": [
+            {"kind": "fact", "claim_type": "feeling", "unsupported": "I missed you", "severity": "invented"}]}))
+        self.assertTrue(critic_facts_ok({"facts_ok": False, "problems": [
+            {"kind": "fact", "claim_type": "fact", "unsupported": "in a hospital bed", "severity": "stretch"}]}))
+        self.assertFalse(critic_facts_ok({"facts_ok": True, "problems": [
+            {"kind": "fact", "unsupported": "", "issue": "this detail is not supported by the facts"}]}))
+
+    def test_critic_false_is_not_overridden_by_a_high_score(self):
+        from pipeline.letter_reel import write_letter
+
+        class SF:
+            def apex_post(self, path, body):
+                return {"text": json.dumps(letter_json()) if body["task"] != "review" else
+                        json.dumps({"pass": False, "facts_ok": True, "score": 9.5, "problems": []})}
+
+        letter, review, calls = write_letter(SF(), {"anime": "Naruto", "facts": []}, FACTS, [])
+        self.assertFalse(review["pass"])
+        self.assertEqual(review["score"], 9.5)
+        self.assertEqual(review["attempts"]["critic"], 4)
 
 
 class LastResortTest(unittest.TestCase):
@@ -521,6 +572,46 @@ class LastResortTest(unittest.TestCase):
                           "a wrong caption cannot be fixed by cutting lines")
         self.assertIsNone(drop_invented_lines(letter_json(), {"problems": [
             {"line": 3, "kind": "fact", "unsupported": "He's you", "severity": "invented"}]}), "never fewer than 3 lines")
+
+
+class LetterGateReportTest(unittest.TestCase):
+    def test_auto_release_requires_both_explicit_gates(self):
+        from pipeline.letter_reel import LOOK_PROMPT, quality_gates, visual_gate
+
+        review = {"pass": True, "facts_ok": True, "attempts": {"writer": 2, "critic": 1}}
+        self.assertIn("must not", LOOK_PROMPT)
+        self.assertIn("ghosted imagery", LOOK_PROMPT)
+        self.assertTrue(quality_gates(review, {"ok": True, "score": 9, "problems": []})["passed"])
+        self.assertFalse(quality_gates(review, {"ok": True, "score": 9,
+                                                "problems": [{"kind": "text", "issue": "cropped text"}]})["passed"])
+        self.assertFalse(visual_gate(None)["passed"])
+        self.assertFalse(visual_gate({"ok": True, "score": 9})["passed"], "missing problems array is unchecked")
+        self.assertFalse(quality_gates(dict(review, **{"pass": False}),
+                                       {"ok": True, "score": 9, "problems": []})["passed"])
+
+    def test_report_exposes_each_shots_image_and_verified_fact_sources(self):
+        from pipeline.letter_reel import shot_report
+        from video.picture_catalogue import remember_source
+
+        path = "/tmp/letter-shot.jpg"
+        image_url = "https://cdn.example.org/official-still.jpg"
+        remember_source(path, image_url, "official")
+        line = {"fact_ids": ["NAR-001"]}
+        report = shot_report([{"line": 0, "word": 0, "who": "Naruto"}], [{"path": path}],
+                             {"lines": [line]}, [{"id": "NAR-001", "title": "Naruto detail",
+                                                  "source_type": "encyclopedia", "source_url": "https://example.org/fact",
+                                                  "verified": True}])
+        self.assertEqual(report[0]["picture_source"], {"provider": "official", "url": image_url})
+        self.assertEqual(report[0]["verified_facts"][0]["source_url"], "https://example.org/fact")
+
+    def test_writer_and_critic_prompts_enforce_words_and_verified_context(self):
+        writer = (ROOT / "force-app/main/default/genAiPromptTemplates/Insta_Letter_Writer.genAiPromptTemplate-meta.xml").read_text()
+        critic = (ROOT / "force-app/main/default/genAiPromptTemplates/Insta_Letter_Critic.genAiPromptTemplate-meta.xml").read_text()
+        self.assertIn("86 or more must be cut", writer)
+        self.assertIn("event or reason stated in the letter must also be supported by a cited fact", writer)
+        self.assertIn("above 85 is a craft failure and pass must be false", critic)
+        self.assertIn("who is absent", critic)
+        self.assertIn("claim_type", critic)
 
 
 class CastingTest(unittest.TestCase):

@@ -20,7 +20,7 @@ MIN_LINES, MAX_LINES = 3, 8
 # words a second (Gemini's pace with pauses, read 10% faster: voice.PACE), so 60-90 words; over MAX_WORDS the writer
 # revises. Measured on 12 letter Reels of 12 Dec: 100-142 words made 52-66 s.
 KON_CHARS = 70
-MAX_WORDS = 90     # over it the writer is asked to cut (test Reel, 12 Dec: 99 words made 48.4 s) (pipeline.letter_reel.write_letter); the letter stays usable
+MAX_WORDS = 85     # the writer and critic target 55-85 spoken words, including narrator lines
 HARD_WORDS = 115   # over it the letter cannot be used at all (~55 s)
 AGES = ("child", "young", "adult", "older")
 PITCHES = ("low", "medium", "high")

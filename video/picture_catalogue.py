@@ -183,6 +183,20 @@ def info(path: Optional[str]) -> Optional[dict]:
 
 
 _INFO: Dict[str, Optional[dict]] = {}
+_SOURCES: Dict[str, dict] = {}
+
+
+def remember_source(path: str, url: str, provider: str = "") -> None:
+    """Keep the original image URL alongside its downloaded file for the render report."""
+    if path and url:
+        from urllib.parse import urlparse
+
+        host = urlparse(url).hostname or ""
+        _SOURCES[str(path)] = {"provider": provider or host, "url": url}
+
+
+def source_for(path: Optional[str]) -> Optional[dict]:
+    return dict(_SOURCES[str(path)]) if path and str(path) in _SOURCES else None
 
 
 def describe(paths: List[str], gemini, anime: str, max_calls: int = MAX_DESCRIBE_CALLS) -> int:

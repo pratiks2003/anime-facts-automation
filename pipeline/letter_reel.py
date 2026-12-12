@@ -111,6 +111,40 @@ def spec_words(letter: dict) -> int:
     return spoken_words(letter)
 
 
+class LetterReviewError(RuntimeError):
+    def __init__(self, message: str, report: dict):
+        super().__init__(message)
+        self.report = report
+
+
+def critic_facts_ok(feedback: dict) -> bool:
+    """Do not let facts_ok=true override a quoted invented claim; feelings and stretches are not fact failures."""
+    raw_problems = feedback.get("problems")
+    if not isinstance(raw_problems, list) or not all(isinstance(p, dict) for p in raw_problems):
+        return False
+    all_problems = raw_problems
+    problems = [p for p in all_problems if p.get("kind") == "fact" and p.get("claim_type") != "feeling"]
+    blocking = []
+    for problem in problems:
+        unsupported = " ".join(str(problem.get("unsupported") or "").split())
+        severity = str(problem.get("severity") or "").strip().lower()
+        issue = str(problem.get("issue") or "").lower()
+        if severity == "stretch":
+            continue
+        confirms = any(term in issue for term in ("supports this", "fact holds", "supported by", "matches the facts"))
+        contradicts = any(term in issue for term in ("not supported", "does not support", "doesn't support",
+                                                      "unsupported", "not hold", "does not match"))
+        if unsupported or not confirms or contradicts:
+            blocking.append(problem)
+    if blocking:
+        return False
+    if problems:
+        return True
+    if any(p.get("kind") == "fact" and p.get("claim_type") == "feeling" for p in all_problems):
+        return True
+    return feedback.get("facts_ok") is True
+
+
 def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], research=None) -> tuple:
     """(letter, critic review, calls). The writer writes, the critic reads, the writer revises up to MAX_REVISIONS.
 
@@ -122,6 +156,9 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
 
     request = dict(request)
     calls = 0
+    writer_attempts = 0
+    critic_attempts = 0
+    history = []
     previous, notes = None, None
     best = None
     researched = research is None
@@ -141,6 +178,7 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
                 "stopping with the letters already written")
             break
         calls += 1
+        writer_attempts += 1
         try:
             letter, repairs = normalise(text, fact_ids, avoid)
         except LetterError as exc:
@@ -173,7 +211,8 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
                 continue
         try:
             review_text = studio(sf, {"task": "review", "anime": request["anime"], "facts": request["facts"],
-                                      "episode": request.get("episode"), "recent": request.get("recent"), "letter": letter,
+                                      "episode": request.get("episode"), "context": request.get("context"),
+                                      "recent": request.get("recent"), "letter": letter,
                                       "forms": FORMS, "character_file": request.get("character_file")})
         except (OSError, RuntimeError) as exc:
             if best is None:
@@ -181,51 +220,58 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
             log(f"the critic did not answer ({type(exc).__name__}); stopping with the letters already reviewed")
             break
         calls += 1
+        critic_attempts += 1
         from video.letters.spec import parse
 
         try:
-            review = parse(review_text)
+            feedback = parse(review_text)
         except LetterError:
-            review = {"pass": False, "facts_ok": False, "score": 0, "notes": "the critic's reply was unreadable"}
-        score = _num(review.get("score"))
-        # A fact problem counts only when the critic quotes words the facts do not support; a "fact" note that ends
-        # with "so the fact holds" must not block a letter (dry run, 12 Dec: four true letters refused that way).
-        flagged = [p for p in (review.get("problems") or []) if isinstance(p, dict) and p.get("kind") == "fact"]
-        wrong = [p for p in flagged if str(p.get("unsupported") or "").strip()
-                 and str(p.get("severity") or "invented").lower() != "stretch"]   # a stretch is a note, not a block
-        review["facts_ok"] = False if wrong else (True if flagged else bool(review.get("facts_ok")))
-        review["pass"] = bool(review["facts_ok"] and (review.get("pass") or score >= 8))
+            feedback = {"pass": False, "facts_ok": False, "score": 0,
+                        "notes": "the critic's reply was unreadable"}
+        score = _num(feedback.get("score"))
+        facts_ok = critic_facts_ok(feedback)
         words = spec_words(letter)
-        if words > MAX_WORDS:   # owner, 12 Dec: 30-45 s Reels. Too long is a note to cut, never the end of the Reel
-            review["pass"] = False
-            review.setdefault("problems", []).insert(0, {
+        raw_problems = feedback.get("problems")
+        revision_problems = list(raw_problems) if isinstance(raw_problems, list) else []
+        if words > MAX_WORDS:
+            revision_problems.insert(0, {
                 "line": 0, "kind": "craft", "issue": f"{words} spoken words: the Reel must run 30 to 45 seconds, "
                 f"55 to 85 words with the opening and closing", "fix": f"cut about {words - 80} words: drop or merge "
                 "the line that repeats another's feeling; keep the hook, the turn and the last line"})
+        passed = facts_ok and feedback.get("pass") is True and words <= MAX_WORDS
+        history.append({"attempt": critic_attempts, "writer_attempt": writer_attempts, "spoken_words": words,
+                        "facts_ok": facts_ok, "pass": passed, "feedback": feedback, "raw": review_text})
+        review = dict(feedback, facts_ok=facts_ok, **{"pass": passed}, critic_feedback=feedback,
+                      attempts={"writer": writer_attempts, "critic": critic_attempts,
+                                "revisions": max(0, writer_attempts - 1)},
+                      history=list(history))
+        if revision_problems != (raw_problems if isinstance(raw_problems, list) else []):
+            review["revision_notes"] = revision_problems
         log(f"letter {attempt + 1}: {letter['form']}/{letter['layout']} '{letter['title']}' - critic {score} "
-            f"facts_ok={review.get('facts_ok')} pass={review.get('pass')}")
-        for prob in (review.get("problems") or [])[:6]:
+            f"facts_ok={facts_ok} pass={passed} words={words}")
+        for prob in revision_problems[:6]:
             if isinstance(prob, dict):
                 log(f"  critic, line {prob.get('line')} ({prob.get('kind')}): {str(prob.get('issue'))[:200]}")
-        # the letter used when none passes: one that fits 30-45 s beats a longer one scored up to a point higher
-        # (test Reel 12 Dec: 102 words at 6.5 was kept over a shorter 6.4 and ran 53.9 s)
-        fit = lambda w, sc: sc + (1.0 if w <= MAX_WORDS else 0.0)
-        if review.get("facts_ok") and (best is None or fit(words, score) > fit(spec_words(best[0]), _num(best[1].get("score")))):
+        if facts_ok and words <= MAX_WORDS and (best is None or score > _num(best[1].get("score"))):
             best = (letter, review)
-        if review.get("pass") and review.get("facts_ok"):
+        if passed:
             return letter, review, calls
-        previous, notes = letter, review
+        previous = letter
+        notes = dict(review, problems=revision_problems)
     if best is not None:
-        log("no letter passed outright; using the best one whose facts the critic confirmed (the gate decides)")
-        return best[0], best[1], calls
-    trimmed = drop_invented_lines(previous, notes)
-    if trimmed is not None:
-        log(f"no letter came back clean; the critic's invented lines were cut ({len(previous['lines']) - len(trimmed['lines'])}),"
-            f" {len(trimmed['lines'])} lines kept (the gate decides)")
-        review = dict(notes, facts_ok=True, **{"pass": False},
-                      notes=str(notes.get("notes") or "") + " | lines cut for invented facts")
-        return trimmed, review, calls
-    raise RuntimeError("no letter with confirmed facts after revisions: " + str((notes or {}).get("problems"))[:600])
+        report = dict(best[1], attempts={"writer": writer_attempts, "critic": critic_attempts,
+                                         "revisions": max(0, writer_attempts - 1)}, history=history)
+        log("no letter passed outright; using the best fact-checked 55-85-word version for review")
+        return best[0], report, calls
+    last = history[-1] if history else {}
+    reason = ("no critic-confirmed factual version after revisions" if not last.get("facts_ok") else
+              "no 55-85-word version after revisions" if last.get("spoken_words", 0) > MAX_WORDS else
+              "the critic did not approve any revised version")
+    report = {"pass": False, "facts_ok": bool(last.get("facts_ok")),
+              "attempts": {"writer": writer_attempts, "critic": critic_attempts,
+                           "revisions": max(0, writer_attempts - 1)},
+              "history": history, "critic_feedback": last.get("feedback"), "gate_reason": reason}
+    raise LetterReviewError(reason, report)
 
 
 def drop_invented_lines(letter, review) -> Optional[dict]:
@@ -268,7 +314,8 @@ def _num(v) -> float:
 LOOK_PROMPT = """You are the last pair of eyes on an Instagram Reel before it is posted: "{title}", a letter {who} never sent,
 read aloud while the words appear over stills from {anime}. Below: frames from the finished video, in order, each
 labelled with the line being read and the moment the writer wanted the picture to show.
-Kon, the channel's masked fox courier with a lantern, may appear: he is part of the design, never a problem.
+Kon, the channel's masked fox courier with a lantern, may appear: his presence is not itself a problem, but he must not
+overlap the letter text, obscure a character's face, or cover another important part of the picture.
 Judge only what a viewer would notice:
 - Is every word readable (size, contrast) and is no text over a face?
 - Does each picture show the right character for its line? That matters most. The exact moment is a wish: another
@@ -276,7 +323,7 @@ Judge only what a viewer would notice:
   that contradicts the line is a problem.
 - No other creator's watermark, logo, title card or burned-in subtitles, and no awkward crop (a face cut in half, the
   subject out of frame)?
-- Does anything look broken (overlapping elements, empty boxes, text cut off)?
+- Does anything look broken (overlapping elements, empty boxes, text cut off, doubled or ghosted imagery)?
 Also say when a picture is not a drawn still from the anime at all: a real photo, the live-action version, cosplay,
 a figure, or another creator's art (kind "not_anime"), or carries a watermark, logo or title card (kind "branded").
 Return ONLY JSON: {{"score": 0-10, "problems": [{{"frame": n, "kind": "not_anime"|"branded"|"wrong_character"|"text"|"other", "issue": str}}], "ok": bool}}
@@ -347,6 +394,51 @@ def remember_bad_pictures(checked: Optional[dict], pictures: List[dict], anime: 
     if n:
         log(f"{n} picture(s) the visual check caught are never used again")
     return n
+
+
+def visual_gate(checked: Optional[dict]) -> dict:
+    if not isinstance(checked, dict):
+        return {"passed": False, "reason": "visual check unavailable", "problems": []}
+    raw_problems = checked.get("problems")
+    problems = [p for p in raw_problems if isinstance(p, dict)] if isinstance(raw_problems, list) else []
+    score = checked.get("score")
+    valid_score = isinstance(score, (int, float)) and not isinstance(score, bool) and 0 <= score <= 10
+    valid = valid_score and isinstance(raw_problems, list) and all(isinstance(p, dict) for p in raw_problems)
+    passed = valid and checked.get("ok") is True and not problems
+    reason = "" if passed else ("; ".join(str(p.get("issue") or p.get("kind") or "visual issue")
+                                           for p in problems) or "visual check did not return a valid affirmative clean result")
+    return {"passed": passed, "score": score, "reason": reason, "problems": problems}
+
+
+def shot_report(shots: List[dict], pictures: List[dict], letter: dict, facts: List[dict]) -> List[dict]:
+    from video.picture_catalogue import source_for
+
+    facts_by_id = {str(f.get("id")): f for f in facts if f.get("id")}
+    out = []
+    for i, shot in enumerate(shots):
+        line_no = int(shot.get("line", -1))
+        line = (letter.get("lines") or [])[line_no] if 0 <= line_no < len(letter.get("lines") or []) else {}
+        picture = pictures[i] if i < len(pictures) else {}
+        cited = []
+        for fact_id in line.get("fact_ids") or []:
+            fact = facts_by_id.get(str(fact_id))
+            if fact:
+                cited.append({k: fact.get(k) for k in ("id", "title", "source_type", "source_url", "verified")})
+        out.append({"shot": i + 1, "line": line_no + 1, "word": shot.get("word"), "who": shot.get("who"),
+                    "picture": picture.get("path"), "picture_source": source_for(picture.get("path")),
+                    "verified_facts": cited})
+    return out
+
+
+def quality_gates(review: dict, checked: Optional[dict]) -> dict:
+    critic_passed = review.get("pass") is True and review.get("facts_ok") is True
+    visual = visual_gate(checked)
+    critic_reason = "" if critic_passed else (
+        "critic did not confirm all facts" if review.get("facts_ok") is not True else "critic did not approve the letter")
+    return {"passed": critic_passed and visual["passed"],
+            "critic": {"passed": critic_passed, "facts_ok": review.get("facts_ok") is True,
+                       "reason": critic_reason, "attempts": review.get("attempts") or {}},
+            "visual": visual}
 
 
 # ------------------------------------------------------------------ music
@@ -473,7 +565,9 @@ def generate(args, sf) -> int:
     recent = recent_letters(sf, exclude=cid)
     avoid = spec.recent_frames([{"Script_JSON__c": json.dumps(r)} for r in recent[:1]])
     facts = [{"id": f["id"], "title": f.get("title") or "", "text": f.get("content") or f.get("fact") or f.get("text") or "",
-              "characters": f.get("characters") or [], "spoiler": f.get("spoiler_level") or ""} for f in plan.facts]
+              "characters": f.get("characters") or [], "spoiler": f.get("spoiler_level") or "",
+              "source_type": f.get("source_type"), "source_url": f.get("source_url"),
+              "verified": f.get("verified")} for f in plan.facts]
     request = {"anime": plan.anime, "plan": {k: directive.get(k) for k in ("topic", "notes", "fix_notes", "hooks", "share_reason") if directive.get(k)},
                "facts": facts, "episode": plan.episode, "context": (plan.context or "")[:3000], "recent": recent,
                "forms": FORMS, "kinds": [{"kind": k, "what": KIND_NOTES.get(k, "")} for k in KINDS], "songs": songs[:40], "music_moods": LIBRARY_MOODS,
@@ -488,9 +582,22 @@ def generate(args, sf) -> int:
         stage("Researching the characters", f"{a} and {b}: fan wiki, AniList, articles")
         found = character_research(sf, plan.anime, a, b, episode_no)
         researched["file"] = (found or {}).get("file") or {}
+        researched["facts"] = (found or {}).get("facts") or []
         return found
 
-    letter, review, calls = write_letter(sf, request, [f["id"] for f in facts], avoid, research=research)
+    try:
+        letter, review, calls = write_letter(sf, request, [f["id"] for f in facts], avoid, research=research)
+    except LetterReviewError as exc:
+        reason = exc.report.get("gate_reason") or str(exc)
+        report = {"format": "Letter", "critic": exc.report,
+                  "quality_gates": {"passed": False, "critic": {"passed": False,
+                                                               "facts_ok": exc.report.get("facts_ok") is True,
+                                                               "attempts": exc.report.get("attempts") or {},
+                                                               "reason": reason},
+                                    "visual": {"passed": False, "reason": "not rendered; visual check not run"}}}
+        sf.reel_update(cid, QA_Issues__c=f"Letter critic gate: {reason}.",
+                       Render_Report__c=json.dumps(report, ensure_ascii=False)[:131000])
+        raise
     letter["anime"] = plan.anime
     if isinstance(plan.episode, dict) and plan.episode.get("number"):
         letter["episode_no"] = plan.episode["number"]   # the first screen says which episode (owner, 12 Dec)
@@ -582,8 +689,15 @@ def generate(args, sf) -> int:
     letter["voice_engine"] = f"{voice.engine}:{voice.voice}"
     planned_yt = directive.get("youtube") if isinstance(directive.get("youtube"), dict) else {}
     letter["youtube"] = dict(planned_yt, **youtube_meta(letter)) or None
+    gates = quality_gates(review, checked)
+    gate_issues = []
+    if not gates["critic"]["passed"]:
+        gate_issues.append(gates["critic"]["reason"])
+    if not gates["visual"]["passed"]:
+        gate_issues.append("visual check: " + gates["visual"]["reason"])
     report = {"format": "Letter", "frame": spec.frame_of(letter), "duration": result["duration"], "voice": letter["voice_engine"],
               "voice_notes": voice.notes, "critic": review, "visual_check": checked, "songs_wanted": letter["songs"],
+              "quality_gates": gates, "shots": shot_report(shots, pictures, letter, facts + researched.get("facts", [])),
               "music": music.credit() if music else None, "pictures": [{k: p.get(k) for k in ("path", "size", "focus")} for p in pictures],
               "urls": {"video": urls.get(f"{cid}.mp4"), "cover": urls.get(f"{cid}.jpg"), "voice": urls.get(f"{cid}-voice.mp4")},
               "trending_audio": dict(song, video_url=urls.get(f"{cid}-voice.mp4")) if song else None}
@@ -597,7 +711,8 @@ def generate(args, sf) -> int:
         "Script_Source__c": "Agentforce", "Music_Choice__c": (music.credit() if music else None),
         "Quality_Score__c": _num(review.get("score")) or None,
         "Edit_Score__c": _num(checked.get("score")) if checked else None,
-        "QA_Issues__c": None,
+        "QA_Issues__c": "; ".join(gate_issues)[:1000] or None,
+        "Hold_Reason__c": ("Quality gates: " + "; ".join(gate_issues)[:900]) if gate_issues else None,
         "Render_Report__c": json.dumps(report, ensure_ascii=False)[:131000],
         "Features__c": json.dumps({"form": letter["form"], "layout": letter["layout"], "kind": letter["kind"],
                                    "voice": voice.engine, "song": bool(song), "lines": len(letter["lines"])})[:255],
@@ -608,9 +723,19 @@ def generate(args, sf) -> int:
     # 6. approval, the gate, the bank or publishing (same rules as every Reel)
     if not truthy(args.auto_approve):
         fields["Approval_Status__c"] = "Pending"
+        if gate_issues:
+            fields["Hold_Reason__c"] = "Quality gates: " + "; ".join(gate_issues)[:900]
         sf.reel_update(cid, **fields)
         sf.job_update(job, Status__c="Succeeded", Stage__c="Waiting for approval", Completed_At__c=now_iso())
         log("rendered; waiting for approval")
+        return 0
+    if not gates["passed"]:
+        reason = "Quality gates: " + "; ".join(gate_issues)[:900]
+        fields["Approval_Status__c"] = "Pending"
+        fields["Hold_Reason__c"] = reason
+        sf.reel_update(cid, **fields)
+        sf.job_update(job, Status__c="Succeeded", Stage__c="Held: letter quality gates", Completed_At__c=now_iso())
+        log(reason)
         return 0
     fields["Approval_Status__c"] = "Auto-Approved"
     if truthy(args.dry_run):

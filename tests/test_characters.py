@@ -70,7 +70,7 @@ class FlowTest(unittest.TestCase):
             def apex_post(self, path, body):
                 sent.append(body)
                 if body["task"] == "review":
-                    return {"text": json.dumps({"pass": True, "facts_ok": True, "score": 8.6})}
+                    return {"text": json.dumps({"pass": True, "facts_ok": True, "score": 8.6, "problems": []})}
                 if body["task"] == "revise":
                     line = {"text": "You called yourself handsome so I would look.", "emotion": "dry",
                             "fact_ids": ["CHR-1"]}
@@ -99,7 +99,7 @@ class FlowTest(unittest.TestCase):
         class SF:
             def apex_post(self, path, body):
                 sent.append(body["task"])
-                return {"text": json.dumps({"pass": True, "facts_ok": True, "score": 8.6}) if body["task"] == "review"
+                return {"text": json.dumps({"pass": True, "facts_ok": True, "score": 8.6, "problems": []}) if body["task"] == "review"
                         else json.dumps(letter_json())}
 
         def broken(a, b):

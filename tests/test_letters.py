@@ -255,6 +255,30 @@ class WriterLoopTest(unittest.TestCase):
         self.assertEqual([b["task"] for b in sent], ["write", "revise", "review", "revise", "review"])
         self.assertEqual(sent[3]["notes"]["problems"][0]["issue"], "flat", "the critic's notes reach the writer")
 
+    def test_a_hung_revision_keeps_the_best_letter(self):
+        """Actions, 12 Dec: Salesforce did not answer the 4th call for 600 s and the whole Reel failed, with a usable
+        letter (facts confirmed, 7.4) already in hand."""
+        from pipeline.letter_reel import write_letter
+
+        replies = [json.dumps(letter_json()), json.dumps({"pass": False, "facts_ok": True, "score": 7.4})]
+
+        class SF:
+            def apex_post(self, path, body):
+                if not replies:
+                    raise TimeoutError("The read operation timed out")
+                return {"text": replies.pop(0)}
+
+        letter, review, calls = write_letter(SF(), {"anime": "Naruto", "facts": []}, FACTS, [])
+        self.assertEqual(review["score"], 7.4)
+        self.assertEqual(calls, 2)
+
+        class Down:
+            def apex_post(self, path, body):
+                raise TimeoutError("The read operation timed out")
+
+        with self.assertRaises(TimeoutError, msg="no letter at all: the run fails as before"):
+            write_letter(Down(), {"anime": "Naruto", "facts": []}, FACTS, [])
+
     def test_never_ships_unconfirmed_facts(self):
         from pipeline.letter_reel import write_letter
 

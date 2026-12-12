@@ -80,7 +80,14 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str]) -> tu
         payload = dict(request, task="write" if previous is None else "revise")
         if previous is not None:
             payload.update(previous=previous, notes=notes)
-        text = studio(sf, payload)
+        try:
+            text = studio(sf, payload)
+        except (OSError, RuntimeError) as exc:   # TimeoutError is an OSError (Actions, 12 Dec: a revise call hung 600 s)
+            if attempt == 0:
+                raise
+            log(f"the writer did not answer revision {attempt} ({type(exc).__name__}: {str(exc)[:120]}); "
+                "stopping with the letters already written")
+            break
         calls += 1
         try:
             letter, repairs = normalise(text, fact_ids, avoid)
@@ -91,9 +98,15 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str]) -> tu
             continue
         for r in repairs:
             log(f"repaired: {r}")
-        review_text = studio(sf, {"task": "review", "anime": request["anime"], "facts": request["facts"],
-                                  "episode": request.get("episode"), "recent": request.get("recent"), "letter": letter,
-                                  "forms": FORMS})
+        try:
+            review_text = studio(sf, {"task": "review", "anime": request["anime"], "facts": request["facts"],
+                                      "episode": request.get("episode"), "recent": request.get("recent"), "letter": letter,
+                                      "forms": FORMS})
+        except (OSError, RuntimeError) as exc:
+            if best is None:
+                raise
+            log(f"the critic did not answer ({type(exc).__name__}); stopping with the letters already reviewed")
+            break
         calls += 1
         from video.letters.spec import parse
 

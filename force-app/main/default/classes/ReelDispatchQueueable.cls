@@ -83,7 +83,8 @@ public with sharing class ReelDispatchQueueable implements Queueable, Database.A
                 inputs.put('slot', c.Slot__c == null ? 'Manual' : c.Slot__c);
                 inputs.put('anime', c.Anime__r == null ? '' : c.Anime__r.Name);
                 inputs.put('topic', c.Topic__c == null ? '' : c.Topic__c);
-                inputs.put('auto_approve', String.valueOf(settings.Auto_Approve__c));
+                // automation off (owner paused posting): every Reel, remakes included, renders and waits Pending
+                inputs.put('auto_approve', String.valueOf(settings.Auto_Approve__c == true && settings.Automation_Enabled__c == true));
             }
             try {
                 GitHubService.dispatchWorkflow(settings.GitHub_Repository__c, workflow, inputs);

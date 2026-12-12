@@ -19,6 +19,8 @@ Director, Senpai eyes/sticker, local drawing and their tests/workflows removed (
    Apothecary (diary/0, visual 8, run 48901018920), Blue Box (phone/2, visual 10, run 48901023541). Critic scores
    7.0-7.5, so the gate may hold Reels. Instagram's licensed search rarely finds scouted songs; fallback is mood-only.
    Owner reviews them; posting resumes only on the owner's OK.
+   INCIDENT: UNSENT-CHECK-2 was posted at 05:46 IST 12 Dec (IG + story, FB, YouTube pTgguD25kdY) by the
+   "no remakes left" rule while automation was off. Hole closed (see change log). Owner decides: keep or delete it.
 2. Owner decisions open: profile picture (pfp_a/b/c, I recommend B); rename the existing IG account or a new one;
    rename YouTube/Facebook channels (owner does it); the Google OAuth app name is still "Senpai Secrets Uploader";
    Carousel still has the old look (rebrand or drop?).

@@ -18,11 +18,9 @@ public with sharing class ShowrunnerEditorCapabilities {
         Result r = new Result();
         String topic = requests.isEmpty() || requests[0].topic == null ? 'all' : requests[0].topic.trim().toLowerCase();
         Map<String, Object> all = load();
-        if (topic == 'effects' || topic == 'style') {
-            Map<String, Object> part = new Map<String, Object>{ 'how_to_request' => all.get('how_to_request') };
-            part.put(topic, all.get(topic));
-            if (topic == 'effects') part.put('effect_colors', all.get('effect_colors'));
-            r.capabilitiesJson = JSON.serialize(part);
+        if (all.containsKey(topic) && topic != 'how_to_request') {
+            // one part of the letter editor's manifest (forms, kinds, always, cannot); anything else = all of it
+            r.capabilitiesJson = JSON.serialize(new Map<String, Object>{ topic => all.get(topic), 'how_to_request' => all.get('how_to_request') });
         } else {
             r.capabilitiesJson = JSON.serialize(all);
         }

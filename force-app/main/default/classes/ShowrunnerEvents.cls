@@ -316,6 +316,9 @@ public with sharing class ShowrunnerEvents {
             if (event.startsWith('EVENT reel_held')) ids.add(event.substringBetween('Reel ', ' '));
         }
         if (ids.isEmpty()) return;
+        // Automation off = the owner paused posting: a held Reel waits for the owner, nothing is approved in code
+        // (12 Dec: a test Reel was posted by this rule while posting was paused).
+        if (InstaAgentConfig.get().Automation_Enabled__c != true) return;
         for (Anime_Content__c c : [SELECT Id, External_Id__c, Slot__c, Hold_Reason__c, QA_Issues__c, Render_Report__c, Remakes__c
                                    FROM Anime_Content__c WHERE External_Id__c IN :ids AND Status__c = 'Rendered'
                                    AND Approval_Status__c = 'Pending' AND Hold_Reason__c != null]) {

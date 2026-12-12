@@ -321,6 +321,22 @@ private class ShowrunnerActionsTest {
     }
 
     @IsTest
+    static void nothingIsApprovedWhilePostingIsPaused() {
+        InstaAgentTestUtil.settings(false, true);
+        insert new Anime_Content__c(Name = 'R6', External_Id__c = 'SR-6', Format__c = 'Letter', Status__c = 'Rendered',
+            Approval_Status__c = 'Pending', Hold_Reason__c = 'Quality score 7.8 is below the bar of 8', Remakes__c = 2,
+            Render_Report__c = '{"fact_check": {"pass": true}}');
+        ShowrunnerEvents.finishOutOfRemakes(new List<String>{ 'EVENT reel_held: Reel SR-6 was held.' });
+        ShowrunnerReelDecision.Request q = new ShowrunnerReelDecision.Request();
+        q.reelId = 'SR-6';
+        q.decision = 'approve';
+        q.reason = 'test';
+        Assert.isTrue(ShowrunnerReelDecision.run(new List<ShowrunnerReelDecision.Request>{ q })[0].outcome.startsWith('Refused: the owner has paused'));
+        Assert.areEqual('Pending', [SELECT Approval_Status__c FROM Anime_Content__c WHERE External_Id__c = 'SR-6'].Approval_Status__c,
+            'automation off: the owner decides');
+    }
+
+    @IsTest
     static void eventsWakeTheShowrunner() {
         Anime_Content__c c = [SELECT Id FROM Anime_Content__c WHERE External_Id__c = 'SR-2'];
         Test.startTest();
@@ -354,9 +370,12 @@ private class ShowrunnerActionsTest {
     @IsTest
     static void editorCapabilitiesAreReadable() {
         ShowrunnerEditorCapabilities.Request q = new ShowrunnerEditorCapabilities.Request();
-        q.topic = 'effects';
+        q.topic = 'effects';   // a topic the letter editor does not have: the whole manifest
         String body = ShowrunnerEditorCapabilities.run(new List<ShowrunnerEditorCapabilities.Request>{ q })[0].capabilitiesJson;
-        Assert.isTrue(body.contains('versus') && body.contains('how_to_request'), body);
+        Assert.isTrue(body.contains('forms') && body.contains('how_to_request'), body);
+        q.topic = 'forms';
+        body = ShowrunnerEditorCapabilities.run(new List<ShowrunnerEditorCapabilities.Request>{ q })[0].capabilitiesJson;
+        Assert.isTrue(body.contains('typewriter') && !body.contains('"cannot"'), body);
         Map<String, Object> d = new Map<String, Object>();
         ShowrunnerEditorCapabilities.addEditing(d, 'not json', '{"all":["letterbox"]}');
         Assert.areEqual('not json', d.get('style'));

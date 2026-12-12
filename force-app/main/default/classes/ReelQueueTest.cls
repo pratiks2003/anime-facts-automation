@@ -298,6 +298,7 @@ private class ReelQueueTest {
 
     @IsTest
     static void outOfRemakesBankReelStaysInTheBank() {
+        InstaAgentTestUtil.settings(true, false);
         Anime_Content__c c = banked(7, null);
         update new Anime_Content__c(Id = c.Id, Remakes__c = ShowrunnerSupport.MAX_REMAKES, Hold_Reason__c = 'Quality score 7.2 is below the bar of 8');
         ShowrunnerEvents.finishOutOfRemakes(new List<String>{ 'EVENT reel_held: Reel ' + [SELECT External_Id__c FROM Anime_Content__c WHERE Id = :c.Id].External_Id__c + ' was rendered but held.' });

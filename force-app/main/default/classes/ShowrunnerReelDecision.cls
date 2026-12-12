@@ -23,6 +23,11 @@ public with sharing class ShowrunnerReelDecision {
         Result r = new Result();
         Anime_Content__c c = ShowrunnerSupport.reel(q.reelId);
         if (q.decision == 'approve') {
+            if (InstaAgentConfig.get().Automation_Enabled__c != true) {
+                r.outcome = 'Refused: the owner has paused posting (automation is off). ' + q.reelId
+                    + ' stays Pending for the owner to review; nothing to do.';
+                return new List<Result>{ r };
+            }
             if (c.Status__c != 'Rendered') {
                 r.outcome = 'Refused: only rendered Reels can be approved (status ' + c.Status__c + ').';
                 return new List<Result>{ r };

@@ -90,7 +90,7 @@
     "episode": 11,
     "thread": "[Spoilers] The Apothecary Diaries Season 3 - Episode 11 Discussion ",
     "replies": 15,
-    "views": 368,
+    "views": 370,
     "top": [
      "Maybe just a theory, but Rikuson seems to know exactly what he is doing and that is to rile Jinshi up. Lahan himself incited MaoMao to have kids with Jinshi and it seems like they ",
      "Maomao unlocking bullet time like she's in Max Payne wasn't on my bingo card but sure lmao. It was very funny how judgemental she was about everything and everyone at the party.",
@@ -146,7 +146,7 @@
     "episode": 10,
     "thread": "[Spoilers] Black Clover 2nd Season - Episode 10 Discussion ",
     "replies": 13,
-    "views": 479,
+    "views": 480,
     "top": [
      "WOAH, this episode was a rollecoaster of emotions",
      "that was so much better than I expected 😭",
@@ -371,19 +371,19 @@
     "episode": 10,
     "thread": "[Spoilers] Firefly Wedding - Episode 10 Discussion",
     "replies": 2,
-    "views": 57,
+    "views": 58,
     "top": [
      "Honestly, I just had to think about this while watching the episode, but I think the discourse from last episode's discussion is so nonsensical imo. \"Oh, this is dangerous because "
     ]
    },
-   "told_episode": 9,
+   "told_episode": 10,
    "latest_facts": 5,
    "beats": [
-    "Shinpei sets a trap for Kotaro",
-    "The drug is meant to break Kotaro's control",
-    "Kotaro hallucinates Satoko but resists",
-    "Jealousy drives Shinpei and Kotaro into violence",
-    "Satoko's confession changes the situation"
+    "Mitsueda offers the truth in exchange for Asagiri's buyout",
+    "The kidnapping is revealed to have been ordered by Satoko's stepmother",
+    "Asagiri tests Satoko before considering the buyout",
+    "Satoko and Shinpei go out on Asagiri's errand",
+    "Their date-like outing deepens Satoko and Shinpei's bond"
    ],
    "adaptation": null
   },
@@ -554,7 +554,7 @@
     "episode": 11,
     "thread": "[Spoilers] Reincarnated as a Sword Season 2 - Episode 11 Discussion",
     "replies": 9,
-    "views": 233,
+    "views": 234,
     "top": [
      "It's crazy how much this season one-upped season 1, like s1 was already peak, but s2 managed to completely surpass it in all categories; Characters, World Building, Plot, Fights, A",
      "This was definitely one of the best fights I seen this year and this season. This episode was really good and the animation was on point imo.",
@@ -731,7 +731,7 @@
     "episode": 11,
     "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 11 Discussion ",
     "replies": 19,
-    "views": 529,
+    "views": 530,
     "top": [
      "Miki's expression also changes in the ED omg!! Her voice acting at the river scene got me bawling daaamn",
      "I loved that this episode focused on Miki and Yota's relationship, and that it didn't kill the mood. That said, I feel like they're rushing the ending a bit, and they skipped Koyuk",
@@ -2554,7 +2554,19 @@
    "show": "Firefly Wedding",
    "episode": 10,
    "aired_at": 1796999400,
-   "tried_at": "2026-12-12T05:58:26+00:00"
+   "tried_at": "2026-12-12T05:58:26+00:00",
+   "searched_at": "2026-12-12T06:58:08+00:00",
+   "searches": 1,
+   "search_result": "found: animeartmagazine.com (found by Exa)",
+   "facts": [
+    "FW-012",
+    "FW-013",
+    "FW-014",
+    "FW-015",
+    "FW-016"
+   ],
+   "url": "https://animeartmagazine.com/firefly-wedding-episode-10-fan-reactions/",
+   "source": "animeartmagazine.com (found by Exa)"
   },
   "204650:11": {
    "show": "TOUGEN ANKI: Nikko Kegon Falls Arc",
@@ -2572,7 +2584,7 @@
    "source": "fan wiki"
   }
  },
- "updated_at": "2026-12-12T06:49:46+00:00",
+ "updated_at": "2026-12-12T06:58:08+00:00",
  "adaptations": {
   "178083:10": {
    "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -2840,19 +2852,23 @@
   }
  },
  "last_run": {
-  "at": "2026-12-12T06:49:46+00:00",
-  "only": "Black Clover Season 2",
-  "ingested": {},
-  "searched": [],
+  "at": "2026-12-12T06:58:08+00:00",
+  "only": "Firefly Wedding",
+  "ingested": {
+   "Firefly Wedding ep 10": 5
+  },
+  "searched": [
+   "Firefly Wedding ep 10: 5 facts from animeartmagazine.com (found by Exa)"
+  ],
   "search_budget": {
    "day": "2026-12-12",
-   "used": 6
+   "used": 7
   },
   "errors": []
  },
  "search_budget": {
   "day": "2026-12-12",
-  "used": 6
+  "used": 7
  },
  "bridges": {
   "updated_at": "2026-12-11T10:57:57+00:00",

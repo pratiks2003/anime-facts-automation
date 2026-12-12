@@ -233,6 +233,13 @@ def library_music(mood: str, seed: str, cache: Path, recent: List[str]):
     return pick_music("Letter", lib, seed, cache, recent)
 
 
+def voice_store(sf) -> dict:
+    """Where the characters' designed voice ids are kept (Agent_Playbook__c "designed_voices", a few KB)."""
+    from pipeline.growth import _get, _put
+
+    return {"get": lambda: _get(sf, "designed_voices") or {}, "put": lambda v: _put(sf, "designed_voices", v)}
+
+
 def instagram_song(letter: dict, sf, cid: str) -> Optional[dict]:
     """The writer's songs, then the scout's other songs of the letter's mood, by exact name in Instagram's licensed
     catalogue (GitHub Actions only, rule 3). Never the trending list (owner, 12 Dec). None = the free-music cut."""
@@ -330,7 +337,8 @@ def generate(args, sf) -> int:
     work.mkdir(parents=True, exist_ok=True)
     stage("Voicing", "Casting a voice from the writer's brief")
     voice = voice_letter([{"text": l["text"], "say": l["say"], "emotion": l["emotion"]} for l in letter["lines"]],
-                         spec.brief_of(letter), INTRO[letter["form"]], work, seed=int(cid[-6:], 36) if cid[-6:].isalnum() else 0)
+                         spec.brief_of(letter), INTRO[letter["form"]], work, seed=int(cid[-6:], 36) if cid[-6:].isalnum() else 0,
+                         store=voice_store(sf))
     log(f"voice: {voice.engine} {voice.voice}" + (f" (after: {' | '.join(voice.notes)})" if voice.notes else ""))
     stage("Pictures", "Story fit first, then quality; never a picture used before")
     gemini = Gemini.from_env()

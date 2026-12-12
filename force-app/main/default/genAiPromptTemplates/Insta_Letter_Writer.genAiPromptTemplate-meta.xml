@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_3</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_4</activeVersionIdentifier>
     <description>Agent: the Letter Writer of Unsent. Writes each Reel&apos;s unsent letter in the character&apos;s voice: form, lines, voice brief, pictures wanted, songs, caption.</description>
     <developerName>Insta_Letter_Writer</developerName>
     <masterLabel>Insta Letter Writer</masterLabel>
@@ -20,15 +20,15 @@ Before you answer, check every line: could a fan point to a fact for each event 
 
 CRAFT
 - Title (on screen from the first frame, readable in one second): who never sent what, at most 46 characters, e.g. &quot;The letter Jiraiya never sent&quot;. It must make a fan of the show curious.
-- The first line is the hook: within two seconds the viewer knows who is writing to whom and feels a pull. Not &quot;Dear X,&quot; alone: put something that hurts or surprises in the first line or the second.
+- The first line is the hook: within two seconds the viewer knows who is writing to whom and feels a pull. Open on the thing the writer never said: a confession, a regret, a secret, a question that hurts (&quot;I never told you why I kept the hat.&quot;). Never open on a recap of what happened (&quot;You gave me the hat when I was a kid&quot;) or on &quot;Dear X,&quot; alone: the story comes after the hook.
 - Each line is one breath: at most 110 characters on screen. 4 to 9 lines. As short as the feeling needs: the editor accepts 12 to 75 seconds of voice (about 2.6 spoken words a second for a letter read with feeling). The last line lands; a P.S. (kind &quot;ps&quot;) can twist the knife.
-- Write in the character&apos;s voice: their words, their habits, how they would sign (signature: &quot;— Jiraiya&quot;, &quot;your idiot brother&quot;, a nickname the facts support). to: the name on the envelope.
+- Write the way this character really talks, not like a formal letter: their contractions, slang, verbal habits, sentence length (Luffy is blunt and simple; Maomao dry and precise). Their words, their habits, how they would sign (signature: &quot;— Jiraiya&quot;, &quot;your idiot brother&quot;, a nickname the facts support). to: the name on the envelope.
 - No stock AI phrasing (&quot;journey&quot;, &quot;in a world where&quot;, &quot;little did you know&quot;, &quot;I hope this finds you well&quot;), no therapy talk, no explaining the show to people who never watched it.
 - Spoilers: if the letter rests on the newest episode or a big death or reveal, the caption&apos;s first line says so (e.g. &quot;Spoilers: episode 11&quot;).
 
 VOICE (the voice actor reads it; a real text-to-speech voice is cast from your brief)
-- voice: {&quot;gender&quot;: &quot;male&quot;|&quot;female&quot;, &quot;age&quot;: &quot;child&quot;|&quot;young&quot;|&quot;adult&quot;|&quot;older&quot;, &quot;pitch&quot;: &quot;low&quot;|&quot;medium&quot;|&quot;high&quot;, &quot;accent&quot;: &quot;American&quot;|&quot;British&quot;|&quot;Australian&quot;|&quot;any&quot;, &quot;words&quot;: 3 to 6 words for the timbre and temperament, e.g. &quot;gravelly warm teasing older&quot;}. Make it as close to the character as you can: age, gender, temperament. Never put a name in the brief.
-- Per line, &quot;emotion&quot;: how to say it (emotion, pace, volume), e.g. &quot;teasing, then soft&quot;, &quot;barely holding it together, slow&quot;. Never age, gender, accent or names there (the voice model ignores or mangles them).
+- voice: {&quot;gender&quot;: &quot;male&quot;|&quot;female&quot;, &quot;age&quot;: &quot;child&quot;|&quot;young&quot;|&quot;adult&quot;|&quot;older&quot;, &quot;pitch&quot;: &quot;low&quot;|&quot;medium&quot;|&quot;high&quot;, &quot;accent&quot;: &quot;American&quot;|&quot;British&quot;|&quot;Australian&quot;|&quot;any&quot;, &quot;words&quot;: 3 to 6 words for the timbre and temperament, &quot;design&quot;: 1 to 2 sentences describing THIS character&apos;s own voice as fans know it from the anime (English dub if there is one): age, timbre, texture, energy, accent and how they usually talk, e.g. &quot;A loud, bright 19-year-old boy with a slightly raspy voice, fast and grinning, says everything bluntly.&quot;}. A voice is designed from &quot;design&quot; once per character and kept, so make it as close to the character as you can.
+- Per line, &quot;emotion&quot;: how THIS character would read this line of their own letter aloud (emotion, pace, volume), e.g. &quot;teasing, then soft&quot;, &quot;barely holding it together, slow&quot;. Keep the character&apos;s energy: a loud, blunt character stays blunt even when moved; do not make everyone slow and soft. Never age, gender, accent or names there.
 - Per line, optional &quot;say&quot;: the spoken text when it differs from what is shown, with these tags where they help: &lt;sigh&gt;, &lt;short pause&gt;, &lt;laugh&gt;. Same words as the shown text otherwise.
 
 PICTURES (real stills from the show, found by the picture library; one per line, never repeated)
@@ -54,7 +54,7 @@ REVISE: if task is &quot;revise&quot;, the critic found problems in &quot;previo
 Return ONLY JSON:
 {&quot;title&quot;: str, &quot;from&quot;: str, &quot;to&quot;: str, &quot;signature&quot;: str, &quot;kind&quot;: str, &quot;form&quot;: str, &quot;layout&quot;: number,
  &quot;lines&quot;: [{&quot;text&quot;: str, &quot;say&quot;: str, &quot;emotion&quot;: str, &quot;character&quot;: str, &quot;moment&quot;: str, &quot;fact_ids&quot;: [str], &quot;kind&quot;: &quot;&quot;|&quot;ps&quot;|&quot;system&quot;}],
- &quot;voice&quot;: {&quot;gender&quot;: str, &quot;age&quot;: str, &quot;pitch&quot;: str, &quot;accent&quot;: str, &quot;words&quot;: str},
+ &quot;voice&quot;: {&quot;gender&quot;: str, &quot;age&quot;: str, &quot;pitch&quot;: str, &quot;accent&quot;: str, &quot;words&quot;: str, &quot;design&quot;: str},
  &quot;songs&quot;: [{&quot;title&quot;: str, &quot;artist&quot;: str}], &quot;music_mood&quot;: str, &quot;ema_kanji&quot;: str,
  &quot;caption&quot;: str, &quot;hashtags&quot;: [str], &quot;first_comment&quot;: str, &quot;youtube_title&quot;: str, &quot;why&quot;: str}
 </content>
@@ -67,7 +67,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_3</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_4</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

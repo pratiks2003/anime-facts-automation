@@ -39,7 +39,8 @@ class SpecTest(unittest.TestCase):
         self.assertIn("#naruto #jiraiya", caption_text(letter))
         brief = brief_of(letter)
         self.assertEqual((brief["gender"], brief["pitch"]), ("male", "low"))
-        self.assertNotIn("Jiraiya", json.dumps(brief), "no names in the voice brief (Google's guidance)")
+        self.assertEqual(brief["character"], "Jiraiya", "the name goes to the one-time voice design (owner, 12 Dec)")
+        self.assertNotIn("Jiraiya", brief["words"], "never in the library words or the per-line style")
 
     def test_refuses_what_would_be_wrong_on_screen_or_untrue(self):
         from video.letters.spec import LetterError, normalise
@@ -250,6 +251,52 @@ class LastResortTest(unittest.TestCase):
                           "a wrong caption cannot be fixed by cutting lines")
         self.assertIsNone(drop_invented_lines(letter_json(), {"problems": [
             {"line": 3, "kind": "fact", "unsupported": "He's you", "severity": "invented"}]}), "never fewer than 3 lines")
+
+
+class DesignedVoiceTest(unittest.TestCase):
+    BRIEF = {"gender": "male", "pitch": "medium", "accent": "any", "words": "bright", "character": "Monkey D. Luffy",
+             "anime": "One Piece", "design": "A loud, bright 19-year-old boy with a slightly raspy voice."}
+
+    def test_the_request_describes_the_character(self):
+        from video.letters.voice import design_body
+
+        v = design_body(self.BRIEF)["voice"]
+        self.assertTrue(design_body(self.BRIEF)["store"])
+        self.assertEqual((v["type"], v["gender"], v["language_code"]), ("prompted", "male", "en-US"))
+        self.assertIn("raspy", v["prompted"]["input"])
+        self.assertIn("Monkey D. Luffy from the anime One Piece", v["prompted"]["input"])
+
+    def test_one_design_per_character_then_kept(self):
+        import io
+        import os
+        from unittest import mock
+
+        from video.letters.voice import designed_voice
+
+        box, calls = {}, []
+
+        def opener(req, timeout=0):
+            calls.append(json.loads(req.data))
+            return io.BytesIO(json.dumps({"id": "voice_abc"}).encode())
+
+        store = {"get": lambda: dict(box), "put": lambda v: box.update(v)}
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "k"}):
+            first = designed_voice(self.BRIEF, store, opener)
+            again = designed_voice(self.BRIEF, store, opener)
+        self.assertEqual((first["id"], again["id"], len(calls)), ("voice_abc", "voice_abc", 1))
+        self.assertEqual(designed_voice(dict(self.BRIEF, design=""), store, opener), {}, "no description: library voice")
+
+    def test_a_failed_design_falls_back_to_the_library(self):
+        import os
+        from unittest import mock
+
+        from video.letters.voice import designed_voice
+
+        def opener(req, timeout=0):
+            raise OSError("quota")
+
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "k"}):
+            self.assertEqual(designed_voice(self.BRIEF, None, opener), {})
 
 
 class TakeTest(unittest.TestCase):

@@ -376,13 +376,19 @@ class InstagramClient:
         return str(self._request("POST", f"{media_id}/comments", {"message": message[:2200]}).get("id") or "")
 
     def online_followers(self) -> Dict[str, int]:
-        """Followers online by hour (0-23, account time zone, last day). Needs 100+ followers."""
+        """Followers online by hour (0-23, account time zone), averaged over the days Instagram has data for.
+        Needs 100+ followers. Meta returns several days; the newest is often still empty (data lags up to 48 h),
+        so every day with data counts, not just the last one."""
         data = self._request("GET", f"{self.user_id}/insights", {"metric": "online_followers", "period": "lifetime"})
-        for row in data.get("data") or []:
-            values = row.get("values") or []
-            if values and isinstance(values[-1].get("value"), dict):
-                return {str(k): int(v) for k, v in values[-1]["value"].items()}
-        return {}
+        days = [v.get("value") for row in data.get("data") or [] for v in row.get("values") or []]
+        days = [d for d in days if isinstance(d, dict) and d]
+        if not days:
+            return {}
+        total: Dict[str, float] = {}
+        for d in days:
+            for k, v in d.items():
+                total[str(k)] = total.get(str(k), 0) + float(v or 0)
+        return {k: round(v / len(days)) for k, v in sorted(total.items(), key=lambda kv: int(kv[0]))}
 
     def follower_demographics(self, breakdown: str, timeframe: str = "this_month") -> Dict[str, int]:
         """Followers by country / city / age / gender (top 45 per Meta; needs 100+ followers; data up to 48 h late).

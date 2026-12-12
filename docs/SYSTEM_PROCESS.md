@@ -250,3 +250,4 @@ Python executes and reports back.
 - 11 Dec 2026: Edit Director live: template Insta_Edit_Director _3, EditStudioResource (+test, permission set), kit audit/grid/strings, recorder, composite renderer, Senpai eyes + gobble ending replace the sticker, reel.yml installs Chromium, EditorCapabilities (edit_director, senpai), render report edit_director, Showrunner v59 (Planner brief steers built scenes; Editor reads edit_director).
 - 11 Dec 2026: Script Writer _19 + Creative Director _9 deployed with tools/deploy_prompts.py: face, PAY IT OFF, NEWCOMER, SHARE rules now live (verified by retrieving from the org).
 - 11 Dec 2026: document created from the full scan (no code changed).
+- 12 Dec 2026: Instagram audience hours: online_followers now averages every day Instagram has data for (the newest day is usually empty, so nothing was ever stored) and logs when it gets nothing. metrics.yml manual run has "refresh_audience" to fetch now.

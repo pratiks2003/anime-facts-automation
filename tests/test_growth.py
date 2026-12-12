@@ -31,6 +31,14 @@ class GrowthTests(unittest.TestCase):
         from pipeline.growth import sync_audience_hours
         self.assertEqual(sync_audience_hours(FakeIG(), FakeSF({}))["21"], 120)
 
+    def test_online_followers_uses_every_day_with_data(self):
+        from integrations.instagram import InstagramClient
+        c = InstagramClient("t", user_id="1")
+        c._request = lambda *a, **k: {"data": [{"values": [{"value": {"0": 10, "23": 30}}, {"value": {"0": 20, "23": 50}}, {"value": {}}]}]}
+        self.assertEqual(c.online_followers(), {"0": 15, "23": 40})
+        c._request = lambda *a, **k: {"data": [{"values": [{"value": {}}]}]}
+        self.assertEqual(c.online_followers(), {})
+
     def test_first_comment_and_caption(self):
         from pipeline.growth import first_comment, search_caption
         script = {"anime": "One Piece", "scenes": [{"role": "outro", "narration": "Follow for more. Would Luffy beat him?"}]}

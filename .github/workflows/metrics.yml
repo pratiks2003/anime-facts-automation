@@ -7,6 +7,11 @@ on:
     - cron: "47 6 * * *"   # 12:17 IST, before the midday plan
     - cron: "47 12 * * *"  # 18:17 IST, before the evening plan
   workflow_dispatch:
+    inputs:
+      refresh_audience:
+        description: "Refresh audience hours + demographics now, even if fresh"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -45,7 +50,7 @@ jobs:
         run: python -m pipeline.mission
       - name: Growth data - audience hours + demographics (refreshes when older than 20 h)
         if: always()
-        run: python -m pipeline.growth daily
+        run: python -m pipeline.growth daily ${{ inputs.refresh_audience && '--force' || '' }}
       - name: Early warning (Instagram token / API access) - once a day
         if: always() && (github.event_name == 'workflow_dispatch' || github.event.schedule == '47 1 * * *')
         run: python -m pipeline.health

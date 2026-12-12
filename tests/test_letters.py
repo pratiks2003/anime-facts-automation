@@ -357,6 +357,15 @@ class TimingAndPicturesTest(unittest.TestCase):
         self.assertGreater(t["sign_at"][0], 9.0)
         self.assertGreaterEqual(t["take"], t["sign_at"][1] + 1.0)
 
+    def test_every_frame_moment_is_available_for_render_checks(self):
+        from video.letters.render import frame_times
+
+        times = frame_times({"take": 13.02}, fps=30)
+        self.assertEqual(len(times), 391)
+        self.assertEqual(times[0], 0.0)
+        self.assertEqual(times[-1], 13.0)
+        self.assertGreater(len(times), 13 * 30)
+
     def test_chooser_ranks_fit_then_quality_and_never_repeats(self):
         from PIL import Image
 

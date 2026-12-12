@@ -130,7 +130,7 @@ class Writer {
     // biggest size that keeps the scrolling gentle: at most ~1.6 views of text, never under minSize
     let size = o.size;
     const count = s => lines.reduce((n, l) => n + this.wrap(l.words, s, width).length, 0) + (signature ? 1 : 0);
-    while (size > o.minSize && count(size) * size * o.lh > view * (o.fit || 1.6)) size -= 1;   // fit 1 = never scroll
+    while (size > o.minSize && count(size) * size * o.lh > view * (o.fit || 1.35)) size -= 1;   // fit 1 = never scroll
     // a single word wider than the box (a long name) shrinks the text instead of spilling out
     lines.forEach(l => l.words.forEach(w => { while (size > o.minSize * .8 && textWidth(this.font(size), w.w) > width) size -= 1; }));
     this.size = size; this.lineH = Math.round(size * o.lh);
@@ -177,7 +177,10 @@ class Writer {
       const want = Math.max(0, r.y + this.lineH + this.o.pad[1] - this.o.box.h + 4);
       if (want > s) { const k = eio(seg(t, r.a - .35, r.a + .15)); s = lerp(s, want, k); }
     });
-    return s;
+    // Never let the inner content translate beyond its final page. This turns overflow into a bounded page
+    // instead of letting later accumulated lines leak below the paper and platform safe area.
+    const max = Math.max(0, this.total - this.o.box.h);
+    return cl(s, 0, max);
   }
   revealed(row, t) {   // px of the row written by time t
     let px = 0;

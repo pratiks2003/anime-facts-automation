@@ -106,6 +106,13 @@ def check_times(config: dict) -> List[float]:
     return sorted(set(round(t, 3) for t in times))
 
 
+def frame_times(config: dict, fps: int = FPS) -> List[float]:
+    """Every frame the final Reel can encode, not only a few representative moments."""
+    total = float(config["take"])
+    n = int(np.ceil(total * fps))
+    return [round(i / fps, 6) for i in range(n)]
+
+
 # ----------------------------------------------------------------------------------------------------- recording
 def browser_channel() -> Optional[str]:
     """Locally the installed Chrome; on GitHub Actions Playwright's own Chromium (reel.yml installs it)."""
@@ -197,6 +204,12 @@ def record(page: Path, video_out: Path, cover_out: Path, config: dict, fps: int 
                         snap = base64.b64encode(pg.screenshot(type="jpeg", quality=90)).decode()
                         pg.evaluate(f"window.setSnapshot('data:image/jpeg;base64,{snap}')")
                     pg.evaluate(f"window.draw({t})")
+                    frame_issues = pg.evaluate(f"window.audit({t})")
+                    if frame_issues:
+                        raise LetterRenderError(
+                            f"the letter failed its own checks at {t:.2f}s: "
+                            + "; ".join(dict.fromkeys(frame_issues))[:1500]
+                        )
                     shot = pg.screenshot(type="jpeg", quality=90)
                     enc.stdin.write(shot)
                     if i % fps == 0 or i == n - 1:

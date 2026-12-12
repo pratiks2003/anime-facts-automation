@@ -27,7 +27,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Install headless browser (the letter page test renders every form and layout)
-        run: python -m playwright install --with-deps chromium
+        run: sudo grep -ls packages.microsoft.com /etc/apt/sources.list.d/* | xargs -r sudo rm -f; python -m playwright install --with-deps chromium   # Microsoft's apt mirror (unused here) sometimes 403s
       - name: Validate knowledge base
         run: python -m rag.validate
       - name: Unit tests

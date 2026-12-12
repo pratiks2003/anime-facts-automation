@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install FFmpeg
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        run: sudo grep -ls packages.microsoft.com /etc/apt/sources.list.d/* | xargs -r sudo rm -f; sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg   # Microsoft's apt mirror (unused here) sometimes 403s
       - name: Fetch new audio
         env:
           IN_DETAIL: ${{ inputs.detail }}

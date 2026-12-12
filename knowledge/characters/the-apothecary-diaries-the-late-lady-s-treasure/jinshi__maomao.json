@@ -1,0 +1,133 @@
+{
+ "anime": "The Apothecary Diaries: The Late Lady’s Treasure",
+ "from": "Jinshi",
+ "to": "Maomao",
+ "episode": 1,
+ "fetched_at": "2026-12-12T23:39:16.932935+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Jinshi",
+    "voice": [],
+    "core": [
+     {
+      "point": "He holds authority in the inner palace and operates at its center.",
+      "evidence": "Jinshi is the eunuch in charge of the affairs of the inner palace.",
+      "page": 1
+     },
+     {
+      "point": "He is marked by striking beauty that affects nearly everyone around him.",
+      "evidence": "He is described as having a face capable even of outshining the consorts in beauty, amazing women and men alike.",
+      "page": 1
+     },
+     {
+      "point": "He is drawn to Maomao because of her mind and energy.",
+      "evidence": "has taken an interest to Maomao's intelligence and active demeanor.",
+      "page": 1
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "He notices Maomao enough to single out her intelligence and demeanor.",
+      "evidence": "has taken an interest to Maomao's intelligence and active demeanor.",
+      "page": 1
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Maomao",
+    "voice": [],
+    "core": [
+     {
+      "point": "She is an apothecary shaped by the red light district and by caring work.",
+      "evidence": "Maomao works as an apothecary in the red light district, helping her mentor and father Luomen in caring for its residents",
+      "page": 2
+     },
+     {
+      "point": "Her roots matter to her. She comes from the Verdigris Hall and that world stays part of her.",
+      "evidence": "with special attention given to the Verdigris Hall brothel, where she was born and was initially raised.",
+      "page": 2
+     },
+     {
+      "point": "She is trapped in palace service, but her curiosity keeps pulling her toward problems.",
+      "evidence": "Not allowed to leave, her curious personality and skills begin to rope her into mysterious problems",
+      "page": 2
+     },
+     {
+      "point": "She acts when people are in danger and uses her skill to find answers.",
+      "evidence": "So when imperial heirs fall ill, she decides to step in and find a cure!",
+      "page": 3
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She is not suited to quiet obedience inside the palace.",
+      "evidence": "But she wasn’t meant for a compliant life among royalty.",
+      "page": 3
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "Jinshi takes an interest in Maomao after noticing her intelligence and active nature.",
+     "evidence": "has taken an interest to Maomao's intelligence and active demeanor.",
+     "page": 1
+    },
+    {
+     "point": "Maomao's move to the inner court creates the setting where their connection begins.",
+     "evidence": "she gets kidnapped and sold to be a common servant in the inner court of the imperial palace",
+     "page": 2
+    },
+    {
+     "point": "Maomao intervenes when imperial heirs fall ill, which draws Jinshi's attention.",
+     "evidence": "So when imperial heirs fall ill, she decides to step in and find a cure! This catches the eye of Jinshi",
+     "page": 3
+    },
+    {
+     "point": "Jinshi advances Maomao after seeing what she can do.",
+     "evidence": "This catches the eye of Jinshi, a handsome palace official who promotes her.",
+     "page": 3
+    }
+   ],
+   "views": [
+    {
+     "point": "Jinshi sees Maomao as intelligent and active, not just another servant.",
+     "evidence": "has taken an interest to Maomao's intelligence and active demeanor.",
+     "page": 1
+    },
+    {
+     "point": "Maomao appears to be someone Jinshi notices because she solves problems others cannot.",
+     "evidence": "This catches the eye of Jinshi, a handsome palace official who promotes her.",
+     "page": 3
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later film-specific travel, treasure, hostage, and review details because the pages do not make clear whether those events occur within episode 1 of this anime."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://anilist.co/search/characters?search=Jinshi",
+   "title": "Jinshi (AniList)"
+  },
+  {
+   "n": 2,
+   "url": "https://anilist.co/search/characters?search=Maomao",
+   "title": "Maomao (AniList)"
+  },
+  {
+   "n": 3,
+   "url": "https://www.youtube.com/watch?v=P-KrFzucWhE",
+   "title": "The Apothecary Diaries: The Late Lady’s Treasure - Official Trailer (2027)"
+  },
+  {
+   "n": 4,
+   "url": "https://note.com/amenokoutei/n/n7364cd93a5cb?hl=en",
+   "title": "Jinseikakiiro's Movie Review: The Apothecary Diaries: The Secret Treasure of the Late Consort | The story is 95% the same, but the impression was different (contains spoilers)｜雨の皇帝！！@じんせいかきいろのエンジョイゲームタイム"
+  }
+ ]
+}

@@ -160,7 +160,7 @@ const REVEAL = (function () {
     <linearGradient id="rvRoll" x1="0" x2="1"><stop offset="0" stop-color="#cdbf9f"/><stop offset=".5" stop-color="#f8f0de"/><stop offset="1" stop-color="#bfae8a"/></linearGradient>
     <linearGradient id="rvRollV" x1="0" x2="1"><stop offset="0" stop-color="#c9b994"/><stop offset=".5" stop-color="#faf3e2"/><stop offset="1" stop-color="#b8a682"/></linearGradient>
     <filter id="rvBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="12"/></filter>
-    <linearGradient id="rvShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07050a" stop-opacity=".78"/><stop offset=".22" stop-color="#07050a" stop-opacity=".5"/><stop offset=".4" stop-color="#07050a" stop-opacity=".08"/><stop offset=".75" stop-color="#07050a" stop-opacity=".1"/><stop offset="1" stop-color="#07050a" stop-opacity=".6"/></linearGradient>
+    <linearGradient id="rvShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07050a" stop-opacity=".55"/><stop offset=".35" stop-color="#07050a" stop-opacity=".35"/><stop offset="1" stop-color="#07050a" stop-opacity=".75"/></linearGradient>
     <linearGradient id="rvRollH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdbf9f"/><stop offset=".5" stop-color="#f8f0de"/><stop offset="1" stop-color="#bfae8a"/></linearGradient>
   </defs>`;
 
@@ -184,10 +184,7 @@ const REVEAL = (function () {
   function cover(C, fade) {
     if (fade <= 0) return '';
     const first = (C.lines && C.lines[0] && C.pics[C.lines[0].pic]) || C.pics[0];
-    // owner, 12 Dec: not a black screen: the show's own picture, sharp, with the name and episode over it
-    const fx = first && first.focus ? first.focus[0] : .5, fy = first && first.focus ? first.focus[1] : .4;
-    const align = `x${fx < .38 ? 'Min' : fx > .62 ? 'Max' : 'Mid'}Y${fy < .38 ? 'Min' : fy > .62 ? 'Max' : 'Mid'}`;
-    let out = first ? `<image href="${esc(first.src)}" x="0" y="0" width="540" height="960" preserveAspectRatio="${align} slice" opacity="${fade.toFixed(3)}"/>` +
+    let out = first ? `<image href="${esc(first.src)}" x="-40" y="-40" width="620" height="1040" preserveAspectRatio="xMidYMid slice" filter="url(#rvBlur)" opacity="${(.85 * fade).toFixed(3)}"/>` +
       `<rect width="540" height="960" fill="url(#rvShade)" opacity="${fade.toFixed(3)}"/>` : '';
     const name = (C.anime || '').trim().toUpperCase();
     if (name) {
@@ -196,11 +193,6 @@ const REVEAL = (function () {
         out += `<text x="${CX}" y="${118 + size + i * size * 1.08}" text-anchor="middle" font-family="Mincho" font-weight="700" font-size="${size}" letter-spacing="${(size * .12).toFixed(1)}" fill="#fff6e6" opacity="${fade.toFixed(3)}" style="paint-order:stroke" stroke="rgba(0,0,0,.55)" stroke-width="4">${esc(l)}</text>`;
       });
       const y = 118 + size + (lines.length - 1) * size * 1.08 + 44;
-      if (C.episode) {   // "EPISODE 7": this Reel is about the newest episode
-        const label = esc(String(C.episode).toUpperCase()), w = textWidth('700 17px Mincho', label) + label.length * 2.4 + 34;
-        out += `<g opacity="${fade.toFixed(3)}"><rect x="${(CX - w / 2).toFixed(1)}" y="${(y + 22).toFixed(1)}" width="${w.toFixed(1)}" height="32" rx="16" fill="#b3202f"/>` +
-          `<text x="${CX}" y="${(y + 44).toFixed(1)}" text-anchor="middle" font-family="Mincho" font-weight="700" font-size="17" letter-spacing="2.4" fill="#fff6e6">${label}</text></g>`;
-      }
       if (C.title) out += `<text x="${CX}" y="${y}" text-anchor="middle" font-family="Hand" font-weight="700" font-size="27" fill="#f2d9a6" opacity="${fade.toFixed(3)}" style="paint-order:stroke" stroke="rgba(0,0,0,.5)" stroke-width="3">${esc(C.title)}</text>`;
     }
     return out;

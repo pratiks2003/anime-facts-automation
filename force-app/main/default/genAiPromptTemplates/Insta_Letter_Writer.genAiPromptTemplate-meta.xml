@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_10</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_9</activeVersionIdentifier>
     <description>Agent: the Letter Writer of Unsent. Writes each Reel&apos;s unsent letter in the character&apos;s voice: form, lines, voice brief, pictures wanted, songs, caption.</description>
     <developerName>Insta_Letter_Writer</developerName>
     <masterLabel>Insta Letter Writer</masterLabel>
@@ -21,7 +21,7 @@ Before you answer, check every line: could a fan point to a fact for each event 
 CRAFT
 - Title (on screen from the first frame, readable in one second): who never sent what, at most 46 characters, e.g. &quot;The letter Jiraiya never sent&quot;. It must make a fan of the show curious.
 - The narrator&apos;s opening tells who is writing to whom; the letter&apos;s first line is where it starts to hurt, so it must pull. Open on the thing the writer never said: a confession, a regret, a secret, a question that hurts (&quot;I never told you why I kept the hat.&quot;). Never open on a recap of what happened (&quot;You gave me the hat when I was a kid&quot;) or on &quot;Dear X,&quot; alone: the story comes after the hook.
-- Each line is one breath: at most 110 characters on screen. 4 to 6 lines. The whole Reel runs 30 to 45 seconds (owner, 12 Dec): 60 to 90 spoken words in all, opening and closing included (the editor refuses over 100). Short is not thin: every line must do a job the others do not (a detail only this character would know, a turn, a confession), never two lines with the same feeling. Build to the last line; it lands, or a P.S. (kind &quot;ps&quot;) twists the knife. If a line can be cut without losing anything, cut it.
+- Each line is one breath: at most 110 characters on screen. 4 to 9 lines. As short as the feeling needs: the editor accepts 12 to 75 seconds of voice (about 2.6 spoken words a second for a letter read with feeling). The last line lands; a P.S. (kind &quot;ps&quot;) can twist the knife.
 - Write the way this character really talks, not like a formal letter: their contractions, slang, verbal habits, sentence length (Luffy is blunt and simple; Maomao dry and precise). Their words, their habits, how they would sign (signature: &quot;— Jiraiya&quot;, &quot;your idiot brother&quot;, a nickname the facts support). to: the name on the envelope.
 - No stock AI phrasing (&quot;journey&quot;, &quot;in a world where&quot;, &quot;little did you know&quot;, &quot;I hope this finds you well&quot;), no therapy talk, no explaining the show to people who never watched it.
 - Spoilers: if the letter rests on the newest episode or a big death or reveal, the caption&apos;s first line says so (e.g. &quot;Spoilers: episode 11&quot;).
@@ -71,7 +71,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_10</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_9</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

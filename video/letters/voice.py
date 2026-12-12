@@ -31,7 +31,6 @@ CATALOG = ROOT / "assets" / "voices" / "gemini_catalog.json"
 SR = 24000
 MAX_GAP = .7       # s: a pause longer than this between two lines is shortened to KEEP_GAP (owner, 12 Dec: the 0.9-1.6 s
 KEEP_GAP = .5      # gaps Gemini leaves between turns sounded like artificial pauses; a sentence break is ~0.5 s)
-PACE = 1.10        # owner, 12 Dec: "a little fast reading ... will keep the viewer attached": 10% faster, same pitch
 TAG_RE = re.compile(r"<[^<>]{1,30}>")
 KOKORO = {("male", "low"): "bm_george", ("male", "medium"): "am_michael", ("male", "high"): "am_puck",
           ("female", "low"): "af_bella", ("female", "medium"): "af_heart", ("female", "high"): "af_heart",
@@ -243,29 +242,6 @@ def trim_pauses(words: List[List[dict]], audio: np.ndarray, frame: float = .02) 
                 w["e"] = round(float(min(w["e"], (a + voiced[-1] + 1) * frame + .05)), 3)
 
 
-def quicken(audio: np.ndarray, words: List[List[dict]], pace: float) -> np.ndarray:
-    """The take read `pace` times faster without changing the voice's pitch (FFmpeg atempo); word times follow."""
-    if abs(pace - 1) < .005 or not len(audio):
-        return audio
-    import subprocess
-    import tempfile
-
-    import soundfile as sf
-
-    with tempfile.TemporaryDirectory() as d:
-        src, dst = Path(d) / "in.wav", Path(d) / "out.wav"
-        sf.write(str(src), audio.astype(np.float32), SR)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-af", f"atempo={pace:.3f}",
-                        "-ar", str(SR), "-ac", "1", str(dst)], check=True, capture_output=True)
-        out, _ = sf.read(str(dst), dtype="float32")
-    if out.ndim > 1:
-        out = out.mean(axis=1)
-    for line in words:
-        for w in line:
-            w["s"], w["e"] = round(w["s"] / pace, 3), round(w["e"] / pace, 3)
-    return out.astype(np.float32)
-
-
 def voice_letter(lines: List[dict], brief: dict, intro: float, work: Path, seed: int = 0,
                  delivery: str = "", opening: Optional[dict] = None, closing: Optional[dict] = None) -> VoiceTrack:
     """Voice the letter in one take: the narrator's opening, the letter's lines, the narrator's closing.
@@ -292,7 +268,6 @@ def voice_letter(lines: List[dict], brief: dict, intro: float, work: Path, seed:
             audio = audio[max(0, s - int(.05 * SR)): e + int(.25 * SR)]
             words = time_words(spoken, audio)
             audio = tighten(audio, words)
-            audio = quicken(audio, words, PACE)
             check_take(spoken, words, audio)
             first = words[len(head)][0]["s"] if words[len(head)] else 0.0
             shift = max(.25, intro - first)   # the opening plays over the form appearing; the writing starts after

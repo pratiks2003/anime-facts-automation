@@ -64,6 +64,24 @@ def span(total: float, length: float = HOOK_SECONDS) -> Optional[tuple]:
     return round(start, 2), round(length, 2)
 
 
+def picture_box(video: Path, start: float, length: float) -> Optional[str]:
+    """"w:h:x:y" of the moving picture inside the frame. Distributors post 9:16 Reels with a wide episode clip between
+    black bars (test Reel 12 Dec: the "square" hook was a strip with the bars). None when there are no bars."""
+    import re
+    import subprocess
+
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-ss", str(start), "-t", str(length), "-i", str(video), "-vf",
+                          "cropdetect=limit=24:round=2:reset=0", "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
+    boxes = re.findall(r"crop=(\d+):(\d+):(\d+):(\d+)", out)
+    if not boxes:
+        return None
+    w, h, x, y = (int(v) for v in boxes[-1])
+    size = re.search(r"Stream.*Video.*?(\d{2,5})x(\d{2,5})", out)
+    if size and w * h >= .92 * int(size.group(1)) * int(size.group(2)):
+        return None   # no bars worth cutting
+    return f"{w}:{h}:{x}:{y}" if w > 80 and h > 80 else None
+
+
 def middle_cut(url: str, cache: Path) -> Optional[Path]:
     """Download one official Reel, cut the hook from its middle (square, whole width, no sound), delete the source."""
     import shutil
@@ -74,7 +92,9 @@ def middle_cut(url: str, cache: Path) -> Optional[Path]:
     try:
         video = download(url, work)
         part = span(duration_of(video)) if video else None
-        return cut(video, part[0], part[1], cache, "none", fit="square") if part else None
+        if not part:
+            return None
+        return cut(video, part[0], part[1], cache, "none", fit="square", box=picture_box(video, *part))
     finally:
         shutil.rmtree(work, ignore_errors=True)  # source videos are never kept
 

@@ -202,7 +202,11 @@ const REVEAL = (function () {
   }
   function cover(C, fade, clip = 0) {
     if (fade <= 0) return '';
-    const first = (C.lines && C.lines[0] && C.pics[C.lines[0].pic]) || C.pics[0];
+    // the first line's picture, unless its face is unknown and a later line's is known (test Reel 12 Dec: a picture
+    // with no face point was zoomed on its middle: only robes)
+    const known = P => P && P.focus && !(P.focus[0] === .5 && P.focus[1] === .4);
+    const order = (C.lines || []).map(l => C.pics[l.pic]).filter(Boolean);
+    const first = order.find(known) || order[0] || C.pics[0];
     // owner, 12 Dec: not a black screen: the show's own picture, sharp, with the name and episode over it
     const fx = first && first.focus ? first.focus[0] : .5, fy = first && first.focus ? first.focus[1] : .4;
     const align = `x${fx < .38 ? 'Min' : fx > .62 ? 'Max' : 'Mid'}Y${fy < .38 ? 'Min' : fy > .62 ? 'Max' : 'Mid'}`;
@@ -213,7 +217,8 @@ const REVEAL = (function () {
       // a wide picture filled to the screen height cannot move up: zoom in (at most 1.6x) until the face can reach y=300
       // (test Reel 12 Dec, second time: the ema hung over Maomao's mouth)
       const base = Math.max(540 / first.w, 960 / first.h);
-      const sc = Math.max(base * 1.04, Math.min(base * 1.6, 680 / (Math.max(.15, 1 - fy) * first.h))), iw = first.w * sc, ih = first.h * sc;
+      const sc = known(first) ? Math.max(base * 1.04, Math.min(base * 1.6, 680 / (Math.max(.15, 1 - fy) * first.h))) : base * 1.04;
+      const iw = first.w * sc, ih = first.h * sc;
       const ix = Math.min(0, Math.max(540 - iw, 270 - fx * iw)), iy = Math.min(0, Math.max(960 - ih, 300 - fy * ih));
       img = `<image href="${esc(first.src)}" x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" preserveAspectRatio="none" opacity="${fade.toFixed(3)}"/>`;
     }

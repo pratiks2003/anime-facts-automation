@@ -46,6 +46,19 @@ EXTRA_QUERIES = {
     "trailer": ["epic trailer", "trailer music", "cinematic trailer hybrid", "dramatic trailer", "action trailer"],
 }
 
+# Letter moods (Unsent, 12 Dec 2026: "make sure the bg music is nice and gives the feel"). A letter is read over this
+# music, so: instrumental only, soft enough to sit under a voice (piano, strings, guitar, music box, ambient).
+LETTER_QUERIES = {
+    "tender": ["soft piano", "gentle piano", "tender piano", "calm piano solo", "intimate acoustic guitar", "lullaby"],
+    "bittersweet": ["bittersweet piano", "melancholic piano", "piano strings emotional", "reflective piano", "wistful"],
+    "sad": ["sad piano", "sad strings", "sorrow cello", "grief piano", "tragic strings", "lament"],
+    "warm": ["warm acoustic", "heartwarming", "acoustic guitar gentle", "feel good acoustic", "cozy"],
+    "nostalgic": ["nostalgic piano", "music box", "lofi piano", "memories piano", "nostalgic ambient", "childhood"],
+    "hopeful": ["hopeful piano", "uplifting piano", "inspiring strings", "hopeful cinematic", "new beginning"],
+    "tense": ["tense strings", "suspense piano", "dark piano", "ominous ambient", "dramatic tension"],
+}
+VOCAL_WORDS = ("vocal", "voice", "singing", "singer", "sung", "rap", "lyric", "feat.", "feat ", "song with", "acapella")
+
 # Moods whose tracks mostly live on Freesound/ccMixter without the "music" category tag.
 UNCATEGORIZED = {"phonk"}
 
@@ -110,6 +123,8 @@ def collect(ov: Openverse, queries: dict, kind: str, per_key: int, out_dir: Path
                 dur = (r.get("duration") or 0) / 1000
                 if kind == "music" and (dur < 50 or banned(r)):
                     continue
+                if kind == "music" and key in LETTER_QUERIES and any(w in text_of(r) for w in VOCAL_WORDS):
+                    continue   # a voice already reads the letter
                 if kind == "sfx" and (not 0.2 <= dur <= 6 or r.get("license") != "cc0"):
                     continue
                 if kind == "music" and r.get("license") not in ("cc0", "by", "pdm"):
@@ -161,7 +176,7 @@ def main() -> int:
         extra = [t.strip() for t in args.search.split(",") if t.strip()]
         old = json.loads(INDEX.read_text()) if INDEX.exists() else {"music": [], "sfx": []}
         added = {"music": [], "sfx": []}
-        for kind, names, known, per in (("music", args.only, {**MUSIC_QUERIES, **EXTRA_QUERIES}, args.per_mood),
+        for kind, names, known, per in (("music", args.only, {**MUSIC_QUERIES, **EXTRA_QUERIES, **LETTER_QUERIES}, args.per_mood),
                                        ("sfx", args.only_sfx, SFX_QUERIES, args.per_role)):
             wanted = {n.strip().lower() for n in names.split(",") if n.strip()}
             if not wanted:

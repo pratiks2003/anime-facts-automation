@@ -134,26 +134,27 @@ def segments(video: Path, skip_head: float, skip_tail: float, max_segments: int)
     return out
 
 
-def cut(video: Path, start: float, length: float, cache: Path, grading: str, fit=False) -> Optional[Path]:
+def cut(video: Path, start: float, length: float, cache: Path, grading: str, fit=False, box: Optional[str] = None) -> Optional[Path]:
     """fit=False: cropped to fill 9:16. fit=True: shown whole across the width (a square or wide clip keeps all of its
     picture) over a blurred, darkened copy of itself (owner, 12 Dec: square clips are usable now)."""
-    key = hashlib.sha1(f"{video.name}|{start}|{length}|{grading}|{fit}".encode()).hexdigest()[:12]
+    key = hashlib.sha1(f"{video.name}|{start}|{length}|{grading}|{fit}|{box}".encode()).hexdigest()[:12]
     folder = cache / f"clip_{key}"
     if folder.exists() and any(folder.glob("*.jpg")):
         return folder
     folder.mkdir(parents=True, exist_ok=True)
     grade = GRADE.get(grading, 'null')
+    bars = f"crop={box}," if box else ""   # box: the picture inside black bars (video.letters.hook.picture_box)
     if fit:
         # fit="square": a wide clip is first cut to a centred square, so it fills the width at 1080x1080 instead of a
         # thin 1080x608 strip (test Reel 12 Dec: the hook clip was a small band between black bars)
         square = "crop='min(iw,ih)':ih," if fit == "square" else ""
-        graph = (f"[0:v]fps={FPS},split[a][b];"
+        graph = (f"[0:v]{bars}fps={FPS},split[a][b];"
                  f"[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=28:2,eq=brightness=-0.22[bg];"
                  f"[b]{square}scale=1080:1920:force_original_aspect_ratio=decrease:flags=lanczos,{grade}[fg];"
                  f"[bg][fg]overlay=(W-w)/2:(H-h)/2[out]")
         args = ["-filter_complex", graph, "-map", "[out]"]
     else:
-        args = ["-vf", f"fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,{grade}"]
+        args = ["-vf", f"{bars}fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,{grade}"]
     result = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-t", str(length), "-i", str(video), "-an",
                              *args, "-q:v", "3", str(folder / "%03d.jpg")], capture_output=True)
     if result.returncode != 0 or len(list(folder.glob("*.jpg"))) < int(MIN_CLIP * FPS * 0.8):

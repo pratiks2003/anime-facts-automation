@@ -43,7 +43,7 @@ FORMAT_MOODS: Dict[str, List[str]] = {
     "Season Preview": ["trailer", "epic", "hype"],
     "Just Announced": ["news", "hype"],
 }
-MOOD_ALIASES = {"sad": "emotional", "default": "epic"}
+MOOD_ALIASES = {"default": "epic"}   # "sad" is its own letter mood since 12 Dec
 
 
 def load_index(path: Path = INDEX) -> dict:

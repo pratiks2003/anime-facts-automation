@@ -168,6 +168,35 @@ class NotATemplateTest(unittest.TestCase):
         self.assertIn("- fresh:", c)
 
 
+class LetterMusicTest(unittest.TestCase):
+    """Owner, 12 Dec: "make sure the bg music is nice and gives the feel"; 9 letters went out silent when every
+    emotional track had been used lately."""
+
+    def test_a_used_up_mood_falls_to_the_nearest_feeling(self):
+        from unittest import mock
+
+        from pipeline import letter_reel
+
+        index = {"music_release": "music-library", "music": [
+            {"id": "t1", "key": "tender", "title": "Soft One", "file": "a.mp3"},
+            {"id": "w1", "key": "warm", "title": "Warm One", "file": "b.mp3"},
+            {"id": "b1", "key": "battle", "title": "Drums", "file": "c.mp3"}]}
+        with mock.patch("video.audio_library.load_index", return_value=index), \
+                mock.patch("video.audio_library.fetch", side_effect=lambda e, tag, cache: Path("/tmp") / e["file"]):
+            got = letter_reel.library_music("tender", "seed", Path("/tmp"), ["Soft One - x"])
+            self.assertEqual(got.title, "Warm One", "a fresh warm track, not the tender one heard last week")
+            got = letter_reel.library_music("romantic", "seed", Path("/tmp"), [])
+            self.assertEqual(got.title, "Soft One", "romantic is played as tender")
+
+    def test_the_writer_is_offered_letter_moods(self):
+        from pipeline.letter_reel import LIBRARY_MOODS, NEAR_MOODS
+
+        for m in ("tender", "bittersweet", "sad", "warm", "nostalgic", "hopeful", "tense"):
+            self.assertIn(m, LIBRARY_MOODS)
+        self.assertNotIn("phonk", LIBRARY_MOODS, "no trap beat under a letter")
+        self.assertTrue(all(n in LIBRARY_MOODS for v in NEAR_MOODS.values() for n in v))
+
+
 class CatalogTest(unittest.TestCase):
     def test_catalogue_matches_the_page(self):
         from video.letters import catalog

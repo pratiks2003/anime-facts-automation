@@ -143,6 +143,24 @@ class HookClipTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": ""}):
             self.assertEqual(find("Naruto", 20, [], Path(tempfile.mkdtemp())), [])
 
+    @unittest.skipUnless(__import__("shutil").which("ffmpeg"), "needs ffmpeg")
+    def test_black_bars_are_cut_away(self):
+        """Test Reel 12 Dec: a 9:16 Crunchyroll Reel with the episode between black bars made a thin strip."""
+        import subprocess
+
+        from video.letters.hook import picture_box
+
+        d = Path(tempfile.mkdtemp())
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=720x405:d=4:r=30", "-vf",
+                        "pad=720:1280:0:437:black", "-pix_fmt", "yuv420p", str(d / "bars.mp4")], check=True)
+        w, h, x, y = (int(v) for v in picture_box(d / "bars.mp4", 1.0, 2.0).split(":"))
+        self.assertEqual(w, 720)
+        self.assertLess(abs(h - 405), 6)
+        self.assertLess(abs(y - 437), 6)
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=720x1280:d=4:r=30", "-pix_fmt",
+                        "yuv420p", str(d / "full.mp4")], check=True)
+        self.assertIsNone(picture_box(d / "full.mp4", 1.0, 2.0), "no bars, no crop")
+
     def test_cut_from_the_middle(self):
         from video.letters.hook import span
 

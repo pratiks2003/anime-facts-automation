@@ -21,9 +21,18 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 MAX_REVISIONS = 3
-LIBRARY_MOODS = ["emotional", "epic", "mystery", "playful", "hype", "battle", "trailer", "phonk"]
-MOOD_TO_LIBRARY = {"bittersweet": "emotional", "nostalgic": "emotional", "hopeful": "emotional", "romantic": "emotional",
-                   "calm": "emotional", "dark": "mystery", "sad": "emotional"}
+# the free music under a letter (owner, 12 Dec: "make sure the bg music is nice and gives the feel"): moods made for
+# letters first (tools/build_audio_library.LETTER_QUERIES), then the older ones for a loud or funny letter
+LIBRARY_MOODS = ["tender", "bittersweet", "sad", "warm", "nostalgic", "hopeful", "tense", "emotional", "playful", "mystery",
+                 "epic", "battle"]
+MOOD_TO_LIBRARY = {"romantic": "tender", "calm": "tender", "gentle": "tender", "melancholic": "bittersweet",
+                   "wistful": "bittersweet", "grief": "sad", "heartwarming": "warm", "funny": "playful", "dark": "tense",
+                   "suspense": "tense", "uplifting": "hopeful"}
+# when every track of a mood was used lately: the nearest feeling, never a silent letter or a battle drum under a goodbye
+NEAR_MOODS = {"tender": ["warm", "nostalgic", "bittersweet"], "bittersweet": ["nostalgic", "sad", "emotional"],
+              "sad": ["bittersweet", "emotional"], "warm": ["tender", "hopeful"], "nostalgic": ["bittersweet", "tender"],
+              "hopeful": ["warm", "emotional"], "tense": ["mystery"], "emotional": ["bittersweet", "sad"],
+              "playful": ["warm"], "mystery": ["tense"], "epic": ["hopeful"], "battle": ["epic"]}
 SONG_VOLUME = {"audio_volume": 32, "video_volume": 100}   # the letter is the point: the song sits under the voice
 
 
@@ -324,8 +333,16 @@ def remember_bad_pictures(checked: Optional[dict], pictures: List[dict], anime: 
 def library_music(mood: str, seed: str, cache: Path, recent: List[str]):
     from video.audio_library import pick_music
 
-    lib = MOOD_TO_LIBRARY.get(mood, mood if mood in LIBRARY_MOODS else "emotional")
-    return pick_music("Letter", lib, seed, cache, recent)
+    from video.audio_library import load_index, music_candidates
+
+    lib = MOOD_TO_LIBRARY.get(mood, mood if mood in LIBRARY_MOODS else "bittersweet")
+    index = load_index()
+    for m in [lib] + NEAR_MOODS.get(lib, []):   # a fresh track of a near feeling beats a track heard last week
+        if music_candidates("Letter", m, recent, index):
+            if m != lib:
+                log(f"music: every {lib} track was used lately; a {m} one instead")
+            return pick_music("Letter", m, seed, cache, recent, index=index)
+    return pick_music("Letter", lib, seed, cache, recent, index=index)
 
 
 NARRATOR_KEY = "narrator_voice"

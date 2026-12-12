@@ -196,6 +196,19 @@ class AudioLibraryTests(unittest.TestCase):
         from video.audio_library import pick_music
         self.assertIsNone(pick_music("Who Would Win", "", "seed", Path("/nonexistent"), picker=lambda c: None, index=self.INDEX))
 
+    def test_every_track_used_lately_reuses_the_oldest_instead_of_silence(self):
+        import tempfile
+        from video.audio_library import pick_music
+        index = {"music": [{"id": "x", "key": "emotional", "title": "Rain Piano", "file": "x.mp3"},
+                           {"id": "y", "key": "emotional", "title": "Paper Moon", "file": "y.mp3"}], "sfx": []}
+        with tempfile.TemporaryDirectory() as d:
+            for f in ("x.mp3", "y.mp3"):
+                (Path(d) / f).write_bytes(b"0" * 4000)
+            recent = ["Rain Piano by A (CC BY)", "Paper Moon by B (CC BY)"]   # newest first: Paper Moon is the older one
+            got = pick_music("Letter", "emotional", "seed", Path(d), recent, index=index)
+        self.assertIsNotNone(got, "a repeat beats a Reel with no music")
+        self.assertEqual(got.title, "Paper Moon")
+
     def test_sfx_events_follow_density(self):
         from video.audio_library import sfx_events
         shots = [0.0, 2.5, 5.0, 7.5, 10.0, 12.5]

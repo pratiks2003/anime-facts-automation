@@ -102,9 +102,18 @@ def pick_music(format_name: str, mood: str, seed: str, cache: Path, recent: Sequ
     """Library track for this Reel; None when the Supervisor says nothing fits (or the library is empty)."""
     index = index if index is not None else load_index()
     candidates = music_candidates(format_name, mood, recent, index)
+    reused = False
+    if not candidates and recent:
+        # every track of this mood was used lately: the one used longest ago beats a Reel with no music
+        # (12 Dec: 8 emotional tracks, all in the last 20 Reels -> 9 letters went out silent)
+        def last_use(e):
+            hits = [i for i, r in enumerate(recent) if is_recent(e, [r])]   # recent is newest first
+            return min(hits) if hits else len(recent)
+        candidates = sorted(music_candidates(format_name, mood, (), index), key=last_use, reverse=True)[:3]
+        reused = True
     if not candidates:
         return None
-    start = int(hashlib.sha1(seed.encode()).hexdigest(), 16) % len(candidates)
+    start = 0 if reused else int(hashlib.sha1(seed.encode()).hexdigest(), 16) % len(candidates)   # a reuse: oldest first
     order = candidates[start:] + candidates[:start]
     if picker is not None:
         try:

@@ -1,0 +1,128 @@
+{
+ "anime": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+ "from": "Lucy Steel",
+ "to": "Steven Steel",
+ "episode": null,
+ "fetched_at": "2026-12-12T18:58:26.001017+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Lucy Steel",
+    "voice": [],
+    "core": [
+     {
+      "point": "She is presented as kind, intelligent, gentle, and loyal to Steven.",
+      "evidence": "Lucy Steel is the wife of Steven Steel, the organizer of the Steel Ball Run race. Lucy is a kind, intelligent, and gentle girl who is extremely loyal to her husband.",
+      "page": 1
+     },
+     {
+      "point": "Her outward meekness hides courage, resourcefulness, and determination.",
+      "evidence": "Although she appears nervous and meek, Lucy is incredibly courageous, resourceful, and determined.",
+      "page": 1
+     },
+     {
+      "point": "Her marriage to Steven is based on trust and respect, not a usual romance.",
+      "evidence": "Their marriage is soon revealed to be an arrangement based on mutual trust and respect, explaining their unconventional relationship.",
+      "page": 3
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "Her loyalty to Steven reads as deep devotion she may not state plainly.",
+      "evidence": "Lucy is a kind, intelligent, and gentle girl who is extremely loyal to her husband.",
+      "page": 1
+     },
+     {
+      "point": "She trusts and respects Steven enough to build an unconventional marriage with him.",
+      "evidence": "Their marriage is soon revealed to be an arrangement based on mutual trust and respect, explaining their unconventional relationship.",
+      "page": 3
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Steven Steel",
+    "voice": [],
+    "core": [
+     {
+      "point": "He is defined by building and running the Steel Ball Run event.",
+      "evidence": "Steven Steel, the man behind the Steel Ball Run event.",
+      "page": 2
+     },
+     {
+      "point": "He is tied to organization and management rather than combat.",
+      "evidence": "The “storage” format (size 20 cm) fits the organization/management vibe, and it’s a nice change from prizes focused only on fights.",
+      "page": 2
+     },
+     {
+      "point": "His marriage with Lucy is framed as mutual trust and respect.",
+      "evidence": "Their marriage is soon revealed to be an arrangement based on mutual trust and respect, explaining their unconventional relationship.",
+      "page": 3
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "He appears to value Lucy as a trusted partner within an unconventional bond.",
+      "evidence": "Their marriage is soon revealed to be an arrangement based on mutual trust and respect, explaining their unconventional relationship.",
+      "page": 3
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "They are husband and wife, with Steven as race organizer.",
+     "evidence": "Lucy Steel is the wife of Steven Steel, the organizer of the Steel Ball Run race.",
+     "page": 1
+    },
+    {
+     "point": "Their marriage is an arrangement grounded in trust and respect.",
+     "evidence": "Their marriage is soon revealed to be an arrangement based on mutual trust and respect, explaining their unconventional relationship.",
+     "page": 3
+    },
+    {
+     "point": "Lucy is directly tied to the race organization through Steven.",
+     "evidence": "Lucy Steel is directly tied to the Steel Ball Run’s organization through Steven Steel, and her role quickly becomes central to the plot.",
+     "page": 2
+    }
+   ],
+   "views": [
+    {
+     "point": "Lucy sees Steven as the husband she is loyal to.",
+     "evidence": "Lucy is a kind, intelligent, and gentle girl who is extremely loyal to her husband.",
+     "page": 1
+    },
+    {
+     "point": "Lucy and Steven share mutual trust and respect in their marriage.",
+     "evidence": "Their marriage is soon revealed to be an arrangement based on mutual trust and respect, explaining their unconventional relationship.",
+     "page": 3
+    },
+    {
+     "point": "Steven can be read as seeing Lucy as part of the Steel side around him.",
+     "evidence": "Seeing her in MASTERLISE (and at 21 cm) is a strong call: we’re not just doing “the racers”—we’re covering the Steel side too.",
+     "page": 2
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later plot material, power details, conspiracies, and actions involving other characters because the pages do not clearly separate what happens before or after the allowed anime material."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://anilist.co/search/characters?search=Lucy%20Steel",
+   "title": "Lucy Steel (AniList)"
+  },
+  {
+   "n": 2,
+   "url": "https://www.kuji-collection.com/en/news/ichiban-kuji-jojo-s-bizarre-adventure-steel-ball-run-the-2026-lottery-that-puts-johnny-gyro-and-diego-in-masterlise",
+   "title": "Ichiban Kuji JoJo’s Bizarre Adventure Steel Ball Run: the 2026 lottery that puts Johnny, Gyro and Diego in MASTERLISE - Kuji-Collection"
+  },
+  {
+   "n": 3,
+   "url": "https://www.sportskeeda.com/anime/the-character-design-evolution-jojo-s-bizarre-adventure-steel-ball-run-explained",
+   "title": "The character design evolution in JoJo's Bizarre Adventure: Steel Ball Run, explained"
+  }
+ ]
+}

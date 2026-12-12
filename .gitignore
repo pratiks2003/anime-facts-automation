@@ -73,3 +73,7 @@ force-app/main/default/platformEventSubscriberConfigs/
 
 # Chatterbox narration voice: its own venv (requirements-chatterbox.txt)
 .venv-chatterbox/
+
+# this Mac's picture memory from local test runs
+assets/picture_memory/local.jsonl
+assets/rejected_pictures/local.jsonl

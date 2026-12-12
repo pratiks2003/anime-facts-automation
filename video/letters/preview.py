@@ -16,7 +16,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Dict, List, Optional
 
-from .render import KIT, LetterRenderError, browser_channel, check_times, page_config, plan_timing, write_page
+from .render import KIT, LetterRenderError, browser_channel, check_times, frame_times, page_config, plan_timing, write_page
 
 SAMPLE = {
     "title": "The letter Jiraiya never sent", "to": "Naruto", "signature": "— Jiraiya",
@@ -69,6 +69,8 @@ def sheet(form: str, layout: int, pictures: List[dict], work: Path, browser) -> 
         if not pg.evaluate("window.ready"):
             return None, problems + pg.evaluate("window.BUILD_ERRORS")
         for t in check_times(config):
+            problems += [f"{t:.2f}s: {x}" for x in pg.evaluate(f"window.audit({t})")]
+        for t in frame_times(config):
             problems += [f"{t:.2f}s: {x}" for x in pg.evaluate(f"window.audit({t})")]
         up = float(pg.evaluate("window.pictureUpscale()"))
         if up > 1.6:

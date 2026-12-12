@@ -1,0 +1,153 @@
+{
+ "anime": "The Apothecary Diaries Season 3",
+ "from": "Lishu",
+ "to": "Uryuu",
+ "episode": 11,
+ "fetched_at": "2026-12-12T17:55:14.745910+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Lishu",
+    "voice": [
+     {
+      "point": "She asks for help in a direct, personal way when fear outweighs hesitation.",
+      "evidence": "Lady Lishu seeks her help to uncover her biological father’s identity,",
+      "page": 4
+     },
+     {
+      "point": "Her questions center on parentage, showing a careful, troubled way of speaking around family.",
+      "evidence": "She wants the apothecary to help determine whether Uryuu, the man recognised as her father, is actually her biological parent.",
+      "page": 4
+     },
+     {
+      "point": "She frames belonging through a childlike memory of the Emperor rather than through Uryuu.",
+      "evidence": "When she mentions having sat on the emperor's lap as a little girl, she's indicating that she feels more like he's her father than her actual dad,",
+      "page": 3
+     }
+    ],
+    "core": [
+     {
+      "point": "She wants escape from Uryuu's control and searches for any path that could remove his power over her.",
+      "evidence": "Lishu's asking because she needs to have a little hope, and if the emperor is, in fact, her father, then that removes her from Uryuu's power.",
+      "page": 3
+     },
+     {
+      "point": "She has been raised to be helpless and kept ignorant, which leaves her unable to resist abuse.",
+      "evidence": "Lishu is her opposite, a girl raised to be helpless and ornamental, a womb for the men in her life to barter with while they keep her in a state of “innocence”",
+      "page": 3
+     },
+     {
+      "point": "She has been so beaten down by family abuse that endurance has replaced protest.",
+      "evidence": "Lishu has been so beaten down by her family that she just sits there and takes it when abuse is heaped upon her.",
+      "page": 3
+     },
+     {
+      "point": "She fears being used again in marriage arrangements.",
+      "evidence": "The mystery becomes even more uncomfortable because Lishu is among the women being considered as a potential bride for Jinshi.",
+      "page": 4
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She seems to feel more warmth and safety toward the Emperor than toward Uryuu.",
+      "evidence": "she feels more like he's her father than her actual dad, and that perhaps he'd treat her better than Uryuu has been.",
+      "page": 3
+     },
+     {
+      "point": "She likely does not voice how badly she needs rescue, but her request is driven by fear and hope.",
+      "evidence": "she has little interest in becoming involved in another aristocratic family dispute. However, seeing how poorly Lishu is treated and understanding the genuine fear behind her question, she agrees to help.",
+      "page": 4
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Uryuu",
+    "voice": [],
+    "core": [
+     {
+      "point": "He is recognized publicly as Lishu's father, but that status is under doubt within the story.",
+      "evidence": "She wants the apothecary to help determine whether Uryuu, the man recognised as her father, is actually her biological parent.",
+      "page": 4
+     },
+     {
+      "point": "He holds power over Lishu that she wants to escape.",
+      "evidence": "Lishu's asking because she needs to have a little hope, and if the emperor is, in fact, her father, then that removes her from Uryuu's power.",
+      "page": 3
+     },
+     {
+      "point": "He is presented as someone who has failed to protect Lishu and instead treated her as a tool.",
+      "evidence": "None of the men in her life – who, according to the patriarchal system, are meant to be protecting her – see her as anything more than a tool for their use,",
+      "page": 3
+     }
+    ],
+    "unsaid": [],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "Lishu asks Maomao to find out whether Uryuu is really her biological father.",
+     "evidence": "She wants the apothecary to help determine whether Uryuu, the man recognised as her father, is actually her biological parent.",
+     "page": 4
+    },
+    {
+     "point": "Lishu's hope is that proving another father would free her from Uryuu's authority.",
+     "evidence": "Lishu's asking because she needs to have a little hope, and if the emperor is, in fact, her father, then that removes her from Uryuu's power.",
+     "page": 3
+    },
+    {
+     "point": "Lishu compares Uryuu unfavorably to the Emperor in her own sense of who felt like a father.",
+     "evidence": "When she mentions having sat on the emperor's lap as a little girl, she's indicating that she feels more like he's her father than her actual dad,",
+     "page": 3
+    },
+    {
+     "point": "Lishu's current suffering is tied not only to Uryuu but also to the wider family around him.",
+     "evidence": "And that's not even getting into her stepmother and half-siblings.",
+     "page": 3
+    }
+   ],
+   "views": [
+    {
+     "point": "Lishu seems to see Uryuu less as a protector than as the man whose power traps her.",
+     "evidence": "if the emperor is, in fact, her father, then that removes her from Uryuu's power.",
+     "page": 3
+    },
+    {
+     "point": "Lishu appears to believe Uryuu would treat her worse than the Emperor would.",
+     "evidence": "and that perhaps he'd treat her better than Uryuu has been.",
+     "page": 3
+    },
+    {
+     "point": "The story frames Uryuu as one of the men who treat Lishu as a usable object rather than a person.",
+     "evidence": "None of the men in her life – who, according to the patriarchal system, are meant to be protecting her – see her as anything more than a tool for their use,",
+     "page": 3
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later-arc wiki material and any traits or direct dialogue for Uryuu that the provided pages do not show on-screen by episode 11."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://anilist.co/search/characters?search=Lishu",
+   "title": "Riishu (AniList)"
+  },
+  {
+   "n": 2,
+   "url": "https://anilist.co/search/characters?search=Uryuu",
+   "title": "Asuka Langley Souryuu (AniList)"
+  },
+  {
+   "n": 3,
+   "url": "https://www.animenewsnetwork.com/review/the-apothecary-diaries-season-3/episode-57/.244278",
+   "title": "Episode 57 - The Apothecary Diaries Season 3 - Anime News Network:SEA"
+  },
+  {
+   "n": 4,
+   "url": "https://www.indiatimes.com/trending/the-apothecary-diaries-season-3-episode-9-recap-maomao-investigates-lishus-real-father-as-the-white-ladys-opium-plot-creates-a-bigger-threat/articleshow/136259300.html",
+   "title": "The Apothecary Diaries season 3 episode 9 recap: Maomao investigates Lishu’s real father as the White Lady’s opium plot creates a bigger threat"
+  }
+ ]
+}

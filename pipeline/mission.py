@@ -141,10 +141,20 @@ def instagram_daily(sf, today: date) -> List[dict]:
     return [days[k] for k in sorted(days)]
 
 
-def youtube_reels(sf) -> Dict[str, dict]:
-    rows = sf.query("SELECT Id, External_Id__c, YouTube_Video_Id__c, YouTube_Shares__c, YouTube_Shares_24h__c, "
-                    "YouTube_Avg_View_Pct__c, YouTube_Avg_View_Seconds__c "
-                    "FROM Anime_Content__c WHERE YouTube_Video_Id__c != null ORDER BY CreatedDate DESC LIMIT 200")
+def youtube_reels(sf, reel_id: Optional[str] = None) -> Dict[str, dict]:
+    """Map YouTube video IDs to Reels. With reel_id, use an exact ID lookup instead of the recent 200-row cap."""
+    if reel_id:
+        safe_id = str(reel_id).replace("'", "\\'")
+        rows = sf.query(
+            "SELECT Id, External_Id__c, YouTube_Video_Id__c, YouTube_Shares__c, YouTube_Shares_24h__c, "
+            "YouTube_Avg_View_Pct__c, YouTube_Avg_View_Seconds__c "
+            f"FROM Anime_Content__c WHERE External_Id__c = '{safe_id}' "
+            "AND YouTube_Video_Id__c != null LIMIT 1"
+        )
+    else:
+        rows = sf.query("SELECT Id, External_Id__c, YouTube_Video_Id__c, YouTube_Shares__c, YouTube_Shares_24h__c, "
+                        "YouTube_Avg_View_Pct__c, YouTube_Avg_View_Seconds__c "
+                        "FROM Anime_Content__c WHERE YouTube_Video_Id__c != null ORDER BY CreatedDate DESC LIMIT 200")
     return {r["YouTube_Video_Id__c"]: r for r in rows}
 
 

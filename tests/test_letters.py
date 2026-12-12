@@ -28,6 +28,16 @@ def letter_json(**over):
 
 
 class SpecTest(unittest.TestCase):
+    def test_a_letter_too_long_for_45_seconds_is_sent_back(self):
+        """Owner, 12 Dec: Reels of 30 to 45 seconds."""
+        from video.letters.spec import LetterError, normalise
+
+        long_line = {"text": "I kept every word you said that night and I still do not know what to do with them.",
+                     "emotion": "quiet", "fact_ids": []}
+        with self.assertRaises(LetterError) as ctx:
+            normalise(json.dumps(letter_json(lines=[dict(long_line, fact_ids=["NAR-001"])] * 7)), FACTS)
+        self.assertIn("30 to 45 seconds", str(ctx.exception))
+
     def test_a_good_letter_reads_clean(self):
         from video.letters.spec import brief_of, caption_text, normalise
 

@@ -15,7 +15,11 @@ from . import catalog
 
 MAX_LINE = 110
 MAX_TITLE = 46
-MIN_LINES, MAX_LINES = 3, 10
+MIN_LINES, MAX_LINES = 3, 8
+# Owner, 12 Dec: Reels of 30 to 45 s. A Reel is ~8.5 s of reveal, signature and Kon plus the voice at ~2.55 spoken
+# words a second (Gemini's pace with pauses, read 10% faster: voice.PACE), so 60-90 words; over MAX_WORDS the writer
+# revises. Measured on 12 letter Reels of 12 Dec: 100-142 words made 52-66 s.
+MAX_WORDS = 100
 AGES = ("child", "young", "adult", "older")
 PITCHES = ("low", "medium", "high")
 TAG_RE = re.compile(r"<[^<>]{1,30}>")
@@ -144,6 +148,10 @@ def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) ->
         raise LetterError("no signature: the character signs the letter")
     if not letter["caption"]:
         raise LetterError("no caption")
+    n = spoken_words(letter)
+    if n > MAX_WORDS:
+        raise LetterError(f"{n} spoken words; the Reel must run 30 to 45 seconds, so at most {MAX_WORDS} words with the "
+                          "opening and closing (aim for 60 to 90): cut the line that repeats a feeling, keep the turn")
     return letter, notes
 
 

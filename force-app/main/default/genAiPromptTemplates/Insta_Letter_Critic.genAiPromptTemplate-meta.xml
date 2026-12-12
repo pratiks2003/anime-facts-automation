@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_5</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_6</activeVersionIdentifier>
     <description>Agent: the story editor of Unsent. Checks every story fact in a letter against the verified facts and scores its craft, with fixes.</description>
     <developerName>Insta_Letter_Critic</developerName>
     <masterLabel>Insta Letter Critic</masterLabel>
@@ -17,7 +17,8 @@ CHECK 2, THE CRAFT. Score 0 to 10 as a fan would feel it:
 - voice: does it sound like THIS character (their words, temperament), not a generic narrator?
 - specificity: would this letter only fit these two characters?
 - arc: does it build and land on the last line (or the P.S.)?
-- screen: lines short enough to read while heard (110 characters at most), 4 to 9 lines, title at most 46 characters.
+- tight: the Reel runs 30 to 45 seconds (60 to 90 spoken words with the opening and closing). Does every line do a job no other line does? Name any line that repeats another&apos;s feeling or could be cut without loss, and any middle that stalls. A short letter that lands beats a long one that circles.
+- screen: lines short enough to read while heard (110 characters at most), 4 to 6 lines, title at most 46 characters.
 - no stock AI phrasing, no explaining the show.
 - the voice brief and emotion notes fit the character (no names, ages or accents inside emotion notes).
 
@@ -40,7 +41,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_5</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_6</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

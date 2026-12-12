@@ -90,7 +90,7 @@
     "episode": 11,
     "thread": "[Spoilers] The Apothecary Diaries Season 3 - Episode 11 Discussion ",
     "replies": 15,
-    "views": 436,
+    "views": 439,
     "top": [
      "Maybe just a theory, but Rikuson seems to know exactly what he is doing and that is to rile Jinshi up. Lahan himself incited MaoMao to have kids with Jinshi and it seems like they ",
      "Maomao unlocking bullet time like she's in Max Payne wasn't on my bingo card but sure lmao. It was very funny how judgemental she was about everything and everyone at the party.",
@@ -371,7 +371,7 @@
     "episode": 10,
     "thread": "[Spoilers] Firefly Wedding - Episode 10 Discussion",
     "replies": 3,
-    "views": 84,
+    "views": 85,
     "top": [
      "Honestly, I just had to think about this while watching the episode, but I think the discourse from last episode's discussion is so nonsensical imo. \"Oh, this is dangerous because "
     ]
@@ -1315,10 +1315,10 @@
     "Benetnash",
     "Virgo"
    ],
-   "next_episode": 12,
-   "next_airing_at": 1797082200,
-   "last_episode": 11,
-   "last_aired_at": 1796477400,
+   "next_episode": null,
+   "next_airing_at": null,
+   "last_episode": 12,
+   "last_aired_at": 1797082200,
    "finale": false,
    "told_episode": null,
    "latest_facts": 0,
@@ -2579,7 +2579,7 @@
    "source": "www.altbollywood.com (found by Exa)"
   }
  },
- "updated_at": "2026-12-12T13:28:37+00:00",
+ "updated_at": "2026-12-12T13:42:25+00:00",
  "adaptations": {
   "178083:10": {
    "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -2874,14 +2874,10 @@
   }
  },
  "last_run": {
-  "at": "2026-12-12T13:28:37+00:00",
+  "at": "2026-12-12T13:42:25+00:00",
   "only": "Detective Conan",
-  "ingested": {
-   "Detective Conan ep 1223": 6
-  },
-  "searched": [
-   "Detective Conan ep 1223: 6 facts from www.altbollywood.com (found by Exa)"
-  ],
+  "ingested": {},
+  "searched": [],
   "search_budget": {
    "day": "2026-12-12",
    "used": 11

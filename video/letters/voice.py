@@ -1,13 +1,12 @@
 """The letter's voice: the writer of the letter reading it, in ONE take.
 
-Casting (owner, 12 Dec: "the character's age, gender, close resemblance; you can take the name of the character"):
-the writer describes the character's own voice in 1-2 sentences, and Gemini's Voice design turns that into a voice of
-our own, once per character (POST /v1beta/voices, stored in the project: 200 voices, kept a year from last use;
-aistudio.google.com/docs/voice-design, read 12 Dec 2026). Its id is kept in Salesforce (Agent_Playbook__c
-"designed_voices") and reused, so Luffy always sounds like the same Luffy. Google: age, gender, timbre and accent
-belong in the voice, not in the per-line style, which carries only the feeling and the letter-reading frame. If a
-voice cannot be designed, the closest library voice is cast (assets/voices/gemini_catalog.json, by gender, pitch,
-accent and words).
+Casting (owner, 12 Dec: "let the agent decide the voice from the voices' descriptions and the character; always the
+same voice for the same character"): the Letter Writer gets Gemini's classic expressive voices (classic_voices(): Puck,
+Fenrir, Leda, Kore... with Google's description of each; the ones the old Reels used, "you could feel the emotions")
+and picks one for the character. The first pick for a character is kept (Agent_Playbook__c "character_voices",
+pipeline/letter_reel.py) and used for every later letter from that character. cast() is only the fallback when the
+agent named no valid voice. The extended library personas and Voice design sounded flat in the tests and are not offered.
+Each line's style carries only its feeling plus "natural and expressive, never flat".
 
 Gemini voices the whole letter in one request (one turn per line, each with its emotion), the take is kept whole
 (no cutting and re-gluing: that is what made the old Reels sound broken), and a small recogniser times every word
@@ -30,8 +29,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent.parent
 CATALOG = ROOT / "assets" / "voices" / "gemini_catalog.json"
 SR = 24000
-MAX_GAP = .85      # s: a pause longer than this between two lines is shortened to KEEP_GAP
-KEEP_GAP = .6
+MAX_GAP = 1.3      # s: a pause longer than this between two lines is shortened to KEEP_GAP (emotional pauses stay)
+KEEP_GAP = .9
 TAG_RE = re.compile(r"<[^<>]{1,30}>")
 KOKORO = {("male", "low"): "bm_george", ("male", "medium"): "am_michael", ("male", "high"): "am_puck",
           ("female", "low"): "af_bella", ("female", "medium"): "af_heart", ("female", "high"): "af_heart",
@@ -64,6 +63,15 @@ def catalog() -> List[dict]:
         return []
 
 
+STOP = {"and", "the", "a", "an", "voice", "with", "of", "who", "he", "she", "his", "her", "in", "to", "that", "is"}
+
+
+def classic_voices() -> List[dict]:
+    """The voices the writer chooses from: id, gender, pitch, accent and Google's description."""
+    return [{"id": v["id"], "gender": v["g"], "pitch": v["p"], "accent": v["accent"], "sounds": v["d"]}
+            for v in catalog() if v["id"] == v["name"].lower()]
+
+
 def cast(brief: dict, seed: int = 0) -> dict:
     """The library voice that fits the agents' casting brief best.
 
@@ -71,14 +79,15 @@ def cast(brief: dict, seed: int = 0) -> dict:
             "accent": e.g. "British" / "American" / "any", "words": what the voice should sound like}"""
     voices = catalog()
     vid = str(brief.get("voice_id") or "").strip()
-    exact = next((v for v in voices if v["id"] == vid), None)
+    exact = next((v for v in voices if v["id"] == vid.lower() and v["id"] == v["name"].lower()), None)   # the agent's pick
     if exact:
         return exact
     gender = str(brief.get("gender") or "male").lower()
     pitch = str(brief.get("pitch") or "").lower()
     accent = str(brief.get("accent") or "").lower()
-    want = set(re.findall(r"[a-z]+", str(brief.get("words") or "").lower())) - {"and", "the", "a", "voice", "with", "of"}
-    pool = [v for v in voices if v["g"] == gender] or voices
+    want = set(re.findall(r"[a-z]+", f"{brief.get('words') or ''} {brief.get('design') or ''}".lower())) - STOP
+    classic = [v for v in voices if v["id"] == v["name"].lower()]   # Puck, Fenrir, Leda...: not the extended personas
+    pool = [v for v in classic if v["g"] == gender] or classic or voices
 
     def score(v: dict) -> float:
         s = 3.0 if pitch and v["p"] == pitch else 0.0
@@ -86,100 +95,19 @@ def cast(brief: dict, seed: int = 0) -> dict:
             s += 1.5 if accent in (v["accent"] + " " + v["lang"]).lower() or (accent == "british" and v["lang"] == "en-GB") else 0
         words = set(re.findall(r"[a-z]+", (v["d"] + " " + v["persona"]).lower()))
         s += 1.0 * len(want & words)
-        if "storyteller" in v["persona"].lower() or "narrator" in v["persona"].lower():
-            s += .5                                 # voices made for telling a story act better than call-centre ones
-        if any(x in v["persona"].lower() for x in ("customer", "support", "call center", "commercial")):
-            s -= .75
+        role = v["persona"].lower()
+        if any(x in role for x in ("storyteller", "narrator", "voiceover", "podcaster", "companion")):
+            s += 1.0                                # voices that act, not voices that explain
+        if any(x in role for x in ("support", "tutor", "commerce", "advisor", "call center")):
+            s -= 1.5
         return s
 
     ranked = sorted(pool, key=lambda v: (-score(v), (zlib.crc32(v["id"].encode()) ^ seed) & 0xFFFF))   # deterministic ties
     return ranked[0] if ranked else {"id": "Charon", "name": "Charon", "g": gender, "p": pitch or "low"}
 
 
-LETTER_FRAME = "reading their own letter aloud, one they never sent; close, private, unhurried"
-DESIGN_URL = "https://generativelanguage.googleapis.com/v1beta/voices"
-LANGS = {"british": "en-GB", "australian": "en-AU", "indian": "en-IN"}
-
-
-def voice_key(brief: dict) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", f"{brief.get('anime') or ''} | {brief.get('character') or ''}".lower()).strip()
-
-
-MINOR = re.compile(r"\b(teen\w*|boy|girl|kid|child\w*|schoolboy|schoolgirl|middle school|high school|minor|1[0-7][- ]year)", re.I)
-
-
-def design_body(brief: dict) -> dict:
-    """The Voice design request: the writer's description only. Google blocks the request ("Voice prompt was blocked by
-    safety policies", tried 12 Dec 2026) when it names a character or describes a minor, so neither is ever sent; a
-    young character is described as an adult in their early twenties. The name stays only in our own key."""
-    from video.tts import GEMINI_TTS_MODEL
-
-    text = " ".join(str(brief.get("design") or "").split())[:400]
-    voice = {"model": GEMINI_TTS_MODEL, "type": "prompted", "display_name": f"Unsent voice {zlib.crc32(voice_key(brief).encode()):08x}",
-             "language_code": LANGS.get(str(brief.get("accent") or "").lower(), "en-US"), "prompted": {"input": text}}
-    if brief.get("gender") in ("male", "female"):
-        voice["gender"] = brief["gender"]
-    return {"store": True, "voice": voice}
-
-
-def persona(brief: dict) -> str:
-    """The writer's description for the style text, without the character's name (the voice model reads names oddly)."""
-    text = " ".join(str(brief.get("design") or "").split())
-    for name in {str(brief.get("character") or "")} | set(str(brief.get("character") or "").split()):
-        if len(name) > 2:
-            text = re.sub(re.escape(name), "the writer", text, flags=re.I)
-    return text[:220]
-
-
-def designed_voice(brief: dict, store=None, opener=None) -> dict:
-    """The character's own designed voice: the kept one, or a new one (one light request per character, ever).
-    store: {"get": callable() -> dict, "put": callable(dict)} (Salesforce on Actions). {} = none (library cast)."""
-    key = voice_key(brief)
-    if not brief.get("design") or not brief.get("character") or not key:
-        return {}
-    who = str(brief.get("character") or "").lower()
-    if MINOR.search(brief["design"]) or (len(who) > 3 and who in brief["design"].lower()):
-        print("[letter voice] the description names the character or a minor (Google blocks both): library voice")
-        return {}
-    kept = {}
-    try:
-        kept = (store or {}).get("get", lambda: {})() or {}
-    except Exception:
-        kept = {}
-    if isinstance(kept.get(key), dict) and kept[key].get("id"):
-        return dict(kept[key], g=brief.get("gender"), p=brief.get("pitch"), designed=True)
-    from video.tts import gemini_keys
-    import urllib.request
-
-    body = json.dumps(design_body(brief)).encode()
-    for n, k in enumerate(gemini_keys(), start=1):
-        try:
-            req = urllib.request.Request(DESIGN_URL, data=body, method="POST",
-                                         headers={"Content-Type": "application/json", "x-goog-api-key": k})
-            with (opener or urllib.request.urlopen)(req, timeout=120) as resp:
-                reply = json.loads(resp.read())
-            reply = reply.get("voice") if isinstance(reply.get("voice"), dict) else reply
-            vid = str(reply.get("id") or str(reply.get("name") or "").split("/")[-1])
-            if not vid.startswith("voice"):
-                raise RuntimeError(f"no voice id in the reply ({str(reply)[:120]})")
-            made = {"id": vid, "name": vid, "who": brief.get("character"), "design": brief.get("design")[:200]}
-            print(f"[letter voice] designed a voice for {brief.get('character')}: {vid}")
-            try:
-                kept[key] = made
-                (store or {}).get("put", lambda v: None)(kept)
-            except Exception as exc:
-                print(f"[letter voice] could not keep the voice id ({type(exc).__name__})")
-            return dict(made, g=brief.get("gender"), p=brief.get("pitch"), designed=True)
-        except Exception as exc:
-            detail = ""
-            try:
-                detail = json.loads(exc.read()).get("error", {}).get("message", "")   # urllib HTTPError body
-            except Exception:
-                pass
-            print(f"[letter voice] voice design failed on key {n} ({type(exc).__name__}: {str(exc)[:120]} {detail[:160]})")
-            if getattr(exc, "code", 0) == 400:
-                break   # the request itself was refused: another key gets the same answer
-    return {}
+LETTER_FRAME = ("speaking from the heart to the one this letter is for: natural and expressive, the feeling follows the "
+                "words, never flat or read out")
 
 
 # ------------------------------------------------------------------------------------------------ engines
@@ -194,11 +122,11 @@ def _gemini_take(lines: List[dict], voice: dict, delivery: str) -> np.ndarray:
     turns = []
     for line in lines:
         feeling = " ".join(str(line.get("emotion") or delivery or "").split())[:220] or "sincere, from the heart"
-        style = "; ".join(x for x in (voice.get("persona") or "", feeling, LETTER_FRAME) if x)
+        style = f"{feeling}; {LETTER_FRAME}"
         turns.append({"type": "text", "text": (line.get("say") or line["text"]).strip() + " ",
                       "annotations": [{"type": "speech_metadata", "style": style}]})
     errors = []
-    for name in dict.fromkeys([voice["id"], voice.get("name") or ""] + list(voice.get("fallback") or [])):
+    for name in dict.fromkeys([voice["id"], voice.get("name") or ""]):
         if not name:
             continue
         body = {"model": GEMINI_TTS_MODEL, "input": turns, "response_format": {"type": "audio"},
@@ -311,7 +239,7 @@ def trim_pauses(words: List[List[dict]], audio: np.ndarray, frame: float = .02) 
 
 
 def voice_letter(lines: List[dict], brief: dict, intro: float, work: Path, seed: int = 0,
-                 delivery: str = "", store=None) -> VoiceTrack:
+                 delivery: str = "") -> VoiceTrack:
     """Voice the letter. lines: [{"text", "say" (optional, with inline tags like <sigh>), "emotion"}]."""
     import soundfile as sf
 
@@ -320,13 +248,6 @@ def voice_letter(lines: List[dict], brief: dict, intro: float, work: Path, seed:
     voice = cast(brief, seed)
     notes: List[str] = []
     kokoro_only = os.environ.get("LETTER_VOICE", "").lower() == "kokoro"
-    own = {} if kokoro_only else designed_voice(brief, store)
-    if own:   # the character's own voice; the library voice stays behind it if Gemini refuses the id
-        voice = dict(own, fallback=[voice["id"]], g=voice.get("g"), p=voice.get("p"))
-    elif brief.get("design") and not kokoro_only:
-        # no designed voice (a young character, which Google will not design, or design unavailable): the closest
-        # library voice, told who it is in the style (owner's tip, 12 Dec: age, pitch and tone in plain words)
-        voice = dict(voice, persona=persona(brief))
     # Gemini gets a second take before Kokoro: each take differs, and one bad word should not cost the real voice
     engines = ["kokoro"] if kokoro_only else ["gemini", "gemini", "kokoro"]
     for engine in engines:

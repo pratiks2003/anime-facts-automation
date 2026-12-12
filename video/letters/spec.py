@@ -116,7 +116,8 @@ def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) ->
              "age": str(v.get("age") or "adult").lower() if str(v.get("age") or "").lower() in AGES else "adult",
              "pitch": str(v.get("pitch") or "medium").lower() if str(v.get("pitch") or "").lower() in PITCHES else "medium",
              "accent": str(v.get("accent") or "any")[:20], "words": " ".join(str(v.get("words") or "").split())[:80],
-             "design": " ".join(str(v.get("design") or "").split())[:400]}
+             "design": " ".join(str(v.get("design") or "").split())[:400],
+             "voice_id": str(v.get("voice_id") or "").strip().lower()[:40]}
     songs = [{"title": str(s.get("title") or "").strip()[:80], "artist": str(s.get("artist") or "").strip()[:80]}
              for s in (d.get("songs") or []) if isinstance(s, dict) and str(s.get("title") or "").strip()][:3]
     tags = [("#" + re.sub(r"[^\w]", "", str(t).lstrip("#")))[:40] for t in (d.get("hashtags") or [])]
@@ -152,13 +153,13 @@ def frame_of(letter: dict) -> str:
 
 
 def brief_of(letter: dict) -> dict:
-    """The casting brief for video/letters/voice: the writer's description of the character's own voice (designed once
-    per character, owner 12 Dec: "close resemblance, you can take the name of the character"), plus the library
-    fallback (gender, pitch, accent, words)."""
+    """The casting brief for video/letters/voice.cast: gender, pitch, accent, words and the writer's description of the
+    character's voice (owner 12 Dec: age, gender, close resemblance)."""
     v = letter["voice"]
     age_words = {"child": "child young", "young": "young", "adult": "", "older": "mature older"}[v["age"]]
     return {"gender": v["gender"], "pitch": v["pitch"], "accent": v["accent"], "words": f"{v['words']} {age_words}".strip(),
-            "design": v.get("design") or "", "character": letter.get("from") or "", "anime": letter.get("anime") or ""}
+            "design": v.get("design") or "", "voice_id": v.get("voice_id") or "",
+            "character": letter.get("from") or "", "anime": letter.get("anime") or ""}
 
 
 def recent_frames(rows: List[dict]) -> List[str]:

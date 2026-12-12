@@ -253,66 +253,39 @@ class LastResortTest(unittest.TestCase):
             {"line": 3, "kind": "fact", "unsupported": "He's you", "severity": "invented"}]}), "never fewer than 3 lines")
 
 
-class DesignedVoiceTest(unittest.TestCase):
-    BRIEF = {"gender": "male", "pitch": "medium", "accent": "any", "words": "bright", "character": "Monkey D. Luffy",
-             "anime": "One Piece", "design": "A loud, bright young man in his early twenties with a slightly raspy voice."}
+class CastingTest(unittest.TestCase):
+    def test_a_classic_expressive_voice_is_cast(self):
+        from video.letters.voice import cast
 
-    def test_the_request_describes_the_character(self):
-        from video.letters.voice import design_body
+        v = cast({"gender": "male", "pitch": "medium", "accent": "any", "words": "bright energetic upbeat",
+                  "design": "A loud, bright young man, fast and grinning."})
+        self.assertEqual(v["id"], v["name"].lower(), "a classic voice (Puck, Fenrir...), never an extended persona")
+        self.assertNotRegex(v["persona"].lower(), "support|tutor|commerce|advisor")
+        f = cast({"gender": "female", "pitch": "high", "accent": "any", "words": "youthful vibrant"})
+        self.assertEqual(f["g"], "female")
+        self.assertEqual(f["id"], f["name"].lower())
 
-        v = design_body(self.BRIEF)["voice"]
-        self.assertTrue(design_body(self.BRIEF)["store"])
-        self.assertEqual((v["type"], v["gender"], v["language_code"]), ("prompted", "male", "en-US"))
-        self.assertIn("raspy", v["prompted"]["input"])
-        self.assertNotIn("Luffy", json.dumps(v), "Google blocks a request that names a character (12 Dec)")
 
-    def test_names_and_minors_never_reach_google(self):
-        from video.letters.voice import designed_voice
-
-        def opener(req, timeout=0):
-            raise AssertionError("no request should be sent")
-
-        self.assertEqual(designed_voice(dict(self.BRIEF, design="A loud teenage boy, raspy."), None, opener), {})
-        self.assertEqual(designed_voice(dict(self.BRIEF, design="Raspy like Monkey D. Luffy."), None, opener), {})
-
-    def test_one_design_per_character_then_kept(self):
-        import io
-        import os
+class CharacterVoiceTest(unittest.TestCase):
+    def test_the_agents_pick_is_used_and_kept_per_character(self):
         from unittest import mock
 
-        from video.letters.voice import designed_voice
+        from pipeline import letter_reel
+        from video.letters.voice import cast, classic_voices
 
-        box, calls = {}, []
+        ids = {v["id"] for v in classic_voices()}
+        self.assertIn("puck", ids)
+        self.assertNotIn("en-us-concierge-11", ids, "only the expressive classic voices are offered")
+        self.assertEqual(cast({"gender": "male", "voice_id": "Leda"})["id"], "leda", "the agent's pick wins")
+        self.assertNotEqual(cast({"gender": "male", "voice_id": "en-us-concierge-11"})["id"], "en-us-concierge-11")
 
-        def opener(req, timeout=0):
-            calls.append(json.loads(req.data))
-            return io.BytesIO(json.dumps({"id": "voice_abc"}).encode())
-
-        store = {"get": lambda: dict(box), "put": lambda v: box.update(v)}
-        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "k"}):
-            first = designed_voice(self.BRIEF, store, opener)
-            again = designed_voice(self.BRIEF, store, opener)
-        self.assertEqual((first["id"], again["id"], len(calls)), ("voice_abc", "voice_abc", 1))
-        self.assertEqual(designed_voice(dict(self.BRIEF, design=""), store, opener), {}, "no description: library voice")
-
-    def test_a_young_character_gets_a_library_voice_told_who_it_is(self):
-        from video.letters.voice import persona
-
-        p = persona(dict(self.BRIEF, character="Taiki Inomata", design="Taiki is a shy 16-year-old boy with a soft voice."))
-        self.assertNotIn("Taiki", p)
-        self.assertIn("16-year-old boy", p)
-
-    def test_a_failed_design_falls_back_to_the_library(self):
-        import os
-        from unittest import mock
-
-        from video.letters.voice import designed_voice
-
-        def opener(req, timeout=0):
-            raise OSError("quota")
-
-        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "k"}):
-            self.assertEqual(designed_voice(self.BRIEF, None, opener), {})
+        box = {}
+        with mock.patch("pipeline.growth._get", side_effect=lambda sf, k: box.get(k)), \
+                mock.patch("pipeline.growth._put", side_effect=lambda sf, k, v: box.__setitem__(k, json.loads(json.dumps(v)))):
+            letter_reel.keep_voice(None, "One Piece", "Monkey D. Luffy", "fenrir")
+            letter_reel.keep_voice(None, "Blue Box", "Taiki Inomata", "enceladus")
+            self.assertEqual(letter_reel.kept_voices(None, "One Piece"), {"Monkey D. Luffy": "fenrir"})
+            self.assertEqual(letter_reel.kept_voices(None, "Naruto"), {})
 
 
 class TakeTest(unittest.TestCase):

@@ -1,0 +1,191 @@
+{
+ "anime": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
+ "from": "Gyro Zeppeli",
+ "to": "Johnny Joestar",
+ "episode": null,
+ "fetched_at": "2026-12-12T13:04:51.480280+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Gyro Zeppeli",
+    "voice": [
+     {
+      "point": "He presents himself with swagger and showmanship.",
+      "evidence": "Gyro has a cocky and flamboyant personality, appearing to have a high opinion of himself.",
+      "page": 1
+     },
+     {
+      "point": "He flips from playful to serious when a real problem appears.",
+      "evidence": "However, he can be driven by emotions for other people and become realistic and serious when a problem presents itself.",
+      "page": 1
+     },
+     {
+      "point": "He has a signature laugh that makes his teasing feel performative.",
+      "evidence": "His signature laugh/chuckle is \"Nyo ho ho ho~\".",
+      "page": 1
+     },
+     {
+      "point": "He smiles in a branded, theatrical way, even with his teeth.",
+      "evidence": "his gold teeth which have \"GO! GO! ZEPPELI\" displayed on them, revealed whenever he smiles at someone.",
+      "page": 1
+     }
+    ],
+    "core": [
+     {
+      "point": "He is sharp and adapts when needed.",
+      "evidence": "Like most Manga archetypes, Gyro is incredibly intelligent when he needs to be.",
+      "page": 1
+     },
+     {
+      "point": "He cares about other people enough for emotion to override posing.",
+      "evidence": "However, he can be driven by emotions for other people and become realistic and serious when a problem presents itself.",
+      "page": 1
+     },
+     {
+      "point": "He stays bold under pressure and picks dangerous routes on purpose.",
+      "evidence": "Gyro remains confident and eccentric even when things get tough",
+      "page": 3
+     },
+     {
+      "point": "He hates public setbacks and reacts with open frustration.",
+      "evidence": "Gyro loses his calm and pops up the bottle of champagne to justify his frustration.",
+      "page": 3
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "He has started letting Johnny close by teaching him, which says more than he would admit.",
+      "evidence": "Gyro isn’t simply a rival or fellow racer anymore. He is becoming Johnny’s mentor as well.",
+      "page": 3
+     }
+    ],
+    "quotes": [
+     {
+      "point": "Nyo ho ho ho~",
+      "evidence": "His signature laugh/chuckle is \"Nyo ho ho ho~\".",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "name": "Johnny Joestar",
+    "voice": [
+     {
+      "point": "He talks from caution and tends to challenge risky choices.",
+      "evidence": "but Johnny is much more cautious and constantly keeps on questioning the decisions.",
+      "page": 3
+     }
+    ],
+    "core": [
+     {
+      "point": "He lives with a bleak outlook and depression.",
+      "evidence": "He is a depressive man with a bleak outlook on life",
+      "page": 2
+     },
+     {
+      "point": "He is stubborn enough to chase a goal past risk or consequence.",
+      "evidence": "but he is also very stubborn and capable of extreme, unwavering determination to the point of disregarding any risks or consequences, putting his goal above all else.",
+      "page": 2
+     },
+     {
+      "point": "He enters the race to learn Gyro's secret because he believes it could heal him.",
+      "evidence": "He joins the Steel Ball Run race to find out the secret behind Gyro Zeppeli's steel balls, as Johnny believes they're capable of healing his legs.",
+      "page": 2
+     },
+     {
+      "point": "The chance to move his legs again becomes an obsession.",
+      "evidence": "For him, the Spin isn't just another cool technique; it is the possibility of getting something back that he thought he had permanently lost.",
+      "page": 3
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "He sees Gyro as more than a rival because Gyro offers him hope he thought was gone.",
+      "evidence": "Johnny has already experienced the strange sensation of movement in his paralyzed legs after coming into contact with Gyro's Steel Balls.",
+      "page": 3
+     },
+     {
+      "point": "He is drawn to Gyro with an intensity he would likely hide behind practical questions.",
+      "evidence": "The fight also gives Johnny another reason to become obsessed with Gyro's abilities.",
+      "page": 3
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "In episode 2, Gyro leads Johnny into the Arizona desert by choosing a dangerous shortcut.",
+     "evidence": "Gyro, as always, chooses an especially dangerous shortcut, forcing Johnny to follow him towards the same route.",
+     "page": 3
+    },
+    {
+     "point": "Their partnership begins in stage 2.",
+     "evidence": "The partnership has now begun.",
+     "page": 3
+    },
+    {
+     "point": "They face Robinson together and survive because Gyro uses the Spin against the attack.",
+     "evidence": "Johnny and Gyro react quickly, but only Gyro’s understanding of the Spin gives them a way out.",
+     "page": 3
+    },
+    {
+     "point": "After that fight, Gyro starts teaching Johnny the basics of the Spin.",
+     "evidence": "Later, Gyro begins teaching Johnny the fundamentals of the Spin.",
+     "page": 3
+    },
+    {
+     "point": "Their bond shifts from rivals to mentor and student.",
+     "evidence": "Gyro isn’t simply a rival or fellow racer anymore. He is becoming Johnny’s mentor as well.",
+     "page": 3
+    }
+   ],
+   "views": [
+    {
+     "point": "Johnny sees Gyro as a possible answer to his paralysis, not only as a competitor.",
+     "evidence": "He joins the Steel Ball Run race to find out the secret behind Gyro Zeppeli's steel balls, as Johnny believes they're capable of healing his legs.",
+     "page": 2
+    },
+    {
+     "point": "Johnny grows fixated on Gyro because the Spin gives him hope of recovery.",
+     "evidence": "The fight also gives Johnny another reason to become obsessed with Gyro's abilities.",
+     "page": 3
+    },
+    {
+     "point": "Gyro sees Johnny as someone worth teaching, not just racing against.",
+     "evidence": "Gyro isn’t simply a rival or fellow racer anymore. He is becoming Johnny’s mentor as well.",
+     "page": 3
+    },
+    {
+     "point": "Gyro reads Johnny as the more hesitant half of the duo while he pushes ahead.",
+     "evidence": "Gyro remains confident and eccentric even when things get tough, but Johnny is much more cautious and constantly keeps on questioning the decisions.",
+     "page": 3
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out wiki material and recap claims that could reach beyond the anime shown so far, including any later-arc outcomes, identities, or developments whose timing is not clear from these pages."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://anilist.co/search/characters?search=Gyro%20Zeppeli",
+   "title": "Gyro Zeppeli (AniList)"
+  },
+  {
+   "n": 2,
+   "url": "https://anilist.co/search/characters?search=Johnny%20Joestar",
+   "title": "Johnny Joestar (AniList)"
+  },
+  {
+   "n": 3,
+   "url": "https://www.indiatimes.com/trending/jojos-bizarre-adventure-steel-ball-run-episode-2-recap-gyro-and-johnnys-friendship-grow-as-stage-2-introduces-mountain-tim-and-mrs-robinson/articleshow/134489275.html",
+   "title": "JoJo’s Bizarre Adventure: Steel Ball Run Episode 2 Recap: Gyro and Johnny’s friendship grow as Stage 2 introduces Mountain Tim and Mrs. Robinson"
+  },
+  {
+   "n": 4,
+   "url": "https://linkedin.com/in/gyro-zeppeli-348501348",
+   "title": "Gyro Zeppeli"
+  }
+ ]
+}

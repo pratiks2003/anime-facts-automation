@@ -1,0 +1,180 @@
+{
+ "anime": "Detective Conan",
+ "from": "Ran Mouri",
+ "to": "Kogoro Mouri",
+ "episode": 1223,
+ "fetched_at": "2026-12-12T14:14:45.593792+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Ran Mouri",
+    "voice": [
+     {
+      "point": "She speaks with care and service in the house, stepping in to host clients and keep things presentable.",
+      "evidence": "she often greets and provides refreshments for potential clients.",
+      "page": 1
+     },
+     {
+      "point": "She can turn sharp and forceful when angry or suspicious, and people feel it at once.",
+      "evidence": "she can be scary, aggressive, fierce and has a very overwhelming personality, being able to intimidate people when angered.",
+      "page": 1
+     },
+     {
+      "point": "Her speech around people she loves can become impulsive and accusatory before she has proof.",
+      "evidence": "Ran can be hot-blooded and would often jump to conclusion and acts on impulses when the people she cares about are being involved",
+      "page": 1
+     }
+    ],
+    "core": [
+     {
+      "point": "She wants her parents back together and keeps working at it despite little progress.",
+      "evidence": "one of her biggest goals is to get them back together.",
+      "page": 3
+     },
+     {
+      "point": "She is driven by care. She protects loved ones, manages the home, and keeps her father functioning.",
+      "evidence": "She handles many of the Mouri household's financial affairs and all the cooking and housework.",
+      "page": 3
+     },
+     {
+      "point": "She values life on principle, even when the life belongs to someone threatening her.",
+      "evidence": "Ran is someone who values life immensely. Even if it is the life of someone threatening her own.",
+      "page": 1
+     },
+     {
+      "point": "She carries the strain of being the reliable one because her father is drunk and irresponsible.",
+      "evidence": "This is because her father is drunk, slovenly, and fiscally irresponsible.",
+      "page": 3
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She still wants to repair the family more than she says aloud, and that wish is tied to her father.",
+      "evidence": "She also constantly tries to reunite her father and mother again - though with little success",
+      "page": 3
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Kogoro Mouri",
+    "voice": [
+     {
+      "point": "He speaks bluntly and with sarcasm, even to suspects and clients.",
+      "evidence": "Kogoro is also frequently unprofessional in his work, frequently making sarcastic and blunt comments about suspects or even his own clients.",
+      "page": 2
+     },
+     {
+      "point": "He talks himself up and acts like a better detective than he is.",
+      "evidence": "Kogoro has an overinflated sense of his own importance and detective prowess",
+      "page": 2
+     },
+     {
+      "point": "When Ran or Eri are involved, his manner changes and he speaks like a professional.",
+      "evidence": "When this happens, Kogoro's entire personality and demeanor change and he begin to act professionally",
+      "page": 2
+     }
+    ],
+    "core": [
+     {
+      "point": "He wants comfort and admiration, often chasing beauty, drink, and celebrity attention.",
+      "evidence": "Kogoro can easily become infatuated with beautiful women. His favorite celebrity is the pop idol Yoko Okino",
+      "page": 2
+     },
+     {
+      "point": "He is lax by habit, but family danger activates a more capable and focused self.",
+      "evidence": "Kogoro does have a serious side which only emerges when the case has personal importance to him, such as when Eri and Ran are involved.",
+      "page": 2
+     },
+     {
+      "point": "He still carries feelings for his estranged wife, even while pretending otherwise.",
+      "evidence": "Despite constantly feigning disinterest in her, Kogoro still has feelings for Eri.",
+      "page": 5
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "He cares about Ran more than he usually shows, and it comes out when she is at stake.",
+      "evidence": "such as when Eri and Ran are involved.",
+      "page": 2
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "Ran is Kogoro's daughter, and their home is also his agency, so work and family are mixed every day.",
+     "evidence": "She handles many of the Mouri household's financial affairs and all the cooking and housework.",
+     "page": 3
+    },
+    {
+     "point": "After Eri left, Ran kept trying to bring her parents back together.",
+     "evidence": "Their daughter, Ran, keeps trying to get them back together, but she has yet to succeed.",
+     "page": 5
+    },
+    {
+     "point": "Ran keeps Kogoro from slacking and prepares him for clients.",
+     "evidence": "She also ensures Kogorou doesn't slack off on his job, is on his best behavior for client meetings",
+     "page": 3
+    },
+    {
+     "point": "Kogoro's flirting embarrasses Ran and strains the family split further.",
+     "evidence": "Because of his flirtatious behavior around attractive women, he often embarrasses Ran",
+     "page": 2
+    },
+    {
+     "point": "When Ran is involved in a case, Kogoro becomes more serious and competent.",
+     "evidence": "such as when Eri and Ran are involved. When this happens, Kogoro's entire personality and demeanor change",
+     "page": 2
+    }
+   ],
+   "views": [
+    {
+     "point": "Ran sees him as someone she must manage because he is unreliable at home and with money.",
+     "evidence": "This is because her father is drunk, slovenly, and fiscally irresponsible.",
+     "page": 3
+    },
+    {
+     "point": "Ran also sees the father worth saving, since she keeps trying to restore the marriage.",
+     "evidence": "one of her biggest goals is to get them back together.",
+     "page": 3
+    },
+    {
+     "point": "Kogoro sees Ran as close family whose danger changes how he thinks and acts.",
+     "evidence": "such as when Eri and Ran are involved.",
+     "page": 2
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later-arc material and items with no dated placement before episode 1223, including long suspicion lists, relationship sections beyond these pages' grounded facts, and any details that the pages frame as later or unclear."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://detectiveconan.fandom.com/wiki/Ran_Mouri",
+   "title": "Ran Mouri (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://detectiveconan.fandom.com/wiki/Kogoro_Mouri",
+   "title": "Kogoro Mouri (fan wiki)"
+  },
+  {
+   "n": 3,
+   "url": "https://anilist.co/search/characters?search=Ran%20Mouri",
+   "title": "Ran Mouri (AniList)"
+  },
+  {
+   "n": 4,
+   "url": "https://www.detectiveconanworld.com/wiki/Ran_Mouri",
+   "title": "Ran Mouri - Detective Conan Wiki"
+  },
+  {
+   "n": 5,
+   "url": "https://www.detectiveconanworld.com/wiki/Kogoro_Mouri",
+   "title": "Kogoro Mouri - Detective Conan Wiki"
+  }
+ ]
+}

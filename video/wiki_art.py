@@ -245,6 +245,9 @@ class FandomWiki:
         cache.mkdir(parents=True, exist_ok=True)
         path = cache / f"{cache_key(url)}.jpg"
         if path.exists():
+            from .picture_catalogue import remember_source
+
+            remember_source(str(path), url, "Fandom")
             return path
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -255,6 +258,9 @@ class FandomWiki:
                 if im.getextrema()[0][1] - im.getextrema()[0][0] < 20:  # flat / blank image
                     return None
                 im.save(path, quality=92)
+            from .picture_catalogue import remember_source
+
+            remember_source(str(path), url, "Fandom")
             return path
         except Exception:
             return None

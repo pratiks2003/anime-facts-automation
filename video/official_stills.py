@@ -155,6 +155,9 @@ def stills(site: str, n: int, cache: Path, opener: Callable = urllib.request.url
             with Image.open(path) as im:
                 w, h = im.size
             if w >= MIN_WIDTH and FRAME_RATIO[0] <= w / max(h, 1) <= FRAME_RATIO[1]:
+                from .picture_catalogue import remember_source
+
+                remember_source(str(path), url, "Official anime site")
                 out.append(str(path))
             else:
                 path.unlink(missing_ok=True)

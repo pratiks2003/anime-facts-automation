@@ -71,5 +71,8 @@ class GoogleImages:
                         ImageOps.exif_transpose(im).convert("RGB").save(path, quality=92)
                 except Exception:
                     continue
+            from .picture_catalogue import remember_source
+
+            remember_source(str(path), url, "Google Images")
             out.append(path)
         return out

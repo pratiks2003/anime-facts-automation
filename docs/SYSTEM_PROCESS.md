@@ -27,8 +27,10 @@ below describe the old fact Reels and stay only until the old code is removed.
    songs); template Insta_Song_Scout keeps only titles found in the cited pages; stored in playbook `edit_songs`, refreshed after 6 days.
 4. Letter `[AGENT]`: LetterStudioResource (`/insta/studio/letter`). Insta_Letter_Writer writes (form, layout, lines with
    fact ids, emotion notes, voice brief, signature, caption); Insta_Letter_Critic checks facts strictly (a fact problem
-   blocks only when it quotes "invented" words; "stretch" is a note) and craft; up to 3 revisions. `video/letters/spec.py`
-   checks the shape (lengths, fact ids, allowed voice tags, frame not the same as the newest letter).
+   blocks only when it quotes "invented" words; "stretch" is a note) and craft; up to 3 revisions. The writer and critic
+   count 55-85 spoken words including the narrator; context may clarify but cannot prove a claim, and the critic must
+   request cited context when a line assumes why someone is absent. `video/letters/spec.py` checks the shape (lengths,
+   fact ids, allowed voice tags, frame not the same as the newest letter).
 4b. Characters `[CODE]+[AGENT]` (since 12 Dec): the first draft names who writes to whom; `pipeline/characters.py`
    gathers both characters' fan-wiki pages (Personality, Relationships, History, Quotes...; manga sections skipped),
    AniList descriptions (spoiler blocks cut) and one web search; Insta_Character_Researcher (GPT-5.4) writes the
@@ -39,11 +41,15 @@ below describe the old fact Reels and stay only until the old code is removed.
 5. Voice `[CODE]`: `video/letters/voice.py`, Gemini TTS with emotion notes (no names/ages/accents in the style, per Google's
    guide); Kokoro locally. One take, every word timed.
 6. Pictures `[CODE]`: `video/letters/pictures.py`: originals only, no repeats (fingerprints of recent Reels), ranked by
-   story fit then quality, never upscaled past 1.6x (a wide still becomes a sharp band).
+   story fit then quality, never upscaled past 1.6x (a wide still becomes a sharp band). The report records each selected
+   shot's picture URL/provider and the cited verified fact sources for that line.
 7. Page `[CODE]`: `video/letters/` (engine.js, forms.js, forms_more.js, kon.js): 23 forms x 3 layouts
    (`catalog.py` is what the writer reads), per-form sound (`render.py` foley/sound_events), Kon's ending.
    `python -m video.letters.preview --pics DIR` renders contact sheets of every layout with the page's own checks.
-8. Look `[GEMINI-PY]`: Gemini looks at frames of the finished Reel (Edit_Score). Then the same gate, bank and publish as before.
+8. Look `[GEMINI-PY]`: Gemini looks at frames of the finished Reel (Edit_Score). A letter is eligible for auto-release
+   only when the critic explicitly passes with facts confirmed AND the visual result is valid, `ok=true`, and has no
+   problems. Missing or malformed visual checks are held. The report keeps the full critic response and every attempt.
+   Then the same gate, bank and publish as before.
    Instagram gets an exact licensed match for a scouted song (Actions only); YouTube/Facebook keep the library music.
 
 ## 1. The loop at a glance
@@ -179,6 +185,11 @@ behind Apex REST `insta/studio/edit` (`EditStudioResource.cls`, tasks direct / s
   re-pick rounds; best round kept -> `Edit_Score__c`. Checker down -> score null -> Reel passes.
 - Salesforce gate: hold if under `Quality_Threshold__c` 8 -> Editor agent remakes (reshoot / rewrite / replan, max 2)
   or approves; out of remakes -> best version posts. Hard holds: facts, wrong show/character, unsafe, length.
+- Letter gate (`pipeline/letter_reel.py`): critic `pass` and `facts_ok` must both be true; a quoted invented fact
+  overrides a contradictory `facts_ok=true`. The writer must revise above 85 words, and no over-limit draft can be
+  selected. Visual QA must return a valid score, `ok=true`, and no problems. Either failed or missing gate writes
+  `QA_Issues__c`/`Hold_Reason__c` and blocks auto-release. `Render_Report__c` retains every full critic response,
+  attempt counts, per-shot image source URLs/providers, and the verified source URLs for each cited fact.
 
 ### 2.9 Post and learn
 - Publish (IG, Story teaser, first comment, FB, YT) from GitHub only; posting limit in code.
@@ -244,6 +255,7 @@ Python executes and reports back.
 ---
 
 ## 4. Change log (newest first; one line per change, with commit)
+- 12 Dec 2026: Letter gates and evidence: the Letter Writer/Critic prompts target 55-85 spoken words and require verified context; the code preserves every full critic response and attempt count, refuses contradictory invented-fact flags, labels feelings separately, reports picture/fact sources per shot, and holds auto-release unless both critic and visual gates pass. Prompt metadata changes are proposed for owner deployment.
 - 12 Dec 2026: Approval/status safety: publish dispatches and GitHub publish paths now require an approved, unheld Reel; get_recent_reels exposes approval and platform confirmation and flags an inconsistent "Published" status instead of presenting it as live.
 - 12 Dec 2026: Letter text safety: the shared writer reflows text earlier and clamps pagination to the final content page, while render and preview audit every encoded frame before or while recording so rows cannot accumulate below SAFE.y1.
 - 12 Dec 2026: Narrator format (owner): a narrator introduces each letter ("Luffy wrote this to Shanks... He never sent it."), reads it with feeling (never acting as the character) and may close it. Two channel narrators, male for men's letters and female for women's, each chosen once by the Letter Writer from the classic expressive voices and kept (Agent_Playbook__c "narrator_voice"). Opening spoken over the form's appearance, closing over the signature and Kon; music rises after the narrator. Writer/critic updated. HQ Test tab: Make a test Reel.

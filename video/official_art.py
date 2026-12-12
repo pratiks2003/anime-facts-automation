@@ -242,7 +242,11 @@ def anilist_gallery(title: str, opener: Callable = urllib.request.urlopen) -> di
 
 def download_art(url: str, cache: Path, opener: Callable = urllib.request.urlopen) -> Optional[Path]:
     try:
-        return _save(_get(url, opener), cache, url)
+        path = _save(_get(url, opener), cache, url)
+        from .picture_catalogue import remember_source
+
+        remember_source(str(path), url)
+        return path
     except Exception:
         return None
 

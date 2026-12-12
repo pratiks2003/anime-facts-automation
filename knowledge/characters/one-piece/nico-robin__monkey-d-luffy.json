@@ -1,0 +1,222 @@
+{
+ "anime": "One Piece",
+ "from": "Nico Robin",
+ "to": "Monkey D. Luffy",
+ "episode": null,
+ "fetched_at": "2026-12-12T15:08:44.225695+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Nico Robin",
+    "voice": [
+     {
+      "point": "She is quiet and tends to speak only when something matters or interests her.",
+      "evidence": "She often only speaks when something interesting or important has happened.",
+      "page": 3
+     },
+     {
+      "point": "Her manner is serious and reserved, with a habit of keeping to herself.",
+      "evidence": "Robin is a mysterious and serious person who appears quiet and reclusive",
+      "page": 3
+     },
+     {
+      "point": "She can turn a moment dark by stating morbid facts plainly.",
+      "evidence": "She is also quick to point out gross or realistically morbid facts, often creeping out Nami or Usopp.",
+      "page": 3
+     }
+    ],
+    "core": [
+     {
+      "point": "She wants the true history and the Rio Poneglyph, not power.",
+      "evidence": "her dream is to find the True History written on the Rio Poneglyph.",
+      "page": 3
+     },
+     {
+      "point": "She values history and hates careless damage to the past.",
+      "evidence": "Robin is actually an archaeologist of talent and despises anyone who thoughtlessly damages any piece of history.",
+      "page": 3
+     },
+     {
+      "point": "Her life is shaped by being hunted since childhood for reading forbidden stones.",
+      "evidence": "She gained a bounty of 79,000,000 at the age of 8 due to her ability to read Poneglyphs after the destruction of Ohara.",
+      "page": 1
+     },
+     {
+      "point": "What drives her now is that Luffy made her choose life when she had given up.",
+      "evidence": "Luffy forced her to live when she wanted to die.",
+      "page": 3
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She has grown attached to the crew and taken on a quiet caretaking role.",
+      "evidence": "Despite her attempts to keep herself distant, Robin has fallen for her new friends and has taken the role of the distant den mother.",
+      "page": 3
+     },
+     {
+      "point": "Luffy changed her from guarded survival into trust and relief.",
+      "evidence": "This scene shows deep emotional affection toward Luffy, trust, and gratitude.",
+      "page": 6
+     }
+    ],
+    "quotes": [
+     {
+      "point": "Luffy forced her to live when she wanted to die.",
+      "evidence": "Luffy forced her to live when she wanted to die.",
+      "page": 3
+     },
+     {
+      "point": "her dream is to find the True History written on the Rio Poneglyph.",
+      "evidence": "her dream is to find the True History written on the Rio Poneglyph.",
+      "page": 3
+     }
+    ]
+   },
+   {
+    "name": "Monkey D. Luffy",
+    "voice": [
+     {
+      "point": "He sees things in a simple, childlike way and says what seems clear to him.",
+      "evidence": "Luffy does not appear to be very intelligent, often seeing things in childish manner",
+      "page": 4
+     },
+     {
+      "point": "His directness lets him cut through confusion and decide what must be done.",
+      "evidence": "he is occasionally the only person who can see past the events and see what should be done.",
+      "page": 4
+     }
+    ],
+    "core": [
+     {
+      "point": "He wants to become Pirate King because he connects that with freedom.",
+      "evidence": "He believes that being the Pirate King means having the most freedom in the world.",
+      "page": 2
+     },
+     {
+      "point": "He is driven by loyalty and will stand up for friends at any cost.",
+      "evidence": "he has an unstoppable sense of determination, optimism and commitment and will do anything to stand up for his friends and comrades.",
+      "page": 4
+     },
+     {
+      "point": "He fights for other people's dreams as well as his own.",
+      "evidence": "He fights not only for his dream but for the dreams of others.",
+      "page": 6
+     },
+     {
+      "point": "He does not judge people by their past, but by who they are now.",
+      "evidence": "Luffy doesn’t judge others by their past. He sees a person’s heart.",
+      "page": 6
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "Robin is one of the people he refused to abandon when she had given up on herself.",
+      "evidence": "He never gives up on people he cares about.",
+      "page": 6
+     },
+     {
+      "point": "He created the safety that let Robin open up emotionally.",
+      "evidence": "The cause of this growth is the environment Luffy creates. He makes people feel safe.",
+      "page": 6
+     }
+    ],
+    "quotes": [
+     {
+      "point": "I want to live!",
+      "evidence": "He shouts “I want to live!”",
+      "page": 6
+     }
+    ]
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "At the end of Arabasta, Robin joined Luffy's crew after he saved her life.",
+     "evidence": "Robin joined the Straw Hat Pirates after Luffy saved her life",
+     "page": 3
+    },
+    {
+     "point": "Robin says Luffy made her keep living when she wanted to die.",
+     "evidence": "Luffy forced her to live when she wanted to die.",
+     "page": 3
+    },
+    {
+     "point": "She left the crew in Water 7 and returned in Enies Lobby.",
+     "evidence": "She temporarily left the crew during the Water 7 Arc but rejoined during the Enies Lobby Arc.",
+     "page": 1
+    },
+    {
+     "point": "At Enies Lobby, Luffy told her to live, and she broke down and chose the crew.",
+     "evidence": "When the World Government declares Robin’s execution, she accepts her fate. She believes the crew will leave her behind to survive. Then Luffy tells her to live.",
+     "page": 6
+    },
+    {
+     "point": "That Enies Lobby moment marked Robin's shift from despair to hope and belonging.",
+     "evidence": "Robin breaks down in tears. She cries honestly for the first time not out of sadness, but out of relief and hope.",
+     "page": 6
+    },
+    {
+     "point": "Life under Luffy slowly changed Robin from distant to openly attached to the crew.",
+     "evidence": "But life on the ship slowly changes her. She begins to trust the crew.",
+     "page": 6
+    }
+   ],
+   "views": [
+    {
+     "point": "Robin sees Luffy as the person who gave her life back and a place to belong.",
+     "evidence": "This scene shows deep emotional affection toward Luffy, trust, and gratitude.",
+     "page": 6
+    },
+    {
+     "point": "Robin respects his way of making people feel safe enough to open up.",
+     "evidence": "The cause of this growth is the environment Luffy creates. He makes people feel safe.",
+     "page": 6
+    },
+    {
+     "point": "Luffy sees Robin past her past and acts on her worth, not her record.",
+     "evidence": "Luffy doesn’t judge others by their past. He sees a person’s heart.",
+     "page": 6
+    },
+    {
+     "point": "Luffy treats Robin as someone he will not leave behind once she is his friend.",
+     "evidence": "He never gives up on people he cares about.",
+     "page": 6
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out wiki material that clearly reaches beyond older anime arcs, including later bounty increases, later titles or positions, endgame romance speculation, and any status or reveal not safely dated before the allowed anime material."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://onepiece.fandom.com/wiki/Nico_Robin",
+   "title": "Nico Robin (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+   "title": "Monkey D. Luffy (fan wiki)"
+  },
+  {
+   "n": 3,
+   "url": "https://anilist.co/search/characters?search=Nico%20Robin",
+   "title": "Robin Nico (AniList)"
+  },
+  {
+   "n": 4,
+   "url": "https://anilist.co/search/characters?search=Monkey%20D.%20Luffy",
+   "title": "Luffy Monkey (AniList)"
+  },
+  {
+   "n": 5,
+   "url": "https://www.youtube.com/watch?v=q8RNin33Kk4",
+   "title": "Luffy's Bride at the End of One Piece"
+  },
+  {
+   "n": 6,
+   "url": "https://www.ouranimeworld.com/archives/56793",
+   "title": "Does Nico Robin Like Luffy? One Piece Emotional Bonds Explained - Ouranimeworld.com"
+  }
+ ]
+}

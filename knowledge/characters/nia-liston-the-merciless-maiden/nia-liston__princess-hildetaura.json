@@ -1,0 +1,154 @@
+{
+ "anime": "Nia Liston: The Merciless Maiden",
+ "from": "Nia Liston",
+ "to": "Princess Hildetaura",
+ "episode": 10,
+ "fetched_at": "2026-12-12T15:59:38.789676+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Nia Liston",
+    "voice": [
+     {
+      "point": "She presents herself as a refined noble girl in public.",
+      "evidence": "While she typically conducts herself like a refined lady,",
+      "page": 2
+     },
+     {
+      "point": "She frames life through battle and states her aims in martial terms.",
+      "evidence": "She’s going to live—and die—for battle this time!",
+      "page": 1
+     },
+     {
+      "point": "She is blunt in judging fighters and dismisses strength she finds shallow.",
+      "evidence": "She’s let down. His strength is all muscle.",
+      "page": 3
+     }
+    ],
+    "core": [
+     {
+      "point": "She wants a worthy fight after dying without one in her first life.",
+      "evidence": "regretting that she never found a foe who could take her down.",
+      "page": 1
+     },
+     {
+      "point": "She carries a warrior ethos and deep martial knowledge from the past.",
+      "evidence": "the soul retains deep-seated knowledge of martial arts and the ethos of a warrior.",
+      "page": 2
+     },
+     {
+      "point": "She honors the original Nia's struggle and keeps visible proof of that life.",
+      "evidence": "keeping it as it is to serve as a testament to the life the original Nia once lived.",
+      "page": 2
+     },
+     {
+      "point": "She feels duty toward her parents and works for the family business.",
+      "evidence": "to honor her obligation to her parents—who spared no expense on her medical treatment—she takes on the role of a public face",
+      "page": 2
+     }
+    ],
+    "unsaid": [],
+    "quotes": [
+     {
+      "point": "She’s going to live—and die—for battle this time!",
+      "evidence": "She’s going to live—and die—for battle this time!",
+      "page": 1
+     },
+     {
+      "point": "Make way for the Merciless Maiden!",
+      "evidence": "Make way for the Merciless Maiden!",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "name": "Princess Hildetaura",
+    "voice": [
+     {
+      "point": "She leads meetings and speaks in a public-facing role tied to promotion.",
+      "evidence": "Princess Hildetaura (Hilde) calls the first-ever Magivision Promotion Meeting",
+      "page": 3
+     },
+     {
+      "point": "Her public image is approachable rather than distant royalty.",
+      "evidence": "Her official tagline is “the princess you can actually meet.”",
+      "page": 3
+     }
+    ],
+    "core": [
+     {
+      "point": "She is central to growing Magivision and pulls others into that work.",
+      "evidence": "The official site says she brings in the two new students, Nia and Reliared, to work on spreading Magivision together.",
+      "page": 3
+     },
+     {
+      "point": "She already has an active media role in the royal capital.",
+      "evidence": "Hildetaura is the third princess of the Altoire Kingdom and a star of the royal capital’s broadcast station.",
+      "page": 3
+     }
+    ],
+    "unsaid": [],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "Episode 5. Hildetaura calls the first Magivision Promotion Meeting.",
+     "evidence": "Episode 5: The Magivision Promotion Meeting",
+     "page": 3
+    },
+    {
+     "point": "Episode 5. Their first official meeting starts the group planning a new show.",
+     "evidence": "Meanwhile, Princess Hildetaura (Hilde) calls the first-ever Magivision Promotion Meeting, and the group starts planning a new show",
+     "page": 3
+    },
+    {
+     "point": "Episode 5. Hildetaura brings Nia into Magivision work with Reliared.",
+     "evidence": "The official site says she brings in the two new students, Nia and Reliared, to work on spreading Magivision together.",
+     "page": 3
+    },
+    {
+     "point": "By the story so far, Nia is already helping her family's Magivision business.",
+     "evidence": "Nia still wants strong opponents, and she ends up as a Magivision talent too, helping her family’s business.",
+     "page": 3
+    }
+   ],
+   "views": [
+    {
+     "point": "Hildetaura sees Nia as someone she can recruit into Magivision promotion.",
+     "evidence": "The official site says she brings in the two new students, Nia and Reliared, to work on spreading Magivision together.",
+     "page": 3
+    },
+    {
+     "point": "Nia meets Hildetaura first through work, at an official planning meeting.",
+     "evidence": "Episode 5 is where that trio gets its first official meeting.",
+     "page": 3
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later bonds, adventures, and broader relationship claims because the pages do not make clear whether they happen by episode 10."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://nia-liston.fandom.com/wiki/Nia_Liston%3A_The_Merciless_Maiden_%28Light_Novel%29",
+   "title": "Nia Liston: The Merciless Maiden (Light Novel) (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://anilist.co/search/characters?search=Nia%20Liston",
+   "title": "Nia Liston (AniList)"
+  },
+  {
+   "n": 3,
+   "url": "https://animeartmagazine.com/nia-liston-merciless-maiden-episode-5-preview",
+   "title": "Nia Liston: The Merciless Maiden Episode 5 Preview: School Starts, and Rinokis Flattens the Dojo Instructor - Anime Art Magazine"
+  },
+  {
+   "n": 4,
+   "url": "https://grokipedia.com/page/nia_liston_the_merciless_maiden",
+   "title": "Nia Liston: The Merciless Maiden — Grokipedia"
+  }
+ ]
+}

@@ -12,6 +12,10 @@ on:
         description: "Optional: also search this text"
         required: false
         default: ""
+      audio_type:
+        description: "Search type: music (licensed library) or original_sound (creators' own clips)"
+        required: false
+        default: "music"
 
 permissions:
   contents: read
@@ -26,6 +30,7 @@ jobs:
       IG_LOGIN: ${{ vars.IG_LOGIN }}
       IN_AUDIO_ID: ${{ inputs.audio_id }}
       IN_QUERY: ${{ inputs.query }}
+      IN_TYPE: ${{ inputs.audio_type }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -45,6 +50,6 @@ jobs:
               print("AUDIO refused:", str(exc)[:600])
           q = os.environ.get("IN_QUERY", "").strip()
           if q:
-              rows = ig.search_audio(q)
+              rows = ig.search_audio(q, os.environ.get("IN_TYPE") or "music")
               print("SEARCH", len(rows), json.dumps(rows[:10], ensure_ascii=False)[:3000])
           PY

@@ -498,6 +498,64 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "I'm Dating a Dark Summoner",
+      "aliases": [
+        "Dark Summoner to Dekiteiru"
+      ],
+      "anilist_id": 208025,
+      "knowledge_file": "i_m_dating_a_dark_summoner.jsonl",
+      "id_prefix": "IMDA",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "Dragon Ball Super: Beerus",
+      "aliases": [
+        "DBS Beerus",
+        "ดราก้อนบอล ซูเปอร์: บีรุส"
+      ],
+      "anilist_id": 206814,
+      "knowledge_file": "dragon_ball_super_beerus.jsonl",
+      "id_prefix": "DBSB",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+      "aliases": [
+        "Kashita Maryoku wa [Revo Barai] de Kyousei Choushuu",
+        "Kashita Maryoku wa [Revo Barai] de Kyousei Choushuu ~Youzumi to Party Tsuihou sareta Ore wa, Kawaii Support Yousei to Issho ni Toritateta Maryoku wo Unyou shite Saikyou wo Mezasu.",
+        "Maryoku Revo",
+        "พลังเวทที่ให้ยืมไปจะถูกบังคับเรียกเก็บผ่าน \"การผ่อนชำระ\"",
+        "貸した魔力は【リボ払い】で強制徴収～用済みとパーティー追放された俺は、可愛いサポート妖精と一緒に取り立てた魔力を運用して最強を目指す。～",
+        "魔力リボ"
+      ],
+      "anilist_id": 202250,
+      "knowledge_file": "magic_repo_man_dumped_by_my_party_i_ll_cash_in_with_a_cute_support_fairy_to_become_the_strongest.jsonl",
+      "id_prefix": "MRMD",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "Magical Explorer",
+      "aliases": [
+        "Magical Explorer: Reborn as a Side Character in a Fantasy Dating Sim",
+        "Magical★Explorer: Eroge no Yuujin Chara ni Tensei Shitakedo, Game Chishiki Tsukatte Jiyuu ni Ikiru",
+        "Majieku",
+        "แมจิคัล เอกซ์พลอเรอร์",
+        "マジエク"
+      ],
+      "anilist_id": 169581,
+      "knowledge_file": "magical_explorer.jsonl",
+      "id_prefix": "ME",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

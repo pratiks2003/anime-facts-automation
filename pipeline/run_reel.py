@@ -428,6 +428,32 @@ def gate_decision(sf, content_id: str) -> tuple:
     return rows[0].get("Approval_Status__c") != "Auto-Approved", bool(rows[0].get("Publish_As_Trial__c"))
 
 
+def require_approved(sf, content_id: str, job_id: str, row: Optional[dict] = None) -> bool:
+    """Publish workflows may start only for a Reel that Salesforce currently approves."""
+    if isinstance(sf, NullSalesforce):
+        return False
+    if row is None:
+        rows = sf.query("SELECT Status__c, Approval_Status__c, Hold_Reason__c FROM Anime_Content__c "
+                        f"WHERE External_Id__c = {soql_str(content_id)} LIMIT 1")
+        if not rows:
+            return False
+        row = rows[0]
+    if row is None:
+        return False
+    approved = row.get("Approval_Status__c") == "Approved"
+    held = bool(row.get("Hold_Reason__c"))
+    rendered = row.get("Status__c") in ("Rendered", "Approved", "Publishing")
+    if approved and not held and rendered:
+        return True
+    reason = "Blocked: publish workflow received an unapproved or held Reel."
+    sf.reel_update(content_id, Status__c="Rendered", Approval_Status__c="Pending",
+                   Hold_Reason__c=reason)
+    sf.job_update(job_id, Status__c="Succeeded", Stage__c="Blocked: approval required",
+                  Completed_At__c=now_iso())
+    log(reason)
+    return False
+
+
 TOPIC_STOP = {"anime", "about", "their", "there", "which", "could", "would", "every", "after", "before", "season",
               "episode", "chapter", "new", "the", "and", "with", "from", "that", "this", "what", "when", "fans"}
 
@@ -553,10 +579,13 @@ def publish(args, sf) -> int:
     if live:
         live.add("stage", "Publishing", "Approved by the Editor agent - posting to Instagram")
     rows = [] if isinstance(sf, NullSalesforce) else sf.query(
-        f"SELECT Caption__c, Video_URL__c, Cover_URL__c, Render_Report__c, Script_JSON__c, Format__c, Slot__c FROM Anime_Content__c "
+        f"SELECT Caption__c, Video_URL__c, Cover_URL__c, Render_Report__c, Script_JSON__c, Format__c, Slot__c, "
+        f"Status__c, Approval_Status__c, Hold_Reason__c FROM Anime_Content__c "
         f"WHERE External_Id__c = {soql_str(cid)} LIMIT 1")
     if not rows:
         raise RuntimeError(f"Reel {cid} not found in Salesforce")
+    if not require_approved(sf, cid, job, rows[0]):
+        return 0
     policy = posting_policy(sf)
     on = platforms_on(policy)
     if not any(on.values()) or (rows[0].get("Slot__c") == "Carousel" and not on["instagram"]):

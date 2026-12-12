@@ -26,6 +26,7 @@ private class ShowrunnerActionsTest {
         rq.count = 5;
         String recent = ShowrunnerRecentReels.run(new List<ShowrunnerRecentReels.Request>{ rq })[0].reelsJson;
         Assert.isTrue(recent.contains('SR-1') && recent.contains('"youtube_views":4321'), recent);
+        Assert.isTrue(recent.contains('"approval_status":"Pending"'), recent);
         ShowrunnerReelReport.Request q = new ShowrunnerReelReport.Request();
         q.reelId = 'SR-1';
         String report = ShowrunnerReelReport.run(new List<ShowrunnerReelReport.Request>{ q })[0].reportJson;

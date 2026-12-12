@@ -30,6 +30,22 @@ class BankInQueueTests(unittest.TestCase):
         self.assertEqual(sf.job["job-1"]["Status__c"], "Succeeded")
         self.assertEqual(sf.job["job-1"]["Stage__c"], "Banked in the queue")
 
+    def test_publish_gate_blocks_a_pending_reel(self):
+        from pipeline.run_reel import require_approved
+
+        class PublishGateSalesforce(FakeSalesforce):
+            def reel_update(self, content_id, **fields):
+                super().reel_update(content_id, **fields)
+
+            def query(self, soql):
+                return [{"Status__c": "Rendered", "Approval_Status__c": "Pending",
+                         "Hold_Reason__c": "Quality score 7.8"}]
+
+        sf = PublishGateSalesforce()
+        self.assertFalse(require_approved(sf, "R-HELD", "job-held"))
+        self.assertTrue(str(sf.reel["R-HELD"]["Hold_Reason__c"]).startswith("Blocked:"))
+        self.assertEqual(sf.job["job-held"]["Stage__c"], "Blocked: approval required")
+
     def test_the_queue_slot_name_matches_salesforce(self):
         """ReelQueue.SLOT in Apex and QUEUE_SLOT here are the same string or nothing is ever banked."""
         import pathlib

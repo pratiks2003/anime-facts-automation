@@ -266,13 +266,26 @@ class PublishPathTests(unittest.TestCase):
     def test_approved_carousel_posts_its_uploaded_slides(self):
         sf = FakeSF()
         row = {"Render_Report__c": json.dumps({"slides": ["https://a/1.jpg", "https://a/2.jpg"]}),
-               "Script_JSON__c": json.dumps({"question": "Q?"}), "Caption__c": "cap", "Slot__c": "Carousel"}
+               "Script_JSON__c": json.dumps({"question": "Q?"}), "Caption__c": "cap", "Slot__c": "Carousel",
+               "Approval_Status__c": "Approved"}
         args = SimpleNamespace(content_id="R-1-CR", job_id="J", dry_run="false")
         with mock.patch("pipeline.carousel.post", return_value=0) as post:
             carousel.publish(args, sf, row)
         self.assertEqual(post.call_args[0][3], ["https://a/1.jpg", "https://a/2.jpg"])
         with self.assertRaises(RuntimeError):
             carousel.publish(args, sf, dict(row, Render_Report__c="{}"))
+
+    def test_unapproved_carousel_is_blocked_before_posting(self):
+        sf = FakeSF()
+        row = {"Render_Report__c": json.dumps({"slides": ["https://a/1.jpg", "https://a/2.jpg"]}),
+               "Script_JSON__c": json.dumps({"question": "Q?"}), "Caption__c": "cap", "Slot__c": "Carousel",
+               "Approval_Status__c": "Pending", "Hold_Reason__c": "Quality score 7.8"}
+        args = SimpleNamespace(content_id="R-1-CR", job_id="J", dry_run="false")
+        with mock.patch("pipeline.carousel.post") as post:
+            carousel.publish(args, sf, row)
+        post.assert_not_called()
+        self.assertEqual(sf.reel["Approval_Status__c"], "Pending")
+        self.assertTrue(str(sf.reel["Hold_Reason__c"]).startswith("Blocked:"))
 
     def test_run_reel_routes_the_carousel_slot(self):
         from pipeline import run_reel

@@ -635,6 +635,14 @@ def publish(args, sf, row: dict) -> int:
     from integrations.salesforce import now_iso
 
     cid, job = args.content_id, args.job_id
+    approval = str(row.get("Approval_Status__c") or "")
+    hold = str(row.get("Hold_Reason__c") or "")
+    if approval != "Approved" or hold:
+        reason = "Blocked: publish workflow received an unapproved or held carousel."
+        sf.reel_update(cid, Status__c="Rendered", Approval_Status__c="Pending", Hold_Reason__c=reason)
+        sf.job_update(job, Status__c="Succeeded", Stage__c="Blocked: approval required", Completed_At__c=now_iso())
+        log(reason)
+        return 0
     try:
         report = json.loads(row.get("Render_Report__c") or "{}")
         script = json.loads(row.get("Script_JSON__c") or "{}")

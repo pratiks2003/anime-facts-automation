@@ -59,7 +59,10 @@ class Pictures {
     }
     box(this.wraps[i], b);
     this.wraps[i].classList.toggle('band', b.band);
-    if (b.band) box(this.bgs[i], { x: -f.x, y: -f.y, w: W, h: H });
+    // the blurred fill covers the whole screen whenever this picture does not (a band, or a frame smaller than the
+    // screen): owner, 12 Dec, "so many empty spaces in the reel"
+    b.fill = b.band || f.w < W - 2 || f.h < H - 2;
+    if (b.fill) box(this.bgs[i], { x: -f.x, y: -f.y, w: W, h: H });
     return (this.boxes[i] = b);
   }
   upscale() { return Math.max(1, ...this.imgs.map((_, i) => this.scaleIn(this.boxOf(i), i))); }
@@ -94,7 +97,7 @@ class Pictures {
       if (i === cur.pic) o = prev && prev.pic !== cur.pic ? fade : 1;
       else if (prev && i === prev.pic) o = 1 - fade;
       this.wraps[i].style.opacity = o;
-      this.bgs[i].style.opacity = this.boxOf(i).band ? o : 0;
+      this.bgs[i].style.opacity = this.boxOf(i).fill ? o : 0;
       if (o > 0) {
         const c = i === cur.pic ? cur : prev, end = (i === cur.pic ? (next ? next.t : c.t + 6) : cur.t + .5);
         const k = cl((t - c.t) / Math.max(2, end - c.t + .5));

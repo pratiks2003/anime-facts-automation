@@ -111,3 +111,34 @@ class FlowTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StoryPicturesTest(unittest.TestCase):
+    """Owner, 12 Dec: "all the pictures of the people mentioned in the letter should be there and should be shown when
+    their name is said, like a story"."""
+
+    def test_each_line_shows_who_it_is_about_and_cuts_on_a_name(self):
+        from video.letters.pictures import beats
+
+        letter = {"from": "Maomao", "to": "Lishu", "lines": [{"text": t, "character": "Maomao", "moment": "m"} for t in [
+            "Fear ferments if you leave it sealed. I should have answered sooner.",
+            "You asked for the truth while afraid of it.",
+            "Jinshi's men watched the gate that night.",
+            "His likeness and the fish allergy you share gave me a plain answer. Uryuu is your father."]]}
+        shots = beats(letter, ["Maomao Hou", "Lishu", "Uryuu", "Jinshi"])
+        self.assertEqual([(b["line"], b["word"], b["who"]) for b in shots],
+                         [(0, 0, "Maomao"), (1, 0, "Lishu"), (2, 0, "Jinshi"), (3, 0, "Lishu"), (3, 13, "Uryuu")])
+        self.assertEqual(shots[0]["moment"], "m", "the writer's wished moment stays with the writer's own shot")
+        words = letter["lines"][3]["text"].split()
+        self.assertEqual(words[13], "Uryuu", "the cut index is the voice's word index")
+
+
+class HookClipTest(unittest.TestCase):
+    def test_never_from_this_mac(self):
+        import os
+        from unittest import mock
+
+        from video.letters.hook import find
+
+        with mock.patch.dict(os.environ, {"GITHUB_ACTIONS": ""}):
+            self.assertEqual(find("Naruto", 20, [], Path(tempfile.mkdtemp())), [])

@@ -239,6 +239,19 @@ def is_cover(row: dict, title: str, artist: str) -> bool:
 FAN_MIN_MS = 30000   # owner, 12 Dec: a fan upload only when it is 30 s or longer
 
 
+def is_fan_clip(row: dict, title: str, artist: str) -> bool:
+    """A user's upload of this song: its title starts with the song's title ("Iris (slowed)", "Shinunoga E-Wa | Fujii
+    Kaze | lyrics"), or holds the whole title and the artist. Test Reel, 12 Dec: "KING CHVSE - Nebula and Iris" was taken
+    for "Iris" by The Goo Goo Dolls."""
+    nt, rt, na = norm(title), norm(row.get("title")), norm(artist)
+    if len(nt) < 3 or f" {nt} " not in f" {rt} ":
+        return False
+    if rt == nt or rt.startswith(nt + " "):
+        return True
+    words = [w for w in na.split() if w not in ("the", "a", "an")]
+    return bool(words) and words[0] in rt.split()
+
+
 class Blocked(Exception):
     pass
 
@@ -263,7 +276,7 @@ def fan_upload(ig, picks: List[dict], max_searches: int = 6) -> Optional[dict]:
             continue
         nt = norm(title)
         fits = [r for r in rows if r.get("audio_id") and (r.get("duration_in_ms") or 0) >= FAN_MIN_MS
-                and f" {nt} " in f" {norm(r.get('title'))} "]
+                and is_fan_clip(r, title, str(song.get("artist") or ""))]
         log(f"fan uploads of {title!r}: {len(rows)} found, {len(fits)} of 30 s or longer")
         if fits:
             row = max(fits, key=lambda r: r.get("duration_in_ms") or 0)

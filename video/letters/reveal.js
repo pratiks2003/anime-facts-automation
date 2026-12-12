@@ -93,7 +93,7 @@ const REVEAL = (function () {
       return { svg: scroll + `<g opacity="${caseFade}">${case_}</g>` + (cap < 1 ? capSvg : ''), target: { x: CX - 150, y: sy - 100, w: 300 } };
     },
     device(P, C) {
-      const y = 250 + (1 - P.enter) * 140, x = CX - 120, w = 240, h = 480;
+      const y = 290 + (1 - P.enter) * 140, x = CX - 120, w = 240, h = 460;   // under the name and episode tag
       const lit = P.open, slide = P.out;
       // never a black slab on a dark night: a glow behind it, a lit rim and a dim lock screen before it wakes
       const glow = `<ellipse cx="${CX}" cy="${y + h / 2}" rx="230" ry="320" fill="url(#rvGlow)" opacity=".8"/>`;
@@ -181,13 +181,36 @@ const REVEAL = (function () {
     while (size > 22 && best.m > max) { size -= 2; best.m = Math.max(...best.lines.map(l => wide(l, size))); }
     return { lines: best.lines, size };
   }
-  function cover(C, fade) {
+  /* owner, 12 Dec: "at least one clip of the anime at the start to hook the users". The clip (video/letters/hook.py)
+   * plays on the canvas under this layer; the still and the dark backdrop fade in as it ends. Returns the clip's
+   * share of the screen at t (1 = only the clip). */
+  function hookClip(t, R) {
+    const cv = document.getElementById('hook'), H = window.HOOK || [];
+    if (!cv) return 0;
+    const end = H.length / 30, a = !H.length || t >= R ? 0 : t < end ? 1 : 1 - Math.min(1, (t - end) / .35);
+    cv.style.opacity = a;
+    if (a > 0) {
+      const img = H[Math.min(H.length - 1, Math.floor(t * 30))], ctx = cv.getContext('2d');
+      if (img && img.naturalWidth) ctx.drawImage(img, 0, 0, 540, 960);
+    }
+    return a;
+  }
+  function cover(C, fade, clip = 0) {
     if (fade <= 0) return '';
     const first = (C.lines && C.lines[0] && C.pics[C.lines[0].pic]) || C.pics[0];
     // owner, 12 Dec: not a black screen: the show's own picture, sharp, with the name and episode over it
     const fx = first && first.focus ? first.focus[0] : .5, fy = first && first.focus ? first.focus[1] : .4;
     const align = `x${fx < .38 ? 'Min' : fx > .62 ? 'Max' : 'Mid'}Y${fy < .38 ? 'Min' : fy > .62 ? 'Max' : 'Mid'}`;
-    let out = first ? `<image href="${esc(first.src)}" x="0" y="0" width="540" height="960" preserveAspectRatio="${align} slice" opacity="${fade.toFixed(3)}"/>` +
+    // Test Reel, 12 Dec: the envelope sat on Maomao's face. With the picture's size known, its face (focus point) is put
+    // at y=300: under the name and episode, above where the container appears (~400)
+    let img = `<image href="${first ? esc(first.src) : ''}" x="0" y="0" width="540" height="960" preserveAspectRatio="${align} slice" opacity="${fade.toFixed(3)}"/>`;
+    if (first && first.w > 0 && first.h > 0) {
+      const sc = Math.max(540 / first.w, 960 / first.h) * 1.04, iw = first.w * sc, ih = first.h * sc;
+      const ix = Math.min(0, Math.max(540 - iw, 270 - fx * iw)), iy = Math.min(0, Math.max(960 - ih, 300 - fy * ih));
+      img = `<image href="${esc(first.src)}" x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" preserveAspectRatio="none" opacity="${fade.toFixed(3)}"/>`;
+    }
+    if (clip > 0) img = img.replace(/opacity="([0-9.]+)"/, (m, o) => `opacity="${(o * (1 - clip)).toFixed(3)}"`);
+    let out = first ? img +
       `<rect width="540" height="960" fill="url(#rvShade)" opacity="${fade.toFixed(3)}"/>` : '';
     const name = (C.anime || '').trim().toUpperCase();
     if (name) {
@@ -218,7 +241,11 @@ const REVEAL = (function () {
   /** draws the reveal at t into `layer` and places the page (stage) for the zoom; returns false once it is over */
   function draw(t, C, layer, stage) {
     const R = C.reveal || 0;
-    if (!R || t >= R) { if (layer.innerHTML) { layer.innerHTML = ''; stage.style.transform = ''; stage.style.boxShadow = ''; } return false; }
+    if (!R || t >= R) {
+      const cv = document.getElementById('hook'); if (cv) cv.style.opacity = 0;
+      if (layer.innerHTML) { layer.innerHTML = ''; stage.style.transform = ''; stage.style.boxShadow = ''; }
+      return false;
+    }
     const P = phases(t, R), kind = DRAW[KIND[C.form] || 'envelope'];
     const { svg, target } = kind(P, C);
     // the page starts as the letter that came out and grows to the full screen
@@ -229,7 +256,8 @@ const REVEAL = (function () {
     stage.style.transform = `translate(${(cx - W * s / 2).toFixed(2)}px, ${(cy - H * s / 2).toFixed(2)}px) scale(${s.toFixed(4)})`;
     stage.style.opacity = z <= 0 ? 0 : Math.min(1, z * 5).toFixed(3);   // the page sits above the scene (page.html)
     stage.style.boxShadow = z > 0 && z < 1 ? '0 20px 60px rgba(0,0,0,.7)' : '';
-    layer.innerHTML = DEFS + `<rect width="540" height="960" fill="url(#rvBg)"/>${cover(C, 1 - z)}${motes(t, C.seed || 1)}${svg}`;
+    const clip = hookClip(t, R);
+    layer.innerHTML = DEFS + `<rect width="540" height="960" fill="url(#rvBg)" opacity="${(1 - clip).toFixed(3)}"/>${cover(C, 1 - z, clip)}${motes(t, C.seed || 1)}${svg}`;
     return true;
   }
   return { draw, KIND };

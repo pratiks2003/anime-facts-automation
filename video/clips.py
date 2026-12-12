@@ -134,16 +134,25 @@ def segments(video: Path, skip_head: float, skip_tail: float, max_segments: int)
     return out
 
 
-def cut(video: Path, start: float, length: float, cache: Path, grading: str) -> Optional[Path]:
-    key = hashlib.sha1(f"{video.name}|{start}|{length}|{grading}".encode()).hexdigest()[:12]
+def cut(video: Path, start: float, length: float, cache: Path, grading: str, fit: bool = False) -> Optional[Path]:
+    """fit=False: cropped to fill 9:16. fit=True: shown whole across the width (a square or wide clip keeps all of its
+    picture) over a blurred, darkened copy of itself (owner, 12 Dec: square clips are usable now)."""
+    key = hashlib.sha1(f"{video.name}|{start}|{length}|{grading}|{fit}".encode()).hexdigest()[:12]
     folder = cache / f"clip_{key}"
     if folder.exists() and any(folder.glob("*.jpg")):
         return folder
     folder.mkdir(parents=True, exist_ok=True)
-    vf = (f"fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,"
-          f"{GRADE.get(grading, 'null')}")
+    grade = GRADE.get(grading, 'null')
+    if fit:
+        graph = (f"[0:v]fps={FPS},split[a][b];"
+                 f"[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=28:2,eq=brightness=-0.22[bg];"
+                 f"[b]scale=1080:1920:force_original_aspect_ratio=decrease:flags=lanczos,{grade}[fg];"
+                 f"[bg][fg]overlay=(W-w)/2:(H-h)/2[out]")
+        args = ["-filter_complex", graph, "-map", "[out]"]
+    else:
+        args = ["-vf", f"fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,{grade}"]
     result = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-t", str(length), "-i", str(video), "-an",
-                             "-vf", vf, "-q:v", "3", str(folder / "%03d.jpg")], capture_output=True)
+                             *args, "-q:v", "3", str(folder / "%03d.jpg")], capture_output=True)
     if result.returncode != 0 or len(list(folder.glob("*.jpg"))) < int(MIN_CLIP * FPS * 0.8):
         shutil.rmtree(folder, ignore_errors=True)
         return None
@@ -151,7 +160,7 @@ def cut(video: Path, start: float, length: float, cache: Path, grading: str) -> 
 
 
 def collect_clips(urls: Iterable[str], cache: Path, grading: str, inspector=None, max_clips: int = 16,
-                  per_video: int = 14) -> List[str]:
+                  per_video: int = 14, fit: bool = False) -> List[str]:
     """Download each source, cut clean clips, inspect them, delete the source video."""
     clips: List[str] = []
     rejected = 0
@@ -168,7 +177,7 @@ def collect_clips(urls: Iterable[str], cache: Path, grading: str, inspector=None
             for start, length in segments(video, 3.0 if trailer else 0.4, 8.0 if trailer else 1.2, per):
                 if len(clips) >= max_clips:
                     break
-                folder = cut(video, start, length, cache, grading)
+                folder = cut(video, start, length, cache, grading, fit)
                 if not folder:
                     continue
                 frames = clip_frames(str(folder))

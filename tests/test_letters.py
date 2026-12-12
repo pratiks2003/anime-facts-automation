@@ -212,6 +212,15 @@ class SongsTest(unittest.TestCase):
         self.assertEqual(hit["cover_of"], "Shinunoga E-Wa")
         self.assertEqual(ig.fan, 0, "a licensed cover needs no fan-upload search")
 
+    def test_a_fan_clip_must_be_the_song(self):
+        """Test Reel, 12 Dec: "KING CHVSE - Nebula and Iris" was taken for "Iris" by The Goo Goo Dolls."""
+        from pipeline.songs import is_fan_clip
+
+        self.assertFalse(is_fan_clip({"title": "KING CHVSE - Nebula and Iris"}, "Iris", "The Goo Goo Dolls"))
+        self.assertTrue(is_fan_clip({"title": "Iris (slowed)"}, "Iris", "The Goo Goo Dolls"))
+        self.assertTrue(is_fan_clip({"title": "sad edit - Iris - Goo Goo Dolls"}, "Iris", "The Goo Goo Dolls"))
+        self.assertTrue(is_fan_clip({"title": "Shinunoga E-Wa | Fujii Kaze | lyrics"}, "Shinunoga E-Wa", "Fujii Kaze"))
+
     def test_fan_upload_of_30_seconds_when_not_licensed(self):
         """Owner, 12 Dec: "use fan uploads if 30s+, else licensed ... out of 6 if any are 30s or longer"."""
         from pipeline.songs import licensed

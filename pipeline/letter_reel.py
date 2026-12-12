@@ -166,7 +166,7 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
             review["pass"] = False
             review.setdefault("problems", []).insert(0, {
                 "line": 0, "kind": "craft", "issue": f"{words} spoken words: the Reel must run 30 to 45 seconds, "
-                f"60 to 90 words with the opening and closing", "fix": f"cut about {words - 85} words: drop or merge "
+                f"55 to 85 words with the opening and closing", "fix": f"cut about {words - 80} words: drop or merge "
                 "the line that repeats another's feeling; keep the hook, the turn and the last line"})
         log(f"letter {attempt + 1}: {letter['form']}/{letter['layout']} '{letter['title']}' - critic {score} "
             f"facts_ok={review.get('facts_ok')} pass={review.get('pass')}")
@@ -263,8 +263,9 @@ def look(video: str, letter: dict, config: dict, anime: str, gemini) -> Optional
         w = cfg_line["words"]
         # just after the line is fully written (mid-line it looks "cut off"), and before Kon walks in
         moments.append(min(w[-1]["e"] + .35, config["take"] - 2.3))
-        labels.append(f"{len(moments)}: line \"{line['text'][:80]}\" - wanted: {line.get('character') or ''} "
-                      f"{line.get('moment') or ''}".strip())
+        ends_on = line["cuts"][-1]["who"] if line.get("cuts") else (line.get("character") or "")
+        labels.append(f"{len(moments)}: line \"{line['text'][:80]}\" - should show: {ends_on} "
+                      f"{'' if line.get('cuts') else line.get('moment') or ''}".strip())
     moments.append(config["sign_at"][1] + .2)
     labels.append(f"{len(moments)}: the signed letter")
     parts = []
@@ -286,9 +287,10 @@ def look(video: str, letter: dict, config: dict, anime: str, gemini) -> Optional
     return result
 
 
-def remember_bad_pictures(checked: Optional[dict], pictures: List[dict], anime: str) -> int:
+def remember_bad_pictures(checked: Optional[dict], pictures: List[dict], anime: str, lines: Optional[List[dict]] = None) -> int:
     """A picture the visual check calls not-anime (photo, live action, cosplay) or branded goes on the shared reject
-    list (assets/rejected_pictures, committed by reel.yml), so no later Reel picks it. Frame n = line n's picture."""
+    list (assets/rejected_pictures, committed by reel.yml), so no later Reel picks it. Frame n = what line n ends on
+    (its last cut, else its own picture), the moment look() takes it."""
     from video.reject_list import shared
 
     n = 0
@@ -297,8 +299,10 @@ def remember_bad_pictures(checked: Optional[dict], pictures: List[dict], anime: 
         if kind not in ("not_anime", "branded"):
             continue
         try:
-            pic = pictures[int(p.get("frame")) - 1]
-        except (TypeError, ValueError, IndexError):
+            line = (lines or [])[int(p.get("frame")) - 1] if lines else None
+            idx = (line["cuts"][-1]["pic"] if line and line.get("cuts") else line.get("pic", 0)) if line else int(p.get("frame")) - 1
+            pic = pictures[idx]
+        except (TypeError, ValueError, IndexError, KeyError):
             continue
         reason = ("not an anime still (photo / live action / cosplay)" if kind == "not_anime" else "watermark / logo / title card")
         if pic and pic.get("path") and shared().add(pic["path"], reason=f"{reason}: {str(p.get('issue'))[:60]}", anime=anime):
@@ -431,11 +435,15 @@ def generate(args, sf) -> int:
                "voices": classic_voices(), "narrators": narrators(sf)}
     episode_no = plan.episode.get("number") if isinstance(plan.episode, dict) else None
 
+    researched: dict = {}
+
     def research(a: str, b: str):
         from pipeline.characters import research as character_research
 
         stage("Researching the characters", f"{a} and {b}: fan wiki, AniList, articles")
-        return character_research(sf, plan.anime, a, b, episode_no)
+        found = character_research(sf, plan.anime, a, b, episode_no)
+        researched["file"] = (found or {}).get("file") or {}
+        return found
 
     letter, review, calls = write_letter(sf, request, [f["id"] for f in facts], avoid, research=research)
     letter["anime"] = plan.anime
@@ -460,10 +468,31 @@ def generate(args, sf) -> int:
         keep_narrator(sf, gender, voice.voice)
     stage("Pictures", "Story fit first, then quality; never a picture used before")
     gemini = Gemini.from_env()
+    # like a story: each line shows who it is about, and cuts to a person as their name is spoken (owner, 12 Dec)
+    from video.letters.pictures import beats
+
+    cast = [letter.get("from"), letter.get("to")] + [c for f in plan.facts for c in (f.get("characters") or [])]
+    cast += [c.get("name") for c in (researched.get("file") or {}).get("characters") or []]
+    shots = beats(letter, [c for c in cast if c])
+    log("pictures: " + " | ".join(f"line {b['line'] + 1}{'@' + str(b['word']) if b['word'] else ''} {b['who']}" for b in shots))
     pictures = choose(letter, plan.anime, work / "pictures", gemini, recent_pictures(sf, limit=20, exclude=cid),
-                      extra_records=plan.extra_records)
-    for i, line in enumerate(letter["lines"]):
-        line["pic"] = i
+                      extra_records=plan.extra_records, shots=shots)
+    for line in letter["lines"]:
+        line["cuts"] = []
+    for k, b in enumerate(shots):
+        line = letter["lines"][b["line"]]
+        if b["word"] == 0:
+            line["pic"], line["character"] = k, b["who"]
+        else:
+            line["cuts"].append({"pic": k, "at": b["word"], "who": b["who"]})
+    try:   # one official clip under the first screen (owner, 12 Dec); none found -> the still stays
+        from video.letters.hook import find as find_hook
+
+        letter["hook_frames"] = find_hook(plan.anime, plan.anilist_id, [letter.get("from") or "", letter.get("to") or ""],
+                                          work / "hook")
+    except Exception as exc:
+        log(f"hook clip unavailable ({type(exc).__name__}: {str(exc)[:120]})")
+        letter["hook_frames"] = []
     stage("Rendering", f"{spec.frame_of(letter)} with Kon's ending")
     from pipeline.run_reel import recent_music
 
@@ -473,7 +502,7 @@ def generate(args, sf) -> int:
                            seed=seed, avoid=avoid)
     letter["layout"] = result["config"]["layout"]
     checked = look(result["video"], letter, result["config"], plan.anime, gemini)
-    remember_bad_pictures(checked, pictures, plan.anime)
+    remember_bad_pictures(checked, pictures, plan.anime, letter["lines"])
 
     # 4. caption, song, upload
     caption = spec.caption_text(letter)

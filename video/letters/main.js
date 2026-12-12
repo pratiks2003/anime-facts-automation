@@ -10,7 +10,9 @@
     if (!FORMS[C.form]) throw new Error(`unknown form ${C.form}`);
     F = FORMS[C.form](stage, C);
     const imgs = [...document.images].filter(i => i.src);
-    return Promise.all(imgs.map(i => i.decode().catch(() => window.BUILD_ERRORS.push(`picture did not load: ${i.src.slice(-60)}`))));
+    // the hook clip's frames, decoded up front: every recorded frame is drawn the same way each time
+    window.HOOK = (C.hook || []).map(src => { const i = new Image(); i.src = src; return i; });
+    return Promise.all(imgs.concat(window.HOOK).map(i => i.decode().catch(() => window.BUILD_ERRORS.push(`picture did not load: ${i.src.slice(-60)}`))));
   }).then(() => {
     window.INTRO = F.intro;
     window.TOTAL = C.take - KON.start + KON.END;

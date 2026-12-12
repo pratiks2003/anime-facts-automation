@@ -19,6 +19,7 @@ How
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional
@@ -45,6 +46,61 @@ def as_script(letter: dict, anime: str) -> dict:
     if letter.get("episode"):
         script["episode"] = letter["episode"]
     return script
+
+
+YOU = {"you", "your", "yours", "yourself"}
+ME = {"i", "me", "my", "mine", "myself", "i'm", "i've", "i'd", "i'll"}
+NOT_NAMES = {"the", "and", "his", "her", "who", "you", "king", "queen", "lord", "lady", "master", "young", "old", "san",
+             "sama", "kun", "chan", "senpai", "sensei", "dear", "hero", "mage", "priest", "warrior", "princess", "prince"}
+
+
+def name_index(cast: Iterable[str]) -> Dict[str, str]:
+    """word -> full name, for every word of a character's name that can stand for them ("Uryuu", "Lishu", "Maomao")."""
+    out: Dict[str, str] = {}
+    for full in cast:
+        full = " ".join(str(full or "").split())
+        for w in re.findall(r"[a-z0-9]+", full.casefold()):
+            if len(w) >= 3 and w not in NOT_NAMES:
+                out.setdefault(w, full)
+    return out
+
+
+def beats(letter: dict, cast: Iterable[str]) -> List[dict]:
+    """The pictures the letter needs, like a story (owner, 12 Dec: "all the pictures of the people mentioned in the
+    letter should be there and shown when their name is said"). Each line opens on who it is about: the first person
+    it names, else the one it is written to when it says "you", else the writer. Each other person the line names
+    gets a cut to their picture as their name is spoken. [{line, word, who, moment}] in screen order."""
+    names = name_index(list(cast) + [letter.get("from") or "", letter.get("to") or ""])
+    writer, to = letter.get("from") or "", letter.get("to") or ""
+    out = []
+    for i, line in enumerate(letter.get("lines") or []):
+        # word k here is word k of the voice's timing (video.letters.voice.written: the shown text split on spaces)
+        tokens = str(line.get("text") or "").split()
+        words = [re.sub(r"'s$|[^a-z0-9']", "", t.casefold()) for t in tokens]
+        named = []   # (word index, full name), first mention of each person
+        for k, w in enumerate(words):
+            full = names.get(w) or next((names[x] for x in re.findall(r"[a-z0-9]+", w) if x in names), None)
+            if full and full not in [n for _, n in named]:
+                named.append((k, full))
+        yous = sum(w in YOU for w in words)
+        mes = sum(w in ME for w in words)
+        # a name early in the line opens on that person; a name later cuts to them as it is spoken
+        if named and named[0][0] <= 3:
+            lead, rest = named[0][1], named[1:]
+        else:
+            lead, rest = (to if yous > mes else writer), named
+        moment = str(line.get("moment") or "") if same_person(lead, line.get("character")) else ""
+        out.append({"line": i, "word": 0, "who": lead, "moment": moment})
+        for k, full in rest[:2]:   # at most two cuts inside one line
+            if k > 0 and not same_person(full, lead):
+                out.append({"line": i, "word": k, "who": full, "moment": ""})
+    return out
+
+
+def same_person(a, b) -> bool:
+    wa = set(name_index([a or ""])) if a else set()
+    wb = set(name_index([b or ""])) if b else set()
+    return bool(wa & wb)
 
 
 def size_of(path: str) -> tuple:
@@ -148,10 +204,15 @@ class Chooser:
 
 
 def choose(letter: dict, anime: str, cache: Path, gemini=None, recent: Iterable[str] = (),
-           sources=None, extra_records: Optional[List[dict]] = None) -> List[Dict]:
-    """[{path, focus, hash}] one per letter line, or raises LookupError when the Reel cannot be pictured well."""
+           sources=None, extra_records: Optional[List[dict]] = None, shots: Optional[List[dict]] = None) -> List[Dict]:
+    """[{path, focus, hash}] one per letter line (or one per shot of `shots`, see beats()), or raises LookupError
+    when the Reel cannot be pictured well."""
     from video import picture_catalogue as cat
 
+    if shots:
+        lines = letter.get("lines") or []
+        letter = dict(letter, lines=[{"text": " ".join(str(lines[b["line"]].get("text") or "").split()[b["word"]:]),
+                                      "character": b["who"], "moment": b.get("moment") or ""} for b in shots])
     script = as_script(letter, anime)
     n = len(script["scenes"])
     if sources is None:

@@ -7,7 +7,11 @@
 
 function cutsFor(C, introPic) {
   const cuts = [{ t: 0, pic: introPic != null ? introPic : (C.lines[0] ? C.lines[0].pic : 0) }];
-  C.lines.forEach(l => { if (l.pic != null && l.pic !== cuts[cuts.length - 1].pic) cuts.push({ t: Math.max(0, l.words[0].s - .25), pic: l.pic }); });
+  C.lines.forEach(l => {
+    if (l.pic != null && l.pic !== cuts[cuts.length - 1].pic) cuts.push({ t: Math.max(0, l.words[0].s - .25), pic: l.pic });
+    // a person named inside the line: cut to them as the name is spoken (owner, 12 Dec: "shown when their name is said")
+    (l.cuts || []).forEach(c => { const w = l.words[c.at]; if (w && c.pic !== cuts[cuts.length - 1].pic) cuts.push({ t: Math.max(0, w.s - .12), pic: c.pic }); });
+  });
   return cuts;
 }
 function penDot(parent, color, cursor) {

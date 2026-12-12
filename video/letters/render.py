@@ -73,16 +73,19 @@ def page_config(letter: dict, pictures: List[dict], voice, timing: dict, seed: i
     lines = []
     for line, words in zip(letter["lines"], voice.lines):
         lines.append({"text": line["text"], "pic": int(line.get("pic") or 0), "kind": line.get("kind") or "",
+                      "cuts": [{"pic": int(c["pic"]), "at": int(c["at"])} for c in line.get("cuts") or []],
                       "words": [{"w": w["w"], "s": round(w["s"], 3), "e": round(w["e"], 3)} for w in words]})
     return {
         "form": letter["form"], "layout": int(letter.get("layout") or 0), "seed": int(seed),
         "title": letter.get("title") or "", "to": letter.get("to") or "", "signature": letter.get("signature") or "",
         "anime": letter.get("anime") or "",
         "episode": f"Episode {letter['episode_no']}" if letter.get("episode_no") else "",
+        "hook": [Path(f).resolve().as_uri() for f in letter.get("hook_frames") or []],
         "ema_kanji": letter.get("ema_kanji") or "願", "date": letter.get("date") or _today(), "seal_char": SEAL_CHAR, "brand": BRAND, "tagline": TAGLINE,
         "avatar": letter.get("avatar_pic"),
         "pics": [{"src": Path(p["path"]).resolve().as_uri(), "focus": p.get("focus") or [.5, .4],
-                  "w": p.get("w") or 0, "h": p.get("h") or 0} for p in pictures],
+                  "w": p.get("w") or (p.get("size") or [0, 0])[0], "h": p.get("h") or (p.get("size") or [0, 0])[1]}
+                 for p in pictures],
         "lines": lines, "sign_at": timing["sign_at"], "take": timing["take"], "voice_end": timing["voice_end"],
         # while the narrator's opening plays, the letter is taken out of its container (reveal.js); none without one
         "reveal": round(lines[0]["words"][0]["s"], 3) if getattr(voice, "opening", None) and lines and lines[0]["words"] else 0,

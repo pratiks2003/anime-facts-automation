@@ -436,6 +436,68 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+      "aliases": [
+        "Doumo, Suki na Hito ni Horegusuri wo Irai Sareta Majo desu.",
+        "Hi, I'm a Witch, and My Crush Wants Me to Make a Love Potion",
+        "Horemajo",
+        "I'm a witch who's crush requested a love potion",
+        "Love Potion, la sorcière mal-aimée",
+        "สวัสดีค่ะ ฉันคือแม่มดที่ถูกคนที่แอบชอบขอร้องให้ทำยาเสน่ห์",
+        "惚れ魔女"
+      ],
+      "anilist_id": 207191,
+      "knowledge_file": "hello_i_am_a_witch_and_my_crush_wants_me_to_make_a_love_potion.jsonl",
+      "id_prefix": "HIAA",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "A Returner's Magic Should be Special Season 2",
+      "aliases": [
+        "Gwihwanjaui Mabeobeun",
+        "Kikansha no Mahou wa Tokubetsu desu 2nd Season",
+        "Teukbyeolhaeya Hamnida",
+        "พลังขั้นเทพของจอมเวทจุติใหม่ ซีซั่น 2",
+        "귀환자의 마법은 특별해야 합니다"
+      ],
+      "anilist_id": 172192,
+      "knowledge_file": "a_returner_s_magic_should_be_special_season_2.jsonl",
+      "id_prefix": "ARSM",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "Nia Liston: The Merciless Maiden",
+      "aliases": [
+        "Kyouran Reijou Nia Liston",
+        "คุณหนูจอมคลั่ง เนีย ลิสตัน"
+      ],
+      "anilist_id": 206949,
+      "knowledge_file": "nia_liston_the_merciless_maiden.jsonl",
+      "id_prefix": "NLTM",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "aliases": [
+        "Mezametara Saikyou Soubi to Uchuusen-mochi datta node, Ikkodate Mezashite Youhei to shite Jiyuu ni Ikitai",
+        "Saikyosoubi",
+        "ตื่นมาพร้อมอุปกรณ์ขั้นเทพกับยานอวกาศรอบนี้ พี่ขอเป็นทหารรับจ้างเสรี หาที่ซื้อบ้านเดี่ยวสักหลัง",
+        "めざめざ"
+      ],
+      "anilist_id": 186541,
+      "knowledge_file": "reborn_as_a_space_mercenary_i_woke_up_piloting_the_strongest_starship.jsonl",
+      "id_prefix": "RAASA",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

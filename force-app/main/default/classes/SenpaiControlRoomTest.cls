@@ -273,6 +273,36 @@ private class SenpaiControlRoomTest {
     }
 
     @IsTest
+    static void theOwnerSetsTheScheduleAndTheAgentsKeepIt() {
+        String token = loggedIn();
+        Map<String, Object> st = SenpaiControlRoom.setSchedule(token, new List<String>{ '21:00', '18:00', '' });
+        Map<String, Object> sched = (Map<String, Object>) st.get('schedule');
+        Assert.areEqual(new List<Object>{ '18:00', '21:00' }, (List<Object>) sched.get('times'));
+        Assert.isTrue((Boolean) sched.get('owner'));
+        InstaAgent_Settings__c s = InstaAgentConfig.get();
+        Assert.areEqual(2, s.Daily_Post_Limit__c.intValue());
+        Assert.areEqual('18:00', s.Morning_Slot_IST__c);
+        Assert.isNull(s.Night_Slot_IST__c);
+        Assert.areEqual('off', ((Map<String, Object>) Playbook.getAll().get('slot_times')).get('Carousel'));
+        Assert.isTrue(Playbook.change('slot_times', '{"Morning":"09:00"}', 'mornings test well', 'Strategist').startsWith('Refused: the owner'));
+        try {
+            SenpaiControlRoom.setSchedule(token, new List<String>{ '18:00', '18:30' });
+            Assert.fail('90 min apart');
+        } catch (AuraHandledException e) {
+            Assert.areEqual('18:00', InstaAgentConfig.get().Morning_Slot_IST__c);
+        }
+        try {
+            SenpaiControlRoom.setSchedule(null, new List<String>{ '10:00' });
+            Assert.fail('admins only');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(true);
+        }
+        SenpaiControlRoom.releaseSchedule(token);
+        Assert.isTrue(Playbook.change('slot_times', '{"Midday":"14:00"}', 'afternoon test', 'Strategist').startsWith('Changed'));
+        Assert.isTrue(Playbook.change('slot_times', '{"Night":"23:00"}', 'x', 'Strategist').contains('at most 2'), 'the count stays the owner\'s');
+    }
+
+    @IsTest
     static void aTestReelIsMadeFromHqAndNeverPosts() {
         String token = loggedIn();
         Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));

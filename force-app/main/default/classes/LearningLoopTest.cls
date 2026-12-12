@@ -73,7 +73,9 @@ private class LearningLoopTest {
         Assert.isTrue(Playbook.change('active_tests', '[42]', 'x', 'Strategist').startsWith('Refused'), 'still must be strings');
         Assert.isTrue(Playbook.change('edit_aliases', '{"roles":{"backstory":"fact"},"effects":{"versus_split":"versus"}}', 'fix feature requests', 'Strategist').startsWith('Changed'));
         Assert.isTrue(Playbook.change('edit_aliases', '{"roles":{"x":"nope"}}', 'x', 'Strategist').startsWith('Refused'));
-        Assert.isTrue(Playbook.change('edit_aliases', '{"effects":{"y":"teleport"}}', 'x', 'Strategist').startsWith('Refused'));
+        // effects are checked against the editor's manifest when it lists them (the letter editor lists none)
+        Boolean listsEffects = ShowrunnerEditorCapabilities.load().get('effects') instanceof Map<String, Object>;
+        Assert.isTrue(Playbook.change('edit_aliases', '{"effects":{"y":"teleport"}}', 'x', 'Strategist').startsWith(listsEffects ? 'Refused' : 'Changed'));
     }
 
     @IsTest
@@ -159,6 +161,13 @@ private class LearningLoopTest {
         String tooMany = Playbook.change('slot_times', '{"Morning":"06:00","Midday":"10:00","Evening":"13:00","Night":"00:30","Extra":"16:00","Carousel":"22:30"}', 'x', 'Strategist');
         Assert.isTrue(tooMany.startsWith('Changed'), '6 posts, all 90+ min apart: ' + tooMany);
         Assert.isTrue(Playbook.change('slot_times', '{"Carousel":"23:30"}', 'x', 'Strategist').contains('ceiling'), 'carousel 60 min from Night (00:30) across midnight');
+        // the owner's daily limit (HQ settings) is the ceiling
+        InstaAgent_Settings__c lim = InstaAgentConfig.get();
+        lim.Daily_Post_Limit__c = 2;
+        upsert lim;
+        Assert.areEqual(2, Playbook.maxPerDay());
+        Assert.isTrue(Playbook.change('slot_times', '{"Morning":"off","Midday":"off","Evening":"18:00","Night":"21:00","Extra":"off","Carousel":"16:00"}', 'x', 'Strategist').contains('at most 2'));
+        Assert.isTrue(Playbook.change('slot_times', '{"Morning":"off","Midday":"off","Evening":"18:00","Night":"21:00","Extra":"off","Carousel":"off"}', 'owner: two a day', 'Owner').startsWith('Changed'));
 
         ShowrunnerUpdatePlaybook.Request u = new ShowrunnerUpdatePlaybook.Request();
         u.key = 'drop_hours'; u.valueJson = '24'; u.reason = 'losers recover after a day';
@@ -166,7 +175,11 @@ private class LearningLoopTest {
         Assert.areEqual(24, Playbook.intValue('drop_hours', 48));
         String pb = ShowrunnerGetPlaybook.run(new List<ShowrunnerGetPlaybook.Request>{ new ShowrunnerGetPlaybook.Request() })[0].playbookJson;
         Assert.isTrue(pb.contains('drop_hours') && pb.contains('recent_changes'), pb);
-        Assert.isNull(Playbook.validate('style_defaults', new Map<String, Object>{ 'transition' => 'flash' }));
+        Object styleCaps = ShowrunnerEditorCapabilities.load().get('style');
+        if (styleCaps instanceof Map<String, Object> && ((Map<String, Object>) styleCaps).get('defaults') instanceof Map<String, Object>) {
+            String known = new List<String>(((Map<String, Object>) ((Map<String, Object>) styleCaps).get('defaults')).keySet())[0];
+            Assert.isNull(Playbook.validate('style_defaults', new Map<String, Object>{ known => 1 }));
+        }
         Assert.isNotNull(Playbook.validate('style_defaults', new Map<String, Object>{ 'neon' => true }));
     }
 

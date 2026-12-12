@@ -153,6 +153,35 @@
                 <!-- schedule -->
                 <section class="card">
                     <h2>Schedule</h2>
+                    <p class="fine">{schedSummary}</p>
+                    <template lwc:if={isAdmin}>
+                        <template lwc:if={schedEditing}>
+                            <div class="sched-form">
+                                <template for:each={schedRows} for:item="r">
+                                    <div key={r.key} class="sched-row">
+                                        <input type="time" aria-label="Posting time" value={r.t} data-i={r.i} onchange={schedInput}/>
+                                        <button class="btn" data-i={r.i} onclick={removeSchedTime} aria-label="Remove this time">✕</button>
+                                    </div>
+                                </template>
+                                <template lwc:if={schedCanAdd}>
+                                    <button class="btn" onclick={addSchedTime}>＋ Add a time</button>
+                                </template>
+                                <p class="fine">India time. One Reel per time, at least 90 min apart, at most 5 a day.</p>
+                                <div class="sched-row">
+                                    <button class="btn go" onclick={saveSchedule} disabled={busy}>Save schedule</button>
+                                    <button class="btn" onclick={cancelSchedule}>Cancel</button>
+                                </div>
+                            </div>
+                        </template>
+                        <template lwc:else>
+                            <div class="sched-row">
+                                <button class="btn" onclick={editSchedule} disabled={busy}>✎ Change number + times</button>
+                                <template lwc:if={schedOwner}>
+                                    <button class="btn" onclick={releaseSchedule} disabled={busy}>Let the agents choose</button>
+                                </template>
+                            </div>
+                        </template>
+                    </template>
                     <template lwc:if={hasSlots}>
                         <template for:each={slots} for:item="s">
                             <div key={s.key} class={s.cls}>
@@ -169,7 +198,7 @@
                         </template>
                     </template>
                     <template lwc:else>
-                        <p class="fine">No Reel slots in the next 24 h. The Strategist agent sets the times.</p>
+                        <p class="fine">No Reel slots in the next 24 h.</p>
                     </template>
                 </section>
 

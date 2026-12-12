@@ -8,6 +8,8 @@ import doPostNow from '@salesforce/apex/SenpaiControlRoom.postNow';
 import doCancelPostNow from '@salesforce/apex/SenpaiControlRoom.cancelPostNow';
 import doRemove from '@salesforce/apex/SenpaiControlRoom.removeFromBank';
 import doMakeTest from '@salesforce/apex/SenpaiControlRoom.makeTest';
+import doSetSchedule from '@salesforce/apex/SenpaiControlRoom.setSchedule';
+import doReleaseSchedule from '@salesforce/apex/SenpaiControlRoom.releaseSchedule';
 
 const TOKEN_KEY = 'senpaiHqToken';
 const POLL_MS = 20000;
@@ -436,6 +438,65 @@ export default class SenpaiHq extends LightningElement {
     get hasTests() {
         return this.testItems.length > 0;
     }
+    // ------------------------------------------------------------------ schedule (owner sets count + times)
+    schedDraft = null;
+    get schedule() {
+        const sc = (this.data && this.data.schedule) || {};
+        return { times: sc.times || [], owner: sc.owner === true };
+    }
+    get schedSummary() {
+        const sc = this.schedule;
+        const n = sc.times.length;
+        const who = sc.owner ? 'Set by you' : 'Set by the agents';
+        return n ? `${n} a day · ${sc.times.join(' · ')} IST · ${who}` : `No times set · ${who}`;
+    }
+    get schedRows() {
+        const list = this.schedDraft || this.schedule.times;
+        return list.map((t, i) => ({ key: 'sc' + i, i, t }));
+    }
+    get schedEditing() { return this.schedDraft !== null; }
+    get schedCanAdd() { return this.schedRows.length < 5; }
+    get schedOwner() { return this.schedule.owner; }
+    editSchedule() {
+        this.schedDraft = [...this.schedule.times];
+        if (!this.schedDraft.length) this.schedDraft.push('18:00');
+    }
+    cancelSchedule() { this.schedDraft = null; }
+    schedInput(e) {
+        const i = Number(e.target.dataset.i);
+        const next = [...this.schedDraft];
+        next[i] = e.target.value;
+        this.schedDraft = next;
+    }
+    addSchedTime() {
+        if (this.schedDraft.length < 5) this.schedDraft = [...this.schedDraft, ''];
+    }
+    removeSchedTime(e) {
+        const i = Number(e.currentTarget.dataset.i);
+        this.schedDraft = this.schedDraft.filter((_, j) => j !== i);
+    }
+    async saveSchedule() {
+        const times = (this.schedDraft || []).map((t) => (t || '').trim()).filter((t) => t);
+        if (!times.length) {
+            this.flash('Add at least one time');
+            return;
+        }
+        // eslint-disable-next-line no-alert
+        if (!window.confirm(`Post ${times.length} Reel${times.length > 1 ? 's' : ''} a day at ${[...times].sort().join(', ')} IST? The agents keep these times until you hand them back.`)) return;
+        let saved = false;
+        await this.act(async () => {
+            const r = await doSetSchedule({ token: this.token, times });
+            saved = true;
+            return r;
+        }, 'Schedule saved');
+        if (saved) this.schedDraft = null;
+    }
+    async releaseSchedule() {
+        // eslint-disable-next-line no-alert
+        if (!window.confirm('Let the agents choose the posting times again? They keep your number of posts a day.')) return;
+        await this.act(() => doReleaseSchedule({ token: this.token }), 'The agents choose the times now');
+    }
+
     async makeTest() {
         const anime = this.template.querySelector('input[data-id="testAnime"]');
         const notes = this.template.querySelector('input[data-id="testNotes"]');

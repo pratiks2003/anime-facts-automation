@@ -37,7 +37,7 @@ public with sharing class ShowrunnerMissionProgress {
         }
         out.put('instagram_week_over_week', weekOverWeek(m.get('instagram_daily')));
         out.put('schedule_ist', ReelSlotPlanner.postingSlots(InstaAgentConfig.get()));
-        out.put('posting_ceiling', Playbook.MAX_POSTS_PER_DAY + ' posts a day, at least ' + Playbook.POST_GAP_MINUTES + ' min apart');
+        out.put('posting_ceiling', Playbook.maxPerDay() + ' posts a day (owner\'s limit), at least ' + Playbook.POST_GAP_MINUTES + ' min apart');
         return out;
     }
 

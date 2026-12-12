@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Owner_Schedule__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>On = the owner set the posting times and count on the HQ page; the agents cannot change them until the owner hands the schedule back.</description>
+    <label>Owner Schedule</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -135,6 +135,76 @@ public without sharing class SenpaiControlRoom {
         return state(token);
     }
 
+    static final List<String> REEL_SLOTS = new List<String>{ 'Morning', 'Midday', 'Evening', 'Night', 'Extra' };
+
+    /**
+     * The owner sets how many Reels go out a day and when (owner, 12 Dec: "control from the HQ number of schedule and
+     * time"). The times become the schedule and the daily limit, and the agents cannot move them until the owner hands
+     * the schedule back (releaseSchedule). The carousel is switched off: the owner's count is every post of the day.
+     */
+    @AuraEnabled
+    public static Map<String, Object> setSchedule(String token, List<String> times) {
+        requireAdmin(token);
+        List<String> clean = new List<String>();
+        for (String t : times == null ? new List<String>() : times) {
+            t = t == null ? '' : t.trim().left(5);
+            if (String.isBlank(t)) continue;
+            if (!Pattern.matches('([01][0-9]|2[0-3]):[0-5][0-9]', t)) throw error(t + ' is not a time like 18:00.');
+            if (!clean.contains(t)) clean.add(t);
+        }
+        if (clean.isEmpty()) throw error('Add at least one time. To stop posting, use the posting switches.');
+        if (clean.size() > REEL_SLOTS.size()) throw error('At most ' + REEL_SLOTS.size() + ' Reels a day.');
+        clean.sort();
+        Map<String, Object> slots = new Map<String, Object>{ 'Carousel' => 'off' };
+        for (Integer i = 0; i < REEL_SLOTS.size(); i++) slots.put(REEL_SLOTS[i], i < clean.size() ? clean[i] : 'off');
+        InstaAgent_Settings__c s = settings();
+        s.Daily_Post_Limit__c = clean.size();
+        upsert s;
+        InstaAgentConfig.refresh();
+        String problem = Playbook.validate('slot_times', slots);
+        if (problem != null) throw error(problem.capitalize());
+        List<Agent_Playbook__c> rows = [SELECT Id, Value__c FROM Agent_Playbook__c WHERE Key__c = 'slot_times' LIMIT 1];
+        Agent_Playbook__c row = rows.isEmpty() ? new Agent_Playbook__c(Name = 'slot_times', Key__c = 'slot_times') : rows[0];
+        String old = row.Value__c;
+        row.Value__c = JSON.serialize(slots);
+        upsert row;
+        s.Morning_Slot_IST__c = clean.size() > 0 ? clean[0] : null;
+        s.Midday_Slot_IST__c = clean.size() > 1 ? clean[1] : null;
+        s.Evening_Slot_IST__c = clean.size() > 2 ? clean[2] : null;
+        s.Night_Slot_IST__c = clean.size() > 3 ? clean[3] : null;
+        s.Extra_Slot_IST__c = clean.size() > 4 ? clean[4] : null;
+        s.Owner_Schedule__c = true;
+        upsert s;
+        InstaAgentConfig.refresh();
+        insert new Strategy_Change__c(Name = 'Owner: slot_times', Setting__c = 'slot_times', Old_Value__c = old, New_Value__c = row.Value__c,
+            Reason__c = 'The owner set the posting schedule on the HQ page: ' + String.join(clean, ', ') + ' IST.',
+            Changed_By__c = Playbook.OWNER, Status__c = 'Active', Reels_Since__c = 0);
+        note('Owner schedule', 'The owner set the schedule on the HQ page: ' + clean.size() + ' a day at ' + String.join(clean, ', ') + ' IST. The agents keep it until the owner hands it back.', 'info');
+        return state(token);
+    }
+
+    /** Give the posting times back to the agents (they may move them again, within the owner's daily limit). */
+    @AuraEnabled
+    public static Map<String, Object> releaseSchedule(String token) {
+        requireAdmin(token);
+        InstaAgent_Settings__c s = settings();
+        s.Owner_Schedule__c = false;
+        upsert s;
+        InstaAgentConfig.refresh();
+        note('Owner schedule', 'The owner handed the posting times back to the agents (still at most ' + Playbook.maxPerDay() + ' a day).', 'info');
+        return state(token);
+    }
+
+    static Map<String, Object> postingTimes() {
+        InstaAgent_Settings__c s = settings();
+        List<String> times = new List<String>();
+        for (String t : new List<String>{ s.Morning_Slot_IST__c, s.Midday_Slot_IST__c, s.Evening_Slot_IST__c, s.Night_Slot_IST__c, s.Extra_Slot_IST__c }) {
+            if (String.isNotBlank(t)) times.add(t);
+        }
+        times.sort();
+        return new Map<String, Object>{ 'times' => times, 'owner' => s.Owner_Schedule__c == true };
+    }
+
     public static final String REMOVED = 'Removed by the owner on the HQ page';
 
     /**
@@ -259,6 +329,7 @@ public without sharing class SenpaiControlRoom {
         try { out.put('slots', slots(now)); } catch (Exception e) { out.put('slots', new List<Object>()); }
         try { out.put('making', making()); } catch (Exception e) { out.put('making', new List<Object>()); }
         try { out.put('posts', posts()); } catch (Exception e) { out.put('posts', new List<Object>()); }
+        try { out.put('schedule', postingTimes()); } catch (Exception e) { out.put('schedule', new Map<String, Object>()); }
         try { out.put('limit', limits(now)); } catch (Exception e) { out.put('limit', new Map<String, Object>()); }
         try { out.put('heartbeat', heartbeat()); } catch (Exception e) { out.put('heartbeat', new Map<String, Object>()); }
         try { out.put('problems', problems(now)); } catch (Exception e) { out.put('problems', new List<Object>()); }

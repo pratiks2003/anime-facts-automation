@@ -7,6 +7,11 @@ public with sharing class InstaAgentConfig {
     @TestVisible
     private static InstaAgent_Settings__c cached;
 
+    /** Forget the cached copy (after another class saved the settings in this transaction). */
+    public static void refresh() {
+        cached = null;
+    }
+
     public static InstaAgent_Settings__c get() {
         if (cached == null) {
             InstaAgent_Settings__c s = InstaAgent_Settings__c.getOrgDefaults();

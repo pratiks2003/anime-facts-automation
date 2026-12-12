@@ -11,6 +11,13 @@ public with sharing class Playbook {
     /** Posting-safety ceiling (owner rule, same as the posting guard): 6 posts per 24 h, 90 min apart. */
     public static final Integer MAX_POSTS_PER_DAY = 6;
     public static final Integer POST_GAP_MINUTES = 90;
+    public static final String OWNER = 'Owner';
+
+    /** The owner's daily post limit (HQ settings, Daily_Post_Limit__c); MAX_POSTS_PER_DAY when unset. */
+    public static Integer maxPerDay() {
+        InstaAgent_Settings__c s = InstaAgentConfig.get();
+        return s == null || s.Daily_Post_Limit__c == null ? MAX_POSTS_PER_DAY : Math.min(MAX_POSTS_PER_DAY, s.Daily_Post_Limit__c.intValue());
+    }
     /** Schedule names (labels only; the agents decide what each is for). Carousel = image carousel, the rest are Reels. */
     public static final List<String> SLOT_NAMES = new List<String>{ 'Morning', 'Midday', 'Evening', 'Night', 'Extra', 'Carousel' };
 
@@ -21,8 +28,8 @@ public with sharing class Playbook {
         'drop_hours' => new List<String>{ '48', 'How long the DROPPED label stays on a show, in hours.' },
         'slot_times' => new List<String>{ '{"Morning":"09:00","Midday":"13:30","Evening":"19:00","Night":"03:00","Carousel":"21:00"}',
             'Your posting schedule, IST: Morning, Midday, Evening, Night and Extra are Reels, Carousel is the image carousel. Each is "HH:mm" or "off". '
-            + 'The names are only labels - any time, any audience, as many or as few as you want. Only ceiling (posting safety): at most '
-            + MAX_POSTS_PER_DAY + ' posts a day, at least ' + POST_GAP_MINUTES + ' min apart. Send only the slots you change. This moves the real schedule.' },
+            + 'The names are only labels - any time, any audience. Only ceiling: the owner\'s daily post limit (posting_ceiling in '
+            + 'get_mission_progress, at most ' + MAX_POSTS_PER_DAY + ') and at least ' + POST_GAP_MINUTES + ' min apart. Send only the slots you change. This moves the real schedule.' },
         'ai_images_per_reel' => new List<String>{ '10', 'The most frames a Reel may DRAW. Real show pictures are used first and edited '
             + 'in our house style (owner, 10 Dec 2026: the drawn pictures were not up to the mark); a frame is drawn only for a shot '
             + 'that no real picture covers, and never for a named character, so most Reels draw few or none. The whole account shares '
@@ -120,6 +127,10 @@ public with sharing class Playbook {
         if (String.isBlank(reason)) {
             return 'Refused: give the reason / hypothesis with evidence from the scoreboard.';
         }
+        if (key == 'slot_times' && agent != OWNER && InstaAgentConfig.get().Owner_Schedule__c == true) {
+            return 'Refused: the owner sets the posting times on the HQ page now (' + maxPerDay() + ' a day). '
+                + 'If you think other times would do better, write why in your journal; the owner decides.';
+        }
         Object old = getAll().get(key);
         String oldJson = JSON.serialize(old);
         String newJson = JSON.serialize(value);
@@ -159,8 +170,7 @@ public with sharing class Playbook {
         return t.equalsIgnoreCase('off') ? null : t;
     }
 
-    @TestVisible
-    static String validate(String key, Object value) {
+    public static String validate(String key, Object value) {
         if (key == 'explore_share' || key == 'trending_audio_share' || key == 'hashtag_share') return range(value, 0, 1);
         if (key == 'drop_after_losers' || key == 'drop_hours' || key == 'comment_ai_daily_budget') return range(value, 0, 100000);
         if (key == 'edit_aliases') {
@@ -246,8 +256,8 @@ public with sharing class Playbook {
                 if (!Pattern.matches('([01][0-9]|2[0-3]):[0-5][0-9]', t)) return slot + ' must be HH:mm (IST) or "off".';
                 minutes.add(Integer.valueOf(t.left(2)) * 60 + Integer.valueOf(t.right(2)));
             }
-            if (minutes.size() > MAX_POSTS_PER_DAY) {
-                return 'posting-safety ceiling: at most ' + MAX_POSTS_PER_DAY + ' posts a day (you scheduled ' + minutes.size() + ').';
+            if (minutes.size() > maxPerDay()) {
+                return 'posting ceiling: the owner allows at most ' + maxPerDay() + ' posts a day (you scheduled ' + minutes.size() + ').';
             }
             minutes.sort();
             for (Integer i = 0; i < minutes.size() && minutes.size() > 1; i++) {

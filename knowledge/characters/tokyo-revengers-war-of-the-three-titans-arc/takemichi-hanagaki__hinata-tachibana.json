@@ -1,0 +1,212 @@
+{
+ "anime": "Tokyo Revengers: War of the Three Titans Arc",
+ "from": "Takemichi Hanagaki",
+ "to": "Hinata Tachibana",
+ "episode": 11,
+ "fetched_at": "2026-12-12T13:13:16.547360+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Takemichi Hanagaki",
+    "voice": [
+     {
+      "point": "He speaks politely to others in the past because he is mentally older than the body he is in.",
+      "evidence": "Due to being mentally an adult when he time leaps 12 years into the past, Takemichi tends to address others more politely.",
+      "page": 1
+     },
+     {
+      "point": "He uses blunt, guts-first talk when pushing someone to stand up to punks.",
+      "evidence": "\"Listen, when you're dealing with punks like them, you gotta have guts. Get ready to be punched! But don't wuss out.",
+      "page": 1
+     },
+     {
+      "point": "He speaks with open emotion and reassurance, calling people friends when they feel alone.",
+      "evidence": "\"Hakkai… fighting on… isn't painful. What hurts more than anything… is loneliness. You can talk to me about anything, Hakkai. We're friends, aren't we?\"",
+      "page": 1
+     }
+    ],
+    "core": [
+     {
+      "point": "He wants to change the future and save Hinata by going back to middle school.",
+      "evidence": "He vows to change the future and save the girl, and to do that he aims to rise to the top of the Kantou region's most brutal delinquent gang.",
+      "page": 3
+     },
+     {
+      "point": "He starts with low self-worth, apologizing often and crying easily.",
+      "evidence": "Thus, he had low self-esteem, always apologizing for even the smallest things and easily crying.",
+      "page": 1
+     },
+     {
+      "point": "He grows into someone who refuses to back down, even against impossible odds.",
+      "evidence": "Slowly, he turns from a coward into a man with unshakable conviction. Even facing insurmountable odds, he refuses to back down.",
+      "page": 1
+     },
+     {
+      "point": "He is driven by loyalty and will risk his life for the people he cares about.",
+      "evidence": "He is willing to risk his very life to ensure that they are safe and sound.",
+      "page": 1
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "He ties his whole second chance to saving the only girl he ever dated.",
+      "evidence": "Takemichi learns that the girl he dated in middle school—the only girl he ever dated—has died.",
+      "page": 3
+     }
+    ],
+    "quotes": [
+     {
+      "point": "\"Even the smallest chance… That I can change the future… Then isn't it worth risking my life for?\"",
+      "evidence": "\"Even the smallest chance… That I can change the future… Then isn't it worth risking my life for?\"",
+      "page": 1
+     },
+     {
+      "point": "\"I don't have charisma like Mikey. And I'm not smart like Naoto, nor am I adept like Koko, and I don't have a body like Mucho.",
+      "evidence": "\"I don't have charisma like Mikey. And I'm not smart like Naoto, nor am I adept like Koko, and I don't have a body like Mucho.",
+      "page": 1
+     },
+     {
+      "point": "\"Listen, when you're dealing with punks like them, you gotta have guts. Get ready to be punched! But don't wuss out.",
+      "evidence": "\"Listen, when you're dealing with punks like them, you gotta have guts. Get ready to be punched! But don't wuss out.",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "name": "Hinata Tachibana",
+    "voice": [
+     {
+      "point": "She is upbeat and encouraging, the kind of person who tries to improve a bad moment.",
+      "evidence": "Hinata has a very outgoing and upbeat personality who is highly optimistic and always finds ways to make undesirable situations better.",
+      "page": 2
+     },
+     {
+      "point": "She speaks in a direct, protective way when Takemichi is threatened.",
+      "evidence": "\"You think I'm the one f*cking around? Friends don't waltz into another school and drag someone without their consent.",
+      "page": 2
+     },
+     {
+      "point": "She calls him Hanagaki-kun or Takemichi-kun, which keeps her affection open but proper.",
+      "evidence": "\"If only I were a boy, if I were, then I'd protect you, Hanagaki-kun.\"",
+      "page": 2
+     }
+    ],
+    "core": [
+     {
+      "point": "She is optimistic and stays strong when others lose heart.",
+      "evidence": "Even when others become demoralized or despair, Hinata remains strong in order to push them forward.",
+      "page": 2
+     },
+     {
+      "point": "Her kindness is social and steady; people lean on her for comfort.",
+      "evidence": "Her bright nature brings comfort and solace to others who rely on her for support.",
+      "page": 2
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She wants to be the one protecting Takemichi, not just waiting for him to protect her.",
+      "evidence": "\"If only I were a boy, if I were, then I'd protect you, Hanagaki-kun.\"",
+      "page": 2
+     },
+     {
+      "point": "Her dates and nightly texts show she builds him into her daily life.",
+      "evidence": "On the way home, I had a date with Takemichi-kun! -> Take a long bath before going to sleep, text Takemichi good night, and go to sleep.",
+      "page": 2
+     }
+    ],
+    "quotes": [
+     {
+      "point": "\"If only I were a boy, if I were, then I'd protect you, Hanagaki-kun.\"",
+      "evidence": "\"If only I were a boy, if I were, then I'd protect you, Hanagaki-kun.\"",
+      "page": 2
+     },
+     {
+      "point": "\"You think I'm the one f*cking around? Friends don't waltz into another school and drag someone without their consent.",
+      "evidence": "\"You think I'm the one f*cking around? Friends don't waltz into another school and drag someone without their consent.",
+      "page": 2
+     }
+    ]
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "He learns his middle school girlfriend has died, which starts his vow to change the future for her.",
+     "evidence": "Takemichi learns that the girl he dated in middle school—the only girl he ever dated—has died. Then, after an accident he finds himself in a time leap",
+     "page": 3
+    },
+    {
+     "point": "Saving Hina becomes his stated mission after learning what happened to her.",
+     "evidence": "After learning about the deaths of the Tachibana siblings, one of which was his girlfriend Hinata Tachibana, Takemichi time-leaps exactly twelve years back in time.",
+     "page": 1
+    },
+    {
+     "point": "They go on dates after school in their middle school routine.",
+     "evidence": "On his way home, he'll go on a date with Hina before going to bed.",
+     "page": 1
+    },
+    {
+     "point": "Her own daily routine also includes dates with him and good-night texts.",
+     "evidence": "On the way home, I had a date with Takemichi-kun! -> Take a long bath before going to sleep, text Takemichi good night, and go to sleep.",
+     "page": 2
+    },
+    {
+     "point": "He once praised the cookies she baked, and she remembered it as a personal story.",
+     "evidence": "\"Takemichi praised me for the cookies I baked. (I thought they were macarons, but whatever!)\"",
+     "page": 2
+    },
+    {
+     "point": "They watched fireworks together on a rooftop that she names as her favorite place.",
+     "evidence": "Her favorite place is the rooftop where she watched fireworks with Takemichi.",
+     "page": 2
+    }
+   ],
+   "views": [
+    {
+     "point": "Hina sees Takemichi as her love.",
+     "evidence": "Takemichi: Love",
+     "page": 2
+    },
+    {
+     "point": "Hina frames him as someone she wishes she could protect herself.",
+     "evidence": "\"If only I were a boy, if I were, then I'd protect you, Hanagaki-kun.\"",
+     "page": 2
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later-arc promotions, future outcomes, leadership roles, deaths, and reveals because the pages include material beyond episode 11 and the timing cannot be confirmed from the provided pages alone."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://tokyorevengers.fandom.com/wiki/Takemichi_Hanagaki",
+   "title": "Takemichi Hanagaki (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://tokyorevengers.fandom.com/wiki/Hinata_Tachibana",
+   "title": "Hinata Tachibana (fan wiki)"
+  },
+  {
+   "n": 3,
+   "url": "https://anilist.co/search/characters?search=Takemichi%20Hanagaki",
+   "title": "Takemichi Hanagaki (AniList)"
+  },
+  {
+   "n": 4,
+   "url": "https://anilist.co/search/characters?search=Hinata%20Tachibana",
+   "title": "Hinata Tachibana (AniList)"
+  },
+  {
+   "n": 5,
+   "url": "https://animecorner.me/tokyo-revengers-war-of-the-three-titans-arc-sequel-reveals-first-trailer-2026-release-date",
+   "title": "Tokyo Revengers: War of the Three Titans Arc Sequel Reveals First Trailer, 2026 Release Date - Anime Corner"
+  },
+  {
+   "n": 6,
+   "url": "https://anitrendz.net/news/2026/08/24/tokyo-revengers-war-of-the-three-titans-arc-reveals-4th-trailer-visual",
+   "title": "Tokyo Revengers: War of the Three Titans Arc Reveals 4th Trailer, Visual"
+  }
+ ]
+}

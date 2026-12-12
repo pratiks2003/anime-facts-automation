@@ -1,0 +1,200 @@
+{
+ "anime": "The Apothecary Diaries Season 3",
+ "from": "Maomao",
+ "to": "Lahan",
+ "episode": 11,
+ "fetched_at": "2026-12-12T16:33:43.476582+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Maomao",
+    "voice": [
+     {
+      "point": "She is curious by nature, and that curiosity pulls her into trouble larger than herself.",
+      "evidence": "Not allowed to leave, her curious personality and skills begin to rope her into mysterious problems that can affect the whole country.",
+      "page": 1
+     },
+     {
+      "point": "She deflects Lahan with dry, cutting jokes and does not let his provocations stand.",
+      "evidence": "She even jokes that Lahan could turn Jinshi into a woman and have the child himself.",
+      "page": 3
+     },
+     {
+      "point": "She answers pressure with threats or physical retaliation instead of polite surrender.",
+      "evidence": "Lahan can suggest that she get pregnant with Jinshi's child so he can have an heir with royal blood as much as he wants, but if he doesn't knock it off, it's not just his foot Maomao will crush.",
+      "page": 2
+     },
+     {
+      "point": "She does not stand on ceremony with him; their talk is open bickering.",
+      "evidence": "It's a much more natural relationship than some of the others simply because they don't stand on any ceremony with each other.",
+      "page": 2
+     }
+    ],
+    "core": [
+     {
+      "point": "She is an apothecary first, shaped by caring for vulnerable people in the red light district.",
+      "evidence": "Maomao works as an apothecary in the red light district, helping her mentor and father Luomen in caring for its residents",
+      "page": 1
+     },
+     {
+      "point": "She distances herself from the La family and does not want to be claimed by them.",
+      "evidence": "Maomao has never thought of herself that way and has actively distanced herself from her father and brother.",
+      "page": 2
+     },
+     {
+      "point": "Her curiosity about unusual poisons can override her reluctance.",
+      "evidence": "Lahan eventually manages to convince her, especially after bringing up the possibility of encountering some unusual poisons. That is one offer Maomao finds difficult to refuse.",
+      "page": 3
+     },
+     {
+      "point": "She resists roles imposed on her, including being used as a clan princess.",
+      "evidence": "Maomao is not particularly happy about the arrangement.",
+      "page": 3
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She treats Lahan like real family more than she admits, because with him she drops formality and simply fights back.",
+      "evidence": "Seeing Maomao interact with Lahan really drives home the fact that they're siblings.",
+      "page": 2
+     },
+     {
+      "point": "She can tell he understands her weak points, and that lands even when she resents it.",
+      "evidence": "It also shows how well Lahan understands Maomao and knows exactly how to get her attention when he needs something.",
+      "page": 3
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Lahan",
+    "voice": [
+     {
+      "point": "He needles Maomao, but in public he keeps a polished surface.",
+      "evidence": "Lahan may needle Maomao, but his outward demeanor is still polite while they're in public.",
+      "page": 2
+     },
+     {
+      "point": "He speaks to Maomao with no ceremony; bickering is his natural mode with her.",
+      "evidence": "Bickering is the La family way, and the two of them are champions of the art.",
+      "page": 2
+     },
+     {
+      "point": "He jokes in ways that mix clan strategy, beauty, and reproduction, with little sense of taboo.",
+      "evidence": "Lahan seems rather interested in Jinshi's appearance and suggests that Maomao should have a child with him so that the La clan can have another heir.",
+      "page": 3
+     },
+     {
+      "point": "He persuades by baiting curiosity, not romance or rank.",
+      "evidence": "Although bonus points to him for understanding his sister well enough to know that appealing to her curiosity is the way to go. Romance and power won't work on her.",
+      "page": 2
+     }
+    ],
+    "core": [
+     {
+      "point": "He wants to use Maomao's status and skills for the La clan's aims.",
+      "evidence": "Lahan is apparently invested in recognizing Maomao as his little sister, and he demonstrates the family trait of using people however he likes.",
+      "page": 2
+     },
+     {
+      "point": "He values exceptional ability and recruits accordingly.",
+      "evidence": "Rikuson serves as a reminder that the family also seeks out extraordinary people and recognizes their abilities even if the rest of the world doesn't",
+      "page": 2
+     },
+     {
+      "point": "He is invested in bringing Maomao into clan matters as his sister.",
+      "evidence": "Sadly for her, Lahan is apparently invested in recognizing Maomao as his little sister",
+      "page": 2
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "He is fond of Maomao in a recognizably sibling way, even while using her.",
+      "evidence": "Lahan is apparently invested in recognizing Maomao as his little sister",
+      "page": 2
+     },
+     {
+      "point": "He knows her well enough to build plans around her real appetites, which suggests attention he would not state plainly.",
+      "evidence": "It also shows how well Lahan understands Maomao and knows exactly how to get her attention when he needs something.",
+      "page": 3
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "In the Western Capital arc, Lahan and Rikuson ask Maomao to help investigate the White Lady and her companion.",
+     "evidence": "The two want her help investigating the White Lady and the mysterious man who has been seen accompanying her.",
+     "page": 3
+    },
+    {
+     "point": "He pushes her to attend the banquet as a La clan princess, not as Jinshi's assistant.",
+     "evidence": "Lahan wants Maomao to attend an upcoming banquet and observe the guests.",
+     "page": 3
+    },
+    {
+     "point": "He wins her over by dangling unusual poisons in front of her.",
+     "evidence": "Lahan eventually manages to convince her, especially after bringing up the possibility of encountering some unusual poisons.",
+     "page": 3
+    },
+    {
+     "point": "He suggests she bear Jinshi's child for the La clan; she answers with a joke and shuts him down.",
+     "evidence": "She even jokes that Lahan could turn Jinshi into a woman and have the child himself.",
+     "page": 3
+    },
+    {
+     "point": "Their dynamic in this arc is sibling bickering without formality.",
+     "evidence": "It's a much more natural relationship than some of the others simply because they don't stand on any ceremony with each other.",
+     "page": 2
+    },
+    {
+     "point": "Their scenes make their family resemblance feel obvious.",
+     "evidence": "Seeing Maomao interact with Lahan really drives home the fact that they're siblings.",
+     "page": 2
+    }
+   ],
+   "views": [
+    {
+     "point": "Maomao sees Lahan as an irritating family schemer who uses people, including her.",
+     "evidence": "Lahan is apparently invested in recognizing Maomao as his little sister, and he demonstrates the family trait of using people however he likes.",
+     "page": 2
+    },
+    {
+     "point": "Maomao also sees that he understands exactly what motivates her.",
+     "evidence": "It also shows how well Lahan understands Maomao and knows exactly how to get her attention when he needs something.",
+     "page": 3
+    },
+    {
+     "point": "Lahan sees Maomao as his little sister and wants her recognized that way.",
+     "evidence": "Sadly for her, Lahan is apparently invested in recognizing Maomao as his little sister",
+     "page": 2
+    },
+    {
+     "point": "Lahan sees Maomao as someone moved by curiosity, not by romance or power.",
+     "evidence": "Although bonus points to him for understanding his sister well enough to know that appealing to her curiosity is the way to go. Romance and power won't work on her.",
+     "page": 2
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out anything beyond episode 11 that the pages hint at, including later payoffs to the banquet, the White Lady, the locust crisis, and Lishu's family mystery, because the provided pages discuss unresolved threads and future episodes."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://anilist.co/search/characters?search=Maomao",
+   "title": "Maomao (AniList)"
+  },
+  {
+   "n": 2,
+   "url": "https://www.animenewsnetwork.com/review/the-apothecary-diaries-season-3/episode-58/.244501",
+   "title": "Episode 58 - The Apothecary Diaries Season 3 - Anime News Network"
+  },
+  {
+   "n": 3,
+   "url": "https://www.indiatimes.com/trending/the-apothecary-diaries-season-3-episode-10-recap-maomao-investigates-the-white-lady-as-lahans-meeting-with-a-foreign-emissary-raises-new-questions/articleshow/136473008.html",
+   "title": "The Apothecary Diaries season 3 episode 10 recap: Maomao investigates the White Lady as Lahan’s meeting with a foreign emissary raises new questions"
+  }
+ ]
+}

@@ -6094,6 +6094,207 @@
    ]
   }
  },
+ "rebornasaspacemercenaryiwokeuppilotingthestrongeststarship": {
+  "bangumi": {
+   "aliases": {
+    "206254": [
+     "ヒロ",
+     "西罗",
+     "佐藤孝弘",
+     "男"
+    ],
+    "206255": [
+     "ミミ",
+     "米米",
+     "女"
+    ],
+    "206256": [
+     "エルマ",
+     "艾尔玛",
+     "女"
+    ],
+    "206257": [
+     "セレナ・ホールズ",
+     "瑟琳娜·霍尔斯",
+     "女"
+    ],
+    "222749": [
+     "メイ",
+     "梅"
+    ],
+    "222750": [
+     "ショーコ",
+     "祥子",
+     "女"
+    ],
+    "225333": [
+     "エマ",
+     "女"
+    ],
+    "226849": [
+     "ゲオルグ",
+     "Georg",
+     "男"
+    ],
+    "227311": [
+     "ギルド受付嬢",
+     "公会前台",
+     "女"
+    ],
+    "227312": [
+     "セレナの叔父",
+     "瑟琳娜的叔父",
+     "男"
+    ],
+    "228903": [
+     "クリスティーナ・ダレインワルド",
+     "克莉丝汀娜·达雷恩瓦尔德",
+     "クリス",
+     "女"
+    ],
+    "228904": [
+     "フリードリヒ・ダレインワルド",
+     "腓特烈·达雷恩瓦尔德",
+     "男"
+    ]
+   },
+   "at": "2026-12-12T18:31:25+00:00",
+   "characters": [
+    {
+     "id": 206254,
+     "image": "https://lain.bgm.tv/pic/crt/l/e1/49/206254_crt_Qr8r1.jpg",
+     "name": "ヒロ",
+     "relation": "主角"
+    },
+    {
+     "id": 206255,
+     "image": "https://lain.bgm.tv/pic/crt/l/88/04/206255_crt_O41d4.jpg",
+     "name": "ミミ",
+     "relation": "主角"
+    },
+    {
+     "id": 206256,
+     "image": "https://lain.bgm.tv/pic/crt/l/20/bc/206256_crt_HT0tz.jpg",
+     "name": "エルマ",
+     "relation": "主角"
+    },
+    {
+     "id": 206257,
+     "image": "https://lain.bgm.tv/pic/crt/l/fc/2c/206257_crt_bR4P7.jpg",
+     "name": "セレナ・ホールズ",
+     "relation": "主角"
+    },
+    {
+     "id": 222749,
+     "image": "https://lain.bgm.tv/pic/crt/l/82/11/222749_crt_n3s3v.jpg",
+     "name": "メイ",
+     "relation": "主角"
+    },
+    {
+     "id": 228903,
+     "image": "https://lain.bgm.tv/pic/crt/l/e1/77/228903_crt_19J76.jpg",
+     "name": "クリスティーナ・ダレインワルド",
+     "relation": "主角"
+    },
+    {
+     "id": 222750,
+     "image": "https://lain.bgm.tv/pic/crt/l/78/ac/222750_crt_2pi5Z.jpg",
+     "name": "ショーコ",
+     "relation": "配角"
+    },
+    {
+     "id": 225333,
+     "image": "https://lain.bgm.tv/pic/crt/l/3c/33/225333_crt_uxYuW.jpg",
+     "name": "エマ",
+     "relation": "配角"
+    },
+    {
+     "id": 226849,
+     "image": "https://lain.bgm.tv/pic/crt/l/95/70/226849_crt_evP6P.jpg",
+     "name": "ゲオルグ",
+     "relation": "配角"
+    },
+    {
+     "id": 227311,
+     "image": "https://lain.bgm.tv/pic/crt/l/d3/56/227311_crt_gB60C.jpg",
+     "name": "ギルド受付嬢",
+     "relation": "闲角"
+    },
+    {
+     "id": 227312,
+     "image": "https://lain.bgm.tv/pic/crt/l/2e/c3/227312_crt_G6jSa.jpg",
+     "name": "セレナの叔父",
+     "relation": "闲角"
+    },
+    {
+     "id": 228904,
+     "image": "https://lain.bgm.tv/pic/crt/l/3e/52/228904_crt_Qok3B.jpg",
+     "name": "フリードリヒ・ダレインワルド",
+     "relation": "闲角"
+    },
+    {
+     "id": 228905,
+     "image": "https://lain.bgm.tv/pic/crt/l/ef/aa/228905_crt_r8bKI.jpg",
+     "name": "バルタザール・ダレインワルド",
+     "relation": "配角"
+    },
+    {
+     "id": 229325,
+     "image": "https://lain.bgm.tv/pic/crt/l/f2/7a/229325_crt_z8C94.jpg",
+     "name": "ミロ",
+     "relation": "配角"
+    },
+    {
+     "id": 229326,
+     "image": "https://lain.bgm.tv/pic/crt/l/d1/b6/229326_crt_888TS.jpg",
+     "name": "オイゲン・ヘラスミス",
+     "relation": "配角"
+    }
+   ],
+   "id": 536270
+  },
+  "shikimori": {
+   "at": "2026-12-12T18:31:25+00:00",
+   "id": 60948,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/899308f7bdb762069cfc9baf607064cd2944cd0e.jpg",
+    "https://shikimori.io/system/screenshots/original/9cee5243b2c9b9ad461a27801ea92b68440eb2ca.jpg",
+    "https://shikimori.io/system/screenshots/original/8d51a9765dd08be7b1fc07e81cc86a3602d17ded.jpg",
+    "https://shikimori.io/system/screenshots/original/3c72791e301aea5c6dbdf1be3fd0dfcb33ffdb26.jpg",
+    "https://shikimori.io/system/screenshots/original/9834553981ac67cd156a0f8aa8180ab4ae1efdf3.jpg",
+    "https://shikimori.io/system/screenshots/original/26bb7888ee5d7d3875117f0ea633a898b2ee1939.jpg",
+    "https://shikimori.io/system/screenshots/original/01dc1f948ece28a88fc1d9ca87798aad71acbffe.jpg",
+    "https://shikimori.io/system/screenshots/original/de73e26cbd3ce5372b1aa79e6af33e6bad0fb123.jpg",
+    "https://shikimori.io/system/screenshots/original/b8e3aea03806d2458787f429196864019b792136.jpg",
+    "https://shikimori.io/system/screenshots/original/16c36c59e89ed4d94f18b586efe25aac341bea61.jpg",
+    "https://shikimori.io/system/screenshots/original/1d0adb5d938010ab03cf022abf29bee8b52002ba.jpg",
+    "https://shikimori.io/system/screenshots/original/fd018efa3f5ad1878e9b9e6a1d25b865acf53992.jpg",
+    "https://shikimori.io/system/screenshots/original/703e9938271a33331a97b9b0a3e5a66bce0c8015.jpg",
+    "https://shikimori.io/system/screenshots/original/bbe214c0a188ae1173ee650b75839f6f1daa442f.jpg",
+    "https://shikimori.io/system/screenshots/original/9b7b97f69bc18819b10bdbb633cfeb914e305527.jpg",
+    "https://shikimori.io/system/screenshots/original/418579b0ac35d143ba4543fe5cd399fd5f68c999.jpg",
+    "https://shikimori.io/system/screenshots/original/03eb4fba91ef7df2e0cfc209605ad08b707882b2.jpg",
+    "https://shikimori.io/system/screenshots/original/9c7676add9e340584c0b54b4cfac7de315ea73ab.jpg",
+    "https://shikimori.io/system/screenshots/original/f4bed12a7daaa2f347f3d3eed9e1c9d949b6ecc9.jpg",
+    "https://shikimori.io/system/screenshots/original/7b6b5a689a857700f1933ba6aaa9b01201b33507.jpg",
+    "https://shikimori.io/system/screenshots/original/a80b6aea214c4c21d191153872bd3f19604feab1.jpg",
+    "https://shikimori.io/system/screenshots/original/2e346242c42e48057e8aa0dfaa97e598101a2677.jpg",
+    "https://shikimori.io/system/screenshots/original/239cfb2ca7036683bb681ad4b8403ff75d8cf79c.jpg",
+    "https://shikimori.io/system/screenshots/original/1f994efd16354c857bfdf4e57318388f17a069da.jpg",
+    "https://shikimori.io/system/screenshots/original/0e1674018de274a5420e47f325678f7f74af761b.jpg",
+    "https://shikimori.io/system/screenshots/original/6829913d4467c7d556de1ae266ca9786951d5147.jpg",
+    "https://shikimori.io/system/screenshots/original/0491662b2c4e4bd62272c4debb331049b8aaf37c.jpg",
+    "https://shikimori.io/system/screenshots/original/04c80b776d43b4a5aa432543d77ebfa6fa0a7ac9.jpg",
+    "https://shikimori.io/system/screenshots/original/402003afea7031ddabc6fe8490ba077437f69bab.jpg",
+    "https://shikimori.io/system/screenshots/original/ec16045d8df56a6b8c61e1faebade7cd748e5999.jpg",
+    "https://shikimori.io/system/screenshots/original/2627defb1664597145eeb314693f9911062bcd69.jpg",
+    "https://shikimori.io/system/screenshots/original/306cbcf94e9e9bef0b4df25615c060fd079e2264.jpg",
+    "https://shikimori.io/system/screenshots/original/148c6b2900023bdde1d68a103905abf8d3a22e55.jpg",
+    "https://shikimori.io/system/screenshots/original/f9fbcdf76b603c26d0057788f9a3a8179c73e007.jpg",
+    "https://shikimori.io/system/screenshots/original/e1ca67420b359fd5a515d5987dbfa061843175a1.jpg"
+   ]
+  }
+ },
  "steelballrunjojosbizarreadventure2nd3rdstage": {
   "bangumi": {
    "aliases": {

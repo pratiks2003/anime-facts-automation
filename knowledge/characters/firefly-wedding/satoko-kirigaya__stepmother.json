@@ -1,0 +1,159 @@
+{
+ "anime": "Firefly Wedding",
+ "from": "Satoko Kirigaya",
+ "to": "Stepmother",
+ "episode": 10,
+ "fetched_at": "2026-12-12T23:49:20.980153+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Satoko Kirigaya",
+    "voice": [
+     {
+      "point": "She presents herself with formal politeness and consideration.",
+      "evidence": "Her demeanor is marked by politeness, consideration for others, and an innate kindness.",
+      "page": 1
+     },
+     {
+      "point": "She is careful and controlled in how she appears to others.",
+      "evidence": "Satoko is acutely aware of her appearance, meticulously attending to every aspect of her figure, from posture to facial expressions.",
+      "page": 1
+     },
+     {
+      "point": "She is direct about painful truths rather than deceiving people.",
+      "evidence": "Because of this, she tells every potential suitor about her illness so she does not deceive them, but many proposals are rejected because of it.",
+      "page": 2
+     }
+    ],
+    "core": [
+     {
+      "point": "She wants marriage that honors her family and pleases her father.",
+      "evidence": "her one dream is to marry into a prestigious family and make her father proud.",
+      "page": 1
+     },
+     {
+      "point": "She is driven, intelligent, and determined to get what she needs.",
+      "evidence": "Satoko possesses exceptional intelligence and unwavering determination to achieve her goals.",
+      "page": 1
+     },
+     {
+      "point": "She carries self-loathing tied to her illness and feels like a burden.",
+      "evidence": "Despite her outward confidence, Satoko harbors a profound self-loathing due to her illness.",
+      "page": 1
+     },
+     {
+      "point": "In danger, survival makes her act fast and bargain boldly.",
+      "evidence": "To survive, she proposes marriage to him, feigning love for him to win him over.",
+      "page": 1
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She likely hides how much she wants to live, even under family duty.",
+      "evidence": "Satoko Kirigaya is a noblewoman with fragile health and a stubborn will to live.",
+      "page": 3
+     },
+     {
+      "point": "She would not say that her stepmother's resentment has shaped her pain at home.",
+      "evidence": "her stepmother and stepsister hate her, while her father expects her to marry",
+      "page": 4
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Stepmother",
+    "voice": [],
+    "core": [
+     {
+      "point": "She resents Satoko and sees her as a threat to her own child.",
+      "evidence": "She resents the attention Satoko receives and sees her as an obstacle to her own daughter’s marriage prospects.",
+      "page": 3
+     },
+     {
+      "point": "Her ambitions center on Miwako's future and status.",
+      "evidence": "Her hostility helps set the story in motion, but Jubei turns her scheme toward his own marriage plans.",
+      "page": 3
+     },
+     {
+      "point": "She acts from exclusion and resentment toward Satoko.",
+      "evidence": "Her relationship with Satoko is shaped by resentment and exclusion; her ambitions for Miwako also keep the sisters in competition.",
+      "page": 3
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She would not admit that Satoko's mere existence provokes her.",
+      "evidence": "Her stepmother resents her very existence, teaching her daughter (who can't be much more than one or two years younger than Satoko) to do the same.",
+      "page": 4
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "Satoko lives in a house where her stepmother and stepsister are hostile to her.",
+     "evidence": "her stepmother and stepsister hate her, while her father expects her to marry",
+     "page": 4
+    },
+    {
+     "point": "The stepmother is identified as Satoko's father's wife and her stepmother.",
+     "evidence": "Rie Kirigaya is Jubei’s wife, Miwako’s mother and Satoko’s stepmother.",
+     "page": 3
+    },
+    {
+     "point": "The stepmother's resentment is tied to attention Satoko receives.",
+     "evidence": "She resents the attention Satoko receives and sees her as an obstacle to her own daughter’s marriage prospects.",
+     "page": 3
+    },
+    {
+     "point": "Their relationship is defined by resentment and exclusion.",
+     "evidence": "Her relationship with Satoko is shaped by resentment and exclusion; her ambitions for Miwako also keep the sisters in competition.",
+     "page": 3
+    }
+   ],
+   "views": [
+    {
+     "point": "Satoko seems not to assume her stepmother is behind the attack on her.",
+     "evidence": "She doesn't think it was her stepfamily, and maybe she's right",
+     "page": 4
+    },
+    {
+     "point": "The stepmother sees Satoko as an obstacle to Miwako's marriage prospects.",
+     "evidence": "She resents the attention Satoko receives and sees her as an obstacle to her own daughter’s marriage prospects.",
+     "page": 3
+    },
+    {
+     "point": "The stepmother's feelings toward Satoko are rooted in resentment.",
+     "evidence": "Her stepmother resents her very existence, teaching her daughter (who can't be much more than one or two years younger than Satoko) to do the same.",
+     "page": 4
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later relationship turns, abduction scheme details, and anything about reconciliations, letters, arrests, deaths, or future outcomes because the pages do not make clear whether they occur by episode 10."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://firefly-wedding.fandom.com/wiki/Satoko_Kirigaya",
+   "title": "Satoko Kirigaya (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://anilist.co/search/characters?search=Satoko%20Kirigaya",
+   "title": "Satoko Kirigaya (AniList)"
+  },
+  {
+   "n": 3,
+   "url": "https://fireflywedding.space/characters",
+   "title": "Firefly Wedding Characters & Relationship Guide"
+  },
+  {
+   "n": 4,
+   "url": "https://www.animenewsnetwork.com/review/firefly-wedding/volume-1/.218935",
+   "title": "Firefly Wedding Volume 1 Manga Review - Review - Anime News Network"
+  }
+ ]
+}

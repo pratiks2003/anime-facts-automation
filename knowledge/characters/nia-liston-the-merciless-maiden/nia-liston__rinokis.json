@@ -1,0 +1,143 @@
+{
+ "anime": "Nia Liston: The Merciless Maiden",
+ "from": "Nia Liston",
+ "to": "Rinokis",
+ "episode": 10,
+ "fetched_at": "2026-12-12T19:39:49.181212+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Nia Liston",
+    "voice": [],
+    "core": [
+     {
+      "point": "She is driven by the need to find battle worthy of her life and death.",
+      "evidence": "Now that she’s been given a second shot at life, however, she’s determined to get what she wants. She’s going to live—and die—for battle this time!",
+      "page": 1
+     },
+     {
+      "point": "She carries duty toward the original Nia and treats her survival as something to honor, not replace lightly.",
+      "evidence": "she possesses a strong sense of duty and holds deep respect for the original Nia, who fought so valiantly against her illness.",
+      "page": 2
+     },
+     {
+      "point": "She keeps the white hair as a memorial to the girl whose body she now lives in.",
+      "evidence": "She chooses not to dye her hair—which had turned white as a result of her long struggle with the disease—keeping it as it is to serve as a testament to the life the original Nia once lived.",
+      "page": 2
+     },
+     {
+      "point": "Her deepest drive remains combat, even while she lives publicly as a noble child and performer.",
+      "evidence": "her true nature—a deep-seated craving for the bloodshed and violence of her past life, and an insatiable thirst for combat against strong opponents—remains as potent as ever.",
+      "page": 2
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She trusts Rinokis enough to use her as the answer when someone around them claims strength.",
+      "evidence": "So instead of fighting him herself, she sets up a match between Gandolf and her maid, Rinokis Funk. Rinokis beats him easily.",
+      "page": 4
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Rinokis",
+    "voice": [],
+    "core": [
+     {
+      "point": "Her central drive is protecting Nia, and she reacts hard to anyone she reads as a threat.",
+      "evidence": "She shows no mercy toward any unsavory characters who try to get close to Nia",
+      "page": 3
+     },
+     {
+      "point": "Her loyalty is personal and constant, not just professional service.",
+      "evidence": "She dotes on Nia, and her loyalty knows no bounds—it’s truly off the charts.",
+      "page": 3
+     },
+     {
+      "point": "She has a fighter side beneath the maid role and can step into violence when needed.",
+      "evidence": "Rinokis has been looking after Nia since her sickly days, once wanted to be an adventurer, and is already a skilled bodyguard.",
+      "page": 4
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "Her care for Nia goes past protocol; she guards access to her like someone protecting what matters most.",
+      "evidence": "She dotes on Nia, and her loyalty knows no bounds—it’s truly off the charts.",
+      "page": 3
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "Rinokis has served Nia since Nia's bedridden childhood.",
+     "evidence": "Rinokis has been looking after Nia since her sickly days",
+     "page": 4
+    },
+    {
+     "point": "Nia trains Rinokis as one of her disciples.",
+     "evidence": "As she trains disciples—such as her handmaiden, Lynokis",
+     "page": 2
+    },
+    {
+     "point": "At the academy dojo, Nia puts Rinokis forward to fight in her place.",
+     "evidence": "So instead of fighting him herself, she sets up a match between Gandolf and her maid, Rinokis Funk.",
+     "page": 4
+    },
+    {
+     "point": "Rinokis wins the dojo match easily, proving Nia's judgment of her strength.",
+     "evidence": "Rinokis beats him easily.",
+     "page": 4
+    }
+   ],
+   "views": [
+    {
+     "point": "Nia sees Rinokis as both maid and disciple, someone she can deploy with confidence.",
+     "evidence": "As she trains disciples—such as her handmaiden, Lynokis",
+     "page": 2
+    },
+    {
+     "point": "Rinokis sees Nia as the center of her loyalty and affection.",
+     "evidence": "She dotes on Nia, and her loyalty knows no bounds—it’s truly off the charts.",
+     "page": 3
+    },
+    {
+     "point": "Rinokis sees other people through the lens of whether they are safe around Nia.",
+     "evidence": "She shows no mercy toward any unsavory characters who try to get close to Nia",
+     "page": 3
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later-arc labels, expanded reputations, and any material whose timing relative to episode 10 could not be confirmed from these pages, including broad wiki summary details that may extend beyond the anime shown so far."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://nia-liston.fandom.com/wiki/Nia_Liston%3A_The_Merciless_Maiden_%28Light_Novel%29",
+   "title": "Nia Liston: The Merciless Maiden (Light Novel) (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://anilist.co/search/characters?search=Nia%20Liston",
+   "title": "Nia Liston (AniList)"
+  },
+  {
+   "n": 3,
+   "url": "https://anilist.co/search/characters?search=Rinokis",
+   "title": "Lynokis Funk (AniList)"
+  },
+  {
+   "n": 4,
+   "url": "https://animeartmagazine.com/nia-liston-merciless-maiden-episode-5-preview",
+   "title": "Nia Liston: The Merciless Maiden Episode 5 Preview: School Starts, and Rinokis Flattens the Dojo Instructor - Anime Art Magazine"
+  },
+  {
+   "n": 5,
+   "url": "https://myanimelist.net/forum?topicid=2281749",
+   "title": "Kyouran Reijou Nia Liston: Byoujaku Reijou ni Tensei shita Kamigoroshi no Bujin no Karei Naru Musouroku Episode 1 Discussion"
+  }
+ ]
+}

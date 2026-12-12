@@ -237,6 +237,7 @@ Python executes and reports back.
 ---
 
 ## 4. Change log (newest first; one line per change, with commit)
+- 12 Dec 2026: Approval/status safety: publish dispatches and GitHub publish paths now require an approved, unheld Reel; get_recent_reels exposes approval and platform confirmation and flags an inconsistent "Published" status instead of presenting it as live.
 - 12 Dec 2026: Letter text safety: the shared writer reflows text earlier and clamps pagination to the final content page, while render and preview audit every encoded frame before or while recording so rows cannot accumulate below SAFE.y1.
 - 12 Dec 2026: Narrator format (owner): a narrator introduces each letter ("Luffy wrote this to Shanks... He never sent it."), reads it with feeling (never acting as the character) and may close it. Two channel narrators, male for men's letters and female for women's, each chosen once by the Letter Writer from the classic expressive voices and kept (Agent_Playbook__c "narrator_voice"). Opening spoken over the form's appearance, closing over the signature and Kon; music rises after the narrator. Writer/critic updated. HQ Test tab: Make a test Reel.
 - 12 Dec 2026: Letter reveal (owner): while the narrator says who wrote to whom, the letter comes out of its container (envelope, bottle, scroll case, diary, folded note, phone, hologram...), opens, and grows into the page where writing starts (video/letters/reveal.js). A soft paper/glass sound marks each step.

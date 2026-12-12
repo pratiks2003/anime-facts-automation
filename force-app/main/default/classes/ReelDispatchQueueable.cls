@@ -39,6 +39,15 @@ public with sharing class ReelDispatchQueueable implements Queueable, Database.A
         List<Video_Job__c> jobs = new List<Video_Job__c>();
         List<Anime_Content__c> spent = new List<Anime_Content__c>();
         for (Anime_Content__c c : contents) {
+            if (jobType == PUBLISH
+                && (settings.Automation_Enabled__c != true
+                    || c.Status__c != 'Rendered'
+                    || c.Approval_Status__c != 'Approved'
+                    || String.isNotBlank(c.Hold_Reason__c))) {
+                ShowrunnerSupport.log('Ops', 'Publish blocked', c.External_Id__c,
+                    'Publish workflow blocked: Reel is not currently approved and ready.', false, 'warning');
+                continue;
+            }
             Integer attempt = (c.Attempts__c == null ? 0 : c.Attempts__c.intValue()) + 1;
             if (jobType == GENERATE && attempt > MAX_BUILDS) {
                 // Every GENERATE in the org comes through here, so this is the one place a cap cannot be

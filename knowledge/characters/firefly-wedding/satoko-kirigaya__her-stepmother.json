@@ -1,0 +1,107 @@
+{
+ "anime": "Firefly Wedding",
+ "from": "Satoko Kirigaya",
+ "to": "her stepmother",
+ "episode": 10,
+ "fetched_at": "2026-12-12T23:55:20.311252+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Satoko Kirigaya",
+    "voice": [
+     {
+      "point": "She presents herself with formal poise and controlled manners.",
+      "evidence": "Her demeanor is marked by politeness, consideration for others, and an innate kindness.",
+      "page": 1
+     },
+     {
+      "point": "She is careful and deliberate in how she appears, down to posture and expression.",
+      "evidence": "Satoko is acutely aware of her appearance, meticulously attending to every aspect of her figure, from posture to facial expressions.",
+      "page": 1
+     },
+     {
+      "point": "Under pressure, she can perform romance as strategy and speak persuasively to survive.",
+      "evidence": "To survive, she proposes marriage to him, feigning love for him to win him over.",
+      "page": 1
+     }
+    ],
+    "core": [
+     {
+      "point": "She wants a prestigious marriage that will honor her father.",
+      "evidence": "her one dream is to marry into a prestigious family and make her father proud.",
+      "page": 1
+     },
+     {
+      "point": "Her illness shapes her life and blocks her marriage prospects.",
+      "evidence": "suffers from a serious heart condition and has been told she has little time left to live.",
+      "page": 1
+     },
+     {
+      "point": "She refuses to deceive suitors about her condition, even when it costs her.",
+      "evidence": "Because of this, she tells every potential suitor about her illness so she does not deceive them, but many proposals are rejected because of it.",
+      "page": 2
+     },
+     {
+      "point": "She carries deep self-hatred and sees herself as a burden.",
+      "evidence": "Despite her outward confidence, Satoko harbors a profound self-loathing due to her illness.",
+      "page": 1
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "What began as an act shifts into real feeling for Shinpei.",
+      "evidence": "Though her affection for him was initially feigned, Satoko gradually came to develop genuine feelings for him.",
+      "page": 1
+     },
+     {
+      "point": "She is driven to marry partly to repay her father after her mother's death.",
+      "evidence": "She believes that marriage is the only thing she can do to give back to her father following the death of her mother.",
+      "page": 3
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "her stepmother",
+    "voice": [],
+    "core": [
+     {
+      "point": "I don't know from the provided pages. The stepmother is only described from outside and not characterized enough for a file.",
+      "evidence": "Her stepmother and sister are very clearly cast as the evil relatives, in the same vein as Cinderella.",
+      "page": 3
+     }
+    ],
+    "unsaid": [],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [],
+   "views": [
+    {
+     "point": "Satoko sees the stepmother as part of the family obstacle around her marriage and survival.",
+     "evidence": "Her stepmother and sister are very clearly cast as the evil relatives, in the same vein as Cinderella.",
+     "page": 3
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later relationship development and any stepmother specifics beyond page 3 because the pages do not make clear what the anime had shown by episode 10, and the provided material does not give her own voice or actions in a quotable way."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://firefly-wedding.fandom.com/wiki/Satoko_Kirigaya",
+   "title": "Satoko Kirigaya (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://anilist.co/search/characters?search=Satoko%20Kirigaya",
+   "title": "Satoko Kirigaya (AniList)"
+  },
+  {
+   "n": 3,
+   "url": "https://inbetweendrafts.com/firefly-wedding-episode-1-review",
+   "title": "Firefly Wedding Episode 1 Review - InBetweenDrafts"
+  }
+ ]
+}

@@ -14,8 +14,11 @@ Director, Senpai eyes/sticker, local drawing and their tests/workflows removed (
 11 Dec). 7 old-style Pending Reels (Q-20261211-232503 ... Q-20261212-021506) must be cleared at the switch, with the owner's OK.
 
 ## Next session, first things
-1. Final check: 3 letter Reels on Actions (UNSENT-CHECK-1/2/3: ONE PIECE, Apothecary Diaries S3, Blue Box S2), real
-   Gemini voice, dry run, Pending. Owner reviews them; posting resumes only on the owner's OK.
+1. Final check done (12 Dec, after 3 rounds of fixes, last commit 6ff714a): all 3 letter Reels rendered with the
+   Gemini voice and wait at Pending. ONE PIECE (bottle/1, Luffy to Shanks, visual 9, run 48903468387),
+   Apothecary (diary/0, visual 8, run 48901018920), Blue Box (phone/2, visual 10, run 48901023541). Critic scores
+   7.0-7.5, so the gate may hold Reels. Instagram's licensed search rarely finds scouted songs; fallback is mood-only.
+   Owner reviews them; posting resumes only on the owner's OK.
 2. Owner decisions open: profile picture (pfp_a/b/c, I recommend B); rename the existing IG account or a new one;
    rename YouTube/Facebook channels (owner does it); the Google OAuth app name is still "Senpai Secrets Uploader";
    Carousel still has the old look (rebrand or drop?).

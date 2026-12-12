@@ -7480,5 +7480,318 @@
     "https://shikimori.io/system/screenshots/original/5cf6dabefcaeab10344785534da1c874e0e82d83.jpg"
    ]
   }
+ },
+ "tougenankinikkokegonfallsarc": {
+  "bangumi": {
+   "aliases": {
+    "156986": [
+     "一ノ瀬四季",
+     "一之濑四季",
+     "いちのせ しき",
+     "男",
+     "2月4日",
+     "Ox型",
+     "174cm"
+    ],
+    "156987": [
+     "無陀野無人",
+     "无陀野无人",
+     "むだの ないと",
+     "男",
+     "12月31日",
+     "Ax型",
+     "183cm"
+    ],
+    "156988": [
+     "皇后崎迅",
+     "皇后崎迅",
+     "こうがさき じん",
+     "男",
+     "9月17日",
+     "Ax型",
+     "172cm"
+    ],
+    "169476": [
+     "屏風ヶ浦帆稀",
+     "屏风浦帆稀",
+     "びょうぶがうら ほまれ",
+     "女",
+     "2月14日",
+     "Ox型",
+     "151cm"
+    ],
+    "169477": [
+     "矢颪碇",
+     "矢颪碇",
+     "やおろし いかり",
+     "男",
+     "11月11日"
+    ],
+    "169478": [
+     "遊摺部従児",
+     "游折部从儿",
+     "ゆするべ じゅうじ",
+     "男",
+     "3月19日",
+     "Ax型",
+     "173cm"
+    ],
+    "169479": [
+     "手術岾ロクロ",
+     "手术岾六郎",
+     "きりやま ロクロ",
+     "男",
+     "6月6日",
+     "ABx型",
+     "186cm"
+    ],
+    "169480": [
+     "漣水鶏",
+     "涟水鸡",
+     "さざなみ くいな",
+     "女",
+     "8月21日",
+     "Bx型",
+     "160cm"
+    ],
+    "175426": [
+     "花魁坂京夜",
+     "花魁坂京夜",
+     "おいらんざか きょうや",
+     "男",
+     "11月28日",
+     "184cm"
+    ],
+    "178175": [
+     "桃草蓬",
+     "桃草蓬",
+     "ももくさ よもぎ",
+     "女",
+     "8月21日"
+    ],
+    "206942": [
+     "淀川真澄",
+     "淀川真澄",
+     "よどがわ ますみ",
+     "男",
+     "6月17日"
+    ],
+    "206943": [
+     "並木度馨",
+     "并木度馨",
+     "なみきど かおる",
+     "男",
+     "12月2日"
+    ]
+   },
+   "at": "2026-12-12T06:20:24+00:00",
+   "characters": [
+    {
+     "id": 156986,
+     "image": "https://lain.bgm.tv/pic/crt/l/b0/f2/156986_crt_884xk.jpg",
+     "name": "一ノ瀬四季",
+     "relation": "主角"
+    },
+    {
+     "id": 156987,
+     "image": "https://lain.bgm.tv/pic/crt/l/54/8f/156987_crt_966MA.jpg",
+     "name": "無陀野無人",
+     "relation": "主角"
+    },
+    {
+     "id": 156988,
+     "image": "https://lain.bgm.tv/pic/crt/l/12/9c/156988_crt_wRMnN.jpg",
+     "name": "皇后崎迅",
+     "relation": "主角"
+    },
+    {
+     "id": 169476,
+     "image": "https://lain.bgm.tv/pic/crt/l/72/3c/169476_crt_ahmKz.jpg",
+     "name": "屏風ヶ浦帆稀",
+     "relation": "配角"
+    },
+    {
+     "id": 169477,
+     "image": "https://lain.bgm.tv/pic/crt/l/06/e2/169477_crt_X5Ek6.jpg",
+     "name": "矢颪碇",
+     "relation": "配角"
+    },
+    {
+     "id": 169478,
+     "image": "https://lain.bgm.tv/pic/crt/l/54/14/169478_crt_xa22a.jpg",
+     "name": "遊摺部従児",
+     "relation": "配角"
+    },
+    {
+     "id": 169479,
+     "image": "https://lain.bgm.tv/pic/crt/l/b1/49/169479_crt_nP1z3.jpg",
+     "name": "手術岾ロクロ",
+     "relation": "配角"
+    },
+    {
+     "id": 169480,
+     "image": "https://lain.bgm.tv/pic/crt/l/5e/20/169480_crt_Dd1Yq.jpg",
+     "name": "漣水鶏",
+     "relation": "配角"
+    },
+    {
+     "id": 175426,
+     "image": "https://lain.bgm.tv/pic/crt/l/20/0b/175426_crt_V5505.jpg",
+     "name": "花魁坂京夜",
+     "relation": "配角"
+    },
+    {
+     "id": 178175,
+     "image": "https://lain.bgm.tv/pic/crt/l/ee/3d/178175_crt_dTBff.jpg",
+     "name": "桃草蓬",
+     "relation": "配角"
+    },
+    {
+     "id": 206942,
+     "image": "https://lain.bgm.tv/pic/crt/l/16/5e/206942_crt_EQLUL.jpg",
+     "name": "淀川真澄",
+     "relation": "配角"
+    },
+    {
+     "id": 206943,
+     "image": "https://lain.bgm.tv/pic/crt/l/65/86/206943_crt_2uHg9.jpg",
+     "name": "並木度馨",
+     "relation": "配角"
+    },
+    {
+     "id": 206945,
+     "image": "https://lain.bgm.tv/pic/crt/l/ca/a4/206945_crt_zg7vJ.jpg",
+     "name": "桃寺神門",
+     "relation": "配角"
+    },
+    {
+     "id": 206946,
+     "image": "https://lain.bgm.tv/pic/crt/l/37/03/206946_crt_QCCqN.jpg",
+     "name": "桃華月詠",
+     "relation": "配角"
+    },
+    {
+     "id": 206947,
+     "image": "https://lain.bgm.tv/pic/crt/l/d5/7b/206947_crt_wrWiO.jpg",
+     "name": "桃角桜介",
+     "relation": "配角"
+    },
+    {
+     "id": 206948,
+     "image": "https://lain.bgm.tv/pic/crt/l/41/51/206948_crt_liAkK.jpg",
+     "name": "猫咲波久礼",
+     "relation": "配角"
+    },
+    {
+     "id": 206949,
+     "image": "https://lain.bgm.tv/pic/crt/l/84/9e/206949_crt_1xj5j.jpg",
+     "name": "印南幽",
+     "relation": "配角"
+    },
+    {
+     "id": 224918,
+     "image": "https://lain.bgm.tv/pic/crt/l/42/a9/224918_crt_3giS7.jpg",
+     "name": "桃裏楔",
+     "relation": "配角"
+    },
+    {
+     "id": 224919,
+     "image": "https://lain.bgm.tv/pic/crt/l/f9/07/224919_crt_jY1NX.jpg",
+     "name": "桃次歪",
+     "relation": "配角"
+    },
+    {
+     "id": 224920,
+     "image": "https://lain.bgm.tv/pic/crt/l/e6/dc/224920_crt_7777k.jpg",
+     "name": "桃尾旋律",
+     "relation": "配角"
+    },
+    {
+     "id": 224921,
+     "image": "https://lain.bgm.tv/pic/crt/l/6e/c0/224921_crt_6BweA.jpg",
+     "name": "等々力颯",
+     "relation": "配角"
+    },
+    {
+     "id": 224922,
+     "image": "https://lain.bgm.tv/pic/crt/l/87/6c/224922_crt_Qiil3.jpg",
+     "name": "鳥飼羽李",
+     "relation": "配角"
+    },
+    {
+     "id": 224923,
+     "image": "https://lain.bgm.tv/pic/crt/l/8a/da/224923_crt_0zz8P.jpg",
+     "name": "不破真一",
+     "relation": "配角"
+    },
+    {
+     "id": 224924,
+     "image": "https://lain.bgm.tv/pic/crt/l/92/08/224924_crt_v6e3l.jpg",
+     "name": "囲岬",
+     "relation": "配角"
+    },
+    {
+     "id": 224925,
+     "image": "https://lain.bgm.tv/pic/crt/l/a6/1d/224925_crt_L0NKL.jpg",
+     "name": "百目鬼剛",
+     "relation": "配角"
+    },
+    {
+     "id": 224926,
+     "image": "https://lain.bgm.tv/pic/crt/l/d5/4a/224926_crt_1RrRO.jpg",
+     "name": "乙原響太郎",
+     "relation": "配角"
+    },
+    {
+     "id": 224927,
+     "image": "https://lain.bgm.tv/pic/crt/l/45/09/224927_crt_XqKvp.jpg",
+     "name": "蛭沼灯",
+     "relation": "配角"
+    },
+    {
+     "id": 224928,
+     "image": "https://lain.bgm.tv/pic/crt/l/21/0b/224928_crt_tGQtp.jpg",
+     "name": "海月巳代",
+     "relation": "配角"
+    }
+   ],
+   "id": 617948
+  },
+  "shikimori": {
+   "at": "2026-12-12T06:20:24+00:00",
+   "id": 63181,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/89207e36d9122b878d8bde3452736972139c586d.jpg",
+    "https://shikimori.io/system/screenshots/original/7423ea9ae27e734260955d06833e0ca897627d2f.jpg",
+    "https://shikimori.io/system/screenshots/original/aec8e882be26dcd64ddc61239a0166013a1dfc4d.jpg",
+    "https://shikimori.io/system/screenshots/original/965c50ce43c0e32bf3c52483b3c380c86555b208.jpg",
+    "https://shikimori.io/system/screenshots/original/4cfcb3ef3961c60613ae035ffa101ebe770867fd.jpg",
+    "https://shikimori.io/system/screenshots/original/20fd3adb67600bf7d9a65ddf12ac7d1e0d1b9948.jpg",
+    "https://shikimori.io/system/screenshots/original/103b0bd4659e2a222d73195424f07cb5fd62afc7.jpg",
+    "https://shikimori.io/system/screenshots/original/c01b10503feb1ca5b316d2b2e9191155bbc6d84b.jpg",
+    "https://shikimori.io/system/screenshots/original/d665f2c316c0ca3b0d59bdc6ddb11f956e84ba4e.jpg",
+    "https://shikimori.io/system/screenshots/original/ca602eaa59063fa6bbae6ae638fd12977ec880b9.jpg",
+    "https://shikimori.io/system/screenshots/original/da6acf506cf82bca696c0b5274523950c71783aa.jpg",
+    "https://shikimori.io/system/screenshots/original/7e9c484f12169acb299bc3c55293aa65429d16c4.jpg",
+    "https://shikimori.io/system/screenshots/original/bb3c2186b07462470e8203d8022ed897e5a16814.jpg",
+    "https://shikimori.io/system/screenshots/original/8aa2130c6c58a4ea86c397eb503650ab0e8df9d6.jpg",
+    "https://shikimori.io/system/screenshots/original/745c454e54eb19722894a8ab8d72eea73d57b839.jpg",
+    "https://shikimori.io/system/screenshots/original/1d5e2709c82a5e758a8552d3d0f293742aae4cca.jpg",
+    "https://shikimori.io/system/screenshots/original/891cfef75ce7f0220a20946cef94ba79b3f28696.jpg",
+    "https://shikimori.io/system/screenshots/original/d12761d2a599328c9502e50a84797d1ec9617207.jpg",
+    "https://shikimori.io/system/screenshots/original/ed0760fe34c636e08a3ba3d090617f8c55175ea6.jpg",
+    "https://shikimori.io/system/screenshots/original/3feb317f44cb5043d695414cf6a9e68ab7081fc3.jpg",
+    "https://shikimori.io/system/screenshots/original/c9de95df48fc58f0b240ef1ec0c5e10a16f899bd.jpg",
+    "https://shikimori.io/system/screenshots/original/cce6d45a6f634d2d829bbeb4f81ad3e57e27a86e.jpg",
+    "https://shikimori.io/system/screenshots/original/b6b83586740b2cc40b880ea4953d9d98d54ff73e.jpg",
+    "https://shikimori.io/system/screenshots/original/1d2b18d77b893f2e114e19175a21128b5c2c412c.jpg",
+    "https://shikimori.io/system/screenshots/original/5f4e5f1ddb3211d2f4efe71d906e80f16ad7902a.jpg",
+    "https://shikimori.io/system/screenshots/original/12089180f86b58e0b804c0c5feed047ac7185392.jpg",
+    "https://shikimori.io/system/screenshots/original/fff1bc6aa6e65820868f889059588def7d35a116.jpg",
+    "https://shikimori.io/system/screenshots/original/39d7076e49f80ede482dada9a47258b909a694a6.jpg",
+    "https://shikimori.io/system/screenshots/original/0fd069cfe1ef6ffe28f7cd7394a030e6987e1d3e.jpg",
+    "https://shikimori.io/system/screenshots/original/bf57c8cae8720ea78bb6e87bbfa2e549e19449ab.jpg"
+   ]
+  }
  }
 }

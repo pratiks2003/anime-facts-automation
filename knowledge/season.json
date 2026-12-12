@@ -146,7 +146,7 @@
     "episode": 10,
     "thread": "[Spoilers] Black Clover 2nd Season - Episode 10 Discussion ",
     "replies": 13,
-    "views": 477,
+    "views": 479,
     "top": [
      "WOAH, this episode was a rollecoaster of emotions",
      "that was so much better than I expected 😭",
@@ -554,7 +554,7 @@
     "episode": 11,
     "thread": "[Spoilers] Reincarnated as a Sword Season 2 - Episode 11 Discussion",
     "replies": 9,
-    "views": 231,
+    "views": 232,
     "top": [
      "It's crazy how much this season one-upped season 1, like s1 was already peak, but s2 managed to completely surpass it in all categories; Characters, World Building, Plot, Fights, A",
      "This was definitely one of the best fights I seen this year and this season. This episode was really good and the animation was on point imo.",
@@ -731,7 +731,7 @@
     "episode": 11,
     "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 11 Discussion ",
     "replies": 19,
-    "views": 527,
+    "views": 528,
     "top": [
      "Miki's expression also changes in the ED omg!! Her voice acting at the river scene got me bawling daaamn",
      "I loved that this episode focused on Miki and Yota's relationship, and that it didn't kill the mood. That said, I feel like they're rushing the ending a bit, and they skipped Koyuk",
@@ -2572,7 +2572,7 @@
    "source": "fan wiki"
   }
  },
- "updated_at": "2026-12-12T06:07:39+00:00",
+ "updated_at": "2026-12-12T06:17:00+00:00",
  "adaptations": {
   "178083:10": {
    "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -2827,23 +2827,32 @@
   },
   "204650:11": {
    "show": "TOUGEN ANKI: Nikko Kegon Falls Arc",
-   "episode": 11
+   "episode": 11,
+   "tried_at": "2026-12-12T06:17:00+00:00",
+   "searched_at": "2026-12-12T06:17:00+00:00",
+   "searches": 1,
+   "facts": [
+    "TANK-012"
+   ],
+   "url": "https://finalweapon.net/2026/12/11/tougen-anki-nikko-kegon-falls-arc-release-dates-schedule-episodes-streaming/",
+   "source": "finalweapon.net (found by Exa)",
+   "changes": 0
   }
  },
  "last_run": {
-  "at": "2026-12-12T06:07:39+00:00",
-  "only": "Black Clover Season 2",
+  "at": "2026-12-12T06:17:00+00:00",
+  "only": "TOUGEN ANKI: Nikko Kegon Falls Arc",
   "ingested": {},
   "searched": [],
   "search_budget": {
    "day": "2026-12-12",
-   "used": 5
+   "used": 6
   },
   "errors": []
  },
  "search_budget": {
   "day": "2026-12-12",
-  "used": 5
+  "used": 6
  },
  "bridges": {
   "updated_at": "2026-12-11T10:57:57+00:00",

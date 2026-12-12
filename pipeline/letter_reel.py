@@ -190,7 +190,10 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
         for prob in (review.get("problems") or [])[:6]:
             if isinstance(prob, dict):
                 log(f"  critic, line {prob.get('line')} ({prob.get('kind')}): {str(prob.get('issue'))[:200]}")
-        if review.get("facts_ok") and (best is None or score > _num(best[1].get("score"))):
+        # the letter used when none passes: one that fits 30-45 s beats a longer one scored up to a point higher
+        # (test Reel 12 Dec: 102 words at 6.5 was kept over a shorter 6.4 and ran 53.9 s)
+        fit = lambda w, sc: sc + (1.0 if w <= MAX_WORDS else 0.0)
+        if review.get("facts_ok") and (best is None or fit(words, score) > fit(spec_words(best[0]), _num(best[1].get("score")))):
             best = (letter, review)
         if review.get("pass") and review.get("facts_ok"):
             return letter, review, calls

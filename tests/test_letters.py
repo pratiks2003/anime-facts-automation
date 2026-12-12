@@ -197,6 +197,31 @@ class LetterMusicTest(unittest.TestCase):
         self.assertTrue(all(n in LIBRARY_MOODS for v in NEAR_MOODS.values() for n in v))
 
 
+class FallbackLengthTest(unittest.TestCase):
+    def test_a_letter_that_fits_beats_a_longer_one_scored_a_little_higher(self):
+        """Test Reel 12 Dec: 102 words at 6.5 kept over a shorter 6.4 ran 53.9 s."""
+        from pipeline.letter_reel import write_letter
+
+        long_line = {"text": "I kept every word you said that night and I still do not know what to do with them.",
+                     "emotion": "quiet", "fact_ids": ["NAR-001"]}
+        drafts = [letter_json(lines=[long_line] * 6), letter_json()]
+        scores = [6.5, 6.4]
+
+        class SF:
+            n = 0
+
+            def apex_post(self, path, body):
+                if body["task"] == "review":
+                    sc = scores[min(self.n - 1, 1)]
+                    return {"text": json.dumps({"pass": False, "facts_ok": True, "score": sc})}
+                d = drafts[min(self.n, 1)]
+                self.n += 1
+                return {"text": json.dumps(d)}
+
+        letter, review, calls = write_letter(SF(), {"anime": "Naruto", "facts": []}, FACTS, [])
+        self.assertEqual(len(letter["lines"]), 3, "the short letter")
+
+
 class CatalogTest(unittest.TestCase):
     def test_catalogue_matches_the_page(self):
         from video.letters import catalog
@@ -307,6 +332,9 @@ class SongsTest(unittest.TestCase):
         self.assertTrue(is_fan_clip({"title": "Iris (slowed)"}, "Iris", "The Goo Goo Dolls"))
         self.assertTrue(is_fan_clip({"title": "sad edit - Iris - Goo Goo Dolls"}, "Iris", "The Goo Goo Dolls"))
         self.assertTrue(is_fan_clip({"title": "Shinunoga E-Wa | Fujii Kaze | lyrics"}, "Shinunoga E-Wa", "Fujii Kaze"))
+        self.assertFalse(is_fan_clip({"title": "washing machine heart without Music 🎀"}, "Washing Machine Heart", "Mitski"))
+        self.assertFalse(is_fan_clip({"title": "IRIS in ITALIANO"}, "Iris", "The Goo Goo Dolls"))
+        self.assertFalse(is_fan_clip({"title": "Iris acapella"}, "Iris", "The Goo Goo Dolls"))
 
     def test_fan_upload_of_30_seconds_when_not_licensed(self):
         """Owner, 12 Dec: "use fan uploads if 30s+, else licensed ... out of 6 if any are 30s or longer"."""

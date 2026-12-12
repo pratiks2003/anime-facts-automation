@@ -239,10 +239,19 @@ def is_cover(row: dict, title: str, artist: str) -> bool:
 FAN_MIN_MS = 30000   # owner, 12 Dec: a fan upload only when it is 30 s or longer
 
 
+# uploads named after the song that are not the song as fans know it (test Reels 12 Dec: "washing machine heart without
+# Music", "IRIS in ITALIANO")
+NOT_THE_SONG = re.compile(r"\b(without (the )?music|no music|a ?cappella|acapella|vocals? only|voice only|only vocals?|"
+                          r"isolated vocals?|tutorial|reaction|voice ?over|in (italiano|espa[nñ]ol|fran[cç]ais|deutsch|"
+                          r"portugu[eê]s|hindi|tagalog|bahasa|indonesia))\b", re.I)
+
+
 def is_fan_clip(row: dict, title: str, artist: str) -> bool:
     """A user's upload of this song: its title starts with the song's title ("Iris (slowed)", "Shinunoga E-Wa | Fujii
     Kaze | lyrics"), or holds the whole title and the artist. Test Reel, 12 Dec: "KING CHVSE - Nebula and Iris" was taken
     for "Iris" by The Goo Goo Dolls."""
+    if NOT_THE_SONG.search(str(row.get("title") or "")):
+        return False
     nt, rt, na = norm(title), norm(row.get("title")), norm(artist)
     if len(nt) < 3 or f" {nt} " not in f" {rt} ":
         return False

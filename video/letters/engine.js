@@ -144,7 +144,11 @@ class Writer {
   layout(lines, signature, signAt) {
     const o = this.o, b = o.box;
     // never under the side buttons: wherever the form put the paper, the text stops at SAFE.x1
-    const r0 = this.root.getBoundingClientRect(), over = Math.max(0, r0.left + b.w - o.pad[0] - (SAFE.x1 - 4));
+    // a tilted paper reaches further right at one corner (Actions, 12 Dec: a 1.2 deg letter put a line under them)
+    const r0 = this.root.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(this.root).transform);
+    const th = Math.atan2(m.b, m.a), cx = r0.left + r0.width / 2;
+    const reach = cx + (b.x + b.w - o.pad[0] - this.root.offsetWidth / 2) * Math.cos(th) + Math.abs(Math.sin(th)) * this.root.offsetHeight / 2;
+    const over = Math.max(0, reach - (SAFE.x1 - 4));
     const width = b.w - o.pad[0] * 2 - (o.indent || 0) - (o.align === 'center' ? 0 : over);
     const view = b.h - o.pad[1] * 2;
     // biggest size that keeps the scrolling gentle: at most ~1.6 views of text, never under minSize
@@ -163,7 +167,8 @@ class Writer {
       const f = this.font(size), full = textWidth(f, txt);
       let x = o.pad[0] + (o.indent || 0);
       if (o.align === 'center') x = (b.w - full) / 2;
-      if (cls === 'sig') x = Math.max(o.pad[0], b.w - o.pad[0] - full - 6);
+      // the signature sits at the right like every row stops: before the side buttons (Actions, 12 Dec: "— Nia" under them)
+      if (cls === 'sig') x = Math.max(o.pad[0], b.w - o.pad[0] - over - full - 6);
       d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.width = (full + 24) + 'px';
       // character offsets: where each word starts and ends in px (for the ink edge and the pen)
       const spans = []; let off = 0; const sp = textWidth(f, ' ');

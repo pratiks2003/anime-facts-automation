@@ -152,6 +152,13 @@ def fit_layout(config: dict, work: Path, avoid: Sequence[str] = ()) -> int:
                     order += [k for k in range(count) if k != chosen]
                 if f"{form}/{lay}" in avoid and count > 1:
                     continue
+                # a layout that fails the page's own checks is skipped here, not found after recording (Actions,
+                # 12 Dec: a Reel lost to a signature under the side buttons)
+                issues = [x for t in check_times(dict(config, layout=lay)) for x in pg.evaluate(f"window.audit({t})")]
+                if issues:
+                    print(f"[letters] layout {form}/{lay} fails its checks ({issues[0][:120]}); trying another",
+                          file=sys.stderr, flush=True)
+                    continue
                 scores[lay] = float(pg.evaluate("window.pictureUpscale()"))
                 if lay == chosen and scores[lay] <= SOFT_UPSCALE:
                     break

@@ -126,7 +126,7 @@ class CatalogTest(unittest.TestCase):
         for name in ("Insta_Letter_Writer", "Insta_Letter_Critic", "Insta_Song_Scout"):
             xml = (ROOT / f"force-app/main/default/genAiPromptTemplates/{name}.genAiPromptTemplate-meta.xml").read_text()
             self.assertIn("{!$Input:request}", xml)
-            self.assertIn("Claude55Sonnet", xml)
+            self.assertRegex(xml, "Claude55Sonnet|DefaultGPT54", "a model the org has: Claude or GPT (writer, 12 Dec)")
         perm = (ROOT / "force-app/main/default/permissionsets/InstaAgent_Integration.permissionset-meta.xml").read_text()
         self.assertIn("<apexClass>LetterStudioResource</apexClass>", perm)
 

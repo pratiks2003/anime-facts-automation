@@ -61,12 +61,13 @@ def versions(xml: str):
 
 
 def active_content(xml: str) -> str:
+    """The active version's text, or "" when none is active (a deploy that stopped halfway leaves the
+    new version published but inactive, and the writer then fails with "No active template version")."""
     active = re.search(r"<activeVersionIdentifier>([^<]+)</activeVersionIdentifier>", xml)
-    vs = versions(xml)
-    for vid, content in vs:
+    for vid, content in versions(xml):
         if active and vid == active.group(1):
             return content
-    return vs[-1][1] if vs else ""
+    return ""
 
 
 def local_content(xml: str) -> str:
@@ -81,11 +82,14 @@ def main() -> int:
     files = {p.name.split(".")[0]: p for p in SRC.glob("*.genAiPromptTemplate-meta.xml")}
     org = retrieve(args.org, list(files))
 
-    changed = []
+    changed, inactive = [], []
     for name, path in files.items():
         xml = path.read_text()
         if name in org and local_content(xml).strip() == active_content(org[name]).strip():
             continue  # identical to what's live
+        if name in org and any(local_content(xml).strip() == c.strip() for _, c in versions(org[name])):
+            inactive.append(name)  # the text is already a version in the org, just not the active one
+            continue
         # keep only the newest local version block, without an identifier -> Salesforce creates a new version
         blocks = re.findall(r"\s*<templateVersions>.*?</templateVersions>", xml, re.S)
         newest = re.sub(r"\s*<versionIdentifier>[^<]*</versionIdentifier>", "", blocks[-1])
@@ -94,20 +98,26 @@ def main() -> int:
         xml = xml.replace("    <type>", newest.lstrip("\n") + "\n    <type>", 1)
         path.write_text(xml)
         changed.append(name)
-    if not changed:
+    if not changed and not inactive:
         print("all templates already live")
         return 0
-    print("new versions for:", ", ".join(changed))
-    sf("project", "deploy", "start", "--target-org", args.org, "--source-dir", str(SRC), "--wait", "20")
-    org = retrieve(args.org, changed)
-    for name in changed:
+    if changed:
+        print("new versions for:", ", ".join(changed))
+        sf("project", "deploy", "start", "--target-org", args.org, "--source-dir", str(SRC), "--wait", "20")
+        org.update(retrieve(args.org, changed))
+    for name in changed + inactive:
         xml = org[name]
-        latest = versions(xml)[-1][0]
+        wanted = local_content(files[name].read_text()).strip()
+        latest = [vid for vid, c in versions(xml) if c.strip() == wanted][-1:] or [versions(xml)[-1][0]]
+        latest = latest[0]
         xml = re.sub(r"\s*<activeVersionIdentifier>[^<]*</activeVersionIdentifier>", "", xml)
         xml = xml.replace("    <description>", f"    <activeVersionIdentifier>{latest}</activeVersionIdentifier>\n    <description>", 1)
         files[name].write_text(xml)
         print(f"  {name}: activating {latest[-12:]} ({len(versions(xml))} versions)")
     sf("project", "deploy", "start", "--target-org", args.org, "--source-dir", str(SRC), "--wait", "20")
+    left = [n for n, x in retrieve(args.org, changed + inactive).items() if not active_content(x)]
+    if left:
+        raise SystemExit(f"still no active version for: {', '.join(left)} - run this again")
     shutil.rmtree(TMP, ignore_errors=True)
     print("done")
     return 0

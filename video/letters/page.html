@@ -8,7 +8,7 @@
 @font-face{font-family:Ui;src:url(__FONTS__/Inter.woff2) format('woff2');font-weight:100 900}
 @font-face{font-family:Type;src:url(__FONTS__/SpecialElite.woff2) format('woff2')}
 html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#000}
-#night,#front{position:absolute;inset:0;width:540px;height:960px;pointer-events:none}
+#night,#front,#reveal{position:absolute;inset:0;width:540px;height:960px;pointer-events:none}
 #stage{position:absolute;inset:0;overflow:hidden;background:#0c0a0f}
 #stage.desk{background:radial-gradient(ellipse at 50% 40%,#2a2026 0%,#140f14 70%,#0b080b 100%)}
 #stage.desk-dark{background:radial-gradient(ellipse at 50% 30%,#1b1a22 0%,#09090d 75%)}
@@ -74,12 +74,14 @@ html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#000}
 </style>
 <link rel="stylesheet" href="__KIT__/forms_more.css"></head><body>
 <svg id="night" viewBox="0 0 540 960"></svg>
+<svg id="reveal" viewBox="0 0 540 960"></svg>
 <div id="stage"></div>
 <svg id="front" viewBox="0 0 540 960"></svg>
 <script>window.CONFIG = __CONFIG__;</script>
 <script src="__KIT__/engine.js"></script>
 <script src="__KIT__/forms.js"></script>
 <script src="__KIT__/forms_more.js"></script>
+<script src="__KIT__/reveal.js"></script>
 <script src="__KIT__/kon.js"></script>
 <script src="__KIT__/main.js"></script>
 </body></html>

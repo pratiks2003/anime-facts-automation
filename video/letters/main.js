@@ -22,7 +22,8 @@
   window.draw = (t, opts = {}) => {
     if (!F) return;
     const u = t - (C.take - KON.start);
-    stage.style.opacity = u >= KON.start && snap ? 0 : 1;   // not visibility: rows set their own visibility, which beats a hidden parent
+    // the reveal (the letter taken out of its container while the narrator speaks) places the page itself
+    if (!REVEAL.draw(t, C, $('reveal'), stage)) stage.style.opacity = u >= KON.start && snap ? 0 : 1;   // not visibility: rows set their own visibility
     if (u < KON.start + .05) F.draw(Math.min(t, C.take));
     $('night').innerHTML = u >= KON.start - .02 ? KON.night(u, C) : '';
     $('front').innerHTML = u >= 0 && !opts.noKon ? KON.front(u, C, snap) : '';

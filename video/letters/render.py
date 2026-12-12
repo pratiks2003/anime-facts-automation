@@ -82,6 +82,8 @@ def page_config(letter: dict, pictures: List[dict], voice, timing: dict, seed: i
         "pics": [{"src": Path(p["path"]).resolve().as_uri(), "focus": p.get("focus") or [.5, .4],
                   "w": p.get("w") or 0, "h": p.get("h") or 0} for p in pictures],
         "lines": lines, "sign_at": timing["sign_at"], "take": timing["take"], "voice_end": timing["voice_end"],
+        # while the narrator's opening plays, the letter is taken out of its container (reveal.js); none without one
+        "reveal": round(lines[0]["words"][0]["s"], 3) if getattr(voice, "opening", None) and lines and lines[0]["words"] else 0,
     }
 
 
@@ -317,8 +319,28 @@ def foley(config: dict, total: float, seed: int) -> np.ndarray:
     return out
 
 
+REVEAL_KIND = {"letter": "envelope", "postcard": "envelope", "diary": "book", "book": "book", "bottle": "bottle",
+               "scroll": "tube", "tanabata": "tube", "ema": "hang", "system": "holo", "window": "glow", "sand": "glow",
+               **{f: "folded" for f in ("classnote", "sticky", "wanted", "plane", "crane", "typewriter")},
+               **{f: "device" for f in ("phone", "chat", "search", "notes", "voicemail", "cassette")}}
+
+
+def reveal_sounds(form: str, R: float) -> List[tuple]:
+    """The container opening under the narrator (same phases as reveal.js: enter, open, out, zoom)."""
+    enter, zoom = min(.9, R * .2), min(.9, R * .22)
+    opens, outs = enter, enter + (R - zoom - enter) * .45
+    kind = REVEAL_KIND.get(form, "envelope")
+    ev = {"envelope": [("whoosh", opens, .22), ("whoosh", outs, .3)],
+          "bottle": [("impact", opens + .12, .3), ("whoosh", outs, .25)],
+          "tube": [("drop", opens, .28), ("whoosh", outs, .25)],
+          "device": [("ding", opens + .2, .3), ("whoosh", outs, .2)], "holo": [("glitch", opens, .35), ("ding", outs, .3)],
+          "book": [("whoosh", opens, .3)], "folded": [("whoosh", opens, .2), ("whoosh", outs, .22)],
+          "hang": [("drop", .1, .28)], "glow": [("sparkle", opens, .3)]}[kind]
+    return ev + [("whoosh", R - zoom, .28)]
+
+
 def sound_events(config: dict, form_intro: float) -> List[tuple]:
-    """(sfx kind, second, volume): the form's opening, its ending, and Kon's ending (take, stamp, bag)."""
+    """(sfx kind, second, volume): the reveal (or the form's opening), its ending, and Kon's ending (take, stamp, bag)."""
     take, form = config["take"], config["form"]
     sa, sb = config["sign_at"]
     k0 = take - 2.0   # Kon's clock starts here (kon.js)
@@ -328,6 +350,8 @@ def sound_events(config: dict, form_intro: float) -> List[tuple]:
                "plane": [("whoosh", .05, .4)], "crane": [("sparkle", .35, .3)], "postcard": [("whoosh", .1, .25)],
                "book": [("whoosh", .1, .22)], "classnote": [("whoosh", .0, .22)], "diary": [("whoosh", .05, .2)],
                "wanted": [("impact", .02, .35)], "tanabata": [("drop", .3, .25)]}.get(form, [])
+    if config.get("reveal"):   # the form's own opening plays hidden under the reveal: the reveal's sounds instead
+        opening = reveal_sounds(form, float(config["reveal"]))
     if form == "sticky":   # each note slapped on
         opening = [("drop", max(0, line["words"][0]["s"] - .3), .25) for line in config["lines"] if line["words"]]
     if form == "system":

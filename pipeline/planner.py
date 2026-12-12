@@ -53,6 +53,8 @@ CATEGORY_PREFS: Dict[str, Set[str]] = {
     "Quiz": {"character_profile", "ability", "backstory", "character_goal"},
     "Letter": {"relationship", "backstory", "character_goal", "character_profile"},  # what a letter between two people rests on
 }
+LETTER_STORY = {"relationship", "backstory", "character_goal", "character_profile", "plot_event", "ability",
+                "world_building"}
 MIN_FACTS = 8
 MAX_FACTS = 14
 MAX_SPOILER = "medium"
@@ -145,6 +147,16 @@ def usable_facts(store: KnowledgeStore, anime: str, recent_ids: Set[str], format
              if r["verified"] and r["canon_status"] != "theory" and SPOILER_RANK[r["spoiler_level"]] <= limit
              and r["id"] not in skip and r["id"] not in wanted]
     prefs = CATEGORY_PREFS.get(format_name, set())
+    if format_name == "Letter":
+        # A letter rests on the story between people: production, trivia and news only lead the writer off the cast
+        # (12 Dec: One Piece got mostly production facts and the writer returned an empty letter three times).
+        # A letter may lean on a story an earlier Reel told, so recently used story facts come back when few are left.
+        story = lambda r: r["category"] in LETTER_STORY
+        facts = [r for r in facts if story(r)]
+        if len(facts) < MIN_FACTS:
+            again = [r for r in store.facts_for(anime) if story(r) and r["id"] in skip and r["id"] not in wanted
+                     and r["verified"] and r["canon_status"] != "theory" and SPOILER_RANK[r["spoiler_level"]] <= limit]
+            facts += again[: MIN_FACTS - len(facts)]
     if topic:
         rag = AnimeRAG(records=facts) if facts else None
         hits = rag.retrieve(topic, top_k=MAX_FACTS, max_spoiler=MAX_SPOILER).results if rag else []

@@ -200,7 +200,8 @@ def look(video: str, letter: dict, config: dict, anime: str, gemini) -> Optional
     moments, labels = [], []
     for i, (line, cfg_line) in enumerate(zip(letter["lines"], config["lines"])):
         w = cfg_line["words"]
-        moments.append(min((w[0]["s"] + w[-1]["e"]) / 2 + .3, config["take"] - 2.3))   # before Kon walks in
+        # just after the line is fully written (mid-line it looks "cut off"), and before Kon walks in
+        moments.append(min(w[-1]["e"] + .35, config["take"] - 2.3))
         labels.append(f"{len(moments)}: line \"{line['text'][:80]}\" - wanted: {line.get('character') or ''} "
                       f"{line.get('moment') or ''}".strip())
     moments.append(config["sign_at"][1] + .2)
@@ -253,6 +254,8 @@ def instagram_song(letter: dict, sf, cid: str) -> Optional[dict]:
 
         mood = MOOD_TO_LIBRARY.get(letter.get("music_mood"), letter.get("music_mood") or "emotional")
         t = choose_trending(sf, [mood, "emotional"], recent_music(sf), cid)
+        if t and t.get("mood") not in (mood, "emotional"):
+            return None   # only a track found for this letter's feeling; never the generic regional trending list
         return dict(t, **SONG_VOLUME) if t else None
     except Exception as exc:
         log(f"trending fallback unavailable ({type(exc).__name__})")

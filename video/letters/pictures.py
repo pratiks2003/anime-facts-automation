@@ -88,7 +88,10 @@ def beats(letter: dict, cast: Iterable[str]) -> List[dict]:
         if named and named[0][0] <= 3:
             lead, rest = named[0][1], named[1:]
         else:
-            lead, rest = (to if yous > mes else writer), named
+            # a tie goes to whoever the line opens on: "You are the only one who knows where my curiosity sits" is
+            # about the one it is written to (test Reel 12 Dec)
+            to_them = yous > mes or (yous == mes and yous > 0 and bool(words) and words[0] in YOU)
+            lead, rest = (to if to_them else writer), named
         moment = str(line.get("moment") or "") if same_person(lead, line.get("character")) else ""
         out.append({"line": i, "word": 0, "who": lead, "moment": moment})
         for k, full in rest[:2]:   # at most two cuts inside one line
@@ -237,21 +240,29 @@ def choose(letter: dict, anime: str, cache: Path, gemini=None, recent: Iterable[
     def shows(p: str, who: str) -> bool:
         return bool(who) and any(who.split()[0] in c.casefold() for c in (cat.info(p) or {}).get("characters") or [])
 
-    # the right character beats the right moment: a matched still of someone else goes after every still of them
-    # (Actions, 12 Dec: "Jinshi instead of Maomao" scored the Reel 4)
+    def nobody(p: str) -> bool:
+        return not (cat.info(p) or {}).get("characters")
+
+    colour_first = lambda ps: [p for keep in (True, False) for p in ps if colourful(p) == keep]   # owner, 12 Dec
+    # The right character beats the right moment, in TIERS: the line's person first, then a picture with no named
+    # person (a place, an object), and someone else only when nothing else is left. A sharpness bonus works only
+    # inside a tier: test Reel 12 Dec showed a sharp Jinshi for a line about Maomao/Lahan, because quality could lift a
+    # matched still of someone else over a softer still of the right person (and earlier: "Jinshi instead of Maomao").
+    tiers: List[List[List[str]]] = []
     for i in range(n):
         who = script["scenes"][i]["image_subject"].casefold()
         if who:
             theirs = [p for p in matched[i] if shows(p, who)]
             more = sorted((p for p in usable if shows(p, who) and p not in theirs), key=quality, reverse=True)
-            rest = [p for p in matched[i] if p not in theirs]
-            # colour first, a black-and-white manga panel of them only after every colour one (owner, 12 Dec)
-            matched[i] = [p for g in (theirs + more, rest) for keep in (True, False) for p in g if colourful(p) == keep]
+            neutral = [p for p in matched[i] if p not in theirs and nobody(p)]
+            others = [p for p in matched[i] if p not in theirs and not nobody(p)]
+            tiers.append([colour_first(theirs + more), colour_first(neutral), colour_first(others)])
         else:
-            matched[i] = [p for keep in (True, False) for p in matched[i] if colourful(p) == keep]
-    # the hook line first, then the rest in order: the first picture is what stops a thumb
+            tiers.append([colour_first(matched[i])])
+    # the hook line first, then the rest in order: the first picture is what stops a thumb. Pass 1: every line from
+    # its first two tiers (its person, or nobody named); someone else only in pass 2, after all lines had their turn.
     for i in range(n):
-        out[i] = pick.best(matched[i])
+        out[i] = next((c for c in (pick.best(t) for t in tiers[i][:2]) if c), None)
         if out[i]:
             pick.take(out[i])
     for i in range(n):
@@ -260,10 +271,12 @@ def choose(letter: dict, anime: str, cache: Path, gemini=None, recent: Iterable[
         who = script["scenes"][i]["image_subject"].casefold()
         same = [p for p in usable if shows(p, who)]
         best_first = lambda ps: sorted(ps, key=lambda p: (colourful(p), quality(p)), reverse=True)
-        out[i] = pick.best(best_first(same)) or pick.best(best_first(usable))
+        out[i] = (pick.best(best_first(same)) or pick.best(best_first([p for p in usable if nobody(p)]))
+                  or (pick.best(tiers[i][2]) if len(tiers[i]) > 2 else None) or pick.best(best_first(usable)))
         if out[i]:
             pick.take(out[i])
-            log(f"line {i + 1}: no exact match; best unused picture of {'the character' if out[i] in same else 'the show'}")
+            kind = ("the character" if out[i] in same else "no named person" if nobody(out[i]) else "someone else (nothing left)")
+            log(f"line {i + 1}: no exact match; best unused picture of {kind}")
     missing = [i + 1 for i, p in enumerate(out) if not p]
     if missing:
         raise LookupError(f"lines {missing} have no fresh picture")

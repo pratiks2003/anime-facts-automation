@@ -133,6 +133,49 @@ class StoryPicturesTest(unittest.TestCase):
         self.assertEqual(words[13], "Uryuu", "the cut index is the voice's word index")
 
 
+class RightPersonTest(unittest.TestCase):
+    """Test Reel 12 Dec: a sharp Jinshi was shown for a line about someone else; the right person always comes first."""
+
+    def run_choose(self, info, matched):
+        from unittest import mock
+
+        from video.letters import pictures as P
+
+        sharp = {"jinshi.jpg": 9.0, "lahan.jpg": 2.0, "maomao.jpg": 3.0, "garden.jpg": 4.0}
+        bad = mock.Mock(); bad.blocked.return_value = False
+        letter = {"from": "Maomao", "to": "Lahan", "lines": [{"text": "You knew.", "character": "Lahan"},
+                                                             {"text": "I hated it.", "character": "Maomao"}]}
+        with mock.patch("video.picture_catalogue.harvest", return_value=list(sharp)), \
+                mock.patch("video.picture_catalogue.describe", return_value=0), \
+                mock.patch("video.picture_catalogue.match", return_value=matched), \
+                mock.patch("video.picture_catalogue.info", side_effect=lambda p: {"characters": info.get(p, [])}), \
+                mock.patch("video.reject_list.shared", return_value=bad), \
+                mock.patch("video.reject_list.fingerprint", return_value=1), \
+                mock.patch.object(P, "quality", side_effect=lambda p: sharp[p]), \
+                mock.patch.object(P, "colourful", return_value=True), \
+                mock.patch.object(P.Chooser, "fresh", lambda self, p: p not in self.used), \
+                mock.patch.object(P.Chooser, "take", lambda self, p: self.used.add(p)), \
+                mock.patch.object(P, "focus_of", return_value=[.5, .4]), mock.patch.object(P, "hex_hash", return_value="0"), \
+                mock.patch.object(P, "size_of", return_value=(1920, 1080)):
+            return [x["path"] for x in P.choose(letter, "AD", Path(tempfile.mkdtemp()), sources=object())]
+
+    def test_a_sharp_picture_of_someone_else_never_beats_the_right_person(self):
+        info = {"jinshi.jpg": ["Jinshi"], "lahan.jpg": ["Lahan"], "maomao.jpg": ["Maomao"]}
+        got = self.run_choose(info, [["jinshi.jpg", "lahan.jpg"], ["jinshi.jpg", "maomao.jpg"]])
+        self.assertEqual(got, ["lahan.jpg", "maomao.jpg"])
+
+    def test_a_place_before_someone_else(self):
+        info = {"jinshi.jpg": ["Jinshi"], "maomao.jpg": ["Maomao"]}
+        got = self.run_choose(info, [["jinshi.jpg", "garden.jpg"], ["maomao.jpg"]])
+        self.assertEqual(got[0], "garden.jpg", "no Lahan picture: a place, not Jinshi")
+
+    def test_a_line_opening_on_you_shows_the_one_it_is_written_to(self):
+        from video.letters.pictures import beats
+
+        letter = {"from": "Maomao", "to": "Lahan", "lines": [{"text": "You are the only one who knows where my curiosity sits."}]}
+        self.assertEqual(beats(letter, ["Maomao", "Lahan"])[0]["who"], "Lahan")
+
+
 class HookClipTest(unittest.TestCase):
     def test_never_from_this_mac(self):
         import os

@@ -1,0 +1,50 @@
+name: Instagram audio lookup
+
+# Manual only: ONE read-only Instagram call - what the Audio API returns for one audio id (the number in an
+# instagram.com/reels/audio/<id> link) and for one search. Never posts.
+on:
+  workflow_dispatch:
+    inputs:
+      audio_id:
+        description: "Instagram audio id (from instagram.com/reels/audio/<id>)"
+        required: true
+      query:
+        description: "Optional: also search this text"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ vars.IG_USER_ID }}
+      IG_LOGIN: ${{ vars.IG_LOGIN }}
+      IN_AUDIO_ID: ${{ inputs.audio_id }}
+      IN_QUERY: ${{ inputs.query }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Look up the audio
+        run: |
+          python - <<'PY'
+          import json, os
+          from integrations.instagram import client_from_env
+          ig = client_from_env()
+          try:
+              print("AUDIO", json.dumps(ig.audio(os.environ["IN_AUDIO_ID"]), ensure_ascii=False)[:2000])
+          except Exception as exc:
+              print("AUDIO refused:", str(exc)[:600])
+          q = os.environ.get("IN_QUERY", "").strip()
+          if q:
+              rows = ig.search_audio(q)
+              print("SEARCH", len(rows), json.dumps(rows[:10], ensure_ascii=False)[:3000])
+          PY

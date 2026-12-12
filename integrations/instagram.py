@@ -360,6 +360,11 @@ class InstagramClient:
             params["search_query"] = query
         return list(self._request("GET", "ig_audio", params).get("audio") or [])
 
+    def audio(self, audio_id: str) -> dict:
+        """One Instagram audio by its id (GET /{ig_audio_id}, Audio API): the id in an app link like
+        instagram.com/reels/audio/<id>. Raises when Instagram does not serve it to the API."""
+        return dict(self._request("GET", str(int(audio_id)), {}) or {})
+
     def publish_story(self, video_url: str) -> str:
         """A Story from a public video (e.g. the Reel's hook as a teaser). Returns the story media id."""
         if not video_url.startswith("https://"):

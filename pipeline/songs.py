@@ -9,8 +9,8 @@ with anime and are frequently used in edits."
    Stored in Agent_Playbook__c "edit_songs" (small: at most 60 songs), refreshed when older than 6 days.
 2. The Letter Writer picks up to 3 of them for its letter, best first (it sees the list in its request).
 3. licensed(): at publish time, on GitHub Actions, Instagram's own licensed catalogue is searched for each pick by
-   title and artist; the first exact match is attached with audio_configuration. No match for any pick -> a licensed
-   track of the letter's mood from the daily trending list -> otherwise the Reel keeps its free library music.
+   title, artist and both, then the scout's other songs of the letter's mood (never the trending list); the first
+   exact match is attached with audio_configuration. No match -> the Reel keeps its free library music.
    YouTube and Facebook always get the free-music cut.
 """
 
@@ -160,36 +160,46 @@ def exact(row: dict, title: str, artist: str) -> bool:
     return bool(same_title and same_artist)
 
 
-def licensed(ig, picks: List[dict], max_searches: int = 4) -> Optional[dict]:
-    """The first pick Instagram can license, as {audio_id, title, artist}. At most `max_searches` light read calls.
-    The title alone first: Instagram's search found nothing for "title artist" for every song tried on 12 Dec, while
-    one-word mood searches return dozens of tracks."""
-    calls = 0
-    for pick in (picks or [])[:3]:
-        title, artist = str(pick.get("title") or ""), str(pick.get("artist") or "")
-        if not title:
-            continue
-        rows: List[dict] = []
-        for query in dict.fromkeys([title.strip(), f"{title} {artist}".strip()]):
-            if calls >= max_searches:
+def licensed(ig, picks: List[dict], more: Optional[List[dict]] = None, max_searches: int = 12) -> Optional[dict]:
+    """The first song Instagram can license, as {audio_id, title, artist}. Owner, 12 Dec: never the trending list;
+    search the whole catalogue. So each song is looked up by title, by artist and by both (Instagram's keyword search
+    has no paging, and on 12 Dec a title often found nothing while the artist did), and every row that comes back is
+    checked against ALL wanted songs. The writer's picks come first, then the scout's other songs (`more`).
+    At most `max_searches` light read calls. None = the library cut."""
+    wanted: List[dict] = []
+    for song in list(picks or []) + list(more or []):
+        title, artist = str(song.get("title") or "").strip(), str(song.get("artist") or "").strip()
+        if title and (title.lower(), artist.lower()) not in {(w["title"].lower(), w["artist"].lower()) for w in wanted}:
+            wanted.append({"title": title, "artist": artist})
+    queries: List[str] = []
+    for song in wanted:
+        for q in (song["title"], song["artist"], f"{song['title']} {song['artist']}".strip()):
+            if q and norm(q) not in {norm(x) for x in queries}:
+                queries.append(q)
+    best, calls = None, 0
+    for query in queries[:max_searches]:
+        calls += 1
+        try:
+            rows = ig.search_audio(query) or []
+        except Exception as exc:
+            log(f"Instagram audio search failed for {query!r} ({str(exc)[:120]})")
+            if "blocked" in str(exc).lower():
                 return None
-            calls += 1
-            try:
-                rows = ig.search_audio(query)
-            except Exception as exc:
-                log(f"Instagram audio search failed for {query!r} ({str(exc)[:120]})")
-                if "blocked" in str(exc).lower():
-                    return None
-                rows = []
-            for row in rows or []:
-                if row.get("audio_id") and exact(row, title, artist) and (row.get("duration_in_ms") or 30000) >= 15000:
-                    shown = row.get("display_artist") or row.get("artist")
-                    log(f"licensed on Instagram: {row.get('title')} - {shown} [{row['audio_id']}]")
-                    return {"audio_id": str(row["audio_id"]), "title": row.get("title"), "artist": shown,
-                            "mood": "song", "picked": True}
-            if rows:
-                break   # results came back but none is this song: the longer query will not find it either
-        seen = "; ".join(f"{r.get('title')} - {r.get('display_artist') or r.get('artist')}" for r in (rows or [])[:3])
-        log(f"not in Instagram's licensed catalogue: {title} - {artist} ({len(rows or [])} results"
-            + (f": {seen[:200]}" if seen else "") + ")")
-    return None
+            continue
+        log(f"Instagram search {query!r}: {len(rows)} results"
+            + (": " + "; ".join(f"{r.get('title')} - {r.get('display_artist') or r.get('artist')}" for r in rows[:3])[:200] if rows else ""))
+        for row in rows:
+            if not row.get("audio_id") or (row.get("duration_in_ms") or 30000) < 15000:
+                continue
+            for rank, song in enumerate(wanted):
+                if exact(row, song["title"], song["artist"]) and (best is None or rank < best[0]):
+                    best = (rank, row)
+        if best and best[0] < len(picks or []):
+            break   # one of the writer's own songs: nothing later can beat it
+    if not best:
+        log(f"none of {len(wanted)} songs is in Instagram's licensed catalogue ({calls} searches)")
+        return None
+    row = best[1]
+    shown = row.get("display_artist") or row.get("artist")
+    log(f"licensed on Instagram: {row.get('title')} - {shown} [{row['audio_id']}]")
+    return {"audio_id": str(row["audio_id"]), "title": row.get("title"), "artist": shown, "mood": "song", "picked": True}

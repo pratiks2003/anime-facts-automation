@@ -27,20 +27,9 @@ class FakeIG:
 
 
 class GrowthTests(unittest.TestCase):
-    def test_trending_sync_and_choice(self):
-        from pipeline.growth import choose_trending, sync_audience_hours, sync_trending_audio
-        sf = FakeSF({})
-        n = sync_trending_audio(FakeIG(), sf)
-        self.assertGreaterEqual(n, 2)  # the 5-second clip is skipped
-        stored = json.loads(sf.upserts[0][3]["Value__c"])
-        self.assertNotIn("2", [t["audio_id"] for t in stored["tracks"]])
-        sf2 = FakeSF({"trending_audio": stored, "trending_audio_share": 1.0})
-        pick = choose_trending(sf2, "battle", [], "seed")
-        self.assertEqual(pick["mood"], "battle")
-        used = choose_trending(sf2, "battle", [f"x [{pick['audio_id']}]"], "seed")
-        self.assertNotEqual(used["audio_id"], pick["audio_id"])
-        self.assertIsNone(choose_trending(FakeSF({"trending_audio": stored, "trending_audio_share": 0}), "battle", [], "s"))
-        self.assertEqual(sync_audience_hours(FakeIG(), sf)["21"], 120)
+    def test_audience_hours(self):
+        from pipeline.growth import sync_audience_hours
+        self.assertEqual(sync_audience_hours(FakeIG(), FakeSF({}))["21"], 120)
 
     def test_first_comment_and_caption(self):
         from pipeline.growth import first_comment, search_caption

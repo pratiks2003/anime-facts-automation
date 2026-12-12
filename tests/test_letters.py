@@ -127,14 +127,24 @@ class SongsTest(unittest.TestCase):
 
             def search_audio(self, q):
                 self.calls.append(q)
+                if q == "LiSA":   # the artist search finds the song the title search missed
+                    return [{"audio_id": "7", "title": "Gurenge", "display_artist": "LiSA", "duration_in_ms": 200000}]
                 return [{"audio_id": "9", "title": "Die With A Smile", "display_artist": "Lady Gaga, Bruno Mars",
                          "duration_in_ms": 250000}] if "Smile" in q else []
 
         ig = IG()
-        hit = licensed(ig, [{"title": "Blue Bird", "artist": "Ikimono-gakari"}, {"title": "Die With A Smile", "artist": "Lady Gaga"}])
-        self.assertEqual(hit["audio_id"], "9")
-        self.assertEqual(ig.calls, ["Blue Bird", "Blue Bird Ikimono-gakari", "Die With A Smile"],
-                         "the title alone first, title + artist only when the title found nothing")
+        hit = licensed(ig, [{"title": "Gurenge", "artist": "LiSA"}, {"title": "Die With A Smile", "artist": "Lady Gaga"}])
+        self.assertEqual(hit["audio_id"], "7")
+        self.assertEqual(ig.calls, ["Gurenge", "LiSA"], "title, then artist; stops at the writer's first song")
+
+        ig = IG(); ig.calls = []
+        hit = licensed(ig, [{"title": "Blue Bird", "artist": "Ikimono-gakari"}], [{"title": "Die With A Smile", "artist": "Lady Gaga"}])
+        self.assertEqual(hit["audio_id"], "9", "the scout's other songs are searched when the writer's pick is missing")
+        self.assertEqual(ig.calls[:3], ["Blue Bird", "Ikimono-gakari", "Blue Bird Ikimono-gakari"])
+
+        ig = IG(); ig.calls = []
+        self.assertIsNone(licensed(ig, [{"title": "Blue Bird", "artist": "Ikimono-gakari"}], max_searches=2))
+        self.assertEqual(len(ig.calls), 2)
 
     def test_scout_keeps_a_fresh_list_and_stores_proven_songs(self):
         from datetime import datetime, timezone

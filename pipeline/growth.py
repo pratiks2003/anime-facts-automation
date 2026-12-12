@@ -1,29 +1,23 @@
 """Growth levers that use Instagram's own features (official APIs only).
 
-- Trending audio: once a day the Instagram Audio API's trending list (+ a few mood searches) is stored in Salesforce
-  (Agent_Playbook__c "trending_audio"). Each Reel then gets a licensed catalog track attached by Instagram at publish
-  time, for the playbook's trending_audio_share of Reels (the rest keep library music - the scoreboard compares).
+- Songs: no trending list any more (owner, 12 Dec: it was mostly regional songs). Each Reel searches Instagram's
+  licensed catalogue for the songs edits use (pipeline/songs.py licensed).
 - Audience hours: followers online by hour -> Agent_Playbook__c "audience_online_hours" for the Strategist.
 - Audience: followers by country / city / age -> Agent_Playbook__c "audience_demographics" (needs 100+ followers).
 - First comment: a question under every new Reel (early comments are a strong ranking signal).
 - Search captions: the first caption line carries the show name (Instagram search matches caption keywords).
 
-  python -m pipeline.growth daily     # trending audio + audience hours (run by metrics.yml, once a day)
+  python -m pipeline.growth daily     # audience hours + demographics (run by metrics.yml, once a day)
 """
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
-import random
 import re
 import sys
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
-
-MOOD_QUERIES = {"battle": "phonk", "hype": "hype", "epic": "epic", "emotional": "emotional", "mystery": "dark",
-                "playful": "funny", "news": "trending", "trailer": "cinematic trailer"}
-
 
 def log(msg: str) -> None:
     print(f"[growth] {msg}", file=sys.stderr, flush=True)
@@ -43,30 +37,6 @@ def _get(sf, key: str):
 
 
 # ------------------------------------------------------------------ daily sync
-
-def sync_trending_audio(ig, sf) -> int:
-    """Trending music (no query) + one search per mood. ~6 light read calls."""
-    tracks: List[dict] = []
-    seen = set()
-
-    def take(rows, mood):
-        for r in rows:
-            aid = str(r.get("audio_id") or "")
-            if aid and aid not in seen and (r.get("duration_in_ms") or 0) >= 20000:
-                seen.add(aid)
-                tracks.append({"audio_id": aid, "title": r.get("title"), "artist": r.get("display_artist"),
-                               "duration_ms": r.get("duration_in_ms"), "mood": mood})
-
-    take(ig.search_audio(), "trending")
-    for mood, query in MOOD_QUERIES.items():
-        try:
-            take(ig.search_audio(query)[:8], mood)
-        except Exception as exc:
-            log(f"audio search '{query}' failed ({exc})")
-    _put(sf, "trending_audio", {"fetched_at": datetime.now(timezone.utc).isoformat(), "tracks": tracks})
-    log(f"trending audio: {len(tracks)} licensed tracks stored")
-    return len(tracks)
-
 
 def sync_audience_hours(ig, sf) -> Dict[str, int]:
     try:
@@ -119,35 +89,6 @@ def _age_hours(value: Optional[dict]) -> Optional[float]:
 
 
 # ------------------------------------------------------------------ per Reel
-
-def trending_share(sf, default: float = 0.7) -> float:
-    v = _get(sf, "trending_audio_share")
-    try:
-        return max(0.0, min(1.0, float(v)))
-    except (TypeError, ValueError):
-        return default
-
-
-def choose_trending(sf, mood, recent: List[str], seed: str) -> Optional[dict]:
-    """A licensed trending track for this Reel's mood (or None -> library music). Not reused within recent Reels."""
-    data = _get(sf, "trending_audio") or {}
-    tracks = [t for t in data.get("tracks") or [] if t.get("audio_id")]
-    if not tracks:
-        return None
-    rng = random.Random(seed)
-    if rng.random() >= trending_share(sf):
-        return None  # this Reel keeps library music (the comparison group)
-    used = " ".join(recent)
-    fresh = [t for t in tracks if t["audio_id"] not in used]
-    moods = [mood] if isinstance(mood, str) else list(mood or [])
-    pool = []
-    for m in moods + ["epic", "hype"]:  # the format's moods first; generic regional "trending" only as a last resort
-        pool = [t for t in fresh if t.get("mood") == m]
-        if pool:
-            break
-    pool = pool or [t for t in fresh if t.get("mood") == "trending"]
-    return dict(pool[0]) if pool else None
-
 
 def first_comment(script: dict, fmt: str) -> str:
     """The comment we pin under our own Reel.
@@ -226,22 +167,13 @@ def main(argv=None) -> int:
         log("Salesforce not configured")
         return 0
     force = "--force" in argv
-    audio_age = _age_hours(_get(sf, "trending_audio"))
     audience_age = _age_hours(_get(sf, "audience_demographics"))
-    audio_due = force or audio_age is None or audio_age >= 20
-    audience_due = force or audience_age is None or audience_age >= 20
-    if not audio_due and not audience_due:
-        log(f"trending audio ({audio_age:.0f} h) and audience ({audience_age:.0f} h) are fresh; no refresh needed")
+    if not force and audience_age is not None and audience_age < 20:
+        log(f"audience ({audience_age:.0f} h) is fresh; no refresh needed")
         return 0
     ig = client_from_env()
-    if audio_due:
-        try:
-            sync_trending_audio(ig, sf)
-        except Exception as exc:
-            log(f"trending audio sync failed ({exc}); Reels keep library music")
-    if audience_due:
-        sync_audience_hours(ig, sf)
-        sync_audience_demographics(ig, sf)
+    sync_audience_hours(ig, sf)
+    sync_audience_demographics(ig, sf)
     return 0
 
 

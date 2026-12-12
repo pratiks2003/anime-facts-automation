@@ -43,7 +43,7 @@ jobs:
       - name: Mission progress - YouTube channel + analytics, Instagram followers (1 call), daily totals
         if: always()
         run: python -m pipeline.mission
-      - name: Growth data - trending Instagram audio + audience hours (refreshes when older than 20 h)
+      - name: Growth data - audience hours + demographics (refreshes when older than 20 h)
         if: always()
         run: python -m pipeline.growth daily
       - name: Early warning (Instagram token / API access) - once a day

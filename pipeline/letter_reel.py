@@ -234,31 +234,21 @@ def library_music(mood: str, seed: str, cache: Path, recent: List[str]):
 
 
 def instagram_song(letter: dict, sf, cid: str) -> Optional[dict]:
-    """The writer's songs, by exact name in Instagram's licensed catalogue (GitHub Actions only, rule 3); then a licensed
-    track of the letter's mood from the daily trending list; None = the free-music cut."""
+    """The writer's songs, then the scout's other songs of the letter's mood, by exact name in Instagram's licensed
+    catalogue (GitHub Actions only, rule 3). Never the trending list (owner, 12 Dec). None = the free-music cut."""
     if not os.environ.get("GITHUB_ACTIONS"):
         log("not on GitHub Actions: no Instagram calls from here; the free-music cut is used")
         return None
     try:
         from integrations.instagram import client_from_env
-        from pipeline.songs import licensed
+        from pipeline.songs import licensed, stored
 
-        hit = licensed(client_from_env(), letter.get("songs") or [])
-        if hit:
-            return dict(hit, **SONG_VOLUME)
+        mood = letter.get("music_mood")
+        more = [s for s in stored(sf).get("songs") or [] if not mood or mood in (s.get("moods") or [])]
+        hit = licensed(client_from_env(), letter.get("songs") or [], more)
+        return dict(hit, **SONG_VOLUME) if hit else None
     except Exception as exc:
         log(f"song search unavailable ({type(exc).__name__}: {str(exc)[:120]})")
-    try:
-        from pipeline.growth import choose_trending
-        from pipeline.run_reel import recent_music
-
-        mood = MOOD_TO_LIBRARY.get(letter.get("music_mood"), letter.get("music_mood") or "emotional")
-        t = choose_trending(sf, [mood, "emotional"], recent_music(sf), cid)
-        if t and t.get("mood") not in (mood, "emotional"):
-            return None   # only a track found for this letter's feeling; never the generic regional trending list
-        return dict(t, **SONG_VOLUME) if t else None
-    except Exception as exc:
-        log(f"trending fallback unavailable ({type(exc).__name__})")
         return None
 
 

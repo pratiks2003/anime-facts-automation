@@ -162,20 +162,30 @@ def exact(row: dict, title: str, artist: str) -> bool:
 
 def licensed(ig, picks: List[dict], more: Optional[List[dict]] = None, max_searches: int = 12) -> Optional[dict]:
     """The first song Instagram can license, as {audio_id, title, artist}. Owner, 12 Dec: never the trending list;
-    search the whole catalogue. So each song is looked up by title, by artist and by both (Instagram's keyword search
-    has no paging, and on 12 Dec a title often found nothing while the artist did), and every row that comes back is
-    checked against ALL wanted songs. The writer's picks come first, then the scout's other songs (`more`).
+    search the whole catalogue. The writer's 5-6 picks are looked up by title + artist and by title, then by artist
+    alone (Instagram's keyword search has no paging), then the scout's other songs (`more`); every row that comes
+    back is checked against ALL wanted songs.
     At most `max_searches` light read calls. None = the library cut."""
     wanted: List[dict] = []
     for song in list(picks or []) + list(more or []):
         title, artist = str(song.get("title") or "").strip(), str(song.get("artist") or "").strip()
         if title and (title.lower(), artist.lower()) not in {(w["title"].lower(), w["artist"].lower()) for w in wanted}:
             wanted.append({"title": title, "artist": artist})
+    # the writer's 5-6 picks first (owner, 12 Dec: "let agent pass on 5-6 names ... if present on insta we add those"):
+    # each by title + artist, then by title; artist-only searches and the scout's songs only with searches left over
     queries: List[str] = []
-    for song in wanted:
-        for q in (song["title"], song["artist"], f"{song['title']} {song['artist']}".strip()):
-            if q and norm(q) not in {norm(x) for x in queries}:
-                queries.append(q)
+    def add(q):
+        if q and norm(q) not in {norm(x) for x in queries}:
+            queries.append(q)
+    own = wanted[:len(picks or [])]
+    for song in own:
+        add(f"{song['title']} {song['artist']}".strip())
+        add(song["title"])
+    for song in own:
+        add(song["artist"])
+    for song in wanted[len(own):]:
+        add(f"{song['title']} {song['artist']}".strip())
+        add(song["title"])
     best, calls = None, 0
     for query in queries[:max_searches]:
         calls += 1

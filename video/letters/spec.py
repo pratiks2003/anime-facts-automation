@@ -126,7 +126,7 @@ def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) ->
              "design": " ".join(str(v.get("design") or "").split())[:400],
              "voice_id": str(v.get("voice_id") or "").strip().lower()[:40]}
     songs = [{"title": str(s.get("title") or "").strip()[:80], "artist": str(s.get("artist") or "").strip()[:80]}
-             for s in (d.get("songs") or []) if isinstance(s, dict) and str(s.get("title") or "").strip()][:3]
+             for s in (d.get("songs") or []) if isinstance(s, dict) and str(s.get("title") or "").strip()][:6]
     tags = [("#" + re.sub(r"[^\w]", "", str(t).lstrip("#")))[:40] for t in (d.get("hashtags") or [])]
     letter = {
         "title": title, "from": str(d.get("from") or "").strip()[:60], "to": str(d.get("to") or "").strip()[:30],

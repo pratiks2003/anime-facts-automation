@@ -37,6 +37,9 @@ class Pictures {
     this.frame = frame; this.target = target || { x: .5, y: .45 }; this.pics = pics; this.opts = opts;
     this.root = el('div', 'pics' + (opts.cls ? ' ' + opts.cls : ''), parent); box(this.root, frame);
     this.root.style.overflow = 'visible';
+    // a band leaves the backdrop around it: a soft, darkened copy of the same picture fills that space (owner, 12 Dec:
+    // "so many empty spaces in the reel")
+    this.bgs = pics.map(p => { const d = el('div', 'picbg', this.root); d.style.backgroundImage = `url("${p.src}")`; return d; });
     this.wraps = pics.map(() => el('div', 'pic', this.root));
     this.imgs = pics.map((p, i) => { const im = el('img', '', this.wraps[i]); im.src = p.src; im.decoding = 'sync'; return im; });
     this.boxes = [];
@@ -56,6 +59,7 @@ class Pictures {
     }
     box(this.wraps[i], b);
     this.wraps[i].classList.toggle('band', b.band);
+    if (b.band) box(this.bgs[i], { x: -f.x, y: -f.y, w: W, h: H });
     return (this.boxes[i] = b);
   }
   upscale() { return Math.max(1, ...this.imgs.map((_, i) => this.scaleIn(this.boxOf(i), i))); }
@@ -83,6 +87,7 @@ class Pictures {
       if (i === cur.pic) o = prev && prev.pic !== cur.pic ? fade : 1;
       else if (prev && i === prev.pic) o = 1 - fade;
       this.wraps[i].style.opacity = o;
+      this.bgs[i].style.opacity = this.boxOf(i).band ? o : 0;
       if (o > 0) {
         const c = i === cur.pic ? cur : prev, end = (i === cur.pic ? (next ? next.t : c.t + 6) : cur.t + .5);
         const k = cl((t - c.t) / Math.max(2, end - c.t + .5));

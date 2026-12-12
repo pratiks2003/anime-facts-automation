@@ -29,8 +29,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent.parent
 CATALOG = ROOT / "assets" / "voices" / "gemini_catalog.json"
 SR = 24000
-MAX_GAP = 1.3      # s: a pause longer than this between two lines is shortened to KEEP_GAP (emotional pauses stay)
-KEEP_GAP = .9
+MAX_GAP = .7       # s: a pause longer than this between two lines is shortened to KEEP_GAP (owner, 12 Dec: the 0.9-1.6 s
+KEEP_GAP = .5      # gaps Gemini leaves between turns sounded like artificial pauses; a sentence break is ~0.5 s)
 TAG_RE = re.compile(r"<[^<>]{1,30}>")
 KOKORO = {("male", "low"): "bm_george", ("male", "medium"): "am_michael", ("male", "high"): "am_puck",
           ("female", "low"): "af_bella", ("female", "medium"): "af_heart", ("female", "high"): "af_heart",

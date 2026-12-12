@@ -77,6 +77,7 @@ def page_config(letter: dict, pictures: List[dict], voice, timing: dict, seed: i
     return {
         "form": letter["form"], "layout": int(letter.get("layout") or 0), "seed": int(seed),
         "title": letter.get("title") or "", "to": letter.get("to") or "", "signature": letter.get("signature") or "",
+        "anime": letter.get("anime") or "",
         "ema_kanji": letter.get("ema_kanji") or "願", "date": letter.get("date") or _today(), "seal_char": SEAL_CHAR, "brand": BRAND, "tagline": TAGLINE,
         "avatar": letter.get("avatar_pic"),
         "pics": [{"src": Path(p["path"]).resolve().as_uri(), "focus": p.get("focus") or [.5, .4],

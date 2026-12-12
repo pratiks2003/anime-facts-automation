@@ -159,8 +159,44 @@ const REVEAL = (function () {
     <linearGradient id="rvScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f7a"/><stop offset=".6" stop-color="#7a4a8a"/><stop offset="1" stop-color="#d07a6a"/></linearGradient>
     <linearGradient id="rvRoll" x1="0" x2="1"><stop offset="0" stop-color="#cdbf9f"/><stop offset=".5" stop-color="#f8f0de"/><stop offset="1" stop-color="#bfae8a"/></linearGradient>
     <linearGradient id="rvRollV" x1="0" x2="1"><stop offset="0" stop-color="#c9b994"/><stop offset=".5" stop-color="#faf3e2"/><stop offset="1" stop-color="#b8a682"/></linearGradient>
+    <filter id="rvBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="12"/></filter>
+    <linearGradient id="rvShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07050a" stop-opacity=".55"/><stop offset=".35" stop-color="#07050a" stop-opacity=".35"/><stop offset="1" stop-color="#07050a" stop-opacity=".75"/></linearGradient>
     <linearGradient id="rvRollH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdbf9f"/><stop offset=".5" stop-color="#f8f0de"/><stop offset="1" stop-color="#bfae8a"/></linearGradient>
   </defs>`;
+
+  /* the first screen says which anime this is (owner, 12 Dec: "we dont know which anime we are talking about... the
+   * anime title which they use in poster we can add it in the first screen"): the show's name big, the hook under it,
+   * over a soft copy of the letter's first picture. It fades as the letter grows into the page. */
+  function nameLines(name, size, max) {
+    const font = s => `700 ${s}px Mincho`, words = name.split(/\s+/);
+    const wide = (txt, s) => textWidth(font(s), txt) + txt.length * s * .12;
+    while (size > 24 && wide(name, size) > max && (words.length < 2 || size > 40)) size -= 2;
+    if (wide(name, size) <= max || words.length < 2) return { lines: [name], size };
+    let best = null;   // two balanced lines
+    for (let i = 1; i < words.length; i++) {
+      const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+      const m = Math.max(wide(a, size), wide(b, size));
+      if (!best || m < best.m) best = { m, lines: [a, b] };
+    }
+    while (size > 22 && best.m > max) { size -= 2; best.m = Math.max(...best.lines.map(l => wide(l, size))); }
+    return { lines: best.lines, size };
+  }
+  function cover(C, fade) {
+    if (fade <= 0) return '';
+    const first = (C.lines && C.lines[0] && C.pics[C.lines[0].pic]) || C.pics[0];
+    let out = first ? `<image href="${esc(first.src)}" x="-40" y="-40" width="620" height="1040" preserveAspectRatio="xMidYMid slice" filter="url(#rvBlur)" opacity="${(.85 * fade).toFixed(3)}"/>` +
+      `<rect width="540" height="960" fill="url(#rvShade)" opacity="${fade.toFixed(3)}"/>` : '';
+    const name = (C.anime || '').trim().toUpperCase();
+    if (name) {
+      const { lines, size } = nameLines(name, 52, 470);
+      lines.forEach((l, i) => {
+        out += `<text x="${CX}" y="${118 + size + i * size * 1.08}" text-anchor="middle" font-family="Mincho" font-weight="700" font-size="${size}" letter-spacing="${(size * .12).toFixed(1)}" fill="#fff6e6" opacity="${fade.toFixed(3)}" style="paint-order:stroke" stroke="rgba(0,0,0,.55)" stroke-width="4">${esc(l)}</text>`;
+      });
+      const y = 118 + size + (lines.length - 1) * size * 1.08 + 44;
+      if (C.title) out += `<text x="${CX}" y="${y}" text-anchor="middle" font-family="Hand" font-weight="700" font-size="27" fill="#f2d9a6" opacity="${fade.toFixed(3)}" style="paint-order:stroke" stroke="rgba(0,0,0,.5)" stroke-width="3">${esc(C.title)}</text>`;
+    }
+    return out;
+  }
 
   function motes(t, seed) {
     const R = rng(seed + 7); let s = '';
@@ -185,7 +221,7 @@ const REVEAL = (function () {
     stage.style.transform = `translate(${(cx - W * s / 2).toFixed(2)}px, ${(cy - H * s / 2).toFixed(2)}px) scale(${s.toFixed(4)})`;
     stage.style.opacity = z <= 0 ? 0 : Math.min(1, z * 5).toFixed(3);   // the page sits above the scene (page.html)
     stage.style.boxShadow = z > 0 && z < 1 ? '0 20px 60px rgba(0,0,0,.7)' : '';
-    layer.innerHTML = DEFS + `<rect width="540" height="960" fill="url(#rvBg)"/>${motes(t, C.seed || 1)}${svg}`;
+    layer.innerHTML = DEFS + `<rect width="540" height="960" fill="url(#rvBg)"/>${cover(C, 1 - z)}${motes(t, C.seed || 1)}${svg}`;
     return true;
   }
   return { draw, KIND };

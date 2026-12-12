@@ -135,13 +135,19 @@ class SongsTest(unittest.TestCase):
 
         ig = IG()
         hit = licensed(ig, [{"title": "Gurenge", "artist": "LiSA"}, {"title": "Die With A Smile", "artist": "Lady Gaga"}])
-        self.assertEqual(hit["audio_id"], "7")
-        self.assertEqual(ig.calls, ["Gurenge", "LiSA"], "title, then artist; stops at the writer's first song")
+        self.assertEqual(hit["audio_id"], "9")
+        self.assertEqual(ig.calls, ["Gurenge LiSA", "Gurenge", "Die With A Smile Lady Gaga"],
+                         "each of the writer's songs by title + artist, then title; stops at the first the writer picked")
+
+        ig = IG(); ig.calls = []
+        hit = licensed(ig, [{"title": "Gurenge", "artist": "LiSA"}])
+        self.assertEqual(hit["audio_id"], "7", "the artist search finds the song the title searches missed")
+        self.assertEqual(ig.calls, ["Gurenge LiSA", "Gurenge", "LiSA"])
 
         ig = IG(); ig.calls = []
         hit = licensed(ig, [{"title": "Blue Bird", "artist": "Ikimono-gakari"}], [{"title": "Die With A Smile", "artist": "Lady Gaga"}])
         self.assertEqual(hit["audio_id"], "9", "the scout's other songs are searched when the writer's pick is missing")
-        self.assertEqual(ig.calls[:3], ["Blue Bird", "Ikimono-gakari", "Blue Bird Ikimono-gakari"])
+        self.assertEqual(ig.calls[:3], ["Blue Bird Ikimono-gakari", "Blue Bird", "Ikimono-gakari"])
 
         ig = IG(); ig.calls = []
         self.assertIsNone(licensed(ig, [{"title": "Blue Bird", "artist": "Ikimono-gakari"}], max_searches=2))

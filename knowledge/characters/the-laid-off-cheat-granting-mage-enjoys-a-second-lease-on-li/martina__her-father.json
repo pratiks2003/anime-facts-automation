@@ -1,0 +1,97 @@
+{
+ "anime": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+ "from": "Martina",
+ "to": "her father",
+ "episode": 10,
+ "fetched_at": "2026-12-12T19:26:16.485304+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Martina",
+    "voice": [
+     {
+      "point": "She swings between romance targets and fixates on whoever catches her eye first.",
+      "evidence": "Martina is fickle in her love affairs, obsessed with whatever man she happens to see first that day.",
+      "page": 1
+     },
+     {
+      "point": "Her talk and persona center on curses and dark devotion to a god she invented.",
+      "evidence": "She is obsessed with her Lord Zoamelgustar, a monster (demon) god she actually made up. Martina specializes in curses.",
+      "page": 1
+     }
+    ],
+    "core": [
+     {
+      "point": "She is driven by revenge after Lina destroyed her home and kingdom.",
+      "evidence": "Enraged, Martina ran off and learned magic so that she could take revenge on Lina.",
+      "page": 1
+     },
+     {
+      "point": "She begins as a princess tied to her father in a plot against Amelia.",
+      "evidence": "Martina Zoana Mel Navratilova is the princess of the kingdom of Zoana who, along with her father the king, plotted to capture Amelia.",
+      "page": 1
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "Her bond to her father is implied by their shared plot and shared loss of the kingdom.",
+      "evidence": "Martina Zoana Mel Navratilova is the princess of the kingdom of Zoana who, along with her father the king, plotted to capture Amelia.",
+      "page": 1
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "her father",
+    "voice": [],
+    "core": [],
+    "unsaid": [],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "They worked together to capture Amelia before their kingdom fell.",
+     "evidence": "Martina Zoana Mel Navratilova is the princess of the kingdom of Zoana who, along with her father the king, plotted to capture Amelia.",
+     "page": 1
+    },
+    {
+     "point": "After Lina's attack destroyed the castle and kingdom, Martina fled and pursued revenge.",
+     "evidence": "Lina, along with Gourry and Zelgadis, saved Amelia then used the Dragon Slave to destroy Martina's castle and kingdom. Enraged, Martina ran off",
+     "page": 1
+    }
+   ],
+   "views": [
+    {
+     "point": "Martina is his daughter and co-conspirator in the Amelia plot.",
+     "evidence": "Martina Zoana Mel Navratilova is the princess of the kingdom of Zoana who, along with her father the king, plotted to capture Amelia.",
+     "page": 1
+    },
+    {
+     "point": "Martina's link to him is defined by family rank and their joint scheme.",
+     "evidence": "Martina Zoana Mel Navratilova is the princess of the kingdom of Zoana who, along with her father the king, plotted to capture Amelia.",
+     "page": 1
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out all material about Rein and this anime because the provided pages do not identify Martina or her father as characters in The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life, and page 1 is a Slayers character entry unrelated to the requested anime."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://anilist.co/search/characters?search=Martina",
+   "title": "Martina Zoana Mel Navratilova (AniList)"
+  },
+  {
+   "n": 2,
+   "url": "https://animesalt.cx/series/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life",
+   "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Anime Salt"
+  },
+  {
+   "n": 3,
+   "url": "https://finalweapon.net/2026/11/10/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life-anime-release-dates-schedule-episodes",
+   "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life Anime Release Dates, Schedule and Episodes"
+  }
+ ]
+}

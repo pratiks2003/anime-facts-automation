@@ -68,6 +68,15 @@ def recent_letters(sf, exclude: str = "", limit: int = 8) -> List[dict]:
     return out[:limit]
 
 
+from video.letters.spec import MAX_WORDS  # noqa: E402
+
+
+def spec_words(letter: dict) -> int:
+    from video.letters.spec import spoken_words
+
+    return spoken_words(letter)
+
+
 def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str]) -> tuple:
     """(letter, critic review, calls). The writer writes, the critic reads, the writer revises up to MAX_REVISIONS."""
     from video.letters.catalog import FORMS
@@ -122,6 +131,13 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str]) -> tu
                  and str(p.get("severity") or "invented").lower() != "stretch"]   # a stretch is a note, not a block
         review["facts_ok"] = False if wrong else (True if flagged else bool(review.get("facts_ok")))
         review["pass"] = bool(review["facts_ok"] and (review.get("pass") or score >= 8))
+        words = spec_words(letter)
+        if words > MAX_WORDS:   # owner, 12 Dec: 30-45 s Reels. Too long is a note to cut, never the end of the Reel
+            review["pass"] = False
+            review.setdefault("problems", []).insert(0, {
+                "line": 0, "kind": "craft", "issue": f"{words} spoken words: the Reel must run 30 to 45 seconds, "
+                f"60 to 90 words with the opening and closing", "fix": f"cut about {words - 85} words: drop or merge "
+                "the line that repeats another's feeling; keep the hook, the turn and the last line"})
         log(f"letter {attempt + 1}: {letter['form']}/{letter['layout']} '{letter['title']}' - critic {score} "
             f"facts_ok={review.get('facts_ok')} pass={review.get('pass')}")
         for prob in (review.get("problems") or [])[:6]:

@@ -35,8 +35,29 @@ class SpecTest(unittest.TestCase):
         long_line = {"text": "I kept every word you said that night and I still do not know what to do with them.",
                      "emotion": "quiet", "fact_ids": []}
         with self.assertRaises(LetterError) as ctx:
-            normalise(json.dumps(letter_json(lines=[dict(long_line, fact_ids=["NAR-001"])] * 7)), FACTS)
+            normalise(json.dumps(letter_json(lines=[dict(long_line, fact_ids=["NAR-001"])] * 8)), FACTS)
         self.assertIn("30 to 45 seconds", str(ctx.exception))
+        letter, _ = normalise(json.dumps(letter_json(lines=[dict(long_line, fact_ids=["NAR-001"])] * 6)), FACTS)
+        self.assertGreater(len(letter["lines"]), 5, "101-120 words: usable, the writer is asked to cut")
+
+    def test_a_long_letter_is_cut_not_lost(self):
+        """Actions, 12 Dec: 127 -> 112 -> 107 -> 101 words and the Reel failed on a hard 100-word wall."""
+        from pipeline.letter_reel import write_letter
+
+        line = {"text": "I kept every word you said that night and I still do not know what to do with them.",
+                "emotion": "quiet", "fact_ids": ["NAR-001"]}
+        sent = []
+
+        class SF:
+            def apex_post(self, path, body):
+                sent.append(body)
+                if body["task"] == "review":
+                    return {"text": json.dumps({"pass": True, "facts_ok": True, "score": 8.5})}
+                return {"text": json.dumps(letter_json(lines=[line] * 6))}
+
+        letter, review, calls = write_letter(SF(), {"anime": "Naruto", "facts": []}, FACTS, [])
+        self.assertEqual(len(letter["lines"]), 6, "the best letter is used, not a failed Reel")
+        self.assertIn("spoken words", sent[2]["notes"]["problems"][0]["issue"], "the writer is told to cut")
 
     def test_a_good_letter_reads_clean(self):
         from video.letters.spec import brief_of, caption_text, normalise

@@ -48,6 +48,23 @@ def studio(sf, payload: dict) -> str:
     return reply["text"]
 
 
+def youtube_meta(letter: dict) -> dict:
+    """The Short's title, description and tags from the writer's search fields. YouTube: "the video's title, thumbnail,
+    and description are more important pieces of metadata for your video's discovery", tags "play a minimal role"
+    (support.google.com/youtube/answer/146402); up to three hashtags show by the title (answer/6390658)."""
+    out = {}
+    if letter.get("youtube_title"):
+        out["title"] = letter["youtube_title"]
+    desc = str(letter.get("youtube_description") or "").strip()
+    if desc:
+        tags = [t for t in letter.get("hashtags") or [] if t.startswith("#")][:3]
+        out["description"] = desc + ("\n\n" + " ".join(tags) if tags else "")
+    keys = [k for k in letter.get("keywords") or [] if k]
+    if keys:
+        out["tags"] = keys
+    return out
+
+
 def recent_letters(sf, exclude: str = "", limit: int = 10) -> List[dict]:
     """The last letters (newest first) with how they did, and what each one was: who to whom, kind, form, how it opened,
     its first and last lines, the feelings it moved through, Kon's line. The writer varies from them and the critic
@@ -564,7 +581,7 @@ def generate(args, sf) -> int:
     letter["picture_hashes"] = [p["hash"] for p in pictures if p.get("hash")]
     letter["voice_engine"] = f"{voice.engine}:{voice.voice}"
     planned_yt = directive.get("youtube") if isinstance(directive.get("youtube"), dict) else {}
-    letter["youtube"] = dict(planned_yt, **({"title": letter["youtube_title"]} if letter.get("youtube_title") else {})) or None
+    letter["youtube"] = dict(planned_yt, **youtube_meta(letter)) or None
     report = {"format": "Letter", "frame": spec.frame_of(letter), "duration": result["duration"], "voice": letter["voice_engine"],
               "voice_notes": voice.notes, "critic": review, "visual_check": checked, "songs_wanted": letter["songs"],
               "music": music.credit() if music else None, "pictures": [{k: p.get(k) for k in ("path", "size", "focus")} for p in pictures],

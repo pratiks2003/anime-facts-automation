@@ -222,6 +222,41 @@ class FallbackLengthTest(unittest.TestCase):
         self.assertEqual(len(letter["lines"]), 3, "the short letter")
 
 
+class SearchWordsTest(unittest.TestCase):
+    """Owner, 12 Dec: "in description are we using the seo keywords?"."""
+
+    def test_youtube_gets_the_writers_description_tags_and_three_hashtags(self):
+        from pipeline.letter_reel import youtube_meta
+        from video.letters.spec import normalise
+
+        letter, _ = normalise(json.dumps(letter_json(
+            hashtags=["#naruto", "#jiraiya", "#narutoshippuden", "#anime"],
+            youtube_description="Naruto Shippuden: the letter Jiraiya never sent Naruto.",
+            keywords=["naruto shippuden", "jiraiya", "jiraiya naruto letter"])), FACTS)
+        meta = youtube_meta(letter)
+        self.assertTrue(meta["description"].startswith("Naruto Shippuden: the letter"))
+        self.assertTrue(meta["description"].endswith("#naruto #jiraiya #narutoshippuden"), "three hashtags by the title")
+        self.assertEqual(meta["tags"], ["naruto shippuden", "jiraiya", "jiraiya naruto letter"])
+        from integrations.youtube import shorts_metadata
+
+        snippet = shorts_metadata("caption", "Naruto", meta)["snippet"]
+        self.assertEqual(snippet["tags"], meta["tags"])
+        self.assertIn("Jiraiya never sent", snippet["description"])
+
+    def test_without_them_the_caption_is_used_as_before(self):
+        from pipeline.letter_reel import youtube_meta
+        from video.letters.spec import normalise
+
+        letter, _ = normalise(json.dumps(letter_json()), FACTS)
+        self.assertEqual(set(youtube_meta(letter)), {"title"})
+
+    def test_kon_signature_is_not_doubled(self):
+        from video.letters.spec import normalise
+
+        letter, _ = normalise(json.dumps(letter_json(kon="Same fish on the plate. Different table, I hope. — Kon")), FACTS)
+        self.assertEqual(letter["kon"], "Same fish on the plate. Different table, I hope.")
+
+
 class CatalogTest(unittest.TestCase):
     def test_catalogue_matches_the_page(self):
         from video.letters import catalog

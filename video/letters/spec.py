@@ -145,9 +145,14 @@ def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) ->
         "hashtags": [t for t in tags if len(t) > 2][:6],
         "first_comment": " ".join(str(d.get("first_comment") or "").split())[:200],
         "youtube_title": " ".join(str(d.get("youtube_title") or "").split())[:90], "why": str(d.get("why") or "")[:600],
+        # what fans type into search (owner, 12 Dec: "are we using the seo keywords"): YouTube reads title and description
+        # most, tags little (support.google.com/youtube/answer/146402); Instagram search matches caption text
+        "keywords": [" ".join(str(k).split())[:40] for k in (d.get("keywords") or []) if str(k).strip()][:10],
+        "youtube_description": str(d.get("youtube_description") or "").strip()[:1200],
         # Kon's own words (optional): the courier's one line, written on the wall as he walks off. A person behind the
         # channel, not a template (YouTube's inauthentic-content policy; owner, 12 Dec plan)
-        "kon": " ".join(str(d.get("kon") or "").split())[:KON_CHARS],
+        # the page signs it "— Kon": a signature the writer added is dropped (test Reel 12 Dec showed it twice)
+        "kon": re.sub(r"\s*[-–—~]+\s*kon\.?\s*$", "", " ".join(str(d.get("kon") or "").split()), flags=re.I)[:KON_CHARS],
     }
     if not letter["signature"]:
         raise LetterError("no signature: the character signs the letter")

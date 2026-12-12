@@ -1,0 +1,90 @@
+{
+ "anime": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+ "from": "Mimi",
+ "to": "Mei",
+ "episode": 10,
+ "fetched_at": "2026-12-12T22:19:53.450857+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Mimi",
+    "voice": [],
+    "core": [
+     {
+      "point": "She is an orphan left with debt after her parents died in a workplace accident.",
+      "evidence": "米米的父母在工作中因事故去世，而保險金被公司找藉口當成了賠償金，米米不僅身無分文，還被迫背上了大筆債務。",
+      "page": 3
+     },
+     {
+      "point": "She quickly grows close to Hiro after he rescues her and brings her aboard.",
+      "evidence": "After learning about her troubled circumstances, Hiro offers her a place aboard the Kirishna and hires her as a mercenary. With Elma helping Mimi settle in, the two begin developing a closer connection,",
+      "page": 4
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She seems to accept intimacy with Hiro fast, which suggests trust or attachment she may not state plainly.",
+      "evidence": "While Mimi and Hiro’s relationship develops rather quickly, their scenes offer a different approach to romance than the usual awkward exchanges found in many isekai series.",
+      "page": 4
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Mei",
+    "voice": [],
+    "core": [
+     {
+      "point": "She is isolated and marked as absent even while physically present.",
+      "evidence": "A mysterious, cute and isolated girl in Yomiyama North Middle School's third year's third class.",
+      "page": 2
+     },
+     {
+      "point": "She keeps to herself and is usually seen sketching alone.",
+      "evidence": "The girl with a mysterious presence and is always sketching alone.",
+      "page": 2
+     },
+     {
+      "point": "She is defined by concealment and exclusion in her class.",
+      "evidence": "Her left eye is covered by an eye patch.",
+      "page": 2
+     },
+     {
+      "point": "She is treated as someone who should not exist.",
+      "evidence": "She is labelled as the one that \"does not exist\".",
+      "page": 2
+     }
+    ],
+    "unsaid": [],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [],
+   "views": []
+  },
+  "cut_for_spoilers": "There is no usable shared material for Mimi and Mei from the provided pages, and I left out any inference about direct interaction because they are from different works and no page shows them meeting by episode 10."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://anilist.co/search/characters?search=Mimi",
+   "title": "Mamimi Samejima (AniList)"
+  },
+  {
+   "n": 2,
+   "url": "https://anilist.co/search/characters?search=Mei",
+   "title": "Mei Misaki (AniList)"
+  },
+  {
+   "n": 3,
+   "url": "https://gnn.gamer.com.tw/detail.php?sn=313599",
+   "title": "【試片】《一覺醒來就有了最強裝備跟太空船》與眾多美少女一同展開自由自在的宇宙傭兵生活《Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!》 - 巴哈姆特"
+  },
+  {
+   "n": 4,
+   "url": "https://www.bubbleblabber.com/2026/10/english-dub-review-reborn-as-a-space-mercenary-i-woke-up-piloting-the-strongest-starship-mimi-the-girl",
+   "title": "English Dub Review: Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship! \"Mimi the Girl\" - Bubbleblabber"
+  }
+ ]
+}

@@ -412,6 +412,63 @@ class PagesBuildTest(unittest.TestCase):
         bad = {k: v for k, v in report.items() if v}
         self.assertEqual(bad, {})
 
+    def test_long_letter_with_the_reveal(self):
+        """Real letters run 80-140 words and open with the narrator's reveal: every kind of container stays visible
+        and the long text stays in the safe area (12 Dec: 3 Reels failed that the short sample never caught)."""
+        try:
+            from playwright.sync_api import sync_playwright
+
+            from video.letters.render import browser_channel
+
+            with sync_playwright() as p:
+                p.chromium.launch(channel=browser_channel()).close()
+        except Exception as exc:
+            self.skipTest(f"no browser here ({type(exc).__name__})")
+        from PIL import Image
+
+        from video.letters.preview import fake_voice
+        from video.letters.render import browser_channel, check_times, frame_stats, page_config, plan_timing, write_page
+
+        lines = ["Dear Licita,",
+                 "I saw him again today, the one who took you, and my hands would not stop shaking even after he was gone.",
+                 "You always said I was too loud for my own good, and maybe you were right, because I screamed until my throat bled.",
+                 "The others think I am strong now, that the devil inside me is just a weapon I carry and swing.",
+                 "They do not know that every night I still hear you humming that song you never finished teaching me.",
+                 "We were too late at the second gate, and if I had been faster you would still be here.",
+                 "So I am going to be faster, the loudest and most stubborn devil this world has seen.",
+                 "Wait for me a little longer. I will bring the song back to you."]
+        problems = {}
+        with tempfile.TemporaryDirectory() as d, sync_playwright() as p:
+            for i, size in enumerate([(1280, 720), (1080, 1350), (1920, 1080), (900, 900), (1280, 720)]):
+                Image.new("RGB", size, (40 * i, 90, 160)).save(Path(d) / f"p{i}.jpg")
+            pictures = [{"path": str(Path(d) / f"p{i}.jpg"), "focus": [.5, .4]} for i in range(5)]
+            b = p.chromium.launch(channel=browser_channel())
+            for form in ("letter", "phone", "scroll", "typewriter", "bottle", "diary", "wanted", "system", "window", "ema"):
+                for layout in (0, 2):
+                    letter = {"title": "The letter Liebe never sent", "to": "Licita", "signature": "— Liebe", "form": form,
+                              "layout": layout, "lines": [{"text": t, "pic": k % 5} for k, t in enumerate(lines)]}
+                    voice = fake_voice(letter, 4.0)
+                    voice.opening, voice.closing = [{"w": "Liebe", "s": .3, "e": .6}], []
+                    config = page_config(letter, pictures, voice, plan_timing(letter, voice), seed=layout * 7 + 3)
+                    (Path(d) / f"{form}{layout}").mkdir()
+                    page = write_page(config, Path(d) / f"{form}{layout}")
+                    pg = b.new_page(viewport={"width": 540, "height": 960}, device_scale_factor=1)
+                    pg.goto(page.as_uri())
+                    found = [] if pg.evaluate("window.ready") else ["did not build"]
+                    for t in check_times(config):
+                        found += pg.evaluate(f"window.audit({t})")
+                    t = 0.0
+                    while t < config["reveal"] + .5:
+                        pg.evaluate(f"window.draw({t})")
+                        if frame_stats(pg.screenshot(type="jpeg", quality=80))[1] < 6:
+                            found.append(f"blank at {t:.2f}s")
+                        t += .25
+                    pg.close()
+                    if found:
+                        problems[f"{form}/{layout}"] = found[:3]
+            b.close()
+        self.assertEqual(problems, {})
+
 
 if __name__ == "__main__":
     unittest.main()

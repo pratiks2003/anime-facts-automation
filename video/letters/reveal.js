@@ -95,15 +95,18 @@ const REVEAL = (function () {
     device(P, C) {
       const y = 250 + (1 - P.enter) * 140, x = CX - 120, w = 240, h = 480;
       const lit = P.open, slide = P.out;
-      const screen = `<rect x="${x + 10}" y="${y + 12}" width="${w - 20}" height="${h - 24}" rx="26" fill="#05060a"/>` +
-        `<rect x="${x + 10}" y="${y + 12}" width="${w - 20}" height="${h - 24}" rx="26" fill="url(#rvScreen)" opacity="${lit}"/>`;
+      // never a black slab on a dark night: a glow behind it, a lit rim and a dim lock screen before it wakes
+      const glow = `<ellipse cx="${CX}" cy="${y + h / 2}" rx="230" ry="320" fill="url(#rvGlow)" opacity=".8"/>`;
+      const screen = `<rect x="${x + 10}" y="${y + 12}" width="${w - 20}" height="${h - 24}" rx="26" fill="#10131f"/>` +
+        `<rect x="${x + 10}" y="${y + 12}" width="${w - 20}" height="${h - 24}" rx="26" fill="url(#rvScreen)" opacity="${(.3 + .7 * lit).toFixed(3)}"/>` +
+        `<path d="M${x + 14} ${y + 40} L${x + w - 60} ${y + 16} L${x + w - 14} ${y + 16} L${x + 14} ${y + 200} Z" fill="#fff" opacity="${(.06 * (1 - lit)).toFixed(3)}"/>`;
       const clock = `<text x="${CX}" y="${y + 120 - slide * 40}" text-anchor="middle" font-family="Ui" font-weight="300" font-size="58" fill="#fff" opacity="${lit * (1 - slide)}">23:47</text>`;
       const note = `<g opacity="${lit}" transform="translate(0 ${-slide * 150})"><rect x="${x + 24}" y="${y + 200}" width="${w - 48}" height="76" rx="16" fill="rgba(255,255,255,.18)"/>` +
         `<text x="${x + 40}" y="${y + 230}" font-family="Ui" font-weight="700" font-size="15" fill="#fff">Draft · not sent</text>` +
         `<text x="${x + 40}" y="${y + 256}" font-family="Ui" font-size="15" fill="rgba(255,255,255,.85)">${to(C)}</text></g>`;
       const swipe = `<rect x="${CX - 40}" y="${y + h - 34}" width="80" height="5" rx="3" fill="#fff" opacity="${lit * (1 - slide) * .8}"/>`;
-      const body = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="36" fill="#17171c" stroke="#33333b" stroke-width="2"/>`;
-      return { svg: body + screen + clock + note + swipe, target: { x: x + 10, y: y + 12, w: w - 20 } };
+      const body = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="36" fill="#1d1d24" stroke="#6a6a78" stroke-width="2.5"/>`;
+      return { svg: glow + body + screen + clock + note + swipe, target: { x: x + 10, y: y + 12, w: w - 20 } };
     },
     holo(P, C) {   // a system window flickering into being
       const on = P.open * (P.open < 1 ? (Math.sin(P.wob * 40) > -.3 ? 1 : .35) : 1), y = 330, w = 330 * (.2 + .8 * out3(P.enter)), h = 220;

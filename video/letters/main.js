@@ -28,7 +28,8 @@
     $('night').innerHTML = u >= KON.start - .02 ? KON.night(u, C) : '';
     $('front').innerHTML = u >= 0 && !opts.noKon ? KON.front(u, C, snap) : '';
   };
-  window.audit = t => { const r = []; if (F) { F.draw(t); F.audit(t, r); } else r.push('form did not build'); return r; };
+  // the reveal places the page (scale + position), so the checks measure the page exactly as frame t shows it
+  window.audit = t => { const r = []; if (F) { REVEAL.draw(t, C, $('reveal'), stage); F.draw(t); F.audit(t, r); } else r.push('form did not build'); return r; };
   window.pictureUpscale = () => F ? Math.max(1, ...F.pictures.map(P => P.upscale())) : 99;
   window.layoutInfo = () => F ? { size: F.writer.size, rows: F.writer.rows.length, lineH: F.writer.lineH, view: F.writer.o.box.h, total: F.writer.total } : null;
 })();

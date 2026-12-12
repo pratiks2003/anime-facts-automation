@@ -271,4 +271,44 @@ private class SenpaiControlRoomTest {
         Assert.areEqual('https://x/v.mp4', items[0].get('video'));
         Assert.isTrue(((List<Object>) SenpaiControlRoom.state(null).get('tests')).size() == 1);
     }
+
+    @IsTest
+    static void aTestReelIsMadeFromHqAndNeverPosts() {
+        String token = loggedIn();
+        Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
+        Test.startTest();
+        SenpaiControlRoom.makeTest(token, 'One Piece', 'Luffy to Shanks');
+        Test.getEventBus().deliver();   // OwnerTestReelTrigger starts the render
+        Test.stopTest();
+        Assert.areEqual(1, [SELECT COUNT() FROM Video_Job__c WHERE Correlation_Id__c LIKE 'TEST-%'], 'the render was dispatched');
+        Anime_Content__c c = [SELECT External_Id__c, Slot__c, Dry_Run__c, Status__c, Format__c FROM Anime_Content__c WHERE External_Id__c LIKE 'TEST-%'];
+        Assert.areEqual('Manual', c.Slot__c);
+        Assert.isTrue(c.Dry_Run__c);
+        Assert.areEqual('Letter', c.Format__c);
+        try {
+            SenpaiControlRoom.makeTest(token, 'Naruto', null);
+            Assert.fail('one test at a time');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(true);
+        }
+        try {
+            SenpaiControlRoom.makeTest(null, 'Naruto', null);
+            Assert.fail('admins only');
+        } catch (AuraHandledException e) {
+            Assert.isTrue(true);
+        }
+    }
+
+    @IsTest
+    static void aRemakeShowsAsBeingMade() {
+        InstaAgentTestUtil.settings(false, true);
+        Anime_Content__c c = new Anime_Content__c(Name = 'T', External_Id__c = 'UNSENT-CHECK-8', Format__c = 'Letter', Status__c = 'Rendered',
+            Approval_Status__c = 'Pending', Slot__c = 'Manual', Video_URL__c = 'https://x/old.mp4');
+        insert c;
+        insert new Video_Job__c(Content__c = c.Id, Job_Type__c = 'Generate', Correlation_Id__c = 'UNSENT-CHECK-8-JOB9', Status__c = 'Running', Stage__c = 'Voicing');
+        Map<String, Object> t = SenpaiControlRoom.tests(Datetime.now())[0];
+        Assert.isTrue((Boolean) t.get('making'));
+        Assert.areEqual('Voicing', t.get('stage'));
+        Assert.isNull(t.get('video'), 'the old video is not shown while it is remade');
+    }
 }

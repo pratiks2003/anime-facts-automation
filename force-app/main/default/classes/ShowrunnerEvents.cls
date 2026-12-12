@@ -15,6 +15,7 @@ public with sharing class ShowrunnerEvents {
         List<String> events = new List<String>();
         for (Anime_Content__c c : rows) {
             Anime_Content__c old = oldMap.get(c.Id);
+            if (c.External_Id__c != null && c.External_Id__c.startsWith('TEST-')) continue;  // the owner's tests: agents stay out
             Boolean ownHold = c.Hold_Reason__c != null && c.Hold_Reason__c.startsWith('Showrunner:');
             Boolean newlyHeld = c.Status__c == 'Rendered' && c.Approval_Status__c == 'Pending' && c.Hold_Reason__c != null
                 && !ownHold && c.Hold_Reason__c != old.Hold_Reason__c

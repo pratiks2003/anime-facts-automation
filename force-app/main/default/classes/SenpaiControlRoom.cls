@@ -102,6 +102,39 @@ public without sharing class SenpaiControlRoom {
         return state(token);
     }
 
+    public static final String TEST_PREFIX = 'TEST-';
+
+    /**
+     * Make a test Reel (owner, 12 Dec: "generating options in the Test section"). A letter Reel for the show the owner
+     * names, rendered as a dry run that waits at Pending: it never posts, the agents never remake it, and it shows in
+     * the Test tab. One at a time (each costs Gemini voice requests from the free daily allowance).
+     */
+    @AuraEnabled
+    public static Map<String, Object> makeTest(String token, String anime, String notes) {
+        requireAdmin(token);
+        anime = anime == null ? '' : anime.normalizeSpace().left(120);
+        if (String.isBlank(anime)) {
+            throw error('Type the anime first.');
+        }
+        if ([SELECT COUNT() FROM Anime_Content__c WHERE External_Id__c LIKE 'TEST-%' AND Status__c IN ('Queued', 'Generating')
+             AND LastModifiedDate >= :Datetime.now().addMinutes(-40)] > 0) {
+            throw error('A test Reel is already being made. Wait for it to finish.');
+        }
+        List<Anime__c> show = [SELECT Id FROM Anime__c WHERE Name = :anime LIMIT 1];
+        if (show.isEmpty()) {
+            show.add(new Anime__c(Name = anime));
+            insert show;
+        }
+        Datetime now = Datetime.now();
+        String ext = TEST_PREFIX + now.format('yyyyMMdd-HHmmss', InstaAgentConfig.TIMEZONE_ID);
+        insert new Anime_Content__c(Name = 'Test · ' + anime.left(60), External_Id__c = ext, Format__c = 'Letter',
+            Topic__c = String.isBlank(notes) ? null : notes.normalizeSpace().left(255), Anime__c = show[0].Id,
+            Slot__c = 'Manual', Scheduled_For__c = now, Status__c = 'Queued', Approval_Status__c = 'Pending', Dry_Run__c = true);
+        EventBus.publish(new Owner_Test_Reel__e(Reel_Id__c = ext));  // renders at once (OwnerTestReelTrigger)
+        note('Owner test', 'The owner asked for a test Reel of ' + anime + ' (HQ page): ' + ext, 'info');
+        return state(token);
+    }
+
     public static final String REMOVED = 'Removed by the owner on the HQ page';
 
     /**
@@ -322,7 +355,9 @@ public without sharing class SenpaiControlRoom {
                 lookNote = first instanceof Map<String, Object> ? String.valueOf(((Map<String, Object>) first).get('issue')) : String.valueOf(first);
             }
             Video_Job__c j = jobs.get(c.Id);
-            Boolean making = c.Status__c == 'Queued' || c.Status__c == 'Generating';
+            // a remake started straight from GitHub leaves the Reel's own status alone: its running job tells
+            Boolean making = c.Status__c == 'Queued' || c.Status__c == 'Generating'
+                || (j != null && (j.Status__c == 'Queued' || j.Status__c == 'Dispatched' || j.Status__c == 'Running'));
             items.add(new Map<String, Object>{
                 'id' => c.External_Id__c, 'show' => clean(c.Anime__r == null ? letter.get('anime') : c.Anime__r.Name, 80),
                 'title' => clean(c.Topic__c, 120), 'hook' => clean(c.Hook__c, 250),

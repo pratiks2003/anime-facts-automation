@@ -287,6 +287,13 @@
                 <section class="card">
                     <div class="card-h"><h2>Test Reels</h2></div>
                     <p class="fine">Reels made by hand to check a change (last 7 days). They never post from here. Tap a Reel for the hook, the voice and the checks.</p>
+                    <template lwc:if={isAdmin}>
+                        <div class="test-form">
+                            <input data-id="testAnime" aria-label="Anime" type="text" placeholder="Anime, e.g. One Piece" autocapitalize="words"/>
+                            <input data-id="testNotes" aria-label="Notes" type="text" placeholder="Optional: who writes to whom, a moment"/>
+                            <button class="btn go" onclick={makeTest} disabled={busy}>✉ Make a test Reel</button>
+                        </div>
+                    </template>
                 </section>
                 <template lwc:if={hasTests}>
                     <div class="grid">

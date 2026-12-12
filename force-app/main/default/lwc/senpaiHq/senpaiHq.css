@@ -230,3 +230,5 @@ input { font: inherit; font-size: 16px; background: var(--card2); border: 1px so
 .season-bar { display: flex; }
 .season-bar span { border-radius: 99px 0 0 99px; }
 .season-bar i { display: block; height: 100%; background: var(--blue); }
+
+.test-form { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }

@@ -7,6 +7,7 @@ import doPassword from '@salesforce/apex/SenpaiControlRoom.changePassword';
 import doPostNow from '@salesforce/apex/SenpaiControlRoom.postNow';
 import doCancelPostNow from '@salesforce/apex/SenpaiControlRoom.cancelPostNow';
 import doRemove from '@salesforce/apex/SenpaiControlRoom.removeFromBank';
+import doMakeTest from '@salesforce/apex/SenpaiControlRoom.makeTest';
 
 const TOKEN_KEY = 'senpaiHqToken';
 const POLL_MS = 20000;
@@ -434,6 +435,21 @@ export default class SenpaiHq extends LightningElement {
     }
     get hasTests() {
         return this.testItems.length > 0;
+    }
+    async makeTest() {
+        const anime = this.template.querySelector('input[data-id="testAnime"]');
+        const notes = this.template.querySelector('input[data-id="testNotes"]');
+        const show = anime ? anime.value.trim() : '';
+        if (!show) {
+            this.flash('Type the anime first');
+            return;
+        }
+        // eslint-disable-next-line no-alert
+        if (!window.confirm(`Make a test Reel of ${show}? It uses 1-2 Gemini voice requests and never posts.`)) return;
+        await this.act(() => doMakeTest({ token: this.token, anime: show, notes: notes ? notes.value.trim() : '' }),
+            'Test Reel started: it shows below in a minute');
+        if (anime) anime.value = '';
+        if (notes) notes.value = '';
     }
     watchTest(e) {
         e.stopPropagation();

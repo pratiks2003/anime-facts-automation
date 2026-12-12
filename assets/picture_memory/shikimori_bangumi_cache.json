@@ -7206,6 +7206,231 @@
    ]
   }
  },
+ "thelaidoffcheatgrantingmageenjoysasecondleaseonlife": {
+  "bangumi": {
+   "aliases": {
+    "213886": [
+     "レイン・ガーランド",
+     "雷恩·加德兰",
+     "男"
+    ],
+    "213887": [
+     "リリィ・フラムベル",
+     "莉莉·法兰贝尔",
+     "女"
+    ],
+    "213888": [
+     "マーガレット・エルス",
+     "玛格丽特·艾尔斯",
+     "女"
+    ],
+    "213889": [
+     "ミラベル",
+     "米拉贝尔",
+     "女"
+    ],
+    "213890": [
+     "エルシー・ゾラ",
+     "艾尔西·佐拉",
+     "女"
+    ],
+    "213891": [
+     "ニーナ",
+     "妮娜",
+     "女"
+    ],
+    "213892": [
+     "半分",
+     "半分",
+     "男"
+    ],
+    "213893": [
+     "コーネリアス",
+     "科尼利厄斯",
+     "男"
+    ],
+    "213894": [
+     "暗殺の母",
+     "暗杀之母",
+     "女"
+    ],
+    "224826": [
+     "バリオス",
+     "巴里奥斯",
+     "男"
+    ],
+    "225043": [
+     "どんぐり",
+     "橡果"
+    ],
+    "225044": [
+     "グレンダ",
+     "格伦妲",
+     "女"
+    ]
+   },
+   "at": "2026-12-12T12:31:30+00:00",
+   "characters": [
+    {
+     "id": 213886,
+     "image": "https://lain.bgm.tv/pic/crt/l/8c/41/213886_crt_s7eqQ.jpg",
+     "name": "レイン・ガーランド",
+     "relation": "主角"
+    },
+    {
+     "id": 213887,
+     "image": "https://lain.bgm.tv/pic/crt/l/87/98/213887_crt_qcmC1.jpg",
+     "name": "リリィ・フラムベル",
+     "relation": "主角"
+    },
+    {
+     "id": 213888,
+     "image": "https://lain.bgm.tv/pic/crt/l/f2/a8/213888_crt_Mj17m.jpg",
+     "name": "マーガレット・エルス",
+     "relation": "主角"
+    },
+    {
+     "id": 213889,
+     "image": "https://lain.bgm.tv/pic/crt/l/fd/07/213889_crt_zhjCy.jpg",
+     "name": "ミラベル",
+     "relation": "主角"
+    },
+    {
+     "id": 213890,
+     "image": "https://lain.bgm.tv/pic/crt/l/16/2a/213890_crt_Zxgte.jpg",
+     "name": "エルシー・ゾラ",
+     "relation": "配角"
+    },
+    {
+     "id": 213891,
+     "image": "https://lain.bgm.tv/pic/crt/l/70/9b/213891_crt_hs89S.jpg",
+     "name": "ニーナ",
+     "relation": "配角"
+    },
+    {
+     "id": 213892,
+     "image": "https://lain.bgm.tv/pic/crt/l/b5/48/213892_crt_3650L.jpg",
+     "name": "半分",
+     "relation": "配角"
+    },
+    {
+     "id": 213893,
+     "image": "https://lain.bgm.tv/pic/crt/l/78/6e/213893_crt_bGg4g.jpg",
+     "name": "コーネリアス",
+     "relation": "配角"
+    },
+    {
+     "id": 213894,
+     "image": "https://lain.bgm.tv/pic/crt/l/0c/db/213894_crt_IddZc.jpg",
+     "name": "暗殺の母",
+     "relation": "配角"
+    },
+    {
+     "id": 224826,
+     "image": "https://lain.bgm.tv/pic/crt/l/51/a2/224826_crt_KkKkv.jpg",
+     "name": "バリオス",
+     "relation": "配角"
+    },
+    {
+     "id": 225043,
+     "image": "https://lain.bgm.tv/pic/crt/l/36/af/225043_crt_y308K.jpg",
+     "name": "どんぐり",
+     "relation": "配角"
+    },
+    {
+     "id": 225044,
+     "image": "https://lain.bgm.tv/pic/crt/l/af/bc/225044_crt_syX4R.jpg",
+     "name": "グレンダ",
+     "relation": "配角"
+    },
+    {
+     "id": 225544,
+     "image": "https://lain.bgm.tv/pic/crt/l/c9/5e/225544_crt_flLSf.jpg",
+     "name": "ナレーション",
+     "relation": "旁白"
+    },
+    {
+     "id": 226277,
+     "image": "https://lain.bgm.tv/pic/crt/l/9c/1e/226277_crt_41szo.jpg",
+     "name": "メリッサ・ジーラ",
+     "relation": "配角"
+    },
+    {
+     "id": 226278,
+     "image": "https://lain.bgm.tv/pic/crt/l/5b/6b/226278_crt_yNW4Y.jpg",
+     "name": "マーガレット姉",
+     "relation": "配角"
+    },
+    {
+     "id": 227456,
+     "image": "https://lain.bgm.tv/pic/crt/l/f7/5d/227456_crt_40e29.jpg",
+     "name": "燐光竜・右",
+     "relation": "配角"
+    },
+    {
+     "id": 227457,
+     "image": "https://lain.bgm.tv/pic/crt/l/50/9a/227457_crt_gBIsZ.jpg",
+     "name": "燐光竜・左",
+     "relation": "配角"
+    },
+    {
+     "id": 228000,
+     "image": "https://lain.bgm.tv/pic/crt/l/6d/f8/228000_crt_q4wlM.jpg",
+     "name": "三男坊",
+     "relation": "配角"
+    },
+    {
+     "id": 228608,
+     "image": "https://lain.bgm.tv/pic/crt/l/e5/d7/228608_crt_LbmLJ.jpg",
+     "name": "ミーア",
+     "relation": "配角"
+    },
+    {
+     "id": 228609,
+     "image": "https://lain.bgm.tv/pic/crt/l/d6/d5/228609_crt_5CqFa.jpg",
+     "name": "CEO",
+     "relation": "配角"
+    }
+   ],
+   "id": 625799
+  },
+  "shikimori": {
+   "at": "2026-12-12T12:31:30+00:00",
+   "id": 63431,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/de640d1a47233dd4d3d0b47bf556975936a1a4ea.jpg",
+    "https://shikimori.io/system/screenshots/original/f9505027ba22ab17061e1fee0c5632132a28a468.jpg",
+    "https://shikimori.io/system/screenshots/original/dd774e75a03e47dfd507686c795cf3557ab8f83e.jpg",
+    "https://shikimori.io/system/screenshots/original/d15f21eb3df56164075207a7dea471399dd74443.jpg",
+    "https://shikimori.io/system/screenshots/original/1544c1a657a51557f2bc1e3337ed9c29eea9c756.jpg",
+    "https://shikimori.io/system/screenshots/original/43a2265d4b86821733977d8a1ba8ceaae0373af4.jpg",
+    "https://shikimori.io/system/screenshots/original/9eb2b4a551aa0efcf53f762172581fe9a1c45836.jpg",
+    "https://shikimori.io/system/screenshots/original/b0ae04692183546e9b0a975c1e27cb1bb40ad367.jpg",
+    "https://shikimori.io/system/screenshots/original/ffc971935215260541cff0e3e3f69ed970d26905.jpg",
+    "https://shikimori.io/system/screenshots/original/1e5fcd41df3c86675b8217160a2e5f0132338370.jpg",
+    "https://shikimori.io/system/screenshots/original/0899c961123c759d0a2652bf60630ca763183336.jpg",
+    "https://shikimori.io/system/screenshots/original/3086614c40338481126208267e16c6f9afb37626.jpg",
+    "https://shikimori.io/system/screenshots/original/fd39a7cc5127c1e53b3be771a4462a5e477d624c.jpg",
+    "https://shikimori.io/system/screenshots/original/9cdbddfabf318bd8e776059ecd0a3ecf1cff7107.jpg",
+    "https://shikimori.io/system/screenshots/original/3e9f572466336fb5af9316f758f2290c8dde2a3b.jpg",
+    "https://shikimori.io/system/screenshots/original/6fb0e493556bea299c560ed6794a8d7a7dea9339.jpg",
+    "https://shikimori.io/system/screenshots/original/14cd57130d4cb71c6b1d6d5cab17e2885680a604.jpg",
+    "https://shikimori.io/system/screenshots/original/f8bb1fd2c6859e49c5038373f95ef8120f795584.jpg",
+    "https://shikimori.io/system/screenshots/original/bca072de21fe26fd044e69e7ac5bb6677ab540e4.jpg",
+    "https://shikimori.io/system/screenshots/original/32038ffb372dcc01110a9178eba06c6f8c983182.jpg",
+    "https://shikimori.io/system/screenshots/original/aff767cb8f445da9ca33dfefa469258fb4077f07.jpg",
+    "https://shikimori.io/system/screenshots/original/232758a3a322382c3de037c02f540b3bcfc8f3e7.jpg",
+    "https://shikimori.io/system/screenshots/original/d7dfccdf156c6de66d1c0ac2a5ffd0b483c3f5c4.jpg",
+    "https://shikimori.io/system/screenshots/original/60f84cddd7f9136a47d60d0882878222ac101b89.jpg",
+    "https://shikimori.io/system/screenshots/original/ee4ffc64b983bff44a27932e060738076431549e.jpg",
+    "https://shikimori.io/system/screenshots/original/9930ea049bc7bfdd0ba015bcfead126118e92ee8.jpg",
+    "https://shikimori.io/system/screenshots/original/ba82e9e853c46a1e8911c9976781abef8cde5c0d.jpg",
+    "https://shikimori.io/system/screenshots/original/98654a47eaff65863887c7d2d566b97ce0469711.jpg",
+    "https://shikimori.io/system/screenshots/original/eafb484c789f369643959cf6efa76319fce68151.jpg",
+    "https://shikimori.io/system/screenshots/original/3970cad0bd7a2b366ee5fb856fe7d4312eb00cef.jpg"
+   ]
+  }
+ },
  "therampartsoficeseason2": {
   "bangumi": {
    "aliases": {

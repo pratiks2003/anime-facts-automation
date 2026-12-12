@@ -1,0 +1,173 @@
+{
+ "anime": "Tokyo Revengers: War of the Three Titans Arc",
+ "from": "Takemichi Hanagaki",
+ "to": "Hina",
+ "episode": 11,
+ "fetched_at": "2026-12-12T12:59:05.378293+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Takemichi Hanagaki",
+    "voice": [
+     {
+      "point": "He speaks politely to others because he is mentally older when he returns to the past.",
+      "evidence": "Due to being mentally an adult when he time leaps 12 years into the past, Takemichi tends to address others more politely.",
+      "page": 1
+     },
+     {
+      "point": "He talks in direct, blunt encouragement when pushing someone to stand their ground.",
+      "evidence": "Listen, when you're dealing with punks like them, you gotta have guts. Get ready to be punched! But don't wuss out.",
+      "page": 1
+     },
+     {
+      "point": "He uses open, reassuring friend-talk to make people confess pain.",
+      "evidence": "Hakkai… fighting on… isn't painful. What hurts more than anything… is loneliness. You can talk to me about anything, Hakkai.",
+      "page": 1
+     },
+     {
+      "point": "He speaks through tears and emotion when he feels he has failed.",
+      "evidence": "Takemichi is very emotional, often crying a lot to express how he feels when he fails in trying to change the future.",
+      "page": 1
+     }
+    ],
+    "core": [
+     {
+      "point": "He wants to change the future and save Hina after learning she died.",
+      "evidence": "He vows to change the future and save the girl, and to do that he aims to rise to the top of the Kantou region's most brutal delinquent gang.",
+      "page": 2
+     },
+     {
+      "point": "He is driven by loyalty and will risk his life for people he cares about.",
+      "evidence": "He is willing to risk his very life to ensure that they are safe and sound.",
+      "page": 1
+     },
+     {
+      "point": "He carries low self-worth, apologizes too much, and cries easily.",
+      "evidence": "Thus, he had low self-esteem, always apologizing for even the smallest things and easily crying.",
+      "page": 1
+     },
+     {
+      "point": "His defining trait is refusal to give up, even when outmatched.",
+      "evidence": "That's why I believe in one thing I am good at! I don't give up! Even if I die, I will not give up!",
+      "page": 1
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "Hina is singular to him. He still defines her as the only girl he ever dated.",
+      "evidence": "the girl he dated in middle school—the only girl he ever dated—has died.",
+      "page": 2
+     },
+     {
+      "point": "Her messages make him quietly happy in everyday life.",
+      "evidence": "When he eats breakfast, he gets an e-mail from Hina and immerses himself in happiness for a while.",
+      "page": 1
+     }
+    ],
+    "quotes": [
+     {
+      "point": "\"Even the smallest chance… That I can change the future… Then isn't it worth risking my life for?\"",
+      "evidence": "\"Even the smallest chance… That I can change the future… Then isn't it worth risking my life for?\"",
+      "page": 1
+     },
+     {
+      "point": "\"Listen, when you're dealing with punks like them, you gotta have guts. Get ready to be punched! But don't wuss out.\"",
+      "evidence": "\"Listen, when you're dealing with punks like them, you gotta have guts. Get ready to be punched! But don't wuss out.",
+      "page": 1
+     },
+     {
+      "point": "\"Hakkai… fighting on… isn't painful. What hurts more than anything… is loneliness.\"",
+      "evidence": "\"Hakkai… fighting on… isn't painful. What hurts more than anything… is loneliness.",
+      "page": 1
+     },
+     {
+      "point": "\"I don't give up! Even if I die, I will not give up!\"",
+      "evidence": "I don't give up! Even if I die, I will not give up!\"",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "name": "Hina",
+    "voice": [],
+    "core": [],
+    "unsaid": [],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "They dated in middle school.",
+     "evidence": "the girl he dated in middle school—the only girl he ever dated—has died.",
+     "page": 2
+    },
+    {
+     "point": "After breakfast, Takemichi gets an e-mail from Hina and sits in that happiness.",
+     "evidence": "When he eats breakfast, he gets an e-mail from Hina and immerses himself in happiness for a while.",
+     "page": 1
+    },
+    {
+     "point": "He goes on a date with Hina after school.",
+     "evidence": "On his way home, he'll go on a date with Hina before going to bed.",
+     "page": 1
+    },
+    {
+     "point": "He worries over her text so much that he oversleeps the next day.",
+     "evidence": "He oversleeps the next day because he is worried about the text, and the teacher scolds him again the next day.",
+     "page": 1
+    },
+    {
+     "point": "Her death is the event that makes him decide to change the future.",
+     "evidence": "After learning about the deaths of the Tachibana siblings, one of which was his girlfriend Hinata Tachibana, Takemichi time-leaps exactly twelve years back in time.",
+     "page": 1
+    }
+   ],
+   "views": [
+    {
+     "point": "Takemichi sees Hina as the person he must save by changing the future.",
+     "evidence": "He vows to change the future and save the girl",
+     "page": 2
+    },
+    {
+     "point": "Takemichi sees being with Hina as one of the best parts of his life.",
+     "evidence": "Now that he's back living the best days of his life, Takemichi decides to get revenge on his life.",
+     "page": 4
+    },
+    {
+     "point": "Takemichi is emotionally anchored by Hina's ordinary contact and dates.",
+     "evidence": "When he eats breakfast, he gets an e-mail from Hina and immerses himself in happiness for a while.",
+     "page": 1
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later-rank roles, later gang leadership, future-arc outcomes, and any Hina characterization not stated in these pages before or clearly by episode 11, because the timing could not be confirmed from the provided sources."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://tokyorevengers.fandom.com/wiki/Takemichi_Hanagaki",
+   "title": "Takemichi Hanagaki (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://anilist.co/search/characters?search=Takemichi%20Hanagaki",
+   "title": "Takemichi Hanagaki (AniList)"
+  },
+  {
+   "n": 3,
+   "url": "https://anilist.co/search/characters?search=Hina",
+   "title": "Shouyou Hinata (AniList)"
+  },
+  {
+   "n": 4,
+   "url": "https://www.crunchyroll.com/news/latest/2026/3/29/tokyo-revengers-war-of-the-three-titans-arc-anime-october-2026-release-date-trailer",
+   "title": "Tokyo Revengers: War of the Three Titans Arc Anime Reveals October 2026 Broadcast in New Trailer"
+  },
+  {
+   "n": 5,
+   "url": "https://www.crunchyroll.com/es/news/latest/2026/3/29/tokyo-revengers-war-of-the-three-titans-arc-anime-octubre-2026-trailer",
+   "title": "Tokyo Revengers: War of the Three Titans Arc se estrenará en octubre de 2026 y tenemos un tráiler"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "anime": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+ "from": "Linka",
+ "to": "Lent",
+ "episode": 11,
+ "fetched_at": "2026-12-12T22:39:01.665634+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Linka",
+    "voice": [],
+    "core": [
+     {
+      "point": "She is left behind by her party and enters the story in that wounded state.",
+      "evidence": "he meets a girl named Linka who’s under attack by monsters after being cruelly abandoned by her party.",
+      "page": 2
+     },
+     {
+      "point": "Her Gift causes ongoing suffering that she has to live through.",
+      "evidence": "Meanwhile, Lent’s new ally Linka is suffering continuous torment from the problems surrounding her Gift.",
+      "page": 2
+     },
+     {
+      "point": "She chooses to face her worst enemy after taking strength from Lent’s example.",
+      "evidence": "Taking inspiration from the way Lent overcame his past through his own strength, she resolves to face off against her archenemy, the Quad Skeleton!",
+      "page": 2
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She looks to Lent as proof that a person can survive betrayal and still move forward.",
+      "evidence": "Taking inspiration from the way Lent overcame his past through his own strength",
+      "page": 2
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Lent",
+    "voice": [],
+    "core": [
+     {
+      "point": "He is driven by the humiliation of being thrown out by the party that used him.",
+      "evidence": "Lent was cruelly rejected and abandoned by his old party, The Skypiercers–a group of ungrateful bullies who were only too happy to selfishly take advantage of his Gift.",
+      "page": 2
+     },
+     {
+      "point": "He builds strength through action and monster hunting after being cast out.",
+      "evidence": "Lent travels to Melva to build up his strength by slaying monsters.",
+      "page": 3
+     },
+     {
+      "point": "He sees through pleas from former allies and distrusts self-serving apologies.",
+      "evidence": "She apologizes for expelling him from the party and begs him to have mercy, but Lent sees right through her: She’s a selfish liar who’s only thinking of her own gain.",
+      "page": 2
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "He is willing to step in for abandoned people because he recognizes that hurt in them.",
+      "evidence": "During a dungeon dive, he meets a girl named Linka who’s under attack by monsters after being cruelly abandoned by her party. Is Lent ready to put all that newfound potential to work…?",
+      "page": 2
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "Episode 5. Linka is abandoned by her party, and Lent fights the Quad Skeleton to save her.",
+     "evidence": "Linka is abandoned by her party, and Lent takes on the powerful Quad Skeleton in order to save her.",
+     "page": 3
+    },
+    {
+     "point": "After meeting her in the dungeon, Lent uses his new power to help Linka when she is under attack.",
+     "evidence": "During a dungeon dive, he meets a girl named Linka who’s under attack by monsters after being cruelly abandoned by her party.",
+     "page": 2
+    },
+    {
+     "point": "Episode 6. Lent and Linka fight together for the first time.",
+     "evidence": "The Skypiercers struggle against weak enemies, while Lent and Linka fight for the first time together.",
+     "page": 3
+    },
+    {
+     "point": "Linka becomes Lent’s ally after he leaves his old party behind.",
+     "evidence": "Meanwhile, Lent’s new ally Linka is suffering continuous torment from the problems surrounding her Gift.",
+     "page": 2
+    },
+    {
+     "point": "Linka draws courage from the way Lent handled his own past.",
+     "evidence": "Taking inspiration from the way Lent overcame his past through his own strength, she resolves to face off against her archenemy, the Quad Skeleton!",
+     "page": 2
+    }
+   ],
+   "views": [
+    {
+     "point": "Linka sees Lent as someone whose strength can be learned from.",
+     "evidence": "Taking inspiration from the way Lent overcame his past through his own strength",
+     "page": 2
+    },
+    {
+     "point": "Lent sees Linka as someone in danger who was wronged in the same way he was.",
+     "evidence": "he meets a girl named Linka who’s under attack by monsters after being cruelly abandoned by her party.",
+     "page": 2
+    },
+    {
+     "point": "Lent treats Linka as an ally, not a burden.",
+     "evidence": "Meanwhile, Lent’s new ally Linka is suffering continuous torment from the problems surrounding her Gift.",
+     "page": 2
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out Linka being taken hostage, the hidden secret of her SSS-class power, and episode 10 material about Rindou and her kimono because the pages do not make clear whether those details are safely usable for this letter focus by episode 11."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://anilist.co/search/characters?search=Lent",
+   "title": "Faye Valentine (AniList)"
+  },
+  {
+   "n": 2,
+   "url": "https://www.penguinrandomhouse.com/series/RP5/magic-repo-man-dumped-by-my-party-ill-cash-in-with-a-cute-support-fairy-to-become-the-strongest",
+   "title": "Magic Repo Man: Dumped by My Party, I#ll Cash In With a Cute Support Fairy to Become the Strongest!"
+  },
+  {
+   "n": 3,
+   "url": "https://www.primevideo.com/detail/0MQ95XFW907KH95CB4YD07992B",
+   "title": "Prime Video: Magic Repo Man: Dumped by My Party, I'll Cash In With a Cute Support Fairy to Become the Strongest!"
+  }
+ ]
+}

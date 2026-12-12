@@ -1,0 +1,179 @@
+{
+ "anime": "TOUGEN ANKI: Nikko Kegon Falls Arc",
+ "from": "Fuwa",
+ "to": "Kuina",
+ "episode": 11,
+ "fetched_at": "2026-12-12T14:28:53.877976+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Shinichi Fuwa",
+    "voice": [
+     {
+      "point": "He is usually terse and flat in tone rather than heated or dramatic.",
+      "evidence": "Fuwa has a deadpan personality most of the time, but he doesn't desire conflict",
+      "page": 1
+     },
+     {
+      "point": "He steps in to stop escalation and tells others not to provoke people.",
+      "evidence": "advising him not to provoke Misaki by calling the term \"hag\".",
+      "page": 1
+     },
+     {
+      "point": "He can sound dry and dismissive under pressure.",
+      "evidence": "So many losers…​ ​​ ​​ ​What a pain.",
+      "page": 5
+     },
+     {
+      "point": "He speaks in brief, move-it-along lines during action.",
+      "evidence": "Let's get moving already.",
+      "page": 5
+     }
+    ],
+    "core": [
+     {
+      "point": "He avoids fights when he can and tries to keep things from boiling over.",
+      "evidence": "he doesn't desire conflict, going as far as to grab an arrow mid-air to hitting Yaoroshi",
+      "page": 1
+     },
+     {
+      "point": "He is amused by people who surprise him, even if he usually keeps a straight face.",
+      "evidence": "Nevertheless, he can express amusement and joy at finding out how Yaoroshi can be hilarious as well.",
+      "page": 1
+     }
+    ],
+    "unsaid": [],
+    "quotes": [
+     {
+      "point": "So many losers…​ ​​ ​​ ​What a pain.",
+      "evidence": "So many losers…​ ​​ ​​ ​What a pain.",
+      "page": 5
+     },
+     {
+      "point": "Looks like they've​ ​​ ​​ ​tracked our movements.",
+      "evidence": "Looks like they've​ ​​ ​​ ​tracked our movements.",
+      "page": 5
+     },
+     {
+      "point": "They were no match at all.",
+      "evidence": "They were no match at all.",
+      "page": 5
+     },
+     {
+      "point": "Let's get moving already.",
+      "evidence": "Let's get moving already.",
+      "page": 5
+     }
+    ]
+   },
+   {
+    "name": "Kuina Sazanami",
+    "voice": [
+     {
+      "point": "She presents herself as unconcerned with judgment and does what she wants.",
+      "evidence": "Kuina appears to be a relaxed yet rebellious girl who doesn’t care what other people think and just does whatever she wants.",
+      "page": 2
+     },
+     {
+      "point": "She speaks in possessive, exclusionary lines around men and attention.",
+      "evidence": "Men aren't allowed to look at me.",
+      "page": 5
+     },
+     {
+      "point": "Her speech can turn protective and absolute when someone matters to her.",
+      "evidence": "I'm not handing him over!",
+      "page": 5
+     },
+     {
+      "point": "She can frame care as total devotion and total control.",
+      "evidence": "Kuina will force a man to stay at home and do nothing except have sex while she takes on all of the work.",
+      "page": 2
+     }
+    ],
+    "core": [
+     {
+      "point": "Her main drive is protecting others, especially weak men like Rokuro.",
+      "evidence": "her true nature is revealed to be that of an extremely obsessive person who desperately wishes to protect others, especially weak men like Rokuro Kiriyama.",
+      "page": 2
+     },
+     {
+      "point": "Her devotion is intense enough to become violent toward rivals for attention.",
+      "evidence": "She is also willing to kill anybody who might steal her partner's attention, regardless of the individual's gender, sexuality or intention",
+      "page": 2
+     },
+     {
+      "point": "She acts without much self-awareness and can drift through things absentmindedly.",
+      "evidence": "She is very absent minded, and will question things and do things without knowing.",
+      "page": 4
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She treats attachment like protection, but it carries a need to keep the other all to herself.",
+      "evidence": "This borderline insane mentality has earned her the nickname of \"The Obsessively Devoted Woman\".",
+      "page": 2
+     }
+    ],
+    "quotes": [
+     {
+      "point": "Men aren't allowed to look at me.",
+      "evidence": "Men aren't allowed to look at me.",
+      "page": 5
+     },
+     {
+      "point": "I'm not handing him over!",
+      "evidence": "I'm not handing him over!",
+      "page": 5
+     },
+     {
+      "point": "I'll make you puke blood​ ​​ ​​ ​from your guts!",
+      "evidence": "I'll make you puke blood​ ​​ ​​ ​from your guts!",
+      "page": 5
+     },
+     {
+      "point": "Let's go, Big Sis!",
+      "evidence": "Let's go, Big Sis!",
+      "page": 5
+     }
+    ]
+   }
+  ],
+  "pair": {
+   "moments": [],
+   "views": []
+  },
+  "cut_for_spoilers": "I left out any direct Fuwa-Kuina relationship claims because the provided pages do not show a clear interaction between them before episode 11, and I also excluded later-arc wiki material whose timing is uncertain."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://tougen-anki.fandom.com/wiki/Shinichi_Fuwa",
+   "title": "Shinichi Fuwa (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://tougen-anki.fandom.com/wiki/Kuina_Sazanami",
+   "title": "Kuina Sazanami (fan wiki)"
+  },
+  {
+   "n": 3,
+   "url": "https://anilist.co/search/characters?search=Fuwa",
+   "title": "Aika Fuwa (AniList)"
+  },
+  {
+   "n": 4,
+   "url": "https://anilist.co/search/characters?search=Kuina",
+   "title": "Kuina Natsukawa (AniList)"
+  },
+  {
+   "n": 5,
+   "url": "https://www.youtube.com/watch?v=upBWYExYoYc",
+   "title": "TOUGEN ANKI: Nikko Kegon Falls Arc - Official Trailer | MULTI-SUB"
+  },
+  {
+   "n": 6,
+   "url": "https://animecorner.me/tougen-anki-nikko-kegon-falls-arc-sequel-anime-announced",
+   "title": "TOUGEN ANKI: Nikko Kegon Falls Arc Sequel Anime Announced - Anime Corner"
+  }
+ ]
+}

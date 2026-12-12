@@ -10,7 +10,8 @@ with anime and are frequently used in edits."
 2. The Letter Writer picks up to 3 of them for its letter, best first (it sees the list in its request).
 3. licensed(): at publish time, on GitHub Actions, Instagram's own licensed catalogue is searched for each pick by
    title, artist and both, then the scout's other songs of the letter's mood (never the trending list); the first
-   exact match is attached with audio_configuration. No match -> the Reel keeps its free library music.
+   exact match is attached with audio_configuration. None of the writer's songs licensed -> a fan upload of one of
+   them ("original_sound", 30 s or longer: owner, 12 Dec). No match -> the Reel keeps its free library music.
    YouTube and Facebook always get the free-music cut.
 """
 
@@ -160,7 +161,7 @@ def exact(row: dict, title: str, artist: str) -> bool:
     return bool(same_title and same_artist)
 
 
-def licensed(ig, picks: List[dict], more: Optional[List[dict]] = None, max_searches: int = 12) -> Optional[dict]:
+def catalogue(ig, picks: List[dict], more: Optional[List[dict]] = None, max_searches: int = 12) -> Optional[dict]:
     """The first song Instagram can license, as {audio_id, title, artist}. Owner, 12 Dec: never the trending list;
     search the whole catalogue. The writer's 5-6 picks are looked up by title + artist and by title, then by artist
     alone (Instagram's keyword search has no paging), then the scout's other songs (`more`); every row that comes
@@ -194,7 +195,7 @@ def licensed(ig, picks: List[dict], more: Optional[List[dict]] = None, max_searc
         except Exception as exc:
             log(f"Instagram audio search failed for {query!r} ({str(exc)[:120]})")
             if "blocked" in str(exc).lower():
-                return None
+                raise Blocked(str(exc)) from exc
             continue
         log(f"Instagram search {query!r}: {len(rows)} results"
             + (": " + "; ".join(f"{r.get('title')} - {r.get('display_artist') or r.get('artist')}" for r in rows[:3])[:200] if rows else ""))
@@ -213,3 +214,59 @@ def licensed(ig, picks: List[dict], more: Optional[List[dict]] = None, max_searc
     shown = row.get("display_artist") or row.get("artist")
     log(f"licensed on Instagram: {row.get('title')} - {shown} [{row['audio_id']}]")
     return {"audio_id": str(row["audio_id"]), "title": row.get("title"), "artist": shown, "mood": "song", "picked": True}
+
+
+FAN_MIN_MS = 30000   # owner, 12 Dec: a fan upload only when it is 30 s or longer
+
+
+class Blocked(Exception):
+    pass
+
+
+def fan_upload(ig, picks: List[dict], max_searches: int = 6) -> Optional[dict]:
+    """A clip of one of the writer's songs that an Instagram user uploaded as their own audio ("original_sound"),
+    30 s or longer. Owner, 12 Dec: "use fan uploads if 30s+, else licensed ... out of 6 if any are 30s or longer".
+    Instagram's licensed library has few hit songs (Shinunoga E-Wa: none), its users' uploads often do.
+    Searched by title (fan clips rarely name the artist); a clip counts when its title contains the song's title."""
+    calls = 0
+    for song in (picks or [])[:6]:
+        title = str(song.get("title") or "").strip()
+        if len(norm(title)) < 3 or calls >= max_searches:
+            continue
+        calls += 1
+        try:
+            rows = ig.search_audio(title, "original_sound") or []
+        except Exception as exc:
+            log(f"Instagram fan-audio search failed for {title!r} ({str(exc)[:120]})")
+            if "blocked" in str(exc).lower():
+                raise Blocked(str(exc)) from exc
+            continue
+        nt = norm(title)
+        fits = [r for r in rows if r.get("audio_id") and (r.get("duration_in_ms") or 0) >= FAN_MIN_MS
+                and f" {nt} " in f" {norm(r.get('title'))} "]
+        log(f"fan uploads of {title!r}: {len(rows)} found, {len(fits)} of 30 s or longer")
+        if fits:
+            row = max(fits, key=lambda r: r.get("duration_in_ms") or 0)
+            log(f"fan upload on Instagram: {row.get('title')} by @{row.get('ig_username')} "
+                f"({(row.get('duration_in_ms') or 0) // 1000} s) [{row['audio_id']}]")
+            return {"audio_id": str(row["audio_id"]), "title": title, "artist": str(song.get("artist") or ""),
+                    "mood": "song", "picked": True, "fan_upload": row.get("ig_username") or ""}
+    return None
+
+
+def licensed(ig, picks: List[dict], more: Optional[List[dict]] = None, max_searches: int = 12) -> Optional[dict]:
+    """The song attached on Instagram, in this order (owner, 12 Dec):
+    1. one of the writer's 5-6 songs in Instagram's licensed library (the real recording, no risk);
+    2. else a fan upload of one of them, 30 s or longer;
+    3. else the scout's songs in the licensed library.  None = the Reel keeps its free library music.
+    At most max_searches + 6 light read calls."""
+    try:
+        hit = catalogue(ig, picks, None, max_searches) if picks else None
+        if hit:
+            return hit
+        hit = fan_upload(ig, picks)
+        if hit:
+            return hit
+        return catalogue(ig, list(more or []), None, max(4, max_searches // 2)) if more else None
+    except Blocked:
+        return None

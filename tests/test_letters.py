@@ -126,8 +126,10 @@ class SongsTest(unittest.TestCase):
         class IG:
             calls = []
 
-            def search_audio(self, q):
+            def search_audio(self, q, audio_type="music"):
                 self.calls.append(q)
+                if audio_type != "music":
+                    return []
                 if q == "LiSA":   # the artist search finds the song the title search missed
                     return [{"audio_id": "7", "title": "Gurenge", "display_artist": "LiSA", "duration_in_ms": 200000}]
                 return [{"audio_id": "9", "title": "Die With A Smile", "display_artist": "Lady Gaga, Bruno Mars",
@@ -151,7 +153,29 @@ class SongsTest(unittest.TestCase):
 
         ig = IG(); ig.calls = []
         self.assertIsNone(licensed(ig, [{"title": "Blue Bird", "artist": "Ikimono-gakari"}], max_searches=2))
-        self.assertEqual(len(ig.calls), 2)
+        self.assertEqual(len(ig.calls), 3, "2 licensed searches, then one fan-upload search")
+
+    def test_fan_upload_of_30_seconds_when_not_licensed(self):
+        """Owner, 12 Dec: "use fan uploads if 30s+, else licensed ... out of 6 if any are 30s or longer"."""
+        from pipeline.songs import licensed
+
+        class IG:
+            def search_audio(self, q, audio_type="music"):
+                if audio_type == "music":
+                    return [{"audio_id": "1", "title": "With You", "display_artist": "Asian Sound Machine", "duration_in_ms": 90000}]
+                if q == "Shinunoga E-Wa":
+                    return [{"audio_id": "2", "title": "Shinunoga E-Wa (Acapella)", "duration_in_ms": 12700, "ig_username": "a"},
+                            {"audio_id": "3", "title": "Shinunoga E-Wa | Fujii Kaze | lyrics", "duration_in_ms": 34000, "ig_username": "b"}]
+                if q == "Iris":
+                    return [{"audio_id": "4", "title": "Iris edit", "duration_in_ms": 60000, "ig_username": "c"}]
+                return []
+
+        picks = [{"title": "Shinunoga E-Wa", "artist": "Fujii Kaze"}, {"title": "Iris", "artist": "The Goo Goo Dolls"}]
+        hit = licensed(IG(), picks)
+        self.assertEqual(hit["audio_id"], "3", "the first pick's clip of 30 s or longer, never the 13 s one")
+        self.assertEqual(hit["fan_upload"], "b")
+        hit = licensed(IG(), [{"title": "Shinunoga E-Wa", "artist": "Fujii Kaze"}][:0] + [{"title": "Washing Machine Heart", "artist": "Mitski"}])
+        self.assertIsNone(hit, "no fan clip and nothing licensed: the Reel keeps its library music")
 
     def test_scout_keeps_a_fresh_list_and_stores_proven_songs(self):
         from datetime import datetime, timezone

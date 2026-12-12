@@ -139,7 +139,10 @@ def choose(letter: dict, anime: str, cache: Path, gemini=None, recent: Iterable[
         raise LookupError(f"no usable pictures for {anime}")
     cat.describe(paths, gemini, anime)
     matched = cat.match(script, paths, gemini, [1] * n) or [[] for _ in range(n)]
-    usable = [p for p in paths if not (cat.info(p) or {}).get("quality")]
+    from video.reject_list import fingerprint, shared
+
+    bad = shared()   # pictures a finished Reel's visual check caught (photo, watermark, title card...): never again
+    usable = [p for p in paths if not (cat.info(p) or {}).get("quality") and not bad.blocked(fingerprint(p))]
     ok = set(usable)
     matched = [[p for p in m if p in ok] for m in matched]   # a picture flagged text/watermark/cover never goes on screen
     pick = Chooser(recent)

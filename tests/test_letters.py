@@ -390,3 +390,26 @@ class PagesBuildTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BadPictureTest(unittest.TestCase):
+    def test_a_photo_the_visual_check_caught_is_never_used_again(self):
+        from unittest import mock
+
+        from pipeline import letter_reel
+
+        added = []
+
+        class Rejects:
+            def add(self, path, reason="", anime=""):
+                added.append((path, reason))
+                return {"ok": 1}
+
+        checked = {"problems": [{"frame": 2, "kind": "not_anime", "issue": "cosplay photo"},
+                                {"frame": 1, "kind": "wrong_character", "issue": "Usopp"},
+                                {"frame": 9, "kind": "branded", "issue": "out of range"}]}
+        with mock.patch("video.reject_list.shared", return_value=Rejects()):
+            n = letter_reel.remember_bad_pictures(checked, [{"path": "a.jpg"}, {"path": "b.jpg"}], "One Piece")
+        self.assertEqual(n, 1)
+        self.assertEqual(added[0][0], "b.jpg")
+        self.assertIn("not an anime still", added[0][1])

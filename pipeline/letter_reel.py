@@ -181,7 +181,9 @@ Judge only what a viewer would notice:
 - No other creator's watermark, logo, title card or burned-in subtitles, and no awkward crop (a face cut in half, the
   subject out of frame)?
 - Does anything look broken (overlapping elements, empty boxes, text cut off)?
-Return ONLY JSON: {{"score": 0-10, "problems": [{{"frame": n, "issue": str}}], "ok": bool}}
+Also say when a picture is not a drawn still from the anime at all: a real photo, the live-action version, cosplay,
+a figure, or another creator's art (kind "not_anime"), or carries a watermark, logo or title card (kind "branded").
+Return ONLY JSON: {{"score": 0-10, "problems": [{{"frame": n, "kind": "not_anime"|"branded"|"wrong_character"|"text"|"other", "issue": str}}], "ok": bool}}
 Frames:
 {frames}"""
 
@@ -223,6 +225,28 @@ def look(video: str, letter: dict, config: dict, anime: str, gemini) -> Optional
         return None
     log(f"visual check: {result.get('score')} - " + "; ".join(str(p.get('issue'))[:80] for p in result.get("problems") or [])[:400])
     return result
+
+
+def remember_bad_pictures(checked: Optional[dict], pictures: List[dict], anime: str) -> int:
+    """A picture the visual check calls not-anime (photo, live action, cosplay) or branded goes on the shared reject
+    list (assets/rejected_pictures, committed by reel.yml), so no later Reel picks it. Frame n = line n's picture."""
+    from video.reject_list import shared
+
+    n = 0
+    for p in (checked or {}).get("problems") or []:
+        kind = str(p.get("kind") or "")
+        if kind not in ("not_anime", "branded"):
+            continue
+        try:
+            pic = pictures[int(p.get("frame")) - 1]
+        except (TypeError, ValueError, IndexError):
+            continue
+        reason = ("not an anime still (photo / live action / cosplay)" if kind == "not_anime" else "watermark / logo / title card")
+        if pic and pic.get("path") and shared().add(pic["path"], reason=f"{reason}: {str(p.get('issue'))[:60]}", anime=anime):
+            n += 1
+    if n:
+        log(f"{n} picture(s) the visual check caught are never used again")
+    return n
 
 
 # ------------------------------------------------------------------ music
@@ -355,6 +379,7 @@ def generate(args, sf) -> int:
                            seed=seed, avoid=avoid)
     letter["layout"] = result["config"]["layout"]
     checked = look(result["video"], letter, result["config"], plan.anime, gemini)
+    remember_bad_pictures(checked, pictures, plan.anime)
 
     # 4. caption, song, upload
     caption = spec.caption_text(letter)

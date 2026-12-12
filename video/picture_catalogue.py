@@ -54,7 +54,7 @@ For EVERY picture return:
 - "quality": null, or one of cover (book/volume/poster with title), text (mostly text, OR a title card, logo, episode
   title or big lettering laid over the picture, in any language), lowres (blurry/pixelated),
   watermark (another creator's logo or burned-in subtitles), merch, collage (several panels/pictures in one), photo
-  (real-world photo / live action).
+  (anything not drawn: a real-world photo, the live-action series or film, cosplay, real people, figures).
 Return ONLY JSON: {{"pictures": [{{"n": number, "characters": [str], "what": str, "period": str, "shot": str,
 "mood": str, "focus": [x, y], "quality": str|null}}]}}"""
 

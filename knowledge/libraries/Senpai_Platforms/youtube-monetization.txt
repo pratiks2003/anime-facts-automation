@@ -5,7 +5,13 @@ Source: https://support.google.com/youtube/answer/72851 and https://support.goog
   public watch hours in the last 12 months or 3 million valid public Shorts views in the last 90 days.
 - Ad revenue sharing: 1,000 subscribers + either 4,000 valid public watch hours (long-form, 365 days) or 10 million valid
   public Shorts views in the last 90 days.
-- YouTube announced (support.google.com/youtube/thread/451804019) that from 1 Feb 2027 new applicants need 20 million Shorts
-  views in 90 days (or 8,000 watch hours) plus 1,000 subscribers; the 500-subscriber stage is unchanged.
+- From 1 Feb 2027 (official, https://support.google.com/youtube/answer/12843009, checked 12 Dec 2026): "YPP entry thresholds
+  for new creators are changing to 8,000 qualified watch hours in the last 365 days, or 20M qualified Shorts views in the
+  last 90 days, in addition to still needing 1k subscribers." Channels already in YPP keep their status.
+- Unchanged after 1 Feb 2027: fan funding, Creator Partnerships and Shopping open at "500 subscribers and either 3,000
+  qualified watch hours in the last year or 3M qualified Shorts views in the last 90 days" (same page).
+- Also from 1 Feb 2027: earning from the Shorts Creator Pool needs 10M qualified Shorts views over the last 90 days, kept up.
+- What this means for us (12 Dec 2026): the realistic first milestone is the 500-subscriber stage (3M Shorts views in 90
+  days); ad revenue then needs 20M Shorts views in 90 days. Both start with a channel people subscribe to.
 - Every channel that meets the numbers goes through a review.
 - Our channel on 7 Dec 2026: 13 subscribers, 14,497 Shorts views in 90 days, 35 videos.

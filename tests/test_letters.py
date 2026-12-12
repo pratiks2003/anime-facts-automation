@@ -110,6 +110,64 @@ class SpecTest(unittest.TestCase):
         self.assertEqual(recent_frames(rows), ["ema/2"])
 
 
+class NotATemplateTest(unittest.TestCase):
+    """Owner, 12 Dec plan: every Reel clearly different (YouTube reviews the channel as a whole), Kon's own line."""
+
+    def test_every_kind_is_explained_to_the_writer(self):
+        from video.letters.catalog import KIND_NOTES, KINDS
+
+        self.assertEqual(set(KINDS), set(KIND_NOTES))
+        for k in ("apology", "warning", "goodbye", "future self", "thank you"):
+            self.assertIn(k, KINDS)
+        self.assertTrue(all(len(k) <= 20 for k in KINDS), "spec keeps 20 characters of kind")
+
+    def test_kon_line_is_kept_short(self):
+        from video.letters.spec import KON_CHARS, normalise
+
+        letter, _ = normalise(json.dumps(letter_json(kon="This one was heavier than it looks. " * 4)), FACTS)
+        self.assertLessEqual(len(letter["kon"]), KON_CHARS)
+        letter, _ = normalise(json.dumps(letter_json()), FACTS)
+        self.assertEqual(letter["kon"], "", "optional")
+
+    def test_kon_line_reaches_the_page(self):
+        from video.letters.preview import fake_voice
+        from video.letters.render import page_config, plan_timing
+
+        letter = dict(letter_json(kon="He'll write another."), anime="Naruto")
+        letter["lines"] = [dict(l, pic=0) for l in letter["lines"]]
+        v = fake_voice(letter, 3.0)
+        cfg = page_config(letter, [{"path": "/tmp/x.jpg", "size": [100, 100]}], v, plan_timing(letter, v), seed=1)
+        self.assertEqual(cfg["kon"], "He'll write another.")
+        self.assertIn("cfg.kon", (ROOT / "video/letters/kon.js").read_text())
+
+    def test_writer_and_critic_see_how_recent_letters_opened_and_ended(self):
+        from pipeline.letter_reel import recent_letters
+
+        script = {"from": "Lishu", "to": "Maomao", "kind": "unsent", "form": "ema", "layout": 1, "anime": "AD",
+                  "opening": "From The Apothecary Diaries: Lishu wrote this.", "kon": "Heavy one.",
+                  "lines": [{"text": "The lion was not the worst part.", "emotion": "shaky"},
+                            {"text": "Thank you.", "emotion": "soft"}]}
+
+        class SF:
+            def query(self, q):
+                self.q = q
+                return [{"External_Id__c": "Q-1", "Script_JSON__c": json.dumps(script), "Status__c": "Published"}]
+
+        sf = SF()
+        r = recent_letters(sf)[0]
+        self.assertIn("LIMIT 11", sf.q, "the last 10")
+        self.assertEqual((r["first_line"], r["last_line"], r["kon"]), ("The lion was not the worst part.", "Thank you.", "Heavy one."))
+        self.assertEqual(r["feelings"], ["shaky", "soft"])
+        self.assertTrue(r["opening"])
+
+    def test_prompts_ask_for_a_letter_unlike_recent(self):
+        w = (ROOT / "force-app/main/default/genAiPromptTemplates/Insta_Letter_Writer.genAiPromptTemplate-meta.xml").read_text()
+        c = (ROOT / "force-app/main/default/genAiPromptTemplates/Insta_Letter_Critic.genAiPromptTemplate-meta.xml").read_text()
+        self.assertIn("NOT A TEMPLATE", w)
+        self.assertIn("&quot;kon&quot;: str", w)
+        self.assertIn("- fresh:", c)
+
+
 class CatalogTest(unittest.TestCase):
     def test_catalogue_matches_the_page(self):
         from video.letters import catalog

@@ -180,6 +180,12 @@
  "how_to_request": "Steer a Reel through submit_plan: show, topic and notes (e.g. \"Yami to Julius, as a typewriter letter\"). The Letter Writer picks the form and layout that fit the character and the show unless your notes name one; the Critic checks every story fact.",
  "kinds": [
   "unsent",
+  "apology",
+  "thank you",
+  "warning",
+  "goodbye",
+  "future self",
+  "confession",
   "last night",
   "complaint",
   "to you",

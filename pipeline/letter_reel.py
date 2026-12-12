@@ -39,8 +39,12 @@ def studio(sf, payload: dict) -> str:
     return reply["text"]
 
 
-def recent_letters(sf, exclude: str = "", limit: int = 8) -> List[dict]:
-    """The last letters (newest first) with how they did: the writer varies and learns from them."""
+def recent_letters(sf, exclude: str = "", limit: int = 10) -> List[dict]:
+    """The last letters (newest first) with how they did, and what each one was: who to whom, kind, form, how it opened,
+    its first and last lines, the feelings it moved through, Kon's line. The writer varies from them and the critic
+    sends back a letter a viewer would find the same as one of them (YouTube reviews the channel as a whole: "content
+    that looks like it's made with a template, or that may feel repetitive to viewers after watching several videos in
+    a row" is not monetized, support.google.com/youtube/answer/1311392; owner, 12 Dec)."""
     try:
         rows = sf.query("SELECT External_Id__c, Script_JSON__c, Performance_Index__c, YouTube_Views__c, YouTube_Likes__c, "
                         "YouTube_Comments__c, YouTube_Shares__c, YouTube_Avg_View_Pct__c, Status__c FROM Anime_Content__c "
@@ -58,8 +62,12 @@ def recent_letters(sf, exclude: str = "", limit: int = 8) -> List[dict]:
             s = json.loads(r.get("Script_JSON__c") or "{}")
         except ValueError:
             continue
+        lines = [l for l in (s.get("lines") or []) if isinstance(l, dict)]
         out.append({"from": s.get("from"), "to": s.get("to"), "title": s.get("title"), "form": s.get("form"),
                     "layout": s.get("layout"), "kind": s.get("kind"), "anime": s.get("anime"), "status": r.get("Status__c"),
+                    "opening": s.get("opening") or "", "first_line": (lines[0].get("text") if lines else "") or "",
+                    "last_line": (lines[-1].get("text") if lines else "") or "",
+                    "feelings": [str(l.get("emotion") or "")[:60] for l in lines][:6], "kon": s.get("kon") or "",
                     "results": {k: r.get(f) for k, f in (("performance_index", "Performance_Index__c"),
                                                          ("yt_views", "YouTube_Views__c"), ("yt_likes", "YouTube_Likes__c"),
                                                          ("yt_comments", "YouTube_Comments__c"), ("yt_shares", "YouTube_Shares__c"),
@@ -375,7 +383,7 @@ def generate(args, sf) -> int:
                                    sync_facts, truthy, wait_for_posting_window)
     from pipeline.songs import scout
     from video.letters import spec
-    from video.letters.catalog import FORMS, INTRO, KINDS
+    from video.letters.catalog import FORMS, INTRO, KIND_NOTES, KINDS
     from video.letters.pictures import choose
     from video.letters.render import render_letter
     from video.letters.voice import classic_voices, voice_letter
@@ -431,7 +439,7 @@ def generate(args, sf) -> int:
               "characters": f.get("characters") or [], "spoiler": f.get("spoiler_level") or ""} for f in plan.facts]
     request = {"anime": plan.anime, "plan": {k: directive.get(k) for k in ("topic", "notes", "fix_notes", "hooks", "share_reason") if directive.get(k)},
                "facts": facts, "episode": plan.episode, "context": (plan.context or "")[:3000], "recent": recent,
-               "forms": FORMS, "kinds": KINDS, "songs": songs[:40], "music_moods": LIBRARY_MOODS,
+               "forms": FORMS, "kinds": [{"kind": k, "what": KIND_NOTES.get(k, "")} for k in KINDS], "songs": songs[:40], "music_moods": LIBRARY_MOODS,
                "voices": classic_voices(), "narrators": narrators(sf)}
     episode_no = plan.episode.get("number") if isinstance(plan.episode, dict) else None
 

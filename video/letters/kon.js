@@ -117,6 +117,15 @@ const KON = (() => {
          <text x="330" y="${TEXTY + 26}" text-anchor="middle" font-family="Mincho" font-size="11" letter-spacing="2.5" fill="#cdb894">${esc(cfg.tagline)}</text>
         </g>`;
     }
+    if (cfg.kon && u > 4.2) {   // Kon's own line, in his hand, above the name while he walks off; gone with the name
+      const words = String(cfg.kon).split(/\s+/), rows = [''];
+      words.forEach(w => { const r = rows[rows.length - 1]; if ((r + ' ' + w).trim().length > 32 && r) rows.push(w); else rows[rows.length - 1] = (r + ' ' + w).trim(); });
+      const a = seg(u, 4.2, 4.9) * (1 - seg(u, 6.5, 7.1)), y0 = 440 - (rows.length - 1) * 30;
+      rows.slice(0, 3).forEach((r, i) => {
+        o += `<text x="270" y="${y0 + i * 30}" text-anchor="middle" font-family="Hand" font-weight="600" font-size="25" fill="#f2e3c6" opacity="${(a * .92).toFixed(3)}" style="paint-order:stroke" stroke="rgba(0,0,0,.6)" stroke-width="3">${esc(r)}</text>`;
+      });
+      o += `<text x="270" y="${y0 + Math.min(3, rows.length) * 30 + 2}" text-anchor="middle" font-family="Hand" font-size="17" fill="#cdb894" opacity="${(a * .8).toFixed(3)}">— Kon</text>`;
+    }
     return o + '</g>';
   }
   // in front of the letter: Kon, the folding letter, his light, embers, fog

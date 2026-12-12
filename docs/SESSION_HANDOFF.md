@@ -13,6 +13,16 @@ Director, Senpai eyes/sticker, local drawing and their tests/workflows removed (
 **Posting:** paused by the owner. Every Reel renders and waits at Approval "Pending" (nothing posted since 23:05 IST
 11 Dec). 7 old-style Pending Reels (Q-20261211-232503 ... Q-20261212-021506) must be cleared at the switch, with the owner's OK.
 
+## 12 Dec 2026, late: monetization plan (owner: "make this possible", do everything recommended)
+- Earning money is now a goal (YouTube first). Plan: grow for 4-6 weeks, keep every Reel clearly different (not a
+  template), keep clips official and short, then **check in around 10 Feb 2027**: subscribers, Shorts views in 90 days,
+  and a viewer's read of the last 10 Reels against YouTube's originality policy.
+- Official (support.google.com/youtube/answer/12843009): from 1 Feb 2027 new applicants need 1,000 subscribers plus 20M
+  Shorts views in 90 days (or 8,000 watch hours). The 500-subscriber stage (3M Shorts views in 90 days) is unchanged:
+  that is the realistic first milestone.
+- Built: critic "fresh" check against the last 10 letters, six new kinds, side characters, Kon's own line, library facts
+  (SYSTEM_PROCESS change log, 12 Dec). Instagram/Facebook money rules not checked (Meta sites stay off the Mac).
+
 ## Next session, first things
 1. Final check done (12 Dec, after 3 rounds of fixes, last commit 6ff714a): all 3 letter Reels rendered with the
    Gemini voice and wait at Pending. ONE PIECE (bottle/1, Luffy to Shanks, visual 9, run 48903468387),

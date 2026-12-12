@@ -82,7 +82,7 @@ def page_config(letter: dict, pictures: List[dict], voice, timing: dict, seed: i
         "episode": f"Episode {letter['episode_no']}" if letter.get("episode_no") else "",
         "hook": [Path(f).resolve().as_uri() for f in letter.get("hook_frames") or []],
         "ema_kanji": letter.get("ema_kanji") or "願", "date": letter.get("date") or _today(), "seal_char": SEAL_CHAR, "brand": BRAND, "tagline": TAGLINE,
-        "avatar": letter.get("avatar_pic"),
+        "avatar": letter.get("avatar_pic"), "kon": letter.get("kon") or "",
         "pics": [{"src": Path(p["path"]).resolve().as_uri(), "focus": p.get("focus") or [.5, .4],
                   "w": p.get("w") or (p.get("size") or [0, 0])[0], "h": p.get("h") or (p.get("size") or [0, 0])[1]}
                  for p in pictures],

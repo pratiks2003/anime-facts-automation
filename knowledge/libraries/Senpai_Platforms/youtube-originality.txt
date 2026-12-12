@@ -1,5 +1,5 @@
 # YouTube originality: inauthentic (mass-produced) and reused content
-Sources (read 8 Dec 2026): https://support.google.com/youtube/answer/1311392 (channel monetization policies),
+Sources (read 8 Dec 2026, re-checked 12 Dec 2026): https://support.google.com/youtube/answer/1311392 (channel monetization policies),
 https://support.google.com/youtube/answer/1727191 (monetization disabled / appeals), https://support.google.com/youtube/answer/12504220
 
 ## Why this matters for us
@@ -39,3 +39,13 @@ Watch the last 10 Shorts in a row as a viewer would: do they share the same effe
 Wikipedia page does not - a take, a connection, a question, a reveal? Variety levers we control: show, format, angle, hook type,
 structure, length, voice (style.voice_gender), colour grade, transitions, pacing (image_interval), effects per scene
 (get_editor_capabilities), title and description style, posting rhythm.
+
+## Unsent (letters, since 12 Dec 2026): where a reviewer could see a template
+Every Reel shares the idea "a letter a character never sent", Kon's ending and one narrator. YouTube allows the same intro
+and outro when "the bulk of your content is different" and a series where "each video has a distinct storyline, focus, or
+concept". So the letter itself must differ from the last ones: another kind (apology, warning, goodbye, thank you, future
+self, confession, complaint...), another way to open, another turn and landing (a laugh, a threat, a twist in the P.S.),
+another writer (side characters, rivals, mentors carry surprising letters), another show. The writer sees the last 10
+letters (opening, first and last line, feelings, Kon's line) and the critic sends back one a viewer would call "the same
+letter again". Kon's optional line is the channel's own voice: a person, not a template.
+Copyright is separate from this: clips only from official accounts, short; a rights holder can still claim a Reel.

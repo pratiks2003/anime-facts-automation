@@ -19,6 +19,7 @@ MIN_LINES, MAX_LINES = 3, 8
 # Owner, 12 Dec: Reels of 30 to 45 s. A Reel is ~8.5 s of reveal, signature and Kon plus the voice at ~2.55 spoken
 # words a second (Gemini's pace with pauses, read 10% faster: voice.PACE), so 60-90 words; over MAX_WORDS the writer
 # revises. Measured on 12 letter Reels of 12 Dec: 100-142 words made 52-66 s.
+KON_CHARS = 70
 MAX_WORDS = 90     # over it the writer is asked to cut (test Reel, 12 Dec: 99 words made 48.4 s) (pipeline.letter_reel.write_letter); the letter stays usable
 HARD_WORDS = 115   # over it the letter cannot be used at all (~55 s)
 AGES = ("child", "young", "adult", "older")
@@ -144,6 +145,9 @@ def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) ->
         "hashtags": [t for t in tags if len(t) > 2][:6],
         "first_comment": " ".join(str(d.get("first_comment") or "").split())[:200],
         "youtube_title": " ".join(str(d.get("youtube_title") or "").split())[:90], "why": str(d.get("why") or "")[:600],
+        # Kon's own words (optional): the courier's one line, written on the wall as he walks off. A person behind the
+        # channel, not a template (YouTube's inauthentic-content policy; owner, 12 Dec plan)
+        "kon": " ".join(str(d.get("kon") or "").split())[:KON_CHARS],
     }
     if not letter["signature"]:
         raise LetterError("no signature: the character signs the letter")

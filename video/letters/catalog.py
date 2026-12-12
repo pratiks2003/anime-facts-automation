@@ -82,7 +82,24 @@ FORMS: List[Dict] = [
      "move": "the poster slaps onto the wall, the message is scribbled on it, stamped UNSENT"},
 ]
 
-KINDS = ["unsent", "last night", "complaint", "to you", "recommendation", "lore"]
+KINDS = ["unsent", "apology", "thank you", "warning", "goodbye", "future self", "confession", "last night", "complaint",
+         "to you", "recommendation", "lore"]
+# what each kind is (sent to the writer with the kinds). More shapes of letter, so a row of Reels does not feel like one
+# template (owner, 12 Dec plan; YouTube inauthentic-content policy, knowledge/libraries/Senpai_Platforms/youtube-originality.txt)
+KIND_NOTES = {
+    "unsent": "the thing they never said to someone in their story",
+    "apology": "sorry for one specific thing they did, without excuses (or with the excuse that shows who they are)",
+    "thank you": "thanks for something small the other one never knew mattered",
+    "warning": "a warning to someone walking into what the writer already knows is coming (careful with spoilers)",
+    "goodbye": "written before leaving, losing or letting go of someone",
+    "future self": "to themselves years from now, or from their older self to who they were",
+    "confession": "a secret about themselves, not only a feeling for the other",
+    "last night": "right after this week's episode, about what just happened",
+    "complaint": "a funny or furious complaint about the other's habits, with love under it",
+    "to you": "to the viewer, from a character",
+    "recommendation": "a character telling the viewer why their story is worth watching",
+    "lore": "explaining one thing about their world only they would know",
+}
 
 # seconds each form shows before its first word (kept in step with forms.js "intro")
 INTRO = {"letter": .45, "phone": .4, "ema": .55, "bottle": .95, "system": .5, "scroll": .8,

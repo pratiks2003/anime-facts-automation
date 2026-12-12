@@ -46,7 +46,7 @@ def sync_audience_hours(ig, sf) -> Dict[str, int]:
         return {}
     if hours:
         _put(sf, "audience_online_hours", {"fetched_at": datetime.now(timezone.utc).isoformat(),
-                                           "timezone": "account time zone (Instagram)", "followers_online_by_hour": hours})
+                                           "timezone": "US Pacific time (Meta does not state it; inferred: as IST the quiet hours would fall in the evening). IST = Pacific + 13h30 in winter, + 12h30 in summer", "followers_online_by_hour": hours})
         log(f"audience hours stored (peak hour {max(hours, key=hours.get)})")
     else:
         log("audience hours: Instagram returned no online_followers data")

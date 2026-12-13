@@ -37,7 +37,8 @@ const SWITCHES = [
     { key: 'instagram', label: 'Instagram', hint: 'Reels and the daily carousel.' },
     { key: 'youtube', label: 'YouTube Shorts', hint: 'Every Reel is also a Short.' },
     { key: 'facebook', label: 'Facebook Reels', hint: 'Cross-post (only if the Page is connected).' },
-    { key: 'comments', label: 'Comment replies', hint: 'Agents reply to comments.' }
+    { key: 'comments', label: 'Comment replies', hint: 'Agents reply to comments.' },
+    { key: 'copilot', label: 'Copilot code fixes', hint: 'Agents\' problem reports go to GitHub Copilot, whose fix merges itself. Off = only filed.' }
 ];
 
 function ago(value, now) {

@@ -3,6 +3,7 @@ private class CopilotFixDispatchTest {
     @IsTest
     static void improvementRequestStartsCopilotFix() {
         InstaAgentTestUtil.settings(true, true);
+        copilotOn();
         Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
         ShowrunnerRequestImprovement.Request q = new ShowrunnerRequestImprovement.Request();
         q.title = 'Editor alias missing'; q.details = 'role "recap" is not understood';
@@ -14,8 +15,26 @@ private class CopilotFixDispatchTest {
         Assert.isTrue(a.Details__c.contains('pull request'), a.Details__c);
     }
 
+    static void copilotOn() {
+        InstaAgent_Settings__c s = InstaAgent_Settings__c.getOrgDefaults();
+        s.Copilot_Fixes__c = true;
+        upsert s;
+    }
+
+    @IsTest
+    static void theHqSwitchStopsCopilot() {
+        InstaAgentTestUtil.settings(true, true);
+        ShowrunnerRequestImprovement.Request q = new ShowrunnerRequestImprovement.Request();
+        q.title = 'Something broke'; q.details = 'd';
+        String outcome = ShowrunnerRequestImprovement.run(new List<ShowrunnerRequestImprovement.Request>{ q })[0].outcome;
+        Assert.isTrue(outcome.contains('switched off'), outcome);
+        Assert.isNull(CopilotFixDispatch.sendMostReported(Datetime.now()));
+        Assert.areEqual(0, Limits.getQueueableJobs());
+    }
+
     @IsTest
     static void cappedPerDayAndReportsFailures() {
+        copilotOn();
         for (Integer i = 0; i < CopilotFixDispatch.MAX_PER_DAY; i++) {
             insert new Agent_Activity__c(Name = 'x' + i, Agent__c = 'Ops', Action__c = 'Copilot fix started', Severity__c = 'info');
         }
@@ -34,6 +53,7 @@ private class CopilotFixDispatchTest {
     @IsTest
     static void aRepeatIsAddedToTheOpenRequestNotFiledAgain() {
         InstaAgentTestUtil.settings(true, true);
+        copilotOn();
         for (Integer i = 0; i < CopilotFixDispatch.MAX_PER_DAY; i++) {
             insert new Agent_Activity__c(Name = 'x' + i, Agent__c = 'Ops', Action__c = 'Copilot fix started', Severity__c = 'info');
         }
@@ -51,6 +71,7 @@ private class CopilotFixDispatchTest {
     @IsTest
     static void theMostReportedRequestGoesToCopilotNext() {
         InstaAgentTestUtil.settings(true, true);
+        copilotOn();
         Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
         Agent_Activity__c once = new Agent_Activity__c(Name = 'Rare thing', Agent__c = 'Strategist', Action__c = 'Improvement request', Details__c = 'a');
         Agent_Activity__c often = new Agent_Activity__c(Name = 'Common thing', Agent__c = 'Strategist', Action__c = 'Improvement request',

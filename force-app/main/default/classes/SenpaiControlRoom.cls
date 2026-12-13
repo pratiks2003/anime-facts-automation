@@ -27,7 +27,8 @@ public without sharing class SenpaiControlRoom {
         'instagram' => 'Post_Instagram__c',
         'youtube' => 'Post_YouTube__c',
         'facebook' => 'Post_Facebook__c',
-        'comments' => 'Auto_Reply_Comments__c'
+        'comments' => 'Auto_Reply_Comments__c',
+        'copilot' => 'Copilot_Fixes__c'
     };
 
     // ------------------------------------------------------------------------------------------------ admin
@@ -297,7 +298,8 @@ public without sharing class SenpaiControlRoom {
 
     static String label(String name) {
         return new Map<String, String>{ 'automation' => 'Making and posting (everything)', 'instagram' => 'Instagram posting',
-            'youtube' => 'YouTube posting', 'facebook' => 'Facebook posting', 'comments' => 'Comment replies' }.get(name);
+            'youtube' => 'YouTube posting', 'facebook' => 'Facebook posting', 'comments' => 'Comment replies',
+            'copilot' => 'Copilot code fixes' }.get(name);
     }
 
     static void note(String action, String text, String severity) {
@@ -346,6 +348,7 @@ public without sharing class SenpaiControlRoom {
             'youtube' => s.Post_YouTube__c != false,
             'facebook' => s.Post_Facebook__c != false,
             'comments' => s.Auto_Reply_Comments__c != false,
+            'copilot' => s.Copilot_Fixes__c == true,
             'dryRun' => s.Dry_Run__c == true,
             'postNow' => s.Post_Now_Reel__c
         };

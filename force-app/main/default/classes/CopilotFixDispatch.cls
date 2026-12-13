@@ -26,11 +26,18 @@ public with sharing class CopilotFixDispatch implements Queueable, Database.Allo
         return true;
     }
 
+    /** The owner's HQ switch (Copilot_Fixes__c). Off = nothing goes to Copilot; requests are only filed. */
+    public static Boolean enabled() {
+        InstaAgent_Settings__c s = InstaAgent_Settings__c.getOrgDefaults();
+        return s != null && s.Copilot_Fixes__c == true;
+    }
+
     /**
      * MAX_PER_DAY in the last 24 hours. It used to count LAST_N_DAYS:1, which is yesterday AND today: two fixes late on
      * 8 Dec used up all of 9 Dec, and none of that day's ~60 requests reached Copilot.
      */
     public static Boolean allowanceLeft(Datetime now) {
+        if (!enabled()) return false;
         return [SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = 'Copilot fix started'
                 AND CreatedDate >= :now.addHours(-24)] < MAX_PER_DAY;
     }

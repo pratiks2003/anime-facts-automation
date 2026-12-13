@@ -43,6 +43,8 @@ public with sharing class ShowrunnerRequestImprovement {
         if (CopilotFixDispatch.maybe(filed.Id, title, details)) {
             r.outcome += '. GitHub Copilot is drafting a fix: Python changes go live by themselves when our tests pass; '
                 + 'Salesforce changes (Apex, agent, fields) wait as a pull request for the owner to review and deploy.';
+        } else if (!CopilotFixDispatch.enabled()) {
+            r.outcome += '. Copilot fixes are switched off on the HQ page; the request stays filed for the owner.';
         } else {
             r.outcome += '. Copilot\'s daily allowance is used; the most-reported open problem goes next.';
         }

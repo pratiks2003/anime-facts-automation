@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copilot_Fixes__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>On = an agent's improvement request may start copilot-fix.yml (GitHub Copilot changes the code and the pull request merges itself when tests pass). Off = requests are only filed. The owner flips it on the HQ page.</description>
+    <label>Copilot Fixes</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

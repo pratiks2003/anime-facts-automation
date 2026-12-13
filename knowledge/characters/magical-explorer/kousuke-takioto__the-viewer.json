@@ -1,0 +1,127 @@
+{
+  "anime": "Magical Explorer",
+  "from": "Kousuke Takioto",
+  "to": "the viewer",
+  "episode": 12,
+  "fetched_at": "2026-12-13T08:10:26.840443+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Kousuke Takioto",
+        "voice": [
+          {
+            "point": "He talks in a trope-aware, nonstop inner-monologue style, explaining game logic and backstory as he goes.",
+            "evidence": "the hero of Magical Explorer simply would not shut the hell up about romance game tropes and the sad fate of the wingman best friend.",
+            "page": 3
+          },
+          {
+            "point": "He keeps a public front of dirty jokes and clowning, even when it makes people scorn him.",
+            "evidence": "On the surface, he acts like a careless pervert, similar to the original game version of Kousuke, but in reality, he is serious, hardworking, and very protective",
+            "page": 1
+          },
+          {
+            "point": "He uses flirtation and womanizer behavior as deflection and distance, not as simple honesty.",
+            "evidence": "He plays the role of a flirtatious womanizer as a way to keep people at a distance",
+            "page": 1
+          },
+          {
+            "point": "He often frames girls through eroge-fan language and crude ranking in his own head.",
+            "evidence": "His inner thoughts, however, show his background as an eroge gamer, often leading him to make badly timed crude comments, rank girls based on random standards",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to overturn the sidekick fate and grow stronger by using what he knows of the game.",
+            "evidence": "His knowledge of the game gives him an opportunity to change things, and he starts thinking about how he can make better use of the abilities and potential that his character possesses.",
+            "page": 4
+          },
+          {
+            "point": "He is driven to become strong enough to guide people away from bad ends.",
+            "evidence": "Kousuke is driven by one main goal: to become the strongest in the world so he can guide others toward their \"happy endings\" and prevent the bad outcomes he knows from the game.",
+            "page": 1
+          },
+          {
+            "point": "He carries trauma tied to demons and phone calls from the original Kousuke's past.",
+            "evidence": "He carries the emotional weight of the original Kousuke's past, including the trauma of losing his parents to demons",
+            "page": 1
+          },
+          {
+            "point": "He puts others first and shares even valuable advantages because he trusts his companions.",
+            "evidence": "He consistently puts the safety and growth of others ahead of his own well-being",
+            "page": 1
+          }
+        ],
+        "unsaid": [],
+        "quotes": [
+          {
+            "point": "That girl is super cute, right? Well, Actually...",
+            "evidence": "That girl is super cute, right? Well, Actually...",
+            "page": 1
+          },
+          {
+            "point": "She's supposed to be the prettiest girl in the academy!",
+            "evidence": "She's supposed to be the prettiest girl in the academy!",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "the viewer",
+        "voice": [],
+        "core": [],
+        "unsaid": [],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Episode 1 frames Kousuke addressing the audience through constant narration before meeting others.",
+          "evidence": "It seriously takes half of the damned episode for our reincarnated protagonist to meet another character",
+          "page": 3
+        },
+        {
+          "point": "The show's opening setup presents Kousuke's story directly to the audience as a reincarnated side-character tale.",
+          "evidence": "Viewers are introduced to Kousuke Takioto, a young man who gets reincarnated into his favourite adult fantasy/bishōjo game, Magical Explorer.",
+          "page": 4
+        }
+      ],
+      "views": [
+        {
+          "point": "Kousuke is presented to the audience as a talkative meta-nerd who explains the world and his role.",
+          "evidence": "Takito's seemingly pathological inability to stop narrating to us at all times.",
+          "page": 3
+        },
+        {
+          "point": "The audience is invited to see both his frustration and his resolve to rewrite a bad role.",
+          "evidence": "The problem is that he isn’t incarnated as a protagonist; instead, he is a sidekick. It’s not what he hoped for.",
+          "page": 4
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-arc wiki details such as specific relationships, possessions, apartment ownership, and other outcomes because the pages do not make clear whether they occur by episode 12."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://magicalexplorer.fandom.com/wiki/Kousuke_Takioto",
+      "title": "Kousuke Takioto (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Kousuke%20Takioto",
+      "title": "Kousuke Takioto (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://www.animenewsnetwork.com/preview-guide/2026/fall/magical-explorer/.241260",
+      "title": "Magical Explorer - The Fall 2026 Anime Preview Guide - Anime News Network"
+    },
+    {
+      "n": 4,
+      "url": "https://www.bubbleblabber.com/2026/10/english-dub-review-magical-explorer-a-side-characters-reincarnation/",
+      "title": "English Dub Review: Magical Explorer \"A Side Character's ..."
+    }
+  ]
+}

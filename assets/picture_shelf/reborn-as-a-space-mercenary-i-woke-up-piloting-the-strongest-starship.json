@@ -1,0 +1,957 @@
+{
+"anime": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/Z9ofT53sz2U/maxres1.jpg",
+"source": "AniList",
+"h": "78f8b8f05b62e6cc",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Close-up profile of a red-haired character with a red ambient light.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "text",
+"focus": [
+0.85,
+0.45
+],
+"described": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/Z9ofT53sz2U/maxres2.jpg",
+"source": "AniList",
+"h": "acece6e4e466e541",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Close-up of a brown-haired female character wearing glasses and smiling.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/Z9ofT53sz2U/maxres3.jpg",
+"source": "AniList",
+"h": "f0f0f0f0f0f4ce36",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Close-up of a silver-haired character looking directly forward with a gentle smile.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/Z9ofT53sz2U/maxresdefault.jpg",
+"source": "AniList",
+"h": "212d2d3932f373b3",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Extreme close-up of a male protagonist with a confident smirk.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/899308f7bdb762069cfc9baf607064cd2944cd0e.jpg",
+"source": "Shikimori",
+"h": "f0c4d4f0f0f8dcce",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Medium close-up of a male protagonist smiling warmly.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/9cee5243b2c9b9ad461a27801ea92b68440eb2ca.jpg",
+"source": "Shikimori",
+"h": "d4f0f0f0ecccccce",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Wide shot of a male protagonist sitting in the pilot seat of a spaceship bridge.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/8d51a9765dd08be7b1fc07e81cc86a3602d17ded.jpg",
+"source": "Shikimori",
+"h": "737160e4eceecece",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A small spaceship flying near a massive capital starship in outer space.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/3c72791e301aea5c6dbdf1be3fd0dfcb33ffdb26.jpg",
+"source": "Shikimori",
+"h": "f8f8f0f0f0f1f0d0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close up of a person looking anxious with wide eyes.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/9834553981ac67cd156a0f8aa8180ab4ae1efdf3.jpg",
+"source": "Shikimori",
+"h": "7171f0f0f0cccccc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Front view of the male protagonist sitting at his spaceship console with arms crossed.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/26bb7888ee5d7d3875117f0ea633a898b2ee1939.jpg",
+"source": "Shikimori",
+"h": "507031f7ce0687bd",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Detailed shot of a sleek futuristic spaceship landed in a hangar.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/01dc1f948ece28a88fc1d9ca87798aad71acbffe.jpg",
+"source": "Shikimori",
+"h": "ccccd4f0e8e8e8e8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Medium shot of the male protagonist looking unimpressed or annoyed.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/de73e26cbd3ce5372b1aa79e6af33e6bad0fb123.jpg",
+"source": "Shikimori",
+"h": "8383c7cdcccee0b0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man in uniform speaking to the protagonist who has his back turned.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.2,
+0.5
+],
+"described": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/b8e3aea03806d2458787f429196864019b792136.jpg",
+"source": "Shikimori",
+"h": "cecec6d2f2f2f6c6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up of the male protagonist looking tired with his hand supporting his head.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/16c36c59e89ed4d94f18b586efe25aac341bea61.jpg",
+"source": "Shikimori",
+"h": "f2e2e0f0f0e0c8ce",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up of a blonde female character looking sternly with narrowed eyes.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/1d0adb5d938010ab03cf022abf29bee8b52002ba.jpg",
+"source": "Shikimori",
+"h": "931020a0e0e070b0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up profile of a blonde female character with a slight blush.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/fd018efa3f5ad1878e9b9e6a1d25b865acf53992.jpg",
+"source": "Shikimori",
+"h": "8080809195868c8e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Side view of a male character holding a clenched fist while talking to someone off-screen.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.7
+],
+"described": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/703e9938271a33331a97b9b0a3e5a66bce0c8015.jpg",
+"source": "Shikimori",
+"h": "78e73c1642709092",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Wide shot of a futuristic reception lobby with a counter and service desks.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/bbe214c0a188ae1173ee650b75839f6f1daa442f.jpg",
+"source": "Shikimori",
+"h": "8fce9490d4d4cccc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up of a smiling female receptionist with short green hair.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/9b7b97f69bc18819b10bdbb633cfeb914e305527.jpg",
+"source": "Shikimori",
+"h": "181820e0e2c8c8c8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up of the male protagonist looking at a small card or ticket with a surprised expression.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/418579b0ac35d143ba4543fe5cd399fd5f68c999.jpg",
+"source": "Shikimori",
+"h": "e390384cc8ccc4c0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Medium shot of the male protagonist standing at a counter talking to a female clerk.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/03eb4fba91ef7df2e0cfc209605ad08b707882b2.jpg",
+"source": "Shikimori",
+"h": "4454d0d878b8b8b8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Medium shot of the protagonist looking at a device at his workstation.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/9c7676add9e340584c0b54b4cfac7de315ea73ab.jpg",
+"source": "Shikimori",
+"h": "781c8999c9898fce",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Medium shot of the protagonist sitting in the pilot seat controlling systems.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/f4bed12a7daaa2f347f3d3eed9e1c9d949b6ecc9.jpg",
+"source": "Shikimori",
+"h": "30c060e0d0cc5089",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An aerial wide shot of a vast futuristic sci-fi city with towering skyscrapers.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/7b6b5a689a857700f1933ba6aaa9b01201b33507.jpg",
+"source": "Shikimori",
+"h": "3252f070f9f8e0e8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide street view of a clean futuristic city walkway with buildings and pedestrians.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/a80b6aea214c4c21d191153872bd3f19604feab1.jpg",
+"source": "Shikimori",
+"h": "86c6d3d3f33cfc6c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up of the male protagonist wearing his white jacket with a serious look.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/2e346242c42e48057e8aa0dfaa97e598101a2677.jpg",
+"source": "Shikimori",
+"h": "9dccde5e1a9edfce",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A group of rough-looking men standing together in an alleyway or street.",
+"shot": "group",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/239cfb2ca7036683bb681ad4b8403ff75d8cf79c.jpg",
+"source": "Shikimori",
+"h": "4d4943464b0b0b2e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up of the protagonist's belt and holster equipment setup.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/1f994efd16354c857bfdf4e57318388f17a069da.jpg",
+"source": "Shikimori",
+"h": "f0f0f2b698d9c1c3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Extreme close-up of a female character's mouth smiling happily.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/0e1674018de274a5420e47f325678f7f74af761b.jpg",
+"source": "Shikimori",
+"h": "c4cc8c8cccc8d0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Extreme close-up of the protagonist's eyes looking skeptical or annoyed.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/6829913d4467c7d556de1ae266ca9786951d5147.jpg",
+"source": "Shikimori",
+"h": "f0f0f0f4c4b23371",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Medium shot of a silver-haired elf character smiling confidently.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/0491662b2c4e4bd62272c4debb331049b8aaf37c.jpg",
+"source": "Shikimori",
+"h": "f070f0f4f071704c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up of the silver-haired elf character smiling with bright blue eyes.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/04c80b776d43b4a5aa432543d77ebfa6fa0a7ac9.jpg",
+"source": "Shikimori",
+"h": "9a888e8e6e6e4e8e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A side view of the protagonist extending his hand in a gesture.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/402003afea7031ddabc6fe8490ba077437f69bab.jpg",
+"source": "Shikimori",
+"h": "341494f330b0a4a3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Wide shot of two characters standing in a spacious futuristic corridor.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/ec16045d8df56a6b8c61e1faebade7cd748e5999.jpg",
+"source": "Shikimori",
+"h": "e6eee8cc8c8ca898",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Medium shot of the protagonist scratching his head while talking to an elf character.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true
+},
+{
+"id": "p35",
+"url": "https://shikimori.io/system/screenshots/original/2627defb1664597145eeb314693f9911062bcd69.jpg",
+"source": "Shikimori",
+"h": "648e99998ad49890",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A holographic spaceship display console with data readouts.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p36",
+"url": "https://shikimori.io/system/screenshots/original/306cbcf94e9e9bef0b4df25615c060fd079e2264.jpg",
+"source": "Shikimori",
+"h": "082032e1e0e4f4dc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up of a stern-looking man with purple hair holding a digital tablet.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true
+},
+{
+"id": "p37",
+"url": "https://shikimori.io/system/screenshots/original/148c6b2900023bdde1d68a103905abf8d3a22e55.jpg",
+"source": "Shikimori",
+"h": "d4d0d0f0d192e1e5",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Wide angle view of the protagonist and companion walking down a city street.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p38",
+"url": "https://shikimori.io/system/screenshots/original/f9fbcdf76b603c26d0057788f9a3a8179c73e007.jpg",
+"source": "Shikimori",
+"h": "5c1c60ceac6c7070",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Extreme close-up of a character's amber-colored eye.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p39",
+"url": "https://shikimori.io/system/screenshots/original/e1ca67420b359fd5a515d5987dbfa061843175a1.jpg",
+"source": "Shikimori",
+"h": "32135c4c6c9c5c6c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Action shot of the protagonist aiming a handgun forward with an elf character nearby.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.4
+],
+"described": true
+}
+],
+"people": [
+"Hiro",
+"Mei",
+"Mimi",
+"Elma",
+"Chris",
+"Serena",
+"Serena Halls",
+"Takahiro Sato"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 40,
+"updated": "2026-12-13T08:39:52Z"
+}

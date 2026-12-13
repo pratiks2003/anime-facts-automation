@@ -1,0 +1,200 @@
+{
+ "anime": "Black Clover Season 2",
+ "from": "Yami Sukehiro",
+ "to": "Nacht",
+ "episode": 11,
+ "fetched_at": "2026-12-13T01:49:21.673425+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Yami Sukehiro",
+    "voice": [
+     {
+      "point": "He speaks bluntly and leans on action over talk.",
+      "evidence": "He is typically a brash but stoic man who believes more in actions than in words.",
+      "page": 1
+     },
+     {
+      "point": "He jumps to threats when annoyed.",
+      "evidence": "prone to delivering death threats at the slightest provocation.",
+      "page": 1
+     },
+     {
+      "point": "He shows rough, disrespectful humor even with his own squad.",
+      "evidence": "Even though Yami may treat some of them with complete disrespect (such as using Finral solely as transportation and even referring to him as such)",
+      "page": 1
+     }
+    ],
+    "core": [
+     {
+      "point": "He pushes people into danger so they grow stronger.",
+      "evidence": "He believes that it is the best way for them to overcome their limits and grow stronger.",
+      "page": 1
+     },
+     {
+      "point": "He protects outcasts and does not judge by status.",
+      "evidence": "Yami also does not discriminate people according to their social status or circumstances",
+      "page": 1
+     },
+     {
+      "point": "He treats his squad as family, even if he hides it.",
+      "evidence": "Overall, although not openly demonstrated, Yami is protective of those under his command, seeing them more like family than subordinates.",
+      "page": 1
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "He saw a place for Nacht in the Black Bulls and kept his word.",
+      "evidence": "After Morgen's burial, Nacht sits in front of the gravestone and cries. Yami wanders over and promises to make Nacht his vice-captain once he becomes a captain.",
+      "page": 2
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Nacht Faust",
+    "voice": [
+     {
+      "point": "He is direct about liking or disliking people.",
+      "evidence": "Nacht is not shy about expressing whether or not he likes someone.",
+      "page": 2
+     },
+     {
+      "point": "He speaks with cold judgment and calls losers idiots.",
+      "evidence": "He believes that losing a fight is the loser's own fault and considers losers to be idiots.",
+      "page": 2
+     },
+     {
+      "point": "He talks from logic and practicality, not hope.",
+      "evidence": "Nacht is a pragmatic and logical person.",
+      "page": 2
+     },
+     {
+      "point": "He will criticize powerful people to their faces.",
+      "evidence": "He is also unafraid of expressing his dislike of all the Magic Knight captains to their faces.",
+      "page": 2
+     }
+    ],
+    "core": [
+     {
+      "point": "He is driven by guilt he refuses to forgive.",
+      "evidence": "As he dies in Nacht's arms, Morgen tells of his dream for them to protect the Clover Kingdom together as Magic Knights. Nacht screams in anguish and begs the gods to save his brother. He then reprimands himself and decides to never forgive ",
+      "page": 2
+     },
+     {
+      "point": "His moral code is rigid and shaped by self-condemnation.",
+      "evidence": "Nacht believes that doing good does not make up for past wrongs. This belief likely stems from his inability to forgive himself for his actions.",
+      "page": 2
+     },
+     {
+      "point": "He works from the shadows and accepts long isolation for the mission.",
+      "evidence": "As promised, Yami names Nacht the vice-captain of the new Black Bull squad. Nacht visits the base once before going undercover in the Spade Kingdom. Over the years, Nacht watches the other squad members through the shadows.",
+      "page": 2
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "Yami mattered enough that Nacht sought him out and stayed tied to his squad.",
+      "evidence": "After the twins turn 15 years old and receive their grimoires, Nacht hears about a foreigner with weird magic so he investigates and meets Yami Sukehiro.",
+      "page": 2
+     },
+     {
+      "point": "He accepted Yami's place for him, even while punishing himself.",
+      "evidence": "As promised, Yami names Nacht the vice-captain of the new Black Bull squad.",
+      "page": 2
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "As teens, Nacht heard of Yami's strange magic, sought him out, and met him.",
+     "evidence": "After the twins turn 15 years old and receive their grimoires, Nacht hears about a foreigner with weird magic so he investigates and meets Yami Sukehiro.",
+     "page": 2
+    },
+    {
+     "point": "They clicked fast and started causing trouble together.",
+     "evidence": "The two get along and have fun committing petty crimes together.",
+     "page": 2
+    },
+    {
+     "point": "Yami joined the Grey Deer, where he also became Morgen's friend.",
+     "evidence": "Later that year, Morgen and Yami join the Grey Deer squad of the Magic Knights. Morgen also befriends Yami and encourages Nacht to join as well, but Nacht refuses.",
+     "page": 2
+    },
+    {
+     "point": "After Morgen's burial, Yami found Nacht grieving at the grave.",
+     "evidence": "After Morgen's burial, Nacht sits in front of the gravestone and cries. Yami wanders over and promises to make Nacht his vice-captain once he becomes a captain.",
+     "page": 2
+    },
+    {
+     "point": "Yami took Nacht's discarded cigarettes when he left that graveside talk.",
+     "evidence": "As he leaves, he takes Nacht's discarded pack of cigarettes.",
+     "page": 2
+    },
+    {
+     "point": "Yami later kept his promise and made Nacht vice-captain of the Black Bulls.",
+     "evidence": "As promised, Yami names Nacht the vice-captain of the new Black Bull squad.",
+     "page": 2
+    }
+   ],
+   "views": [
+    {
+     "point": "Nacht saw Yami as someone worth chasing down because his magic stood out.",
+     "evidence": "Nacht hears about a foreigner with weird magic so he investigates and meets Yami Sukehiro.",
+     "page": 2
+    },
+    {
+     "point": "They recognized themselves in each other enough to bond through rule-breaking.",
+     "evidence": "The two get along and have fun committing petty crimes together.",
+     "page": 2
+    },
+    {
+     "point": "Yami saw Nacht as someone he wanted beside him when he led his own squad.",
+     "evidence": "Yami wanders over and promises to make Nacht his vice-captain once he becomes a captain.",
+     "page": 2
+    },
+    {
+     "point": "Nacht remained linked to Yami's squad even while staying away in the shadows.",
+     "evidence": "As promised, Yami names Nacht the vice-captain of the new Black Bull squad. Nacht visits the base once before going undercover in the Spade Kingdom.",
+     "page": 2
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out wiki and article material that clearly goes beyond episode 11 or could not be timed from the pages, including retirements, later titles, later battles, and post-episode revelations."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://blackclover.fandom.com/wiki/Yami_Sukehiro",
+   "title": "Yami Sukehiro (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://blackclover.fandom.com/wiki/Nacht_Faust",
+   "title": "Nacht Faust (fan wiki)"
+  },
+  {
+   "n": 3,
+   "url": "https://anilist.co/search/characters?search=Yami%20Sukehiro",
+   "title": "Yami Sukehiro (AniList)"
+  },
+  {
+   "n": 4,
+   "url": "https://anilist.co/search/characters?search=Nacht",
+   "title": "Nacht Faust (AniList)"
+  },
+  {
+   "n": 5,
+   "url": "https://fandomwire.com/black-clover-season-2-reveals-nacht-backstory",
+   "title": "Black Clover Season 2 Officially Reveals The Most Underrated Black Bull's Tragic Backstory"
+  },
+  {
+   "n": 6,
+   "url": "https://www.animenewsnetwork.com/bbs/phpBB2/viewtopic.php?t=3231914",
+   "title": "EP. REVIEW: Black Clover Season 2 [1/2] - Forum - Anime News Network:SEA"
+  }
+ ]
+}

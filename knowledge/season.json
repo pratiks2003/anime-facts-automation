@@ -90,7 +90,7 @@
         "episode": 11,
         "thread": "[Spoilers] The Apothecary Diaries Season 3 - Episode 11 Discussion ",
         "replies": 16,
-        "views": 561,
+        "views": 562,
         "top": [
           "Maybe just a theory, but Rikuson seems to know exactly what he is doing and that is to rile Jinshi up. Lahan himself incited MaoMao to have kids with Jinshi and it seems like they ",
           "basen, the goat",
@@ -146,7 +146,7 @@
         "episode": 11,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 11 Discussion ",
         "replies": 9,
-        "views": 195,
+        "views": 197,
         "top": [
           "While so far this season has been great, I just have this little annoyance I cant get rid of. The background music that they choose just doesn't fit the fights. Like why is classic",
           "Yami is back in action! Let the kicking of the @$$ begin!",
@@ -206,7 +206,7 @@
         "episode": 11,
         "thread": "[Spoilers] Overgeared - Episode 11 Discussion",
         "replies": 8,
-        "views": 441,
+        "views": 442,
         "top": [
           "Never seen a pope so badass as this one lol the fight felt like one of those RPG bosses with so many phases that lasts for more than an entire hour, typical MMO RPG boss.",
           "Gred got some rizz aint gonna lie."
@@ -424,7 +424,7 @@
         "episode": 10,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 10 Discussion",
         "replies": 6,
-        "views": 199,
+        "views": 204,
         "top": [
           "just leave the planet atp, kotobuki 😭🥀",
           ">\"I didn't get a good look...\" *Ume lied as easily as he breathed*",
@@ -488,7 +488,7 @@
         "episode": 10,
         "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 10 Discussion ",
         "replies": 13,
-        "views": 311,
+        "views": 314,
         "top": [
           "another great episode that is over too fast. the details of electronics killing mana use is a great little world building detail. people having to live in entirely seperate worlds ",
           "WTF CLIFFHANGER???????",
@@ -607,7 +607,7 @@
         "episode": 9,
         "thread": "[Spoilers] Blue Box Season 2 – Episode 9 Discussion",
         "replies": 20,
-        "views": 473,
+        "views": 474,
         "top": [
           "PERVY CHINATSU!",
           "This anime is soooo good. its like atleast 1000 times better than my life. No its like 1000000 times better. I need more of this to escape my miserable reallife xD",
@@ -1225,8 +1225,16 @@
       "last_episode": 10,
       "last_aired_at": 1796544000,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 10,
+      "latest_facts": 6,
+      "beats": [
+        "Esperion enters a difficult match against VANS",
+        "The first-years try to build from the back",
+        "Kiriki creates Esperion's early threat",
+        "Individual quality cannot fix the team's lack of cohesion",
+        "Akiyama prevents the match from getting worse",
+        "Kobayakawa and Fukuda reset the first-years at halftime"
+      ],
       "adaptation": null
     },
     {
@@ -1263,8 +1271,16 @@
       "last_episode": 9,
       "last_aired_at": 1796567400,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 9,
+      "latest_facts": 6,
+      "beats": [
+        "A small Grand Sage is identified as Momo",
+        "Lucy and Aya react badly to Mary being a heroine",
+        "Mary is praised as a top choice",
+        "An evil goddess pushes a provocative move",
+        "The water princess pursues Makoto again",
+        "Fujiyan stands out by the end of the discussion"
+      ],
       "adaptation": null
     },
     {
@@ -1350,8 +1366,15 @@
       "last_episode": 12,
       "last_aired_at": 1797082200,
       "finale": true,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 12,
+      "latest_facts": 5,
+      "beats": [
+        "Leon is defeated and freed from the goddess's ability",
+        "The Zenturen and Demis are relocated",
+        "Dina's true allegiance remains unresolved",
+        "The identity of Ophiuchus stays open",
+        "A major reveal concerns the real Rufas"
+      ],
       "adaptation": null
     },
     {
@@ -1390,8 +1413,13 @@
       "last_episode": 10,
       "last_aired_at": 1796734800,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 10,
+      "latest_facts": 3,
+      "beats": [
+        "Koharu faces the difficulty of service work",
+        "Someone shifts blame to a computer",
+        "Koharu is framed as discovering a new fixation"
+      ],
       "adaptation": null
     },
     {
@@ -1513,7 +1541,7 @@
       "finale": false,
       "told_episode": null,
       "latest_facts": 0,
-      "adaptation": null
+      "adaptation": "anime vs manga: 7 verified changes for ep 7"
     },
     {
       "anilist_id": 212503,
@@ -2179,7 +2207,7 @@
       "show": "A Returner's Magic Should be Special Season 2",
       "episode": 10,
       "aired_at": 1796831100,
-      "tried_at": "2026-12-12T22:29:57+00:00",
+      "tried_at": "2026-12-13T06:40:36+00:00",
       "searched_at": "2026-12-12T05:58:26+00:00",
       "searches": 1,
       "search_result": "found: www.animenewsnetwork.com (found by Tavily)",
@@ -2191,7 +2219,7 @@
       "show": "A Returner's Magic Should be Special Season 2",
       "episode": 9,
       "aired_at": 1796226300,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "206949:10": {
       "show": "Nia Liston: The Merciless Maiden",
@@ -2350,25 +2378,51 @@
       "show": "Aoashi Season 2",
       "episode": 10,
       "aired_at": 1796544000,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "searched_at": "2026-12-13T06:40:36+00:00",
+      "searches": 1,
+      "search_result": "found: www.indiatimes.com (found by Exa)",
+      "facts": [
+        "AS-001",
+        "AS-002",
+        "AS-003",
+        "AS-004",
+        "AS-005",
+        "AS-006"
+      ],
+      "url": "https://www.indiatimes.com/trending/ao-ashi-season-2-episode-10-recap-akiyama-saves-esperion-from-disaster-as-kirikis-individual-brilliance-fails-against-vans/articleshow/136497634.html",
+      "source": "www.indiatimes.com (found by Exa)"
     },
     "191788:9": {
       "show": "Aoashi Season 2",
       "episode": 9,
       "aired_at": 1795939200,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "205896:9": {
       "show": "Full Clearing Another World under a Goddess with Zero Believers",
       "episode": 9,
       "aired_at": 1796567400,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "searched_at": "2026-12-13T06:40:36+00:00",
+      "searches": 1,
+      "search_result": "found: anilist.co (found by Tavily)",
+      "facts": [
+        "FCAW-001",
+        "FCAW-002",
+        "FCAW-003",
+        "FCAW-004",
+        "FCAW-005",
+        "FCAW-006"
+      ],
+      "url": "https://anilist.co/forum/thread/94557",
+      "source": "anilist.co (found by Tavily)"
     },
     "205896:8": {
       "show": "Full Clearing Another World under a Goddess with Zero Believers",
       "episode": 8,
       "aired_at": 1795962600,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "152677:10": {
       "show": "The Detective Is Already Dead Season 2",
@@ -2389,7 +2443,7 @@
       "show": "A Wild Last Boss Appeared! Season 2",
       "episode": 11,
       "aired_at": 1796477400,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "204389:10": {
       "show": "A Wild Last Boss Appeared! Season 2",
@@ -2401,67 +2455,77 @@
       "show": "The Cold Sato-san is Only Sweet to Me",
       "episode": 10,
       "aired_at": 1796734800,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "searched_at": "2026-12-13T06:40:36+00:00",
+      "searches": 1,
+      "search_result": "found: gamefaqs.gamespot.com (found by Exa)",
+      "facts": [
+        "TCSS-001",
+        "TCSS-002",
+        "TCSS-003"
+      ],
+      "url": "https://gamefaqs.gamespot.com/boards/2000121-anime-and-manga-other-titles/81221547",
+      "source": "gamefaqs.gamespot.com (found by Exa)"
     },
     "209502:9": {
       "show": "The Cold Sato-san is Only Sweet to Me",
       "episode": 9,
       "aired_at": 1796130000,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "209219:10": {
       "show": "So What's Wrong with Getting Reborn as a Goblin?",
       "episode": 10,
       "aired_at": 1796648400,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "209219:9": {
       "show": "So What's Wrong with Getting Reborn as a Goblin?",
       "episode": 9,
       "aired_at": 1796043600,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "211778:10": {
       "show": "The World's Strongest Witch",
       "episode": 10,
       "aired_at": 1796821200,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "211778:9": {
       "show": "The World's Strongest Witch",
       "episode": 9,
       "aired_at": 1796216400,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "204011:7": {
       "show": "PSYREN",
       "episode": 7,
       "aired_at": 1796652000,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "204011:6": {
       "show": "PSYREN",
       "episode": 6,
       "aired_at": 1794837600,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "212503:10": {
       "show": "The Iceblade Sorcerer Shall Rule the World II",
       "episode": 10,
       "aired_at": 1796920080,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "212503:9": {
       "show": "The Iceblade Sorcerer Shall Rule the World II",
       "episode": 9,
       "aired_at": 1796315280,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "158871:160": {
       "show": "Pokémon Horizons: The Series",
       "episode": 160,
       "aired_at": 1796378100,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "158871:159": {
       "show": "Pokémon Horizons: The Series",
@@ -2489,7 +2553,7 @@
       "show": "Romelia War Chronicle",
       "episode": 10,
       "aired_at": 1796472000,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "180894:9": {
       "show": "Romelia War Chronicle",
@@ -2501,7 +2565,7 @@
       "show": "A Tale of the Secret Saint",
       "episode": 11,
       "aired_at": 1796475600,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "187402:10": {
       "show": "A Tale of the Secret Saint",
@@ -2513,19 +2577,19 @@
       "show": "FX Fighter Kurumi-chan",
       "episode": 11,
       "aired_at": 1796905800,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "206401:10": {
       "show": "FX Fighter Kurumi-chan",
       "episode": 10,
       "aired_at": 1796301000,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "966:1364": {
       "show": "Shin Chan",
       "episode": 1364,
       "aired_at": 1796455800,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "966:1363": {
       "show": "Shin Chan",
@@ -2537,7 +2601,7 @@
       "show": "The Vermilion Mask",
       "episode": 9,
       "aired_at": 1796459400,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "195571:8": {
       "show": "The Vermilion Mask",
@@ -2549,7 +2613,7 @@
       "show": "Pokémon Horizons: The Series",
       "episode": 161,
       "aired_at": 1796982900,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "178083:11": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -2656,7 +2720,7 @@
       "show": "Even the Student Council Has Its Holes!",
       "episode": 10,
       "aired_at": 1797089400,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "202250:11": {
       "show": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
@@ -2701,46 +2765,58 @@
       "show": "A Wild Last Boss Appeared! Season 2",
       "episode": 12,
       "aired_at": 1797082200,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "searched_at": "2026-12-13T06:40:36+00:00",
+      "searches": 1,
+      "search_result": "found: www.anisearch.jp (found by Exa)",
+      "facts": [
+        "AWLB-001",
+        "AWLB-002",
+        "AWLB-003",
+        "AWLB-004",
+        "AWLB-005"
+      ],
+      "url": "https://www.anisearch.jp/anime/21117,yasei-no-last-boss-ga-arawareta-dai-2-ki/forum/thread/60409,episode-12-a-wild-last-boss-appeared-staffel-2",
+      "source": "www.anisearch.jp (found by Exa)"
     },
     "180894:11": {
       "show": "Romelia War Chronicle",
       "episode": 11,
       "aired_at": 1797076800,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "187402:12": {
       "show": "A Tale of the Secret Saint",
       "episode": 12,
       "aired_at": 1797080400,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "195571:10": {
       "show": "The Vermilion Mask",
       "episode": 10,
       "aired_at": 1797064200,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "966:1365": {
       "show": "Shin Chan",
       "episode": 1365,
       "aired_at": 1797060600,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "209872:11": {
       "show": "Ranma1/2 (2024) Season 3",
       "episode": 11,
       "aired_at": 1797090900,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "209872:10": {
       "show": "Ranma1/2 (2024) Season 3",
       "episode": 10,
       "aired_at": 1796486100,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00"
     }
   },
-  "updated_at": "2026-12-13T06:09:50+00:00",
+  "updated_at": "2026-12-13T06:40:36+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -2945,23 +3021,40 @@
     },
     "209502:10": {
       "show": "The Cold Sato-san is Only Sweet to Me",
-      "episode": 10
+      "episode": 10,
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "209219:10": {
       "show": "So What's Wrong with Getting Reborn as a Goblin?",
-      "episode": 10
+      "episode": 10,
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "211778:10": {
       "show": "The World's Strongest Witch",
-      "episode": 10
+      "episode": 10,
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "204011:7": {
       "show": "PSYREN",
-      "episode": 7
+      "episode": 7,
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "facts": [
+        "PSY-001",
+        "PSY-002",
+        "PSY-003",
+        "PSY-004",
+        "PSY-005",
+        "PSY-006",
+        "PSY-007"
+      ],
+      "url": "https://psyren.fandom.com/wiki/Episode_7",
+      "source": "fan wiki",
+      "changes": 7
     },
     "212503:10": {
       "show": "The Iceblade Sorcerer Shall Rule the World II",
-      "episode": 10
+      "episode": 10,
+      "tried_at": "2026-12-13T06:40:36+00:00"
     },
     "204650:10": {
       "show": "TOUGEN ANKI: Nikko Kegon Falls Arc",
@@ -3081,7 +3174,10 @@
     },
     "204389:12": {
       "show": "A Wild Last Boss Appeared! Season 2",
-      "episode": 12
+      "episode": 12,
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "searched_at": "2026-12-13T06:40:36+00:00",
+      "searches": 1
     },
     "180894:11": {
       "show": "Romelia War Chronicle",
@@ -3105,19 +3201,29 @@
     }
   },
   "last_run": {
-    "at": "2026-12-13T06:09:50+00:00",
-    "only": "Firefly Wedding",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-13T06:40:36+00:00",
+    "only": null,
+    "ingested": {
+      "Aoashi Season 2 ep 10": 6,
+      "Full Clearing Another World under a Goddess with Zero Believers ep 9": 6,
+      "A Wild Last Boss Appeared! Season 2 ep 12": 5,
+      "The Cold Sato-san is Only Sweet to Me ep 10": 3
+    },
+    "searched": [
+      "Aoashi Season 2 ep 10: 6 facts from www.indiatimes.com (found by Exa)",
+      "Full Clearing Another World under a Goddess with Zero Believers ep 9: 6 facts from anilist.co (found by Tavily)",
+      "A Wild Last Boss Appeared! Season 2 ep 12: 5 facts from www.anisearch.jp (found by Exa)",
+      "The Cold Sato-san is Only Sweet to Me ep 10: 3 facts from gamefaqs.gamespot.com (found by Exa)"
+    ],
     "search_budget": {
       "day": "2026-12-13",
-      "used": 3
+      "used": 8
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-13",
-    "used": 3
+    "used": 8
   },
   "bridges": {
     "updated_at": "2026-12-12T22:29:57+00:00",

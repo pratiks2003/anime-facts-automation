@@ -1,0 +1,981 @@
+{
+"anime": "Even the Student Council Has Its Holes!",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/VTRVLnzhl90/maxres1.jpg",
+"source": "AniList",
+"h": "cc5c2f2795d1d9c8",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Two hands bump fists in a friendly gesture against a pink bokeh background.",
+"shot": "close-up",
+"mood": "friendly",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/VTRVLnzhl90/maxres2.jpg",
+"source": "AniList",
+"h": "ececccdac3c3d397",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A green-haired character with a cheerful expression makes a peace sign and says 'You called for me?'.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/VTRVLnzhl90/maxres3.jpg",
+"source": "AniList",
+"h": "203a1e1e067ed88e",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Title card displaying 'Even the Student Council Has Its Holes!' with airing details.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/VTRVLnzhl90/maxresdefault.jpg",
+"source": "AniList",
+"h": "c6525ab2925b5b47",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired girl looks down with a blushing expression while holding a kendama.",
+"shot": "close-up",
+"mood": "shy",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.3
+],
+"described": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/7dd6e18d4d9821b4977af4c5f86b3e73ead0affe.jpg",
+"source": "Shikimori",
+"h": "cdcfcfd793d7dfdf",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A pink-haired girl with heavy dark circles under her eyes looks exhausted.",
+"shot": "close-up",
+"mood": "exhausted",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/aba7132b01ea0107c35f2c4a1b368731b004b55f.jpg",
+"source": "Shikimori",
+"h": "2939110407070133",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character in a school uniform gestures toward a cluttered room while another person looks on.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.6
+],
+"described": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/3fd0d165ffacb202a2d7fb05c5607b045b82bd65.jpg",
+"source": "Shikimori",
+"h": "8606171e9edcc9c8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character wearing a lab coat touches the back of their head while holding papers.",
+"shot": "medium",
+"mood": "thoughtful",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/ff47018aab80bafe02fbb5270a8fd49a28353d52.jpg",
+"source": "Shikimori",
+"h": "f0f0e4e4c6263626",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy in a school uniform gestures while another character looks on from below.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/0d445ee4939461e40a47fad3283bad41d968a51d.jpg",
+"source": "Shikimori",
+"h": "24e4e4e4f6cb8b8b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character grabs their head in frustration or distress with a stressed expression.",
+"shot": "close-up",
+"mood": "stressed",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/bb449d3fb247cefc2689dd1126cd9bf9c72e1ccf.jpg",
+"source": "Shikimori",
+"h": "54d6c38bcbcdd51c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character sits exhausted in front of a massive pile of paperwork and clutter.",
+"shot": "wide",
+"mood": "overwhelmed",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/2c0f151524aa806adfc1d50af45c1c07a854e817.jpg",
+"source": "Shikimori",
+"h": "4fc7d7d797dfd78f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character with a deadpan expression holds a cigarette in their mouth.",
+"shot": "close-up",
+"mood": "dull",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/984946064c772c856a836f9b8787145317d7cbef.jpg",
+"source": "Shikimori",
+"h": "8f9f9797a7f7df9f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy with brown hair and glasses looks startled with wide eyes.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/8fdf398b0d4d6576d5f11d885b3d5df0b74e80e0.jpg",
+"source": "Shikimori",
+"h": "218d8dcecececece",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy in a school uniform stands looking slightly away with a thoughtful expression.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/f62b504a803d025ba31785b47fbba5a81cf64188.jpg",
+"source": "Shikimori",
+"h": "1c193198d89a9ad3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy stands alone in a brightly lit school hallway next to a suggestion box.",
+"shot": "wide",
+"mood": "lonely",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/8fce9c3b05ca481536c09059d777db5c4abf2eae.jpg",
+"source": "Shikimori",
+"h": "9ab2323d2e3e3d2d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy touches the back of his neck nervously while smiling next to a dark-haired girl.",
+"shot": "medium",
+"mood": "nervous",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/e9ec5c6ebf3c0e4093c6fe95160669c4c113cafb.jpg",
+"source": "Shikimori",
+"h": "f0d2d3db9b8dc9c1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A smiling boy in uniform stands next to a green-haired character operating a robotic device.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.5
+],
+"described": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/086ff4d73708bf065235f510efc4f3af54dbb2c9.jpg",
+"source": "Shikimori",
+"h": "41343b3d3c3c3e3e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A green-haired character joyfully raises a hand next to a boy in uniform.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/70c08fec591bbd4841091e1b6d643511ddd8272c.jpg",
+"source": "Shikimori",
+"h": "f1f1c5cbe9fd377d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A green-haired character looks forward with an open mouth and playful expression.",
+"shot": "close-up",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/df29b37de17d0d2f00964dd1c19e3138a76af728.jpg",
+"source": "Shikimori",
+"h": "f8c0c0c0c0c0c0b0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Vermouth"
+],
+"what": "Vermouth looks sideways with a sly and calculating smirk.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/93cc1ef7afc2120890b005a092dfd85aa4dbdaba.jpg",
+"source": "Shikimori",
+"h": "530323d1f121250c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A basketball lies on the floor inside a gymnasium with people practicing in the background.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/e6d1bed1523620ca6f8d3586f5914961446112d2.jpg",
+"source": "Shikimori",
+"h": "36960f1e3377b694",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A green-haired character looks completely shocked and defeated with dizzy eyes and blood coming from the mouth.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/9b91b5f6cb65345351062920bcafe9ab9c3a8aaf.jpg",
+"source": "Shikimori",
+"h": "70747666e6e7e76f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A green-haired character lies face down on the floor covered in mysterious red liquid, while a dark-haired girl looks down from behind.",
+"shot": "medium",
+"mood": "shocking",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.8
+],
+"described": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/8400e95da045587e207fa54f93c32869a43eb8eb.jpg",
+"source": "Shikimori",
+"h": "8c8c0e0e4e0f0f0f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy kneels on the floor, looking down in horror at a large puddle of red liquid.",
+"shot": "medium",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/ead0934429a7d250cde92144fa19d56bab8a7045.jpg",
+"source": "Shikimori",
+"h": "b4b0f0f0e0868fa8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy holds up a pair of underwear bearing a bear design and covered in red stains.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/be75d07fb050ec1969159c3fcef225d632edd158.jpg",
+"source": "Shikimori",
+"h": "e4e62e6632366676",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired girl points frantically and angrily while a boy cowers in fear.",
+"shot": "medium",
+"mood": "angry",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/9b23e1541d75fe115ce2a63b2615dbc3c4b8bab4.jpg",
+"source": "Shikimori",
+"h": "1f1f1f4f69682c2c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired girl has a flushed, embarrassed expression with a hand to her face.",
+"shot": "close-up",
+"mood": "embarrassed",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/fb3cccf77d9fc8528a43a42fd2d1ed66066fa2c4.jpg",
+"source": "Shikimori",
+"h": "3131133333313b1a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy and a girl sit together at a desk reviewing papers covered in writing.",
+"shot": "medium",
+"mood": "studious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/7fa925a12067b562d16345f8485b31e7c08c719b.jpg",
+"source": "Shikimori",
+"h": "e6e7e3cbcbd9ebfb",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A green-haired character waves happily with a cute smile.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/050e2e88f6d4a6561e3087f57767fca38f272198.jpg",
+"source": "Shikimori",
+"h": "8393b195830707c7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A green-haired character sits comfortably on a boy's lap while looking smug.",
+"shot": "medium",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/ca16dc62918f940ab49ee70c7aa80f422b01984e.jpg",
+"source": "Shikimori",
+"h": "0464642026161606",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired girl with a calm expression looks slightly downward.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/f6193dfdb1d670191cc5b5adbe20a6bf1bc06f72.jpg",
+"source": "Shikimori",
+"h": "0606024680938c03",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A green-haired character and a brown-haired girl cheer with enthusiastic expressions.",
+"shot": "medium",
+"mood": "energetic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/e34119be4f6de27a1a6219e4b3f6ba12d9070e6b.jpg",
+"source": "Shikimori",
+"h": "0c3713337bb636f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Several students gather in a music room filled with amplifiers and instruments.",
+"shot": "wide",
+"mood": "lively",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/2644f6992823f234c3e914297053e7f798d8370c.jpg",
+"source": "Shikimori",
+"h": "e8e8f0f121296d6f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Students look into an aquarium containing a snake and fish inside a classroom.",
+"shot": "medium",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/cbda0964a167351b3e4ed0230493d46c50708976.jpg",
+"source": "Shikimori",
+"h": "7d39393193036363",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A girl smiles warmly as she speaks to a boy standing beside her.",
+"shot": "medium",
+"mood": "friendly",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p35",
+"url": "https://shikimori.io/system/screenshots/original/1db52b3a1949468b21f9ad865574e98410ed925b.jpg",
+"source": "Shikimori",
+"h": "ececccecc6ce31c4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a boy's wide, panicked eyes staring through his glasses.",
+"shot": "close-up",
+"mood": "panicked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p36",
+"url": "https://shikimori.io/system/screenshots/original/4b1a88e7d5c16e12e5235ee3dae968c41d05ea7d.jpg",
+"source": "Shikimori",
+"h": "c1c4c49e9e96dede",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An overhead wide shot of two students working at a table filled with craft supplies in a classroom.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true
+},
+{
+"id": "p37",
+"url": "https://shikimori.io/system/screenshots/original/90e1d218424a692371a5337f227111fb8a4c0c9b.jpg",
+"source": "Shikimori",
+"h": "a1a0e4e4e8b098d8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a character's chin and lips with a dark collar.",
+"shot": "close-up",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p38",
+"url": "https://shikimori.io/system/screenshots/original/748dbc0c7661c5e53862225a9d90ea64ddc29da1.jpg",
+"source": "Shikimori",
+"h": "17131d1f9bf6b634",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy and a girl sit at a desk working intently on colorful paperwork.",
+"shot": "medium",
+"mood": "focused",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p39",
+"url": "https://shikimori.io/system/screenshots/original/7927702b682d40ca004a3f82b7c574b3abaace77.jpg",
+"source": "Shikimori",
+"h": "d8c0d2f0f0d0d4d4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired girl leans against a wall looking puzzled or concerned.",
+"shot": "close-up",
+"mood": "concerned",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p40",
+"url": "http://img.youtube.com/vi/j8-fhlIHAXU/maxresdefault.jpg",
+"source": "Official site",
+"h": "bb3b5b79fad27a69",
+"label": "",
+"episode": 9,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "An empty classroom with desks and chairs arranged neatly, with Japanese preview text overlaid.",
+"shot": "setting",
+"mood": "calm",
+"period": "episode 9",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+}
+],
+"people": [
+"Komaro Michinoku",
+"Tan Otori",
+"Arisu Terui",
+"Hisako Kotobuki",
+"Satomi Hiratsuka",
+"Ume Mizunoe"
+],
+"episodes": [
+9
+],
+"general": true,
+"next": 41,
+"updated": "2026-12-13T06:44:52Z"
+}

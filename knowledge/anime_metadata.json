@@ -572,6 +572,75 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Aoashi Season 2",
+      "aliases": [
+        "AOASHI แข้งเด็กหัวใจนักสู้ ซีซัน 2",
+        "Aoashi 2nd Season"
+      ],
+      "anilist_id": 191788,
+      "knowledge_file": "aoashi_season_2.jsonl",
+      "id_prefix": "AS",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "Full Clearing Another World under a Goddess with Zero Believers",
+      "aliases": [
+        "Clear the World Like a Game with the Zero Believer Goddess",
+        "Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku",
+        "พิชิตต่างโลกกับท่านเทพธิดาผู้ไร้สาวก"
+      ],
+      "anilist_id": 205896,
+      "knowledge_file": "full_clearing_another_world_under_a_goddess_with_zero_believers.jsonl",
+      "id_prefix": "FCAW",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "A Wild Last Boss Appeared! Season 2",
+      "aliases": [
+        "Yasei no Last Boss ga Arawareta! 2nd Season",
+        "อุบัติการณ์ลาสบอสสุดแกร่ง ซีซัน 2"
+      ],
+      "anilist_id": 204389,
+      "knowledge_file": "a_wild_last_boss_appeared_season_2.jsonl",
+      "id_prefix": "AWLB",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "The Cold Sato-san is Only Sweet to Me",
+      "aliases": [
+        "ShioAma",
+        "Shiotaiou no Satou-san ga Ore ni dake Amai",
+        "The Salty Koharu Has a Soft Spot for Me",
+        "คุณซาโต้ยอดนักเมิน เธอหวานใส่ผมแค่คนเดียว",
+        "しおあま"
+      ],
+      "anilist_id": 209502,
+      "knowledge_file": "the_cold_sato_san_is_only_sweet_to_me.jsonl",
+      "id_prefix": "TCSS",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "PSYREN",
+      "aliases": [
+        "PSYЯEN",
+        "САЙРЕН"
+      ],
+      "anilist_id": 204011,
+      "knowledge_file": "psyren.jsonl",
+      "id_prefix": "PSY",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

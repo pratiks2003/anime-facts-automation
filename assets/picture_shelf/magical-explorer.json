@@ -1,0 +1,1981 @@
+{
+"anime": "Magical Explorer",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/XqrBfyUNYZs/maxres1.jpg",
+"source": "AniList",
+"h": "1e1f3f2727373733",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A woman with long dark hair smiles with her eyes closed outdoors.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/XqrBfyUNYZs/maxres2.jpg",
+"source": "AniList",
+"h": "f8d8ece4e472dece",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A pale-haired character looks surprised with wide eyes.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/XqrBfyUNYZs/maxres3.jpg",
+"source": "AniList",
+"h": "33b3baf8d8f8f8f0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A star symbol glows against a dark magical sky.",
+"shot": "setting",
+"mood": "mysterious",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/XqrBfyUNYZs/maxresdefault.jpg",
+"source": "AniList",
+"h": "b0303af8f9753c38",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A blonde-haired woman looks ahead with a gentle expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/4848c6e197b5886fe2841b4a8dfefc01a389a83f.jpg",
+"source": "Shikimori",
+"h": "dcdc3cf8f8f1e1b1",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A pink-haired girl stands beneath cherry blossoms with a UI dialog box.",
+"shot": "medium",
+"mood": "peaceful",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/9851fe048c741816c478aa9f946bec43b79b3212.jpg",
+"source": "Shikimori",
+"h": "ffffbfbfb6af8fef",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired young man leans back against a wall looking annoyed.",
+"shot": "medium",
+"mood": "annoyed",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/b9dc81a68c1844002aa620123eb68f907df6b351.jpg",
+"source": "Shikimori",
+"h": "f0f6eeeeeee2d0d0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A young man sits on the floor of a traditional Japanese room.",
+"shot": "wide",
+"mood": "lonely",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.8
+],
+"described": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/69b534092526d56de3595dcd8459ecf90ca62b55.jpg",
+"source": "Shikimori",
+"h": "c9b959999999d9fd",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A close-up shot focusing on a character's purple eye.",
+"shot": "close-up",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/3d0eed4671b3469a8287227c89af00fa5dbe8621.jpg",
+"source": "Shikimori",
+"h": "5b490d0d1d3f3e7e",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A magical forest glowing with bright floating lights.",
+"shot": "setting",
+"mood": "mystical",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/d3afd7d5e8b8a8895a0b979d37d03eefa943e25d.jpg",
+"source": "Shikimori",
+"h": "a864a8a8c88b4b4e",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A scenic view of a waterfall cascading down green cliffs near a castle.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/7826aecf18e0b8988eb9e22b3ec8f42fcca9c305.jpg",
+"source": "Shikimori",
+"h": "090766466667b003",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A character stands on a traditional rooftop looking outward.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/d625307eb60fc62ae61b96a776ed8582adac688e.jpg",
+"source": "Shikimori",
+"h": "cececccccce83313",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A large black dragon with glowing yellow eyes faces forward.",
+"shot": "medium",
+"mood": "intimidating",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/0ffe94269cb0aa9be36e373fca19e18995ba542e.jpg",
+"source": "Shikimori",
+"h": "786e66e3e9f1f1b8",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A close-up on the menacing yellow reptilian eye of a creature.",
+"shot": "close-up",
+"mood": "dangerous",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/f62d36b7797dc79e9737865454f802757e591c03.jpg",
+"source": "Shikimori",
+"h": "e8f8f8eccccccccc",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A character stands in a traditional room holding a paper.",
+"shot": "wide",
+"mood": "thoughtful",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/ad258d41dfb626a2748997acf92b4722eae4f5e6.jpg",
+"source": "Shikimori",
+"h": "64444941c1911111",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A traditional Japanese interior hallway with a household altar.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/ecfaeee10351bcabdcf6a4de20e1172582db9055.jpg",
+"source": "Shikimori",
+"h": "24df5f4f4f4f6f4f",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A young man with brown hair looks forward with wide purple eyes.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/ee7883ac9fe41ca1567fd15784569f26254bfbf8.jpg",
+"source": "Shikimori",
+"h": "84c4d29b9b9a9b16",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A young man walks down a traditional indoor hallway.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/cd2630c875721c73b7f71194199aa9a748d3f374.jpg",
+"source": "Shikimori",
+"h": "5c98988a9ab8f2f2",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A clean modern kitchen inside a traditional home.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.8
+],
+"described": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/412d97d5aa583985ec4dfbfbc456280ab70a6c7e.jpg",
+"source": "Shikimori",
+"h": "f3f0e0e0e0e8e8b0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Chopsticks stirring a bowl of warm instant ramen noodles.",
+"shot": "object",
+"mood": "appetizing",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/1b40b655417d5d7e5d04ca3222241fe33d6be706.jpg",
+"source": "Shikimori",
+"h": "b2b2aae8e84d4d8e",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A character viewed from behind, sitting at a table by a window.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/6f905840d015c9ce41c7343276105038a2fce3db.jpg",
+"source": "Shikimori",
+"h": "29b8383858f8b0b0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a character smiling slightly with a red scarf.",
+"shot": "close-up",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/8313a406f19fb67e3224a3288dd0f78538bd92aa.jpg",
+"source": "Shikimori",
+"h": "4698cbcb09484049",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A young man looks panicked and frustrated while gesturing with his hands.",
+"shot": "close-up",
+"mood": "panicked",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/fd39145cf8d64c39af925cb2cb3aa88d81802a3d.jpg",
+"source": "Shikimori",
+"h": "1e5eda2a26173be3",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A green magical creature walking through grassy terrain.",
+"shot": "medium",
+"mood": "mystical",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/69531d632ae3cc9e09e9a99b95e0cb82826b22d5.jpg",
+"source": "Shikimori",
+"h": "59089c8e9d997131",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A character lies flat on their back on the floor, looking defeated.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/036a8970f0bd7d337c591a0e19d5ffeab9dcea47.jpg",
+"source": "Shikimori",
+"h": "f0f2f37373716562",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A character points finger-guns playfully with magic sparkling off it.",
+"shot": "medium",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/bf88e63876943ccb541ee0c2df6bc2199ddca5b7.jpg",
+"source": "Shikimori",
+"h": "814b4b0b0f1f1696",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Two characters look up at a futuristic landmark tower outdoors.",
+"shot": "wide",
+"mood": "wonder",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/aab5cd4e7325306827f4f07d0ccb800f145ab3cf.jpg",
+"source": "Shikimori",
+"h": "8a3aa8a5a5a1a3a7",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A woman with dark purple hair smiles gently indoors.",
+"shot": "close-up",
+"mood": "gentle",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/68efc297bb52c72ee7ef403736bca2e6945b6af8.jpg",
+"source": "Shikimori",
+"h": "58098be8a8181c26",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A high-angle view of a futuristic city with tall crystal-like towers.",
+"shot": "setting",
+"mood": "grand",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/e067641e7e6efd91c7e48ef3ed577cdad6941dcb.jpg",
+"source": "Shikimori",
+"h": "a4dcbcbc9b95d898",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "An upscale banquet hall with elegantly dressed attendees.",
+"shot": "wide",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/8dd03af908ad18bffabf34b84f41cfed4be1c441.jpg",
+"source": "Shikimori",
+"h": "d4f0f1f1f1f1e1e1",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "An elf-like woman with long blonde hair and green eyes poses gracefully.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/8938dbca4720ed00f647e312e0ece275c80fdab3.jpg",
+"source": "Shikimori",
+"h": "1717d6d45454d4d4",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A man in a suit aims a futuristic handgun directly forward.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/85e948c03b471f722e263f94c37ac8440c0d0c08.jpg",
+"source": "Shikimori",
+"h": "3030140616133337",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A green-haired maid character holds a weapon with a stern look.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/45e4f09d97b540da9901bd54aef084edf7d3d609.jpg",
+"source": "Shikimori",
+"h": "8a0e2a3226260c41",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A close-up of an elf character with blonde hair and green eyes.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/35b60180fc8b649ac7ddb275ab28ddcce28de486.jpg",
+"source": "Shikimori",
+"h": "edccccc9e96969e0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a young man's face with a confident smile.",
+"shot": "close-up",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p35",
+"url": "https://static.wikia.nocookie.net/magiex/images/6/6b/Magicalexplorer-chara-nanami-anime.png/revision/latest?cb=20260626161147",
+"source": "Fan wiki",
+"h": "70f0f0f0f0e07030",
+"label": "Nanami",
+"episode": null,
+"size": [
+1047,
+1480
+],
+"colour": false,
+"who": [
+"Nanami",
+"Ken Ryuguji"
+],
+"what": "Ken Ryuguji (Draken) stares forward with a neutral expression outdoors.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true
+},
+{
+"id": "p36",
+"url": "https://static.wikia.nocookie.net/magiex/images/3/36/Magicalexplorer-chara-nanami.jpg/revision/latest?cb=20250113011649",
+"source": "Fan wiki",
+"h": "6361003a130654f0",
+"label": "Nanami",
+"episode": null,
+"size": [
+1952,
+2156
+],
+"colour": true,
+"who": [
+"Nanami"
+],
+"what": "Nanami in a maid outfit looking surprised against a sky and clouds background.",
+"shot": "medium",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.49,
+0.44
+],
+"described": true
+},
+{
+"id": "p37",
+"url": "https://static.wikia.nocookie.net/magiex/images/9/99/Magicalexplorer-charactervisual-nanami.jpg/revision/latest?cb=20260822171910",
+"source": "Fan wiki",
+"h": "55b54e560d0a0e8e",
+"label": "Nanami",
+"episode": null,
+"size": [
+1500,
+2120
+],
+"colour": true,
+"who": [
+"Nanami"
+],
+"what": "Nanami posing in a maid outfit against a purple star background with Japanese text.",
+"shot": "",
+"mood": "cheerful",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.35
+],
+"described": true
+},
+{
+"id": "p38",
+"url": "https://static.wikia.nocookie.net/magiex/images/0/02/Nanami-Full.jpg/revision/latest?cb=20211226180520",
+"source": "Fan wiki",
+"h": "0c0e0e1f0f1c1c1c",
+"label": "Nanami",
+"episode": null,
+"size": [
+2605,
+3691
+],
+"colour": true,
+"who": [
+"Nanami",
+"Hot Pants"
+],
+"what": "Hot Pants stands with hands on hips against a white background.",
+"shot": "wide",
+"mood": "confident",
+"period": "Steel Ball Run",
+"quality": "",
+"focus": [
+0.55,
+0.15
+],
+"described": true
+},
+{
+"id": "p39",
+"url": "https://static.wikia.nocookie.net/magiex/images/0/09/Magicalexplorer-chara-nanami-manga.jpg/revision/latest?cb=20250113011726",
+"source": "Fan wiki",
+"h": "070317b07561690c",
+"label": "Nanami",
+"episode": null,
+"size": [
+1148,
+1625
+],
+"colour": true,
+"who": [
+"Nanami"
+],
+"what": "Nanami in a maid outfit holding her hands near her face outdoors.",
+"shot": "close-up",
+"mood": "gentle",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.38
+],
+"described": true
+},
+{
+"id": "p40",
+"url": "https://static.wikia.nocookie.net/magiex/images/e/ec/Magicalexplorer-charactervisual-nanami-mini.jpg/revision/latest?cb=20260923173424",
+"source": "Fan wiki",
+"h": "6cf686898c8c8a23",
+"label": "Nanami",
+"episode": null,
+"size": [
+1200,
+1200
+],
+"colour": true,
+"who": [
+"Nanami"
+],
+"what": "Chibi version of Nanami in a maid outfit on a pink promotional poster with text and airdate.",
+"shot": "medium",
+"mood": "cute",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.28
+],
+"described": true
+},
+{
+"id": "p41",
+"url": "https://static.wikia.nocookie.net/magiex/images/b/bd/LN_V12_02_-_Clean.jpg/revision/latest?cb=20260316214025",
+"source": "Fan wiki",
+"h": "4c56c0c5cd435919",
+"label": "Nanami",
+"episode": null,
+"size": [
+2549,
+3390
+],
+"colour": true,
+"who": [
+"Nanami"
+],
+"what": "Nanami wearing a detective-style hat and trench coat in an urban setting.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.44,
+0.39
+],
+"described": true
+},
+{
+"id": "p42",
+"url": "https://static.wikia.nocookie.net/magiex/images/c/c3/LN_V14_03_-_Clean.jpg/revision/latest?cb=20260927001844",
+"source": "Fan wiki",
+"h": "1e3333131f1f5d0c",
+"label": "Nanami",
+"episode": null,
+"size": [
+2549,
+3390
+],
+"colour": true,
+"who": [
+"Nanami"
+],
+"what": "Nanami with a tan skin tone wearing a white shirt and school skirt holding a blue bag.",
+"shot": "medium",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.48,
+0.35
+],
+"described": true
+},
+{
+"id": "p43",
+"url": "https://static.wikia.nocookie.net/magiex/images/3/31/Ludivine-Design-01.jpg/revision/latest?cb=20211226174029",
+"source": "Fan wiki",
+"h": "2a2254545c5d1c56",
+"label": "Ludivine Marie-Ange de la Trèfle",
+"episode": null,
+"size": [
+768,
+851
+],
+"colour": true,
+"who": [
+"Ludivine Marie-Ange de la Trèfle"
+],
+"what": "Character sheet showing Ludivine Marie-Ange de la Trèfle in various outfits and facial expressions.",
+"shot": "group",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p44",
+"url": "https://static.wikia.nocookie.net/magiex/images/7/7f/Magicalexplorer-chara-ludie-manga.jpg/revision/latest?cb=20250113020307",
+"source": "Fan wiki",
+"h": "7c6f6aae6731b929",
+"label": "Ludivine Marie-Ange de la Trèfle",
+"episode": null,
+"size": [
+1448,
+1908
+],
+"colour": true,
+"who": [
+"Ludivine Marie-Ange de la Trèfle"
+],
+"what": "Ludivine Marie-Ange de la Trèfle smiling outdoors with blonde hair and school uniform.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.35
+],
+"described": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/magiex/images/6/62/Magicalexplorer-charactervisual-ludie.jpg/revision/latest?cb=20260812193521",
+"source": "Fan wiki",
+"h": "75ad0f47150a068e",
+"label": "Ludivine Marie-Ange de la Trèfle",
+"episode": null,
+"size": [
+1500,
+2120
+],
+"colour": true,
+"who": [
+"Ludivine Marie-Ange de la Trèfle"
+],
+"what": "Ludivine Marie-Ange de la Trèfle posing on a background with green stars and Japanese text.",
+"shot": "",
+"mood": "cheerful",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.38
+],
+"described": true
+},
+{
+"id": "p46",
+"url": "https://static.wikia.nocookie.net/magiex/images/8/85/LN_V1_09.jpg/revision/latest?cb=20211215115540",
+"source": "Fan wiki",
+"h": "686c4feae6f3b189",
+"label": "Ludivine Marie-Ange de la Trèfle",
+"episode": null,
+"size": [
+1200,
+1800
+],
+"colour": false,
+"who": [
+"Ludivine Marie-Ange de la Trèfle"
+],
+"what": "Monochrome sketch-like illustration of Ludivine Marie-Ange de la Trèfle looking surprised.",
+"shot": "medium",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.39
+],
+"described": true
+},
+{
+"id": "p47",
+"url": "https://static.wikia.nocookie.net/magiex/images/0/02/LN_V1_14.jpg/revision/latest?cb=20211215115542",
+"source": "Fan wiki",
+"h": "79f1f1a9cdd474c6",
+"label": "Ludivine Marie-Ange de la Trèfle",
+"episode": null,
+"size": [
+1200,
+1800
+],
+"colour": false,
+"who": [
+"Ludivine Marie-Ange de la Trèfle"
+],
+"what": "Monochrome close-up of Ludivine Marie-Ange de la Trèfle blushing and smiling.",
+"shot": "close-up",
+"mood": "shy",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.42
+],
+"described": true
+},
+{
+"id": "p48",
+"url": "https://static.wikia.nocookie.net/magiex/images/e/e2/LN_V1_15.jpg/revision/latest?cb=20211215115541",
+"source": "Fan wiki",
+"h": "7850f3e1f2d6cc61",
+"label": "Ludivine Marie-Ange de la Trèfle",
+"episode": null,
+"size": [
+1200,
+1800
+],
+"colour": false,
+"who": [
+"Ludivine Marie-Ange de la Trèfle"
+],
+"what": "Monochrome illustration of two characters embracing.",
+"shot": "medium",
+"mood": "tender",
+"period": "",
+"quality": "",
+"focus": [
+0.56,
+0.45
+],
+"described": true
+},
+{
+"id": "p49",
+"url": "https://static.wikia.nocookie.net/magiex/images/7/70/LN_V4_07.jpeg/revision/latest?cb=20211215115601",
+"source": "Fan wiki",
+"h": "21e0e4e426560044",
+"label": "Ludivine Marie-Ange de la Trèfle",
+"episode": null,
+"size": [
+1440,
+2044
+],
+"colour": false,
+"who": [
+"Ludivine Marie-Ange de la Trèfle"
+],
+"what": "Monochrome illustration of Ludivine Marie-Ange de la Trèfle holding a cup.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.48,
+0.38
+],
+"described": true
+},
+{
+"id": "p50",
+"url": "https://static.wikia.nocookie.net/magiex/images/4/41/Magicalexplorer-chara-yukine-anime.png/revision/latest?cb=20260622042903",
+"source": "Fan wiki",
+"h": "707070e8dcd8d0d8",
+"label": "Yukine Mizumori",
+"episode": null,
+"size": [
+1100,
+1371
+],
+"colour": true,
+"who": [
+"Yukine Mizumori"
+],
+"what": "Yukine Mizumori standing in a white kimono and dark hakama against a dark background.",
+"shot": "",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.38
+],
+"described": true
+},
+{
+"id": "p51",
+"url": "https://static.wikia.nocookie.net/magiex/images/f/ff/Magicalexplorer-chara-yukine-manga.jpg/revision/latest?cb=20250113012442",
+"source": "Fan wiki",
+"h": "0f1b193164e6c6c3",
+"label": "Yukine Mizumori",
+"episode": null,
+"size": [
+2406,
+3427
+],
+"colour": true,
+"who": [
+"Yukine Mizumori"
+],
+"what": "Yukine Mizumori looking back over her shoulder outdoors with long dark hair.",
+"shot": "medium",
+"mood": "gentle",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.38
+],
+"described": true
+},
+{
+"id": "p52",
+"url": "https://static.wikia.nocookie.net/magiex/images/8/8a/Magicalexplorer-charactervisual-yukine.jpg/revision/latest?cb=20260822171855",
+"source": "Fan wiki",
+"h": "34468b8d4f9f9f8e",
+"label": "Yukine Mizumori",
+"episode": null,
+"size": [
+1200,
+1696
+],
+"colour": true,
+"who": [
+"Yukine Mizumori"
+],
+"what": "Yukine Mizumori in a white kimono and dark hakama with a blue star pattern background.",
+"shot": "",
+"mood": "confident",
+"period": "",
+"quality": "text",
+"focus": [
+0.52,
+0.35
+],
+"described": true
+},
+{
+"id": "p53",
+"url": "https://static.wikia.nocookie.net/magiex/images/3/31/Magicalexplorer-charactervisual-yukine-mini.jpg/revision/latest?cb=20260923173312",
+"source": "Fan wiki",
+"h": "5c8e9e9e9f8e8e23",
+"label": "Yukine Mizumori",
+"episode": null,
+"size": [
+1360,
+1360
+],
+"colour": true,
+"who": [
+"Yukine Mizumori"
+],
+"what": "Chibi promotional poster featuring Yukine Mizumori with text and release date.",
+"shot": "medium",
+"mood": "cute",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.32
+],
+"described": true
+},
+{
+"id": "p54",
+"url": "https://static.wikia.nocookie.net/magiex/images/a/a7/Magicalexplorer-chara-yukine.jpg/revision/latest?cb=20250113012704",
+"source": "Fan wiki",
+"h": "1e575340183ca60c",
+"label": "Yukine Mizumori",
+"episode": null,
+"size": [
+988,
+1328
+],
+"colour": true,
+"who": [
+"Yukine Mizumori"
+],
+"what": "Yukine Mizumori in a white kimono surrounded by cherry blossoms.",
+"shot": "medium",
+"mood": "serene",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.38
+],
+"described": true
+},
+{
+"id": "p55",
+"url": "https://static.wikia.nocookie.net/magiex/images/d/db/Yukine-Design-01.jpg/revision/latest?cb=20211226174630",
+"source": "Fan wiki",
+"h": "1d2d6d6d6d6d4d6d",
+"label": "Yukine Mizumori",
+"episode": null,
+"size": [
+768,
+986
+],
+"colour": true,
+"who": [
+"Yukine Mizumori"
+],
+"what": "Character design sheet showing Yukine Mizumori in uniform, kimono, and face expressions.",
+"shot": "group",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p56",
+"url": "https://static.wikia.nocookie.net/magiex/images/9/95/LN_V4_04.jpeg/revision/latest?cb=20211215115559",
+"source": "Fan wiki",
+"h": "038b098b870e1351",
+"label": "Yukine Mizumori",
+"episode": null,
+"size": [
+1440,
+1836
+],
+"colour": true,
+"who": [
+"Yukine Mizumori"
+],
+"what": "Yukine Mizumori lying down in a dark top with a red ribbon looking flustered.",
+"shot": "medium",
+"mood": "flustered",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.32
+],
+"described": true
+},
+{
+"id": "p57",
+"url": "https://static.wikia.nocookie.net/magiex/images/f/f9/Magicalexplorer-chara-kousuke-anime.png/revision/latest?cb=20260326231839",
+"source": "Fan wiki",
+"h": "7070e8e0f0d0868a",
+"label": "Kousuke Takioto",
+"episode": null,
+"size": [
+1100,
+1480
+],
+"colour": true,
+"who": [
+"Kousuke Takioto"
+],
+"what": "A young man with a red scarf poses with a slight grin.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true
+},
+{
+"id": "p58",
+"url": "https://static.wikia.nocookie.net/magiex/images/b/b0/Magicalexplorer-chara-kousuke.jpg/revision/latest?cb=20250112235515",
+"source": "Fan wiki",
+"h": "0e161734e2f3d21c",
+"label": "Kousuke Takioto",
+"episode": null,
+"size": [
+1388,
+1936
+],
+"colour": true,
+"who": [
+"Kousuke Takioto"
+],
+"what": "A young man wearing a grey jacket and red scarf is smiling.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p59",
+"url": "https://static.wikia.nocookie.net/magiex/images/3/31/Magicalexplorer-charactervisual-kousuke.jpg/revision/latest?cb=20260801170422",
+"source": "Fan wiki",
+"h": "544e933b4b5b1717",
+"label": "Kousuke Takioto",
+"episode": null,
+"size": [
+2000,
+2827
+],
+"colour": true,
+"who": [
+"Kousuke Takioto"
+],
+"what": "A young man stands in front of a red star pattern background.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p60",
+"url": "https://static.wikia.nocookie.net/magiex/images/8/88/Magicalexplorer-charactervisual-kousuke-mini.jpg/revision/latest?cb=20260912154038",
+"source": "Fan wiki",
+"h": "4e8e363733038723",
+"label": "Kousuke Takioto",
+"episode": null,
+"size": [
+1360,
+1360
+],
+"colour": true,
+"who": [
+"Kousuke Takioto"
+],
+"what": "A chibi version of a male character wearing giant red boxing gloves.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p61",
+"url": "https://static.wikia.nocookie.net/magiex/images/7/72/Magicalexplorer-chara-kousuke-manga.jpg/revision/latest?cb=20250112235536",
+"source": "Fan wiki",
+"h": "0c0c14c9cc24d014",
+"label": "Kousuke Takioto",
+"episode": null,
+"size": [
+1323,
+1323
+],
+"colour": true,
+"who": [
+"Kousuke Takioto"
+],
+"what": "A dark-haired man with a red scarf uses magic with glowing particles.",
+"shot": "action",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p62",
+"url": "https://static.wikia.nocookie.net/magiex/images/3/34/Kousuke-Design-01.jpg/revision/latest?cb=20211226174437",
+"source": "Fan wiki",
+"h": "1a0e6aa969698949",
+"label": "Kousuke Takioto",
+"episode": null,
+"size": [
+768,
+702
+],
+"colour": true,
+"who": [
+"Kousuke Takioto"
+],
+"what": "Character concept art showing different poses and facial expressions of a male character.",
+"shot": "group",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p63",
+"url": "https://static.wikia.nocookie.net/magiex/images/f/fb/LN_V1_13.jpg/revision/latest?cb=20211215115541",
+"source": "Fan wiki",
+"h": "0627070603035f58",
+"label": "Kousuke Takioto",
+"episode": null,
+"size": [
+1200,
+1800
+],
+"colour": false,
+"who": [
+"Kousuke Takioto"
+],
+"what": "A grayscale illustration of a dynamic action pose with speed lines.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p64",
+"url": "https://static.wikia.nocookie.net/magiex/images/2/24/LN_V3_10.5.png/revision/latest?cb=20220508105354",
+"source": "Fan wiki",
+"h": "0101033cbcb23313",
+"label": "Kousuke Takioto",
+"episode": null,
+"size": [
+1535,
+2162
+],
+"colour": false,
+"who": [
+"Kousuke Takioto"
+],
+"what": "A manga panel showing a character sitting down in a dramatic pose.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p65",
+"url": "https://static.wikia.nocookie.net/magiex/images/b/b8/Magicalexplorer-charactervisual-marino-mini.jpg/revision/latest?cb=20260923173532",
+"source": "Fan wiki",
+"h": "4c9e97978e8e8a23",
+"label": "Marino Hanamura",
+"episode": null,
+"size": [
+1360,
+1360
+],
+"colour": true,
+"who": [
+"Marino Hanamura"
+],
+"what": "Chibi promotional poster of Marino Hanamura in a business suit with airdate text.",
+"shot": "medium",
+"mood": "cute",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.32
+],
+"described": true
+},
+{
+"id": "p66",
+"url": "https://static.wikia.nocookie.net/magiex/images/9/9b/Marino_1.jpg/revision/latest?cb=20220403041849",
+"source": "Fan wiki",
+"h": "0c9632135359938b",
+"label": "Marino Hanamura",
+"episode": null,
+"size": [
+812,
+963
+],
+"colour": true,
+"who": [
+"Marino Hanamura"
+],
+"what": "Marino Hanamura smiling outdoors in a pinstripe business suit with a pendant necklace.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.35
+],
+"described": true
+},
+{
+"id": "p67",
+"url": "https://static.wikia.nocookie.net/magiex/images/c/c4/Marino-Design-01.jpg/revision/latest?cb=20211226175212",
+"source": "Fan wiki",
+"h": "607379696b6d6969",
+"label": "Marino Hanamura",
+"episode": null,
+"size": [
+768,
+898
+],
+"colour": true,
+"who": [
+"Marino Hanamura"
+],
+"what": "Character design sheet for Marino Hanamura showing different angles and expressions.",
+"shot": "group",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p68",
+"url": "https://static.wikia.nocookie.net/magiex/images/e/e0/Magicalexplorer-chara-marino.jpg/revision/latest?cb=20250113013051",
+"source": "Fan wiki",
+"h": "0e1a133b191d1315",
+"label": "Marino Hanamura",
+"episode": null,
+"size": [
+490,
+744
+],
+"colour": true,
+"who": [
+"Marino Hanamura"
+],
+"what": "Close-up portrait of Marino Hanamura smiling in a pinstripe suit against a pink floral background.",
+"shot": "close-up",
+"mood": "gentle",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.35
+],
+"described": true
+},
+{
+"id": "p69",
+"url": "https://static.wikia.nocookie.net/magiex/images/c/c0/LN_V4_05.jpg/revision/latest?cb=20211215115558",
+"source": "Fan wiki",
+"h": "c69a981a48484060",
+"label": "Marino Hanamura",
+"episode": null,
+"size": [
+2021,
+2346
+],
+"colour": false,
+"who": [
+"Marino Hanamura"
+],
+"what": "Monochrome illustration of Marino Hanamura wearing lace lingerie and a robe.",
+"shot": "medium",
+"mood": "intimate",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.38
+],
+"described": true
+},
+{
+"id": "p70",
+"url": "https://static.wikia.nocookie.net/magiex/images/a/a9/LN_V1_08.jpg/revision/latest?cb=20211215115538",
+"source": "Fan wiki",
+"h": "043032383c381890",
+"label": "Marino Hanamura",
+"episode": null,
+"size": [
+1000,
+1500
+],
+"colour": false,
+"who": [
+"Marino Hanamura"
+],
+"what": "A grayscale scene of two characters talking indoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p71",
+"url": "https://static.wikia.nocookie.net/magiex/images/1/19/LN_V1_02_-_JP.jpg/revision/latest?cb=20211215115545",
+"source": "Fan wiki",
+"h": "6765516140817174",
+"label": "Marino Hanamura",
+"episode": null,
+"size": [
+1400,
+993
+],
+"colour": true,
+"who": [
+"Marino Hanamura"
+],
+"what": "A colorful promotional illustration featuring a group of main characters together.",
+"shot": "group",
+"mood": "vibrant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p72",
+"url": "https://static.wikia.nocookie.net/magiex/images/2/2f/Magicalexplorer-chara-hatsumi-anime.png/revision/latest?cb=20260828124221",
+"source": "Fan wiki",
+"h": "707070e8c8c8cccc",
+"label": "Hatsumi Hanamura",
+"episode": null,
+"size": [
+1100,
+1452
+],
+"colour": true,
+"who": [
+"Hatsumi Hanamura"
+],
+"what": "Two silhouettes walking down a sunlit stone corridor away from the camera.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p73",
+"url": "https://static.wikia.nocookie.net/magiex/images/2/23/Magicalexplorer-charactervisual-hatsumi-mini.jpg/revision/latest?cb=20260927005630",
+"source": "Fan wiki",
+"h": "6c8e9696898c8a23",
+"label": "Hatsumi Hanamura",
+"episode": null,
+"size": [
+1200,
+1200
+],
+"colour": true,
+"who": [
+"Hatsumi Hanamura"
+],
+"what": "Chibi promotional poster of Hatsumi Hanamura holding a plate of food with airdate text.",
+"shot": "medium",
+"mood": "cute",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.32
+],
+"described": true
+},
+{
+"id": "p74",
+"url": "https://static.wikia.nocookie.net/magiex/images/1/13/Magicalexplorer-chara-hatsumi-manga.jpg/revision/latest?cb=20250113014422",
+"source": "Fan wiki",
+"h": "0c0e360e6f6521e4",
+"label": "Hatsumi Hanamura",
+"episode": null,
+"size": [
+938,
+1216
+],
+"colour": true,
+"who": [
+"Hatsumi Hanamura"
+],
+"what": "Hatsumi Hanamura wearing a turtleneck sweater and white coat, touching her hair.",
+"shot": "medium",
+"mood": "gentle",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.38
+],
+"described": true
+},
+{
+"id": "p75",
+"url": "https://static.wikia.nocookie.net/magiex/images/1/1d/Hatsumi-Design-01.jpg/revision/latest?cb=20211226175528",
+"source": "Fan wiki",
+"h": "5b5b5b5d5d545c5a",
+"label": "Hatsumi Hanamura",
+"episode": null,
+"size": [
+768,
+784
+],
+"colour": true,
+"who": [
+"Hatsumi Hanamura"
+],
+"what": "Character design sheet for Hatsumi Hanamura showing various outfits and head sketches.",
+"shot": "group",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p76",
+"url": "https://static.wikia.nocookie.net/magiex/images/d/d7/Magicalexplorer-chara-hatsumi.jpg/revision/latest?cb=20250113014354",
+"source": "Fan wiki",
+"h": "1c262e3d1d9bd3de",
+"label": "Hatsumi Hanamura",
+"episode": null,
+"size": [
+548,
+872
+],
+"colour": true,
+"who": [
+"Hatsumi Hanamura"
+],
+"what": "Hatsumi Hanamura in a beige turtleneck and white lab coat against a cherry blossom background.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.38
+],
+"described": true
+},
+{
+"id": "p77",
+"url": "https://static.wikia.nocookie.net/magiex/images/c/c9/LN_V1_10.jpg/revision/latest?cb=20211215115539",
+"source": "Fan wiki",
+"h": "0f1715091109091b",
+"label": "Hatsumi Hanamura",
+"episode": null,
+"size": [
+1200,
+1800
+],
+"colour": false,
+"who": [
+"Hatsumi Hanamura"
+],
+"what": "Monochrome illustration of Hatsumi Hanamura wearing a large white shirt.",
+"shot": "medium",
+"mood": "soft",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.35
+],
+"described": true
+},
+{
+"id": "p78",
+"url": "https://static.wikia.nocookie.net/magiex/images/9/99/LN_V6_05_-_JP.jpg/revision/latest?cb=20220419070923",
+"source": "Fan wiki",
+"h": "1111c0c0c808b4e4",
+"label": "Hatsumi Hanamura",
+"episode": null,
+"size": [
+1136,
+1449
+],
+"colour": true,
+"who": [
+"Hatsumi Hanamura"
+],
+"what": "Hatsumi Hanamura in a nightgown holding a small chibi character in bed at night.",
+"shot": "medium",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.35
+],
+"described": true
+}
+],
+"people": [
+"Nanami",
+"Ludivine Marie-Ange de la Trèfle",
+"Yukine Mizumori",
+"Kousuke Takioto",
+"Marino Hanamura",
+"Hatsumi Hanamura"
+],
+"episodes": [
+12
+],
+"general": true,
+"next": 79,
+"updated": "2026-12-13T06:45:47Z"
+}

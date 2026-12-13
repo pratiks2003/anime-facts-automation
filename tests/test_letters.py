@@ -951,3 +951,35 @@ class LookMomentTest(unittest.TestCase):
         self.assertAlmostEqual(5.35, look_moment(self.lines(), 1, 30))   # a long pause: just after the line, as before
         self.assertAlmostEqual(9.35, look_moment(self.lines(), 2, 30))
         self.assertAlmostEqual(7.7, look_moment(self.lines(), 2, 10))    # before Kon walks in
+
+
+class QualityStopTest(unittest.TestCase):
+    """A letter the critic would not confirm is marked Failed in Salesforce, but the GitHub run stays green."""
+
+    def test_quality_stop_is_green_and_breakage_is_red(self):
+        from pipeline import run_reel
+        from pipeline.letter_reel import LetterReviewError
+
+        self.assertIn(LetterReviewError.__name__, run_reel.QUALITY_STOPS)
+        self.assertNotIn("RuntimeError", run_reel.QUALITY_STOPS)
+
+
+class SplitLongLineTest(unittest.TestCase):
+    def test_a_line_slightly_too_long_is_split_at_a_pause_not_thrown_away(self):
+        from video.letters import spec
+
+        notes = []
+        raw = [{"text": "You kept me from losing myself in that fight, and I hated how calmly you did it, as if it cost "
+                        "you nothing at all, Lent.", "picture": "p3", "fact_ids": ["A"]}, {"text": "Short."}]
+        out = spec.split_long(raw, notes)
+        self.assertEqual(3, len(out))
+        self.assertTrue(all(len(x["text"]) <= spec.MAX_LINE for x in out))
+        self.assertEqual(["A"], out[1]["fact_ids"])
+        self.assertTrue(out[1]["text"][0].islower())   # a clause break keeps its small letter
+        self.assertEqual(1, len(notes))
+
+    def test_no_split_when_the_letter_is_full(self):
+        from video.letters import spec
+
+        raw = [{"text": "x " * 70}] + [{"text": "ok"}] * (spec.MAX_LINES - 1)
+        self.assertEqual(spec.MAX_LINES, len(spec.split_long(raw, [])))

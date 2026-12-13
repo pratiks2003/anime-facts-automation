@@ -695,7 +695,16 @@ def main(argv=None) -> int:
             sf.reel_update(args.content_id, Status__c="Failed", Error_Message__c=message)
         except Exception as cb_exc:  # never hide the original failure
             log(f"warning: failure callback also failed ({cb_exc})")
+            return 1
+        if type(exc).__name__ in QUALITY_STOPS:
+            # the critic would not confirm the facts of any draft: the Reel is marked Failed above and the bank makes
+            # another. That is the quality check working, not a broken run, so the GitHub run stays green (13 Dec).
+            log("quality stop, not a breakage: the Reel is marked Failed and the bank makes another")
+            return 0
         return 1
+
+
+QUALITY_STOPS = ("LetterReviewError",)
 
 
 if __name__ == "__main__":

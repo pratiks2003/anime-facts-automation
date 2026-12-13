@@ -59,6 +59,43 @@ def clean_say(say: str, text: str) -> str:
     return " ".join(kept.split()) if words(kept) == words(text) else text
 
 
+def split_long(raw: list, notes: list) -> list:
+    """A line over MAX_LINE is split in two at a sentence or clause break when both halves fit and the letter stays at
+    MAX_LINES or fewer; the halves keep the line's picture, facts and feeling. 13 Dec: two of five drafts were thrown
+    away for a line 2-6 characters too long, and the Reel failed with no usable letter."""
+    out = []
+    room = MAX_LINES - sum(1 for ln in raw if isinstance(ln, dict))
+    for ln in raw:
+        text = " ".join(TAG_RE.sub(" ", str(ln.get("text") or "")).split()) if isinstance(ln, dict) else ""
+        if len(text) <= MAX_LINE or room <= 0:
+            out.append(ln)
+            continue
+        best = None
+        for mark in (". ", "! ", "? ", "; ", " - ", ": ", ", "):
+            for m in re.finditer(re.escape(mark), text):
+                cut = m.start() + len(mark.rstrip())
+                a, b = text[:cut].strip(), text[cut:].strip()
+                if a and b and len(a) <= MAX_LINE and len(b) <= MAX_LINE:
+                    score = abs(len(a) - len(b))
+                    if best is None or score < best[0]:
+                        best = (score, a, b, mark)
+            if best:
+                break
+        if not best:
+            out.append(ln)
+            continue
+        _, a, b, mark = best
+        if mark.strip() in ".!?":
+            b = b[0].upper() + b[1:]
+        first = dict(ln, text=a)
+        second = dict(ln, text=b, cuts=[])
+        first["cuts"] = []
+        out += [first, second]
+        room -= 1
+        notes.append(f"a {len(text)}-character line was split in two at a pause")
+    return out
+
+
 def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) -> Tuple[dict, List[str]]:
     """(letter, notes). Raises LetterError when it cannot be used; notes list the mechanical repairs made."""
     d = parse(raw)
@@ -91,7 +128,7 @@ def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) ->
     if len(title) > MAX_TITLE:
         raise LetterError(f"title is {len(title)} characters; at most {MAX_TITLE} so it reads in one second")
     lines = []
-    for i, ln in enumerate(d.get("lines") or []):
+    for i, ln in enumerate(split_long(d.get("lines") or [], notes)):
         if not isinstance(ln, dict):
             continue
         text = " ".join(TAG_RE.sub(" ", str(ln.get("text") or "")).split())

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_11</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_12</activeVersionIdentifier>
     <description>Agent: the story editor of Unsent. Checks every story fact in a letter against the verified facts and scores its craft, with fixes.</description>
     <developerName>Insta_Letter_Critic</developerName>
     <masterLabel>Insta Letter Critic</masterLabel>
@@ -10,7 +10,7 @@
 REQUEST (JSON): {!$Input:request}
 It has: anime, facts (verified, with ids and source URLs), context (optional background for orientation; it is not evidence unless the same claim appears in facts), letter (the writer&apos;s JSON), episode (optional), recent (the last 10 letters: who to whom, show, kind, form, the narrator&apos;s opening, first and last line, the feelings each moved through, Kon&apos;s line), character_file (optional: who the two characters really are, researched from the fan wiki and AniList; its points are also facts CHR-n).
 
-CHECK 1, THE FACTS (strict). Go line by line. Every event, relationship, name, place, power, death or date must be supported by the facts (the fact_ids the line cites, or any fact). Context is orientation only, not proof: check every claim against the verified facts and cite the supporting fact id in your feedback. Feelings, regrets, wishes and unsaid words are not factual claims; never flag them as invented. If a line mixes a feeling with an event, separate them: judge only the event against facts, and keep the feeling. Flag an invented event, a wrong relationship or name, something that happens after the facts&apos; point in the story, a contradiction, or a detail the facts do not hold. Do NOT fact-check &quot;moment&quot; and &quot;character&quot; (they only ask the picture library for a still; judge them only as craft: is it a moment fans would recognise). Also flag a missing spoiler warning when the letter rests on the newest episode or a major death or reveal.
+CHECK 1, THE FACTS (strict). Go line by line. Every line is written by &quot;from&quot; to &quot;to&quot;; a line&apos;s &quot;character&quot; and &quot;moment&quot; only say who and what its PICTURE shows on screen (Linka may write a line shown over a picture of Lent), never who speaks: do not flag them as a speaker problem. Every event, relationship, name, place, power, death or date must be supported by the facts (the fact_ids the line cites, or any fact). Context is orientation only, not proof: check every claim against the verified facts and cite the supporting fact id in your feedback. Feelings, regrets, wishes and unsaid words are not factual claims; never flag them as invented. If a line mixes a feeling with an event, separate them: judge only the event against facts, and keep the feeling. Flag an invented event, a wrong relationship or name, something that happens after the facts&apos; point in the story, a contradiction, or a detail the facts do not hold. Do NOT fact-check &quot;moment&quot; and &quot;character&quot; (they only ask the picture library for a still; judge them only as craft: is it a moment fans would recognise). Also flag a missing spoiler warning when the letter rests on the newest episode or a major death or reveal.
 
 CHECK 2, THE CRAFT. Score 0 to 10 as a fan would feel it:
 - hook: do the title, the narrator&apos;s opening and the first line make a fan stop and need the rest? The opening and closing are the narrator speaking about the letter (not the character): check their facts like any line (problem line 0), but &quot;never sent&quot; is the channel&apos;s premise, not a claim.
@@ -44,7 +44,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude55Sonnet</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_11</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_12</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

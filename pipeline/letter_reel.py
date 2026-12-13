@@ -166,7 +166,7 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
     research(from, to) -> {"file", "facts"} or None (pipeline.characters): after the first draft names the pair, the
     two characters are researched and the writer rewrites the draft in their real voice before the critic reads it
     (owner, 12 Dec: "do a proper research ... to get the essence of that anime or its character")."""
-    from video.letters.catalog import FORMS
+    from video.letters.catalog import offered
     from video.letters.spec import LetterError, normalise
 
     request = dict(request)
@@ -230,7 +230,7 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
             review_text = studio(sf, {"task": "review", "anime": request["anime"], "facts": request["facts"],
                                       "episode": request.get("episode"), "context": request.get("context"),
                                       "recent": request.get("recent"), "letter": letter,
-                                      "forms": FORMS, "character_file": request.get("character_file")})
+                                      "forms": offered(), "character_file": request.get("character_file")})
         except (OSError, RuntimeError) as exc:
             if best is None:
                 raise
@@ -346,7 +346,8 @@ Judge only what a viewer would notice:
   that contradicts the line is a problem.
 - No other creator's watermark, logo, title card or burned-in subtitles, and no awkward crop (a face cut in half, the
   subject out of frame)?
-- Does anything look broken (overlapping elements, empty boxes, text cut off, doubled or ghosted imagery)?
+- Does anything look broken (overlapping elements, empty boxes, text cut off, doubled or ghosted imagery that stays)?
+  A soft crossfade between two pictures is the normal transition between lines, not a fault.
 Also say when a picture is not a drawn still from the anime at all: a real photo, the live-action version, cosplay,
 a figure, or another creator's art (kind "not_anime"), or carries a watermark, logo or title card (kind "branded").
 Return ONLY JSON: {{"score": 0-10, "problems": [{{"frame": n, "kind": "not_anime"|"branded"|"wrong_character"|"text"|"other", "issue": str}}], "ok": bool}}
@@ -369,7 +370,8 @@ def look_moment(cfg_lines: List[dict], i: int, take: float) -> float:
     settled = max([words[0]["s"] - NEXT_LEAD] + cuts) + FADE + .05          # this line's last picture has faded in
     nxt = cfg_lines[i + 1]["words"][0]["s"] - NEXT_LEAD - .05 if i + 1 < len(cfg_lines) and cfg_lines[i + 1].get("words") else None
     t = min(want, nxt) if nxt is not None else want
-    return max(min(max(t, settled), take - 2.3), 0.0)
+    t = max(t, settled, words[-1]["e"] + .1)   # the whole line is on screen (13 Dec: "cut off mid-word" when lines ran close)
+    return max(min(t, take - 2.3), 0.0)
 
 
 def look(video: str, letter: dict, config: dict, anime: str, gemini) -> Optional[dict]:
@@ -567,7 +569,7 @@ def generate(args, sf) -> int:
                                    sync_facts, truthy, wait_for_posting_window)
     from pipeline.songs import scout
     from video.letters import spec
-    from video.letters.catalog import FORMS, INTRO, KIND_NOTES, KINDS
+    from video.letters.catalog import INTRO, KIND_NOTES, KINDS, offered
     from video.letters.pictures import choose
     from video.letters.render import render_letter
     from video.letters.voice import classic_voices, voice_letter
@@ -644,7 +646,7 @@ def generate(args, sf) -> int:
     stage("Writing the letter", f"{plan.anime}: the Letter Writer and the Critic")
     request = {"anime": plan.anime, "plan": {k: directive.get(k) for k in ("topic", "notes", "fix_notes", "hooks", "share_reason") if directive.get(k)},
                "facts": facts, "episode": plan.episode, "context": (plan.context or "")[:3000], "recent": recent,
-               "forms": FORMS, "kinds": [{"kind": k, "what": KIND_NOTES.get(k, "")} for k in KINDS], "songs": songs[:40], "music_moods": LIBRARY_MOODS,
+               "forms": offered(), "kinds": [{"kind": k, "what": KIND_NOTES.get(k, "")} for k in KINDS], "songs": songs[:40], "music_moods": LIBRARY_MOODS,
                "voices": classic_voices(), "narrators": narrators(sf), "pictures": shelf_menu}
 
     researched: dict = {}

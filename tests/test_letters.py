@@ -939,9 +939,16 @@ class LookMomentTest(unittest.TestCase):
         from pipeline.letter_reel import FADE, NEXT_LEAD, look_moment
 
         lines = self.lines()
+        lines[1]["words"] = [dict(w, s=w["s"] + .6, e=w["e"] + .6) for w in lines[1]["words"]]   # a 0.8 s pause
         t = look_moment(lines, 0, 30)
-        self.assertLess(t, 3.2 - NEXT_LEAD)                       # line 2's picture starts fading at 2.95
-        self.assertGreaterEqual(t, 1.0 - NEXT_LEAD + FADE)        # line 1's own picture is fully in
+        self.assertLess(t, 3.8 - NEXT_LEAD)                       # line 2's picture starts fading at 3.55
+        self.assertGreaterEqual(t, 3.1)                           # line 1 is fully on screen
+        self.assertGreaterEqual(t, 1.0 - NEXT_LEAD + FADE)        # and its picture is fully in
+
+    def test_the_whole_line_is_on_screen_even_when_the_next_starts_at_once(self):
+        from pipeline.letter_reel import look_moment
+
+        self.assertGreaterEqual(look_moment(self.lines(), 0, 30), 3.1)   # 13 Dec: "cut off mid-word"
 
     def test_a_mid_line_cut_has_faded_in_before_the_frame(self):
         from pipeline.letter_reel import CUT_LEAD, FADE, look_moment
@@ -1025,3 +1032,16 @@ class PosterCoverTest(unittest.TestCase):
             pg.evaluate("window.draw(30)")
             self.assertNotEqual("0", pg.evaluate("document.getElementById('stage').style.opacity"))
             b.close()
+
+
+class RestingFormTest(unittest.TestCase):
+    def test_a_resting_form_is_not_offered_and_a_draft_using_it_moves_to_its_stand_in(self):
+        from video.letters import catalog, spec
+
+        self.assertNotIn("sticky", [f["name"] for f in catalog.offered()])
+        self.assertIn("sticky", catalog.names())          # the page still builds it
+        d = {"title": "T", "from": "A", "to": "B", "signature": "- A", "form": "sticky", "layout": 2, "caption": "c",
+             "lines": [{"text": "One line.", "fact_ids": ["F1"]}, {"text": "Two."}, {"text": "Three."}]}
+        letter, notes = spec.normalise(json.dumps(d), ["F1"])
+        self.assertEqual("notes", letter["form"])
+        self.assertTrue(any("resting" in n for n in notes))

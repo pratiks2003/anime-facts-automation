@@ -106,6 +106,9 @@ def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) ->
     notes: List[str] = []
     known = {str(f) for f in fact_ids}
     form = str(d.get("form") or "").strip().lower()
+    if form in catalog.RESTING:
+        notes.append(f"{form} is resting (being redesigned); using {catalog.RESTING[form]}")
+        form = catalog.RESTING[form]
     if form not in catalog.names():
         raise LetterError(f"form {form!r} is not one the editor can build ({', '.join(catalog.names())})")
     try:

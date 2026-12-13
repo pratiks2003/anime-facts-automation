@@ -108,6 +108,17 @@ INTRO = {"letter": .45, "phone": .4, "ema": .55, "bottle": .95, "system": .5, "s
          "typewriter": .5, "cassette": .6, "wanted": .55}
 
 
+# Forms resting until they are redesigned: still built by the page (tests check every layout), never offered to the
+# writer, and a draft that picks one anyway is moved to its stand-in. 13 Dec: every sticky Reel scored 2-4 on the visual
+# check ("previous notes stay piled up and cover the face").
+RESTING = {"sticky": "notes"}
+
+
+def offered() -> List[Dict]:
+    """The forms the writer may choose from."""
+    return [f for f in FORMS if f["name"] not in RESTING]
+
+
 def names() -> List[str]:
     return [f["name"] for f in FORMS]
 

@@ -25,7 +25,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p2",
@@ -49,7 +50,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p3",
@@ -73,7 +75,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p4",
@@ -99,7 +102,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p5",
@@ -123,7 +127,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p6",
@@ -147,7 +152,8 @@
 0.75,
 0.25
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p7",
@@ -171,7 +177,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p8",
@@ -195,7 +202,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p9",
@@ -219,7 +227,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p10",
@@ -245,7 +254,8 @@
 0.75,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p11",
@@ -269,7 +279,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p12",
@@ -295,7 +306,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p13",
@@ -319,7 +331,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p14",
@@ -345,7 +358,8 @@
 0.75,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p15",
@@ -369,7 +383,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p16",
@@ -395,7 +410,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p17",
@@ -421,7 +437,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p18",
@@ -447,7 +464,8 @@
 0.75,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p19",
@@ -471,7 +489,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p20",
@@ -497,7 +516,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p21",
@@ -521,7 +541,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p22",
@@ -547,7 +568,8 @@
 0.75,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p23",
@@ -573,7 +595,8 @@
 0.25,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p24",
@@ -597,7 +620,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p25",
@@ -623,7 +647,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p26",
@@ -649,7 +674,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p27",
@@ -675,7 +701,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p28",
@@ -701,7 +728,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p29",
@@ -727,7 +755,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p30",
@@ -753,7 +782,8 @@
 0.75,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p31",
@@ -777,7 +807,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p32",
@@ -801,7 +832,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p33",
@@ -825,7 +857,8 @@
 0.75,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p34",
@@ -849,7 +882,8 @@
 0.75,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p35",
@@ -873,7 +907,8 @@
 0.6,
 0.8
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p36",
@@ -897,7 +932,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p37",
@@ -921,7 +957,8 @@
 0.7,
 0.6
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p38",
@@ -945,7 +982,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p39",
@@ -969,7 +1007,8 @@
 0.7,
 0.3
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p40",
@@ -995,7 +1034,8 @@
 0.5,
 0.3
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p41",
@@ -1019,7 +1059,8 @@
 0.7,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p42",
@@ -1045,7 +1086,8 @@
 0.3,
 0.3
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p43",
@@ -1071,7 +1113,8 @@
 0.6,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p44",
@@ -1097,7 +1140,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p45",
@@ -1123,7 +1167,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p46",
@@ -1149,7 +1194,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p47",
@@ -1175,7 +1221,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p48",
@@ -1201,7 +1248,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p49",
@@ -1227,7 +1275,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p50",
@@ -1253,7 +1302,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p51",
@@ -1279,7 +1329,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p52",
@@ -1305,7 +1356,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p53",
@@ -1331,7 +1383,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p54",
@@ -1357,7 +1410,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p55",
@@ -1383,7 +1437,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p56",
@@ -1410,7 +1465,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p57",
@@ -1436,7 +1492,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p58",
@@ -1462,7 +1519,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p59",
@@ -1479,16 +1537,17 @@
 "who": [
 "Lucifero"
 ],
-"what": "A chaotic manga spread showing a massive magical shockwave in a courtyard.",
-"shot": "wide",
-"mood": "tense",
-"period": "",
+"what": "Warriors engage in a fierce clash against devils amid shattering black magical explosions.",
+"shot": "action",
+"mood": "chaotic",
+"period": "Spade Kingdom Raid arc",
 "quality": "",
 "focus": [
-0.5,
-0.5
+0.63,
+0.81
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p60",
@@ -1505,16 +1564,17 @@
 "who": [
 "Yuno"
 ],
-"what": "Yuno thrusts a spear of wind forward in an intense manga battle panel.",
+"what": "Yuno unleashes a devastating wind thrust through an army in a high-speed manga panel.",
 "shot": "action",
-"mood": "tense",
+"mood": "dynamic",
 "period": "Spade Kingdom Raid arc",
 "quality": "",
 "focus": [
-0.35,
-0.45
+0.87,
+0.81
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p61",
@@ -1540,7 +1600,8 @@
 0.45,
 0.25
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p62",
@@ -1558,16 +1619,17 @@
 "Yuno",
 "Mimosa Vermillion"
 ],
-"what": "Mimosa, Yuno, and Klaus stand side by side on a stone ledge casting a massive blast of wind and plant magic.",
+"what": "Mimosa Vermillion, Yuno, and Klaus ride atop a swirling white tornado above stone battlements.",
 "shot": "medium",
-"mood": "triumphant",
+"mood": "heroic",
 "period": "Dungeon Exploration arc",
 "quality": "",
 "focus": [
-0.63,
-0.12
+0.38,
+0.11
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p63",
@@ -1593,7 +1655,8 @@
 0.89,
 0.18
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p64",
@@ -1619,7 +1682,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p65",
@@ -1645,7 +1709,8 @@
 0.38,
 0.48
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p66",
@@ -1671,7 +1736,8 @@
 0.62,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p67",
@@ -1688,16 +1754,17 @@
 "who": [
 "Sekke"
 ],
-"what": "Sekke Bronzazza smiles confidently with a cheeky expression.",
-"shot": "medium",
-"mood": "confident",
-"period": "Black Clover",
+"what": "Sekke Bronzazza flashes a cocky smirk while wearing his green hoodie.",
+"shot": "close-up",
+"mood": "smug",
+"period": "Magic Knights Entrance Exam arc",
 "quality": "",
 "focus": [
-0.35,
-0.25
+0.63,
+0.49
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p68",
@@ -1724,7 +1791,8 @@
 0.35,
 0.25
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p69",
@@ -1750,7 +1818,8 @@
 0.5,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p70",
@@ -1776,7 +1845,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p71",
@@ -1802,7 +1872,8 @@
 0.75,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p72",
@@ -1828,7 +1899,8 @@
 0.7,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p73",
@@ -1854,7 +1926,8 @@
 0.65,
 0.3
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p74",
@@ -1880,7 +1953,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p75",
@@ -1906,7 +1980,8 @@
 0.8,
 0.55
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p76",
@@ -1932,7 +2007,8 @@
 0.15,
 0.75
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p77",
@@ -1959,7 +2035,8 @@
 0.35,
 0.75
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p78",
@@ -1986,7 +2063,8 @@
 0.55,
 0.78
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p79",
@@ -2013,7 +2091,8 @@
 0.9,
 0.85
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p80",
@@ -2039,7 +2118,8 @@
 0.45,
 0.72
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p81",
@@ -2065,7 +2145,8 @@
 0.72,
 0.65
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p82",
@@ -2092,7 +2173,8 @@
 0.45,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p83",
@@ -2119,7 +2201,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p84",
@@ -2145,7 +2228,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p85",
@@ -2171,7 +2255,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p86",
@@ -2198,7 +2283,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p87",
@@ -2224,7 +2310,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p88",
@@ -2250,7 +2337,8 @@
 0.5,
 0.7
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p89",
@@ -2276,7 +2364,8 @@
 0.7,
 0.4
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p90",
@@ -2302,7 +2391,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p91",
@@ -2328,7 +2418,8 @@
 0.3,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p92",
@@ -2355,7 +2446,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p93",
@@ -2381,7 +2473,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p94",
@@ -2407,7 +2500,8 @@
 0.5,
 0.4
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p95",
@@ -2433,7 +2527,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p96",
@@ -2459,7 +2554,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p97",
@@ -2485,7 +2581,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p98",
@@ -2502,16 +2599,17 @@
 "who": [
 "Julius"
 ],
-"what": "An old woman in a red hood sits at a table playing cards with gold coins around her.",
+"what": "An elderly fortune-telling woman in a red hood holds playing cards over a table with gold coins.",
 "shot": "medium",
-"mood": "calm",
+"mood": "mysterious",
 "period": "",
 "quality": "",
 "focus": [
-0.5,
-0.5
+0.39,
+0.12
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p99",
@@ -2537,7 +2635,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p100",
@@ -2563,7 +2662,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p101",
@@ -2589,7 +2689,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p102",
@@ -2615,7 +2716,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p103",
@@ -2641,7 +2743,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p104",
@@ -2667,7 +2770,8 @@
 0.5,
 0.3
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p105",
@@ -2694,7 +2798,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p106",
@@ -2720,7 +2825,8 @@
 0.65,
 0.4
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p107",
@@ -2737,16 +2843,17 @@
 "who": [
 "Dante"
 ],
-"what": "Dante Zogratis displays his muscular full devil transformation with a red slash slicing across him.",
+"what": "Dante transforms into a massive, muscular devil form with a spiked crown.",
 "shot": "medium",
-"mood": "dark",
+"mood": "monstrous",
 "period": "Spade Kingdom Raid arc",
 "quality": "",
 "focus": [
-0.87,
-0.22
+0.63,
+0.76
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p108",
@@ -2772,7 +2879,8 @@
 0.5,
 0.4
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p109",
@@ -2798,7 +2906,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p110",
@@ -2824,7 +2933,8 @@
 0.56,
 0.51
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p111",
@@ -2851,7 +2961,8 @@
 0.8,
 0.85
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p112",
@@ -2877,7 +2988,8 @@
 0.87,
 0.42
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p113",
@@ -2894,16 +3006,17 @@
 "who": [
 "Dante"
 ],
-"what": "Colossal stone swords and rubble levitate through the air under an apocalyptic orange sky.",
-"shot": "setting",
-"mood": "apocalyptic",
+"what": "Giant stone swords and floating boulders fill the sky above a warrior during combat.",
+"shot": "action",
+"mood": "epic",
 "period": "Spade Kingdom Raid arc",
 "quality": "",
 "focus": [
-0.5,
-0.5
+0.12,
+0.49
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p114",
@@ -2929,7 +3042,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p115",
@@ -2955,7 +3069,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p116",
@@ -2981,7 +3096,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p117",
@@ -3007,7 +3123,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p118",
@@ -3033,7 +3150,8 @@
 0.5,
 0.4
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p119",
@@ -3059,7 +3177,8 @@
 0.5,
 0.8
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p120",
@@ -3085,7 +3204,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p121",
@@ -3111,7 +3231,8 @@
 0.8,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p122",
@@ -3137,7 +3258,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p123",
@@ -3163,7 +3285,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p124",
@@ -3189,7 +3312,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p125",
@@ -3216,7 +3340,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p126",
@@ -3243,7 +3368,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p127",
@@ -3269,7 +3395,8 @@
 0.5,
 0.4
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p128",
@@ -3295,7 +3422,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p129",
@@ -3321,7 +3449,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p130",
@@ -3347,7 +3476,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p131",
@@ -3373,7 +3503,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p132",
@@ -3399,7 +3530,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p133",
@@ -3425,7 +3557,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p134",
@@ -3451,7 +3584,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p135",
@@ -3478,7 +3612,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p136",
@@ -3504,7 +3639,8 @@
 0.5,
 0.8
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p137",
@@ -3530,7 +3666,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p138",
@@ -3557,7 +3694,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p139",
@@ -3572,18 +3710,20 @@
 ],
 "colour": true,
 "who": [
-"Liebe"
+"Liebe",
+"Lucifero"
 ],
-"what": "A horned shadowy figure glows fiercely against a deep red background.",
-"shot": "setting",
-"mood": "threatening",
-"period": "",
+"what": "Lucifero's towering red-and-black demonic silhouette looms with glowing red eyes and wings.",
+"shot": "wide",
+"mood": "terrifying",
+"period": "Spade Kingdom Raid arc",
 "quality": "",
 "focus": [
-0.5,
-0.5
+0.61,
+0.44
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p140",
@@ -3609,7 +3749,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p141",
@@ -3636,7 +3777,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p142",
@@ -3662,7 +3804,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p143",
@@ -3689,7 +3832,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p144",
@@ -3716,7 +3860,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p145",
@@ -3733,16 +3878,17 @@
 "who": [
 "other devil"
 ],
-"what": "A dense horde of grotesque lower devils surges forward in a black and white manga panel.",
-"shot": "group",
-"mood": "dark",
+"what": "A massive horde of lower devils swarms forward in a manga panel.",
+"shot": "wide",
+"mood": "chaotic",
 "period": "Spade Kingdom Raid arc",
 "quality": "",
 "focus": [
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p146",
@@ -3759,16 +3905,17 @@
 "who": [
 "other devil"
 ],
-"what": "A towering white devil with three eyes and a sinister smile stands before a dark void with floating minions.",
+"what": "A muscular white devil with multiple red eyes and horns grins menacingly.",
 "shot": "medium",
-"mood": "dark",
+"mood": "menacing",
 "period": "Spade Kingdom Raid arc",
 "quality": "",
 "focus": [
-0.64,
-0.78
+0.5,
+0.35
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p147",
@@ -3794,7 +3941,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p148",
@@ -3811,16 +3959,17 @@
 "who": [
 "other devil"
 ],
-"what": "Silhouettes of high-ranking devils from the underworld are displayed across a manga page.",
-"shot": "group",
-"mood": "dark",
+"what": "Silhouettes of high-ranking devils appear across manga panels alongside blank speech bubbles.",
+"shot": "wide",
+"mood": "ominous",
 "period": "Spade Kingdom Raid arc",
 "quality": "",
 "focus": [
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p149",
@@ -3846,7 +3995,8 @@
 0.48,
 0.46
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p150",
@@ -3873,7 +4023,8 @@
 0.63,
 0.58
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p151",
@@ -3901,7 +4052,8 @@
 0.5,
 0.48
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p152",
@@ -3918,16 +4070,17 @@
 "who": [
 "Noelle Silva"
 ],
-"what": "Young Noelle Silva reaches out with wide, tearful eyes in a childhood flashback.",
+"what": "Young Noelle Silva reaches her hand forward against an overcast sky.",
 "shot": "medium",
 "mood": "sad",
-"period": "childhood flashback",
+"period": "childhood",
 "quality": "",
 "focus": [
-0.63,
-0.16
+0.65,
+0.35
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p153",
@@ -3944,16 +4097,17 @@
 "who": [
 "Noelle Silva"
 ],
-"what": "Noelle Silva carries a tray of food and a mug of beer in a maid outfit, shown from the neck down.",
+"what": "Noelle Silva serves food and drinks in a tavern while dressed in a maid uniform.",
 "shot": "medium",
-"mood": "funny",
+"mood": "calm",
 "period": "",
 "quality": "",
 "focus": [
-0.39,
-0.35
+0.5,
+0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p154",
@@ -3970,16 +4124,17 @@
 "who": [
 "Noelle Silva"
 ],
-"what": "A composite image displays Noelle Silva in her standard squad attire next to her Valkyrie Dress armor form.",
+"what": "Two illustrations showcase Noelle Silva in her standard robe and in her Valkyrie Dress armor.",
 "shot": "group",
-"mood": "triumphant",
-"period": "Spade Kingdom Raid arc",
+"mood": "confident",
+"period": "",
 "quality": "collage",
 "focus": [
-0.5,
-0.5
+0.4,
+0.4
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p155",
@@ -3996,16 +4151,17 @@
 "who": [
 "Noelle Silva"
 ],
-"what": "Noelle Silva gazes downward with a wistful, shadowed expression in a stone hallway.",
+"what": "Noelle Silva looks downward with a somber expression against a brick wall.",
 "shot": "close-up",
-"mood": "sad",
+"mood": "somber",
 "period": "",
 "quality": "",
 "focus": [
-0.82,
-0.42
+0.55,
+0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p156",
@@ -4022,16 +4178,17 @@
 "who": [
 "Noelle Silva"
 ],
-"what": "Noelle Silva stands shyly in a light green ruffled bikini, cropped below her chin.",
+"what": "Noelle Silva wears a light green string bikini with her upper face out of frame.",
 "shot": "medium",
 "mood": "calm",
 "period": "Seabed Temple arc",
 "quality": "",
 "focus": [
-0.5,
-0.5
+0.6,
+0.35
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p157",
@@ -4048,16 +4205,17 @@
 "who": [
 "Noelle Silva"
 ],
-"what": "A stage actress costumed as Noelle Silva poses surrounded by swirling water magic effects.",
+"what": "A stage play actress portrays Noelle Silva surrounded by swirling water magic visual effects.",
 "shot": "medium",
 "mood": "serious",
 "period": "",
 "quality": "photo",
 "focus": [
-0.68,
-0.4
+0.55,
+0.25
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p158",
@@ -4074,16 +4232,17 @@
 "who": [
 "Noelle Silva"
 ],
-"what": "A chibi illustration of Noelle Silva frowning with a sulking, irritated expression.",
+"what": "A chibi illustration shows Noelle Silva looking determined in her Black Bulls robe.",
 "shot": "close-up",
 "mood": "funny",
 "period": "",
 "quality": "",
 "focus": [
-0.62,
-0.5
+0.5,
+0.4
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p159",
@@ -4109,7 +4268,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p160",
@@ -4135,7 +4295,8 @@
 0.83,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p161",
@@ -4165,7 +4326,8 @@
 0.65,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p162",
@@ -4192,7 +4354,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p163",
@@ -4218,7 +4381,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p164",
@@ -4242,7 +4406,8 @@
 0.65,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p165",
@@ -4266,7 +4431,8 @@
 0.85,
 0.6
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p166",
@@ -4290,7 +4456,8 @@
 0.7,
 0.4
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p167",
@@ -4314,7 +4481,8 @@
 0.65,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p168",
@@ -4340,7 +4508,8 @@
 0.65,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p169",
@@ -4366,7 +4535,8 @@
 0.55,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p170",
@@ -4381,16 +4551,17 @@
 ],
 "colour": true,
 "who": [],
-"what": "A dark red promotional title card with Japanese text reading Devil's Heart.",
-"shot": "setting",
+"what": "A dark red graphic displays stylized Japanese lettering and the Black Clover logo.",
+"shot": "object",
 "mood": "dark",
-"period": "",
+"period": "Spade Kingdom Raid arc",
 "quality": "text",
 "focus": [
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -4422,5 +4593,5 @@
 ],
 "general": true,
 "next": 171,
-"updated": "2026-12-13T08:36:43Z"
+"updated": "2026-12-13T10:04:46Z"
 }

@@ -1,0 +1,200 @@
+{
+  "anime": "Naruto",
+  "from": "Gaara",
+  "to": "Naruto Uzumaki",
+  "episode": null,
+  "fetched_at": "2026-12-13T07:11:00.064323+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Gaara",
+        "voice": [
+          {
+            "point": "He turns silent and withdrawn around people who do not matter to him.",
+            "evidence": "With those who do not interest him, Gaara is typically withdrawn and silent.",
+            "page": 1
+          },
+          {
+            "point": "When forced to engage, he speaks with open disregard and uses threats to keep distance.",
+            "evidence": "When he must interact with them, he does so with open disregard for their feelings and often threatens to kill them",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "As a child, he wanted connection and tried to be kind to the village.",
+            "evidence": "Gaara would try to connect with the villagers, being kind to them and offering them any assistance he could.",
+            "page": 1
+          },
+          {
+            "point": "After Yashamaru's death, he made self-love and self-preservation his only purpose.",
+            "evidence": "Gaara decided that he would from that point forward live up to his namesake by loving only himself",
+            "page": 1
+          },
+          {
+            "point": "He is driven to kill those he sees as threats or mirrors of himself to prove he exists.",
+            "evidence": "His purpose, therefore, is to kill anyone who is strong or whom he perceives as similar to himself",
+            "page": 1
+          },
+          {
+            "point": "He carries a deep wound from believing his mother and only caretaker never loved him.",
+            "evidence": "to tell Gaara that neither he nor Gaara's mother had ever loved him.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Naruto becomes the model for the life Gaara could not build alone.",
+            "evidence": "After being defeated by Naruto Uzumaki — a jinchūriki like himself who found strength in his friendships — Gaara began emulating him.",
+            "page": 1
+          },
+          {
+            "point": "He recognizes Naruto as someone like himself, not just an enemy.",
+            "evidence": "Gaara's background is very similar to that of Naruto Uzumaki",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Naruto Uzumaki",
+        "voice": [
+          {
+            "point": "He is loud, boisterous, and unconventional in how he comes across.",
+            "evidence": "Naruto is noted as boisterous, exuberant, and unorthodox",
+            "page": 2
+          },
+          {
+            "point": "He has a verbal tic and ends sentences a certain way when emotional.",
+            "evidence": "He inherited his mother's verbal tic, as he ends his sentences with when emotional.",
+            "page": 2
+          },
+          {
+            "point": "He ignores rank and formality, using nicknames instead of honorifics.",
+            "evidence": "he is heedless to formality and social standings, addressing certain people with nicknames instead of honourifics",
+            "page": 2
+          },
+          {
+            "point": "He uses pranks to get attention when he feels unseen.",
+            "evidence": "This social isolation caused Naruto to crave acknowledgement, which he would gain by pulling pranks.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants acknowledgment from the village that shunned him.",
+            "evidence": "Another of Naruto's prominent traits is his desire for acknowledgement",
+            "page": 2
+          },
+          {
+            "point": "His dream of becoming Hokage is tied to being seen and respected.",
+            "evidence": "Therefore, he dreamed of one day becoming Konoha's Hokage, the epitome of acknowledgement and respect from everyone in the village.",
+            "page": 2
+          },
+          {
+            "point": "He builds his life on never going back on his word.",
+            "evidence": "Naruto developed his own nindō of never going back on his word.",
+            "page": 2
+          },
+          {
+            "point": "Years of isolation made him mask pain with bravado and jokes.",
+            "evidence": "he acts strong to mask his embarrassment and frustration about them.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He would understand Gaara's loneliness because their childhood wounds are alike.",
+            "evidence": "Gaara's background is very similar to that of Naruto Uzumaki",
+            "page": 1
+          },
+          {
+            "point": "He is the kind of person whose kindness can change someone like Gaara.",
+            "evidence": "Naruto is said to have a personality that draws people to him, inspiring friendship and loyalty through acts of genuine kindness",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Their histories are framed as parallel: both were jinchūriki from birth and hated by their villages.",
+          "evidence": "Gaara's background is very similar to that of Naruto Uzumaki: both have been jinchūriki since the day they were born",
+          "page": 1
+        },
+        {
+          "point": "Naruto defeats Gaara, and that defeat changes Gaara's life direction.",
+          "evidence": "After being defeated by Naruto Uzumaki — a jinchūriki like himself who found strength in his friendships — Gaara began emulating him.",
+          "page": 1
+        },
+        {
+          "point": "Gaara later models himself on Naruto's way of protecting others.",
+          "evidence": "He later became Suna's so that he can protect the village and all those who live there",
+          "page": 1
+        },
+        {
+          "point": "Naruto and Gaara are explicitly linked as people with the same kind of pain.",
+          "evidence": "a jinchūriki like himself who found strength in his friendships",
+          "page": 1
+        }
+      ],
+      "views": [
+        {
+          "point": "Gaara sees Naruto as someone like him who found another answer to the same suffering.",
+          "evidence": "a jinchūriki like himself who found strength in his friendships",
+          "page": 1
+        },
+        {
+          "point": "Gaara sees Naruto as a person worth emulating after losing to him.",
+          "evidence": "Gaara began emulating him.",
+          "page": 1
+        },
+        {
+          "point": "Naruto is positioned as someone whose kindness can alter another person's world view.",
+          "evidence": "inspiring friendship and loyalty through acts of genuine kindness that could change a person's world view",
+          "page": 2
+        },
+        {
+          "point": "Naruto would see in Gaara the same village-made isolation he lived through.",
+          "evidence": "both were hated and scorned by almost everyone in their village",
+          "page": 1
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-life roles, war-era material, and any post-fight developments that the pages place after their early story because the episode is null and some wiki sections clearly extend beyond the older anime material."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://naruto.fandom.com/wiki/Gaara",
+      "title": "Gaara (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://naruto.fandom.com/wiki/Naruto_Uzumaki",
+      "title": "Naruto Uzumaki (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Gaara",
+      "title": "Gaara (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Naruto%20Uzumaki",
+      "title": "Naruto Uzumaki (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://linkedin.com/in/nuzumaki7",
+      "title": "Naruto Uzumaki"
+    },
+    {
+      "n": 6,
+      "url": "https://linkedin.com/in/naruto-uzumaki-04695339b",
+      "title": "Naruto Uzumaki"
+    }
+  ]
+}

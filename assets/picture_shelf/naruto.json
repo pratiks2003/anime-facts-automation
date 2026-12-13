@@ -1,0 +1,3959 @@
+{
+"anime": "Naruto",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/-G9BqkgZXRA/maxresdefault.jpg",
+"source": "AniList",
+"h": "f4edb4bcadad67e1",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Naruto points with chopsticks while smiling happily at an Ichiraku ramen stall.",
+"shot": "medium",
+"mood": "happy",
+"period": "Part I",
+"quality": "text",
+"focus": [
+0.75,
+0.25
+],
+"described": true
+},
+{
+"id": "p2",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/ea976df50bf201db97c78c2e2ed72f641233900918_full.jpg",
+"source": "AniList",
+"h": "32323337e7df67e3",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Iruka Umino looks concerned and calls out looking for Naruto in the village.",
+"shot": "medium",
+"mood": "tense",
+"period": "Part I",
+"quality": "text",
+"focus": [
+0.35,
+0.2
+],
+"described": true
+},
+{
+"id": "p3",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/1e6648f8636de8fd224e3aa9b1901f3e1233899665_full.jpg",
+"source": "AniList",
+"h": "69fcb0b0f2c6e53d",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Young Naruto looks slightly confused and blinks with goggles on his forehead.",
+"shot": "close-up",
+"mood": "confused",
+"period": "Part I",
+"quality": "text",
+"focus": [
+0.5,
+0.3
+],
+"described": true
+},
+{
+"id": "p4",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/732076f3b53c9eecc4e21002c1668a1f1233902304_full.jpg",
+"source": "AniList",
+"h": "9299b1364e6e7666",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Iruka Umino stands outside in standard chunin flak jacket looking friendly.",
+"shot": "medium",
+"mood": "calm",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.65,
+0.25
+],
+"described": true
+},
+{
+"id": "p5",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/628eda0744f33b26eb2109ee7d86217b1233903583_full.jpg",
+"source": "AniList",
+"h": "89ac7c707d39c9c8",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Naruto gives a skeptical side-eye with a flushed face.",
+"shot": "close-up",
+"mood": "funny",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.4,
+0.3
+],
+"described": true
+},
+{
+"id": "p6",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/beaa9dbd3c851e7edb34f888840fdb541233901039_full.jpg",
+"source": "AniList",
+"h": "3e3e371373f37bfa",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Sasuke Uchiha"
+],
+"what": "Sasuke lunges forward with a focused and determined expression.",
+"shot": "action",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.45,
+0.35
+],
+"described": true
+},
+{
+"id": "p7",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/6369edad5c49d017efd508d26be35fc21233901038_full.jpg",
+"source": "AniList",
+"h": "32b6cce3b1b49c98",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Naruto grinds his teeth angrily with sweat on his face.",
+"shot": "close-up",
+"mood": "angry",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true
+},
+{
+"id": "p8",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/7ba79a8d58748f28eb7936ea33243d511233901096_full.jpg",
+"source": "AniList",
+"h": "0f1d3d3db5313337",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Zabuza Momochi looks from beneath his bandages with a sharp, menacing glare.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.6,
+0.35
+],
+"described": true
+},
+{
+"id": "p9",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/8587a0b48de7a0924485c0b7cb2bfca91233902952_full.jpg",
+"source": "AniList",
+"h": "02033b22146c4c54",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": false,
+"who": [],
+"what": "An older man with glasses and a straw hat smiles gently.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p10",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/89158a698894e941ab1b2b76bdd8acb11233905153_full.jpg",
+"source": "AniList",
+"h": "8f0e25a5a72f1f9f",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Sasuke Uchiha"
+],
+"what": "Young Sasuke stares blankly forward with dark hair and headband.",
+"shot": "close-up",
+"mood": "serious",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p11",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/3bd485e2707578b2e69be7f1596768591233899639_full.jpg",
+"source": "AniList",
+"h": "048c8cc4ccc4cc0e",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A child struggles underwater surrounded by splashing bubbles.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p12",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/1d671253e8b8674463fca562ee3dbf531233899593_full.jpg",
+"source": "AniList",
+"h": "e7e3c4d4d0f65939",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki",
+"Sasuke Uchiha"
+],
+"what": "Naruto hangs upside down tied to a tree while asking about Sasuke.",
+"shot": "medium",
+"mood": "funny",
+"period": "Part I",
+"quality": "text",
+"focus": [
+0.6,
+0.6
+],
+"described": true
+},
+{
+"id": "p13",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/9c8627b71df02dcc7e5647fbb51ef6671234325534_full.jpg",
+"source": "AniList",
+"h": "7333337668643216",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": false,
+"who": [],
+"what": "A character winces in pain with a headband tied over their brow.",
+"shot": "close-up",
+"mood": "pain",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p14",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/b6fce9d24590fef7edda662a52648bbf1234330721_full.jpg",
+"source": "AniList",
+"h": "7fe7af31d0333333",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Multiple Naruto shadow clones charge forward shouting in panic.",
+"shot": "action",
+"mood": "chaotic",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p15",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/2f4f04fe9370de2432301b558e479d8a1234329650_full.jpg",
+"source": "AniList",
+"h": "0c208292b198584a",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Itachi Uchiha"
+],
+"what": "Extreme close-up of a Sharingan eye glowing red with intricate tomoe design.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.65,
+0.35
+],
+"described": true
+},
+{
+"id": "p16",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/b480b0c71b50dd1490bb03b14ac70ba31234330310_full.jpg",
+"source": "AniList",
+"h": "732dc9e9e9692993",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": false,
+"who": [],
+"what": "Haku looks injured with blood on their face during a battle.",
+"shot": "medium",
+"mood": "sad",
+"period": "Part I Land of Waves",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true
+},
+{
+"id": "p17",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/90ea795e3acb23a8f0a1b48f3b6f98f61234331010_full.jpg",
+"source": "AniList",
+"h": "1b6f7b7337bfbfb3",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A character screams in agony with glowing aura around their head.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.5
+],
+"described": true
+},
+{
+"id": "p18",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/f3404b85d3d49679ce3f5d00bc6167391234330944_full.jpg",
+"source": "AniList",
+"h": "3856b3f3e1e87838",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Young Naruto smiles with rosy cheeks and a confident pose.",
+"shot": "medium",
+"mood": "happy",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.45,
+0.35
+],
+"described": true
+},
+{
+"id": "p19",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/01d92833730507a6883770cd547a73641234331344_full.jpg",
+"source": "AniList",
+"h": "49c343073d3ce5c3",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Rock Lee"
+],
+"what": "Rock Lee kicks powerfully with a fierce, determined expression.",
+"shot": "action",
+"mood": "triumphant",
+"period": "Part I Chunin Exams",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true
+},
+{
+"id": "p20",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/64a13c04ae1dffb1dfc91ce87777beed1234331688_full.jpg",
+"source": "AniList",
+"h": "8c9096b2ba9a9696",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Sakura Haruno"
+],
+"what": "Sakura smiles gently with bright green eyes and pink hair.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p21",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/ae3db32043055f3a1c0f85d76e62773c1234333305_full.jpg",
+"source": "AniList",
+"h": "3f2f333b8f2f4d6d",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Kakashi Hatake"
+],
+"what": "Kakashi stands quietly with his eyes closed and calm posture.",
+"shot": "medium",
+"mood": "calm",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true
+},
+{
+"id": "p22",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/215e74fe403867e351e3ad12ddde881e1234332307_full.jpg",
+"source": "AniList",
+"h": "96353d3838f1f3e3",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Gaara"
+],
+"what": "Gaara looks down solemnly with red hair and dark eye rings.",
+"shot": "medium",
+"mood": "dark",
+"period": "Part I Chunin Exams",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p23",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/b98f7b16bf95310f399a81e00be459951234332670_full.jpg",
+"source": "AniList",
+"h": "031358584a464541",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shikamaru Nara"
+],
+"what": "Shikamaru smirks lazily with his arms folded.",
+"shot": "medium",
+"mood": "funny",
+"period": "Part I Chunin Exams",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true
+},
+{
+"id": "p24",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/4602dbfcd777f038fde7abefcd8543091234332769_full.jpg",
+"source": "AniList",
+"h": "3e3f37676d383879",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Sasuke Uchiha",
+"Sakura Haruno"
+],
+"what": "Sasuke and Sakura look side-by-side with surprised expressions.",
+"shot": "group",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/bdf5492d8e02b06a85b5c53a1b37b75fbdc1d960.jpg?1701215427",
+"source": "Shikimori",
+"h": "d4d24e1ef4c8e0f0",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The Nine-Tailed Fox stands on all fours howling under a bright moon.",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/98f3fa89e9a47b9671d94bcdfbe76725f7335551.jpg?1701215428",
+"source": "Shikimori",
+"h": "220c1c18283c3cb2",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A bloody ninja yells angrily in a forest while comrades are down.",
+"shot": "wide",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.75,
+0.4
+],
+"described": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/0994cde9279e8002a446d65b2eda6d813b1a5946.jpg?1701215429",
+"source": "Shikimori",
+"h": "ebf1d9cba393c7e3",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Young Naruto runs happily through the village street wearing goggles.",
+"shot": "medium",
+"mood": "happy",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.55,
+0.35
+],
+"described": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/2b5bcde2bbbe20bb38d9a2b5c467b2b16b637463.jpg?1701215430",
+"source": "Shikimori",
+"h": "b292c85961616518",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An elderly person holding a pipe paints calligraphy on a white wall.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.3
+],
+"described": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/c258e545ac2fbf9b8c4a484664ca934acef49914.jpg?1701215430",
+"source": "Shikimori",
+"h": "2c0e1430383c1c17",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Young Naruto smiles cheerfully with his hands behind his head.",
+"shot": "medium",
+"mood": "happy",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/b0ece03d658d4ec37ad36e8a2e260e87c5834e9a.jpg?1701215431",
+"source": "Shikimori",
+"h": "61060e87870c5359",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An instructor stands at the front of a crowded ninja academy classroom.",
+"shot": "wide",
+"mood": "calm",
+"period": "Part I Academy",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/754ccda9a27053e2eec9bad9821f1cb2ff59dfa5.jpg?1701215431",
+"source": "Shikimori",
+"h": "988393938c8c8c8e",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki",
+"Sakura Haruno",
+"Sasuke Uchiha"
+],
+"what": "Team 7 poses together in the academy with Sakura making a hand sign.",
+"shot": "group",
+"mood": "funny",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/5825df9901388bbbf5d984527472eff05b30e9c6.jpg?1701215432",
+"source": "Shikimori",
+"h": "20212c2c4c0c0c33",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two instructors argue with funny comic puff effects between them.",
+"shot": "medium",
+"mood": "funny",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/621838569c4e0284f62a7ee3f768e45edeaecea1.jpg?1701215432",
+"source": "Shikimori",
+"h": "49414467ac397173",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki",
+"Hinata Hyuuga"
+],
+"what": "Young Naruto stands in line at the academy with Hinata nearby.",
+"shot": "group",
+"mood": "calm",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.65,
+0.35
+],
+"described": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/0565594756fa4f2ce5a9a24092102092565ad033.jpg?1701215433",
+"source": "Shikimori",
+"h": "363c66eca43515d7",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "An angry instructor yells aggressively right in front of a timid Naruto.",
+"shot": "medium",
+"mood": "tense",
+"period": "Part I Academy",
+"quality": "",
+"focus": [
+0.35,
+0.4
+],
+"described": true
+},
+{
+"id": "p35",
+"url": "https://shikimori.io/system/screenshots/original/d9c536021ec2ace096511d592282ed462be7fcd3.jpg?1701215433",
+"source": "Shikimori",
+"h": "a6b24e64703084c4",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide view of the Hidden Leaf Village with the Hokage Monument in the background.",
+"shot": "setting",
+"mood": "calm",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p36",
+"url": "https://shikimori.io/system/screenshots/original/0b20ddafe8264a822790d8b7be988c5f66460617.jpg?1701215434",
+"source": "Shikimori",
+"h": "252319e99fdc5f9e",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Young Naruto struggles and climbs up a steep rock wall during training.",
+"shot": "action",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p37",
+"url": "https://shikimori.io/system/screenshots/original/432a8759bd52bdb4c7827e479c15902df91416bd.jpg?1701215434",
+"source": "Shikimori",
+"h": "81c185b0f0f02527",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Iruka Umino stands outdoors with his arms crossed against a blue sky.",
+"shot": "medium",
+"mood": "calm",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.6,
+0.3
+],
+"described": true
+},
+{
+"id": "p38",
+"url": "https://shikimori.io/system/screenshots/original/24c47de11cc1df841ce6155bf7c4838c79058368.jpg?1701215435",
+"source": "Shikimori",
+"h": "eca8ee30f0fea783",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Night view of the Ichiraku ramen shop with street lanterns glowing.",
+"shot": "setting",
+"mood": "calm",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p39",
+"url": "https://shikimori.io/system/screenshots/original/64d7eda6d67694d48ae8e8696fc2869fd3a9c5ba.jpg?1701215436",
+"source": "Shikimori",
+"h": "d7c787af674fdffe",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Naruto sits on a tall stool eating ramen next to Iruka at the counter.",
+"shot": "medium",
+"mood": "happy",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true
+},
+{
+"id": "p40",
+"url": "https://shikimori.io/system/screenshots/original/9e51ed0886c1bb6b62049339ea4a91bff328fdfa.jpg?1701215436",
+"source": "Shikimori",
+"h": "47168dd0f1d8cccc",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Young Naruto sits alone at a ramen counter eating from an empty bowl.",
+"shot": "medium",
+"mood": "sad",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p41",
+"url": "https://shikimori.io/system/screenshots/original/393d3fcc260868b66656832bd14105b30d11d945.jpg?1701215437",
+"source": "Shikimori",
+"h": "f8e0e4eefed9d8c1",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An empty swing hangs by a tree near the ninja academy building.",
+"shot": "setting",
+"mood": "sad",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.45,
+0.5
+],
+"described": true
+},
+{
+"id": "p42",
+"url": "https://shikimori.io/system/screenshots/original/1e4a79038fdd49771e03ade2842152023e46832a.jpg?1701215437",
+"source": "Shikimori",
+"h": "108307263b3b3354",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Iruka teaches a class of students sitting at their desks in the academy.",
+"shot": "wide",
+"mood": "calm",
+"period": "Part I Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p43",
+"url": "https://shikimori.io/system/screenshots/original/b23cf75ed70a814a256e154feb2b5bc624d208ba.jpg?1701215438",
+"source": "Shikimori",
+"h": "e0f0f0f0ece4d696",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Young Naruto grabs his head in utter frustration and cries out.",
+"shot": "close-up",
+"mood": "sad",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p44",
+"url": "https://shikimori.io/system/screenshots/original/c931f0da3fecd75bccff5ca65b17746244a358f7.jpg?1701215438",
+"source": "Shikimori",
+"h": "9998909333713533",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Young Naruto lies face down on a wooden floor in defeat.",
+"shot": "medium",
+"mood": "funny",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p45",
+"url": "https://shikimori.io/system/screenshots/original/a1f71bce9cb468765525319531736982cab734bb.jpg?1701215439",
+"source": "Shikimori",
+"h": "30303070e8e8f0f0",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Iruka sweats nervously with a tense expression against a dark background.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p46",
+"url": "https://shikimori.io/system/screenshots/original/4c5dd82f77f609dbfaefbe9df8e9c07119caf10e.jpg?1701215439",
+"source": "Shikimori",
+"h": "0c6ec6c68caccfcf",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Iruka talks seriously with another ninja featuring white hair.",
+"shot": "medium",
+"mood": "serious",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true
+},
+{
+"id": "p47",
+"url": "https://shikimori.io/system/screenshots/original/83d16b64ca5aeacfe21a0e16bf0b969abe175dd4.jpg?1701215440",
+"source": "Shikimori",
+"h": "fccc8ca828666666",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Young ninja students laugh and chat together with blue headbands.",
+"shot": "group",
+"mood": "happy",
+"period": "Part I Academy",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p48",
+"url": "https://shikimori.io/system/screenshots/original/8e82924e406f036c5e2ced031572dd5de7ceef74.jpg?1701215441",
+"source": "Shikimori",
+"h": "77f3f1f1b39a5161",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Young Naruto holds onto a wooden pole while looking downcast outdoors.",
+"shot": "medium",
+"mood": "sad",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p49",
+"url": "https://shikimori.io/system/screenshots/original/96797e713cab36d244b3ef84a468c9e4f6529091.jpg?1701215441",
+"source": "Shikimori",
+"h": "4fc9c5d5345e4e5b",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Villagers look disapprovingly and gossip in the street.",
+"shot": "group",
+"mood": "dark",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p50",
+"url": "https://shikimori.io/system/screenshots/original/20d57732d254b37ca35795db20c37717a4bf849e.jpg?1701215442",
+"source": "Shikimori",
+"h": "7c787e76f6f7ebe7",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Young Naruto adjusts his goggles over his eyes with a cheeky grin.",
+"shot": "close-up",
+"mood": "funny",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p51",
+"url": "https://shikimori.io/system/screenshots/original/4dfad9cf502c4876cbf28bf6b9d38678558603bd.jpg?1701215442",
+"source": "Shikimori",
+"h": "dcdcd29eb899b1b3",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The Third Hokage and Iruka stand before a group of young academy students.",
+"shot": "group",
+"mood": "calm",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true
+},
+{
+"id": "p52",
+"url": "https://shikimori.io/system/screenshots/original/5e7bba97a94d9bec4517dc2e7fbe1787314bb342.jpg?1701215443",
+"source": "Shikimori",
+"h": "e0e8a868f0e43160",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A picturesque sunset glows over the rooftops of the Hidden Leaf Village.",
+"shot": "setting",
+"mood": "calm",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p53",
+"url": "https://shikimori.io/system/screenshots/original/b01b763bd7effdb884ec80e51e096e2cfaef81bf.jpg?1701215443",
+"source": "Shikimori",
+"h": "e2f07b4f335c1771",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Naruto sits on a rooftop at sunset next to an adult ninja.",
+"shot": "medium",
+"mood": "calm",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p54",
+"url": "https://shikimori.io/system/screenshots/original/65d72669bcf1644ae041d2d5c913da373ba09745.jpg?1701215444",
+"source": "Shikimori",
+"h": "131111291d5b3bf3",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Naruto sits quietly beside an adult ninja on a rooftop at dusk.",
+"shot": "medium",
+"mood": "sad",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p55",
+"url": "https://shikimori.io/system/screenshots/original/866871f2c902a749d34bf83b0dd7f89daea48a3c.jpg?1701215444",
+"source": "Shikimori",
+"h": "0f0f171779213139",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Young Naruto looks wide-eyed and surprised with goggles on his head.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p56",
+"url": "https://shikimori.io/system/screenshots/original/ecf194ca85cd99c8b242e5d69c1a2454882f487d.jpg?1701215445",
+"source": "Shikimori",
+"h": "e0f068e8ececece4",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character lies flat on their back on a simple white futon mattress.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p57",
+"url": "https://shikimori.io/system/screenshots/original/ab2848f478c69c07cf649c76e8498c88e9337adc.jpg?1701215446",
+"source": "Shikimori",
+"h": "ac46d49884d0acec",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": false,
+"who": [],
+"what": "A young ninja falls backward in shock with arms outstretched.",
+"shot": "action",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p58",
+"url": "https://shikimori.io/system/screenshots/original/80e6b65951f338d4a4ead89cc5eead8aa223f3b6.jpg?1701215446",
+"source": "Shikimori",
+"h": "8098386969716373",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": false,
+"who": [],
+"what": "Extreme close-up of a giant eye with a spiral pattern inside the iris.",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p59",
+"url": "https://shikimori.io/system/screenshots/original/23a41fb1a6de0d0106258e5be00b87e8a82a409d.jpg?1701215447",
+"source": "Shikimori",
+"h": "3c246565f5948cf8",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two ninja figures open a doorway and step outside at night.",
+"shot": "medium",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p60",
+"url": "https://shikimori.io/system/screenshots/original/bb25dead213b41e5e75ee20419db27721613c288.jpg?1701215447",
+"source": "Shikimori",
+"h": "79f1e8e0e0f0f133",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A ninja looks terrified with sweat against a blue radiating background.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p61",
+"url": "https://shikimori.io/system/screenshots/original/ab59d2663c24f964f43163faafff13ed62ff518f.jpg?1701215448",
+"source": "Shikimori",
+"h": "25061e5e743c0280",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A dark, eerie forest with large twisted tree trunks under twilight.",
+"shot": "setting",
+"mood": "dark",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p62",
+"url": "https://shikimori.io/system/screenshots/original/64916931c807d69a27aa6bcd18171d9ed253a3eb.jpg?1701215448",
+"source": "Shikimori",
+"h": "7371f1f0f0f9111f",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Naruto sits on the ground holding an enormous forbidden scroll.",
+"shot": "medium",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p63",
+"url": "https://shikimori.io/system/screenshots/original/a8e5760a2a38c39c8b09861d3f170dc1a65ef764.jpg?1701215449",
+"source": "Shikimori",
+"h": "01846cecd97a686e",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Several Leaf Village chunin and ANBU ninja stand ready for action.",
+"shot": "group",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p64",
+"url": "https://shikimori.io/system/screenshots/original/f515e39f972f2b2027c74b7913ea00137a2d7d03.jpg?1701215449",
+"source": "Shikimori",
+"h": "f0e8ccccce460f27",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An aerial view of the Third Hokage addressing a gathered group of shinobi.",
+"shot": "wide",
+"mood": "serious",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p65",
+"url": "https://static.wikia.nocookie.net/naruto/images/4/4f/Gaara_full_body.png/revision/latest?cb=20210823011138",
+"source": "Fan wiki",
+"h": "e0ece800b098d898",
+"label": "Gaara",
+"episode": null,
+"size": [
+1791,
+3870
+],
+"colour": true,
+"who": [
+"Gaara"
+],
+"what": "Gaara's lower torso with his standard burgundy coat, belt, and gourd strapped on.",
+"shot": "object",
+"mood": "dark",
+"period": "Part I Chunin Exams",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p66",
+"url": "https://static.wikia.nocookie.net/naruto/images/1/11/Gaara_New_Era.png/revision/latest?cb=20191028002430",
+"source": "Fan wiki",
+"h": "04060701050c0c0c",
+"label": "Gaara",
+"episode": null,
+"size": [
+2410,
+3634
+],
+"colour": true,
+"who": [
+"Gaara"
+],
+"what": "Gaara stands with arms crossed wearing his burgundy coat and gourd against a striped background.",
+"shot": "medium",
+"mood": "dark",
+"period": "Part I Chunin Exams",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p67",
+"url": "https://static.wikia.nocookie.net/naruto/images/6/6b/Gaara_second_Part_I.png/revision/latest?cb=20160104045148",
+"source": "Fan wiki",
+"h": "66e6ececdc9c4ac8",
+"label": "Gaara",
+"episode": null,
+"size": [
+1024,
+1940
+],
+"colour": true,
+"who": [
+"Gaara"
+],
+"what": "Gaara carries his giant gourd strapped with white cloth across his back.",
+"shot": "medium",
+"mood": "dark",
+"period": "Part I Chunin Exams",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p68",
+"url": "https://static.wikia.nocookie.net/naruto/images/a/a7/Gaara_-_Allied_Shinobi_Forces.png/revision/latest?cb=20161111153512",
+"source": "Fan wiki",
+"h": "0e0f0f0e1e1e1636",
+"label": "Gaara",
+"episode": null,
+"size": [
+1024,
+1769
+],
+"colour": true,
+"who": [
+"Gaara"
+],
+"what": "Gaara stands with arms crossed, showing his burgundy trousers and gourd.",
+"shot": "medium",
+"mood": "dark",
+"period": "Part I Chunin Exams",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p69",
+"url": "https://static.wikia.nocookie.net/naruto/images/e/e5/Dosu_fights_Gaara.png/revision/latest?cb=20150301095028",
+"source": "Fan wiki",
+"h": "1010140c787840e4",
+"label": "Gaara",
+"episode": null,
+"size": [
+1910,
+1080
+],
+"colour": true,
+"who": [
+"Gaara"
+],
+"what": "Gaara uses sand to move rapidly across a curved stone arena surface.",
+"shot": "action",
+"mood": "tense",
+"period": "Part I Chunin Exams",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p70",
+"url": "https://static.wikia.nocookie.net/naruto/images/6/64/Gaara%27s_birth.png/revision/latest?cb=20211126190528",
+"source": "Fan wiki",
+"h": "f97137333366c41e",
+"label": "Gaara",
+"episode": null,
+"size": [
+1916,
+1080
+],
+"colour": true,
+"who": [
+"Gaara"
+],
+"what": "Yashamaru holds a newborn Gaara gently in his arms with a tender expression.",
+"shot": "close-up",
+"mood": "sad",
+"period": "Gaara's Past",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p71",
+"url": "https://static.wikia.nocookie.net/naruto/images/5/53/Gaara%27s_bloodlust.png/revision/latest?cb=20231124220846",
+"source": "Fan wiki",
+"h": "ddfd39383e3e26c4",
+"label": "Gaara",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Gaara"
+],
+"what": "Young Gaara glares with a menacing expression and the kanji for love on his forehead.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Gaara's Past",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p72",
+"url": "https://static.wikia.nocookie.net/naruto/images/8/8b/Gaara%27s_dream.png/revision/latest?cb=20160305174411",
+"source": "Fan wiki",
+"h": "3f0ccccd5b1b1b1b",
+"label": "Gaara",
+"episode": null,
+"size": [
+2554,
+1434
+],
+"colour": true,
+"who": [
+"Gaara"
+],
+"what": "Young Gaara sits at a table with adults who look at him with concern.",
+"shot": "medium",
+"mood": "sad",
+"period": "Gaara's Past",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p73",
+"url": "https://static.wikia.nocookie.net/naruto/images/8/87/Naruto_-_The_Last.png/revision/latest?cb=20160424204811",
+"source": "Fan wiki",
+"h": "0c2f070f17131339",
+"label": "Naruto Uzumaki",
+"episode": null,
+"size": [
+1426,
+3507
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Naruto Uzumaki's lower body and waist in standard ninja outfit.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p74",
+"url": "https://static.wikia.nocookie.net/naruto/images/c/cd/Naruto_both_parts.png/revision/latest?cb=20150825074135",
+"source": "Fan wiki",
+"h": "1e1f173333072b4d",
+"label": "Naruto Uzumaki",
+"episode": null,
+"size": [
+2785,
+4255
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Two versions of young Naruto Uzumaki stand side by side against a white background.",
+"shot": "group",
+"mood": "calm",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p75",
+"url": "https://static.wikia.nocookie.net/naruto/images/4/4f/Boruto_training_with_Naruto.png/revision/latest?cb=20200127235047",
+"source": "Fan wiki",
+"h": "cdec6cecb45c8ccc",
+"label": "Naruto Uzumaki",
+"episode": null,
+"size": [
+1918,
+1077
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Boruto Uzumaki and a younger Naruto Uzumaki work together on a Rasengan.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Boruto era",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true
+},
+{
+"id": "p76",
+"url": "https://static.wikia.nocookie.net/naruto/images/1/19/Boruto_vs._Naruto.png/revision/latest?cb=20210126181720",
+"source": "Fan wiki",
+"h": "e763e7c793131b18",
+"label": "Naruto Uzumaki",
+"episode": null,
+"size": [
+2880,
+1620
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Naruto Uzumaki and Boruto Uzumaki spar hand-to-hand outdoors.",
+"shot": "action",
+"mood": "tense",
+"period": "Boruto era",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p77",
+"url": "https://static.wikia.nocookie.net/naruto/images/d/d4/Dark_Naruto_appears.png/revision/latest?cb=20231125040012",
+"source": "Fan wiki",
+"h": "28aa8ab296960f33",
+"label": "Naruto Uzumaki",
+"episode": null,
+"size": [
+3832,
+2157
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Naruto Uzumaki with red eyes and dark chakra aura smiles menacingly.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p78",
+"url": "https://static.wikia.nocookie.net/naruto/images/0/05/Delta_Vs_Naruto.png/revision/latest?cb=20210517080202",
+"source": "Fan wiki",
+"h": "8e8c0e17b46c6cec",
+"label": "Naruto Uzumaki",
+"episode": null,
+"size": [
+2238,
+1257
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki",
+"Tsunade"
+],
+"what": "Tsunade punches Naruto Uzumaki who is in Six Paths Sage Mode.",
+"shot": "action",
+"mood": "funny",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p79",
+"url": "https://static.wikia.nocookie.net/naruto/images/d/d5/Hima_and_Naruto_playing.png/revision/latest?cb=20190211155811",
+"source": "Fan wiki",
+"h": "441510103655c683",
+"label": "Naruto Uzumaki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "Naruto Uzumaki carries Himawari Uzumaki on his shoulders near sunflowers.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Boruto era",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p80",
+"url": "https://static.wikia.nocookie.net/naruto/images/6/6c/Hinata_%26_Naruto.png/revision/latest?cb=20180417154800",
+"source": "Fan wiki",
+"h": "e0d4d6e6a6a69694",
+"label": "Naruto Uzumaki",
+"episode": null,
+"size": [
+3840,
+2151
+],
+"colour": true,
+"who": [
+"Naruto Uzumaki"
+],
+"what": "A bride in a traditional white kimono and groom stand indoors.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Boruto era",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p81",
+"url": "https://static.wikia.nocookie.net/naruto/images/0/00/Blue_B_vs_Killer_B.png/revision/latest?cb=20150221065751",
+"source": "Fan wiki",
+"h": "63237171746c60b8",
+"label": "Killer Bee",
+"episode": null,
+"size": [
+1912,
+1080
+],
+"colour": true,
+"who": [
+"Killer Bee",
+"Naruto Uzumaki"
+],
+"what": "Two versions of Naruto bump fists with chakra arms.",
+"shot": "action",
+"mood": "triumphant",
+"period": "Shippuden war",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p82",
+"url": "https://static.wikia.nocookie.net/naruto/images/5/57/Killer_B%27s_Tailed_Beast_Mode.png/revision/latest?cb=20150127164116",
+"source": "Fan wiki",
+"h": "c8ccce0f3333c6cc",
+"label": "Killer Bee",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Killer Bee"
+],
+"what": "The Ten-Tails towers over a landscape near water.",
+"shot": "wide",
+"mood": "dark",
+"period": "Shippuden war",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p83",
+"url": "https://static.wikia.nocookie.net/naruto/images/a/ad/Killer_B_Caught.png/revision/latest?cb=20150827114732",
+"source": "Fan wiki",
+"h": "3424e1d3d65a665a",
+"label": "Killer Bee",
+"episode": null,
+"size": [
+1916,
+1076
+],
+"colour": true,
+"who": [
+"Killer Bee"
+],
+"what": "Killer Bee stands near a large tentacle in a rocky cavern.",
+"shot": "wide",
+"mood": "calm",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p84",
+"url": "https://static.wikia.nocookie.net/naruto/images/6/63/Killer_B_In_Control.png/revision/latest?cb=20150722180238",
+"source": "Fan wiki",
+"h": "72b031f17971f0f4",
+"label": "Killer Bee",
+"episode": null,
+"size": [
+1909,
+1078
+],
+"colour": true,
+"who": [
+"Killer Bee"
+],
+"what": "Killer Bee poses dynamically amidst collapsing boulders.",
+"shot": "action",
+"mood": "dynamic",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p85",
+"url": "https://static.wikia.nocookie.net/naruto/images/6/63/Killer_B.png/revision/latest?cb=20180425141557",
+"source": "Fan wiki",
+"h": "f271e909684ccce4",
+"label": "Killer Bee",
+"episode": null,
+"size": [
+1570,
+1054
+],
+"colour": true,
+"who": [
+"Killer Bee"
+],
+"what": "Killer Bee looks forward with sunglasses and headband.",
+"shot": "close-up",
+"mood": "serious",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p86",
+"url": "https://static.wikia.nocookie.net/naruto/images/3/30/Killer_B_Part_III.png/revision/latest?cb=20180426012959",
+"source": "Fan wiki",
+"h": "91b80c2c34373337",
+"label": "Killer Bee",
+"episode": null,
+"size": [
+1570,
+1054
+],
+"colour": true,
+"who": [
+"Killer Bee"
+],
+"what": "An older man with white beard and sunglasses looks sternly.",
+"shot": "close-up",
+"mood": "serious",
+"period": "Boruto era, adults",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p87",
+"url": "https://static.wikia.nocookie.net/naruto/images/e/e5/B_body.png/revision/latest?cb=20160612162308",
+"source": "Fan wiki",
+"h": "0c0f0f1f1f1b3331",
+"label": "Killer Bee",
+"episode": null,
+"size": [
+1000,
+1523
+],
+"colour": true,
+"who": [
+"Killer Bee"
+],
+"what": "Killer Bee poses with swords on his back in full gear.",
+"shot": "medium",
+"mood": "cool",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p88",
+"url": "https://static.wikia.nocookie.net/naruto/images/4/43/A_and_B_brothers.png/revision/latest?cb=20210721214802",
+"source": "Fan wiki",
+"h": "c6c6c6c28a931959",
+"label": "Killer Bee",
+"episode": null,
+"size": [
+1916,
+1080
+],
+"colour": true,
+"who": [
+"Killer Bee"
+],
+"what": "Killer Bee bumps fists with a young boy.",
+"shot": "medium",
+"mood": "warm",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p89",
+"url": "https://static.wikia.nocookie.net/naruto/images/5/53/AkatsukiYahiko.png/revision/latest?cb=20140131074037",
+"source": "Fan wiki",
+"h": "571333792a327068",
+"label": "Akatsuki",
+"episode": null,
+"size": [
+1902,
+1080
+],
+"colour": true,
+"who": [
+"Akatsuki",
+"Pain"
+],
+"what": "A group of young Akatsuki members stand together.",
+"shot": "group",
+"mood": "serious",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p90",
+"url": "https://static.wikia.nocookie.net/naruto/images/d/d1/Akatsuki_original.png/revision/latest?cb=20251126180642",
+"source": "Fan wiki",
+"h": "b0d0d0e0ccc46070",
+"label": "Akatsuki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akatsuki"
+],
+"what": "The red Akatsuki cloud symbol on a black background.",
+"shot": "object",
+"mood": "iconic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p91",
+"url": "https://static.wikia.nocookie.net/naruto/images/9/94/Akatsuki_revived.png/revision/latest?cb=20130111162505",
+"source": "Fan wiki",
+"h": "3a38392bbba9aaa5",
+"label": "Akatsuki",
+"episode": null,
+"size": [
+1912,
+1078
+],
+"colour": true,
+"who": [
+"Akatsuki"
+],
+"what": "Several Akatsuki members are summoned inside caskets during the war.",
+"shot": "group",
+"mood": "mysterious",
+"period": "Shippuden war",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p92",
+"url": "https://static.wikia.nocookie.net/naruto/images/9/98/Itachi_Joins_Akatsuki.png/revision/latest?cb=20160408022857",
+"source": "Fan wiki",
+"h": "0505042431150c24",
+"label": "Akatsuki",
+"episode": null,
+"size": [
+2554,
+1434
+],
+"colour": true,
+"who": [
+"Akatsuki",
+"Pain",
+"Itachi Uchiha"
+],
+"what": "Akatsuki members stand lined up outdoors.",
+"shot": "group",
+"mood": "tense",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p93",
+"url": "https://static.wikia.nocookie.net/naruto/images/3/39/Nagato%27s_Akatsuki.png/revision/latest?cb=20171218081538",
+"source": "Fan wiki",
+"h": "ccccc8c88c940439",
+"label": "Akatsuki",
+"episode": null,
+"size": [
+3840,
+2151
+],
+"colour": true,
+"who": [
+"Akatsuki",
+"Pain",
+"Itachi Uchiha"
+],
+"what": "Akatsuki members pose closely together.",
+"shot": "group",
+"mood": "dark",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p94",
+"url": "https://static.wikia.nocookie.net/naruto/images/1/17/Shin_Uchiha%27s_Akatsuki.png/revision/latest?cb=20170823204549",
+"source": "Fan wiki",
+"h": "f385d199a5b51555",
+"label": "Akatsuki",
+"episode": null,
+"size": [
+3840,
+2151
+],
+"colour": true,
+"who": [
+"Akatsuki"
+],
+"what": "Several Kisame clone figures stand before a waterfall cliff.",
+"shot": "wide",
+"mood": "mysterious",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p95",
+"url": "https://static.wikia.nocookie.net/naruto/images/7/76/Gedo_Mazo_Akatsuki_Rings.png/revision/latest?cb=20150313015756",
+"source": "Fan wiki",
+"h": "ad85534745ccccd4",
+"label": "Akatsuki",
+"episode": null,
+"size": [
+1024,
+768
+],
+"colour": true,
+"who": [
+"Akatsuki"
+],
+"what": "The Demonic Statue of the Outer Path stands with glowing green symbols on its hands.",
+"shot": "medium",
+"mood": "dark",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p96",
+"url": "https://static.wikia.nocookie.net/naruto/images/e/ef/YashamaruHD.PNG/revision/latest?cb=20211030011747",
+"source": "Fan wiki",
+"h": "6c64363371717171",
+"label": "Yashamaru",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Yashamaru"
+],
+"what": "Yashamaru smiles gently with minor bandages on his forehead.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p97",
+"url": "https://static.wikia.nocookie.net/naruto/images/5/54/Yashamaru_Suicide.png/revision/latest?cb=20240817041907",
+"source": "Fan wiki",
+"h": "101004313170f3d7",
+"label": "Yashamaru",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Yashamaru"
+],
+"what": "A man opens his jacket to reveal explosive tags on his chest.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p98",
+"url": "https://static.wikia.nocookie.net/naruto/images/b/bf/Yashamaru_sand.png/revision/latest?cb=20150219175900",
+"source": "Fan wiki",
+"h": "064b1ccf4f0c0c4c",
+"label": "Yashamaru",
+"episode": null,
+"size": [
+1429,
+1080
+],
+"colour": false,
+"who": [
+"Yashamaru"
+],
+"what": "A ninja moves fast in combat against another figure.",
+"shot": "action",
+"mood": "tense",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p99",
+"url": "https://static.wikia.nocookie.net/naruto/images/d/d2/S%C5%8Dsh%C5%ABjin.png/revision/latest?cb=20130124180955",
+"source": "Fan wiki",
+"h": "fff7d7d7d7ee6f67",
+"label": "Yashamaru",
+"episode": null,
+"size": [
+1914,
+1080
+],
+"colour": true,
+"who": [
+"Yashamaru"
+],
+"what": "A masked ninja stands with arms spread wide amidst falling kunai.",
+"shot": "medium",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p100",
+"url": "https://static.wikia.nocookie.net/naruto/images/7/71/Minato_Namikaze.png/revision/latest?cb=20160125175116",
+"source": "Fan wiki",
+"h": "84e8d1d171f4cccc",
+"label": "Minato Namikaze",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Minato Namikaze"
+],
+"what": "Minato Namikaze looks forward with a calm smile.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p101",
+"url": "https://static.wikia.nocookie.net/naruto/images/3/36/A_attacks_Minato.png/revision/latest?cb=20150212215443",
+"source": "Fan wiki",
+"h": "d8d6dedcdc8d8cbc",
+"label": "Minato Namikaze",
+"episode": null,
+"size": [
+1912,
+1080
+],
+"colour": true,
+"who": [
+"Minato Namikaze",
+"Killer Bee"
+],
+"what": "Minato clashes in high-speed combat with Killer Bee.",
+"shot": "action",
+"mood": "tense",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p102",
+"url": "https://static.wikia.nocookie.net/naruto/images/9/90/Minato%27s_Chakra_Mode.png/revision/latest?cb=20151203005712",
+"source": "Fan wiki",
+"h": "f0f0f0f0f0f0e8a9",
+"label": "Minato Namikaze",
+"episode": null,
+"size": [
+1910,
+1076
+],
+"colour": true,
+"who": [
+"Minato Namikaze"
+],
+"what": "A massive column of bright light reaching into the starry sky.",
+"shot": "setting",
+"mood": "mystical",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true
+},
+{
+"id": "p103",
+"url": "https://static.wikia.nocookie.net/naruto/images/1/1a/Minato%27s_Kunai.png/revision/latest?cb=20141026182659",
+"source": "Fan wiki",
+"h": "f0f0e0d21333f2f0",
+"label": "Minato Namikaze",
+"episode": null,
+"size": [
+1913,
+1080
+],
+"colour": true,
+"who": [
+"Minato Namikaze"
+],
+"what": "Minato in Nine-Tails Chakra Mode holds a kunai with a seal.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "Shippuden war",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p104",
+"url": "https://static.wikia.nocookie.net/naruto/images/a/ab/Minato%27s_Sage_Mode.png/revision/latest?cb=20150604113414",
+"source": "Fan wiki",
+"h": "f0e0e9dd8de13034",
+"label": "Minato Namikaze",
+"episode": null,
+"size": [
+1912,
+1076
+],
+"colour": false,
+"who": [
+"Minato Namikaze"
+],
+"what": "Minato's face in Edo Tensei form looking serious.",
+"shot": "close-up",
+"mood": "serious",
+"period": "Shippuden war",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p105",
+"url": "https://static.wikia.nocookie.net/naruto/images/d/d6/Minato_%26_Kushina.png/revision/latest?cb=20180524104235",
+"source": "Fan wiki",
+"h": "44469a1c1c1c175d",
+"label": "Minato Namikaze",
+"episode": null,
+"size": [
+3824,
+2152
+],
+"colour": true,
+"who": [
+"Minato Namikaze"
+],
+"what": "Minato embraces an expecting Kushina who is pregnant.",
+"shot": "medium",
+"mood": "warm",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p106",
+"url": "https://static.wikia.nocookie.net/naruto/images/3/32/Minato_%26_Naruto.PNG/revision/latest?cb=20150222111244",
+"source": "Fan wiki",
+"h": "908686971616171f",
+"label": "Minato Namikaze",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Minato Namikaze",
+"Naruto Uzumaki"
+],
+"what": "Minato rests his hand on Naruto's head in a tender moment.",
+"shot": "medium",
+"mood": "warm",
+"period": "Shippuden war",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p107",
+"url": "https://static.wikia.nocookie.net/naruto/images/8/8e/Minato_Rasengan_and_Kunai.png/revision/latest?cb=20150214212845",
+"source": "Fan wiki",
+"h": "b4bcb8e1ccd49697",
+"label": "Minato Namikaze",
+"episode": null,
+"size": [
+1912,
+1080
+],
+"colour": true,
+"who": [
+"Minato Namikaze"
+],
+"what": "Minato prepares a Rasengan while surrounded by flying kunai.",
+"shot": "action",
+"mood": "triumphant",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p108",
+"url": "https://static.wikia.nocookie.net/naruto/images/2/27/Kakashi_Hatake.png/revision/latest?cb=20251019002845",
+"source": "Fan wiki",
+"h": "f0f8f0e0e8cccce8",
+"label": "Kakashi Hatake",
+"episode": null,
+"size": [
+1439,
+1076
+],
+"colour": true,
+"who": [
+"Kakashi Hatake"
+],
+"what": "Two silhouettes walking down a sunlit stone corridor away from the camera.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p109",
+"url": "https://static.wikia.nocookie.net/naruto/images/4/42/HokageKakashi.png/revision/latest?cb=20160125180959",
+"source": "Fan wiki",
+"h": "0303090905151939",
+"label": "Kakashi Hatake",
+"episode": null,
+"size": [
+1527,
+3695
+],
+"colour": true,
+"who": [
+"Kakashi Hatake"
+],
+"what": "The back of the Hokage robe showing Japanese kanji for Fourth.",
+"shot": "object",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p110",
+"url": "https://static.wikia.nocookie.net/naruto/images/4/46/Guy_and_Kakashi_see_Obito.png/revision/latest?cb=20230409020454",
+"source": "Fan wiki",
+"h": "61888c91317351d9",
+"label": "Kakashi Hatake",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": false,
+"who": [
+"Kakashi Hatake",
+"Guy Might"
+],
+"what": "Kakashi and Guy look intently with sweat on their faces.",
+"shot": "medium",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p111",
+"url": "https://static.wikia.nocookie.net/naruto/images/b/b6/Hokage_Kakashi.png/revision/latest?cb=20170617162005",
+"source": "Fan wiki",
+"h": "1e3634ce4e5c4c4a",
+"label": "Kakashi Hatake",
+"episode": null,
+"size": [
+3800,
+2152
+],
+"colour": true,
+"who": [
+"Kakashi Hatake"
+],
+"what": "Kakashi wears the Hokage hat and cloak looking solemn.",
+"shot": "medium",
+"mood": "serious",
+"period": "Post-War",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p112",
+"url": "https://static.wikia.nocookie.net/naruto/images/c/ce/Iruka_%26_Kakashi.png/revision/latest?cb=20170617170237",
+"source": "Fan wiki",
+"h": "81a9e4b6b2363616",
+"label": "Kakashi Hatake",
+"episode": null,
+"size": [
+3835,
+2152
+],
+"colour": true,
+"who": [
+"Kakashi Hatake",
+"Shikamaru Nara"
+],
+"what": "Shikamaru and Kakashi stand together in formal suits outdoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "Boruto era, adults",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p113",
+"url": "https://static.wikia.nocookie.net/naruto/images/5/58/Kakashi%27s_Chakra_Paper.png/revision/latest?cb=20150722181734",
+"source": "Fan wiki",
+"h": "6ecac5c3c7470f2f",
+"label": "Kakashi Hatake",
+"episode": null,
+"size": [
+1905,
+1080
+],
+"colour": true,
+"who": [
+"Kakashi Hatake"
+],
+"what": "Kakashi holds up a tissue while making a relaxed expression.",
+"shot": "close-up",
+"mood": "funny",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p114",
+"url": "https://static.wikia.nocookie.net/naruto/images/b/b2/Kakashi%27s_Multiple_Shadow_Clone_Technique.png/revision/latest?cb=20230224015701",
+"source": "Fan wiki",
+"h": "f8387a3f078fc92b",
+"label": "Kakashi Hatake",
+"episode": null,
+"size": [
+2567,
+1440
+],
+"colour": true,
+"who": [
+"Kakashi Hatake"
+],
+"what": "Kakashi performs a massive shadow clone technique jutsu wave.",
+"shot": "action",
+"mood": "dynamic",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p115",
+"url": "https://static.wikia.nocookie.net/naruto/images/f/f6/Kakashi%27s_Susanoo.png/revision/latest?cb=20160825181700",
+"source": "Fan wiki",
+"h": "2b4f4e4d4cce8e6f",
+"label": "Kakashi Hatake",
+"episode": null,
+"size": [
+3832,
+2152
+],
+"colour": true,
+"who": [
+"Kakashi Hatake"
+],
+"what": "A large blue armored Susanoo walks across a colorful landscape.",
+"shot": "wide",
+"mood": "triumphant",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p116",
+"url": "https://static.wikia.nocookie.net/naruto/images/7/70/Sand_Siblings_fight_Sasuke_Uchiha.png/revision/latest?cb=20150214200926",
+"source": "Fan wiki",
+"h": "2131296afab092c8",
+"label": "Sasuke Uchiha",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasuke Uchiha",
+"Gaara"
+],
+"what": "Gaara uses sand to protect against an attack while Sasuke stands nearby.",
+"shot": "wide",
+"mood": "tense",
+"period": "Part I Chunin Exams",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p117",
+"url": "https://static.wikia.nocookie.net/naruto/images/b/bb/Sasuke_-_The_Last.png/revision/latest?cb=20160424205427",
+"source": "Fan wiki",
+"h": "0c0e071f1d171313",
+"label": "Sasuke Uchiha",
+"episode": null,
+"size": [
+1712,
+2920
+],
+"colour": true,
+"who": [
+"Sasuke Uchiha"
+],
+"what": "Sasuke stands wearing a poncho and holding a sword.",
+"shot": "medium",
+"mood": "mysterious",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p118",
+"url": "https://static.wikia.nocookie.net/naruto/images/e/eb/Boruto_and_Sasuke_talk.png/revision/latest?cb=20230919021412",
+"source": "Fan wiki",
+"h": "2c08aaeef4f0f870",
+"label": "Sasuke Uchiha",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasuke Uchiha"
+],
+"what": "Sasuke sits by a campfire in a dark forest at night.",
+"shot": "wide",
+"mood": "calm",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p119",
+"url": "https://static.wikia.nocookie.net/naruto/images/8/83/Danz%C5%8D_vs_Sasuke.png/revision/latest?cb=20150519173144",
+"source": "Fan wiki",
+"h": "f0f0ccd492b2e2e4",
+"label": "Sasuke Uchiha",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasuke Uchiha"
+],
+"what": "Sasuke and another character clash in a bright blinding flash of light.",
+"shot": "action",
+"mood": "tense",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p120",
+"url": "https://static.wikia.nocookie.net/naruto/images/7/79/Dark_Sasuke.png/revision/latest?cb=20210805195946",
+"source": "Fan wiki",
+"h": "f8f8f0f0f8f2e3fb",
+"label": "Sasuke Uchiha",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": false,
+"who": [
+"Sasuke Uchiha"
+],
+"what": "Sasuke's face close-up showing blood and his Sharingan active.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p121",
+"url": "https://static.wikia.nocookie.net/naruto/images/3/3d/Infant_Sasuke.png/revision/latest?cb=20160129054134",
+"source": "Fan wiki",
+"h": "1410303030324bc3",
+"label": "Sasuke Uchiha",
+"episode": null,
+"size": [
+1916,
+1080
+],
+"colour": true,
+"who": [
+"Sasuke Uchiha"
+],
+"what": "An infant sleeps peacefully while someone's hands touch their head.",
+"shot": "close-up",
+"mood": "warm",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p122",
+"url": "https://static.wikia.nocookie.net/naruto/images/b/bb/Isshiki_Vs_Sasuke.png/revision/latest?cb=20211007091853",
+"source": "Fan wiki",
+"h": "878ccccccececfee",
+"label": "Sasuke Uchiha",
+"episode": null,
+"size": [
+2560,
+1432
+],
+"colour": true,
+"who": [
+"Sasuke Uchiha"
+],
+"what": "Sasuke uses Chidori to blast through an opponent in a rocky area.",
+"shot": "action",
+"mood": "tense",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p123",
+"url": "https://static.wikia.nocookie.net/naruto/images/d/d0/Kabuto_vs_Uchiha.png/revision/latest?cb=20150223120248",
+"source": "Fan wiki",
+"h": "62b2ba8ab971f432",
+"label": "Sasuke Uchiha",
+"episode": null,
+"size": [
+1912,
+1080
+],
+"colour": false,
+"who": [
+"Sasuke Uchiha"
+],
+"what": "A small figure stands in a cavern with a snake nearby.",
+"shot": "wide",
+"mood": "tense",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p124",
+"url": "https://static.wikia.nocookie.net/naruto/images/4/44/Sakura_-_The_Last.png/revision/latest?cb=20160424210418",
+"source": "Fan wiki",
+"h": "0e0e0f1733131b19",
+"label": "Sakura Haruno",
+"episode": null,
+"size": [
+1298,
+3853
+],
+"colour": true,
+"who": [
+"Sakura Haruno"
+],
+"what": "Close-up of Sakura's lower half in her Part I ninja attire.",
+"shot": "close-up",
+"mood": "neutral",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p125",
+"url": "https://static.wikia.nocookie.net/naruto/images/3/30/Sakura_Part_I.png/revision/latest?cb=20160323013151",
+"source": "Fan wiki",
+"h": "b8b8d8f0d89d0c06",
+"label": "Sakura Haruno",
+"episode": null,
+"size": [
+1743,
+2868
+],
+"colour": true,
+"who": [
+"Sakura Haruno"
+],
+"what": "Young Sakura runs forward wearing a red dress.",
+"shot": "action",
+"mood": "dynamic",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p126",
+"url": "https://static.wikia.nocookie.net/naruto/images/c/c6/Ameno_vs_Sakura.png/revision/latest?cb=20150411143305",
+"source": "Fan wiki",
+"h": "8c5caea5cdcac257",
+"label": "Sakura Haruno",
+"episode": null,
+"size": [
+1910,
+1076
+],
+"colour": true,
+"who": [
+"Sakura Haruno"
+],
+"what": "Sakura uses water jutsu while facing another fighter.",
+"shot": "medium",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p127",
+"url": "https://static.wikia.nocookie.net/naruto/images/a/aa/Inner_Sakura.png/revision/latest?cb=20150313070627",
+"source": "Fan wiki",
+"h": "6cececfcfcf8f8f8",
+"label": "Sakura Haruno",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sakura Haruno"
+],
+"what": "Sakura blushes with her inner self cheering behind her.",
+"shot": "medium",
+"mood": "funny",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p128",
+"url": "https://static.wikia.nocookie.net/naruto/images/a/a3/Kakashi_saves_Sakura_from_lava.png/revision/latest?cb=20211128235656",
+"source": "Fan wiki",
+"h": "bbd31336b4a8e8f0",
+"label": "Sakura Haruno",
+"episode": null,
+"size": [
+2556,
+1440
+],
+"colour": true,
+"who": [
+"Sakura Haruno"
+],
+"what": "A ninja carries an injured comrade through a fiery landscape.",
+"shot": "action",
+"mood": "tense",
+"period": "Part I",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p129",
+"url": "https://static.wikia.nocookie.net/naruto/images/9/94/Kid_Sakura.png/revision/latest?cb=20230317040404",
+"source": "Fan wiki",
+"h": "f0f0707272524e4e",
+"label": "Sakura Haruno",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sakura Haruno"
+],
+"what": "Young Sakura with short pink hair looks forward with green eyes.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p130",
+"url": "https://static.wikia.nocookie.net/naruto/images/8/8e/Naruto_saves_Sakura.png/revision/latest?cb=20150124174623",
+"source": "Fan wiki",
+"h": "0c0c2c2636765c4c",
+"label": "Sakura Haruno",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sakura Haruno",
+"Naruto Uzumaki"
+],
+"what": "Naruto catches someone falling backwards over water.",
+"shot": "action",
+"mood": "dramatic",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p131",
+"url": "https://static.wikia.nocookie.net/naruto/images/3/33/Infant_Sasuke_and_Itachi.png/revision/latest?cb=20160129153713",
+"source": "Fan wiki",
+"h": "885c1412f2f2f272",
+"label": "Itachi Uchiha",
+"episode": null,
+"size": [
+1916,
+1080
+],
+"colour": false,
+"who": [
+"Itachi Uchiha"
+],
+"what": "Young Itachi holds a baby Sasuke in a sling.",
+"shot": "medium",
+"mood": "warm",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p132",
+"url": "https://static.wikia.nocookie.net/naruto/images/a/a0/Itachi%27s_Genjutsu.png/revision/latest?cb=20150221103240",
+"source": "Fan wiki",
+"h": "0b6be3c2c0c8888e",
+"label": "Itachi Uchiha",
+"episode": null,
+"size": [
+1910,
+1080
+],
+"colour": true,
+"who": [
+"Itachi Uchiha",
+"Naruto Uzumaki"
+],
+"what": "Naruto watches as Itachi transforms into a swarm of crows.",
+"shot": "medium",
+"mood": "mysterious",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p133",
+"url": "https://static.wikia.nocookie.net/naruto/images/6/65/Itachi%27s_Sharingan.png/revision/latest?cb=20150222032031",
+"source": "Fan wiki",
+"h": "e7e7cdcfcdedf1e1",
+"label": "Itachi Uchiha",
+"episode": null,
+"size": [
+1912,
+1079
+],
+"colour": true,
+"who": [
+"Itachi Uchiha"
+],
+"what": "Extreme close-up of Itachi's active Mangekyo Sharingan eye.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p134",
+"url": "https://static.wikia.nocookie.net/naruto/images/b/b2/Itachi%27s_Taijutsu.png/revision/latest?cb=20150124180810",
+"source": "Fan wiki",
+"h": "c6b6b6feae3e7e7e",
+"label": "Itachi Uchiha",
+"episode": null,
+"size": [
+1916,
+1079
+],
+"colour": true,
+"who": [
+"Itachi Uchiha",
+"Naruto Uzumaki"
+],
+"what": "Itachi engages in combat with Naruto who has a chakra arm.",
+"shot": "action",
+"mood": "tense",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p135",
+"url": "https://static.wikia.nocookie.net/naruto/images/4/4e/Itachi%27s_farewell.png/revision/latest?cb=20131121123944",
+"source": "Fan wiki",
+"h": "d8d89c35b5feeeee",
+"label": "Itachi Uchiha",
+"episode": null,
+"size": [
+1911,
+1080
+],
+"colour": false,
+"who": [
+"Itachi Uchiha"
+],
+"what": "Sasuke and Itachi press their foreheads together affectionately.",
+"shot": "close-up",
+"mood": "sad",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p136",
+"url": "https://static.wikia.nocookie.net/naruto/images/d/d9/Itachi%27s_last_smile.png/revision/latest?cb=20250419222934",
+"source": "Fan wiki",
+"h": "5292933333321011",
+"label": "Itachi Uchiha",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Itachi Uchiha"
+],
+"what": "Itachi bleeds from his mouth with a solemn expression.",
+"shot": "close-up",
+"mood": "sad",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p137",
+"url": "https://static.wikia.nocookie.net/naruto/images/1/10/Itachi_Saves_Naruto_and_B.png/revision/latest?cb=20150403080040",
+"source": "Fan wiki",
+"h": "1f2ee1e53b2e2e62",
+"label": "Itachi Uchiha",
+"episode": null,
+"size": [
+1912,
+1080
+],
+"colour": true,
+"who": [
+"Itachi Uchiha"
+],
+"what": "Itachi summons a red skeletal Susanoo in a dusty area.",
+"shot": "wide",
+"mood": "triumphant",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p138",
+"url": "https://static.wikia.nocookie.net/naruto/images/9/9a/Sarada_Infobox.png/revision/latest?cb=20180531174206",
+"source": "Fan wiki",
+"h": "ce4616f270f24c4c",
+"label": "Sarada Uchiha",
+"episode": null,
+"size": [
+2800,
+2152
+],
+"colour": true,
+"who": [
+"Sarada Uchiha"
+],
+"what": "Sarada Uchiha wears glasses and her red outfit looking stern.",
+"shot": "close-up",
+"mood": "serious",
+"period": "Boruto era",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p139",
+"url": "https://static.wikia.nocookie.net/naruto/images/7/75/Sarada-TBV.png/revision/latest?cb=20241128223607",
+"source": "Fan wiki",
+"h": "f0f0f8e8d8d89898",
+"label": "Sarada Uchiha",
+"episode": null,
+"size": [
+1417,
+3852
+],
+"colour": true,
+"who": [
+"Sarada Uchiha"
+],
+"what": "Close-up of a character's legs in shorts and a dark jacket with a red belt.",
+"shot": "close-up",
+"mood": "neutral",
+"period": "Boruto era",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p140",
+"url": "https://static.wikia.nocookie.net/naruto/images/0/01/Sarada.png/revision/latest?cb=20160127001315",
+"source": "Fan wiki",
+"h": "0b0f0f072b397170",
+"label": "Sarada Uchiha",
+"episode": null,
+"size": [
+1639,
+4988
+],
+"colour": true,
+"who": [
+"Sarada Uchiha"
+],
+"what": "Close-up of Sarada's ninja pouch and outfit side profile.",
+"shot": "close-up",
+"mood": "neutral",
+"period": "Boruto era",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p141",
+"url": "https://static.wikia.nocookie.net/naruto/images/e/eb/Sarada_Academy.png/revision/latest?cb=20230430210417",
+"source": "Fan wiki",
+"h": "7070e4e0f0686868",
+"label": "Sarada Uchiha",
+"episode": null,
+"size": [
+971,
+2146
+],
+"colour": true,
+"who": [
+"Sarada Uchiha"
+],
+"what": "A man in a lavender suit stands against a black and white background, cropped from the neck up.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.36,
+0.3
+],
+"described": true
+},
+{
+"id": "p142",
+"url": "https://static.wikia.nocookie.net/naruto/images/7/79/Boruto_and_Sarada_listen_to_Funato.png/revision/latest?cb=20230424043208",
+"source": "Fan wiki",
+"h": "0c8cccd4908c4c4c",
+"label": "Sarada Uchiha",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sarada Uchiha",
+"Naruto Uzumaki"
+],
+"what": "Sarada and Boruto look on in shock outdoors.",
+"shot": "medium",
+"mood": "tense",
+"period": "Boruto era",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p143",
+"url": "https://static.wikia.nocookie.net/naruto/images/7/72/Boruto_rescues_Sarada_from_Kawaki%27s_attack.png/revision/latest?cb=20230219182124",
+"source": "Fan wiki",
+"h": "cf839b939b1a0828",
+"label": "Sarada Uchiha",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sarada Uchiha"
+],
+"what": "Boruto and Kawaki clash with blades while Sarada watches closely.",
+"shot": "action",
+"mood": "tense",
+"period": "Boruto era",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p144",
+"url": "https://static.wikia.nocookie.net/naruto/images/2/29/Buntan_and_Sarada%27s_rivalry.png/revision/latest?cb=20220206174359",
+"source": "Fan wiki",
+"h": "9c9e9e8c2c6c6e66",
+"label": "Sarada Uchiha",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sarada Uchiha"
+],
+"what": "Sarada argues with a fellow kunoichi face to face.",
+"shot": "medium",
+"mood": "tense",
+"period": "Boruto era",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p145",
+"url": "https://static.wikia.nocookie.net/naruto/images/0/04/Buntan_and_Sarada_fighting_together.png/revision/latest?cb=20220417162700",
+"source": "Fan wiki",
+"h": "f4f0e8e86a68e0e8",
+"label": "Sarada Uchiha",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sarada Uchiha"
+],
+"what": "Sarada stands inside a ring of glowing golden lightning orbs.",
+"shot": "wide",
+"mood": "triumphant",
+"period": "Boruto era",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p146",
+"url": "https://static.wikia.nocookie.net/naruto/images/9/9a/Shikamaru_Nara.png/revision/latest?cb=20180701024126",
+"source": "Fan wiki",
+"h": "9e94b0b0b0c9ccf0",
+"label": "Shikamaru Nara",
+"episode": null,
+"size": [
+1362,
+1075
+],
+"colour": true,
+"who": [
+"Shikamaru Nara"
+],
+"what": "Shikamaru looks forward calmly with a slight smirk.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p147",
+"url": "https://static.wikia.nocookie.net/naruto/images/e/e7/Shikamaru_immobilises_Jubi.png/revision/latest?cb=20140612151316",
+"source": "Fan wiki",
+"h": "509713189a0c86e0",
+"label": "Shikamaru Nara",
+"episode": null,
+"size": [
+1911,
+1991
+],
+"colour": true,
+"who": [
+"Shikamaru Nara"
+],
+"what": "Several dummies or stakes with explosive tags burn in a dark forest.",
+"shot": "wide",
+"mood": "dark",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p148",
+"url": "https://static.wikia.nocookie.net/naruto/images/a/ac/Shikamaru_Hokage.png/revision/latest?cb=20240626210500",
+"source": "Fan wiki",
+"h": "70f8ccde9ae86060",
+"label": "Shikamaru Nara",
+"episode": null,
+"size": [
+874,
+1934
+],
+"colour": true,
+"who": [
+"Shikamaru Nara"
+],
+"what": "A person stands with hands in pockets wearing a green jacket and white cloak.",
+"shot": "medium",
+"mood": "calm",
+"period": "Boruto era, adults",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p149",
+"url": "https://static.wikia.nocookie.net/naruto/images/a/ad/Amado_and_Shikamaru_talk_about_Code.png/revision/latest?cb=20230212180512",
+"source": "Fan wiki",
+"h": "a1a9a98f8e0e0e38",
+"label": "Shikamaru Nara",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shikamaru Nara"
+],
+"what": "An older man with white hair and sunglasses stands in a futuristic white room.",
+"shot": "medium",
+"mood": "calm",
+"period": "Boruto era, adults",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p150",
+"url": "https://static.wikia.nocookie.net/naruto/images/4/4f/Ench%C5%AB_and_Shikamaru.png/revision/latest?cb=20210419224207",
+"source": "Fan wiki",
+"h": "c84c4c6d694b3b53",
+"label": "Shikamaru Nara",
+"episode": null,
+"size": [
+2880,
+1620
+],
+"colour": true,
+"who": [
+"Shikamaru Nara"
+],
+"what": "A traditional Japanese dining table sits inside a tatami room.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p151",
+"url": "https://static.wikia.nocookie.net/naruto/images/2/2a/Hidan_vs_shikamaru.png/revision/latest?cb=20150124100441",
+"source": "Fan wiki",
+"h": "9dd1515971496967",
+"label": "Shikamaru Nara",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shikamaru Nara"
+],
+"what": "A ninja restrains an opponent who is covered in explosive tags.",
+"shot": "medium",
+"mood": "tense",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p152",
+"url": "https://static.wikia.nocookie.net/naruto/images/0/02/Nara_Family.png/revision/latest?cb=20230322010116",
+"source": "Fan wiki",
+"h": "c5c59f3fbb131b23",
+"label": "Shikamaru Nara",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shikamaru Nara"
+],
+"what": "Shikamaru sits at a table drinking while someone pours a beverage.",
+"shot": "medium",
+"mood": "calm",
+"period": "Boruto era, adults",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p153",
+"url": "https://static.wikia.nocookie.net/naruto/images/0/00/Nara_family_dinner.PNG/revision/latest?cb=20190226062451",
+"source": "Fan wiki",
+"h": "9c1c9d93d3e3e36b",
+"label": "Shikamaru Nara",
+"episode": null,
+"size": [
+1916,
+1076
+],
+"colour": true,
+"who": [
+"Shikamaru Nara"
+],
+"what": "Shikamaru looks stressed at a table while someone glares with glowing red eyes.",
+"shot": "medium",
+"mood": "funny",
+"period": "Boruto era, adults",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+}
+],
+"people": [
+"Gaara",
+"Naruto Uzumaki",
+"Killer Bee",
+"Akatsuki",
+"Yashamaru",
+"Minato Namikaze",
+"Kakashi Hatake",
+"Sasuke Uchiha",
+"Sakura Haruno",
+"Itachi Uchiha",
+"Sakura",
+"Sarada Uchiha",
+"Shikamaru Nara"
+],
+"episodes": [],
+"general": true,
+"next": 154,
+"updated": "2026-12-13T07:11:00Z"
+}

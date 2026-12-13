@@ -983,3 +983,45 @@ class SplitLongLineTest(unittest.TestCase):
 
         raw = [{"text": "x " * 70}] + [{"text": "ok"}] * (spec.MAX_LINES - 1)
         self.assertEqual(spec.MAX_LINES, len(spec.split_long(raw, [])))
+
+
+class PosterCoverTest(unittest.TestCase):
+    """Owner, 13 Dec: "we are not setting a cover". The cover is a poster (the picture, the title big), not the signed
+    letter; the video frames after it are unchanged."""
+
+    def test_the_cover_is_the_poster_and_the_page_draws_on_after_it(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright not installed")
+        from PIL import Image
+
+        from video.letters.preview import fake_voice, sample_letter
+        from video.letters.render import browser_channel, page_config, plan_timing, write_page
+
+        with tempfile.TemporaryDirectory() as d, sync_playwright() as p:
+            pic = Path(d) / "p.jpg"
+            Image.new("RGB", (1280, 720), (40, 90, 160)).save(pic)
+            letter = sample_letter("letter", 0)
+            letter["anime"] = "Black Clover"
+            pics = [{"path": str(pic), "focus": [.5, .3], "size": [1280, 720]}]
+            for line in letter["lines"]:
+                line["pic"] = 0
+            v = fake_voice(letter, 4.0)
+            v.opening, v.closing = [], []
+            page = write_page(page_config(letter, pics, v, plan_timing(letter, v), seed=1), Path(d))
+            try:
+                b = p.chromium.launch(channel=browser_channel(), args=["--allow-file-access-from-files"])
+            except Exception as exc:
+                self.skipTest(f"no browser ({type(exc).__name__})")
+            pg = b.new_page(viewport={"width": 540, "height": 960})
+            pg.goto(page.as_uri())
+            self.assertTrue(pg.evaluate("window.ready"))
+            self.assertTrue(pg.evaluate("window.drawPoster()"))
+            svg = pg.evaluate("document.getElementById('reveal').innerHTML")
+            self.assertIn(letter["title"].split()[0], svg)
+            self.assertIn("BLACK CLOVER", svg)
+            self.assertEqual("0", pg.evaluate("document.getElementById('stage').style.opacity"))
+            pg.evaluate("window.draw(30)")
+            self.assertNotEqual("0", pg.evaluate("document.getElementById('stage').style.opacity"))
+            b.close()

@@ -199,8 +199,10 @@ def record(page: Path, video_out: Path, cover_out: Path, config: dict, fps: int 
             info = pg.evaluate("window.layoutInfo()")
             total = float(pg.evaluate("window.TOTAL"))
             take = float(config["take"])
-            # the cover: the signed letter, right before Kon arrives (the whole story on one frame)
-            pg.evaluate(f"window.draw({config['sign_at'][1] + .2}, {{noKon: true}})")
+            # the cover: the title screen's picture with the title big (owner, 13 Dec: the signed letter read as no
+            # cover); the signed letter only when there is no picture
+            if not pg.evaluate("window.drawPoster && window.drawPoster()"):
+                pg.evaluate(f"window.draw({config['sign_at'][1] + .2}, {{noKon: true}})")
             cover_out.write_bytes(pg.screenshot(type="jpeg", quality=92))
             n = int(round(total * fps))
             k_frame = int(np.ceil(take * fps))

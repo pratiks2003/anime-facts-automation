@@ -242,6 +242,60 @@ const REVEAL = (function () {
     return out;
   }
 
+  /* The Reel's cover (Instagram cover_url, YouTube thumbnail). Owner, 13 Dec: "we are not setting a cover": the cover was
+   * the signed letter, a wall of small text that reads as no cover at all. Now: the picture the title screen opens on,
+   * full bleed, with the title big in the middle third (Instagram's grid shows only the middle of a 9:16 cover) and
+   * the show under it. */
+  function poster(C, layer, stage) {
+    const cv = document.getElementById('hook'); if (cv) cv.style.opacity = 0;
+    stage.style.opacity = 0; stage.style.transform = ''; stage.style.boxShadow = '';
+    // the title screen's picture, filled to the screen without the title screen's extra zoom: the whole face, high
+    const P = (() => { const order = (C.lines || []).map(l => C.pics[l.pic]).filter(Boolean);
+      const known = q => q && q.focus && !(q.focus[0] === .5 && q.focus[1] === .4);
+      return order.find(known) || order[0] || C.pics[0]; })();
+    let pic = '';
+    if (P && P.w > 0 && P.h > 0) {
+      const fx = P.focus ? P.focus[0] : .5, fy = P.focus ? P.focus[1] : .4, sc = Math.max(540 / P.w, 960 / P.h);
+      const iw = P.w * sc, ih = P.h * sc;
+      const ix = Math.min(0, Math.max(540 - iw, 270 - fx * iw)), iy = Math.min(0, Math.max(960 - ih, 340 - fy * ih));
+      pic = `<image href="${esc(P.src)}" x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}" preserveAspectRatio="none"/>`;
+    } else if (P) pic = `<image href="${esc(P.src)}" x="0" y="0" width="540" height="960" preserveAspectRatio="xMidYMin slice"/>`;
+    const font = sz => `700 ${sz}px Hand`, max = 470;
+    const wrap = (txt, sz) => {
+      const out = []; let cur = '';
+      txt.split(/\s+/).forEach(w => { const t = cur ? cur + ' ' + w : w; if (cur && textWidth(font(sz), t) > max) { out.push(cur); cur = w; } else cur = t; });
+      if (cur) out.push(cur);
+      return out;
+    };
+    const title = String(C.title || '').trim();
+    let size = 50, lines = wrap(title, size);
+    while (size > 30 && (lines.length > 3 || lines.some(l => textWidth(font(size), l) > max))) { size -= 2; lines = wrap(title, size); }
+    const lh = size * 1.12, top = 680 - (lines.length * lh) / 2;   // under most faces, inside the grid crop (to y 818)
+    let out = DEFS + `<rect width="540" height="960" fill="#07050a"/>` + pic +
+      `<defs><linearGradient id="psShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07050a" stop-opacity="0"/>` +
+      `<stop offset=".5" stop-color="#07050a" stop-opacity=".12"/><stop offset=".66" stop-color="#07050a" stop-opacity=".72"/>` +
+      `<stop offset="1" stop-color="#07050a" stop-opacity=".9"/></linearGradient></defs>` +
+      `<rect width="540" height="960" fill="url(#psShade)"/>`;
+    lines.forEach((l, i) => {
+      out += `<text x="${CX}" y="${(top + (i + 1) * lh - size * .25).toFixed(1)}" text-anchor="middle" font-family="Hand" font-weight="700" font-size="${size}" fill="#fff6e6" style="paint-order:stroke" stroke="rgba(0,0,0,.6)" stroke-width="5">${esc(l)}</text>`;
+    });
+    let y = top + lines.length * lh + 34;
+    const name = (C.anime || '').trim().toUpperCase();
+    if (name) {
+      const nl = nameLines(name, 24, 440);
+      nl.lines.forEach((l, i) => {
+        out += `<text x="${CX}" y="${(y + i * nl.size * 1.1).toFixed(1)}" text-anchor="middle" font-family="Mincho" font-weight="700" font-size="${nl.size}" letter-spacing="${(nl.size * .12).toFixed(1)}" fill="#f2d9a6" style="paint-order:stroke" stroke="rgba(0,0,0,.55)" stroke-width="3">${esc(l)}</text>`;
+      });
+      y += (nl.lines.length - 1) * nl.size * 1.1 + 18;
+    }
+    if (C.episode) {
+      const label = esc(String(C.episode).toUpperCase()), w = textWidth('700 17px Mincho', label) + label.length * 2.4 + 34;
+      out += `<rect x="${(CX - w / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="32" rx="16" fill="#b3202f"/>` +
+        `<text x="${CX}" y="${(y + 22).toFixed(1)}" text-anchor="middle" font-family="Mincho" font-weight="700" font-size="17" letter-spacing="2.4" fill="#fff6e6">${label}</text>`;
+    }
+    layer.innerHTML = out;
+  }
+
   function motes(t, seed) {
     const R = rng(seed + 7); let s = '';
     for (let i = 0; i < 16; i++) {
@@ -276,5 +330,5 @@ const REVEAL = (function () {
     layer.innerHTML = DEFS + `<rect width="540" height="960" fill="url(#rvBg)" opacity="${(1 - clip).toFixed(3)}"/>${cover(C, 1 - z, clip)}${motes(t, C.seed || 1)}<g opacity="${t < h0 ? 0 : 1}">${svg}</g>`;
     return true;
   }
-  return { draw, KIND };
+  return { draw, poster, KIND };
 })();

@@ -30,6 +30,8 @@
     $('night').innerHTML = u >= KON.start - .02 ? KON.night(u, C) : '';
     $('front').innerHTML = u >= 0 && !opts.noKon ? KON.front(u, C, snap) : '';
   };
+  // the cover: the title screen's picture with the title big (REVEAL.poster); the next draw(t) puts everything back
+  window.drawPoster = () => { if (!F || !(C.pics || []).length) return false; REVEAL.poster(C, $('reveal'), stage); $('night').innerHTML = ''; $('front').innerHTML = ''; return true; };
   // the reveal places the page (scale + position), so the checks measure the page exactly as frame t shows it
   window.audit = t => { const r = []; if (F) { REVEAL.draw(t, C, $('reveal'), stage); F.draw(t); F.audit(t, r); } else r.push('form did not build'); return r; };
   window.pictureUpscale = () => F ? Math.max(1, ...F.pictures.map(P => P.upscale())) : 99;

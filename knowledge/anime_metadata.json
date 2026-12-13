@@ -556,6 +556,22 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Romelia War Chronicle",
+      "aliases": [
+        "A History of the Romelia",
+        "Romelia Senki",
+        "Romelia Senki: Maou wo Taoshita nochi mo Jinrui Yabasou dakara Guntai Soshiki Shita",
+        "บันทึกสงครามโรเมเลีย",
+        "ロメリア戦記"
+      ],
+      "anilist_id": 180894,
+      "knowledge_file": "romelia_war_chronicle.jsonl",
+      "id_prefix": "RWC",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

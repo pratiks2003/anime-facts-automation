@@ -1,0 +1,227 @@
+{
+ "anime": "Detective Conan",
+ "from": "Kogoro Mouri",
+ "to": "Conan Edogawa",
+ "episode": 1223,
+ "fetched_at": "2026-12-13T00:09:23.290678+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Kogoro Mouri",
+    "voice": [
+     {
+      "point": "He speaks with blunt sarcasm, even to suspects and clients.",
+      "evidence": "Kogoro is also frequently unprofessional in his work, frequently making sarcastic and blunt comments about suspects or even his own clients.",
+      "page": 1
+     },
+     {
+      "point": "He jumps to obvious conclusions and says them with confidence.",
+      "evidence": "On cases, Kogoro is typically lax with his deductions and investigation, following only the most obvious clues or assumptions to reach his conclusions",
+      "page": 1
+     },
+     {
+      "point": "He complains openly that Shinichi outshined him, showing a petty, wounded pride around detective talent.",
+      "evidence": "Kogoro has constantly complained about how Shinichi is the reason he isn't getting any work",
+      "page": 1
+     },
+     {
+      "point": "Around Conan, irritation comes out fast, and he lashes out when the boy meddles.",
+      "evidence": "However, Conan’s continuous interference gets on his nerves, even to the point that he wants to “kill” the boy after solving the case.",
+      "page": 1
+     }
+    ],
+    "core": [
+     {
+      "point": "He wants recognition as a famous detective and clings to that image.",
+      "evidence": "Kogoro has an overinflated sense of his own importance and detective prowess",
+      "page": 1
+     },
+     {
+      "point": "His deeper care appears when Eri or Ran are involved; then he becomes focused and capable.",
+      "evidence": "Kogoro does have a serious side which only emerges when the case has personal importance to him, such as when Eri and Ran are involved.",
+      "page": 1
+     },
+     {
+      "point": "He is weak to beauty and celebrity, especially Yoko Okino, and desire often steers his choices.",
+      "evidence": "Kogoro can easily become infatuated with beautiful women. His favorite celebrity is the pop idol Yoko Okino",
+      "page": 1
+     },
+     {
+      "point": "He is lazy and indulgent in daily life, drinking and loafing when he can.",
+      "evidence": "Conan wakes up in the morning and finds a slothful Kogoro drinking beer and watching television shows",
+      "page": 1
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "He accepts Conan because the boy makes cases go better, even if he would not admit dependence plainly.",
+      "evidence": "Kogoro finally accepts Conan and adopts him, feeling that with the boy around, “he will solve the cases smoothly as silk”.",
+      "page": 1
+     }
+    ],
+    "quotes": [
+     {
+      "point": "he will solve the cases smoothly as silk",
+      "evidence": "he will solve the cases smoothly as silk",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "name": "Conan Edogawa",
+    "voice": [
+     {
+      "point": "He performs childhood in speech, calling Ran \"Ran-neechan\" and Shinichi \"Shinichi-niichan.\"",
+      "evidence": "He refers to Ran as \"Ran-neechan\" (nee-chan meaning older sister), and refers to Shinichi as \"Shinichi-niichan\"",
+      "page": 2
+     },
+     {
+      "point": "His child act breaks when he gets absorbed in a case and starts sounding like an adult.",
+      "evidence": "he often gets caught up in the current case and begins speaking like an adult, referring to advanced topics and using reasoning much too complex for a normal child.",
+      "page": 2
+     },
+     {
+      "point": "When caught sounding too sharp, he deflects by blaming TV or adults around him.",
+      "evidence": "When this happens, he often tries to pass it off as \"something he heard on TV\" or \"taught by uncle Kogoro/Professor Agasa/Shinichi-niichan\".",
+      "page": 2
+     },
+     {
+      "point": "He uses a childish clue-dropping habit to guide adults without exposing himself.",
+      "evidence": "Conan Edogawa often uses the expression \"Ah-Le-Le?\" when he is trying to point out a clue",
+      "page": 2
+     }
+    ],
+    "core": [
+     {
+      "point": "He wants to hide his identity while staying close to cases tied to the Black Organization.",
+      "evidence": "Conan reluctantly agrees. While walking back to Ran’s home",
+      "page": 2
+     },
+     {
+      "point": "His main drive is to investigate the group that shrank him.",
+      "evidence": "now lives under the alias Conan Edogawa with his childhood friend and love interest Ran Mouri and her father, private detective Kogoro Mouri, in order to investigate the Black Organization",
+      "page": 2
+     },
+     {
+      "point": "He stays with Kogoro because the agency gives him access to cases.",
+      "evidence": "the Mouri Detective Agency is run out of their home, so staying there will increase the chances of encountering cases related to the Black Organization.",
+      "page": 2
+     },
+     {
+      "point": "He secretly builds Kogoro's reputation by solving cases through him.",
+      "evidence": "As Conan, Shinichi helps Ran's father solve cases by putting him to sleep and simulating Kogoro's voice",
+      "page": 3
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "He sees Kogoro as useful cover and a route to cases, though he would not say that to his face.",
+      "evidence": "Ran's father Kogoro Mouri, owns a Detective Agency which Conan uses to his advantage to discover cases involving the Black Organization.",
+      "page": 3
+     },
+     {
+      "point": "He is frustrated by Kogoro's laziness and doubts him, even while relying on him.",
+      "evidence": "but Conan doubts if that is even possible given Kogoro's laziness.",
+      "page": 1
+     }
+    ],
+    "quotes": [
+     {
+      "point": "Shinichi-niichan",
+      "evidence": "Shinichi-niichan",
+      "page": 2
+     },
+     {
+      "point": "something he heard on TV",
+      "evidence": "something he heard on TV",
+      "page": 2
+     }
+    ]
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "In the Conan Arc first case, Kogoro takes Conan along without realizing it at first.",
+     "evidence": "Kogoro then immediately calls a taxi to go to the Tani mansion in Yayoi, without knowing that Ran and Conan have already jumped in with him.",
+     "page": 1
+    },
+    {
+     "point": "Their early dynamic is friction; Conan's interference quickly annoys Kogoro.",
+     "evidence": "However, Conan’s continuous interference gets on his nerves, even to the point that he wants to “kill” the boy after solving the case.",
+     "page": 1
+    },
+    {
+     "point": "In that case, Conan helps Kogoro reach the butler deduction through hints.",
+     "evidence": "Later, with help from Conan’s hints, Kogoro is able to come to the conclusion that the house butler is behind the kidnapping.",
+     "page": 1
+    },
+    {
+     "point": "After the kidnapping case, Kogoro adopts Conan and keeps him close.",
+     "evidence": "In the end, Kogoro finally accepts Conan and adopts him",
+     "page": 1
+    },
+    {
+     "point": "At Yoko's apartment case, Conan knocks Kogoro out and solves the case in his voice.",
+     "evidence": "Realizing Kogoro’s mistake, Conan kicks an ash-tray at his head, knocking him unconscious.",
+     "page": 1
+    },
+    {
+     "point": "Conan keeps using Kogoro as the front, which makes \"Sleeping Kogoro\" possible.",
+     "evidence": "By solving cases one after the other, he helps build up Kogoro's reputation who will later on be referred to as \"Sleeping Kogoro\".",
+     "page": 3
+    }
+   ],
+   "views": [
+    {
+     "point": "Kogoro sees Conan as annoying interference during investigations.",
+     "evidence": "However, Conan’s continuous interference gets on his nerves",
+     "page": 1
+    },
+    {
+     "point": "Kogoro also sees Conan as someone who makes cases go smoothly if kept nearby.",
+     "evidence": "feeling that with the boy around, “he will solve the cases smoothly as silk”.",
+     "page": 1
+    },
+    {
+     "point": "Conan sees Kogoro as a useful route to Black Organization-related cases.",
+     "evidence": "the Mouri Detective Agency is run out of their home, so staying there will increase the chances of encountering cases related to the Black Organization.",
+     "page": 2
+    },
+    {
+     "point": "Conan sees Kogoro as lazy and not naturally easy to turn into a great detective.",
+     "evidence": "but Conan doubts if that is even possible given Kogoro's laziness.",
+     "page": 1
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later-arc wiki material, non-canon movie material, and any undated claims that could not be placed safely before episode 1223 from the provided pages."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://detectiveconan.fandom.com/wiki/Kogoro_Mouri",
+   "title": "Kogoro Mouri (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://detectiveconan.fandom.com/wiki/Conan_Edogawa",
+   "title": "Conan Edogawa (fan wiki)"
+  },
+  {
+   "n": 3,
+   "url": "https://anilist.co/search/characters?search=Conan%20Edogawa",
+   "title": "Conan Edogawa (AniList)"
+  },
+  {
+   "n": 4,
+   "url": "https://hu.alegsaonline.com/art/26899",
+   "title": "Detective Conan – Conan, a nyomozó: manga, anime és történet"
+  },
+  {
+   "n": 5,
+   "url": "https://es.alegsaonline.com/art/26899",
+   "title": "Detective Conan (Case Closed): manga y anime, sinopsis y personajes"
+  }
+ ]
+}

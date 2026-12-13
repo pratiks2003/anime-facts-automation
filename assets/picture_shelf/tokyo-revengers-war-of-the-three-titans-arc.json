@@ -1,0 +1,3006 @@
+{
+"anime": "Tokyo Revengers: War of the Three Titans Arc",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/Nm21TTXUkf4/maxres1.jpg",
+"source": "AniList",
+"h": "e5c5e54d65666bfb",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A bouquet of white and pink roses wrapped in pale paper.",
+"shot": "object",
+"mood": "romantic",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.89,
+0.48
+],
+"described": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/Nm21TTXUkf4/maxres2.jpg",
+"source": "AniList",
+"h": "c8c5d1f0f8e07038",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Takemichi Hanagaki"
+],
+"what": "Takemichi grits his teeth in tears and covered in blood splatters.",
+"shot": "close-up",
+"mood": "sad",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.38,
+0.17
+],
+"described": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/Nm21TTXUkf4/maxres3.jpg",
+"source": "AniList",
+"h": "c98bab272f367e66",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Manjiro Sano"
+],
+"what": "Mikey delivers a flying kick to a gang member's head on a rooftop.",
+"shot": "action",
+"mood": "violent",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.63,
+0.51
+],
+"described": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/Nm21TTXUkf4/maxresdefault.jpg",
+"source": "AniList",
+"h": "f0746470343c9193",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": false,
+"who": [
+"Manjiro Sano"
+],
+"what": "Mikey stares blankly with empty, soulless eyes and bloody cuts on his face.",
+"shot": "close-up",
+"mood": "dark",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.13,
+0.17
+],
+"described": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/4402cf50ece067b2ff8e740dbdcbaf08b8309727.jpg",
+"source": "Shikimori",
+"h": "d8e8e0b0e4e4e4ec",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Takemichi Hanagaki"
+],
+"what": "Close-up on Takemichi's wide blue eye and patched cheek.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.06,
+0.83
+],
+"described": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/aed187bfe06a7ac5a891ba429ff8c500d5ce3511.jpg",
+"source": "Shikimori",
+"h": "4340c06811302e3f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Exterior view of the suburban Sano family house and dojo with a person walking away.",
+"shot": "setting",
+"mood": "calm",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.63,
+0.83
+],
+"described": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/e08940883b9bfcb16caac2abe492bf237c8b33b7.jpg",
+"source": "Shikimori",
+"h": "e7e30a72f2c50c3c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kakucho"
+],
+"what": "Kakucho glances back over his shoulder outdoors with a stern expression.",
+"shot": "medium",
+"mood": "serious",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.93,
+0.83
+],
+"described": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/cb051e276cfbbdc0905be888db9803213852df2d.jpg",
+"source": "Shikimori",
+"h": "0f0f1f133ed340dc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide daytime cityscape of Tokyo with modern skyscrapers under a blue sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/109a24ea2687e66064a0cb4eb00e1ed6c91d2750.jpg",
+"source": "Shikimori",
+"h": "e3a3786c68090bd0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A blue transport van drives along a city street flanked by other vehicles.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.36,
+0.19
+],
+"described": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/4299ebb063db2e50963ba59ed24d665fff9c1f83.jpg",
+"source": "Shikimori",
+"h": "9090d8d8dadad0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ran Haitani",
+"Shion Madarame"
+],
+"what": "Ran Haitani looks down calmly while seated beside other inmates inside a transport van.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.2
+],
+"described": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/d7ce84fa08e39ce0e8de40743193ef16e0b1249d.jpg",
+"source": "Shikimori",
+"h": "f0f0968f0f3370f4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ran Haitani",
+"Rindo Haitani",
+"Shion Madarame",
+"Kanji Mochizuki"
+],
+"what": "Members of the S-62 Generation sit silently inside a prison transport vehicle.",
+"shot": "group",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.2
+],
+"described": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/7f6d6f56fc5cbdc05bd4b68895ae53c8bcdef70a.jpg",
+"source": "Shikimori",
+"h": "3832321766829317",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An elevated perspective shows vehicles including a transport van traveling down a wide roadway.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.1,
+0.53
+],
+"described": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/e865e181983bdacc140317810ceae72e1a411abb.jpg",
+"source": "Shikimori",
+"h": "c7c38899989796c7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Haruchiyo Sanzu"
+],
+"what": "Haruchiyo Sanzu glances to the side while wearing a black face mask.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.32,
+0.52
+],
+"described": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/485aebfd3355df0ff7790f8c61e61de985a2b1ed.jpg",
+"source": "Shikimori",
+"h": "3f3bc3c9cbcb9a8e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An empty bowl of ramen with remaining broth sits on a counter with chopsticks.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.61,
+0.53
+],
+"described": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/47b93fc9cffca48a6aeb9b894556447500811dad.jpg",
+"source": "Shikimori",
+"h": "202c8da26067c7bc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shuji Hanma"
+],
+"what": "Shuji Hanma sits at a restaurant counter finishing a meal while a cook works nearby.",
+"shot": "medium",
+"mood": "casual",
+"period": "",
+"quality": "",
+"focus": [
+0.94,
+0.55
+],
+"described": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/45cabc2c2c8a99c312bd211b3ea69fbe2e5bd010.jpg",
+"source": "Shikimori",
+"h": "0262e2b8b8aa8a0a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shuji Hanma"
+],
+"what": "Shuji Hanma smiles while using a toothpick at the restaurant counter.",
+"shot": "medium",
+"mood": "relaxed",
+"period": "",
+"quality": "",
+"focus": [
+0.16,
+0.79
+],
+"described": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/7398f14b56a7c3a9be0904de6c67db3a610297ff.jpg",
+"source": "Shikimori",
+"h": "d6ce9ebe76376576",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A detailed close-up shows a customized motorcycle with a purple leopard-print gas tank.",
+"shot": "object",
+"mood": "cool",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.83
+],
+"described": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/b98b5bfcfe5a6a691b99e2093b1dc815aefcfdcd.jpg",
+"source": "Shikimori",
+"h": "9c38e0e1a627f0e8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A motorcycle rests beside a coastal seawall overlooking a bright blue ocean.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.68,
+0.86
+],
+"described": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/604cbb2ab39394c135d2aed3ba3db5754856abaa.jpg",
+"source": "Shikimori",
+"h": "2d4ce36a2ce40000",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Manjiro Sano"
+],
+"what": "Manjiro Sano looks calmly into the distance in profile against the sky.",
+"shot": "close-up",
+"mood": "contemplative",
+"period": "",
+"quality": "",
+"focus": [
+0.96,
+0.83
+],
+"described": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/6fb5c9dd61e578f33c9937b2c8d006c881aac83a.jpg",
+"source": "Shikimori",
+"h": "00030006e6c2c0c0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An arched bridge spans a shimmering river reflecting the golden light of sunset.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.13,
+0.15
+],
+"described": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/48be6b093a9aa8f13f0fa4383dbcaa148fc9418d.jpg",
+"source": "Shikimori",
+"h": "3006102565497923",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Takemichi Hanagaki"
+],
+"what": "Takemichi Hanagaki sits on a grassy riverbank during sunset, looking somber.",
+"shot": "medium",
+"mood": "melancholic",
+"period": "",
+"quality": "",
+"focus": [
+0.39,
+0.11
+],
+"described": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/123825dc3704099f8abebb1965450a66a746bdf1.jpg",
+"source": "Shikimori",
+"h": "001084b4f07870e8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Takemichi Hanagaki"
+],
+"what": "Takemichi Hanagaki clenches his teeth with tears streaming down his face at sunset.",
+"shot": "medium",
+"mood": "emotional",
+"period": "",
+"quality": "",
+"focus": [
+0.64,
+0.14
+],
+"described": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/f88dee0c7fc5f08f43aa851ecdb09ddfdbf3a851.jpg",
+"source": "Shikimori",
+"h": "141512385c2c4d0c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chifuyu Matsuno"
+],
+"what": "Chifuyu Matsuno makes a comical, pouting side-eye expression outdoors.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.94,
+0.15
+],
+"described": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/5e4ded8732b49a4eb2dbcfa3fc2e7f566952ecfa.jpg",
+"source": "Shikimori",
+"h": "c0c0e0e1e0e0f058",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A full moon glows through dark drifting night clouds.",
+"shot": "setting",
+"mood": "ominous",
+"period": "",
+"quality": "",
+"focus": [
+0.08,
+0.47
+],
+"described": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/662f91ca57ceb3cc9e9f80c07bdc56770b0c8a3e.jpg",
+"source": "Shikimori",
+"h": "a8a8b8a8a888ea26",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ken Ryuguji"
+],
+"what": "Ken Ryuguji lies motionless with tears running down his face and a bandage on his head.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.52
+],
+"described": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/7a1b979169d1a0007b52d306729dca38b32fbc9e.jpg",
+"source": "Shikimori",
+"h": "f9f2e0e0f0f2eece",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Manjiro Sano"
+],
+"what": "Manjiro Sano smiles warmly toward the viewer with a gentle gaze.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.61,
+0.51
+],
+"described": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/86b810cf5994e61b0ce2f447f493cfd9fe9959ad.jpg",
+"source": "Shikimori",
+"h": "b3ba9899dd553535",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Takemichi Hanagaki",
+"Nahoya Kawata",
+"Souta Kawata"
+],
+"what": "Takemichi Hanagaki stands alongside the Kawata brothers and companions outdoors.",
+"shot": "group",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.88,
+0.51
+],
+"described": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/0a2fdba24def6b58ceb2c013f4f4f2bf624bed18.jpg",
+"source": "Shikimori",
+"h": "c4e6fce8f8faf8fc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A distant shot shows a group of gang members gathered under tall green trees in a park.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.18,
+0.91
+],
+"described": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/a660e0d2972504fa593717d01cdff84837dbc6e9.jpg",
+"source": "Shikimori",
+"h": "f0d09092b2929696",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Takemichi Hanagaki",
+"Ken Ryuguji",
+"Chifuyu Matsuno",
+"Takashi Mitsuya",
+"Hakkai Shiba"
+],
+"what": "Core members of the Tokyo Manji Gang stand in a loose circle discussing matters outdoors.",
+"shot": "group",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.77
+],
+"described": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/30a3542265ed1f7cf9b8b25ffabff4cc3784c3a4.jpg",
+"source": "Shikimori",
+"h": "c585c5c547cf0f8f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Manjiro Sano",
+"Takemichi Hanagaki"
+],
+"what": "Manjiro Sano drives a motorcycle along a city street with Takemichi Hanagaki riding passenger.",
+"shot": "wide",
+"mood": "nostalgic",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.91
+],
+"described": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/47f9a0b1d85a9517249633c074d50f5a7b07ca5b.jpg",
+"source": "Shikimori",
+"h": "939ac8d8c1e2a88c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Manjiro Sano",
+"Takemichi Hanagaki"
+],
+"what": "Manjiro Sano grins cheerfully while riding next to a startled Takemichi Hanagaki.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.85
+],
+"described": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/2fbc0b2d5359c57ba4f9230733991b166692c442.jpg",
+"source": "Shikimori",
+"h": "e2e2e4e0e4e0f039",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Manjiro Sano"
+],
+"what": "Manjiro Sano closes his eyes and smiles serenely in the outdoor breeze.",
+"shot": "close-up",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.1,
+0.16
+],
+"described": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/e27c4592a94f1961ccf530cce0ab158da26d6001.jpg",
+"source": "Shikimori",
+"h": "e1c1f9b1f8f8d84c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Takemichi Hanagaki"
+],
+"what": "Takemichi Hanagaki scrunches up his face in heavy tears.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.17
+],
+"described": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/5cf6dabefcaeab10344785534da1c874e0e82d83.jpg",
+"source": "Shikimori",
+"h": "865ef0f0f0f869c9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Manjiro Sano"
+],
+"what": "Manjiro Sano rides his motorcycle alone down the center of an empty city street.",
+"shot": "wide",
+"mood": "lonely",
+"period": "",
+"quality": "",
+"focus": [
+0.61,
+0.29
+],
+"described": true
+},
+{
+"id": "p35",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/3/3f/Kakucho_%28Full_body_-_Manga%29.png/revision/latest?cb=20230310105114",
+"source": "Fan wiki",
+"h": "183878f4d9d91818",
+"label": "Kakucho",
+"episode": null,
+"size": [
+2304,
+3152
+],
+"colour": true,
+"who": [
+"Kakucho"
+],
+"what": "A full-body render of a character wearing a swirling patterned bodysuit and butterfly-tail coat with the head cropped.",
+"shot": "object",
+"mood": "cool",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.13,
+0.17
+],
+"described": true
+},
+{
+"id": "p36",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/9/9c/Kakucho_%282006_-_Anime%29.png/revision/latest?cb=20231004002047",
+"source": "Fan wiki",
+"h": "47618671b0939096",
+"label": "Kakucho",
+"episode": null,
+"size": [
+864,
+1080
+],
+"colour": true,
+"who": [
+"Kakucho"
+],
+"what": "Kakucho grins confidently while dressed in his red Tenjiku uniform.",
+"shot": "medium",
+"mood": "confident",
+"period": "Tenjiku Arc",
+"quality": "",
+"focus": [
+0.37,
+0.15
+],
+"described": true
+},
+{
+"id": "p37",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/2/22/Kakucho_%282018_-_Anime%29.png/revision/latest?cb=20261201022153",
+"source": "Fan wiki",
+"h": "cc7071e070686928",
+"label": "Kakucho",
+"episode": null,
+"size": [
+864,
+1080
+],
+"colour": true,
+"who": [
+"Kakucho"
+],
+"what": "Kakucho with dark wavy hair and a scar over his eye looks forward calmly in a suit.",
+"shot": "close-up",
+"mood": "serious",
+"period": "Bonten Arc",
+"quality": "",
+"focus": [
+0.87,
+0.15
+],
+"described": true
+},
+{
+"id": "p38",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/6/6d/Kakucho_%28Anime%29.png/revision/latest?cb=20261201022139",
+"source": "Fan wiki",
+"h": "70f1f0e8f0307070",
+"label": "Kakucho",
+"episode": null,
+"size": [
+864,
+1080
+],
+"colour": true,
+"who": [
+"Kakucho"
+],
+"what": "Kakucho glares sternly wearing his purple Rokuhara Tandai uniform.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.37,
+0.47
+],
+"described": true
+},
+{
+"id": "p39",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/1/1c/Kakucho_%28Full_body_-_Anime%29.png/revision/latest?cb=20230618094214",
+"source": "Fan wiki",
+"h": "010111111909090b",
+"label": "Kakucho",
+"episode": null,
+"size": [
+612,
+874
+],
+"colour": true,
+"who": [
+"Kakucho"
+],
+"what": "Kakucho poses in his open red Tenjiku uniform showing his scarred chest, with his head cropped out.",
+"shot": "medium",
+"mood": "intimidating",
+"period": "Tenjiku Arc",
+"quality": "",
+"focus": [
+0.87,
+0.5
+],
+"described": true
+},
+{
+"id": "p40",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/7/7f/Kakucho_%28Child_-_Anime%29.png/revision/latest?cb=20240105180345",
+"source": "Fan wiki",
+"h": "4e1f375743414141",
+"label": "Kakucho",
+"episode": null,
+"size": [
+640,
+800
+],
+"colour": true,
+"who": [
+"Kakucho"
+],
+"what": "Young Kakucho as a child looks to the side with wide, tearful eyes.",
+"shot": "close-up",
+"mood": "sad",
+"period": "Tenjiku Arc",
+"quality": "",
+"focus": [
+0.12,
+0.8
+],
+"described": true
+},
+{
+"id": "p41",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/5/59/Kakucho_%282006_-_Manga%29.png/revision/latest?cb=20220417082445",
+"source": "Fan wiki",
+"h": "0e1616171755b436",
+"label": "Kakucho",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Kakucho"
+],
+"what": "Kakucho smiles menacingly in a manga panel wearing his Rokuhara Tandai uniform.",
+"shot": "medium",
+"mood": "threatening",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.37,
+0.76
+],
+"described": true
+},
+{
+"id": "p42",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/d/d0/Kakucho_%282018_-_Manga%29.png/revision/latest?cb=20220413113115",
+"source": "Fan wiki",
+"h": "0f33330f170b0f35",
+"label": "Kakucho",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Kakucho"
+],
+"what": "Kakucho in a patterned suit glares forward with an intense expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "Bonten Arc",
+"quality": "",
+"focus": [
+0.63,
+0.77
+],
+"described": true
+},
+{
+"id": "p43",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/4/4b/South_Terano_%28Age_12_-_Anime%29.png/revision/latest?cb=20261129180513",
+"source": "Fan wiki",
+"h": "f0d1b3e8cccccdcd",
+"label": "South",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"South"
+],
+"what": "South Terano holds a cigarette with an unbuttoned shirt showing his chest and neck tattoos.",
+"shot": "medium",
+"mood": "intimidating",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.63,
+0.49
+],
+"described": true
+},
+{
+"id": "p44",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/a/a9/South_Terano_%28Full_body_-_Manga%29.png/revision/latest?cb=20230310105027",
+"source": "Fan wiki",
+"h": "70f0f0f8f0e8e8cc",
+"label": "South",
+"episode": null,
+"size": [
+1058,
+2048
+],
+"colour": true,
+"who": [
+"South",
+"Asta"
+],
+"what": "A promotional art piece of Asta in Black form standing heroically amidst rubble.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Elf Invasion Arc",
+"quality": "merch",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/d/d9/South_Terano_%28Age_5_-_Anime%29.png/revision/latest?cb=20261201022327",
+"source": "Fan wiki",
+"h": "786c74f470f0fefe",
+"label": "South",
+"episode": null,
+"size": [
+864,
+1080
+],
+"colour": true,
+"who": [
+"South",
+"Takemichi Hanagaki"
+],
+"what": "Young blonde child Takemichi stares forward innocently.",
+"shot": "close-up",
+"mood": "calm",
+"period": "flashback",
+"quality": "",
+"focus": [
+0.38,
+0.49
+],
+"described": true
+},
+{
+"id": "p46",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/f/fa/South_Terano_%28Anime%29.png/revision/latest?cb=20261201022349",
+"source": "Fan wiki",
+"h": "73717171f0d46071",
+"label": "South",
+"episode": null,
+"size": [
+800,
+1000
+],
+"colour": true,
+"who": [
+"South"
+],
+"what": "South Terano laughs maniacally in his purple Rokuhara Tandai uniform.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.88,
+0.83
+],
+"described": true
+},
+{
+"id": "p47",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/9/94/South_Terano_%28Age_12_-_Manga%29.png/revision/latest?cb=20220411045304",
+"source": "Fan wiki",
+"h": "06161e0f8d8c19a9",
+"label": "South",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"South"
+],
+"what": "South Terano lights a cigarette with rings on his fingers and his chest bared.",
+"shot": "medium",
+"mood": "confident",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.88,
+0.5
+],
+"described": true
+},
+{
+"id": "p48",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/1/14/South_Terano_%28Age_5_-_Manga%29.png/revision/latest?cb=20220411045255",
+"source": "Fan wiki",
+"h": "cc0b231399910901",
+"label": "South",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"South",
+"Haruchiyo Sanzu"
+],
+"what": "Young Haruchiyo stares upward in horror with blood dripping from the corner of his mouth.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "flashback",
+"quality": "",
+"focus": [
+0.65,
+0.17
+],
+"described": true
+},
+{
+"id": "p49",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/3/38/South_Terano_%28Manga%29.png/revision/latest?cb=20220411045331",
+"source": "Fan wiki",
+"h": "173333293b373919",
+"label": "South",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"South"
+],
+"what": "South Terano smirks confidently showing his temple and neck tattoos.",
+"shot": "close-up",
+"mood": "confident",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.12,
+0.83
+],
+"described": true
+},
+{
+"id": "p50",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/5/5a/South_inherits_his_gang_%28manga%29.png/revision/latest?cb=20211019220510",
+"source": "Fan wiki",
+"h": "a40efed859d57d5c",
+"label": "South",
+"episode": null,
+"size": [
+1725,
+2475
+],
+"colour": false,
+"who": [
+"South"
+],
+"what": "South Terano smokes with Rokuhara Tandai executives gathered behind him.",
+"shot": "medium",
+"mood": "intimidating",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.36,
+0.83
+],
+"described": true
+},
+{
+"id": "p51",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/f/f9/Takemichi_Hanagaki_%2812th_Time_Leap_-_Anime%29.png/revision/latest?cb=20220411063308",
+"source": "Fan wiki",
+"h": "abf2f0f07373f3b2",
+"label": "Takemichi",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Takemichi",
+"Wakasa Imaushi"
+],
+"what": "Wakasa Imaushi in a suit looks forward calmly.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true
+},
+{
+"id": "p52",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/4/4e/Takemichi_Hanagaki_%28Anime%29.png/revision/latest?cb=20220411065435",
+"source": "Fan wiki",
+"h": "0f636169731838fc",
+"label": "Takemichi",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Takemichi"
+],
+"what": "Takemichi looks intently toward the side.",
+"shot": "close-up",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p53",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/6/68/Takemichi_beaten_up_%28anime%29.png/revision/latest?cb=20210421053916",
+"source": "Fan wiki",
+"h": "79ef644ce9ccdf3f",
+"label": "Takemichi",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Takemichi"
+],
+"what": "Takemichi cries with a bruised face.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p54",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/3/39/Takemichi_challenges_Kiyomasa_%28anime%29.png/revision/latest?cb=20210419121617",
+"source": "Fan wiki",
+"h": "753c34349ccc8d45",
+"label": "Takemichi",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Takemichi"
+],
+"what": "Takemichi smiles with a bruised face and clenched fist.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p55",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/5/5c/Takemichi_Hanagaki_%282008_-_Anime%29.png/revision/latest?cb=20261201030445",
+"source": "Fan wiki",
+"h": "d8acacf0f0fc3a63",
+"label": "Takemichi",
+"episode": null,
+"size": [
+864,
+1080
+],
+"colour": true,
+"who": [
+"Takemichi"
+],
+"what": "Takemichi looks ahead nervously with sweat on his face.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p56",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/8/88/Takemichi_Hanagaki_%28Child_-_Anime%29.png/revision/latest?cb=20230205154404",
+"source": "Fan wiki",
+"h": "9c34603013870ea6",
+"label": "Takemichi",
+"episode": null,
+"size": [
+697,
+872
+],
+"colour": true,
+"who": [
+"Takemichi"
+],
+"what": "A young child character shouts with a red scarf outdoors.",
+"shot": "close-up",
+"mood": "energetic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p57",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/3/3a/Takemichi_Hanagaki_%2812th_Time_Leap_-_Manga%29.png/revision/latest?cb=20220411051355",
+"source": "Fan wiki",
+"h": "0711b17169716263",
+"label": "Takemichi",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Takemichi",
+"Wakasa Imaushi"
+],
+"what": "Wakasa Imaushi looks forward with a confident expression in a manga panel.",
+"shot": "close-up",
+"mood": "cool",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p58",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/5/56/Takemichi_Hanagaki_%282003_-_Manga%29.png/revision/latest?cb=20221030154416",
+"source": "Fan wiki",
+"h": "8fa371516969b39b",
+"label": "Takemichi",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Takemichi"
+],
+"what": "Takemichi sweats nervously in a manga panel close-up.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p59",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/f/f9/Senju_Kawaragi_%28Anime%29.png/revision/latest?cb=20261201020152",
+"source": "Fan wiki",
+"h": "77d4dc72323773f1",
+"label": "Senju",
+"episode": null,
+"size": [
+800,
+1000
+],
+"colour": true,
+"who": [
+"Senju"
+],
+"what": "Senju wearing a black zip-up hoodie smiles gently at the viewer.",
+"shot": "medium",
+"mood": "calm",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.12,
+0.49
+],
+"described": true
+},
+{
+"id": "p60",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/d/da/South_pushes_Senju_%28manga%29.png/revision/latest?cb=20211117231110",
+"source": "Fan wiki",
+"h": "ce0f0e2362e6e3d2",
+"label": "Senju",
+"episode": null,
+"size": [
+1632,
+2475
+],
+"colour": false,
+"who": [
+"Senju",
+"South Terano"
+],
+"what": "South Terano recoils as Senju executes an acrobatic high kick against him.",
+"shot": "action",
+"mood": "dynamic",
+"period": "War of the Three Titans arc",
+"quality": "collage",
+"focus": [
+0.68,
+0.81
+],
+"described": true
+},
+{
+"id": "p61",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/c/c0/Senju_Kawaragi_%28Full_body_-_Anime%29.png/revision/latest?cb=20250622125319",
+"source": "Fan wiki",
+"h": "011316161201010f",
+"label": "Senju",
+"episode": null,
+"size": [
+481,
+802
+],
+"colour": true,
+"who": [
+"Senju"
+],
+"what": "Isolated view of the Brahman long black uniform coat with gold floral wave patterns.",
+"shot": "object",
+"mood": "calm",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.88,
+0.83
+],
+"described": true
+},
+{
+"id": "p62",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/7/7d/Senju_declares_herself_as_Brahman%27s_boss_%28manga%29.png/revision/latest?cb=20211109113143",
+"source": "Fan wiki",
+"h": "11151171e14d0e0e",
+"label": "Senju",
+"episode": null,
+"size": [
+3449,
+2475
+],
+"colour": false,
+"who": [
+"Senju"
+],
+"what": "Senju Kawaragi looks shocked with wide eyes in a close-up panel.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "Three Deities Arc",
+"quality": "collage",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p63",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/e/e7/Senju_kicks_Terano.png/revision/latest?cb=20210629203025",
+"source": "Fan wiki",
+"h": "c4e47c7e33738b8b",
+"label": "Senju",
+"episode": null,
+"size": [
+2230,
+1600
+],
+"colour": false,
+"who": [
+"Senju",
+"South Terano"
+],
+"what": "Senju lands a devastating jumping kick right into South Terano's chin.",
+"shot": "action",
+"mood": "dynamic",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.12,
+0.5
+],
+"described": true
+},
+{
+"id": "p64",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/b/b9/Senju_opens_her_eyes_%28manga%29.png/revision/latest?cb=20211206051145",
+"source": "Fan wiki",
+"h": "30302333b698b0f0",
+"label": "Senju",
+"episode": null,
+"size": [
+2133,
+1546
+],
+"colour": false,
+"who": [
+"Senju"
+],
+"what": "Senju looks upward with sharp, piercing eyes wearing her Brahman coat.",
+"shot": "close-up",
+"mood": "determined",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.12,
+0.83
+],
+"described": true
+},
+{
+"id": "p65",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/4/43/Senju_explains_Black_Dragon%27s_origins_%28manga%29.png/revision/latest?cb=20211012223939",
+"source": "Fan wiki",
+"h": "cf07204c407662f2",
+"label": "Senju",
+"episode": null,
+"size": [
+1568,
+1125
+],
+"colour": false,
+"who": [
+"Senju"
+],
+"what": "Senju Kawaragi stands facing a large opposing gang outdoors during a confrontation.",
+"shot": "wide",
+"mood": "tense",
+"period": "Three Deities Arc",
+"quality": "collage",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p66",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/e/ed/Senju_apologizes_to_her_brother_%28manga%29.png/revision/latest?cb=20230409022304",
+"source": "Fan wiki",
+"h": "e5e7d3d99a9e860e",
+"label": "Senju",
+"episode": null,
+"size": [
+1056,
+1128
+],
+"colour": false,
+"who": [
+"Senju"
+],
+"what": "Senju Kawaragi is injured and bruised, looking grim with blood on his face.",
+"shot": "close-up",
+"mood": "grim",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p67",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/4/48/Brahman.png/revision/latest?cb=20220415034723",
+"source": "Fan wiki",
+"h": "3030303030303030",
+"label": "Brahman",
+"episode": null,
+"size": [
+2000,
+2000
+],
+"colour": false,
+"who": [
+"Brahman"
+],
+"what": "A character model stands wearing a floral summer dress.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "merch",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p68",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/d/d1/Brahman%27s_origins_%28manga%29.png/revision/latest?cb=20211109231722",
+"source": "Fan wiki",
+"h": "7adececc058d8faa",
+"label": "Brahman",
+"episode": null,
+"size": [
+1426,
+1362
+],
+"colour": false,
+"who": [
+"Brahman"
+],
+"what": "A wide shot shows several characters walking up a stairway towards a shrine entrance.",
+"shot": "wide",
+"mood": "calm",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p69",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/b/b2/Brahman_welcomes_Senju_%28manga%29.png/revision/latest?cb=20210817033825",
+"source": "Fan wiki",
+"h": "3830e45416929a72",
+"label": "Brahman",
+"episode": null,
+"size": [
+1240,
+1125
+],
+"colour": false,
+"who": [
+"Brahman"
+],
+"what": "A large crowd of gang members cheering and raising their fists in celebration.",
+"shot": "group",
+"mood": "triumphant",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p70",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/3/3e/Keizo_Arashi_%28Manga%29.png/revision/latest?cb=20220411051203",
+"source": "Fan wiki",
+"h": "06160b2b33317161",
+"label": "Brahman",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Brahman"
+],
+"what": "A close-up portrait of a bald character with earrings looking straight ahead.",
+"shot": "close-up",
+"mood": "serious",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p71",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/6/65/Ken_Ryuguji_%28Manga%29.png/revision/latest?cb=20220411113838",
+"source": "Fan wiki",
+"h": "062636121b1d5950",
+"label": "Brahman",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Brahman",
+"Ken Ryuguji"
+],
+"what": "Draken smiles confidently in an unbuttoned jacket with his dragon tattoo visible.",
+"shot": "medium",
+"mood": "confident",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.63,
+0.17
+],
+"described": true
+},
+{
+"id": "p72",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/b/b5/Takemichi_Hanagaki_%28Manga%29.png/revision/latest?cb=20220411051336",
+"source": "Fan wiki",
+"h": "0e16161617135555",
+"label": "Brahman",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Brahman",
+"Takemichi Hanagaki"
+],
+"what": "Takemichi stares forward seriously in a black uniform top.",
+"shot": "close-up",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p73",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/1/15/Takeomi_Akashi_%28Manga%29.png/revision/latest?cb=20220411055219",
+"source": "Fan wiki",
+"h": "03393129096bf3f3",
+"label": "Brahman",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Brahman",
+"Takeomi Akashi"
+],
+"what": "Takeomi smiles bittersweetly with a cigarette as a tear rolls down his scarred cheek.",
+"shot": "close-up",
+"mood": "sad",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.88,
+0.5
+],
+"described": true
+},
+{
+"id": "p74",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/2/21/Wakasa_Imaushi_%28Manga%29.png/revision/latest?cb=20230117182633",
+"source": "Fan wiki",
+"h": "0f272b2b03220003",
+"label": "Brahman",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Brahman",
+"Wakasa Imaushi"
+],
+"what": "Wakasa looks sideways with drooping eyes and a stick in his mouth.",
+"shot": "close-up",
+"mood": "calm",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.12,
+0.5
+],
+"described": true
+},
+{
+"id": "p75",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/3/3c/Kanto_Manji_Gang.png/revision/latest?cb=20220102103713",
+"source": "Fan wiki",
+"h": "33330d6d4d0d8500",
+"label": "Kanto Manji Gang",
+"episode": null,
+"size": [
+3000,
+2000
+],
+"colour": false,
+"who": [
+"Kanto Manji Gang"
+],
+"what": "Bold stylized Japanese kanji lettering displayed as a title graphic.",
+"shot": "setting",
+"mood": "bold",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p76",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/e/ec/Manjiro_Sano_%28Manga%29.png/revision/latest?cb=20220411113816",
+"source": "Fan wiki",
+"h": "0f133317a29e8e0f",
+"label": "Kanto Manji Gang",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Kanto Manji Gang",
+"Manjiro Sano"
+],
+"what": "Manjiro Sano stares intensely with an intimidating expression from a high angle.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p77",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/d/dc/Hajime_Kokonoi_%28Manga%29.png/revision/latest?cb=20220411060835",
+"source": "Fan wiki",
+"h": "39357179734ecc88",
+"label": "Kanto Manji Gang",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Kanto Manji Gang"
+],
+"what": "A close-up portrait of a character with dark braided hair and sharp eyes.",
+"shot": "close-up",
+"mood": "confident",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p78",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/a/ae/Haruchiyo_Sanzu_%28Manga%29.png/revision/latest?cb=20220413105600",
+"source": "Fan wiki",
+"h": "336371715136939d",
+"label": "Kanto Manji Gang",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Kanto Manji Gang",
+"Haruchiyo Sanzu"
+],
+"what": "Haruchiyo grins broadly, displaying the diamond-shaped scars at the corners of his lips.",
+"shot": "close-up",
+"mood": "sinister",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.88,
+0.5
+],
+"described": true
+},
+{
+"id": "p79",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/2/2f/Kakucho_%28Manga%29.png/revision/latest?cb=20220411060512",
+"source": "Fan wiki",
+"h": "791b5b331c0c1c1d",
+"label": "Kanto Manji Gang",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Kanto Manji Gang",
+"Kakucho"
+],
+"what": "Clean line art sketch of Kakucho in profile with his distinct head scar.",
+"shot": "close-up",
+"mood": "serious",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.38,
+0.5
+],
+"described": true
+},
+{
+"id": "p80",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/1/14/Kanji_Mochizuki_%28Manga%29.png/revision/latest?cb=20220411060453",
+"source": "Fan wiki",
+"h": "23382a242d692100",
+"label": "Kanto Manji Gang",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Kanto Manji Gang"
+],
+"what": "A character with braids smiles broadly and menacingly in a close-up portrait.",
+"shot": "close-up",
+"mood": "menacing",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p81",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/5/5c/Ran_Haitani_%28Manga%29.png/revision/latest?cb=20220411060502",
+"source": "Fan wiki",
+"h": "0e4626131b0b0911",
+"label": "Kanto Manji Gang",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Kanto Manji Gang"
+],
+"what": "A character with braided hair smiles softly in a close-up portrait.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p82",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/7/73/Chifuyu_Matsuno_%282005_-_Anime%29.png/revision/latest?cb=20220411081922",
+"source": "Fan wiki",
+"h": "e4b612c8e8f93939",
+"label": "Chifuyu",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Chifuyu"
+],
+"what": "Chifuyu Matsuno looks forward with a medical eye patch covering his right eye.",
+"shot": "close-up",
+"mood": "vulnerable",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p83",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/8/86/Chifuyu_Matsuno_%282017_-_Anime%29.png/revision/latest?cb=20220411063320",
+"source": "Fan wiki",
+"h": "800868783078eae8",
+"label": "Chifuyu",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Chifuyu"
+],
+"what": "Adult Chifuyu Matsuno in a dark suit and tie looks calmly forward.",
+"shot": "medium",
+"mood": "calm",
+"period": "Future",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p84",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/e/e9/Chifuyu_Matsuno_%28c._2004_-_Anime%29.png/revision/latest?cb=20220411082643",
+"source": "Fan wiki",
+"h": "c8c8c8f8f0fc3031",
+"label": "Chifuyu",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Chifuyu"
+],
+"what": "Chifuyu Matsuno glances sideways with a stern expression.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.35
+],
+"described": true
+},
+{
+"id": "p85",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/c/cf/Chifuyu_Matsuno_%28Anime%29.png/revision/latest?cb=20261201023741",
+"source": "Fan wiki",
+"h": "f0ece0e0783c3cdc",
+"label": "Chifuyu",
+"episode": null,
+"size": [
+808,
+1010
+],
+"colour": true,
+"who": [
+"Chifuyu"
+],
+"what": "Chifuyu Matsuno stands in his school uniform looking contemplative.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.35
+],
+"described": true
+},
+{
+"id": "p86",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/a/a2/Chifuyu_Matsuno_%28c._2004_Full_body_-_Manga%29.png/revision/latest?cb=20210331091404",
+"source": "Fan wiki",
+"h": "3c7efefee6687e7a",
+"label": "Chifuyu",
+"episode": null,
+"size": [
+707,
+1077
+],
+"colour": false,
+"who": [
+"Chifuyu"
+],
+"what": "A suited character stands with hands in pockets on a staircase with their head cut off.",
+"shot": "medium",
+"mood": "cool",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true
+},
+{
+"id": "p87",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/c/ce/Chifuyu_Matsuno_%28Full_body_-_Anime%29.png/revision/latest?cb=20210411033451",
+"source": "Fan wiki",
+"h": "307070706068686c",
+"label": "Chifuyu",
+"episode": null,
+"size": [
+637,
+855
+],
+"colour": true,
+"who": [
+"Chifuyu"
+],
+"what": "A character character model stands wearing a white button-up shirt.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "merch",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p88",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/8/8a/Chifuyu_Matsuno_%282005_-_Manga%29.png/revision/latest?cb=20220412064236",
+"source": "Fan wiki",
+"h": "2357372b2b173373",
+"label": "Chifuyu",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Chifuyu"
+],
+"what": "Chifuyu staring straight ahead with earrings.",
+"shot": "close-up",
+"mood": "serious",
+"period": "Three Titans Arc",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p89",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/1/18/Chifuyu_Matsuno_%282017_-_Manga%29.png/revision/latest?cb=20220413113049",
+"source": "Fan wiki",
+"h": "2cac931011080c0f",
+"label": "Chifuyu",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Chifuyu"
+],
+"what": "Chifuyu looking sideways with a shocked expression.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "Three Titans Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p90",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/6/69/Takeomi_Akashi_%281995_-_Anime%29.png/revision/latest?cb=20261204191420",
+"source": "Fan wiki",
+"h": "f0f0d4f0c8e0b148",
+"label": "Akashi",
+"episode": null,
+"size": [
+800,
+1000
+],
+"colour": true,
+"who": [
+"Akashi",
+"Keisuke Baji"
+],
+"what": "Young Baji points to his canine tooth with a grimace.",
+"shot": "close-up",
+"mood": "angry",
+"period": "flashback",
+"quality": "",
+"focus": [
+0.88,
+0.17
+],
+"described": true
+},
+{
+"id": "p91",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/7/7d/Takeomi_Akashi_%28Full_body_-_Manga%29.png/revision/latest?cb=20230722010203",
+"source": "Fan wiki",
+"h": "70f2969694f0d888",
+"label": "Akashi",
+"episode": null,
+"size": [
+532,
+1258
+],
+"colour": false,
+"who": [
+"Akashi"
+],
+"what": "The front side of the black and white patterned Brahman gang overcoat.",
+"shot": "object",
+"mood": "calm",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.38,
+0.5
+],
+"described": true
+},
+{
+"id": "p92",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/9/9d/Shinichiro_appoints_Akashi_as_vice-president_%28manga%29.png/revision/latest?cb=20211109231724",
+"source": "Fan wiki",
+"h": "676363636b687c5c",
+"label": "Akashi",
+"episode": null,
+"size": [
+1415,
+711
+],
+"colour": false,
+"who": [
+"Akashi"
+],
+"what": "Takeomi smiles pleasantly in front of a suspension bridge harbor view.",
+"shot": "medium",
+"mood": "happy",
+"period": "flashback",
+"quality": "",
+"focus": [
+0.95,
+0.84
+],
+"described": true
+},
+{
+"id": "p93",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/4/49/Takeomi_Akashi_%281995_-_Manga%29.png/revision/latest?cb=20221019235449",
+"source": "Fan wiki",
+"h": "317171716931f1d0",
+"label": "Akashi",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Akashi",
+"Keisuke Baji"
+],
+"what": "Young Baji points to his mouth with a shocked, defensive expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "flashback",
+"quality": "",
+"focus": [
+0.88,
+0.5
+],
+"described": true
+},
+{
+"id": "p94",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/a/a5/Takeomi_Akashi_%282006_-_Manga%29.png/revision/latest?cb=20221019234600",
+"source": "Fan wiki",
+"h": "3331717169333373",
+"label": "Akashi",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Akashi"
+],
+"what": "Takeomi stares forward with wide, terrified eyes and tears streaming down his face.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.38,
+0.17
+],
+"described": true
+},
+{
+"id": "p95",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/f/f1/Akashi_realizes_he_lost_Brahman%27s_ideals_%28manga%29.png/revision/latest?cb=20211109231716",
+"source": "Fan wiki",
+"h": "8b9e2e3a0e0e8c08",
+"label": "Akashi",
+"episode": null,
+"size": [
+1725,
+2475
+],
+"colour": false,
+"who": [
+"Akashi"
+],
+"what": "Extreme close-up of Takeomi weeping uncontrollably in despair.",
+"shot": "close-up",
+"mood": "sad",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.12,
+0.83
+],
+"described": true
+},
+{
+"id": "p96",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/8/8c/Akashi_revels_in_glory_%28manga%29.png/revision/latest?cb=20211109231719",
+"source": "Fan wiki",
+"h": "f2b2a362e2c4c6b1",
+"label": "Akashi",
+"episode": null,
+"size": [
+1618,
+2475
+],
+"colour": false,
+"who": [
+"Akashi",
+"Manjiro Sano"
+],
+"what": "Mikey stands before cheered ranks of Kanto Manji Gang members.",
+"shot": "wide",
+"mood": "triumphant",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.17,
+0.45
+],
+"described": true
+},
+{
+"id": "p97",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/b/b8/Manjiro_Sano_%282003_-_Anime%29.png/revision/latest?cb=20220411064835",
+"source": "Fan wiki",
+"h": "f8f4d4f070f2d4d4",
+"label": "Manjiro Sano",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Manjiro Sano",
+"Takashi Mitsuya"
+],
+"what": "Takashi Mitsuya in a pink hoodie looks toward the camera with a gentle smile.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p98",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/9/93/Manjiro_Sano_%282005_-_Anime%29.png/revision/latest?cb=20220411070547",
+"source": "Fan wiki",
+"h": "4101218080800000",
+"label": "Manjiro Sano",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Manjiro Sano"
+],
+"what": "Manjiro Sano (Mikey) looks aside with a gentle expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p99",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/7/75/Manjiro_Sano_%282018_Full_body_-_Manga%29.png/revision/latest?cb=20230310105046",
+"source": "Fan wiki",
+"h": "3070f0d4cca8b230",
+"label": "Manjiro Sano",
+"episode": null,
+"size": [
+2304,
+4096
+],
+"colour": true,
+"who": [
+"Manjiro Sano"
+],
+"what": "A detailed ornate patterned coat and belt design is shown.",
+"shot": "",
+"mood": "vibrant",
+"period": "",
+"quality": "merch",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p100",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/8/8b/Manjiro_Sano_%28First_timeline_-_Anime%29.png/revision/latest?cb=20261201015335",
+"source": "Fan wiki",
+"h": "80823030d0c0e040",
+"label": "Manjiro Sano",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Manjiro Sano",
+"Ken Ryuguji"
+],
+"what": "Draken stands outdoors at night with another character in the background.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p101",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/7/78/Manjiro_Sano_%28Kisaki%27s_vision_-_Anime%29.png/revision/latest?cb=20261129172007",
+"source": "Fan wiki",
+"h": "80e0c0e1c3933360",
+"label": "Manjiro Sano",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Manjiro Sano"
+],
+"what": "Mikey with blonde hair looks to the side in profile.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p102",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/2/27/Manjiro_Sano_%28c._2000_-_Anime%29.png/revision/latest?cb=20220411065421",
+"source": "Fan wiki",
+"h": "30f8e8a0c00783ae",
+"label": "Manjiro Sano",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Manjiro Sano",
+"Chifuyu Matsuno"
+],
+"what": "Chifuyu Matsuno stands with a lollipop in his mouth wearing a school uniform.",
+"shot": "medium",
+"mood": "cool",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p103",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/e/e8/Manjiro_Sano_%2814th_Time_Leap_-_Anime%29.png/revision/latest?cb=20230325182656",
+"source": "Fan wiki",
+"h": "133333b3332b330f",
+"label": "Manjiro Sano",
+"episode": null,
+"size": [
+864,
+1080
+],
+"colour": true,
+"who": [
+"Manjiro Sano"
+],
+"what": "Mikey smiles gently wearing a dark tank top with his dragon tattoo visible.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p104",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/6/69/Manjiro_Sano_%2818th_Time_Leap_-_Anime%29.png/revision/latest?cb=20261201022433",
+"source": "Fan wiki",
+"h": "e8e8f6f670f3c36b",
+"label": "Manjiro Sano",
+"episode": null,
+"size": [
+832,
+1040
+],
+"colour": true,
+"who": [
+"Manjiro Sano"
+],
+"what": "Mikey with short platinum hair stands indoors at night.",
+"shot": "medium",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p105",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/8/8b/Takemichi_Hanagaki_%282005_-_Manga%29.png/revision/latest?cb=20220413105802",
+"source": "Fan wiki",
+"h": "0e13332b1637b2b6",
+"label": "Takemichi Hanagaki",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Takemichi Hanagaki"
+],
+"what": "Takemichi stares forward nervously in a manga panel.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p106",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/d/d5/Takemichi_Hanagaki_%282017_-_Manga%29.png/revision/latest?cb=20220412072742",
+"source": "Fan wiki",
+"h": "2361716933333370",
+"label": "Takemichi Hanagaki",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Takemichi Hanagaki"
+],
+"what": "Takemichi shouts in frustration in a manga panel.",
+"shot": "close-up",
+"mood": "angry",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p107",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/6/64/Ken_Ryuguji_%282003_-_Anime%29.png/revision/latest?cb=20220411082554",
+"source": "Fan wiki",
+"h": "61f0f0f0f0f07060",
+"label": "Ken Ryuuguji",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Ken Ryuuguji"
+],
+"what": "Ken Ryuguji (Draken) stares forward with a neutral expression outdoors.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true
+},
+{
+"id": "p108",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/9/99/Ken_Ryuguji_%282005_-_Anime%29.png/revision/latest?cb=20220411063109",
+"source": "Fan wiki",
+"h": "f1c96c7078333c1c",
+"label": "Ken Ryuuguji",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Ken Ryuuguji"
+],
+"what": "Ken Ryuguji (Draken) gives a slight smile with his dragon tattoo visible.",
+"shot": "close-up",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p109",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/b/bb/Ken_Ryuguji_%282018_-_Anime%29.png/revision/latest?cb=20261129222759",
+"source": "Fan wiki",
+"h": "1c373737933332f0",
+"label": "Ken Ryuuguji",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Ken Ryuuguji",
+"Wakasa Imaushi"
+],
+"what": "Wakasa Imaushi looks forward in a formal suit.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p110",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/0/06/Ken_Ryuguji_%28Anime%29.png/revision/latest?cb=20261129223321",
+"source": "Fan wiki",
+"h": "7371715149c963d3",
+"label": "Ken Ryuuguji",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Ken Ryuuguji"
+],
+"what": "Ken Ryuguji (Draken) stands with his hands clasped in a blue work shirt.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p111",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/c/c8/Ken_Ryuguji_%28Eighth_Time_Leap_-_Anime%29.png/revision/latest?cb=20220411081952",
+"source": "Fan wiki",
+"h": "e0e0ececa4b0040c",
+"label": "Ken Ryuuguji",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Ken Ryuuguji"
+],
+"what": "A close-up of Ken Ryuguji's face and dragon tattoo.",
+"shot": "close-up",
+"mood": "cool",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p112",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/a/a6/Ken_Ryuguji_%28c._2000_-_Anime%29.png/revision/latest?cb=20220411065404",
+"source": "Fan wiki",
+"h": "b8f0f0e8b2b23273",
+"label": "Ken Ryuuguji",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Ken Ryuuguji"
+],
+"what": "Draken looks forward in a red jacket outdoors.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p113",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/7/7b/Draken_defeats_the_Black_Dragons_%28anime%29.png/revision/latest?cb=20230306205842",
+"source": "Fan wiki",
+"h": "e2ea53326c8d0d8c",
+"label": "Ken Ryuuguji",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ken Ryuuguji",
+"Taiju Shiba"
+],
+"what": "Taiju Shiba stands from behind looking over a battlefield of fallen combatants.",
+"shot": "wide",
+"mood": "grim",
+"period": "Three Deities arc",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true
+},
+{
+"id": "p114",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/7/7d/Episode_61_%28Thumbnail%29.png/revision/latest?cb=20261208104741",
+"source": "Fan wiki",
+"h": "8000800080202080",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Takemichi Hanagaki"
+],
+"what": "Takemichi Hanagaki smiles with bandaged cheeks outdoors during sunset.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.53
+],
+"described": true
+}
+],
+"people": [
+"Mikey",
+"Kakucho",
+"South",
+"Takemichi",
+"Senju",
+"Brahman",
+"Kanto Manji Gang",
+"Hina",
+"Chifuyu",
+"Waka",
+"Benkei",
+"Akashi",
+"Manjiro Sano",
+"Takemichi Hanagaki",
+"Manjirou Sano",
+"Chifuyu Matsuno",
+"Ken Ryuuguji"
+],
+"episodes": [
+11
+],
+"general": true,
+"next": 115,
+"updated": "2026-12-13T06:01:02Z"
+}

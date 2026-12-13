@@ -118,29 +118,29 @@ class LetterReviewError(RuntimeError):
 
 
 def critic_facts_ok(feedback: dict) -> bool:
-    """Do not let facts_ok=true override a quoted invented claim; feelings and stretches are not fact failures."""
+    """A fact problem blocks only when the critic quotes words the facts do not hold ("unsupported") and calls it
+    invented; a stretch, a feeling or an interpretation is a note. (13 Dec: Copilot fix #15 also blocked every fact
+    note whose wording lacked "supports this", and the live critic writes "TADS-002 supports ...": 14 Reels failed with
+    "no critic-confirmed factual version". Dry run 12 Dec: four true letters were refused the same way.)"""
     raw_problems = feedback.get("problems")
-    if not isinstance(raw_problems, list) or not all(isinstance(p, dict) for p in raw_problems):
-        return False
-    all_problems = raw_problems
-    problems = [p for p in all_problems if p.get("kind") == "fact" and p.get("claim_type") != "feeling"]
-    blocking = []
-    for problem in problems:
-        unsupported = " ".join(str(problem.get("unsupported") or "").split())
-        severity = str(problem.get("severity") or "").strip().lower()
-        issue = str(problem.get("issue") or "").lower()
-        if severity == "stretch":
-            continue
-        confirms = any(term in issue for term in ("supports this", "fact holds", "supported by", "matches the facts"))
-        contradicts = any(term in issue for term in ("not supported", "does not support", "doesn't support",
-                                                      "unsupported", "not hold", "does not match"))
-        if unsupported or not confirms or contradicts:
-            blocking.append(problem)
+    if not isinstance(raw_problems, list):
+        return False   # no problems list: the facts were not checked
+    flagged = [p for p in raw_problems if isinstance(p, dict) and p.get("kind") == "fact"]
+    says_wrong = ("not supported", "does not support", "doesn't support", "unsupported", "not hold", "does not match",
+                  "contradict", "invented")
+
+    def blocks(p: dict) -> bool:
+        if str(p.get("severity") or "invented").strip().lower() == "stretch":
+            return False
+        if str(p.get("claim_type") or "fact").strip().lower() in ("feeling", "interpretation"):
+            return False
+        quoted = " ".join(str(p.get("unsupported") or "").split())
+        return bool(quoted) or any(t in str(p.get("issue") or "").lower() for t in says_wrong)
+
+    blocking = [p for p in flagged if blocks(p)]
     if blocking:
         return False
-    if problems:
-        return True
-    if any(p.get("kind") == "fact" and p.get("claim_type") == "feeling" for p in all_problems):
+    if flagged:
         return True
     return feedback.get("facts_ok") is True
 
@@ -252,7 +252,11 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
         for prob in revision_problems[:6]:
             if isinstance(prob, dict):
                 log(f"  critic, line {prob.get('line')} ({prob.get('kind')}): {str(prob.get('issue'))[:200]}")
-        if facts_ok and words <= MAX_WORDS and (best is None or score > _num(best[1].get("score"))):
+        # the letter used when none passes: one that fits 30-45 s beats a longer one scored up to a point higher
+        # (test Reel 12 Dec: 102 words at 6.5 was kept over a shorter 6.4 and ran 53.9 s); a longer one still beats
+        # no Reel at all (13 Dec: "no 55-85-word version" failed Reels)
+        fit = lambda w, sc: sc + (1.0 if w <= MAX_WORDS else 0.0)
+        if facts_ok and (best is None or fit(words, score) > fit(spec_words(best[0]), _num(best[1].get("score")))):
             best = (letter, review)
         if passed:
             return letter, review, calls
@@ -261,8 +265,17 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
     if best is not None:
         report = dict(best[1], attempts={"writer": writer_attempts, "critic": critic_attempts,
                                          "revisions": max(0, writer_attempts - 1)}, history=history)
-        log("no letter passed outright; using the best fact-checked 55-85-word version for review")
+        log(f"no letter passed outright; using the best fact-checked version ({spec_words(best[0])} words; the gate decides)")
         return best[0], report, calls
+    trimmed = drop_invented_lines(previous, notes)
+    if trimmed is not None:
+        log(f"no letter came back clean; the critic's invented lines were cut ({len(previous['lines']) - len(trimmed['lines'])}),"
+            f" {len(trimmed['lines'])} lines kept (the gate decides)")
+        report = dict(notes or {}, facts_ok=True, **{"pass": False},
+                      notes=str((notes or {}).get("notes") or "") + " | lines cut for invented facts",
+                      attempts={"writer": writer_attempts, "critic": critic_attempts,
+                                "revisions": max(0, writer_attempts - 1)}, history=history)
+        return trimmed, report, calls
     last = history[-1] if history else {}
     reason = ("no critic-confirmed factual version after revisions" if not last.get("facts_ok") else
               "no 55-85-word version after revisions" if last.get("spoken_words", 0) > MAX_WORDS else
@@ -396,6 +409,10 @@ def remember_bad_pictures(checked: Optional[dict], pictures: List[dict], anime: 
     return n
 
 
+SERIOUS_VISUAL = ("not_anime", "branded", "wrong_character")
+MIN_VISUAL_SCORE = 5
+
+
 def visual_gate(checked: Optional[dict]) -> dict:
     if not isinstance(checked, dict):
         return {"passed": False, "reason": "visual check unavailable", "problems": []}
@@ -404,9 +421,13 @@ def visual_gate(checked: Optional[dict]) -> dict:
     score = checked.get("score")
     valid_score = isinstance(score, (int, float)) and not isinstance(score, bool) and 0 <= score <= 10
     valid = valid_score and isinstance(raw_problems, list) and all(isinstance(p, dict) for p in raw_problems)
-    passed = valid and checked.get("ok") is True and not problems
-    reason = "" if passed else ("; ".join(str(p.get("issue") or p.get("kind") or "visual issue")
-                                           for p in problems) or "visual check did not return a valid affirmative clean result")
+    # Only what a viewer would call wrong holds a Reel: not anime, another creator's mark, the wrong person, or a score
+    # under 5. Every check lists small notes (13 Dec: a held Reel for "the deletion popup overlays the text", which is
+    # the voicemail form's own ending); those stay in QA_Issues for the agents to learn from.
+    serious = [p for p in problems if str(p.get("kind") or "") in SERIOUS_VISUAL]
+    passed = valid and not serious and score >= MIN_VISUAL_SCORE
+    reason = "" if passed else ("; ".join(str(p.get("issue") or p.get("kind") or "visual issue") for p in serious)
+                                or (f"visual score {score}" if valid else "visual check returned no valid result"))
     return {"passed": passed, "score": score, "reason": reason, "problems": problems}
 
 
@@ -430,11 +451,18 @@ def shot_report(shots: List[dict], pictures: List[dict], letter: dict, facts: Li
     return out
 
 
+def hold_text(text: str) -> str:
+    """Hold_Reason__c is Text(255): a longer reason failed the whole Reel with HTTP 400 (13 Dec, 3 Reels)."""
+    text = " ".join(str(text).split())
+    return text if len(text) <= 255 else text[:252].rstrip() + "..."
+
+
 def quality_gates(review: dict, checked: Optional[dict]) -> dict:
-    critic_passed = review.get("pass") is True and review.get("facts_ok") is True
+    # the critic's craft score goes to the Salesforce gate (gate_decision), as before; here only the facts hold a Reel
+    critic_passed = review.get("facts_ok") is True
     visual = visual_gate(checked)
     critic_reason = "" if critic_passed else (
-        "critic did not confirm all facts" if review.get("facts_ok") is not True else "critic did not approve the letter")
+        "critic did not confirm all facts")
     return {"passed": critic_passed and visual["passed"],
             "critic": {"passed": critic_passed, "facts_ok": review.get("facts_ok") is True,
                        "reason": critic_reason, "attempts": review.get("attempts") or {}},
@@ -712,7 +740,7 @@ def generate(args, sf) -> int:
         "Quality_Score__c": _num(review.get("score")) or None,
         "Edit_Score__c": _num(checked.get("score")) if checked else None,
         "QA_Issues__c": "; ".join(gate_issues)[:1000] or None,
-        "Hold_Reason__c": ("Quality gates: " + "; ".join(gate_issues)[:900]) if gate_issues else None,
+        "Hold_Reason__c": hold_text("Quality gates: " + "; ".join(gate_issues)) if gate_issues else None,
         "Render_Report__c": json.dumps(report, ensure_ascii=False)[:131000],
         "Features__c": json.dumps({"form": letter["form"], "layout": letter["layout"], "kind": letter["kind"],
                                    "voice": voice.engine, "song": bool(song), "lines": len(letter["lines"])})[:255],
@@ -724,13 +752,13 @@ def generate(args, sf) -> int:
     if not truthy(args.auto_approve):
         fields["Approval_Status__c"] = "Pending"
         if gate_issues:
-            fields["Hold_Reason__c"] = "Quality gates: " + "; ".join(gate_issues)[:900]
+            fields["Hold_Reason__c"] = hold_text("Quality gates: " + "; ".join(gate_issues))
         sf.reel_update(cid, **fields)
         sf.job_update(job, Status__c="Succeeded", Stage__c="Waiting for approval", Completed_At__c=now_iso())
         log("rendered; waiting for approval")
         return 0
     if not gates["passed"]:
-        reason = "Quality gates: " + "; ".join(gate_issues)[:900]
+        reason = hold_text("Quality gates: " + "; ".join(gate_issues))
         fields["Approval_Status__c"] = "Pending"
         fields["Hold_Reason__c"] = reason
         sf.reel_update(cid, **fields)

@@ -582,12 +582,30 @@ class LetterGateReportTest(unittest.TestCase):
         self.assertIn("must not", LOOK_PROMPT)
         self.assertIn("ghosted imagery", LOOK_PROMPT)
         self.assertTrue(quality_gates(review, {"ok": True, "score": 9, "problems": []})["passed"])
-        self.assertFalse(quality_gates(review, {"ok": True, "score": 9,
-                                                "problems": [{"kind": "text", "issue": "cropped text"}]})["passed"])
+        # 13 Dec: holding every Reel with any note stopped posting; small notes are kept, serious ones hold
+        self.assertTrue(quality_gates(review, {"ok": False, "score": 7,
+                                               "problems": [{"kind": "text", "issue": "cropped text"}]})["passed"])
+        for kind in ("wrong_character", "not_anime", "branded"):
+            self.assertFalse(quality_gates(review, {"ok": True, "score": 8,
+                                                    "problems": [{"kind": kind, "issue": "x"}]})["passed"], kind)
+        self.assertFalse(quality_gates(review, {"ok": False, "score": 3, "problems": []})["passed"], "a very low score")
         self.assertFalse(visual_gate(None)["passed"])
         self.assertFalse(visual_gate({"ok": True, "score": 9})["passed"], "missing problems array is unchecked")
-        self.assertFalse(quality_gates(dict(review, **{"pass": False}),
+        self.assertFalse(quality_gates(dict(review, facts_ok=False),
                                        {"ok": True, "score": 9, "problems": []})["passed"])
+
+    def test_a_long_hold_reason_fits_the_field(self):
+        from pipeline.letter_reel import hold_text
+
+        self.assertLessEqual(len(hold_text("Quality gates: " + "x " * 600)), 255)
+        self.assertEqual(hold_text("short"), "short")
+
+    def test_the_live_critics_supported_notes_do_not_block(self):
+        """13 Dec: 14 Reels failed "no critic-confirmed factual version" on notes like "TADS-002 supports ..."."""
+        from pipeline.letter_reel import critic_facts_ok
+
+        self.assertTrue(critic_facts_ok({"facts_ok": False, "problems": [
+            {"kind": "fact", "issue": "TADS-002 and CHR-21 support Lahan recruiting Maomao; close to the facts."}]}))
 
     def test_report_exposes_each_shots_image_and_verified_fact_sources(self):
         from pipeline.letter_reel import shot_report

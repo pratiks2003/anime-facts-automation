@@ -1,0 +1,79 @@
+{
+ "anime": "Nia Liston: The Merciless Maiden",
+ "from": "Nia",
+ "to": "King Hyurence Altoire",
+ "episode": 10,
+ "fetched_at": "2026-12-13T00:39:12.046619+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Nia",
+    "voice": [
+     {
+      "point": "She speaks with blunt certainty about living for battle, framing life in combat terms.",
+      "evidence": "She’s going to live—and die—for battle this time! Make way for the Merciless Maiden!",
+      "page": 1
+     }
+    ],
+    "core": [
+     {
+      "point": "She wants a worthy fight after a first life that ended without being defeated.",
+      "evidence": "A great hero lies undefeated on her deathbed, regretting that she never found a foe who could take her down.",
+      "page": 1
+     },
+     {
+      "point": "She carries dissatisfaction with a peaceful death and wanted to die on the battlefield.",
+      "evidence": "She never intended to meet her fate anywhere other than on the battlefield, and her peaceful demise has her wishing desperately that things could have been different...",
+      "page": 1
+     },
+     {
+      "point": "In her second life, she is driven to recover her body and pursue the battle-filled life she wants.",
+      "evidence": "Nia is a sickly child, meaning she has a long way to go before she’s in fighting form.",
+      "page": 1
+     },
+     {
+      "point": "She treats this new life as a second chance to finally live by her own martial desire.",
+      "evidence": "Now that she’s been given a second shot at life, however, she’s determined to get what she wants.",
+      "page": 1
+     }
+    ],
+    "unsaid": [],
+    "quotes": []
+   },
+   {
+    "name": "King Hyurence Altoire",
+    "voice": [],
+    "core": [],
+    "unsaid": [],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [],
+   "views": []
+  },
+  "cut_for_spoilers": "I left out all relationship details, personality traits, and scene-specific interactions for King Hyurence Altoire and for this pair because the provided pages only name him in cast lists and do not show anime-episode-confirmed characterization or moments by episode 10."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://nia-liston.fandom.com/wiki/Nia_Liston%3A_The_Merciless_Maiden_%28Light_Novel%29",
+   "title": "Nia Liston: The Merciless Maiden (Light Novel) (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://anilist.co/search/characters?search=Nia",
+   "title": "Nia Teppelin (AniList)"
+  },
+  {
+   "n": 3,
+   "url": "https://animecorner.me/nia-liston-the-merciless-maiden-anime-unveils-new-trailer",
+   "title": "Nia Liston: The Merciless Maiden Anime Unveils New Trailer - Anime Corner"
+  },
+  {
+   "n": 4,
+   "url": "https://anitrendz.net/news/2026/09/08/nia-liston-the-merciless-maiden-reveals-new-trailer-consecutive-2-cour-run",
+   "title": "Nia Liston: The Merciless Maiden Reveals New Trailer, Consecutive 2-Cour Run"
+  }
+ ]
+}

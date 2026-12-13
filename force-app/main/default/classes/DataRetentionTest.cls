@@ -59,7 +59,9 @@ private class DataRetentionTest {
         Test.startTest();
         DataRetention.run(Datetime.now());
         Test.stopTest();
-        Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Needs_Owner__c = true AND Resolved__c = false],
+        // its own item only: above 70% storage the cleanup also files a real "Storage warning" for the owner
+        Assert.areEqual(1, [SELECT COUNT() FROM Agent_Activity__c WHERE Needs_Owner__c = true AND Resolved__c = false
+                            AND Name = 'needs you'],
             'an unresolved owner item survives the cap');
     }
 

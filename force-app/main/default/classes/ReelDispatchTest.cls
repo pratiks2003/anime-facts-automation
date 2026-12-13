@@ -190,6 +190,7 @@ private class ReelDispatchTest {
         InstaAgentTestUtil.settings(true, false);
         Anime_Content__c c = reel('Rendered');
         c.Attempts__c = ReelDispatchQueueable.MAX_BUILDS + 3;
+        c.Approval_Status__c = 'Approved';   // only an approved, unheld Reel may publish (Copilot fix #12)
         update c;
         Test.setMock(HttpCalloutMock.class, new InstaAgentTestUtil.GitHubMock(204));
         Test.startTest();

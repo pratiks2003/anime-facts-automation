@@ -115,7 +115,7 @@ public with sharing class AdminPanelController {
     @AuraEnabled
     public static void retryReel(Id reelId) {
         try {
-            Anime_Content__c c = [SELECT Id, Status__c FROM Anime_Content__c WHERE Id = :reelId WITH USER_MODE];
+            Anime_Content__c c = [SELECT Id, Status__c, Hold_Reason__c FROM Anime_Content__c WHERE Id = :reelId WITH USER_MODE];
             if (!RETRYABLE.contains(c.Status__c)) {
                 throw new InstaAgentConfig.InstaAgentException('Only failed, rejected or cancelled Reels can be retried (status: ' + c.Status__c + ')');
             }
@@ -316,11 +316,14 @@ public with sharing class AdminPanelController {
 
     private static void setApproval(Id reelId, String value) {
         try {
-            Anime_Content__c c = [SELECT Id, Status__c FROM Anime_Content__c WHERE Id = :reelId WITH USER_MODE];
+            Anime_Content__c c = [SELECT Id, Status__c, Hold_Reason__c FROM Anime_Content__c WHERE Id = :reelId WITH USER_MODE];
             if (c.Status__c != 'Rendered') {
                 throw new InstaAgentConfig.InstaAgentException('Only rendered Reels can be approved or rejected (status: ' + c.Status__c + ')');
             }
             c.Approval_Status__c = value;
+            if (value == 'Approved') {
+                c.Hold_Reason__c = null;   // the owner's approval overrides a hold (the publish guard skips held Reels)
+            }
             if (value == 'Rejected') {
                 c.Status__c = 'Rejected';
             }

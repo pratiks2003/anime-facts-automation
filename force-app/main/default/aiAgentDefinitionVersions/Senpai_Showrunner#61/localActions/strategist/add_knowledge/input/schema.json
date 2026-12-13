@@ -1,0 +1,49 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "agent" : {
+      "title" : "Agent",
+      "description" : "Your role, e.g. Planner",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "evidence" : {
+      "title" : "Evidence",
+      "description" : "What it is based on: numbers and Reel ids, fan comments, or the official URL",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "library" : {
+      "title" : "Library",
+      "description" : "Senpai_Learnings, Senpai_Audience, Senpai_Craft or Senpai_Platforms",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "note" : {
+      "title" : "Note",
+      "description" : "The knowledge: what, when it applies, why - specific enough to act on",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "reelId" : {
+      "title" : "Reel Id",
+      "description" : "Optional Reel it came from",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "topic" : {
+      "title" : "Topic",
+      "description" : "Short topic, e.g. youtube-titles, one-piece, evening-slot, hooks",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

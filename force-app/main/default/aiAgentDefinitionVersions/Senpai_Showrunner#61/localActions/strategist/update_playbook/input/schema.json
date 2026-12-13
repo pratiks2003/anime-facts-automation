@@ -1,0 +1,28 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "key" : {
+      "title" : "Key",
+      "description" : "slot_times, focus_shows, avoid_shows, format_mix, hook_rules, style_defaults, explore_share, hashtag_share, trending_audio_share, active_tests, clip_accounts, edit_aliases, drop_after_losers, drop_hours or comment_ai_daily_budget",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "reason" : {
+      "title" : "Reason",
+      "description" : "Hypothesis + evidence (numbers from get_scoreboard)",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "valueJson" : {
+      "title" : "Value Json",
+      "description" : "New value as JSON, e.g. 0.25 or [\"ONE PIECE\"] or {\"Morning\":\"08:30\",\"Night\":\"off\",\"Extra\":\"16:00\"}",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

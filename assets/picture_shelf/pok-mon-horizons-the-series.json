@@ -1,0 +1,1015 @@
+{
+"anime": "Pokémon Horizons: The Series",
+"pictures": [
+{
+"id": "p1",
+"url": "https://shikimori.io/system/screenshots/original/1e1724b86f5e556fad73794dfb6ff4eedb34844f.jpg?1681478799",
+"source": "Shikimori",
+"h": "4676f2f2b3971696",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Liko"
+],
+"what": "Liko smiles happily in close-up wearing her school uniform.",
+"shot": "close-up",
+"mood": "happy",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://shikimori.io/system/screenshots/original/f5e253853bdce44d2dec65f72935fc65e9e523a5.jpg?1681478800",
+"source": "Shikimori",
+"h": "51e0c3c66c1c50a1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An aerial view shows the expansive campus of the academy surrounded by lush green forests.",
+"shot": "wide",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://shikimori.io/system/screenshots/original/3318afa29f746001efc94fd690c23d6592625632.jpg?1681478801",
+"source": "Shikimori",
+"h": "f7eaccd6cb9b9a4a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Students walk toward the main entrance gate of the academy building.",
+"shot": "wide",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.6,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://shikimori.io/system/screenshots/original/2dc90fc470b703d6ca401d8cde938d359b3d007d.jpg?1681478802",
+"source": "Shikimori",
+"h": "87a7efefce989a8a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide exterior shot of the main academy building with its tall clock tower and students on the lawn.",
+"shot": "setting",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/685256f548da73066e12a6672252d5025a18ec9d.jpg?1681478803",
+"source": "Shikimori",
+"h": "d08ccccc848f8d9d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two students in uniform stand outside, one holding a Torchic while a Quaxly looks on.",
+"shot": "medium",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.35,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/d075c3608e74fdbe5146064b6f28ada10f19cd5d.jpg?1681478804",
+"source": "Shikimori",
+"h": "a1b3d1d1cb8e1e88",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A student in a cloak sprays water on bushes near a modern school building wall.",
+"shot": "medium",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.55,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/0b20d94f230d6954633de4be4c6d5058f64bf388.jpg?1681478804",
+"source": "Shikimori",
+"h": "e8e8684c4c68e84c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A girl with twin buns looks back over her shoulder inside a room with curtains.",
+"shot": "close-up",
+"mood": "curious",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/7cdf1f468f4e7788f3034bed16ff754a3cb2573a.jpg?1681478805",
+"source": "Shikimori",
+"h": "f1f0068c8ca8a98d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A girl sits on the floor of a messy dorm room surrounded by scattered clothes and bags.",
+"shot": "medium",
+"mood": "messy",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/0cd94511d6d57f76e941c1f53a869b8b4c25806e.jpg?1681478806",
+"source": "Shikimori",
+"h": "3b0b33332b13132b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A cheerful girl with twin buns stretches her arms behind her head in a dorm room.",
+"shot": "medium",
+"mood": "happy",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/edd24e85e738626a0ec36fd0e56f9d5d3aeb74ea.jpg?1681478807",
+"source": "Shikimori",
+"h": "346e2d2f3b73b9c6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Sunlight casts tree branch shadows against the window of a bright room with a Polteageist figurine.",
+"shot": "setting",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/ead8d6c663f1f206993aeeb1cc2dc33466ae9050.jpg?1681478808",
+"source": "Shikimori",
+"h": "a3a3a3a323030383",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A view across a tidy dorm room with a girl sitting on a bed and another student partially visible.",
+"shot": "wide",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/48384b016e908fc1865ece2b1bf3f8f1d1a44186.jpg?1681478808",
+"source": "Shikimori",
+"h": "294d4e474e0d9e1f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A girl with twin buns smiles cheerfully while lying on her stomach on a bed.",
+"shot": "medium",
+"mood": "happy",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.65,
+0.65
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/101eb244f205f9b46db4a71f48b342bde41b4d2f.jpg?1681478810",
+"source": "Shikimori",
+"h": "4dc40d4164d49d5c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Students and Pokémon gather on an outdoor sports field for training and matches.",
+"shot": "wide",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/04a6e22776019bc481110f82e1dafef926a05624.jpg?1681478811",
+"source": "Shikimori",
+"h": "31390983c999584a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A Machoke and an Espeon face each other on an outdoor sports track.",
+"shot": "medium",
+"mood": "tense",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/cd9e1556584b1d2a5741694ab1de615ee04cc61e.jpg?1681478811",
+"source": "Shikimori",
+"h": "bb92d2dcf1e5e547",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of Espeon focusing with glowing psychic energy around its gem.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/4cb6f12feb9518e81494ba90286c162315560ec1.jpg?1681478812",
+"source": "Shikimori",
+"h": "a62e725246275716",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A girl with twin buns winks and raises her fist in an enthusiastic gesture.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.75,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/13f9d2af2eca2ded6a4fdb997ab443367786822f.jpg?1681478812",
+"source": "Shikimori",
+"h": "50d4ccce3130300e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A Charmander stands happily on a grassy lawn with its tail flame burning.",
+"shot": "medium",
+"mood": "happy",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/2c7db0d17611dac4881c905b92a5a57491af82ad.jpg?1681478813",
+"source": "Shikimori",
+"h": "3333b3b3f3f3e9e9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An elderly woman with styled grey hair smiles gently in a close-up portrait.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/a084427b215ac4199b379c0e145fbdfb1f85af02.jpg?1681478813",
+"source": "Shikimori",
+"h": "170f69e8c4ccc83b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Students sit in a tiered lecture hall listening to a presentation on stage.",
+"shot": "wide",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/718c79b5dea5ccf1ff7d888259dd2f01beacac85.jpg?1681478814",
+"source": "Shikimori",
+"h": "3e07276949434b6a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Students sit at their desks in a classroom equipped with button panels on the tables.",
+"shot": "wide",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/f798fa1c65a781b169c2b74432f3f7b07dfb30a2.jpg?1681478814",
+"source": "Shikimori",
+"h": "0c1010040c8ccea2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A teacher with brown hair and a vest smiles warmly while standing at the front of a classroom.",
+"shot": "medium",
+"mood": "happy",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/73fb4e4dd2493fdffee30234e06c7e6dd3eb0dc7.jpg?1681478815",
+"source": "Shikimori",
+"h": "0d7b291d15111c12",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Liko"
+],
+"what": "Two female students sit at a desk, with Liko holding a Rotom Phone.",
+"shot": "medium",
+"mood": "curious",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.65,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/2fef5262d45396c248f0cf7aaab8af34e815dee9.jpg?1681478815",
+"source": "Shikimori",
+"h": "3771213070b01409",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An Oshawott stands upright on a desk, looking forward with a cheerful expression.",
+"shot": "close-up",
+"mood": "happy",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/a2126268298fb8f310206fed798709d32dbb6588.jpg?1681478816",
+"source": "Shikimori",
+"h": "60e36327676b4fef",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Liko"
+],
+"what": "Liko sits at a desk in a classroom looking toward the front near a table with answer buttons.",
+"shot": "medium",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/d402b8bdbebd311a66850635326898e04c7b16a2.jpg?1681478816",
+"source": "Shikimori",
+"h": "a765a068e4e469e9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A person holds up a standard Poké Ball with both hands in a close-up shot.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/dc696f23b923749c16cf0203904c3532f886093d.jpg?1681478816",
+"source": "Shikimori",
+"h": "0f2b2b2969717060",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nyahoja"
+],
+"what": "Sprigatito sits and looks forward with wide, curious pink eyes in a close-up.",
+"shot": "close-up",
+"mood": "curious",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/896d7e593831b7bac0ce5d9c7bf4689b25e1a443.jpg?1681478817",
+"source": "Shikimori",
+"h": "97d9f13119181870",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Students gather on the academy courtyard walkway between school buildings.",
+"shot": "wide",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/5d35ee5572a70fb24be36c69b1654f0eaae5ffc5.jpg?1681478817",
+"source": "Shikimori",
+"h": "c446183c261c1c18",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Liko",
+"Nyahoja"
+],
+"what": "Sprigatito rests on a balcony railing while Liko stands nearby in the background.",
+"shot": "wide",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/59b83faef8e1a2fdbac1000a49ee659f0c7317a3.jpg?1681478818",
+"source": "Shikimori",
+"h": "c2f0f8f878f87838",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A scenic view of a sunset over a calm lake reflecting orange and yellow skies.",
+"shot": "setting",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/9fb81e2aaf79fcc7cfeb3dc980c89c02dc83e6c6.jpg?1681478818",
+"source": "Shikimori",
+"h": "1212282838726c2e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A large plush creature with a zipper down its front stands on a display table.",
+"shot": "medium",
+"mood": "funny",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/be14086b4dd4c946bfe2dfd76ecc8200b4e0c254.jpg?1681478819",
+"source": "Shikimori",
+"h": "b2b717120283c4c4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Liko",
+"Nyahoja"
+],
+"what": "Liko sits at a desk drawing on a tablet while Sprigatito sits beside her.",
+"shot": "medium",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/3d3f5ca1d369f9473a1f2ba35bd9482f10cb8d7f.jpg?1681478819",
+"source": "Shikimori",
+"h": "b2921292d2d4540b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Liko"
+],
+"what": "Liko and another girl sit on an outdoor bench together with an Oshawott nearby.",
+"shot": "medium",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/b1a1d7231ab372d3c459f5d45d3c2ef4b5a91a10.jpg?1681478819",
+"source": "Shikimori",
+"h": "a4e4949632761e1b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Liko",
+"Nyahoja"
+],
+"what": "Two girls relax in a room while Sprigatito rests on the table in the foreground.",
+"shot": "medium",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/adeca1180e384498006734faf48f1ea9b86a2c2a.jpg?1681478820",
+"source": "Shikimori",
+"h": "c9ecd4d6d9cccad8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A woman with tied brown-orange hair stands outside with a pink backpack near scaffolding.",
+"shot": "medium",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://shikimori.io/system/screenshots/original/f1fe8b0479da828a8cbe4279faa528a41c80cb4d.jpg?1681478820",
+"source": "Shikimori",
+"h": "1a58180a8a8abaf8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A woman with short pink hair stands outdoors with her arms crossed, looking serious.",
+"shot": "medium",
+"mood": "tense",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://shikimori.io/system/screenshots/original/b29b70bd94b9bea259a84f4390033c5d91cfccb9.jpg?1681478821",
+"source": "Shikimori",
+"h": "e4e0f06a7bf9fdf0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nyahoja"
+],
+"what": "Sprigatito sits on a ledge and looks forward with a cheerful expression.",
+"shot": "medium",
+"mood": "happy",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://shikimori.io/system/screenshots/original/e0d3c08cc857440e585ad570ac85fd574bd352a7.jpg?1681478821",
+"source": "Shikimori",
+"h": "bb37333263434766",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A Tauros stands on the academy lawn near students and teachers outside.",
+"shot": "wide",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.6,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://shikimori.io/system/screenshots/original/9f91c226319253478bbdd158b094e4536c536665.jpg?1681478821",
+"source": "Shikimori",
+"h": "3313024ae3e38cad",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A person in a black suit talks to someone wearing an apron and holding a mop indoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://shikimori.io/system/screenshots/original/c14cef31f9edca4b146cebc6fd1ef2d48bd1586e.jpg?1681478822",
+"source": "Shikimori",
+"h": "d9d1b5b5b1d1d5d6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up portrait of a person with split-colour dark and light grey-blue hair and purple eyes.",
+"shot": "close-up",
+"mood": "stern",
+"period": "Pokémon Horizons Academy",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Liko",
+"Dot",
+"Nyahoja",
+"Friede",
+"Captain Pikachu",
+"Hogator"
+],
+"episodes": [
+161
+],
+"general": true,
+"next": 40,
+"updated": "2026-12-13T21:45:01Z"
+}

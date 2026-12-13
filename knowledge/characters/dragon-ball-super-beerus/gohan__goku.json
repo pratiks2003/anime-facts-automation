@@ -1,0 +1,90 @@
+{
+  "anime": "Dragon Ball Super: Beerus",
+  "from": "Gohan",
+  "to": "Goku",
+  "episode": 9,
+  "fetched_at": "2026-12-13T12:01:00.218943+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Gohan",
+        "voice": [],
+        "core": [
+          {
+            "point": "He is shy and studious rather than battle-driven.",
+            "evidence": "Gohan is a shy and studious intellectual, and as a child lacks the Saiyan fighting spirit.",
+            "page": 1
+          },
+          {
+            "point": "He fights when loved ones need protection.",
+            "evidence": "because he is forced to protect the ones he loves, he taps into his vast half-breed Saiyan potential and emotional reserves",
+            "page": 1
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      },
+      {
+        "name": "Goku",
+        "voice": [],
+        "core": [
+          {
+            "point": "He begins as an isolated boy, attached to his grandpa's memory.",
+            "evidence": "He lives in this forest alone as his grandpa passed away, he only has this special orb-like object called a Dragon Ball to remember him by",
+            "page": 2
+          },
+          {
+            "point": "He treats the Dragon Ball like a link to his grandpa.",
+            "evidence": "which he will sometimes talk to as if it is his Grandpa Gohan.",
+            "page": 2
+          },
+          {
+            "point": "He is drawn into adventure and friendship through the Dragon Balls.",
+            "evidence": "As the series continues, Gokuu meets Bulma, a brilliant teenage girl, and they go on a journey to collect these 7 magical dragon balls",
+            "page": 2
+          },
+          {
+            "point": "Training and tournaments shape his path and friendships.",
+            "evidence": "Gokuu also encounters one his closest friends, Kuririn, and others during his time training. Participating in several World Martials Arts Tournaments,",
+            "page": 2
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [],
+      "views": [
+        {
+          "point": "Gohan's life is framed by protecting the ones he loves, which can include family.",
+          "evidence": "because he is forced to protect the ones he loves, he taps into his vast half-breed Saiyan potential and emotional reserves",
+          "page": 1
+        },
+        {
+          "point": "Goku's memory of Grandpa Gohan shows he speaks to loved ones through keepsakes and absence.",
+          "evidence": "he only has this special orb-like object called a Dragon Ball to remember him by, which he will sometimes talk to as if it is his Grandpa Gohan.",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-life material for Gohan such as becoming \"one of the most powerful Z Fighters,\" surpassing Goku and Vegeta, and his adult scholar role, because the page does not show whether those details are before or after this episode."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://anilist.co/search/characters?search=Gohan",
+      "title": "Gohan Son (AniList)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Goku",
+      "title": "Gokuu Son (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://www.pngegg.com/pl/png-bnlim",
+      "title": "Dragon Ball Z: Hyper Dimension Goku Vegeta Gohan Beerus, Dragon Ball Super Background, Figurka, Anime png | PNGEgg"
+    }
+  ]
+}

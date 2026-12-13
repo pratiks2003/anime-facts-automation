@@ -151,6 +151,41 @@ private class ReelQueueTest {
     }
 
     @IsTest
+    static void manyFailuresPauseTheBankThenItTriesAgain() {
+        InstaAgentTestUtil.settings(true, false);
+        List<Anime_Content__c> failed = new List<Anime_Content__c>();
+        for (Integer i = 0; i < ReelQueue.FAIL_LIMIT; i++) {
+            failed.add(new Anime_Content__c(Name = 'f' + i, External_Id__c = 'Q-FAIL-' + i, Slot__c = ReelQueue.SLOT,
+                Status__c = 'Failed', Approval_Status__c = 'Rejected', Error_Message__c = 'RuntimeError: same thing'));
+        }
+        insert failed;
+        Assert.isNull(ReelQueue.fill(Datetime.now()), 'paused');
+        Assert.isNull(ReelQueue.fill(Datetime.now()), 'still paused');
+        Agent_Activity__c note = [SELECT Details__c, Needs_Owner__c FROM Agent_Activity__c WHERE Action__c = :ReelQueue.PAUSED];
+        Assert.isTrue(note.Details__c.contains('RuntimeError: same thing'), note.Details__c);
+        Assert.isFalse(ReelQueue.failingNow(Datetime.now().addMinutes(ReelQueue.FAIL_PAUSE_MINUTES + 1)), 'one more try after the pause');
+    }
+
+    @IsTest
+    static void aHeldReelNobodyApprovesLeavesTheBank() {
+        InstaAgentTestUtil.settings(true, false);
+        Anime_Content__c held = new Anime_Content__c(Name = 'h', External_Id__c = 'Q-HELD-1', Slot__c = ReelQueue.SLOT,
+            Status__c = 'Rendered', Approval_Status__c = 'Pending', Hold_Reason__c = 'Quality gates: visual check: wrong person');
+        insert held;
+        ReelQueue.expire(Datetime.now());
+        Assert.areEqual('Pending', [SELECT Approval_Status__c FROM Anime_Content__c WHERE Id = :held.Id].Approval_Status__c, 'too early');
+        ReelQueue.expire(Datetime.now().addHours(ReelQueue.HELD_HOURS + 1));
+        Anime_Content__c after = [SELECT Approval_Status__c, Hold_Reason__c FROM Anime_Content__c WHERE Id = :held.Id];
+        Assert.areEqual('Rejected', after.Approval_Status__c);
+        Assert.isTrue(after.Hold_Reason__c.startsWith('Let go after'), after.Hold_Reason__c);
+    }
+
+    @IsTest
+    static void aNewBankReelIsALetter() {
+        Assert.areEqual('Letter', ReelQueue.newReel(Datetime.now(), new InstaAgent_Settings__c()).Format__c);
+    }
+
+    @IsTest
     static void fillStopsAtTheTarget() {
         InstaAgentTestUtil.settings(true, false);
         for (Integer i = 0; i < ReelQueue.TARGET; i++) banked(7, null);

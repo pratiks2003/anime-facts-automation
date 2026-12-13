@@ -59,14 +59,9 @@ jobs:
 
       - name: Commit new verified knowledge
         if: always()
-        run: |
-          if [ -n "$(git status --porcelain knowledge/ assets/picture_shelf/ assets/picture_memory/)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add knowledge/ assets/picture_shelf/ assets/picture_memory/
-            git commit -m "Episode desk: season snapshot, newest episode facts and picture shelves"
-            for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done
-          fi
+        run: >
+          python -m tools.commit_data -m "Episode desk: season snapshot, newest episode facts and picture shelves"
+          knowledge/ assets/picture_shelf/ assets/picture_memory/
 
       - name: Refresh the agents' knowledge library (Data Cloud)
         if: always()

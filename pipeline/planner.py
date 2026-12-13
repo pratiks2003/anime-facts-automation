@@ -488,6 +488,17 @@ def plan_reel(llm, format_name: str, anime_hint: str = "", topic: str = "", rece
                 print(f"[planner] {entry['name']} has too few verified facts; switching to {alt['name']}")
                 entry, facts = alt, alt_facts
                 break
+    if len(facts) < 3 and format_name == "Letter":
+        # 12-13 Dec: 11 letter Reels failed here (One Piece 49 facts, Naruto 31, Bleach 75: "the rest were used by
+        # recent Reels"). A letter is a character's feelings resting on a fact; the same fact can carry another letter,
+        # so a fact used before may come back, and a planned topic the facts cannot carry falls back to the show's.
+        for t, why in ((topic, "facts used by recent Reels may come back"),
+                       ("", "the planned topic has too few facts: writing from the show's facts")):
+            again = usable_facts(store, entry["name"], set(), format_name, t, wanted_ids)
+            if len(again) >= 3:
+                print(f"[planner] only {len(facts)} fresh facts for {entry['name']}; {why} ({len(again)})")
+                facts = again
+                break
     if len(facts) < 3:
         total = len([r for r in store.facts_for(entry["name"]) if r["verified"]])
         raise RuntimeError(f"only {len(facts)} verified facts available for {entry['name']} ({total} in total, the rest were "

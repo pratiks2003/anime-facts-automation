@@ -335,12 +335,51 @@ public with sharing class ReelQueue {
         }
         if (building >= MAX_BUILDING) return null;
         if (Limits.getQueueableJobs() >= Limits.getLimitQueueableJobs()) return null;  // next run, ten minutes on
+        if (failingNow(now)) return null;
         Anime_Content__c c = newReel(now, settings);
         insert c;
         ShowrunnerEvents.planSlots(new List<Id>{ c.Id });
         ShowrunnerSupport.log('Ops', 'Bank fill', c.External_Id__c, 'The bank has ' + pool.size() + ' of ' + TARGET
             + ': starting one more. The Planner chooses what it is.', false, 'info');
         return c;
+    }
+
+    /** Failed bank Reels in FAIL_WINDOW_HOURS that pause the filling. */
+    public static final Integer FAIL_LIMIT = 4;
+    public static final Integer FAIL_WINDOW_HOURS = 2;
+    public static final Integer FAIL_PAUSE_MINUTES = 60;
+    public static final String PAUSED = 'Bank paused';
+
+    /**
+     * Circuit breaker. 12-13 Dec: one broken step failed 83 Reels in 30 hours, a new one every ten minutes all night,
+     * and each spent the free Gemini quota the next good Reel needed. After FAIL_LIMIT failures in FAIL_WINDOW_HOURS the
+     * bank waits FAIL_PAUSE_MINUTES after the latest one, then tries again (one Reel; a success clears it). The owner
+     * gets one note per pause with the most common error. True while paused.
+     */
+    @TestVisible
+    static Boolean failingNow(Datetime now) {
+        List<Anime_Content__c> failed = [SELECT Error_Message__c, LastModifiedDate FROM Anime_Content__c
+                                         WHERE Slot__c = :SLOT AND Status__c = 'Failed'
+                                         AND LastModifiedDate >= :now.addHours(-FAIL_WINDOW_HOURS)
+                                         ORDER BY LastModifiedDate DESC LIMIT 50];
+        if (failed.size() < FAIL_LIMIT) return false;
+        Datetime lastFail = failed[0].LastModifiedDate;
+        Integer since = [SELECT COUNT() FROM Anime_Content__c WHERE Slot__c = :SLOT AND Status__c = 'Rendered'
+                         AND LastModifiedDate > :lastFail];
+        if (since > 0 || lastFail < now.addMinutes(-FAIL_PAUSE_MINUTES)) return false;
+        if ([SELECT COUNT() FROM Agent_Activity__c WHERE Action__c = :PAUSED AND CreatedDate >= :lastFail] == 0) {
+            Map<String, Integer> causes = new Map<String, Integer>();
+            String top = '';
+            for (Anime_Content__c c : failed) {
+                String e = String.isBlank(c.Error_Message__c) ? 'no error recorded' : c.Error_Message__c.left(120);
+                causes.put(e, (causes.containsKey(e) ? causes.get(e) : 0) + 1);
+                if (top == '' || causes.get(e) > causes.get(top)) top = e;
+            }
+            ShowrunnerSupport.log('Ops', PAUSED, null, failed.size() + ' bank Reels failed in the last ' + FAIL_WINDOW_HOURS
+                + ' hours, so the bank waits ' + FAIL_PAUSE_MINUTES + ' minutes before the next try instead of spending the '
+                + 'free quotas. Most common error (' + causes.get(top) + 'x): ' + top, true, 'warning');
+        }
+        return true;
     }
 
     /**
@@ -367,7 +406,7 @@ public with sharing class ReelQueue {
         return new Anime_Content__c(
             Name = 'Bank · ' + now.format('d MMM HH:mm', InstaAgentConfig.TIMEZONE_ID),
             External_Id__c = 'Q-' + now.format('yyyyMMdd-HHmmss', InstaAgentConfig.TIMEZONE_ID),
-            Format__c = 'Fact',
+            Format__c = 'Letter',   // every Reel is a letter since 12 Dec ('Fact' was left over and mislabelled them)
             Slot__c = SLOT,
             Status__c = 'Queued',
             Approval_Status__c = 'Pending',
@@ -377,10 +416,14 @@ public with sharing class ReelQueue {
 
     // ----------------------------------------------------------------------------------------------- expire
 
-    /** Drop bank Reels no slot will take: past their shelf life, or failed. fill() replaces them. */
+    /** A held bank Reel nobody approved within this many hours leaves the bank, and fill() makes another. */
+    public static final Integer HELD_HOURS = 6;
+
+    /** Drop bank Reels no slot will take: past their shelf life, held and not approved, or failed. fill() replaces them. */
     public static void expire(Datetime now) {
         Map<Id, Anime_Content__c> drop = new Map<Id, Anime_Content__c>();
-        List<Anime_Content__c> banked = [SELECT Id, External_Id__c, Status__c, CreatedDate, Script_JSON__c FROM Anime_Content__c
+        List<Anime_Content__c> banked = [SELECT Id, External_Id__c, Status__c, CreatedDate, LastModifiedDate, Hold_Reason__c,
+                                                Script_JSON__c FROM Anime_Content__c
                                          WHERE Slot__c = :SLOT AND Approval_Status__c = 'Pending' LIMIT 50];
         Set<Id> busy = new Set<Id>();
         for (Video_Job__c j : [SELECT Content__c FROM Video_Job__c
@@ -395,6 +438,12 @@ public with sharing class ReelQueue {
             } else if (c.Status__c == 'Rendered' && freshUntil(c.Script_JSON__c) != null && freshUntil(c.Script_JSON__c) <= now) {
                 drop.put(c.Id, new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
                     Hold_Reason__c = 'Out of date: the next episode has aired, so this Reel\'s news is old. The bank makes another.'));
+            } else if (c.Status__c == 'Rendered' && String.isNotBlank(c.Hold_Reason__c)
+                       && c.LastModifiedDate < now.addHours(-HELD_HOURS)) {
+                // 13 Dec: held Reels kept their bank place for 72 h (the agents' "let it go" dropped nothing), so the
+                // bank ran empty with 2 of 7 places taken by Reels nobody would approve
+                drop.put(c.Id, new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
+                    Hold_Reason__c = ('Let go after ' + HELD_HOURS + ' h held without approval. ' + c.Hold_Reason__c).left(255)));
             } else if (c.Status__c == 'Failed') {
                 drop.put(c.Id, new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected',
                     Hold_Reason__c = 'Dropped from the bank: it failed. The bank makes another.'));

@@ -47,6 +47,7 @@ class VoiceTrack:
     notes: List[str] = field(default_factory=list)
     opening: List[dict] = field(default_factory=list)   # the narrator's words before / after the letter (not drawn)
     closing: List[dict] = field(default_factory=list)
+    weak: str = ""                                      # set when the take is usable but unclear: the Reel is held
 
     @property
     def end(self) -> float:
@@ -202,13 +203,17 @@ def tighten(audio: np.ndarray, words: List[List[dict]]) -> np.ndarray:
 STALL = 4.0   # seconds on one word: Gemini stalled (12 Dec: held words of 1.6-3 s were breaths and pauses)
 
 
-def check_take(lines: List[dict], words: List[List[dict]], audio: np.ndarray) -> None:
-    """A take that skipped words, stalls or runs on is not used."""
+HEARD = .75        # share of the letter's words the recogniser must hear in a take
+LAST_HEARD = .6    # the last engine's take, when every other failed: used, but the Reel is held for the owner
+
+
+def check_take(lines: List[dict], words: List[List[dict]], audio: np.ndarray, floor: float = HEARD) -> Optional[float]:
+    """A take that skipped words, stalls or runs on is not used. Returns the share of words heard."""
     from video.align import take_quality
 
     text = " ".join(written(l["text"]) for l in lines)
     found, heard = take_quality(text, audio, SR)
-    if found is not None and found < .75:
+    if found is not None and found < floor:
         raise RuntimeError(f"only {found:.0%} of the letter's words were heard in the take")
     n = sum(len(t) for t in words)
     secs = len(audio) / SR
@@ -221,6 +226,7 @@ def check_take(lines: List[dict], words: List[List[dict]], audio: np.ndarray) ->
                 raise RuntimeError(f"the take stalls on {w['w']!r} ({w['e'] - w['s']:.1f} s)")
             # a word held long (a breath, a sigh the recogniser gave it) is written at reading pace, not stretched
             w["e"] = round(min(w["e"], w["s"] + .35 + .1 * len(w["w"])), 3)
+    return found
 
 
 def trim_pauses(words: List[List[dict]], audio: np.ndarray, frame: float = .02) -> None:
@@ -288,7 +294,8 @@ def voice_letter(lines: List[dict], brief: dict, intro: float, work: Path, seed:
     head = [dict(opening, role="narrator")] if opening else []
     tail = [dict(closing, role="narrator")] if closing else []
     spoken = head + [dict(ln, role="letter") for ln in lines] + tail
-    for engine in engines:
+    weak = ""
+    for k, engine in enumerate(engines):
         try:
             audio = _gemini_take(spoken, voice, delivery) if engine == "gemini" else _kokoro_take(spoken, voice)
             from video.tts import speech_span
@@ -298,7 +305,12 @@ def voice_letter(lines: List[dict], brief: dict, intro: float, work: Path, seed:
             words = time_words(spoken, audio)
             audio = tighten(audio, words)
             audio = quicken(audio, words, PACE)
-            check_take(spoken, words, audio)
+            # 13 Dec: Gemini's quota was gone and Kokoro's take (68% heard) was refused, so the whole Reel failed. The
+            # last engine now passes from LAST_HEARD and the Reel is held for the owner to listen, never lost.
+            last = k == len(engines) - 1
+            found = check_take(spoken, words, audio, LAST_HEARD if last else HEARD)
+            if found is not None and found < HEARD:
+                weak = f"voice: only {found:.0%} of the words were clear ({engine}, after: {' | '.join(notes)[:120]})"
             first = words[len(head)][0]["s"] if words[len(head)] else 0.0
             shift = max(.25, intro - first)   # the opening plays over the form appearing; the writing starts after
             lead = np.zeros(int(shift * SR), dtype=np.float32)
@@ -309,7 +321,7 @@ def voice_letter(lines: List[dict], brief: dict, intro: float, work: Path, seed:
             sf.write(str(wav), np.concatenate([lead, audio]).astype(np.float32), SR)
             label = voice["id"] if engine == "gemini" else KOKORO.get((voice.get("g"), voice.get("p")), "am_michael")
             return VoiceTrack(wav, words[len(head):len(words) - len(tail)], engine, label, notes,
-                              opening=words[0] if head else [], closing=words[-1] if tail else [])
+                              opening=words[0] if head else [], closing=words[-1] if tail else [], weak=weak)
         except Exception as exc:
             notes.append(f"{engine}: {type(exc).__name__}: {str(exc)[:200]}")
             print(f"[letter voice] {engine} unavailable ({notes[-1]}); next engine")

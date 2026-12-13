@@ -35,15 +35,8 @@ jobs:
         continue-on-error: true
         run: |
           python -m tools.sync_knowledge --archive-notes --stamp-file "$RUNNER_TEMP/through.txt"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add knowledge/libraries/ knowledge/ledger/covered.jsonl
-          if ! git diff --cached --quiet; then
-            git commit -q -m "Save the agents' notes (archive)"
-            pushed=false
-            for i in 1 2 3; do git pull --rebase -q && git push -q && pushed=true && break || sleep 5; done
-            [ "$pushed" = true ] || { echo "push failed: Salesforce is not told, so no note is deleted"; exit 1; }
-          fi
+          # exits non-zero when it cannot push: then Salesforce is not told, so no note is deleted
+          python -m tools.commit_data -m "Save the agents' notes (archive)" knowledge/libraries/ knowledge/ledger/covered.jsonl
           echo "through=$(cat "$RUNNER_TEMP/through.txt" 2>/dev/null)" >> "$GITHUB_OUTPUT"
       - name: Tell Salesforce which notes are safe to let go
         if: steps.archive.outcome == 'success' && steps.archive.outputs.through != ''

@@ -754,6 +754,8 @@ def generate(args, sf) -> int:
         gate_issues.append(gates["critic"]["reason"])
     if not gates["visual"]["passed"]:
         gate_issues.append("visual check: " + gates["visual"]["reason"])
+    if getattr(voice, "weak", ""):
+        gate_issues.append(voice.weak)   # usable but unclear narration: the owner listens before it posts
     report = {"format": "Letter", "frame": spec.frame_of(letter), "duration": result["duration"], "voice": letter["voice_engine"],
               "voice_notes": voice.notes, "critic": review, "visual_check": checked, "songs_wanted": letter["songs"],
               "quality_gates": gates, "shots": shot_report(shots, pictures, letter, facts + researched.get("facts", [])),
@@ -788,7 +790,7 @@ def generate(args, sf) -> int:
         sf.job_update(job, Status__c="Succeeded", Stage__c="Waiting for approval", Completed_At__c=now_iso())
         log("rendered; waiting for approval")
         return 0
-    if not gates["passed"]:
+    if not gates["passed"] or getattr(voice, "weak", ""):
         reason = hold_text("Quality gates: " + "; ".join(gate_issues))
         fields["Approval_Status__c"] = "Pending"
         fields["Hold_Reason__c"] = reason

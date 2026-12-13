@@ -35,7 +35,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install FFmpeg
-        run: sudo grep -ls packages.microsoft.com /etc/apt/sources.list.d/* | xargs -r sudo rm -f; sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg   # Microsoft's apt mirror (unused here) sometimes 403s
+        run: |
+          # Microsoft's apt mirror (unused here) 403s now and then and broke the whole run (12 Dec): drop it wherever it
+          # is listed, never let a failed index stop the install, and retry the install itself
+          sudo grep -rls packages.microsoft.com /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
+          sudo apt-get update -qq || echo "apt index partly unavailable; installing from what loaded"
+          for i in 1 2 3; do sudo apt-get install -y -qq ffmpeg && break || { sleep 10; sudo apt-get update -qq || true; }; done
+          ffmpeg -version | head -1
       - name: Fetch new audio
         env:
           IN_DETAIL: ${{ inputs.detail }}
@@ -46,13 +52,5 @@ jobs:
           echo "moods=[$MOODS] roles=[$ROLES] search=[$SEARCH]"
           python tools/build_audio_library.py --only "$MOODS" --only-sfx "$ROLES" --search "$SEARCH" --per-mood 6 --per-role 5
       - name: Commit the new index
-        run: |
-          if ! git diff --quiet assets/audio_library.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/audio_library.json
-            git commit -m "Audio library: new tracks the team asked for"
-            for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done
-          else
-            echo "nothing new"
-          fi
+        run: >
+          python -m tools.commit_data -m "Audio library: new tracks the team asked for" assets/audio_library.json

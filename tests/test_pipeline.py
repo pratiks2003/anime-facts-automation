@@ -488,3 +488,41 @@ class WordRangeTests(unittest.TestCase):
         self.assertTrue(any("narration has 72 words" in e for e in validate_script(script)))  # default 80-300
         script["length_seconds"] = 25
         self.assertFalse(any("narration has" in e for e in validate_script(script)))
+
+
+class LetterFactReuseTests(unittest.TestCase):
+    """12-13 Dec: 11 letter Reels failed with "only 0 verified facts available for One Piece (49 in total, the rest were
+    used by recent Reels)". A letter may rest on a fact an earlier Reel used."""
+
+    def test_a_letter_reuses_facts_rather_than_failing(self):
+        from unittest import mock
+
+        import pipeline.planner as planner
+
+        store = KnowledgeStore(FIXTURES)
+        show = "One Piece"
+        used = {r["id"] for r in store.facts_for(show)}
+        with mock.patch.object(planner, "top_up", side_effect=RuntimeError("llm down")), \
+                mock.patch.object(planner, "live_plan", side_effect=RuntimeError("offline")):
+            try:
+                plan = planner.plan_reel(None, "Letter", anime_hint=show, topic="Zoro and the promise he made", recent_ids=used, store=store)
+            except RuntimeError as exc:
+                if "verified facts" in str(exc) and len([r for r in store.facts_for(show) if r["verified"]]) < 3:
+                    self.skipTest("fixtures hold fewer than 3 verified One Piece facts")
+                raise
+        self.assertEqual(show, plan.anime)
+        self.assertGreaterEqual(len(plan.facts), 3)
+
+
+class WorkflowFilesTests(unittest.TestCase):
+    """Every workflow file must parse: 13 Dec, a colon in a one-line `run:` would have broken audio.yml unseen."""
+
+    def test_every_workflow_is_valid_yaml(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML not installed")
+        for path in sorted((Path(__file__).resolve().parents[1] / ".github" / "workflows").glob("*.yml")):
+            with self.subTest(workflow=path.name):
+                data = yaml.safe_load(path.read_text())
+                self.assertIn("jobs", data)

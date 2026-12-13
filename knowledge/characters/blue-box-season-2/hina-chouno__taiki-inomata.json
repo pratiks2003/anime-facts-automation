@@ -1,0 +1,192 @@
+{
+  "anime": "Blue Box Season 2",
+  "from": "Hina Chouno",
+  "to": "Taiki Inomata",
+  "episode": 10,
+  "fetched_at": "2026-12-13T17:00:03.744489+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Hina Chouno",
+        "voice": [
+          {
+            "point": "She speaks playfully and teases Taiki when they hang out.",
+            "evidence": "Hina is friends with both Kyou Kasahara and Taiki Inomata, frequently teasing the latter whenever the three hang out.",
+            "page": 3
+          },
+          {
+            "point": "She gives direct advice about feelings and resists letting others define them.",
+            "evidence": "If you have any doubts, I think you should avoid letting others define your feelings. (to Akari)",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "She is energetic and gets involved in other people's romance.",
+            "evidence": "Hina is energetic and enjoys sticking her head into people’s romance.",
+            "page": 1
+          },
+          {
+            "point": "She is devoted to gymnastics and protects her friends.",
+            "evidence": "She is extremely devoted to her gymnastics, and always looks out for her friends.",
+            "page": 1
+          },
+          {
+            "point": "She dislikes effort for its own sake, but will endure it to reach a goal.",
+            "evidence": "Hina is willing to put in considerable amounts of effort if it results in her being able to achieve her goals.",
+            "page": 3
+          },
+          {
+            "point": "She admires head-on effort in others, especially Taiki's way of facing challenges.",
+            "evidence": "She admires Taiki's headstrong stance towards tackling challenges.",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She admires Taiki's headstrong way of taking on hard things.",
+            "evidence": "She admires Taiki's headstrong stance towards tackling challenges.",
+            "page": 3
+          }
+        ],
+        "quotes": [
+          {
+            "point": "I'm not very good at putting in the effort. But if I can put up with something in order to get it done, then I'll put up with it.",
+            "evidence": "*I'm not very good at putting in the effort. But if I can put up with something in order to get it done, then I'll put up with it.",
+            "page": 1
+          },
+          {
+            "point": "If you have any doubts, I think you should avoid letting others define your feelings. (to Akari)",
+            "evidence": "*If you have any doubts, I think you should avoid letting others define your feelings. (to Akari)",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Taiki Inomata",
+        "voice": [
+          {
+            "point": "He talks to himself in firm, forward-looking lines when pressure rises.",
+            "evidence": "\"If I let myself get hung up about every little thing, it'll never end.\" (Ch. 5)",
+            "page": 2
+          },
+          {
+            "point": "He uses challenge-driven, motivational phrasing.",
+            "evidence": "\"You gotta rise to the challenge. Because you miss 100% of the shots you don't take.\" (Ch. 1)",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He is driven by badminton and aims high through effort.",
+            "evidence": "Taiki is a very determined individual when it comes to his passion for badminton.",
+            "page": 2
+          },
+          {
+            "point": "He keeps going through hard training because stubbornness and determination push him.",
+            "evidence": "This stubbornness paired with his determination are what drives him to improve as he progresses towards Nationals.",
+            "page": 2
+          },
+          {
+            "point": "He studies details closely and notices things others might miss.",
+            "evidence": "Taiki is a rather observant person scrutinizing everything to finest detail.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He regrets hurting Hina after being blunt with her.",
+            "evidence": "although he does show regret for upsetting her after the latter runs out of the sports hall.",
+            "page": 2
+          }
+        ],
+        "quotes": [
+          {
+            "point": "\"You gotta rise to the challenge. Because you miss 100% of the shots you don't take.\" (Ch. 1)",
+            "evidence": "*\"You gotta rise to the challenge. Because you miss 100% of the shots you don't take.\" (Ch. 1)",
+            "page": 2
+          },
+          {
+            "point": "\"If I let myself get hung up about every little thing, it'll never end.\" (Ch. 5)",
+            "evidence": "*\"If I let myself get hung up about every little thing, it'll never end.\" (Ch. 5)",
+            "page": 2
+          },
+          {
+            "point": "\"I don't have time to be nervous.\"",
+            "evidence": "*\"I don't have time to be nervous.\"",
+            "page": 2
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They are friends who spend time with Kyou, and Hina often teases Taiki.",
+          "evidence": "Hina is friends with both Kyou Kasahara and Taiki Inomata, frequently teasing the latter whenever the three hang out.",
+          "page": 3
+        },
+        {
+          "point": "Hina told Akari not to let others define her feelings, showing how she handles romance talk around her circle.",
+          "evidence": "If you have any doubts, I think you should avoid letting others define your feelings. (to Akari)",
+          "page": 1
+        },
+        {
+          "point": "Taiki bluntly told Hina he had no desire to date her.",
+          "evidence": "he told Hina that he had no desire of dating her",
+          "page": 2
+        },
+        {
+          "point": "After that, Hina ran out of the sports hall and Taiki regretted upsetting her.",
+          "evidence": "although he does show regret for upsetting her after the latter runs out of the sports hall.",
+          "page": 2
+        },
+        {
+          "point": "Hina and Kyou notice Taiki pushes himself beyond his limits for his goals.",
+          "evidence": "His two friends, Kyou Kasahara and Hina Chono, notice that he likes to push himself beyond his own limits in order to achieve his goals, no matter how far away said goals are from him.",
+          "page": 4
+        }
+      ],
+      "views": [
+        {
+          "point": "Hina sees Taiki as headstrong and admires how he takes on challenges.",
+          "evidence": "She admires Taiki's headstrong stance towards tackling challenges.",
+          "page": 3
+        },
+        {
+          "point": "Taiki also cares enough about Hina's feelings to regret upsetting her.",
+          "evidence": "although he does show regret for upsetting her after the latter runs out of the sports hall.",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out post-school outcomes, later relationship statuses, later confessions, and Season 2 forecasting because the pages include material that is clearly after earlier arcs or has no safe episode placement for episode 10."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://bluebox.fandom.com/wiki/Hina_Chono",
+      "title": "Hina Chono (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://bluebox.fandom.com/wiki/Taiki_Inomata",
+      "title": "Taiki Inomata (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Hina%20Chouno",
+      "title": "Hina Chouno (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Taiki%20Inomata",
+      "title": "Taiki Inomata (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://medium.com/tokyo-tokyo/blue-box-anime-recap-and-whats-next-in-season-2-2ea49ba57c31",
+      "title": "Medium"
+    }
+  ]
+}

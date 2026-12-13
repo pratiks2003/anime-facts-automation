@@ -1,0 +1,877 @@
+{
+"anime": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/8_Lxr7vO9l0/maxres1.jpg",
+"source": "AniList",
+"h": "e1f0f0f1716cecec",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a female character with purple hair looking shocked and holding a staff.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/8_Lxr7vO9l0/maxres2.jpg",
+"source": "AniList",
+"h": "fefff8396969c18c",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A male character with purple hair and a bleeding head wound stands outdoors looking determined.",
+"shot": "medium",
+"mood": "grim",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/8_Lxr7vO9l0/maxres3.jpg",
+"source": "AniList",
+"h": "181c1c1e8f8fcbe1",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A close-up of two hands gripping each other tightly in a handshake or deal.",
+"shot": "close-up",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/8_Lxr7vO9l0/maxresdefault.jpg",
+"source": "AniList",
+"h": "32026ae2b2b61618",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a character's face focusing intensely on their glowing colorful eye.",
+"shot": "close-up",
+"mood": "intense",
+"period": "",
+"quality": "watermark",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/f173984b4bfd4f6636334ada0363cc58fc5dc87e.jpg",
+"source": "Shikimori",
+"h": "7fd7d2c248589d97",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "People walk through a busy outdoor market street seen from behind.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/fef325d52f06f52fb491ffd99eb71f79bbec5d46.jpg",
+"source": "Shikimori",
+"h": "213330cdce86cfcd",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A medium shot of a short-haired red-haired male character in travel gear looking forward.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/93187d34c9bb750ec9ca3e23a8bb28f30f618ff2.jpg",
+"source": "Shikimori",
+"h": "590182e263acec60",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A female character with purple hair holds a brown bag filled with baguettes on a sunny street.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/a3427d5762263a620c6ffd4a79ad9cbc49dfb78d.jpg",
+"source": "Shikimori",
+"h": "04048484c64c6c6c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A blue-haired character playfully waves a baguette while lying down on a red couch indoors.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/9a06824a7fd688351e5991e6000966ad668c4545.jpg",
+"source": "Shikimori",
+"h": "61233610e9f33238",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A smiling character with open arms stands inside a dimly lit wine cellar or storehouse.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/a539d3e5e98e197125aec09f0a2c82624d9a5777.jpg",
+"source": "Shikimori",
+"h": "d49497b27252d272",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young blonde girl in a pink dress clasps her hands together with a sweet expression.",
+"shot": "medium",
+"mood": "sweet",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/05059f6d08641c44bda3840baace9708de623783.jpg",
+"source": "Shikimori",
+"h": "f79391d0d0ccc38b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two characters react with comedic dizziness and swirl-eyes in an indoor hallway.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/df12a8f21c5b89816c688284c3c778714446a9fb.jpg",
+"source": "Shikimori",
+"h": "b3b2b2f0b2b2b296",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character wearing a witch hat holds a large paper bag overflowing with French bread.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/dcf9296314a21f6e99d836ca7b2b729ec3f777f5.jpg",
+"source": "Shikimori",
+"h": "e4c4e6644c7059d9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Several characters converse indoors on a red carpeted room.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/db5c15cd19ffc083b55817248c82e7d0398b1d84.jpg",
+"source": "Shikimori",
+"h": "4c440627274f6f2c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide shot of a group of characters gathered inside a spacious hall.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/8b764805f1e89bb4e0a0a9fbb187905691aedc8e.jpg",
+"source": "Shikimori",
+"h": "020c9535d2f69785",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A group portrait shot focusing on three primary characters standing close together.",
+"shot": "group",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/52c86ddbcdfcc97810857bd4d835483afc54d8cd.jpg",
+"source": "Shikimori",
+"h": "3333331b33250dcd",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A female character with dark hair smiles warmly and touches her hair.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/d14a4939e44551d7237d7523ace82f4e09bc3212.jpg",
+"source": "Shikimori",
+"h": "1f3f5d3d3d7c2d8b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two characters sit and talk together indoors in a quiet room.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/8e2fd5dad29377f21b3518babfac40aef33e97f1.jpg",
+"source": "Shikimori",
+"h": "04020b190909090d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up portrait of a dark-skinned male character in a suit and red tie.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/43d041404d0c8d0638df3e9198dd65566b61d635.jpg",
+"source": "Shikimori",
+"h": "b2b0b2f2b2b2970e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A red-haired male character pulls a displeased or skeptical facial expression.",
+"shot": "close-up",
+"mood": "annoyed",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/87be01f7fa5b4e2f5b17d7a57e51fec17670b65d.jpg",
+"source": "Shikimori",
+"h": "7634b6b2b2b5abab",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A blue-haired character looks directly ahead with wide eyes and an open mouth in shock.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/cf2b24a5a37ea05540caf55930187b3fade44661.jpg",
+"source": "Shikimori",
+"h": "c7c7c534346e3f32",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Guards or soldiers stand in a brick-lined corridor with a swordsman in the background.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/b54d6f3fa0d39567f29595f9a929b306c0af0fc0.jpg",
+"source": "Shikimori",
+"h": "deb0f0f0f0b2928e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a stern-looking red-haired male character in a brick corridor.",
+"shot": "close-up",
+"mood": "stern",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/447fb76f51852f1158ed2dc98cac4cbb94e87f38.jpg",
+"source": "Shikimori",
+"h": "b836d290b7a4ece8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A red-haired warrior carries a wooden sword over his shoulder with a confident smile.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/3ca82c25f8c5db10be330d23a47a7484c18a31d3.jpg",
+"source": "Shikimori",
+"h": "c4c68382848ccdcd",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An extreme close-up of a character's wide eye showing fear or shock.",
+"shot": "close-up",
+"mood": "terrified",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/3dcf78178f2a4aafbc46516ff3be8dacb66504ff.jpg",
+"source": "Shikimori",
+"h": "d1e1c1c9b83c74ae",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A dark-toned close-up of a male character with a grim shadow cast across his face.",
+"shot": "close-up",
+"mood": "sinister",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/d28bc74f5b888a45553c0fc0824edeb9e5cf32e3.jpg",
+"source": "Shikimori",
+"h": "3343477b7a383232",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A red-haired character grins holding a polearm against a bright blue sky background.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/915e45cdc18e6a71c01123e9f3f6452c5722c1f0.jpg",
+"source": "Shikimori",
+"h": "f1f1f1f3f2e6071b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A purple-haired hooded character holds a book close to her chest looking anxious.",
+"shot": "close-up",
+"mood": "nervous",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/67664ea2edcff5c4ffe3d9bb1eaf4de487baf04c.jpg",
+"source": "Shikimori",
+"h": "2c1c9cdcd3d3a1a1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A female character in a dark cloak stands outside looking straight ahead.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/3a8ccb0a4202f8969a7a98de4ac1eeceb2ed058c.jpg",
+"source": "Shikimori",
+"h": "e17971717168ecf8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A light-hearted close-up of a purple-haired hooded girl holding a magical staff.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/8f423ed42bf534f28b158ac662b00094dd78c06e.jpg",
+"source": "Shikimori",
+"h": "159c18898bccccec",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A witch with blue hair smiles wickedly with a fiery backdrop while another character stands behind.",
+"shot": "medium",
+"mood": "dangerous",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/5da0bec8501442c1a02248d329068b13a0d77686.jpg",
+"source": "Shikimori",
+"h": "2fbe4252c2c3e332",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Three older or working-class characters stand together reacting with surprise.",
+"shot": "group",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/34e8c8975ebf001f2f04b79ce34b2b4bec3e30f6.jpg",
+"source": "Shikimori",
+"h": "8f87a9e838ea1657",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two maids stand outdoors near a well-like structure in a green garden.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/f47b15e4e5c855d5462a317cd49c68c9e7ef253e.jpg",
+"source": "Shikimori",
+"h": "0e0e1e1a160e0e12",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a blue-haired character making a sassy or determined pouty face.",
+"shot": "close-up",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/1cbd4557b6e012385ac209178ab30eeaa0bd5ca1.jpg",
+"source": "Shikimori",
+"h": "c9cac2c4f472f474",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide establishing shot of a European-style medieval town street with a castle on a hill.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Ars",
+"Ritsu",
+"Fahm",
+"Lysia",
+"Varge",
+"Kief",
+"Couran",
+"Seitz",
+"assassins",
+"Natasha Varhan",
+"Ars Louvent",
+"Charlotte Wraith",
+"Lycia Plaid",
+"Rietz Muses"
+],
+"episodes": [
+11
+],
+"general": true,
+"next": 35,
+"updated": "2026-12-13T15:12:45Z"
+}

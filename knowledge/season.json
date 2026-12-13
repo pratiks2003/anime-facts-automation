@@ -3033,6 +3033,12 @@
       "episode": 11,
       "aired_at": 1797165000,
       "tried_at": "2026-12-13T12:40:20+00:00"
+    },
+    "185756:12": {
+      "show": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
+      "episode": 12,
+      "aired_at": 1797172200,
+      "tried_at": "2026-12-13T15:09:05+00:00"
     }
   },
   "updated_at": "2026-12-13T15:09:05+00:00",
@@ -3462,11 +3468,16 @@
       "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
       "episode": 11,
       "tried_at": "2026-12-13T12:40:20+00:00"
+    },
+    "185756:12": {
+      "show": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
+      "episode": 12,
+      "tried_at": "2026-12-13T15:09:05+00:00"
     }
   },
   "last_run": {
     "at": "2026-12-13T15:09:05+00:00",
-    "only": "Blue Box Season 2",
+    "only": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
     "ingested": {},
     "searched": [],
     "search_budget": {

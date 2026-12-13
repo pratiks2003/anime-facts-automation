@@ -1,0 +1,4425 @@
+{
+"anime": "Black Clover Season 2",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/4MYo8FfiXMA/maxres1.jpg",
+"source": "AniList",
+"h": "e0e8d0e0f8dcd0d0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Yami Sukehiro"
+],
+"what": "Yami Sukehiro smokes a cigarette with the Black Clover title overlay.",
+"shot": "close-up",
+"mood": "cool",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/4MYo8FfiXMA/maxres2.jpg",
+"source": "AniList",
+"h": "0f96d4cccd8da9aa",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Dante Zogratis walks forward with a dark aura and crown-like marks.",
+"shot": "medium",
+"mood": "intimidating",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/4MYo8FfiXMA/maxres3.jpg",
+"source": "AniList",
+"h": "83b3e3634b60f0d0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A bizarre robotic or skeletal monster face looms in a dark setting.",
+"shot": "close-up",
+"mood": "creepy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/4MYo8FfiXMA/maxresdefault.jpg",
+"source": "AniList",
+"h": "fce47474f4e87a7e",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "A close-up of Asta smiling widely with an intense expression.",
+"shot": "close-up",
+"mood": "energetic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/1e132b25e3399709462514ab24b41af992f5dc41.jpg",
+"source": "Shikimori",
+"h": "b0a8f8f8f8f8f8f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A silhouette of a person stands in a bright arched doorway within a dark chamber.",
+"shot": "wide",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/e1310f51b65190d21daba1a0cbf4339c5bad4eff.jpg",
+"source": "Shikimori",
+"h": "18181818181872e2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character with dark hair and dark markings on their face looks directly forward.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.25
+],
+"described": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/37c2976ec4f9be43162b91927f1df35013f08c07.jpg",
+"source": "Shikimori",
+"h": "71f1e868e8e8e8e8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A scientist-like character stands inside a glowing green containment tube.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/405c03e983d7e2c258d1e1dc35c020c6e9727959.jpg",
+"source": "Shikimori",
+"h": "edddddddf9deddd9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young blonde character looks forward with a neutral expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/8f04475a3ba72c61c6e7adab86d8ac52d948e2b6.jpg",
+"source": "Shikimori",
+"h": "1313333333333733",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character with dark hair smiles with closed eyes while small shadow creatures surround them.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/ab8aafbe36a1aab1475156b80ea9cdec3b63bcfa.jpg",
+"source": "Shikimori",
+"h": "7870f0f0f878785e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "Asta looks upwards with a shocked and wide-eyed expression.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/fbae758c28f21112e0bd92ef8a5583506ca3b6fe.jpg",
+"source": "Shikimori",
+"h": "090f0fccc8693354",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up shot focuses on glowing red eyes framed by a dark helmet.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/50225d02e34609591218010b4fcad1c0bd059db8.jpg",
+"source": "Shikimori",
+"h": "b090d0389898989c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "Asta stands ready for battle with a determined look on his face.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/a9f825446299e0f70025d95306d3f3e3a4486c36.jpg",
+"source": "Shikimori",
+"h": "272ba18590a1a0e2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A group of shadowy, demonic creatures with glowing red eyes emerge from the dark.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/8cda89344feb0d71728840c3fc03cd6405c033ea.jpg",
+"source": "Shikimori",
+"h": "3032b391f9f1f5fd",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "Asta is possessed by demonic power with black markings and a red glow, shouting intensely.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/9695c79a4d901d6dbcb3adfdcc25aaa689512cbb.jpg",
+"source": "Shikimori",
+"h": "4ce468cae2c29286",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a dark sword glowing with subtle lights along its blade.",
+"shot": "object",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/2f9b58f1248765777bbce16ab8f2677394b3b41d.jpg",
+"source": "Shikimori",
+"h": "3a30b0b8b8989acc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "Asta holds his sword vertically in front of his face with a wild, toothy grin.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/1d3476b1b5b0097aac70015167a60a7a2274e1d0.jpg",
+"source": "Shikimori",
+"h": "be3c446e66667262",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Yuno Grinberryall"
+],
+"what": "Yuno stands outdoors with a calm and serious expression.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/e6dcc40b07b0530f08dd0c5ad4b272042171b75a.jpg",
+"source": "Shikimori",
+"h": "983b6d6e3e7c7c38",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Yuno Grinberryall"
+],
+"what": "Yuno looks to the side holding a glowing green grimoire outdoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/1f3912a52ca0a71216b02be247cb447b95e81d9e.jpg",
+"source": "Shikimori",
+"h": "4545cb9f980dceec",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide outdoor shot shows characters standing near a large rocky structure under a cloudy sky.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/81c57b5d1e411aafdea7f817c3055e77d7c3737a.jpg",
+"source": "Shikimori",
+"h": "e4e6c4c4c3b2b228",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "Asta and his little demon companion both throw their arms up in surprise.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/69152d2bc9ab0a8dc3185d64129973918c0fe57a.jpg",
+"source": "Shikimori",
+"h": "c090c8ccaca0e0d0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A cloaked figure stands surrounded by multiple shadowy demonic entities.",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/7700876d431034eea236216900648249ce4a2059.jpg",
+"source": "Shikimori",
+"h": "1ccec8ccccdcdc5c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "Asta and his little demon look shocked while eating a large cookie.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/940bb3b825508a5ad584d18d4e17778961a749ed.jpg",
+"source": "Shikimori",
+"h": "c0c4c4d6d2d27666",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": false,
+"who": [
+"Asta"
+],
+"what": "Asta looks around a dark, barren stone area with a concerned expression.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.25,
+0.5
+],
+"described": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/155858334105d8e8660e2b837ed9be6a7a0e01d5.jpg",
+"source": "Shikimori",
+"h": "e0e8eac8c8e8b808",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A dramatic close-up focuses on a giant glowing red eye with a slit pupil.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/76c683a966ef12f158b073515bd69873bb0a5d6c.jpg",
+"source": "Shikimori",
+"h": "e0e0c0c068e0e170",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": false,
+"who": [
+"Asta"
+],
+"what": "Asta is depicted in an inverted black-and-white art style with glowing red details.",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/0812b9953f0eacf52717370e440e9b8ae8535a41.jpg",
+"source": "Shikimori",
+"h": "8120120e08394949",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "Asta's face is shown with heavy splatters of red blood across it.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/f210d8a11d1c361d817e2fd33b2d840dfd3d7987.jpg",
+"source": "Shikimori",
+"h": "97070a8a8a4ccce4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "Asta powers up enveloped in a swirling vortex of dark demonic energy.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/6aaf4ec2d32d73f6419ae6a99e791543249b0301.jpg",
+"source": "Shikimori",
+"h": "9961e1e1e1e682b8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "Asta sweats nervously with wide eyes and an open mouth.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/261f5c3e0cd556e3f217bebca192b5ff92ac0d7e.jpg",
+"source": "Shikimori",
+"h": "e1e1a3e3e3eb90f6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "A character kneels beside Asta and places a comforting hand on his shoulder.",
+"shot": "medium",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/4808814e5d8dab3243929ddb3352f4cbf50140c4.jpg",
+"source": "Shikimori",
+"h": "787c7e7a7872f0b1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "Asta smiles brightly and widely with a cheerful expression.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/c2c3cb255a4c147f6b1785e30e9013edb110aac7.jpg",
+"source": "Shikimori",
+"h": "d0d42b2b33330f4d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A small round black demon creature is covered in sweat drops with a shocked face.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/0c4c266dc40866e0061282b5dd6f362f36b6eba8.jpg",
+"source": "Shikimori",
+"h": "7f2f2bd9d9d9584c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A group of characters in matching dark uniforms stand together indoors.",
+"shot": "group",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/a54047f9c89e74b0bc9fd1b8eb0692774ae3843d.jpg",
+"source": "Shikimori",
+"h": "3e3736b7b6e67666",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character in a dark uniform stretches their arms in the background while others stand nearby.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/1e46216a47fdf0c481e552019a67cc5b7a080042.jpg",
+"source": "Shikimori",
+"h": "f73339293133333f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character with spiky blonde hair smiles smugly while sweating profusely.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true
+},
+{
+"id": "p35",
+"url": "https://shikimori.io/system/screenshots/original/0128af3aa75871817458e7063ea9470ac80dd0bb.jpg",
+"source": "Shikimori",
+"h": "3148534314143434",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A group of Black Bulls members stand together in their uniforms.",
+"shot": "group",
+"mood": "calm",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.6,
+0.8
+],
+"described": true
+},
+{
+"id": "p36",
+"url": "https://shikimori.io/system/screenshots/original/a51c4391eeb9dc7292a7780086d72f57d67f0011.jpg",
+"source": "Shikimori",
+"h": "f8e47173707169d8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A group of soldiers in white cloaks walk forward together outdoors.",
+"shot": "group",
+"mood": "calm",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p37",
+"url": "https://shikimori.io/system/screenshots/original/ef88307d27f4211267a518e02e00ae24ca65331d.jpg",
+"source": "Shikimori",
+"h": "fafac3ca90b8b0dc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Magic knights rush forward into action in a dynamic group shot.",
+"shot": "group",
+"mood": "tense",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.7,
+0.6
+],
+"described": true
+},
+{
+"id": "p38",
+"url": "https://shikimori.io/system/screenshots/original/9d2c5e08c53cb043c425f3ab4146a1bf9aa4d453.jpg",
+"source": "Shikimori",
+"h": "e3e2d0d5970ecce8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A monstrous horned demon looms over a snowy landscape.",
+"shot": "wide",
+"mood": "dark",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p39",
+"url": "https://shikimori.io/system/screenshots/original/6e42597cfa79f174754ed7b8770c58b3d9aff472.jpg",
+"source": "Shikimori",
+"h": "98c8c8d8b0b0f0f1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A panicked man looks around in a snowy setting.",
+"shot": "medium",
+"mood": "tense",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.7,
+0.3
+],
+"described": true
+},
+{
+"id": "p40",
+"url": "https://shikimori.io/system/screenshots/original/da3de9f1bdd8b36e730a674d06bbed99756c0fbd.jpg",
+"source": "Shikimori",
+"h": "f8f8f8f8f8f8e6e6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Dante Zogratis"
+],
+"what": "Dante Zogratis stares forward with a calm and menacing facial expression.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true
+},
+{
+"id": "p41",
+"url": "https://shikimori.io/system/screenshots/original/e1bfae4c23e8331c898d92edc09a4f1d6f2d8424.jpg",
+"source": "Shikimori",
+"h": "3e6ee4ec8c8c8ca4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two men look shocked and terrified while shouting.",
+"shot": "medium",
+"mood": "tense",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true
+},
+{
+"id": "p42",
+"url": "https://shikimori.io/system/screenshots/original/2f17de61de83789e605e23124a6784055911a04c.jpg",
+"source": "Shikimori",
+"h": "7978dcdcdc9f9f37",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Leopold Vermillion"
+],
+"what": "Leopold Vermillion grins wildly with a hand gesture in a snowy setting.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.3,
+0.3
+],
+"described": true
+},
+{
+"id": "p43",
+"url": "https://shikimori.io/system/screenshots/original/b9dc203c3d323d71cbed0f3d322a310f1378d2f2.jpg",
+"source": "Shikimori",
+"h": "3838f0f0f0f0fcfc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Dante Zogratis"
+],
+"what": "Dante Zogratis is shown in profile with dark shadows across his face.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p44",
+"url": "https://static.wikia.nocookie.net/blackclover/images/0/0c/Black_Asta.png/revision/latest?cb=20190304215704",
+"source": "Fan wiki",
+"h": "8e9e3a6b2a9dcce8",
+"label": "Asta",
+"episode": null,
+"size": [
+1755,
+1078
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "Asta in his Black form wields a large sword with a fierce expression.",
+"shot": "close-up",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/blackclover/images/5/5b/Asta_Grimoire.png/revision/latest?cb=20171031194634",
+"source": "Fan wiki",
+"h": "26070309191b0f87",
+"label": "Asta",
+"episode": null,
+"size": [
+1408,
+1036
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "A grimoire floats surrounded by dark red energy and magic swirls.",
+"shot": "object",
+"mood": "ominous",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p46",
+"url": "https://static.wikia.nocookie.net/blackclover/images/2/22/Asta_and_Liebe_in_true_Unite.png/revision/latest?cb=20260521150908",
+"source": "Fan wiki",
+"h": "f3cb379d1f0f2723",
+"label": "Asta",
+"episode": null,
+"size": [
+777,
+1080
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "Asta stands battle-worn with horns and dark energy, looking directly forward.",
+"shot": "medium",
+"mood": "fierce",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p47",
+"url": "https://static.wikia.nocookie.net/blackclover/images/1/14/Devil-binding_mark_on_Asta.png/revision/latest?cb=20210330135728",
+"source": "Fan wiki",
+"h": "bcd89c0c0c0c8084",
+"label": "Asta",
+"episode": null,
+"size": [
+905,
+905
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "A close-up of a person's arm wrapped with a banded tattoo of ancient symbols.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p48",
+"url": "https://static.wikia.nocookie.net/blackclover/images/d/d3/Asta_-_Jump_Force.png/revision/latest?cb=20190331210933",
+"source": "Fan wiki",
+"h": "181c1c0c0f03182c",
+"label": "Asta",
+"episode": null,
+"size": [
+839,
+954
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "A render of Asta standing with his large black sword against a white background.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p49",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/86/Asta_-_Phantom_Knights.png/revision/latest?cb=20180722204151",
+"source": "Fan wiki",
+"h": "7f1f070f07133361",
+"label": "Asta",
+"episode": null,
+"size": [
+694,
+1153
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "Asta stands in his Black form holding a dark demon-slayer sword.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Elf Invasion Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p50",
+"url": "https://static.wikia.nocookie.net/blackclover/images/5/59/Asta_muscle.png/revision/latest?cb=20190304220710",
+"source": "Fan wiki",
+"h": "4706646d6022f2f3",
+"label": "Asta",
+"episode": null,
+"size": [
+1183,
+984
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "A shirtless Asta flexes his muscles outdoors with a determined grin.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p51",
+"url": "https://static.wikia.nocookie.net/blackclover/images/7/71/Asta_for_the_Stage.png/revision/latest?cb=20230705161114",
+"source": "Fan wiki",
+"h": "737331293cf0711f",
+"label": "Asta",
+"episode": null,
+"size": [
+700,
+930
+],
+"colour": true,
+"who": [
+"Asta"
+],
+"what": "A cosplay photo of Asta wearing his Black Bulls cape against a fiery backdrop.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "photo",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p52",
+"url": "https://static.wikia.nocookie.net/blackclover/images/6/6e/Lucifero_anime_profile.png/revision/latest?cb=20210401160352",
+"source": "Fan wiki",
+"h": "606c298bcece0c66",
+"label": "Lucifero",
+"episode": null,
+"size": [
+1451,
+1078
+],
+"colour": true,
+"who": [
+"Lucifero"
+],
+"what": "A large horned silhouette looms against a purple, glowing background.",
+"shot": "setting",
+"mood": "ominous",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p53",
+"url": "https://static.wikia.nocookie.net/blackclover/images/2/2c/Asta_defeats_Lucifero.png/revision/latest?cb=20230320163705",
+"source": "Fan wiki",
+"h": "64d58c6c5818910d",
+"label": "Lucifero",
+"episode": null,
+"size": [
+1938,
+2048
+],
+"colour": false,
+"who": [
+"Lucifero"
+],
+"what": "A chaotic manga battle scene showing a roaring beast being slashed apart.",
+"shot": "action",
+"mood": "frantic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p54",
+"url": "https://static.wikia.nocookie.net/blackclover/images/1/17/Lucifero_manifests_in_Spade_Castle.png/revision/latest?cb=20220108195953",
+"source": "Fan wiki",
+"h": "9e96765356711d2c",
+"label": "Lucifero",
+"episode": null,
+"size": [
+1790,
+2059
+],
+"colour": false,
+"who": [
+"Lucifero"
+],
+"what": "A sprawling manga panel showing a massive castle surrounded by skeletal and monstrous entities.",
+"shot": "wide",
+"mood": "chaotic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p55",
+"url": "https://static.wikia.nocookie.net/blackclover/images/3/3e/Lucifero_partially_manifests.png/revision/latest?cb=20261206045431",
+"source": "Fan wiki",
+"h": "d696969793969696",
+"label": "Lucifero",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Lucifero"
+],
+"what": "A pale horned demon stands against a purple backdrop with large dark wings.",
+"shot": "medium",
+"mood": "creepy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p56",
+"url": "https://static.wikia.nocookie.net/blackclover/images/c/c6/Lucifero_possesses_Liebe.png/revision/latest?cb=20210330134928",
+"source": "Fan wiki",
+"h": "e16363237313178e",
+"label": "Lucifero",
+"episode": null,
+"size": [
+1633,
+1078
+],
+"colour": true,
+"who": [
+"Lucifero",
+"Asta"
+],
+"what": "A young child Asta is approached by someone outdoors with a small shadow demon behind him.",
+"shot": "medium",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p57",
+"url": "https://static.wikia.nocookie.net/blackclover/images/6/6c/Lucius_restrains_Lucifero.png/revision/latest?cb=20230322170504",
+"source": "Fan wiki",
+"h": "d8589e2e0e0d0c8d",
+"label": "Lucifero",
+"episode": null,
+"size": [
+1218,
+1117
+],
+"colour": false,
+"who": [
+"Lucifero"
+],
+"what": "A manga panel showing a massive dark magical explosion surrounded by clock motifs.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p58",
+"url": "https://static.wikia.nocookie.net/blackclover/images/2/2f/Lucifero_warps_space_to_evade_attack.png/revision/latest?cb=20220404153200",
+"source": "Fan wiki",
+"h": "d1d9687db551b111",
+"label": "Lucifero",
+"episode": null,
+"size": [
+565,
+1018
+],
+"colour": false,
+"who": [
+"Lucifero"
+],
+"what": "A manga action panel with dynamic black slash lines cutting across the page.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p59",
+"url": "https://static.wikia.nocookie.net/blackclover/images/a/a8/Lucifero_warps_space_to_destroy_magic.png/revision/latest?cb=20220905145007",
+"source": "Fan wiki",
+"h": "4a46d2c8b8b171e7",
+"label": "Lucifero",
+"episode": null,
+"size": [
+723,
+705
+],
+"colour": false,
+"who": [
+"Lucifero"
+],
+"what": "A chaotic manga spread showing a massive magical shockwave in a courtyard.",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p60",
+"url": "https://static.wikia.nocookie.net/blackclover/images/a/af/Black_Meteorite_Yuno.png/revision/latest?cb=20260818140434",
+"source": "Fan wiki",
+"h": "676563e6ac989adb",
+"label": "Yuno",
+"episode": null,
+"size": [
+2443,
+1347
+],
+"colour": false,
+"who": [
+"Yuno"
+],
+"what": "Yuno thrusts a spear of wind forward in an intense manga battle panel.",
+"shot": "action",
+"mood": "tense",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.35,
+0.45
+],
+"described": true
+},
+{
+"id": "p61",
+"url": "https://static.wikia.nocookie.net/blackclover/images/9/9e/Yuno_Wind_Blades_Shower.png/revision/latest?cb=20190213160856",
+"source": "Fan wiki",
+"h": "eb9830a6f6dcc3c3",
+"label": "Yuno",
+"episode": null,
+"size": [
+1676,
+1080
+],
+"colour": true,
+"who": [
+"Yuno"
+],
+"what": "Magical glowing wind blades fly through the air towards a brick mansion.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.25
+],
+"described": true
+},
+{
+"id": "p62",
+"url": "https://static.wikia.nocookie.net/blackclover/images/4/44/Yuno_ark_of_heavenly_wind.png/revision/latest?cb=20180207180642",
+"source": "Fan wiki",
+"h": "28c8c1c0f63a1607",
+"label": "Yuno",
+"episode": null,
+"size": [
+1419,
+1020
+],
+"colour": true,
+"who": [
+"Yuno",
+"Mimosa Vermillion"
+],
+"what": "Mimosa, Yuno, and Klaus stand side by side on a stone ledge casting a massive blast of wind and plant magic.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Dungeon Exploration arc",
+"quality": "",
+"focus": [
+0.63,
+0.12
+],
+"described": true
+},
+{
+"id": "p63",
+"url": "https://static.wikia.nocookie.net/blackclover/images/0/0c/Yuno_-_Jumputi.png/revision/latest?cb=20191210224523",
+"source": "Fan wiki",
+"h": "19b8188898f0fc31",
+"label": "Yuno",
+"episode": null,
+"size": [
+724,
+989
+],
+"colour": true,
+"who": [
+"Yuno"
+],
+"what": "A chibi illustration shows Yuno reading his grimoire while the wind spirit Bell hovers beside him.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.89,
+0.18
+],
+"described": true
+},
+{
+"id": "p64",
+"url": "https://static.wikia.nocookie.net/blackclover/images/f/f0/Yuno_pendant.png/revision/latest?cb=20200212191950",
+"source": "Fan wiki",
+"h": "f0f0f0f0f2f4f4f8",
+"label": "Yuno",
+"episode": null,
+"size": [
+785,
+910
+],
+"colour": true,
+"who": [
+"Yuno"
+],
+"what": "A glowing blue cross emblem shines within an oval gem.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p65",
+"url": "https://static.wikia.nocookie.net/blackclover/images/e/eb/Yuno_profile.png/revision/latest?cb=20220731212525",
+"source": "Fan wiki",
+"h": "0f1f0f07550d0f9f",
+"label": "Yuno",
+"episode": null,
+"size": [
+586,
+1115
+],
+"colour": true,
+"who": [
+"Yuno"
+],
+"what": "A cropped color drawing shows Yuno from the neck down adjusting his Golden Dawn squad mantle.",
+"shot": "medium",
+"mood": "calm",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.38,
+0.48
+],
+"described": true
+},
+{
+"id": "p66",
+"url": "https://static.wikia.nocookie.net/blackclover/images/c/c8/Yuno_as_vice-captain.png/revision/latest?cb=20200403155826",
+"source": "Fan wiki",
+"h": "0f0c4d981b191113",
+"label": "Yuno",
+"episode": null,
+"size": [
+714,
+829
+],
+"colour": false,
+"who": [
+"Yuno"
+],
+"what": "Yuno looks over his shoulder in his Golden Dawn uniform while the wind spirit Bell flutters nearby.",
+"shot": "medium",
+"mood": "serious",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.62,
+0.45
+],
+"described": true
+},
+{
+"id": "p67",
+"url": "https://static.wikia.nocookie.net/blackclover/images/0/0e/Sekke_haggard.png/revision/latest?cb=20171213165513",
+"source": "Fan wiki",
+"h": "e0e0f0e07870e0c0",
+"label": "Sekke",
+"episode": null,
+"size": [
+1435,
+1576
+],
+"colour": true,
+"who": [
+"Sekke"
+],
+"what": "Sekke Bronzazza smiles confidently with a cheeky expression.",
+"shot": "medium",
+"mood": "confident",
+"period": "Black Clover",
+"quality": "",
+"focus": [
+0.35,
+0.25
+],
+"described": true
+},
+{
+"id": "p68",
+"url": "https://static.wikia.nocookie.net/blackclover/images/1/1a/Sekke_tries_to_flirt_with_Noelle_and_Vanessa.png/revision/latest?cb=20180815202721",
+"source": "Fan wiki",
+"h": "eded4948d9460496",
+"label": "Sekke",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sekke",
+"Noelle Silva"
+],
+"what": "Sekke Bronzazza stands next to Noelle Silva in a dimly lit room.",
+"shot": "medium",
+"mood": "calm",
+"period": "Black Clover",
+"quality": "",
+"focus": [
+0.35,
+0.25
+],
+"described": true
+},
+{
+"id": "p69",
+"url": "https://static.wikia.nocookie.net/blackclover/images/9/9f/Sekke_activating_his_magic.png/revision/latest?cb=20171024204305",
+"source": "Fan wiki",
+"h": "f0e2e6e4cef2e2e8",
+"label": "Sekke",
+"episode": null,
+"size": [
+1517,
+1080
+],
+"colour": true,
+"who": [
+"Sekke"
+],
+"what": "Sekke Bronzazza is surrounded by glowing green magic energy.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Black Clover",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true
+},
+{
+"id": "p70",
+"url": "https://static.wikia.nocookie.net/blackclover/images/a/af/Sekke_carries_Langris.png/revision/latest?cb=20190319174217",
+"source": "Fan wiki",
+"h": "ef6e6c0880f06061",
+"label": "Sekke",
+"episode": null,
+"size": [
+995,
+1033
+],
+"colour": true,
+"who": [
+"Sekke"
+],
+"what": "Magical figures float in the air above a fiery burst of magic energy.",
+"shot": "action",
+"mood": "triumphant",
+"period": "Black Clover",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p71",
+"url": "https://static.wikia.nocookie.net/blackclover/images/1/15/Sekke_summoning_his_shooting_star.png/revision/latest?cb=20171219163134",
+"source": "Fan wiki",
+"h": "c3c3c33395cc8c0b",
+"label": "Sekke",
+"episode": null,
+"size": [
+959,
+1057
+],
+"colour": true,
+"who": [
+"Sekke"
+],
+"what": "Sekke Bronzazza rides a magical creature with glowing green aura.",
+"shot": "action",
+"mood": "triumphant",
+"period": "Black Clover",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true
+},
+{
+"id": "p72",
+"url": "https://static.wikia.nocookie.net/blackclover/images/a/aa/Sekke_swimsuit.png/revision/latest?cb=20180711162000",
+"source": "Fan wiki",
+"h": "0393acf071383624",
+"label": "Sekke",
+"episode": null,
+"size": [
+852,
+1080
+],
+"colour": true,
+"who": [
+"Sekke"
+],
+"what": "Sekke Bronzazza poses shirtless in swim trunks.",
+"shot": "medium",
+"mood": "funny",
+"period": "Black Clover",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true
+},
+{
+"id": "p73",
+"url": "https://static.wikia.nocookie.net/blackclover/images/b/bf/Sekke_releasing_a_poison_lizard.png/revision/latest?cb=20171031194207",
+"source": "Fan wiki",
+"h": "bcfcf8f0e6e0c1db",
+"label": "Sekke",
+"episode": null,
+"size": [
+1108,
+1058
+],
+"colour": true,
+"who": [
+"Sekke"
+],
+"what": "Sekke Bronzazza summons a glowing blue lizard magic creature from his grimoire.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Black Clover",
+"quality": "",
+"focus": [
+0.65,
+0.3
+],
+"described": true
+},
+{
+"id": "p74",
+"url": "https://static.wikia.nocookie.net/blackclover/images/5/5c/Sekke_cowering_on_the_beach.png/revision/latest?cb=20170719193724",
+"source": "Fan wiki",
+"h": "3253637756460485",
+"label": "Sekke",
+"episode": null,
+"size": [
+711,
+816
+],
+"colour": false,
+"who": [
+"Sekke"
+],
+"what": "A manga panel showing a vast army gathered in a desolate landscape.",
+"shot": "wide",
+"mood": "dark",
+"period": "Black Clover",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p75",
+"url": "https://static.wikia.nocookie.net/blackclover/images/9/99/Mars_about_to_attack_Mimosa_and_Noelle.png/revision/latest?cb=20180206204017",
+"source": "Fan wiki",
+"h": "412020804010f270",
+"label": "Mimosa",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Mimosa"
+],
+"what": "A jagged crystalline growth stands amidst piles of gold coins inside a stone dungeon vault.",
+"shot": "setting",
+"mood": "mysterious",
+"period": "Dungeon Exploration arc",
+"quality": "",
+"focus": [
+0.8,
+0.55
+],
+"described": true
+},
+{
+"id": "p76",
+"url": "https://static.wikia.nocookie.net/blackclover/images/5/5e/Mimosa_heals_her_cousins.png/revision/latest?cb=20180403164806",
+"source": "Fan wiki",
+"h": "d2d2d2a0c0c0b0f8",
+"label": "Mimosa",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Mimosa"
+],
+"what": "Mimosa Vermillion casts plant recovery magic to create a healing flower cage around an injured ally.",
+"shot": "medium",
+"mood": "tense",
+"period": "Dungeon Exploration arc",
+"quality": "",
+"focus": [
+0.15,
+0.75
+],
+"described": true
+},
+{
+"id": "p77",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/8d/Noelle_and_Mimosa_react_to_Sally_hugging_Asta.png/revision/latest?cb=20200601203359",
+"source": "Fan wiki",
+"h": "e6e6e3eb1d9ec9cd",
+"label": "Mimosa",
+"episode": null,
+"size": [
+1918,
+1078
+],
+"colour": true,
+"who": [
+"Mimosa",
+"Asta"
+],
+"what": "Asta pulls a comically panicked face while Secre watches stoically beside him.",
+"shot": "close-up",
+"mood": "funny",
+"period": "Reincarnation arc",
+"quality": "",
+"focus": [
+0.35,
+0.75
+],
+"described": true
+},
+{
+"id": "p78",
+"url": "https://static.wikia.nocookie.net/blackclover/images/c/c3/Yuno%2C_Alecdora%2C_and_Mimosa_surrounded_by_corpses.png/revision/latest?cb=20200512202926",
+"source": "Fan wiki",
+"h": "9048cabaf2d6c56f",
+"label": "Mimosa",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Mimosa",
+"Yuno"
+],
+"what": "Yuno stands beside his Golden Dawn squadmates looking somber in a dimly lit room.",
+"shot": "medium",
+"mood": "sad",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.55,
+0.78
+],
+"described": true
+},
+{
+"id": "p79",
+"url": "https://static.wikia.nocookie.net/blackclover/images/b/b4/Mimosa_heals_Asta_after_the_battle_with_Zagred.png/revision/latest?cb=20200601202756",
+"source": "Fan wiki",
+"h": "8496a4aca8f85cb6",
+"label": "Mimosa",
+"episode": null,
+"size": [
+1854,
+1078
+],
+"colour": true,
+"who": [
+"Mimosa",
+"Asta"
+],
+"what": "Mimosa manifests glowing plant wings to heal Secre while Asta looks on in surprise.",
+"shot": "wide",
+"mood": "triumphant",
+"period": "Reincarnation arc",
+"quality": "",
+"focus": [
+0.9,
+0.85
+],
+"described": true
+},
+{
+"id": "p80",
+"url": "https://static.wikia.nocookie.net/blackclover/images/1/1f/Mimosa_helps_evacuate_Vermillion_Estate.png/revision/latest?cb=20200601201052",
+"source": "Fan wiki",
+"h": "f5b5690109032323",
+"label": "Mimosa",
+"episode": null,
+"size": [
+1840,
+1078
+],
+"colour": true,
+"who": [
+"Mimosa"
+],
+"what": "Mimosa Vermillion stands before her glowing grimoire surrounded by members of the Vermillion royal household.",
+"shot": "medium",
+"mood": "solemn",
+"period": "Royal Knights arc",
+"quality": "",
+"focus": [
+0.45,
+0.72
+],
+"described": true
+},
+{
+"id": "p81",
+"url": "https://static.wikia.nocookie.net/blackclover/images/1/1e/Mimosa_healing_herself_from_Mars_attack.png/revision/latest?cb=20180209201003",
+"source": "Fan wiki",
+"h": "d69a99b1f0e8f0e8",
+"label": "Mimosa",
+"episode": null,
+"size": [
+1759,
+1080
+],
+"colour": true,
+"who": [
+"Mimosa"
+],
+"what": "Mimosa lies inside a protective cage of flowering vines while reading her glowing grimoire.",
+"shot": "medium",
+"mood": "calm",
+"period": "Dungeon Exploration arc",
+"quality": "",
+"focus": [
+0.72,
+0.65
+],
+"described": true
+},
+{
+"id": "p82",
+"url": "https://static.wikia.nocookie.net/blackclover/images/6/69/Mimosa_interacting_with_Asta_during_the_banquet.png/revision/latest?cb=20180220215241",
+"source": "Fan wiki",
+"h": "5979d9d8c89d991d",
+"label": "Mimosa",
+"episode": null,
+"size": [
+1667,
+1080
+],
+"colour": true,
+"who": [
+"Mimosa",
+"Asta"
+],
+"what": "Mimosa smiles sweetly with blushing cheeks beside a comically flustered Asta with food in his mouth.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.5
+],
+"described": true
+},
+{
+"id": "p83",
+"url": "https://static.wikia.nocookie.net/blackclover/images/4/45/Kijin_Yami_as_devil_host.png/revision/latest?cb=20260818135702",
+"source": "Fan wiki",
+"h": "7175d4747c241c08",
+"label": "Yami",
+"episode": null,
+"size": [
+1163,
+1697
+],
+"colour": false,
+"who": [
+"Yami",
+"Asta"
+],
+"what": "A detailed manga illustration of Asta in a powerful demonic form.",
+"shot": "medium",
+"mood": "fierce",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p84",
+"url": "https://static.wikia.nocookie.net/blackclover/images/6/6c/Yami%27s_Reverse_Blade_Strike.png/revision/latest?cb=20190813194045",
+"source": "Fan wiki",
+"h": "6665c9a336fcf6ec",
+"label": "Yami",
+"episode": null,
+"size": [
+1918,
+1078
+],
+"colour": true,
+"who": [
+"Yami"
+],
+"what": "Characters dodge glowing projectiles and smoke in a dynamic action scene.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p85",
+"url": "https://static.wikia.nocookie.net/blackclover/images/2/2d/Yami_slashes_wildly.png/revision/latest?cb=20190813193737",
+"source": "Fan wiki",
+"h": "61d9f1d2ca4a0ec4",
+"label": "Yami",
+"episode": null,
+"size": [
+1796,
+1078
+],
+"colour": true,
+"who": [
+"Yami"
+],
+"what": "A character leaps through a patterned barrier in an intense action sequence.",
+"shot": "action",
+"mood": "dynamic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p86",
+"url": "https://static.wikia.nocookie.net/blackclover/images/2/2a/Yami_binds_Patolli.png/revision/latest?cb=20180612191351",
+"source": "Fan wiki",
+"h": "1d4e3838370d9cb1",
+"label": "Yami",
+"episode": null,
+"size": [
+913,
+928
+],
+"colour": true,
+"who": [
+"Yami",
+"Asta"
+],
+"what": "Dark magical tentacles emerge from a grimoire held by Asta on a rocky ledge.",
+"shot": "medium",
+"mood": "sinister",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p87",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/8a/Yami_grimoire.png/revision/latest?cb=20180912142157",
+"source": "Fan wiki",
+"h": "9091db7292d6b6b2",
+"label": "Yami",
+"episode": null,
+"size": [
+1348,
+979
+],
+"colour": true,
+"who": [
+"Yami"
+],
+"what": "A glowing purple magical barrier adorned with intricate symbols and patterns.",
+"shot": "setting",
+"mood": "mystical",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p88",
+"url": "https://static.wikia.nocookie.net/blackclover/images/9/98/Yami_festival_outfit.png/revision/latest?cb=20190205153903",
+"source": "Fan wiki",
+"h": "66b131313232f0f0",
+"label": "Yami",
+"episode": null,
+"size": [
+686,
+1052
+],
+"colour": true,
+"who": [
+"Yami"
+],
+"what": "Yami stands bare-chested wearing his Black Bulls robe, posing with a serious expression.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true
+},
+{
+"id": "p89",
+"url": "https://static.wikia.nocookie.net/blackclover/images/f/fb/Yami_after_timeskip.png/revision/latest?cb=20201007182129",
+"source": "Fan wiki",
+"h": "0eb6b333568d8c8d",
+"label": "Yami",
+"episode": null,
+"size": [
+713,
+975
+],
+"colour": false,
+"who": [
+"Yami"
+],
+"what": "A manga panel showing Yami drawing his katana with a battle-ready expression.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.4
+],
+"described": true
+},
+{
+"id": "p90",
+"url": "https://static.wikia.nocookie.net/blackclover/images/9/95/Yami_at_15.png/revision/latest?cb=20180321164033",
+"source": "Fan wiki",
+"h": "0f27e2d8d2e0ca4e",
+"label": "Yami",
+"episode": null,
+"size": [
+611,
+1080
+],
+"colour": true,
+"who": [
+"Yami"
+],
+"what": "Yami wearing a simple white tank top with a calm expression.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p91",
+"url": "https://static.wikia.nocookie.net/blackclover/images/b/bd/Julius_age_revealed_to_kingdom.png/revision/latest?cb=20261018201948",
+"source": "Fan wiki",
+"h": "3539d2f0b1b198b8",
+"label": "Julius",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Julius"
+],
+"what": "A character in a fur-trimmed cape is surrounded by floating glowing fragments and documents.",
+"shot": "medium",
+"mood": "dramatic",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true
+},
+{
+"id": "p92",
+"url": "https://static.wikia.nocookie.net/blackclover/images/b/bd/Julius_taking_several_Knights_to_a_ceremony.png/revision/latest?cb=20180220221402",
+"source": "Fan wiki",
+"h": "b3b3b3b0b6e7ebbb",
+"label": "Julius",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Julius",
+"Asta"
+],
+"what": "Asta and others look toward a bright doorway where a figure stands.",
+"shot": "medium",
+"mood": "hopeful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p93",
+"url": "https://static.wikia.nocookie.net/blackclover/images/c/cc/Julius_Chrono_Stasis.png/revision/latest?cb=20180403164936",
+"source": "Fan wiki",
+"h": "e7f0f3b3bf7fe7e7",
+"label": "Julius",
+"episode": null,
+"size": [
+1829,
+1080
+],
+"colour": true,
+"who": [
+"Julius"
+],
+"what": "People trapped inside glowing magical spheres on a stone floor.",
+"shot": "setting",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p94",
+"url": "https://static.wikia.nocookie.net/blackclover/images/f/fc/Julius_reset_as_young_man.png/revision/latest?cb=20200607073204",
+"source": "Fan wiki",
+"h": "f1e1f1f1e1e3e3b0",
+"label": "Julius",
+"episode": null,
+"size": [
+937,
+1078
+],
+"colour": true,
+"who": [
+"Julius"
+],
+"what": "A young blonde boy in a red cloak smiles gently indoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p95",
+"url": "https://static.wikia.nocookie.net/blackclover/images/7/72/Patolli_stabs_Julius.png/revision/latest?cb=20190723161555",
+"source": "Fan wiki",
+"h": "1c7c39f3f3494b8f",
+"label": "Julius",
+"episode": null,
+"size": [
+1393,
+1066
+],
+"colour": true,
+"who": [
+"Julius"
+],
+"what": "Two characters clash swords outdoors as glowing flower petals scatter in the air.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p96",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/89/Julius_reverses_time_of_injury.png/revision/latest?cb=20200422175946",
+"source": "Fan wiki",
+"h": "60317170f1bbba78",
+"label": "Julius",
+"episode": null,
+"size": [
+1493,
+975
+],
+"colour": true,
+"who": [
+"Julius"
+],
+"what": "A hand glows as magical healing light repairs a clock symbol on clothing.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p97",
+"url": "https://static.wikia.nocookie.net/blackclover/images/4/46/Julius_excited_to_see_Sylph.png/revision/latest?cb=20180220214956",
+"source": "Fan wiki",
+"h": "30302080a8a1e660",
+"label": "Julius",
+"episode": null,
+"size": [
+1277,
+1079
+],
+"colour": true,
+"who": [
+"Julius"
+],
+"what": "A young character with star eyes reading a spellbook excitedly.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p98",
+"url": "https://static.wikia.nocookie.net/blackclover/images/1/12/Julius_in_disguise.png/revision/latest?cb=20171213165644",
+"source": "Fan wiki",
+"h": "923071b9e8680dc7",
+"label": "Julius",
+"episode": null,
+"size": [
+896,
+954
+],
+"colour": true,
+"who": [
+"Julius"
+],
+"what": "An old woman in a red hood sits at a table playing cards with gold coins around her.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p99",
+"url": "https://static.wikia.nocookie.net/blackclover/images/2/27/Morgen_anime_profile.png/revision/latest?cb=20261024181511",
+"source": "Fan wiki",
+"h": "30f0f0f8f0786868",
+"label": "Morgen",
+"episode": null,
+"size": [
+558,
+919
+],
+"colour": true,
+"who": [
+"Morgen"
+],
+"what": "A character wearing a white cloak and tunic stands against a black background.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p100",
+"url": "https://static.wikia.nocookie.net/blackclover/images/d/d4/Morgen_as_a_Paladin.png/revision/latest?cb=20251029141928",
+"source": "Fan wiki",
+"h": "cdc9f1c1d3d19332",
+"label": "Morgen",
+"episode": null,
+"size": [
+1827,
+1828
+],
+"colour": false,
+"who": [
+"Morgen"
+],
+"what": "A manga panel showing a floating figure with a gridded robe and multiple glowing symbols.",
+"shot": "medium",
+"mood": "mystical",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p101",
+"url": "https://static.wikia.nocookie.net/blackclover/images/a/a4/Monster_Paladin_Morgen.png/revision/latest?cb=20260428200456",
+"source": "Fan wiki",
+"h": "a1e14d316076329d",
+"label": "Morgen",
+"episode": null,
+"size": [
+891,
+1744
+],
+"colour": false,
+"who": [
+"Morgen"
+],
+"what": "A complex manga panel showing a multi-eyed angelic or demonic entity surrounded by chains.",
+"shot": "medium",
+"mood": "surreal",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p102",
+"url": "https://static.wikia.nocookie.net/blackclover/images/1/19/Morgen_light_beam_spell.png/revision/latest?cb=20230428155509",
+"source": "Fan wiki",
+"h": "447070e0c0f0f038",
+"label": "Morgen",
+"episode": null,
+"size": [
+514,
+1570
+],
+"colour": false,
+"who": [
+"Morgen"
+],
+"what": "A bright manga panel with a large white area and dark accents at the edge.",
+"shot": "object",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p103",
+"url": "https://static.wikia.nocookie.net/blackclover/images/3/3e/Morgen_saves_Nacht.png/revision/latest?cb=20261024183513",
+"source": "Fan wiki",
+"h": "e0f0e2e0e071f5e0",
+"label": "Morgen",
+"episode": null,
+"size": [
+1412,
+748
+],
+"colour": false,
+"who": [
+"Morgen"
+],
+"what": "Two characters embrace closely as a bright flash of light erupts between them.",
+"shot": "medium",
+"mood": "emotional",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p104",
+"url": "https://static.wikia.nocookie.net/blackclover/images/d/d8/Morgen_as_Grey_Deer.png/revision/latest?cb=20210316143911",
+"source": "Fan wiki",
+"h": "8e8683890a0a091f",
+"label": "Morgen",
+"episode": null,
+"size": [
+530,
+827
+],
+"colour": true,
+"who": [
+"Morgen"
+],
+"what": "A dark-haired noble wearing a white winter cloak smiles faintly.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true
+},
+{
+"id": "p105",
+"url": "https://static.wikia.nocookie.net/blackclover/images/5/5b/Morgen_as_a_child.png/revision/latest?cb=20261024201719",
+"source": "Fan wiki",
+"h": "1c1c1f0f0e0c0e86",
+"label": "Morgen",
+"episode": null,
+"size": [
+987,
+748
+],
+"colour": true,
+"who": [
+"Morgen",
+"Asta"
+],
+"what": "A young Asta smiles warmly while reaching out a hand from the ground.",
+"shot": "close-up",
+"mood": "heartwarming",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p106",
+"url": "https://static.wikia.nocookie.net/blackclover/images/f/fc/Dante_anime_profile.png/revision/latest?cb=20201215115417",
+"source": "Fan wiki",
+"h": "0e0f2f2929295957",
+"label": "Dante",
+"episode": null,
+"size": [
+700,
+1311
+],
+"colour": true,
+"who": [
+"Dante"
+],
+"what": "Dante Zogratis stands wearing his dark fur-trimmed Dark Triad mantle, cropped below the chin.",
+"shot": "medium",
+"mood": "dark",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.65,
+0.4
+],
+"described": true
+},
+{
+"id": "p107",
+"url": "https://static.wikia.nocookie.net/blackclover/images/f/f9/Asta_slashes_Dante_with_katana.png/revision/latest?cb=20210309180418",
+"source": "Fan wiki",
+"h": "b39617d5ce8e96b6",
+"label": "Dante",
+"episode": null,
+"size": [
+1918,
+1078
+],
+"colour": true,
+"who": [
+"Dante"
+],
+"what": "Dante Zogratis displays his muscular full devil transformation with a red slash slicing across him.",
+"shot": "medium",
+"mood": "dark",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.87,
+0.22
+],
+"described": true
+},
+{
+"id": "p108",
+"url": "https://static.wikia.nocookie.net/blackclover/images/d/df/Dante_at_100%25.png/revision/latest?cb=20261017171257",
+"source": "Fan wiki",
+"h": "aaa89696b48e2a69",
+"label": "Dante",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Dante"
+],
+"what": "Dante Zogratis hovers in his horned devil form with glowing white symbols etched across his chest.",
+"shot": "medium",
+"mood": "dark",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p109",
+"url": "https://static.wikia.nocookie.net/blackclover/images/d/da/Dante_punches_Asta.png/revision/latest?cb=20210209184639",
+"source": "Fan wiki",
+"h": "a5e4aee4e4450124",
+"label": "Dante",
+"episode": null,
+"size": [
+1918,
+1078
+],
+"colour": true,
+"who": [
+"Dante"
+],
+"what": "A dynamic motion-blurred collision unleashes fiery sparks and shockwaves during combat.",
+"shot": "action",
+"mood": "tense",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p110",
+"url": "https://static.wikia.nocookie.net/blackclover/images/6/62/Dante_warps_space.png/revision/latest?cb=20210202213518",
+"source": "Fan wiki",
+"h": "e1f07033f0f032b0",
+"label": "Dante",
+"episode": null,
+"size": [
+1918,
+1078
+],
+"colour": true,
+"who": [
+"Dante"
+],
+"what": "A horned winged silhouette is cast against a massive radiating sphere of yellow light.",
+"shot": "wide",
+"mood": "intense",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.56,
+0.51
+],
+"described": true
+},
+{
+"id": "p111",
+"url": "https://static.wikia.nocookie.net/blackclover/images/3/30/Dante_breaches_Black_Bull_base.png/revision/latest?cb=20210202212358",
+"source": "Fan wiki",
+"h": "0040404046c5e471",
+"label": "Dante",
+"episode": null,
+"size": [
+1826,
+1078
+],
+"colour": true,
+"who": [
+"Dante",
+"Vanessa Enoteca"
+],
+"what": "Vanessa Enoteca stands in a cavern holding a glowing grimoire.",
+"shot": "medium",
+"mood": "tense",
+"period": "Witches' Forest arc",
+"quality": "",
+"focus": [
+0.8,
+0.85
+],
+"described": true
+},
+{
+"id": "p112",
+"url": "https://static.wikia.nocookie.net/blackclover/images/9/90/Dante_at_80%25.png/revision/latest?cb=20210303144628",
+"source": "Fan wiki",
+"h": "cb6626070f1b4c0c",
+"label": "Dante",
+"episode": null,
+"size": [
+1611,
+1129
+],
+"colour": true,
+"who": [
+"Dante"
+],
+"what": "Dante in his multi-armed devil form floats against a fiery sunset sky behind his glowing grimoire.",
+"shot": "medium",
+"mood": "dark",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.87,
+0.42
+],
+"described": true
+},
+{
+"id": "p113",
+"url": "https://static.wikia.nocookie.net/blackclover/images/0/0f/Dante_crafts_a_sword.png/revision/latest?cb=20210202211053",
+"source": "Fan wiki",
+"h": "c4e2531153024253",
+"label": "Dante",
+"episode": null,
+"size": [
+1676,
+1078
+],
+"colour": true,
+"who": [
+"Dante"
+],
+"what": "Colossal stone swords and rubble levitate through the air under an apocalyptic orange sky.",
+"shot": "setting",
+"mood": "apocalyptic",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p114",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/88/Dracaena_Formation.png/revision/latest?cb=20190604175030",
+"source": "Fan wiki",
+"h": "f0f0e0c3c2a21c4e",
+"label": "Vangeance",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Vangeance"
+],
+"what": "A large stone creature surrounded by glowing green magic energy.",
+"shot": "action",
+"mood": "powerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p115",
+"url": "https://static.wikia.nocookie.net/blackclover/images/1/18/Great_Tree_Mistilteinn.png/revision/latest?cb=20181003174431",
+"source": "Fan wiki",
+"h": "430301072f0cc5c4",
+"label": "Vangeance",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Vangeance"
+],
+"what": "A gigantic, ancient tree towers over a castle and surrounding landscape.",
+"shot": "wide",
+"mood": "majestic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p116",
+"url": "https://static.wikia.nocookie.net/blackclover/images/d/db/Magic_Tree_Descend.png/revision/latest?cb=20171024204447",
+"source": "Fan wiki",
+"h": "9e8bceccc8d83396",
+"label": "Vangeance",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": false,
+"who": [
+"Vangeance"
+],
+"what": "Dark tangled tree roots loom ominously over a group of onlookers in an arena.",
+"shot": "wide",
+"mood": "creepy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p117",
+"url": "https://static.wikia.nocookie.net/blackclover/images/0/0d/Magic_Warding_Ash.png/revision/latest?cb=20210119164035",
+"source": "Fan wiki",
+"h": "aba8f0b19192ab29",
+"label": "Vangeance",
+"episode": null,
+"size": [
+1918,
+1078
+],
+"colour": true,
+"who": [
+"Vangeance"
+],
+"what": "Characters lie trapped amidst sharp thorn vines in an overhead shot.",
+"shot": "wide",
+"mood": "dangerous",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p118",
+"url": "https://static.wikia.nocookie.net/blackclover/images/d/d3/Spirit_Light_Tree.png/revision/latest?cb=20200204162159",
+"source": "Fan wiki",
+"h": "e0e0e0cce8e81a52",
+"label": "Vangeance",
+"episode": null,
+"size": [
+1918,
+1078
+],
+"colour": true,
+"who": [
+"Vangeance"
+],
+"what": "A massive beam of green magical energy erupts upward from a grid-patterned landscape.",
+"shot": "wide",
+"mood": "triumphant",
+"period": "Elf Invasion Arc",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p119",
+"url": "https://static.wikia.nocookie.net/blackclover/images/d/d0/Yuno_exam_result.png/revision/latest?cb=20171031193706",
+"source": "Fan wiki",
+"h": "0222000888c0d0f0",
+"label": "Vangeance",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Vangeance"
+],
+"what": "A dark-haired person seen from behind facing an arena balcony with onlookers.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.8
+],
+"described": true
+},
+{
+"id": "p120",
+"url": "https://static.wikia.nocookie.net/blackclover/images/7/74/Golden_Dawn_in_Kiten.png/revision/latest?cb=20190228003655",
+"source": "Fan wiki",
+"h": "646eaeaee9c1e1a7",
+"label": "Vangeance",
+"episode": null,
+"size": [
+1110,
+1200
+],
+"colour": false,
+"who": [
+"Vangeance"
+],
+"what": "A manga battle panel showing multiple characters and flying swords in combat.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p121",
+"url": "https://static.wikia.nocookie.net/blackclover/images/6/61/Budding_of_Yggdrasil.png/revision/latest?cb=20200403220330",
+"source": "Fan wiki",
+"h": "26d4d0e0f0f0e4e2",
+"label": "Vangeance",
+"episode": null,
+"size": [
+1029,
+1200
+],
+"colour": false,
+"who": [
+"Vangeance"
+],
+"what": "A manga panel showing an overwhelming forest of magical roots spreading out.",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.5
+],
+"described": true
+},
+{
+"id": "p122",
+"url": "https://static.wikia.nocookie.net/blackclover/images/7/7f/Black_Bull_HQ_dining_hall.png/revision/latest?cb=20171117000928",
+"source": "Fan wiki",
+"h": "c3e2e0f0e0e0e0e0",
+"label": "Black Bulls",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Black Bulls"
+],
+"what": "A small child sits alone at the end of a very long wooden dining hall.",
+"shot": "wide",
+"mood": "lonely",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p123",
+"url": "https://static.wikia.nocookie.net/blackclover/images/7/7e/Black_Bull_HQ_public_bath.png/revision/latest?cb=20171117001032",
+"source": "Fan wiki",
+"h": "34243c3132333032",
+"label": "Black Bulls",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Black Bulls"
+],
+"what": "Two characters relax together soaking in a hot spring bath.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p124",
+"url": "https://static.wikia.nocookie.net/blackclover/images/c/c6/Black_Bull_Base.png/revision/latest?cb=20180424193722",
+"source": "Fan wiki",
+"h": "7030e6c286a3c2c4",
+"label": "Black Bulls",
+"episode": null,
+"size": [
+1278,
+1059
+],
+"colour": true,
+"who": [
+"Black Bulls"
+],
+"what": "A large, multi-story building sits amidst green trees and rolling hills.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p125",
+"url": "https://static.wikia.nocookie.net/blackclover/images/c/c1/Secre_square.png/revision/latest?cb=20200211155129",
+"source": "Fan wiki",
+"h": "cc0b8eececf0f031",
+"label": "Black Bulls",
+"episode": null,
+"size": [
+1040,
+1040
+],
+"colour": true,
+"who": [
+"Black Bulls",
+"Nero"
+],
+"what": "A close-up of Nero (Secre Swallowtail) in her human form with a serious expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p126",
+"url": "https://static.wikia.nocookie.net/blackclover/images/2/24/Zora_square.png/revision/latest?cb=20190409151810",
+"source": "Fan wiki",
+"h": "c8cc7416398bb336",
+"label": "Black Bulls",
+"episode": null,
+"size": [
+1027,
+1027
+],
+"colour": true,
+"who": [
+"Black Bulls",
+"Magna Swing"
+],
+"what": "A close-up of Magna showing his sharp grin and facial markings.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p127",
+"url": "https://static.wikia.nocookie.net/blackclover/images/5/5e/Finral_square_2.png/revision/latest?cb=20190409153329",
+"source": "Fan wiki",
+"h": "f4f8f0f67c793978",
+"label": "Black Bulls",
+"episode": null,
+"size": [
+894,
+894
+],
+"colour": true,
+"who": [
+"Black Bulls"
+],
+"what": "A young man with green-tinted hair and earrings gives a confident sideways look.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p128",
+"url": "https://static.wikia.nocookie.net/blackclover/images/4/4f/Henry_square.png/revision/latest?cb=20190625144137",
+"source": "Fan wiki",
+"h": "335b5b9d172b3b35",
+"label": "Black Bulls",
+"episode": null,
+"size": [
+851,
+851
+],
+"colour": true,
+"who": [
+"Black Bulls"
+],
+"what": "A close-up of a character with flowing white hair looking upward peacefully.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p129",
+"url": "https://static.wikia.nocookie.net/blackclover/images/f/f4/Hard_Rock_Bison_Style.png/revision/latest?cb=20210327231141",
+"source": "Fan wiki",
+"h": "f4d4b4a64e0c0c8e",
+"label": "Black Bulls",
+"episode": null,
+"size": [
+1278,
+718
+],
+"colour": true,
+"who": [
+"Black Bulls"
+],
+"what": "The neon-lit exterior sign of the Black Bulls hideout at night.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p130",
+"url": "https://static.wikia.nocookie.net/blackclover/images/7/78/Henry_emerges_from_the_base.png/revision/latest?cb=20190703154859",
+"source": "Fan wiki",
+"h": "614ed8c891054f1c",
+"label": "Henry",
+"episode": null,
+"size": [
+1278,
+1394
+],
+"colour": true,
+"who": [
+"Henry"
+],
+"what": "Characters stand in front of a stone building enveloped in dust and debris.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p131",
+"url": "https://static.wikia.nocookie.net/blackclover/images/f/f6/Gordon_alters_Henry%27s_curse.png/revision/latest?cb=20261129021209",
+"source": "Fan wiki",
+"h": "707030b8b81c2c2c",
+"label": "Henry",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Henry"
+],
+"what": "A character with light hair exhibits a twisted, glowing expression amidst magical purple energy.",
+"shot": "close-up",
+"mood": "madness",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p132",
+"url": "https://static.wikia.nocookie.net/blackclover/images/6/62/Henry_shares_meal_with_Black_Bulls.png/revision/latest?cb=20191015153016",
+"source": "Fan wiki",
+"h": "1414b4ede7e1d0d4",
+"label": "Henry",
+"episode": null,
+"size": [
+1918,
+1078
+],
+"colour": true,
+"who": [
+"Henry"
+],
+"what": "Three characters sit at a banquet table enjoying a massive feast together.",
+"shot": "group",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p133",
+"url": "https://static.wikia.nocookie.net/blackclover/images/a/a0/Henry_sacrifices_himself.png/revision/latest?cb=20191204184518",
+"source": "Fan wiki",
+"h": "f4f4d434b4d4d8f8",
+"label": "Henry",
+"episode": null,
+"size": [
+1133,
+1229
+],
+"colour": true,
+"who": [
+"Henry"
+],
+"what": "A character stands within a swirling vortex of glowing yellow magic.",
+"shot": "medium",
+"mood": "magical",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p134",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/83/Yami_finds_Henry.png/revision/latest?cb=20190703151244",
+"source": "Fan wiki",
+"h": "bdfd7d3935011d1c",
+"label": "Henry",
+"episode": null,
+"size": [
+1698,
+1009
+],
+"colour": true,
+"who": [
+"Henry"
+],
+"what": "A dark stone room with an arched brick fireplace and draped cloth.",
+"shot": "setting",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p135",
+"url": "https://static.wikia.nocookie.net/blackclover/images/e/e6/Black_Bulls_barge_into_courthouse.png/revision/latest?cb=20200218171849",
+"source": "Fan wiki",
+"h": "0e0f25454d4c9d0c",
+"label": "Henry",
+"episode": null,
+"size": [
+1918,
+1078
+],
+"colour": true,
+"who": [
+"Henry",
+"Yami Sukehiro"
+],
+"what": "Yami Sukehiro stands ready for battle holding his katana amidst magical chaos.",
+"shot": "medium",
+"mood": "action",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p136",
+"url": "https://static.wikia.nocookie.net/blackclover/images/a/a8/The_Mini_Bull.png/revision/latest?cb=20191126193603",
+"source": "Fan wiki",
+"h": "f1b2363733332733",
+"label": "Henry",
+"episode": null,
+"size": [
+1918,
+1078
+],
+"colour": true,
+"who": [
+"Henry"
+],
+"what": "An aerial view of a dark castle structure with glowing runes and figures.",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.8
+],
+"described": true
+},
+{
+"id": "p137",
+"url": "https://static.wikia.nocookie.net/blackclover/images/9/95/Mana_Rocket_Punch.png/revision/latest?cb=20190703153850",
+"source": "Fan wiki",
+"h": "ad1c36367e5f060e",
+"label": "Henry",
+"episode": null,
+"size": [
+1652,
+1078
+],
+"colour": true,
+"who": [
+"Henry"
+],
+"what": "A massive stone building cube glowing with magical energy from underneath.",
+"shot": "wide",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p138",
+"url": "https://static.wikia.nocookie.net/blackclover/images/4/45/Liebe_anime_profile.png/revision/latest?cb=20210323181835",
+"source": "Fan wiki",
+"h": "f07133978f8f9797",
+"label": "Liebe",
+"episode": null,
+"size": [
+1918,
+2000
+],
+"colour": true,
+"who": [
+"Liebe",
+"Asta"
+],
+"what": "Asta stands fully transformed with dark wings and a horned appearance.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p139",
+"url": "https://static.wikia.nocookie.net/blackclover/images/7/7b/Liebe_grimoire_appearance.png/revision/latest?cb=20190309224445",
+"source": "Fan wiki",
+"h": "69618f8c0e0ecf8f",
+"label": "Liebe",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Liebe"
+],
+"what": "A horned shadowy figure glows fiercely against a deep red background.",
+"shot": "setting",
+"mood": "threatening",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p140",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/80/Asta_and_Liebe_shake_hands.png/revision/latest?cb=20210330135442",
+"source": "Fan wiki",
+"h": "f0f0f0f0f4d4d4d4",
+"label": "Liebe",
+"episode": null,
+"size": [
+1918,
+1078
+],
+"colour": true,
+"who": [
+"Liebe"
+],
+"what": "Asta stands in a stone corridor shaking hands with a small horned demon shadow.",
+"shot": "medium",
+"mood": "surreal",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p141",
+"url": "https://static.wikia.nocookie.net/blackclover/images/b/b0/Liebe_wields_Anti_Magic_swords.png/revision/latest?cb=20210330134338",
+"source": "Fan wiki",
+"h": "4c4c4c6cd1d3cb9c",
+"label": "Liebe",
+"episode": null,
+"size": [
+1702,
+1078
+],
+"colour": true,
+"who": [
+"Liebe",
+"Asta"
+],
+"what": "Asta in demon form crouches in a dark room with swords nearby.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p142",
+"url": "https://static.wikia.nocookie.net/blackclover/images/1/11/Liebe_as_familiar.png/revision/latest?cb=20261003170527",
+"source": "Fan wiki",
+"h": "f8f8b9150b87878b",
+"label": "Liebe",
+"episode": null,
+"size": [
+1079,
+1080
+],
+"colour": true,
+"who": [
+"Liebe"
+],
+"what": "A cute close-up of the little black devil character with glowing eyes and horns.",
+"shot": "close-up",
+"mood": "funny",
+"period": "Elf Invasion Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p143",
+"url": "https://static.wikia.nocookie.net/blackclover/images/9/91/Asta_and_Liebe_slay_Lilith_and_Nahamah.png/revision/latest?cb=20261031165507",
+"source": "Fan wiki",
+"h": "b01b3caaccce8e8c",
+"label": "Liebe",
+"episode": null,
+"size": [
+1480,
+1080
+],
+"colour": true,
+"who": [
+"Liebe",
+"Asta"
+],
+"what": "Characters clash in mid-air amidst a chaotic blue and dark magical battlefield.",
+"shot": "action",
+"mood": "frantic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p144",
+"url": "https://static.wikia.nocookie.net/blackclover/images/a/a2/Liebe_and_Asta_attempt_to_combine.png/revision/latest?cb=20261003172200",
+"source": "Fan wiki",
+"h": "70b2948c9c94944c",
+"label": "Liebe",
+"episode": null,
+"size": [
+1371,
+1080
+],
+"colour": true,
+"who": [
+"Liebe",
+"Asta"
+],
+"what": "Asta grins happily while carrying a small horned devil character on his shoulders.",
+"shot": "medium",
+"mood": "joyful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p145",
+"url": "https://static.wikia.nocookie.net/blackclover/images/f/ff/Horde_of_devils.png/revision/latest?cb=20220108173902",
+"source": "Fan wiki",
+"h": "50e8fb28686a242a",
+"label": "other devil",
+"episode": null,
+"size": [
+2166,
+1466
+],
+"colour": false,
+"who": [
+"other devil"
+],
+"what": "A dense horde of grotesque lower devils surges forward in a black and white manga panel.",
+"shot": "group",
+"mood": "dark",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p146",
+"url": "https://static.wikia.nocookie.net/blackclover/images/e/ef/Mid-ranking_devils.png/revision/latest?cb=20261202151458",
+"source": "Fan wiki",
+"h": "2145d4d6b0786864",
+"label": "other devil",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"other devil"
+],
+"what": "A towering white devil with three eyes and a sinister smile stands before a dark void with floating minions.",
+"shot": "medium",
+"mood": "dark",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.64,
+0.78
+],
+"described": true
+},
+{
+"id": "p147",
+"url": "https://static.wikia.nocookie.net/blackclover/images/f/f9/Devil-binding_tableau.png/revision/latest?cb=20210323145440",
+"source": "Fan wiki",
+"h": "e0f0cccec86a3bb0",
+"label": "other devil",
+"episode": null,
+"size": [
+1732,
+957
+],
+"colour": true,
+"who": [
+"other devil"
+],
+"what": "An ancient wall mural depicts a four-winged demon chained between robed figures.",
+"shot": "object",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p148",
+"url": "https://static.wikia.nocookie.net/blackclover/images/b/b6/Adramelech_and_high-ranking_devils.png/revision/latest?cb=20230322183622",
+"source": "Fan wiki",
+"h": "19715b0f1e1e3c28",
+"label": "other devil",
+"episode": null,
+"size": [
+1218,
+1193
+],
+"colour": false,
+"who": [
+"other devil"
+],
+"what": "Silhouettes of high-ranking devils from the underworld are displayed across a manga page.",
+"shot": "group",
+"mood": "dark",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p149",
+"url": "https://static.wikia.nocookie.net/blackclover/images/9/91/Beelzebub_square.png/revision/latest?cb=20261121174941",
+"source": "Fan wiki",
+"h": "9687233e373e1c1e",
+"label": "other devil",
+"episode": null,
+"size": [
+1080,
+1080
+],
+"colour": true,
+"who": [
+"other devil"
+],
+"what": "A giant ancient demon glares down menacingly with glowing blank white eyes.",
+"shot": "close-up",
+"mood": "threatening",
+"period": "Spade Kingdom Raid Arc",
+"quality": "",
+"focus": [
+0.48,
+0.46
+],
+"described": true
+},
+{
+"id": "p150",
+"url": "https://static.wikia.nocookie.net/blackclover/images/d/d5/Nahamah_square.png/revision/latest?cb=20261024200824",
+"source": "Fan wiki",
+"h": "382126c7d7464890",
+"label": "other devil",
+"episode": null,
+"size": [
+912,
+912
+],
+"colour": true,
+"who": [
+"other devil",
+"Lilith"
+],
+"what": "The supreme devil Lilith smiles wickedly with sharp pointed teeth and a single red eye.",
+"shot": "close-up",
+"mood": "creepy",
+"period": "Spade Kingdom Raid Arc",
+"quality": "",
+"focus": [
+0.63,
+0.58
+],
+"described": true
+},
+{
+"id": "p151",
+"url": "https://static.wikia.nocookie.net/blackclover/images/5/54/Megicula_square.png/revision/latest?cb=20261107220741",
+"source": "Fan wiki",
+"h": "e0f0f08e9633330f",
+"label": "other devil",
+"episode": null,
+"size": [
+809,
+809
+],
+"colour": true,
+"who": [
+"other devil",
+"Lilith",
+"Naamah"
+],
+"what": "The fused supreme devil of Lilith and Naamah looks ahead with three glowing purple eyes.",
+"shot": "medium",
+"mood": "eerie",
+"period": "Spade Kingdom Raid Arc",
+"quality": "",
+"focus": [
+0.5,
+0.48
+],
+"described": true
+},
+{
+"id": "p152",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/8e/Noelle_as_a_child.png/revision/latest?cb=20180813173159",
+"source": "Fan wiki",
+"h": "58d8ebe1e1b138d8",
+"label": "Noelle Silva",
+"episode": null,
+"size": [
+1336,
+1454
+],
+"colour": true,
+"who": [
+"Noelle Silva"
+],
+"what": "Young Noelle Silva reaches out with wide, tearful eyes in a childhood flashback.",
+"shot": "medium",
+"mood": "sad",
+"period": "childhood flashback",
+"quality": "",
+"focus": [
+0.63,
+0.16
+],
+"described": true
+},
+{
+"id": "p153",
+"url": "https://static.wikia.nocookie.net/blackclover/images/c/c1/Noelle_disguised_as_a_waitress.png/revision/latest?cb=20180726234114",
+"source": "Fan wiki",
+"h": "703070f4e2f0b0f0",
+"label": "Noelle Silva",
+"episode": null,
+"size": [
+986,
+1420
+],
+"colour": true,
+"who": [
+"Noelle Silva"
+],
+"what": "Noelle Silva carries a tray of food and a mug of beer in a maid outfit, shown from the neck down.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.39,
+0.35
+],
+"described": true
+},
+{
+"id": "p154",
+"url": "https://static.wikia.nocookie.net/blackclover/images/7/76/Noelle_-_Valkyrie_Connect.png/revision/latest?cb=20211227015555",
+"source": "Fan wiki",
+"h": "5c1c30c6c4a3ab01",
+"label": "Noelle Silva",
+"episode": null,
+"size": [
+1000,
+1100
+],
+"colour": true,
+"who": [
+"Noelle Silva"
+],
+"what": "A composite image displays Noelle Silva in her standard squad attire next to her Valkyrie Dress armor form.",
+"shot": "group",
+"mood": "triumphant",
+"period": "Spade Kingdom Raid arc",
+"quality": "collage",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p155",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/88/Noelle_arrogance.png/revision/latest?cb=20171107165410",
+"source": "Fan wiki",
+"h": "c0e0c0c4c4462222",
+"label": "Noelle Silva",
+"episode": null,
+"size": [
+1402,
+1080
+],
+"colour": true,
+"who": [
+"Noelle Silva"
+],
+"what": "Noelle Silva gazes downward with a wistful, shadowed expression in a stone hallway.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.82,
+0.42
+],
+"described": true
+},
+{
+"id": "p156",
+"url": "https://static.wikia.nocookie.net/blackclover/images/4/40/Noelle_bikini.png/revision/latest?cb=20180711161809",
+"source": "Fan wiki",
+"h": "7870fcfc79e8e8f0",
+"label": "Noelle Silva",
+"episode": null,
+"size": [
+724,
+1387
+],
+"colour": true,
+"who": [
+"Noelle Silva"
+],
+"what": "Noelle Silva stands shyly in a light green ruffled bikini, cropped below her chin.",
+"shot": "medium",
+"mood": "calm",
+"period": "Seabed Temple arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p157",
+"url": "https://static.wikia.nocookie.net/blackclover/images/2/2d/Noelle_for_the_Stage.png/revision/latest?cb=20230707191058",
+"source": "Fan wiki",
+"h": "33b1b9a9e2694911",
+"label": "Noelle Silva",
+"episode": null,
+"size": [
+701,
+932
+],
+"colour": true,
+"who": [
+"Noelle Silva"
+],
+"what": "A stage actress costumed as Noelle Silva poses surrounded by swirling water magic effects.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "photo",
+"focus": [
+0.68,
+0.4
+],
+"described": true
+},
+{
+"id": "p158",
+"url": "https://static.wikia.nocookie.net/blackclover/images/1/18/Noelle_-_Squishy.png/revision/latest?cb=20200103233522",
+"source": "Fan wiki",
+"h": "276d6864e08c0d16",
+"label": "Noelle Silva",
+"episode": null,
+"size": [
+703,
+906
+],
+"colour": true,
+"who": [
+"Noelle Silva"
+],
+"what": "A chibi illustration of Noelle Silva frowning with a sulking, irritated expression.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.5
+],
+"described": true
+},
+{
+"id": "p159",
+"url": "https://static.wikia.nocookie.net/blackclover/images/a/af/Noelle_-_World_Flipper.png/revision/latest?cb=20221025142459",
+"source": "Fan wiki",
+"h": "70f4d6c288c8e8cc",
+"label": "Noelle Silva",
+"episode": null,
+"size": [
+782,
+800
+],
+"colour": true,
+"who": [
+"Noelle Silva"
+],
+"what": "A full-body digital illustration of a character with a book and water magic.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p160",
+"url": "https://img.imageimg.net/artist/bclover2/img/story_thumbnail_image_1001579.jpg",
+"source": "Official site",
+"h": "61c98d0d0c0c1c1c",
+"label": "",
+"episode": 11,
+"size": [
+1000,
+562
+],
+"colour": true,
+"who": [
+"Lucifero"
+],
+"what": "Lucifero glares with glowing blue eyes and cracked facial skin.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.83,
+0.45
+],
+"described": true
+},
+{
+"id": "p161",
+"url": "https://img.imageimg.net/artist/bclover2/img/story_thumbnail_image_1001578.jpg",
+"source": "Official site",
+"h": "3a363475f4e4d590",
+"label": "",
+"episode": 11,
+"size": [
+1000,
+562
+],
+"colour": true,
+"who": [
+"Noelle Silva",
+"Luck Voltia",
+"Finral Roulacase",
+"Vanessa Enoteca",
+"Magna Swing"
+],
+"what": "The members of the Black Bulls shout together in impassioned unity and determination.",
+"shot": "group",
+"mood": "determined",
+"period": "Spade Kingdom Raid Arc",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true
+},
+{
+"id": "p162",
+"url": "https://img.imageimg.net/artist/bclover2/img/story_thumbnail_image_1001577.jpg",
+"source": "Official site",
+"h": "f4f1f0f2b0b030e8",
+"label": "",
+"episode": 11,
+"size": [
+1000,
+562
+],
+"colour": true,
+"who": [
+"Lucifero",
+"Yuno"
+],
+"what": "Lucifero and Yuno in Spirit Dive clash violently, creating a blinding flash of golden energy.",
+"shot": "action",
+"mood": "tense",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p163",
+"url": "https://img.imageimg.net/artist/bclover2/img/story_thumbnail_image_1001576.jpg",
+"source": "Official site",
+"h": "abaa6262e6e3e0f0",
+"label": "",
+"episode": 11,
+"size": [
+1000,
+562
+],
+"colour": true,
+"who": [
+"Morris"
+],
+"what": "Morris with Lucifero's horns and concentric red eyes stares menacingly surrounded by dark blue mana.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p164",
+"url": "https://img.imageimg.net/artist/bclover2/img/story_thumbnail_image_1001575.jpg",
+"source": "Official site",
+"h": "684049a0b0f0f4bc",
+"label": "",
+"episode": 11,
+"size": [
+1000,
+562
+],
+"colour": true,
+"who": [],
+"what": "The devil Megicula smirks with three dark patterned eyes and blackened tears running down her cheeks.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true
+},
+{
+"id": "p165",
+"url": "https://img.imageimg.net/artist/bclover2/img/story_thumbnail_image_1001574.jpg",
+"source": "Official site",
+"h": "88c8c8dcdcdccc8c",
+"label": "",
+"episode": 11,
+"size": [
+1000,
+562
+],
+"colour": true,
+"who": [],
+"what": "Megicula looms behind Vanica Zogratis, who bares demonic runic script across her face and tongue.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.85,
+0.6
+],
+"described": true
+},
+{
+"id": "p166",
+"url": "https://img.imageimg.net/artist/bclover2/img/story_thumbnail_image_1001573.jpg",
+"source": "Official site",
+"h": "968e2d4d4c873636",
+"label": "",
+"episode": 11,
+"size": [
+1000,
+562
+],
+"colour": true,
+"who": [],
+"what": "Black Bulls members stand together with confident grins.",
+"shot": "group",
+"mood": "triumphant",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.7,
+0.4
+],
+"described": true
+},
+{
+"id": "p167",
+"url": "https://img.imageimg.net/artist/bclover2/img/story_thumbnail_image_1001572.jpg",
+"source": "Official site",
+"h": "636b6979f9c80028",
+"label": "",
+"episode": 11,
+"size": [
+1000,
+562
+],
+"colour": true,
+"who": [],
+"what": "Nacht Faust in his Devil Union mode glares intensely beside his small shadow devil companion.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true
+},
+{
+"id": "p168",
+"url": "https://img.imageimg.net/artist/bclover2/img/story_thumbnail_image_1001571.jpg",
+"source": "Official site",
+"h": "767471795cf8f872",
+"label": "",
+"episode": 11,
+"size": [
+1000,
+562
+],
+"colour": true,
+"who": [
+"Yuno"
+],
+"what": "Yuno wears a crown of light in his Spirit of Boreas form while staring ahead in shock.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true
+},
+{
+"id": "p169",
+"url": "https://img.imageimg.net/artist/bclover2/img/story_thumbnail_image_1001570.jpg",
+"source": "Official site",
+"h": "68787c9c94b4b4a5",
+"label": "",
+"episode": 11,
+"size": [
+1000,
+563
+],
+"colour": true,
+"who": [
+"Mereoleona Vermillion"
+],
+"what": "Mereoleona Vermillion grins ferociously while her face is engulfed in blazing red-hot flames.",
+"shot": "close-up",
+"mood": "intense",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true
+},
+{
+"id": "p170",
+"url": "https://static.wikia.nocookie.net/blackclover/images/e/e1/Episode_179.png/revision/latest?cb=20261129002655",
+"source": "Fan wiki",
+"h": "b2f2e0ece6f0f070",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A dark red promotional title card with Japanese text reading Devil's Heart.",
+"shot": "setting",
+"mood": "dark",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+}
+],
+"people": [
+"Asta",
+"Lucifero",
+"Yuno",
+"Sekke",
+"Mimosa",
+"Yami",
+"Julius",
+"Morgen",
+"Morris",
+"Dante",
+"Vangeance",
+"Black Bulls",
+"Henry",
+"Liebe",
+"second-gate devil",
+"Licita",
+"other devil",
+"seven Captains",
+"Noelle Silva",
+"Yami Sukehiro",
+"Sekke Bronzazza"
+],
+"episodes": [
+11
+],
+"general": true,
+"next": 171,
+"updated": "2026-12-13T08:12:37Z"
+}

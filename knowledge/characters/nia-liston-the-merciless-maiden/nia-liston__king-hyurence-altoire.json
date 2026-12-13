@@ -1,0 +1,96 @@
+{
+ "anime": "Nia Liston: The Merciless Maiden",
+ "from": "Nia Liston",
+ "to": "King Hyurence Altoire",
+ "episode": 10,
+ "fetched_at": "2026-12-13T00:50:45.050894+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Nia Liston",
+    "voice": [
+     {
+      "point": "She presents herself with noble decorum and refined manners in public.",
+      "evidence": "While she typically conducts herself like a refined lady,",
+      "page": 2
+     }
+    ],
+    "core": [
+     {
+      "point": "She lives for battle and wants this second life to end in combat, not in bed.",
+      "evidence": "She’s going to live—and die—for battle this time!",
+      "page": 1
+     },
+     {
+      "point": "She carries a warrior's code and deep respect for the child whose body she now lives in.",
+      "evidence": "she possesses a strong sense of duty and holds deep respect for the original Nia, who fought so valiantly against her illness.",
+      "page": 2
+     },
+     {
+      "point": "She feels obligated to repay her parents for trying to save her.",
+      "evidence": "to honor her obligation to her parents—who spared no expense on her medical treatment—she takes on the role of a public face",
+      "page": 2
+     },
+     {
+      "point": "Her buried drive is still violence and the search for strong opponents.",
+      "evidence": "her true nature—a deep-seated craving for the bloodshed and violence of her past life, and an insatiable thirst for combat against strong opponents",
+      "page": 2
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She honors the original Nia in small visible choices instead of saying it aloud.",
+      "evidence": "She chooses not to dye her hair—which had turned white as a result of her long struggle with the disease—keeping it as it is to serve as a testament",
+      "page": 2
+     }
+    ],
+    "quotes": [
+     {
+      "point": "She’s going to live—and die—for battle this time!",
+      "evidence": "She’s going to live—and die—for battle this time!",
+      "page": 1
+     },
+     {
+      "point": "Make way for the Merciless Maiden!",
+      "evidence": "Make way for the Merciless Maiden!",
+      "page": 1
+     }
+    ]
+   },
+   {
+    "name": "King Hyurence Altoire",
+    "voice": [],
+    "core": [],
+    "unsaid": [],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [],
+   "views": []
+  },
+  "cut_for_spoilers": "The provided pages only name King Hyurence Altoire in cast and character listings, so I left out all voice, motive, relationship, and shared-scene points because the pages do not show them or do not date them to episode 10."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://nia-liston.fandom.com/wiki/Nia_Liston%3A_The_Merciless_Maiden_%28Light_Novel%29",
+   "title": "Nia Liston: The Merciless Maiden (Light Novel) (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://anilist.co/search/characters?search=Nia%20Liston",
+   "title": "Nia Liston (AniList)"
+  },
+  {
+   "n": 3,
+   "url": "https://animecorner.me/nia-liston-the-merciless-maiden-anime-unveils-new-trailer",
+   "title": "Nia Liston: The Merciless Maiden Anime Unveils New Trailer - Anime Corner"
+  },
+  {
+   "n": 4,
+   "url": "https://www.crunchyroll.com/news/latest/2026/9/8/nia-liston-the-merciless-maiden-anime-trailer-two-cour-broadcast-additional-cast",
+   "title": "Nia Liston: The Merciless Maiden Anime Unveils New Trailer, More Cast"
+  }
+ ]
+}

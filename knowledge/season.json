@@ -90,7 +90,7 @@
         "episode": 11,
         "thread": "[Spoilers] The Apothecary Diaries Season 3 - Episode 11 Discussion ",
         "replies": 16,
-        "views": 581,
+        "views": 583,
         "top": [
           "Maybe just a theory, but Rikuson seems to know exactly what he is doing and that is to rile Jinshi up. Lahan himself incited MaoMao to have kids with Jinshi and it seems like they ",
           "basen, the goat",
@@ -368,7 +368,7 @@
         "episode": 10,
         "thread": "[Spoilers] Firefly Wedding - Episode 10 Discussion",
         "replies": 3,
-        "views": 125,
+        "views": 126,
         "top": [
           "Honestly, I just had to think about this while watching the episode, but I think the discourse from last episode's discussion is so nonsensical imo. \"Oh, this is dangerous because "
         ]
@@ -488,13 +488,13 @@
         "episode": 10,
         "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 10 Discussion ",
         "replies": 13,
-        "views": 327,
+        "views": 328,
         "top": [
           "another great episode that is over too fast. the details of electronics killing mana use is a great little world building detail. people having to live in entirely seperate worlds ",
           "WTF CLIFFHANGER???????",
           "OMG what the hell, Lily? Way to throw your whole party under the bus in an instant by being a judgemental asshole. So Martina lied about her rank, so what? Her intel about the cycl",
-          "Ah yes, I too like to imitate animal sounds when I'm bored",
-          "I was curious who the VA for Martina was. Turns out that it's [Yurie Funato](https://anilist.co/staff/162029/Yurie-Funato), who I mainly remember for being [Umika](https://anilist."
+          "I have written off the show showing modern inventions like electricity, cars and an UZI as a joke factor and that the world is actually the typical medieval world in every generic ",
+          "Ah yes, I too like to imitate animal sounds when I'm bored"
         ]
       },
       "told_episode": 10,
@@ -607,7 +607,7 @@
         "episode": 10,
         "thread": "[Spoilers] Blue Box Season 2 – Episode 10 Discussion",
         "replies": 0,
-        "views": 6,
+        "views": 8,
         "top": []
       },
       "told_episode": 10,
@@ -620,7 +620,7 @@
         "Chinatsu ends up living in Taiki's house",
         "Taiki trains harder to reach Nationals and grow closer to Chinatsu"
       ],
-      "adaptation": null
+      "adaptation": "anime vs manga: 3 verified changes for ep 10"
     },
     {
       "anilist_id": 213805,
@@ -892,10 +892,10 @@
         "May",
         "Shoko"
       ],
-      "next_episode": 11,
-      "next_airing_at": 1797165000,
-      "last_episode": 10,
-      "last_aired_at": 1796560200,
+      "next_episode": 12,
+      "next_airing_at": 1797769800,
+      "last_episode": 11,
+      "last_aired_at": 1797165000,
       "finale": false,
       "told_episode": 10,
       "latest_facts": 6,
@@ -2904,7 +2904,7 @@
       "tried_at": "2026-12-13T09:40:39+00:00"
     }
   },
-  "updated_at": "2026-12-13T12:22:50+00:00",
+  "updated_at": "2026-12-13T12:38:51+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -3301,7 +3301,17 @@
     "189123:10": {
       "show": "Blue Box Season 2",
       "episode": 10,
-      "tried_at": "2026-12-13T09:18:36+00:00"
+      "tried_at": "2026-12-13T09:18:36+00:00",
+      "searched_at": "2026-12-13T12:38:51+00:00",
+      "searches": 1,
+      "facts": [
+        "BBS-019",
+        "BBS-020",
+        "BBS-021"
+      ],
+      "url": "https://eikyuusurvivalhub.com/blog/blue-box-season-2-episode-10-release-date",
+      "source": "eikyuusurvivalhub.com (found by Exa)",
+      "changes": 3
     },
     "191788:11": {
       "show": "Aoashi Season 2",
@@ -3310,19 +3320,19 @@
     }
   },
   "last_run": {
-    "at": "2026-12-13T12:22:50+00:00",
-    "only": "Dragon Ball Super: Beerus",
+    "at": "2026-12-13T12:38:51+00:00",
+    "only": "Blue Box Season 2",
     "ingested": {},
     "searched": [],
     "search_budget": {
       "day": "2026-12-13",
-      "used": 13
+      "used": 14
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-13",
-    "used": 13
+    "used": 14
   },
   "bridges": {
     "updated_at": "2026-12-12T22:29:57+00:00",

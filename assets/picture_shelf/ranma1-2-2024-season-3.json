@@ -1,0 +1,1085 @@
+{
+"anime": "Ranma1/2 (2024) Season 3",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/dbe8esPSfYI/maxres1.jpg",
+"source": "AniList",
+"h": "83cbc999d1c3c3a0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Ranma Saotome"
+],
+"what": "Ranma Saotome stands outside with a bandage on his forehead, looking away seriously.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/dbe8esPSfYI/maxres2.jpg",
+"source": "AniList",
+"h": "c606131331203236",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Ryouga Hibiki"
+],
+"what": "Ryouga Hibiki grits his teeth and yells with a bandaged face and a yellow headband.",
+"shot": "close-up",
+"mood": "angry",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/dbe8esPSfYI/maxres3.jpg",
+"source": "AniList",
+"h": "e8d6e0f8d8f4d8e8",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A promotional title card with Japanese text announcing the broadcast date and streaming platform.",
+"shot": "setting",
+"mood": "informative",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/dbe8esPSfYI/maxresdefault.jpg",
+"source": "AniList",
+"h": "efcbd3d9c9e2f3f6",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Ryouga Hibiki"
+],
+"what": "Ryouga Hibiki stares intensely forward with a bandaged nose.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/f144e149b37f4d915ebbd34b8579430aada7fd7d.jpg",
+"source": "Shikimori",
+"h": "6fa73d5c3e1c1c99",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An aerial view of the traditional Tendou dojo estate.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/721d3fc6f2322a43905f540be13a0c5370928336.jpg",
+"source": "Shikimori",
+"h": "8b49cddfd7838380",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou",
+"Genma Saotome",
+"Ranma Saotome"
+],
+"what": "Characters sit together around a dining table inside the house, viewed past a stone lantern.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/d145f31fe426415fa92deedce01b4118c19496c2.jpg",
+"source": "Shikimori",
+"h": "496ccc4c5c78e8c7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An aerial shot of a school courtyard and buildings.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/8c58c8c76ab54d0a19b95c4fcf31ced3bf169d63.jpg",
+"source": "Shikimori",
+"h": "b3f3f5b7ac0e1c3c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou"
+],
+"what": "Akane Tendou with a yellow ribbon stands in a classroom talking to classmates.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/0aa015813c495f53555a95e30c8d806e735c009a.jpg",
+"source": "Shikimori",
+"h": "2eee6e6e765af8b9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou"
+],
+"what": "Akane Tendou hands something over in the classroom near lockers.",
+"shot": "medium",
+"mood": "friendly",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/f95d877cf257ce6fc9da11f7728a2451b85fd77b.jpg",
+"source": "Shikimori",
+"h": "6363471d5c6e66cc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou",
+"Ranma Saotome"
+],
+"what": "Akane Tendou and Ranma Saotome look worriedly at a piece of paper together.",
+"shot": "close-up",
+"mood": "worried",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/444e3db546415141c3026dd96bdc1588a7dbce7a.jpg",
+"source": "Shikimori",
+"h": "93333737e6565777",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ranma Saotome"
+],
+"what": "Ranma Saotome holds a wooden bokken and looks off to the side with determination.",
+"shot": "medium",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/1c6f05c987aa1a48f6303bccfac08f5eff1faddc.jpg",
+"source": "Shikimori",
+"h": "8283312979717979",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou",
+"Ranma Saotome"
+],
+"what": "Ranma Saotome holds a wooden sword in a classroom while Akane Tendou watches.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/bbf688ef02d9ce5cc9b97a3ad548adf4c6af0ec5.jpg",
+"source": "Shikimori",
+"h": "2f8e8e8e8e0f0a23",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou",
+"Ranma Saotome"
+],
+"what": "Ranma Saotome gives a salute standing atop broken school desks while Akane Tendou watches from behind.",
+"shot": "wide",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/fae9fa947b1766ecfab071a863cd5a86d14a2d7a.jpg",
+"source": "Shikimori",
+"h": "86a6667a9a9a1b3b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An elderly woman with large round eyes looks in shock.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/ca5e32b7a8646f6464f03a0a7da95d841ce60eaa.jpg",
+"source": "Shikimori",
+"h": "fcececedededfbfb",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An extreme close-up of an elderly character's face with wide eyes.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/293e9a9a052543eb02afdf22d27d68edff15eee4.jpg",
+"source": "Shikimori",
+"h": "c7e6f1f171616460",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ryouga Hibiki"
+],
+"what": "Ryouga Hibiki leans on a walking stick along a dirt path next to an elderly person.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/9ea111c76954e345651341b96131bbf5ad0b0733.jpg",
+"source": "Shikimori",
+"h": "090bcb8124ddc3e3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The front exterior of the Tendou dojo building during the day.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/c3f401e1a1dda6de115e806b0dfb525f98f1c6cd.jpg",
+"source": "Shikimori",
+"h": "a1041632929e0f4f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ryouga Hibiki"
+],
+"what": "Ryouga Hibiki carries a large animal carcass over his shoulder.",
+"shot": "medium",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/6ad7c52f4a5644f62054890c0929229de87d09c6.jpg",
+"source": "Shikimori",
+"h": "7a7a0c686587a523",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The interior of a restaurant with people sitting at wooden tables.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/bbcb4e0360dbcf86da6443c022e6eaf39d0996f6.jpg",
+"source": "Shikimori",
+"h": "cf3f3665a484276c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ryouga Hibiki"
+],
+"what": "Ryouga Hibiki sits on the floor looking frustrated while an elderly character chops ice nearby.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/edc041f86765122e8db696b3701a110139874df1.jpg",
+"source": "Shikimori",
+"h": "8e8ebcb8fc7e3686",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ryouga Hibiki"
+],
+"what": "Ryouga Hibiki holds a red paper umbrella and smiles with confidence.",
+"shot": "close-up",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/a1461c9e70fa4ddbc074b234bea2a8049d257921.jpg",
+"source": "Shikimori",
+"h": "f3fbb2b2f47071b0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An aerial view of a large two-story Western-style building.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/45784351187c570d0fb1d8fd39e809cf0fc23013.jpg",
+"source": "Shikimori",
+"h": "9ccce763e6e63333",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ryouga Hibiki"
+],
+"what": "Ryouga Hibiki dodges a flurry of multiple punches from an opponent.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/05c5688b2a5e98edd19860cc37c4e67cfffcb435.jpg",
+"source": "Shikimori",
+"h": "c89cd89b7d797132",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou",
+"Ryouga Hibiki"
+],
+"what": "Akane Tendou pins a defeated Ryouga Hibiki to the ground outdoors.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/eb2087f7298006879534e3142cc7b5b28a273316.jpg",
+"source": "Shikimori",
+"h": "a3a4bc9ca8a1a1e1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou",
+"Ranma Saotome"
+],
+"what": "Akane Tendou and Ranma Saotome carry backpacks while standing outdoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/12748c2db341d32ba81ebc1d898f7c8d88e6ec4d.jpg",
+"source": "Shikimori",
+"h": "30e4c4ca3e32aa86",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou"
+],
+"what": "A smiling girl in a green tank top holds up a small device next to Akane Tendou.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/7f246e62e144bbd586991b9571436246628cceb2.jpg",
+"source": "Shikimori",
+"h": "583d2d3c3437e5e5",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Soun Tendou"
+],
+"what": "Soun Tendou cries dramatically with a handkerchief while people stand around him outdoors.",
+"shot": "medium",
+"mood": "dramatic",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/fa33a271008818e3e8415c44d94df58f24f891b7.jpg",
+"source": "Shikimori",
+"h": "189c84c5e7e36334",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A camp setup with a large neat stack of firewood and a backpack on the ground.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/63ed62528ab784b6ae796f81c6c687fb358808f1.jpg",
+"source": "Shikimori",
+"h": "d0dc84a08888c109",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ranma Saotome"
+],
+"what": "Ranma Saotome crouches down on a fallen tree branch in the forest.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/26db194a21dab7ad759bef439ee465a64ad8a1e4.jpg",
+"source": "Shikimori",
+"h": "2f6d6ce9e9dcf274",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Genma Saotome",
+"Ranma Saotome"
+],
+"what": "Ranma Saotome angrily yells at Genma Saotome in his giant panda form.",
+"shot": "close-up",
+"mood": "angry",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/2ae3debd1fa710c8b57f9ea439d63780f52000b6.jpg",
+"source": "Shikimori",
+"h": "b0e0e4e46460bb9f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An elderly character with large round eyes looks on in complete shock.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/768589a3066879febf717165b51f8ae7c6d3e159.jpg",
+"source": "Shikimori",
+"h": "b4cc4cf4e9aececc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ryouga Hibiki"
+],
+"what": "Ryouga Hibiki takes a fighting stance outdoors in a dark outfit with a yellow headband.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/bf95514d8c0bf432a7ec113dca2f753b3371c8ca.jpg",
+"source": "Shikimori",
+"h": "232627e7f3f1e3e3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ryouga Hibiki"
+],
+"what": "Ryouga Hibiki gets poked in the nose with a stick by an elderly character.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/4d52456878aacb97906fa8cc44147571d980f141.jpg",
+"source": "Shikimori",
+"h": "f1f3c3db3e3e5ace",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou"
+],
+"what": "Akane Tendou holds an apple next to a large steaming pot of stew outdoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_10-01.jpg",
+"source": "Official site",
+"h": "00c4d4d45c5898d9",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ryouga Hibiki"
+],
+"what": "Ryouga Hibiki gestures angrily while a tuxedo-clad character holds a small girl in front of snowy peaks.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_10-02.jpg",
+"source": "Official site",
+"h": "0c4c4c5450d8cccc",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou"
+],
+"what": "Akane Tendou with a flower in her hair looks out from behind a doorway with a determined expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_10-03.jpg",
+"source": "Official site",
+"h": "d9d9d9d9b1b098b0",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young girl with pink hair and pigtails sheds tears with a sad expression.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_10-04.jpg",
+"source": "Official site",
+"h": "b0f0f3b32d393e3e",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ryouga Hibiki"
+],
+"what": "Ryouga Hibiki looks extremely shocked and panicked wearing a choker collar.",
+"shot": "close-up",
+"mood": "panic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_10-05.jpg",
+"source": "Official site",
+"h": "1f0b07317133736d",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shampoo"
+],
+"what": "Shampoo stares forward with a serious, unamused expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_10-06.jpg",
+"source": "Official site",
+"h": "77870f37636961f1",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shampoo"
+],
+"what": "Shampoo affectionately kisses a blushing female-form Ranma on the cheek.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Ranma Saotome",
+"Akane Tendou",
+"Shampoo",
+"Ryouga Hibiki",
+"Ukyo Kuonji",
+"Nabiki Tendou"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 41,
+"updated": "2026-12-13T15:49:53Z"
+}

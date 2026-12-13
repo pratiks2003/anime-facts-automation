@@ -1,0 +1,1443 @@
+{
+"anime": "Overgeared",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/e1Km0FqUZl0/maxres1.jpg",
+"source": "AniList",
+"h": "060607061c1e1c18",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A side profile of a white-haired woman looking thoughtful.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/e1Km0FqUZl0/maxres2.jpg",
+"source": "AniList",
+"h": "3171f1693131b2d4",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a man's face showing an intense or pained expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/e1Km0FqUZl0/maxres3.jpg",
+"source": "AniList",
+"h": "b1f0e0ccd30b1d0f",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A bearded man in armor glares forward angrily holding a weapon.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/e1Km0FqUZl0/maxresdefault.jpg",
+"source": "AniList",
+"h": "9fece66632262603",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "An intense action scene with bright magical energy and explosions.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "watermark",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/e0bb3e8fe1b76154b1b862828a2b63e4948299c8.jpg",
+"source": "Shikimori",
+"h": "f8f4ecccccf4a4ee",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young man looks shocked or surprised while looking at a glowing device.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/28472333673ee38c1762cf22a0598db141ff3232.jpg",
+"source": "Shikimori",
+"h": "b637f2e268686868",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A long-haired man in white robes stands before hooded figures.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/c90539b510ebe86d122375da336922f98a6fc6fb.jpg",
+"source": "Shikimori",
+"h": "9eb6b7f7e6e6c6c6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A woman with glasses looks surprised while holding a clipboard.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/4994101a1c5c7397e8b38fedbc468952969b8874.jpg",
+"source": "Shikimori",
+"h": "1b1bdaf8f8607574",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A person sits in front of multiple monitors displaying charts and data.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/4ac155020c26c2266edcc528beba30dcd147be28.jpg",
+"source": "Shikimori",
+"h": "3a38b9bc387bc343",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "People in business attire sit around a futuristic round glowing table.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/b9edfee8fc85d46e077263ff93cdc79e51cc3b14.jpg",
+"source": "Shikimori",
+"h": "93b3f17038383430",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man with slicked-back hair smiles slyly against a digital background.",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/4685a114c465274cdcf7a720bcf4bc2aa3fc7d7c.jpg",
+"source": "Shikimori",
+"h": "0644046020303232",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young man with dark hair looks exhausted or dead-eyed with eye bags.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/0d90b4897a392ab50bb0acd859c928c02056c989.jpg",
+"source": "Shikimori",
+"h": "f8f0f8d8d0e0f0b8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A messy bedroom features a gaming pod and scattered drinks on the floor.",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/b375eadd33815e3f7721e65f44176695e915b26b.jpg",
+"source": "Shikimori",
+"h": "20306020202040c0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young woman with short brown hair looks on with a calm expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/1f33202f16cff9a74dbf9f8383d1896cd99bcbb6.jpg",
+"source": "Shikimori",
+"h": "767e7626bee6cecc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A woman looks disapprovingly at a man sitting in a gaming capsule at home.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/a00a8b66ba6164871051185584b8ea12c15f1e0b.jpg",
+"source": "Shikimori",
+"h": "5878d8d898989898",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young woman looks surprised while talking to a man indoors.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/c2fb6b3d2a85c04c0fd8bcf472b8e85bd12e9965.jpg",
+"source": "Shikimori",
+"h": "cc8cc2b2b0f8e8f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An angry mother glares furiously with a man looking intimidated beside her.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/bcc0bde5488aec06016e4a81afa9eebd8b56378a.jpg",
+"source": "Shikimori",
+"h": "3e4edef3e18b8949",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two men hide behind a professional woman who holds her hands up defensively.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/549f86dc3c677d0d27109812b5c778829be028b0.jpg",
+"source": "Shikimori",
+"h": "3c391bdab1f0d898",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A woman stands with arms crossed while a couple looks away nervously.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/1f14b649fa353ebe8dea34777eaf7b9d806f1936.jpg",
+"source": "Shikimori",
+"h": "eaf8bc8a86c6c48c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A humble meal featuring a bowl of rice, soup, and grilled fish on skewers.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/a16bcbb598b6e1ff40a46de00e30f719068310ff.jpg",
+"source": "Shikimori",
+"h": "0f2f0fcd7777537b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A woman holds a remote control while a man sits at a table in the background.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/1f84ae5affa8b61e581677ee1ab8e27179d2ea9d.jpg",
+"source": "Shikimori",
+"h": "0d1737343e3f3f3f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A tired young man with dark hair looks unimpressed holding an envelope.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/971c2755f9deb89cc0069d52ef450962035e0c97.jpg",
+"source": "Shikimori",
+"h": "e7e3f0f8f1999c1c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Hands are counting and holding paper currency.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/93165e9c3fd5d78797f38c19831caee4ffa9c149.jpg",
+"source": "Shikimori",
+"h": "9fe3f1f0f1f8f8f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a young man looking confident with his head tilted back.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/50679b939f5f770d6fc0b6d600cd98dd597367e4.jpg",
+"source": "Shikimori",
+"h": "0004040410323223",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A portrait of a serious young man with dark hair looking forward.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/f593c4ea9a9356ca68bb435e8d9a4b2c880fa2dd.jpg",
+"source": "Shikimori",
+"h": "f1b12ce870b9b8ba",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a character's face with a glowing holographic game interface.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/840c5b8c1a85a7a58636826693897e38ba06dba1.jpg",
+"source": "Shikimori",
+"h": "383c38286c243470",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A shirtless young man stands outdoors with a rocky landscape behind him.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/987a0855359120e47c6d62089249e9b4661a59c8.jpg",
+"source": "Shikimori",
+"h": "1462666261644642",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character in fantasy gear holds up an ornate silver sword.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/53f8bf18f180b141acb80d90a47653b5dc191f4a.jpg",
+"source": "Shikimori",
+"h": "f0d4cccccccccc9e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A terrifying horned monster with a glowing face stands in a fiery chamber.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/d11f996ccba31515d55bf9232088a5255f100eed.jpg",
+"source": "Shikimori",
+"h": "f8f8f8f8f0f8f8f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide shot of hooded figures gathered around a glowing ritual in a stone arena.",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/da37ec51f3fdf3a45601b32ca925e998c811b8fd.jpg",
+"source": "Shikimori",
+"h": "b09af87858c89f5c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young adventurer in armor looks alarmed during a tense situation.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/60a8095148d732b969afe5298a80334d58b403f3.jpg",
+"source": "Shikimori",
+"h": "e8b1f0e262c8a8e8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A group of hooded cultists with red visors hold weapons in a fiery area.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/1d7b943ab6e918243741425ea52d56ef73444df8.jpg",
+"source": "Shikimori",
+"h": "f7f5e56b93c38373",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A woman wields a staff radiating intense red magical energy.",
+"shot": "action",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/532e164147a7901d27924603ae405119c3417e66.jpg",
+"source": "Shikimori",
+"h": "ab2b0b0b0b0f0f07",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two male adventurers stand inside a stone cave or dungeon entrance.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/c7c7a230b639cebc2e2702ff05af2db223b144e5.jpg",
+"source": "Shikimori",
+"h": "3f7e7a7230383898",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a woman with purple eyes making an angry expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://static.wikia.nocookie.net/overgeared/images/3/39/Jishuka_-_Red_Flame_Archer_-_2.png/revision/latest?cb=20210410113443",
+"source": "Fan wiki",
+"h": "9eb8f8d496cbe3c3",
+"label": "Jishuka",
+"episode": null,
+"size": [
+1080,
+1852
+],
+"colour": true,
+"who": [
+"Jishuka"
+],
+"what": "Jishuka smirks confidently in her revealing red and black outfit.",
+"shot": "close-up",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://static.wikia.nocookie.net/overgeared/images/3/37/Heavy_Rain.png/revision/latest?cb=20210902002746",
+"source": "Fan wiki",
+"h": "f3f3e7e6a6e6defc",
+"label": "Jishuka",
+"episode": null,
+"size": [
+719,
+859
+],
+"colour": true,
+"who": [
+"Jishuka"
+],
+"what": "Jishuka unleashes a powerful shot that causes a massive fiery explosion.",
+"shot": "action",
+"mood": "dramatic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://static.wikia.nocookie.net/overgeared/images/3/35/Piaro_-_Hermit.png/revision/latest?cb=20200405191333",
+"source": "Fan wiki",
+"h": "f0f0e4e4e6a6e4f4",
+"label": "Piaro",
+"episode": null,
+"size": [
+705,
+763
+],
+"colour": true,
+"who": [
+"Piaro"
+],
+"what": "Piaro looks forward intensely with an eye visible through his disheveled white hair.",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://static.wikia.nocookie.net/overgeared/images/a/ab/Fated_to_Perish.png/revision/latest?cb=20201127075812",
+"source": "Fan wiki",
+"h": "4d18746348c49a9c",
+"label": "Piaro",
+"episode": null,
+"size": [
+988,
+2341
+],
+"colour": true,
+"who": [
+"Piaro"
+],
+"what": "Piaro delivers a rapid downward sword strike accompanied by impact effects.",
+"shot": "action",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://static.wikia.nocookie.net/overgeared/images/4/40/Pounding_Mortar.png/revision/latest?cb=20250608082029",
+"source": "Fan wiki",
+"h": "69672326a7250513",
+"label": "Piaro",
+"episode": null,
+"size": [
+464,
+1210
+],
+"colour": true,
+"who": [
+"Piaro"
+],
+"what": "A swirling emerald blade aura slices through a stone pillar.",
+"shot": "action",
+"mood": "dynamic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://static.wikia.nocookie.net/overgeared/images/9/9a/Euphemina_-_Duplicator.png/revision/latest?cb=20200405190531",
+"source": "Fan wiki",
+"h": "0636364e5b1f1747",
+"label": "Euphemina",
+"episode": null,
+"size": [
+625,
+1061
+],
+"colour": true,
+"who": [
+"Euphemina"
+],
+"what": "Euphemina smiles demurely with her hands pressed together.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://static.wikia.nocookie.net/overgeared/images/4/4e/Frost_Queen%27s_Breath_%28Skill%29.png/revision/latest?cb=20211022202524",
+"source": "Fan wiki",
+"h": "0d0d898386c626a6",
+"label": "Euphemina",
+"episode": null,
+"size": [
+595,
+784
+],
+"colour": true,
+"who": [
+"Euphemina"
+],
+"what": "Euphemina stands small between gigantic walls of summoned ice.",
+"shot": "wide",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://static.wikia.nocookie.net/overgeared/images/3/3d/Skill_Duplication.png/revision/latest?cb=20210412172108",
+"source": "Fan wiki",
+"h": "c4c4fcece830b0f0",
+"label": "Euphemina",
+"episode": null,
+"size": [
+543,
+809
+],
+"colour": true,
+"who": [
+"Euphemina"
+],
+"what": "Euphemina smiles wickedly as lightning arcs from her glowing eye.",
+"shot": "close-up",
+"mood": "sinister",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://static.wikia.nocookie.net/overgeared/images/0/03/Tartan.png/revision/latest?cb=20210412174558",
+"source": "Fan wiki",
+"h": "693d3d4b2789311b",
+"label": "Euphemina",
+"episode": null,
+"size": [
+557,
+756
+],
+"colour": true,
+"who": [
+"Euphemina"
+],
+"what": "A giant metallic golem charges forward carrying Euphemina on its chest.",
+"shot": "action",
+"mood": "powerful",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://static.wikia.nocookie.net/overgeared/images/e/ef/Nightmare_Projection.png/revision/latest?cb=20210412180029",
+"source": "Fan wiki",
+"h": "eefcb97cfcb6f6ec",
+"label": "Euphemina",
+"episode": null,
+"size": [
+510,
+769
+],
+"colour": true,
+"who": [
+"Euphemina"
+],
+"what": "Euphemina unleashes a massive blast of purple magical energy from above.",
+"shot": "action",
+"mood": "dynamic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/overgeared/images/0/04/Swirling_Frenzy.png/revision/latest?cb=20210628020009",
+"source": "Fan wiki",
+"h": "79d9b9b438fa5edc",
+"label": "Euphemina",
+"episode": null,
+"size": [
+535,
+709
+],
+"colour": true,
+"who": [
+"Euphemina"
+],
+"what": "Euphemina casts an intense spell that erupts into a fiery explosion.",
+"shot": "action",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://static.wikia.nocookie.net/overgeared/images/f/fa/Irene_-_Portrait.png/revision/latest?cb=20210415093636",
+"source": "Fan wiki",
+"h": "fce8c8c387870723",
+"label": "Irene",
+"episode": null,
+"size": [
+586,
+701
+],
+"colour": true,
+"who": [
+"Irene"
+],
+"what": "Irene reaches out with an anxious and frantic shout.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000040/block/00000096/00000153.jpg",
+"source": "Official site",
+"h": "8c1232f2d6dcd8c0",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired young man glares ahead with fierce concentration while manipulating swirling blue energy.",
+"shot": "close-up",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000040/block/00000096/00000152.jpg",
+"source": "Official site",
+"h": "74747576e6e6e692",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A blonde knight in silver armor draws his sword with a startled and tense expression.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000040/block/00000096/00000151.jpg",
+"source": "Official site",
+"h": "b8b0bc383038b898",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "An elderly man with yellow eyes and deep wrinkles frowns with a stern expression.",
+"shot": "close-up",
+"mood": "stern",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000040/block/00000096/00000154.jpg",
+"source": "Official site",
+"h": "d0d0d0d0d0f0b0ac",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A silver-haired woman with green eyes blushes softly while gazing forward with a gentle smile.",
+"shot": "close-up",
+"mood": "gentle",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p51",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000040/block/00000096/00000155.jpg",
+"source": "Official site",
+"h": "e484a4a01424a4a4",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A red-haired female warrior pumps her fist determinedly in front of a burly companion.",
+"shot": "medium",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000040/block/00000096/00000156.jpg",
+"source": "Official site",
+"h": "03060602060e0b0f",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A white-haired girl in blue attire looks downward with a somber and sorrowful gaze.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.88,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p53",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000040/block/00000096/00000157.jpg",
+"source": "Official site",
+"h": "cece8e961e3c7d7c",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "An extreme close-up of a brown-haired woman's face focusing intently on her amber eye.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.85
+],
+"described": true,
+"named": true
+},
+{
+"id": "p54",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000040/block/00000096/00000158.jpg",
+"source": "Official site",
+"h": "b1b1b1f9e9f1f0e3",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired woman with a glowing pink eye looks sternly ahead through her bangs.",
+"shot": "close-up",
+"mood": "menacing",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p55",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000040/block/00000096/00000159.jpg",
+"source": "Official site",
+"h": "e2c059599df5a4be",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A skeletal warrior charges forward amid red lightning while thrusting an energy-imbued blade.",
+"shot": "action",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p56",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000040/block/00000096/00000160.jpg",
+"source": "Official site",
+"h": "20604040e064a4a4",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "An extreme close-up of a wrinkled, yellow-skinned creature's wide-open eye and furrowed brow.",
+"shot": "close-up",
+"mood": "eerie",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Yeong-U Sin",
+"Jishuka",
+"Yu-Ra",
+"Piaro",
+"Euphemina",
+"Irene"
+],
+"episodes": [
+11
+],
+"general": true,
+"next": 57,
+"updated": "2026-12-13T15:46:28Z"
+}

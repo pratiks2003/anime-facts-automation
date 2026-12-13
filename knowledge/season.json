@@ -89,8 +89,8 @@
       "fan_talk": {
         "episode": 11,
         "thread": "[Spoilers] The Apothecary Diaries Season 3 - Episode 11 Discussion ",
-        "replies": 16,
-        "views": 596,
+        "replies": 17,
+        "views": 600,
         "top": [
           "Maybe just a theory, but Rikuson seems to know exactly what he is doing and that is to rile Jinshi up. Lahan himself incited MaoMao to have kids with Jinshi and it seems like they ",
           "basen, the goat",
@@ -146,7 +146,7 @@
         "episode": 11,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 11 Discussion ",
         "replies": 10,
-        "views": 244,
+        "views": 249,
         "top": [
           "While so far this season has been great, I just have this little annoyance I cant get rid of. The background music that they choose just doesn't fit the fights. Like why is classic",
           "Yami is back in action! Let the kicking of the @$$ begin!",
@@ -180,7 +180,7 @@
       "trending": 262,
       "score": 79,
       "episodes": 12,
-      "status": "RELEASING",
+      "status": "FINISHED",
       "season": "FALL 2026",
       "genres": [
         "Action",
@@ -309,6 +309,13 @@
       "last_episode": 24,
       "last_aired_at": 1796916360,
       "finale": false,
+      "fan_talk": {
+        "episode": 24,
+        "thread": "[Spoilers] The Exiled Heavy Knight Knows How to Game the System - Episode 24 Discussion ",
+        "replies": 0,
+        "views": 10,
+        "top": []
+      },
       "told_episode": 24,
       "latest_facts": 5,
       "beats": [
@@ -358,7 +365,7 @@
         "episode": 10,
         "thread": "[Spoilers] Firefly Wedding - Episode 10 Discussion",
         "replies": 3,
-        "views": 130,
+        "views": 131,
         "top": [
           "Honestly, I just had to think about this while watching the episode, but I think the discourse from last episode's discussion is so nonsensical imo. \"Oh, this is dangerous because "
         ]
@@ -414,7 +421,7 @@
         "episode": 10,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 10 Discussion",
         "replies": 6,
-        "views": 267,
+        "views": 268,
         "top": [
           "just leave the planet atp, kotobuki 😭🥀",
           ">\"I didn't get a good look...\" *Ume lied as easily as he breathed*",
@@ -477,8 +484,8 @@
       "fan_talk": {
         "episode": 10,
         "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 10 Discussion ",
-        "replies": 13,
-        "views": 329,
+        "replies": 14,
+        "views": 330,
         "top": [
           "another great episode that is over too fast. the details of electronics killing mana use is a great little world building detail. people having to live in entirely seperate worlds ",
           "WTF CLIFFHANGER???????",
@@ -541,7 +548,7 @@
         "episode": 11,
         "thread": "[Spoilers] Reincarnated as a Sword Season 2 - Episode 11 Discussion",
         "replies": 9,
-        "views": 260,
+        "views": 261,
         "top": [
           "It's crazy how much this season one-upped season 1, like s1 was already peak, but s2 managed to completely surpass it in all categories; Characters, World Building, Plot, Fights, A",
           "Fran really pulled the Strat of turning off the lightsaber and turning it back on lol",
@@ -597,7 +604,7 @@
         "episode": 10,
         "thread": "[Spoilers] Blue Box Season 2 – Episode 10 Discussion",
         "replies": 3,
-        "views": 61,
+        "views": 69,
         "top": [
           "If I hear the word nationals one more time..",
           "These episodes are filling me with so much happiness, I can't"
@@ -654,7 +661,7 @@
         "episode": 11,
         "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 11 Discussion ",
         "replies": 22,
-        "views": 649,
+        "views": 652,
         "top": [
           "Miki's expression also changes in the ED omg!! Her voice acting at the river scene got me bawling daaamn",
           "Now that our two couples have finally found happiness, I can say that this run of episodes is excellent in every way, and my appreciation for the anime has skyrocketed. The kiss be",
@@ -1969,8 +1976,15 @@
       "last_episode": 11,
       "last_aired_at": 1797090900,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 10,
+      "latest_facts": 5,
+      "beats": [
+        "Ryoga returns to confess to Akane",
+        "A waterproof soap changes the curse situation",
+        "Ryoga writes a love letter after hearing a superstition",
+        "Ranma discovers the letter and fights Ryoga over it",
+        "The episode sets up a two-part arc around the soap and letter"
+      ],
       "adaptation": null
     }
   ],
@@ -3004,7 +3018,19 @@
       "show": "Ranma1/2 (2024) Season 3",
       "episode": 10,
       "aired_at": 1796486100,
-      "tried_at": "2026-12-13T13:37:45+00:00"
+      "tried_at": "2026-12-13T13:37:45+00:00",
+      "searched_at": "2026-12-13T15:40:21+00:00",
+      "searches": 1,
+      "search_result": "found: www.indiatimes.com (found by Exa)",
+      "facts": [
+        "RS-001",
+        "RS-002",
+        "RS-003",
+        "RS-004",
+        "RS-005"
+      ],
+      "url": "https://www.indiatimes.com/trending/ranma-1/2-season-3-episode-10-recap-does-the-waterproof-soap-stop-ryogas-curse/articleshow/136541446.html",
+      "source": "www.indiatimes.com (found by Exa)"
     },
     "189123:10": {
       "show": "Blue Box Season 2",
@@ -3039,9 +3065,27 @@
       "episode": 12,
       "aired_at": 1797172200,
       "tried_at": "2026-12-13T15:09:05+00:00"
+    },
+    "212888:12": {
+      "show": "Overgeared",
+      "episode": 12,
+      "aired_at": 1797172200,
+      "tried_at": "2026-12-13T15:40:21+00:00"
+    },
+    "206814:10": {
+      "show": "Dragon Ball Super: Beerus",
+      "episode": 10,
+      "aired_at": 1797171300,
+      "tried_at": "2026-12-13T15:40:21+00:00"
+    },
+    "205896:10": {
+      "show": "Full Clearing Another World under a Goddess with Zero Believers",
+      "episode": 10,
+      "aired_at": 1797172200,
+      "tried_at": "2026-12-13T15:40:21+00:00"
     }
   },
-  "updated_at": "2026-12-13T15:09:05+00:00",
+  "updated_at": "2026-12-13T15:40:21+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -3217,7 +3261,7 @@
     "208025:10": {
       "show": "I'm Dating a Dark Summoner",
       "episode": 10,
-      "tried_at": "2026-12-12T22:29:57+00:00"
+      "tried_at": "2026-12-13T15:40:21+00:00"
     },
     "202250:10": {
       "show": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
@@ -3332,7 +3376,7 @@
     "195516:11": {
       "show": "The Apothecary Diaries Season 3",
       "episode": 11,
-      "tried_at": "2026-12-12T15:17:39+00:00",
+      "tried_at": "2026-12-13T15:40:21+00:00",
       "searched_at": "2026-12-11T23:34:58+00:00",
       "searches": 1,
       "facts": [],
@@ -3367,7 +3411,7 @@
     "235:1223": {
       "show": "Detective Conan",
       "episode": 1223,
-      "tried_at": "2026-12-13T02:38:10+00:00",
+      "tried_at": "2026-12-13T15:40:21+00:00",
       "searched_at": "2026-12-12T13:28:37+00:00",
       "searches": 1
     },
@@ -3400,7 +3444,7 @@
     "169581:12": {
       "show": "Magical Explorer",
       "episode": 12,
-      "tried_at": "2026-12-12T22:29:57+00:00",
+      "tried_at": "2026-12-13T15:40:21+00:00",
       "searched_at": "2026-12-13T02:57:52+00:00",
       "searches": 1
     },
@@ -3473,22 +3517,36 @@
       "show": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
       "episode": 12,
       "tried_at": "2026-12-13T15:09:05+00:00"
+    },
+    "212888:12": {
+      "show": "Overgeared",
+      "episode": 12,
+      "tried_at": "2026-12-13T15:40:21+00:00"
+    },
+    "205896:10": {
+      "show": "Full Clearing Another World under a Goddess with Zero Believers",
+      "episode": 10,
+      "tried_at": "2026-12-13T15:40:21+00:00"
     }
   },
   "last_run": {
-    "at": "2026-12-13T15:09:05+00:00",
-    "only": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-13T15:40:21+00:00",
+    "only": null,
+    "ingested": {
+      "Ranma1/2 (2024) Season 3 ep 10": 5
+    },
+    "searched": [
+      "Ranma1/2 (2024) Season 3 ep 10: 5 facts from www.indiatimes.com (found by Exa)"
+    ],
     "search_budget": {
       "day": "2026-12-13",
-      "used": 23
+      "used": 24
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-13",
-    "used": 23
+    "used": 24
   },
   "bridges": {
     "updated_at": "2026-12-12T22:29:57+00:00",

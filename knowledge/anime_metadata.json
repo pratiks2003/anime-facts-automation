@@ -749,6 +749,18 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Ranma1/2 (2024) Season 3",
+      "aliases": [
+        "Ranma 1/2 (2024) 3rd Season"
+      ],
+      "anilist_id": 209872,
+      "knowledge_file": "ranma1_2_2024_season_3.jsonl",
+      "id_prefix": "RS",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

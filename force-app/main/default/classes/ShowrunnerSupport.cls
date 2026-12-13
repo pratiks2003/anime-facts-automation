@@ -44,6 +44,17 @@ public with sharing class ShowrunnerSupport {
         return c.Render_Report__c.replace(' ', '').contains('"pass":false');
     }
 
+    /**
+     * Did a letter fail its video check (the wrong person, not anime, another creator's mark, or a score under 5)? The
+     * letter pipeline writes "visual check: ..." into QA_Issues only then. Such a version is never kept for posting
+     * (13 Dec: once held letters stopped being dropped as "fact problems", a score-2 Reel showing the wrong people
+     * went into the bank as ready).
+     */
+    public static Boolean failedVideoCheck(Anime_Content__c c) {
+        return c.QA_Issues__c != null && c.QA_Issues__c.startsWith('visual check:')
+            || c.QA_Issues__c != null && c.QA_Issues__c.contains('; visual check:');
+    }
+
     public static void log(String agent, String action, String reelId, String details, Boolean needsOwner, String severity) {
         insert new Agent_Activity__c(
             Name = (action + ' · ' + (reelId == null ? '' : reelId)).abbreviate(80),

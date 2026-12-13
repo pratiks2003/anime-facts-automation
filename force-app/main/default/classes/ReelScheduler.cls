@@ -105,9 +105,13 @@ public with sharing class ReelScheduler implements Schedulable {
                     + 'checker and with other problems: dropped instead of posting unchecked. The bank makes another.', false, 'info');
             } else {
                 Boolean factProblem = ShowrunnerSupport.factProblem(c);
-                if (factProblem) {
-                    update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected', Hold_Reason__c = 'Skipped: fact problem and no agent decision');
-                    ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'No agent decision and the fact checker flagged it: skipped this slot.', true, 'info');
+                Boolean badVideo = ShowrunnerSupport.failedVideoCheck(c);
+                if (factProblem || badVideo) {
+                    String why = factProblem ? 'fact problem' : 'failed the video check';
+                    update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected', Hold_Reason__c = 'Skipped: ' + why + ' and no agent decision');
+                    ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'No agent decision and it ' + (factProblem
+                        ? 'has a fact the checker flagged' : 'failed the video check (wrong person, not anime, a mark or a low score)')
+                        + ': skipped. The bank makes another.', !badVideo || factProblem, 'info');
                 } else if (c.Slot__c == ReelQueue.SLOT) {
                     // Nobody decided, and nothing is wrong with its facts: the version we have goes back in the bank as
                     // ready. Approving it here would publish it at once, at a minute no slot chose.

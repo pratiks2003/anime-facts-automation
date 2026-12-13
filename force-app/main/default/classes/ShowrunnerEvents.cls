@@ -333,10 +333,13 @@ public with sharing class ShowrunnerEvents {
                 continue;  // only the checker was missing: ReelRecheck asks it again
             }
             Boolean factProblem = ShowrunnerSupport.factProblem(c);
-            if (factProblem) {
-                // This version cannot go out - a claim is wrong and there are no remakes left. The bank simply makes another.
-                update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected', Hold_Reason__c = 'Dropped: fact problem, no remakes left');
-                ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'No remakes left and the fact checker flagged it: '
+            Boolean badVideo = ShowrunnerSupport.failedVideoCheck(c);
+            if (factProblem || badVideo) {
+                // This version cannot go out - a claim is wrong, or the video shows the wrong person / not anime /
+                // another creator's mark / scored under 5, and there are no remakes left. The bank simply makes another.
+                String why = factProblem ? 'fact problem' : 'failed the video check';
+                update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected', Hold_Reason__c = 'Dropped: ' + why + ', no remakes left');
+                ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'No remakes left and it ' + why + ': '
                     + 'this version cannot be posted. Dropped; the bank makes another.', false, 'info');
             } else if (c.Slot__c == ReelQueue.SLOT) {
                 // the best version stays in the bank as ready; approving it would publish it now, at no slot's minute

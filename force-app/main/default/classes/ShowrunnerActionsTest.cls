@@ -353,6 +353,15 @@ private class ShowrunnerActionsTest {
         Anime_Content__c kept = [SELECT Approval_Status__c, Hold_Reason__c FROM Anime_Content__c WHERE External_Id__c = 'SR-7'];
         Assert.areEqual('Pending', kept.Approval_Status__c, 'a letter with checked facts stays in the bank');
         Assert.isNull(kept.Hold_Reason__c, 'and is ready for the next slot');
+
+        insert new Anime_Content__c(Name = 'R8', External_Id__c = 'SR-8', Format__c = 'Letter', Status__c = 'Rendered',
+            Approval_Status__c = 'Pending', Slot__c = ReelQueue.SLOT, Hold_Reason__c = 'Quality gates: visual check: Shows Hiro instead of Mimi.',
+            QA_Issues__c = 'visual check: Shows Hiro instead of Mimi.', Remakes__c = 2, Render_Report__c = craftOnly);
+        ShowrunnerEvents.finishOutOfRemakes(new List<String>{ 'EVENT reel_held: Reel SR-8 was held.' });
+        Assert.areEqual('Rejected', [SELECT Approval_Status__c FROM Anime_Content__c WHERE External_Id__c = 'SR-8'].Approval_Status__c,
+            'the wrong person on screen is never kept for posting');
+        Assert.isTrue(ShowrunnerSupport.failedVideoCheck(new Anime_Content__c(QA_Issues__c = 'critic did not confirm all facts; visual check: x')));
+        Assert.isFalse(ShowrunnerSupport.failedVideoCheck(new Anime_Content__c(QA_Issues__c = 'QA issues: visual QA: shot 2 wrong')));
     }
 
     @IsTest

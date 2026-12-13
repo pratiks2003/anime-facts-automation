@@ -1,0 +1,215 @@
+{
+  "anime": "Detective Conan",
+  "from": "Conan Edogawa",
+  "to": "Ran Mouri",
+  "episode": 1223,
+  "fetched_at": "2026-12-13T06:45:26.511646+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Conan Edogawa",
+        "voice": [
+          {
+            "point": "He puts on a child voice with adults and hides sharp deductions behind excuses.",
+            "evidence": "Conan tries to speak in a child-like manner when dealing with adults, but he often gets caught up in the current case and begins speaking like an adult",
+            "page": 1
+          },
+          {
+            "point": "When he slips, he deflects by saying he heard it elsewhere.",
+            "evidence": "he often tries to pass it off as \"something he heard on TV\" or \"taught by uncle Kogoro/Professor Agasa/Shinichi-niichan\".",
+            "page": 1
+          },
+          {
+            "point": "He calls Ran like a little kid would, to protect the act.",
+            "evidence": "He refers to Ran as \"Ran-neechan\" (nee-chan meaning older sister), and refers to Shinichi as \"Shinichi-niichan\"",
+            "page": 1
+          },
+          {
+            "point": "He uses a childish clue-pointing habit to steer adults without exposing himself.",
+            "evidence": "Conan Edogawa often uses the expression \"Ah-Le-Le?\" when he is trying to point out a clue, something that is usually said by Japanese grade schoolers.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to investigate the group behind the drug and stays with Ran for case access.",
+            "evidence": "Agasa reminds him that the Mouri Detective Agency is run out of their home, so staying there will increase the chances of encountering cases related to the Black Organization.",
+            "page": 1
+          },
+          {
+            "point": "He carries the burden of living as a child under an alias after being shrunk.",
+            "evidence": "His real name is 工藤 新一, a high school detective who was shrunk by the experimental poison APTX 4869 and now lives under the alias Conan Edogawa",
+            "page": 1
+          },
+          {
+            "point": "He keeps close to Ran, but her not knowing who he is creates strain.",
+            "evidence": "However, because Ran is unaware of his true identity, Conan often finds himself in awkward situations with her",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Ran's confession hits him because it is meant for him and he cannot answer as himself.",
+            "evidence": "Ran admits that, despite his faults, she really likes Shinichi, but asks Conan not to tell him. This revelation makes Conan blush furiously",
+            "page": 1
+          },
+          {
+            "point": "He stays near her and their bond remains close even through the lie.",
+            "evidence": "Shinichi as Conan remains very close to Ran, who in return is very protective of him.",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Ran Mouri",
+        "voice": [
+          {
+            "point": "She can turn forceful when angry or suspicious, and people feel it.",
+            "evidence": "she can be scary, aggressive, fierce and has a very overwhelming personality, being able to intimidate people when angered.",
+            "page": 2
+          },
+          {
+            "point": "She acts fast when loved ones are involved, sometimes before thinking it through.",
+            "evidence": "Ran is also brave and resourceful when she wants to and has rescued Conan from trouble.",
+            "page": 2
+          },
+          {
+            "point": "She often cannot say her feelings plainly once she becomes self-conscious.",
+            "evidence": "Even though Ran is in love with Shinichi, she often fails to convey her feelings because she suddenly becomes self-conscious.",
+            "page": 4
+          }
+        ],
+        "core": [
+          {
+            "point": "She wants to protect the people she loves and values life, even an enemy's.",
+            "evidence": "Ran is someone who values life immensely. Even if it is the life of someone threatening her own.",
+            "page": 2
+          },
+          {
+            "point": "She chooses to wait for Shinichi and hold to his promise despite the pain.",
+            "evidence": "she has decided to wait for him to finish it, trusting his promise that he will come back despite their separation causing Ran a lot of emotional pain.",
+            "page": 4
+          },
+          {
+            "point": "She carries her home on her back and acts older than her age.",
+            "evidence": "She handles many of the Mouri household's financial affairs and all the cooking and housework.",
+            "page": 2
+          },
+          {
+            "point": "She also wants her parents back together and keeps trying.",
+            "evidence": "Her parents got separated when she was seven, and one of her biggest goals is to get them back together.",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She loves Shinichi and hides it when the moment comes.",
+            "evidence": "It was during this trip that Ran realized her true feelings for Shinichi, finally realizing that she is in love with him.",
+            "page": 2
+          },
+          {
+            "point": "She takes Conan in as family without knowing he is the same person she misses.",
+            "evidence": "She and her father practically adopted him; Ran immediately came to think of him as a surrogate little brother.",
+            "page": 4
+          },
+          {
+            "point": "His absence hurts her, but she refuses to force him to choose her over his work.",
+            "evidence": "Shinichi's absence has greatly affected her and she suffered a lot of emotional pain. She avoids making Shinichi choose between her and his important case",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "As kids, he asked her for a sakura badge she made. Their bond starts early.",
+          "evidence": "She first met Shinichi in Kindergarten where He asked her to give him a Sakura Badge made by her.",
+          "page": 2
+        },
+        {
+          "point": "In first grade, they sneaked into school together to chase a rumor.",
+          "evidence": "When Ran was in first grade she followed Shinichi at night and they snuck into Teitan Elementary School at night to uncover the truth behind a hat-wearing monster rumor.",
+          "page": 2
+        },
+        {
+          "point": "On the walk to her house, she accidentally confessed her feelings to him as Conan.",
+          "evidence": "Ran tells him that she has someone she likes. Conan teases her that the person she likes is Shinichi.",
+          "page": 1
+        },
+        {
+          "point": "She admits she likes Shinichi, while asking Conan not to tell him.",
+          "evidence": "Ran admits that, despite his faults, she really likes Shinichi, but asks Conan not to tell him.",
+          "page": 1
+        },
+        {
+          "point": "After Shinichi vanished, Agasa placed Conan in Ran's care at the Mouri home.",
+          "evidence": "After Shinichi's disappearance, Ran met Edogawa Conan, who was introduced by Professor Agasa as a \"distant relative\" and asked Ran if she wouldn't mind taking care of him at her house.",
+          "page": 4
+        },
+        {
+          "point": "At Tropical Land, they rode the coaster and she became a murder witness beside him.",
+          "evidence": "She later becomes a witness to a murder that has occuring during rollar coaster ride that she and Shinichi were riding on.",
+          "page": 2
+        }
+      ],
+      "views": [
+        {
+          "point": "Conan sees Ran as the person he stays closest to, but the lie keeps hurting them.",
+          "evidence": "Shinichi as Conan remains very close to Ran, who in return is very protective of him. However, because Ran is unaware of his true identity",
+          "page": 1
+        },
+        {
+          "point": "Ran sees Conan as a younger brother she must care for.",
+          "evidence": "Ran immediately came to think of him as a surrogate little brother.",
+          "page": 4
+        },
+        {
+          "point": "Ran sees Shinichi as the one she loves and keeps waiting for.",
+          "evidence": "She has decided to wait for him to finish it, trusting his promise that he will come back",
+          "page": 4
+        },
+        {
+          "point": "Conan knows she is protective of him, which makes the disguise harder to bear.",
+          "evidence": "Shinichi as Conan remains very close to Ran, who in return is very protective of him.",
+          "page": 1
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-arc material and items with uncertain timing, such as many trivia, popularity notes, later suspicions and resolutions, because the pages do not reliably date them before episode 1223."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://detectiveconan.fandom.com/wiki/Conan_Edogawa",
+      "title": "Conan Edogawa (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://detectiveconan.fandom.com/wiki/Ran_Mouri",
+      "title": "Ran Mouri (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Conan%20Edogawa",
+      "title": "Conan Edogawa (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Ran%20Mouri",
+      "title": "Ran Mouri (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://maysasikan2.wordpress.com/ran-mouri",
+      "title": "Ran Mouri | Detective Conan"
+    },
+    {
+      "n": 6,
+      "url": "https://www.facebook.com/100071170266416/posts/ran-mouriran-mouriprofilejapanese-name-%E6%AF%9B%E5%88%A9-%E8%98%ADm%C5%8Dri-ranenglish-name-rachel-mooreage-/523400741058835",
+      "title": "Détéctive conan on Facebook: \"Ran Mouri Ran Mouri Profile Japanese name: 毛利 蘭 (Mōri Ran) English name: Rachel Moore Age: 16[1] Gen…\""
+    }
+  ]
+}

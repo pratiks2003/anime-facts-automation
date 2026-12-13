@@ -1,0 +1,2206 @@
+{
+"anime": "Detective Conan",
+"pictures": [
+{
+"id": "p1",
+"url": "https://shikimori.io/system/screenshots/original/3f899aae0a4006d01466c6a9681f3f9443aedcee.jpg?1692063975",
+"source": "Shikimori",
+"h": "8787888e01818393",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Juzo Megure"
+],
+"what": "Inspector Megure and other officers stand in a luxurious hotel lobby.",
+"shot": "wide",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true
+},
+{
+"id": "p2",
+"url": "https://shikimori.io/system/screenshots/original/d6e3aaebfc3d1af0dd203eba31a715a60afda267.jpg?1692063976",
+"source": "Shikimori",
+"h": "333938786a5d3191",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Juzo Megure"
+],
+"what": "Inspector Megure gestures nervously with his hands.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true
+},
+{
+"id": "p3",
+"url": "https://shikimori.io/system/screenshots/original/2d095819e3a1fdbc67b08205673d47f76e75ec5b.jpg?1692063977",
+"source": "Shikimori",
+"h": "63e3e3636263e3c6",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Conan Edogawa"
+],
+"what": "Conan stands in a doorway looking into a room while adults converse.",
+"shot": "medium",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.8
+],
+"described": true
+},
+{
+"id": "p4",
+"url": "https://shikimori.io/system/screenshots/original/df2cbcdeae069b4c70c27cea7e7dee37982be710.jpg?1692063977",
+"source": "Shikimori",
+"h": "c3e1c1f0a0c08284",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Conan Edogawa"
+],
+"what": "Conan talks to an elderly man in a wheelchair in a grand room.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/1d44bd2be35df8d8f2ab7d9676dccb45b3589002.jpg?1692063978",
+"source": "Shikimori",
+"h": "286c6e74f8f87838",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Conan Edogawa"
+],
+"what": "Conan speaks passionately with an excited expression.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/fd1cb2185554c4551e4e5ff03a003bbef08499fb.jpg?1692063979",
+"source": "Shikimori",
+"h": "8183033333323339",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Conan Edogawa",
+"Juzo Megure"
+],
+"what": "Conan points accusingly at someone while Megure watches in the background.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/0534ad027ff1fd6e6f8c2e5bd75eff1259a1d1ba.jpg?1692063980",
+"source": "Shikimori",
+"h": "c63878f9b9999292",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Conan Edogawa"
+],
+"what": "Conan winks and gestures playfully with his hand.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/e18266a86f76f0afcbfd38f80c3fae3212b17298.jpg?1692063981",
+"source": "Shikimori",
+"h": "e6fcf879a5a08687",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A view of a large residential house behind a fence with trees.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/cf350ebca707ac9e7c4398d564ae01dfe45c5435.jpg?1692063981",
+"source": "Shikimori",
+"h": "737373ebe8e8e8b1",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Professor Agasa"
+],
+"what": "Professor Agasa stands amidst debris wearing a technological backpack.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/57bce61e687340b2b196896f648ef51e2686577b.jpg?1692063982",
+"source": "Shikimori",
+"h": "13d2f0e0e3e38b8a",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The exterior storefront of the Mouri Detective Agency building.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/4de6f320d87893ddd482b9f139fcd821fd07205f.jpg?1692063983",
+"source": "Shikimori",
+"h": "a32341495e3c3a72",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ran Mouri"
+],
+"what": "Ran Mouri looks concerned while talking to Kogoro.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/6a582cd4426bedc5a091f40928fc36a4301946d5.jpg?1692063983",
+"source": "Shikimori",
+"h": "b935676667776763",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Kogoro Mouri"
+],
+"what": "Kogoro Mouri leans forward with an angry or frantic expression.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/41331771f744d8adf039b182057731ffd96fc8c4.jpg?1692063984",
+"source": "Shikimori",
+"h": "062666e8c2da9a1a",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ran Mouri",
+"Conan Edogawa"
+],
+"what": "Ran playfully grabs Conan's cheek while he points forward.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/b6fd0940f5b95ed5d1f544dbafeb1f520d2b5f91.jpg?1692063984",
+"source": "Shikimori",
+"h": "90589888c0c040e0",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ran Mouri"
+],
+"what": "Ran Mouri fans herself with a collection of colorful pamphlets.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/a065e08199fa11492d4da506393d7f76cfc73217.jpg?1692063985",
+"source": "Shikimori",
+"h": "34b1140642030222",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A nighttime city skyline view under a full moon.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/71102879b8645e3fe9f37510a2db6e645277e0f6.jpg?1692063985",
+"source": "Shikimori",
+"h": "68313121222e0c1e",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A dark, lonely room with a desk and chair facing a window at night.",
+"shot": "setting",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/a7318996cc48ed117f4ee7ec295d592779df8c3a.jpg?1692063986",
+"source": "Shikimori",
+"h": "94b4763ea6070f07",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Pills lie on a table next to a medicine bottle and a framed photo.",
+"shot": "object",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/3588684f9745daf06856028b46ca5e1e401b147d.jpg?1692063987",
+"source": "Shikimori",
+"h": "d3c9c9d1c6cecac3",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ran Mouri",
+"Ayumi Yoshida"
+],
+"what": "Ran shakes hands with someone while Ayumi and Conan look on.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/865812ad9d176e13eadf33176566c3a819720786.jpg?1692063987",
+"source": "Shikimori",
+"h": "0505048c84848c2c",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man in black leads a family away from a bridge area.",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/78bcebeb969e2d55b1a955711a0c35b0c56fa9a2.jpg?1692063988",
+"source": "Shikimori",
+"h": "c7df7ce0f0f07060",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Vermouth"
+],
+"what": "Vermouth peers through a dark opening with a suspicious look.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/862c10d7ccd2527b72a3210254a52b41b3fb130f.jpg?1692063989",
+"source": "Shikimori",
+"h": "337353c1f0606171",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Heiji Hattori"
+],
+"what": "Heiji Hattori points forward with an intense look in a dark setting.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/af9b40a97b7bc9fde257da31f0fab5827db51318.jpg?1692063989",
+"source": "Shikimori",
+"h": "989990bab3b395c9",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Juzo Megure"
+],
+"what": "Inspector Megure holds a rope with a troubled expression.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/c767c1c3a923564c5357fe25c3fa9ad9ffd60081.jpg?1692063990",
+"source": "Shikimori",
+"h": "393bd99c35337941",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ran Mouri"
+],
+"what": "Ran Mouri looks surprised and startled outdoors at night.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/0b87b20927e388351907f8f7f9b75b1e2d98cdb5.jpg?1692063991",
+"source": "Shikimori",
+"h": "1e7eeeefae6c7879",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ran Mouri"
+],
+"what": "Ran Mouri looks back with concern as someone walks ahead.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/8b172d9d0f39cf2a75cb6282a68190f02b6aa9ff.jpg?1692063991",
+"source": "Shikimori",
+"h": "6d2c2e0c0e030707",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man in a black coat and hat leans against a pillar at night.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/86a88e5eeaf08df1ae7271d6b26356ecdc331cd3.jpg?1692063992",
+"source": "Shikimori",
+"h": "30b4d4c3c3c3f3e3",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A suspicious man in a suit bows while another man in black watches.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/d8ac3cd06703a4d1f2e45ddefd73cc0702b6bba2.jpg?1692063992",
+"source": "Shikimori",
+"h": "9b7b737371985848",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Conan Edogawa"
+],
+"what": "Conan ducks instinctively as someone behind him is targeted by an armed figure.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/c9985d1880cf7754557c10506c283cae86e7eeb8.jpg?1692063993",
+"source": "Shikimori",
+"h": "c3c7a78723e3cbc9",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man in black stands over someone lying on the ground at night while another walks away with a briefcase.",
+"shot": "wide",
+"mood": "dark",
+"period": "Early episodes",
+"quality": "",
+"focus": [
+0.81,
+0.23
+],
+"described": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/99191abdf8ed03c1bec5cbbc82f271e24b2474a0.jpg?1692063993",
+"source": "Shikimori",
+"h": "84b03070d0a3c343",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An open briefcase reveals various capsule pills neatly arranged inside.",
+"shot": "object",
+"mood": "suspicious",
+"period": "Early episodes",
+"quality": "",
+"focus": [
+0.55,
+0.28
+],
+"described": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/da6d3b25a8599276d60ef0d4fd5a8fadeee1c16e.jpg?1692063994",
+"source": "Shikimori",
+"h": "9a92d3f130302468",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Shinichi Kudo"
+],
+"what": "Someone forces a pill into Shinichi Kudo's mouth while he lies on the grass.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Early episodes",
+"quality": "",
+"focus": [
+0.65,
+0.21
+],
+"described": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/b156f00e374c493124ff0420236c414f887c5194.jpg?1692063994",
+"source": "Shikimori",
+"h": "d6f2c2cae2e260e0",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Shinichi Kudo"
+],
+"what": "A shrunken Shinichi sits on the ground at night surrounded by police officers.",
+"shot": "wide",
+"mood": "shocking",
+"period": "Early episodes",
+"quality": "",
+"focus": [
+0.46,
+0.23
+],
+"described": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/dda922a806cab9097d03cd2ef79a01abd1a455cf.jpg?1692063995",
+"source": "Shikimori",
+"h": "8eb8f8f0f0f0b8f0",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Conan Edogawa"
+],
+"what": "Conan Edogawa has a scratch on his face and looks surprised.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "Early episodes",
+"quality": "",
+"focus": [
+0.35,
+0.29
+],
+"described": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/67204d921f0a9b1f6c617c72ce4fc7a827404f83.jpg?1692063996",
+"source": "Shikimori",
+"h": "dfd9b1998090f0f4",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The exterior sign of the Mouri Detective Agency glowing at night.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/4d41913b02f60dd680be93ea55471ec0ed6abac6.jpg?1692063996",
+"source": "Shikimori",
+"h": "e6c6c6cccecfee4c",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Kogoro Mouri"
+],
+"what": "Kogoro Mouri relaxes with his feet up on a messy office desk.",
+"shot": "medium",
+"mood": "casual",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.49
+],
+"described": true
+},
+{
+"id": "p35",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/0/0f/Kogoro_Mouri_%28Transparent%29.png/revision/latest?cb=20220708224633",
+"source": "Fan wiki",
+"h": "0010111000000808",
+"label": "Kogoro Mouri",
+"episode": null,
+"size": [
+1400,
+2800
+],
+"colour": true,
+"who": [
+"Kogoro Mouri"
+],
+"what": "Kogoro Mouri stands wearing a purple suit with his hands in his pockets.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.1
+],
+"described": true
+},
+{
+"id": "p36",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/8/82/Kogoro_Mouri_fifteen_years_ago.png/revision/latest?cb=20260615134714",
+"source": "Fan wiki",
+"h": "2048625870703000",
+"label": "Kogoro Mouri",
+"episode": null,
+"size": [
+1920,
+1440
+],
+"colour": true,
+"who": [
+"Kogoro Mouri"
+],
+"what": "A man looks shocked as he gazes through a window.",
+"shot": "medium",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.45
+],
+"described": true
+},
+{
+"id": "p37",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/d/d6/Infobox_-_Kogoro_Mouri.jpg/revision/latest?cb=20180308084416",
+"source": "Fan wiki",
+"h": "0f0c303034143333",
+"label": "Kogoro Mouri",
+"episode": null,
+"size": [
+800,
+446
+],
+"colour": true,
+"who": [
+"Kogoro Mouri"
+],
+"what": "Kogoro Mouri looks forward with a stern expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.35
+],
+"described": true
+},
+{
+"id": "p38",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/b/b7/Ran_%28Rachel%29_scares_Kogoro_%28Richard%29.png/revision/latest?cb=20170814125203",
+"source": "Fan wiki",
+"h": "cfccdcdcf4fbfaee",
+"label": "Kogoro Mouri",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Kogoro Mouri"
+],
+"what": "Kogoro Mouri has a dramatic dark manifestation behind him with glowing eyes.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.35
+],
+"described": true
+},
+{
+"id": "p39",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/e/ed/Conan%27s_Hint_-_Episode_804.png/revision/latest?cb=20171025181048",
+"source": "Fan wiki",
+"h": "f8e8ecc4cccce4f0",
+"label": "Kogoro Mouri",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kogoro Mouri"
+],
+"what": "Kogoro Mouri adjusts his jacket with Japanese text overlay.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.4
+],
+"described": true
+},
+{
+"id": "p40",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/6/6a/Detective_Conan_Episode_807_.png/revision/latest?cb=20200816195803",
+"source": "Fan wiki",
+"h": "fcfceaf3f3f3f3f2",
+"label": "Kogoro Mouri",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kogoro Mouri"
+],
+"what": "Kogoro Mouri walks forward holding a gun with credit text overlay.",
+"shot": "action",
+"mood": "serious",
+"period": "",
+"quality": "text",
+"focus": [
+0.85,
+0.45
+],
+"described": true
+},
+{
+"id": "p41",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/c/cf/Mouri_family.jpg/revision/latest?cb=20260223132143",
+"source": "Fan wiki",
+"h": "3333510f2666666e",
+"label": "Kogoro Mouri",
+"episode": null,
+"size": [
+1130,
+594
+],
+"colour": true,
+"who": [
+"Kogoro Mouri"
+],
+"what": "Kogoro Mouri stands next to Ran Mouri looking suspicious.",
+"shot": "medium",
+"mood": "suspicious",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.5
+],
+"described": true
+},
+{
+"id": "p42",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/8/82/Kogoro_and_Eri.jpeg/revision/latest?cb=20260603102432",
+"source": "Fan wiki",
+"h": "344ccc8c64c60608",
+"label": "Kogoro Mouri",
+"episode": null,
+"size": [
+735,
+553
+],
+"colour": true,
+"who": [
+"Kogoro Mouri"
+],
+"what": "Two people are eating and talking with chopsticks in a cafeteria.",
+"shot": "medium",
+"mood": "casual",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true
+},
+{
+"id": "p43",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/1/10/Infobox_-_Juzo_Megure.jpg/revision/latest?cb=20180308090148",
+"source": "Fan wiki",
+"h": "f3f1e9e9e9e8e8e8",
+"label": "Inspector Megure",
+"episode": null,
+"size": [
+800,
+447
+],
+"colour": true,
+"who": [
+"Inspector Megure"
+],
+"what": "A scientist-like character stands inside a glowing green containment tube.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p44",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/e/e2/Detective_Conan_Episode_806.png/revision/latest?cb=20200816195021",
+"source": "Fan wiki",
+"h": "93b3b3f3f3e3f1f1",
+"label": "Inspector Megure",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Inspector Megure"
+],
+"what": "Inspector Megure in his signature hat and coat looks sideways.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/0/09/E15._Missing_body_case%2C_STUB_photo.png/revision/latest?cb=20250709165702",
+"source": "Fan wiki",
+"h": "06072bb8b8f8c1d9",
+"label": "Inspector Megure",
+"episode": null,
+"size": [
+1774,
+1334
+],
+"colour": true,
+"who": [
+"Inspector Megure",
+"Conan Edogawa"
+],
+"what": "Conan Edogawa looks panicked and says 'It's gone! The body is gone!'.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "watermark",
+"focus": [
+0.5,
+0.45
+],
+"described": true
+},
+{
+"id": "p46",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/8/80/Infobox_-_Conan_Edogawa.png/revision/latest?cb=20190205090116",
+"source": "Fan wiki",
+"h": "25ed64647c703032",
+"label": "Conan",
+"episode": null,
+"size": [
+3840,
+2160
+],
+"colour": true,
+"who": [
+"Conan"
+],
+"what": "Conan Edogawa smiles with a clever expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p47",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/8/83/Detective_Conan_-_Construction.png/revision/latest?cb=20180517060501",
+"source": "Fan wiki",
+"h": "3333717171713133",
+"label": "Conan",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Conan"
+],
+"what": "A hard hat icon sits above the text 'UNDER CONSTRUCTION'.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p48",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/3/30/Episode_1-2_%28Remastered%29.jpg/revision/latest?cb=20180404011252",
+"source": "Fan wiki",
+"h": "6767e11d3f27271f",
+"label": "Conan",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Conan",
+"Kogoro Mouri"
+],
+"what": "Conan looks up at Kogoro Mouri who looks stressed.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p49",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/a/ad/Infobox_-_Ai_Haibara.png/revision/latest?cb=20190205085934",
+"source": "Fan wiki",
+"h": "400602c17171d1d1",
+"label": "Conan",
+"episode": null,
+"size": [
+3840,
+2160
+],
+"colour": true,
+"who": [
+"Conan",
+"Ai Haibara"
+],
+"what": "Ai Haibara looks up with a neutral expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p50",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/0/0a/Infobox_-_Hiroshi_Agasa.png/revision/latest?cb=20190205090240",
+"source": "Fan wiki",
+"h": "b451d150f0d48606",
+"label": "Conan",
+"episode": null,
+"size": [
+3840,
+2160
+],
+"colour": true,
+"who": [
+"Conan",
+"Professor Agasa"
+],
+"what": "Professor Agasa looks surprised with wide eyes and open mouth.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p51",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/f/fe/Infobox_-_Ran_Mouri.png/revision/latest?cb=20190205092852",
+"source": "Fan wiki",
+"h": "26a263717132f0cc",
+"label": "Conan",
+"episode": null,
+"size": [
+3840,
+2160
+],
+"colour": true,
+"who": [
+"Conan",
+"Ran Mouri"
+],
+"what": "Ran Mouri looks forward with a soft, gentle expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p52",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/9/94/Infobox_-_Shiho_Miyano.png/revision/latest?cb=20210203001904",
+"source": "Fan wiki",
+"h": "1515183c3838e2c7",
+"label": "Conan",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Conan",
+"Ai Haibara"
+],
+"what": "Ai Haibara looks forward with a stern expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true
+},
+{
+"id": "p53",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/1/1b/Infobox_-_Vodka.jpg/revision/latest?cb=20180220083503",
+"source": "Fan wiki",
+"h": "1313333230381010",
+"label": "Conan",
+"episode": null,
+"size": [
+1679,
+941
+],
+"colour": true,
+"who": [
+"Conan"
+],
+"what": "A man in a black hat and sunglasses looks sternly to the side.",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p54",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/8/8d/RanMouribikini.png/revision/latest?cb=20200718132446",
+"source": "Fan wiki",
+"h": "9793fef3b331bbe9",
+"label": "Ran",
+"episode": null,
+"size": [
+1338,
+1703
+],
+"colour": true,
+"who": [
+"Ran"
+],
+"what": "Ran Mouri smiles happily while wearing a floral bikini at the beach.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.25,
+0.75
+],
+"described": true
+},
+{
+"id": "p55",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/0/0a/Conan%27s_Hint_-_Episode_854.png/revision/latest?cb=20171025182213",
+"source": "Fan wiki",
+"h": "e0e8e8ececececf0",
+"label": "Ran",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ran"
+],
+"what": "A stone figure crumbles into dust amidst smoke and debris.",
+"shot": "action",
+"mood": "tense",
+"period": "Shippuden",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p56",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/b/b1/Conan%27s_Hint_-_Episode_887.png/revision/latest?cb=20180114171414",
+"source": "Fan wiki",
+"h": "f0d0d4d4d4ccecf0",
+"label": "Ran",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ran"
+],
+"what": "Two school boys hold up a diary book with Japanese text below.",
+"shot": "medium",
+"mood": "friendly",
+"period": "",
+"quality": "text",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p57",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/d/d5/Detective_Conan_Episode19_10_16.png/revision/latest?cb=20200816200043",
+"source": "Fan wiki",
+"h": "3f363131b1b9be3e",
+"label": "Ran",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ran"
+],
+"what": "Ran Mouri stands outside wearing a green winter coat and carrying a bag.",
+"shot": "",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.55,
+0.75
+],
+"described": true
+},
+{
+"id": "p58",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/f/fa/Detective_Conan_Episode_772.png/revision/latest?cb=20200815155546",
+"source": "Fan wiki",
+"h": "f2b6cdc999193939",
+"label": "Ran",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ran"
+],
+"what": "Ran Mouri looks worried while standing next to someone at an aquarium with English subtitles.",
+"shot": "medium",
+"mood": "worried",
+"period": "",
+"quality": "text",
+"focus": [
+0.85,
+0.75
+],
+"described": true
+},
+{
+"id": "p59",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/5/58/Detective_Conan_Episode_792.png/revision/latest?cb=20200815160215",
+"source": "Fan wiki",
+"h": "0686aaf2f2e2e296",
+"label": "Ran",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ran"
+],
+"what": "Shinichi and Ran walk together outdoors with Shinichi holding a soccer ball.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.65,
+0.5
+],
+"described": true
+},
+{
+"id": "p60",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/8/87/Infobox_-_Detective_Boys.jpg/revision/latest?cb=20190320114005",
+"source": "Fan wiki",
+"h": "646c4d113b2d3414",
+"label": "Detective Boys",
+"episode": null,
+"size": [
+1680,
+937
+],
+"colour": true,
+"who": [
+"Detective Boys",
+"Conan Edogawa",
+"Ai Haibara",
+"Mitsuhiko Tsuburaya",
+"Genta Kojima"
+],
+"what": "The Detective Boys look down from above in a circle.",
+"shot": "group",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p61",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/1/18/Detective_Conan_Episode_807_English_Subbed_Watch_Online_-_Detective_Conan_Episodes_15.08.2020_19_10_18.png/revision/latest?cb=20200816200110",
+"source": "Fan wiki",
+"h": "80808894d4e4e5f0",
+"label": "Detective Boys",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Detective Boys",
+"Ai Haibara",
+"Genta",
+"Mitsuhiko",
+"Ayumi"
+],
+"what": "The Detective Boys stand together indoors with an adult man and Ai Haibara.",
+"shot": "group",
+"mood": "serious",
+"period": "",
+"quality": "text",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p62",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/e/e1/The_detective_boys_find_a_strange_map.png/revision/latest?cb=20150117054443",
+"source": "Fan wiki",
+"h": "fbf7f774c5d171e5",
+"label": "Detective Boys",
+"episode": null,
+"size": [
+1017,
+767
+],
+"colour": true,
+"who": [
+"Detective Boys",
+"Genta",
+"Mitsuhiko",
+"Ayumi"
+],
+"what": "Genta, Mitsuhiko, and Ayumi look closely at something together.",
+"shot": "group",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true
+},
+{
+"id": "p63",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/2/27/Detective_Conan_summer_theme_ending.png/revision/latest?cb=20200815154845",
+"source": "Fan wiki",
+"h": "0c18372f3f3e1f0f",
+"label": "Detective Boys",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Detective Boys"
+],
+"what": "Several young women pose happily in bikinis at the beach with Japanese text.",
+"shot": "group",
+"mood": "cheerful",
+"period": "",
+"quality": "text",
+"focus": [
+0.75,
+0.6
+],
+"described": true
+},
+{
+"id": "p64",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/1/1f/Conan%27s_Hint_-_Episode_867.png/revision/latest?cb=20171025182444",
+"source": "Fan wiki",
+"h": "e8f8c4ccc4ccecf0",
+"label": "Detective Boys",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Detective Boys"
+],
+"what": "A teacup filled with dark tea rests on a saucer over a lace doily.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.56,
+0.48
+],
+"described": true
+},
+{
+"id": "p65",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/8/8a/Conan%27s_Hint_-_Episode_906.png/revision/latest?cb=20200427151033",
+"source": "Fan wiki",
+"h": "f0f8d8dce4cce0f0",
+"label": "Detective Boys",
+"episode": null,
+"size": [
+3840,
+2160
+],
+"colour": true,
+"who": [
+"Detective Boys",
+"Genta",
+"Mitsuhiko",
+"Ayumi"
+],
+"what": "The Detective Boys run excitedly with a stadium tour banner.",
+"shot": "group",
+"mood": "triumphant",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p66",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/a/a7/Detective_Conan_-_Characters.jpg/revision/latest?cb=20180404011147",
+"source": "Fan wiki",
+"h": "d2150c1d450d4f69",
+"label": "Detective Boys",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Detective Boys",
+"Conan Edogawa",
+"Ai Haibara",
+"Ayumi Yoshida",
+"Genta Kojima"
+],
+"what": "Conan stands confidently in front wearing his blue blazer, accompanied by the Detective Boys, Ran, Sonoko, Heiji, and Kazuha against a clear blue sky.",
+"shot": "group",
+"mood": "adventurous",
+"period": "",
+"quality": "",
+"focus": [
+0.57,
+0.21
+],
+"described": true
+},
+{
+"id": "p67",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/6/6b/Infobox_-_Soshi_Okita.png/revision/latest?cb=20190614082810",
+"source": "Fan wiki",
+"h": "6bcbefece8f0f0f8",
+"label": "Soshi",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Soshi",
+"Heiji Hattori"
+],
+"what": "Heiji Hattori smiles widely with a determined look.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p68",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/a/ab/Infobox_-_Genta_Kojima.jpg/revision/latest?cb=20180222090444",
+"source": "Fan wiki",
+"h": "7f337352564ecec0",
+"label": "Genta",
+"episode": null,
+"size": [
+800,
+446
+],
+"colour": true,
+"who": [
+"Genta"
+],
+"what": "Genta smiles cheerfully with a bright expression.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p69",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/5/51/Detective_Conan_Episode_80.png/revision/latest?cb=20200816195440",
+"source": "Fan wiki",
+"h": "6363636ff7632103",
+"label": "Genta",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Genta"
+],
+"what": "A man in traditional robe runs hurriedly carrying a suitcase past a dog.",
+"shot": "action",
+"mood": "funny",
+"period": "",
+"quality": "text",
+"focus": [
+0.75,
+0.5
+],
+"described": true
+},
+{
+"id": "p70",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/c/cc/Infobox_-_Mitsuhiko_Tsuburaya.png/revision/latest?cb=20180222085432",
+"source": "Fan wiki",
+"h": "8f9373e9f1f1f3bb",
+"label": "Mitsuhiko",
+"episode": null,
+"size": [
+800,
+448
+],
+"colour": true,
+"who": [
+"Mitsuhiko",
+"Heiji Hattori"
+],
+"what": "Heiji Hattori looks wide-eyed and surprised outdoors.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p71",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/1/14/Detective_Conan_OVA_09_-_Anime_Clip.jpg/revision/latest?cb=20180601110038",
+"source": "Fan wiki",
+"h": "4965355c5414355c",
+"label": "Mitsuhiko",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Mitsuhiko"
+],
+"what": "A young man and woman are smiling and talking in school uniform.",
+"shot": "medium",
+"mood": "friendly",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p72",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/b/b2/Infobox_-_Ayumi_Yoshida.png/revision/latest?cb=20190205090039",
+"source": "Fan wiki",
+"h": "231331707132f0e0",
+"label": "Ayumi",
+"episode": null,
+"size": [
+1483,
+834
+],
+"colour": true,
+"who": [
+"Ayumi",
+"Ran Mouri"
+],
+"what": "Close-up of Ran smiling with a gentle expression.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p73",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/a/ae/Detective_Conan_Episode_807.png/revision/latest?cb=20200816195708",
+"source": "Fan wiki",
+"h": "6b3f3b3b3b7f7f7f",
+"label": "Ayumi",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ayumi",
+"Ai Haibara"
+],
+"what": "Ai Haibara points her finger sternly while standing in a city setting.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "text",
+"focus": [
+0.35,
+0.7
+],
+"described": true
+},
+{
+"id": "p74",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/7/7e/Detective_Conan_Episode_807_English_Subbed_Watch_Online_-_Detective_Conan_Episodes_15.08.2020_19_10_08.png/revision/latest?cb=20200816195238",
+"source": "Fan wiki",
+"h": "e4e523254543c382",
+"label": "Ayumi",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ayumi",
+"Ai Haibara"
+],
+"what": "Ayumi and Ai Haibara stand outdoors near some rocks looking serious.",
+"shot": "group",
+"mood": "tense",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p75",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/9/94/Detective_Conan_138.png/revision/latest?cb=20200815142423",
+"source": "Fan wiki",
+"h": "c0ccccf0f0c0d494",
+"label": "Ayumi",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ayumi",
+"Detective Boys",
+"Genta",
+"Mitsuhiko",
+"Ai Haibara"
+],
+"what": "The Detective Boys sit closely together on a train, looking tired or asleep.",
+"shot": "group",
+"mood": "tired",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true
+},
+{
+"id": "p76",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/7/79/Edogawa_conan_live_action.jpg/revision/latest?cb=20250403051237",
+"source": "Fan wiki",
+"h": "a60690b099191939",
+"label": "Conan Edogawa",
+"episode": null,
+"size": [
+968,
+1288
+],
+"colour": true,
+"who": [
+"Conan Edogawa"
+],
+"what": "A young boy wearing glasses and a red bow tie poses for a photo.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "photo",
+"focus": [
+0.5,
+0.45
+],
+"described": true
+},
+{
+"id": "p77",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/4/49/Detective_Conan_%28Sub%29_Episode_765.png/revision/latest?cb=20200816194542",
+"source": "Fan wiki",
+"h": "871f179b9f9e9e9a",
+"label": "Conan Edogawa",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Conan Edogawa",
+"Heiji Hattori"
+],
+"what": "Heiji Hattori looks closely at a red smartphone with English subtitles.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "text",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p78",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/d/d7/Detective_Conan_Episode_801.png/revision/latest?cb=20200815142006",
+"source": "Fan wiki",
+"h": "1f1f2b2b60705c68",
+"label": "Conan Edogawa",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Conan Edogawa",
+"Heiji Hattori"
+],
+"what": "Heiji Hattori sweats nervously while looking aside.",
+"shot": "close-up",
+"mood": "nervous",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p79",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/2/24/Episode_750_opening.png/revision/latest?cb=20200815095952",
+"source": "Fan wiki",
+"h": "f0e0c4f2cfc9c9ec",
+"label": "Conan Edogawa",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Conan Edogawa"
+],
+"what": "Conan Edogawa has a dramatic anime reaction with red lines and Japanese text overlay.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "text",
+"focus": [
+0.6,
+0.5
+],
+"described": true
+},
+{
+"id": "p80",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/b/b5/Detective_conan_img_02.png/revision/latest?cb=20260115004115",
+"source": "Fan wiki",
+"h": "60c0c3f110b09090",
+"label": "Conan Edogawa",
+"episode": null,
+"size": [
+736,
+1085
+],
+"colour": true,
+"who": [
+"Conan Edogawa"
+],
+"what": "Conan Edogawa points forward aggressively with a confident smile.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "cover",
+"focus": [
+0.75,
+0.4
+],
+"described": true
+},
+{
+"id": "p81",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/4/49/Ran_Mouri_manga.png/revision/latest?cb=20220927010207",
+"source": "Fan wiki",
+"h": "2c2e31353e9b372f",
+"label": "Ran Mouri",
+"episode": null,
+"size": [
+466,
+857
+],
+"colour": false,
+"who": [
+"Ran Mouri"
+],
+"what": "Ran Mouri wears a duffel coat and carries a shoulder bag in manga art style.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p82",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/d/da/Kaito_Kuroba_%28Transparent%29.png/revision/latest?cb=20220708220927",
+"source": "Fan wiki",
+"h": "60e2e0e0d0d0d098",
+"label": "Kaito Kuroba",
+"episode": null,
+"size": [
+1220,
+2164
+],
+"colour": true,
+"who": [
+"Kaito Kuroba"
+],
+"what": "A young man in a dark gakuran uniform points his hand upwards.",
+"shot": "",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.25,
+0.5
+],
+"described": true
+},
+{
+"id": "p83",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/f/f1/KaitoKid_KaitoKuroba.jpg/revision/latest?cb=20200825112114",
+"source": "Fan wiki",
+"h": "0f0f17178c0c0e0f",
+"label": "Kaito Kuroba",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kaito Kuroba"
+],
+"what": "A replica of Luffy's straw hat with a red band and hanging chin strap.",
+"shot": "object",
+"mood": "neutral",
+"period": "",
+"quality": "photo",
+"focus": [
+0.5,
+0.3
+],
+"described": true
+}
+],
+"people": [
+"Kogoro Mouri",
+"Eiichi Hachikata",
+"Inspector Megure",
+"Conan",
+"Ran",
+"Hanano Sadakane",
+"Professor Agasa",
+"Detective Boys",
+"Soshi",
+"Shinnosuke",
+"Osamu Oyama",
+"Kommissar Megure",
+"Genta",
+"Mitsuhiko",
+"Ayumi",
+"Conan Edogawa",
+"Ran Mouri",
+"Kogorou Mouri",
+"Kaito Kuroba"
+],
+"episodes": [
+1223
+],
+"general": true,
+"next": 84,
+"updated": "2026-12-13T06:45:26Z"
+}

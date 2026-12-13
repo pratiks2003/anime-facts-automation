@@ -424,7 +424,7 @@
         "episode": 10,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 10 Discussion",
         "replies": 6,
-        "views": 244,
+        "views": 245,
         "top": [
           "just leave the planet atp, kotobuki 😭🥀",
           ">\"I didn't get a good look...\" *Ume lied as easily as he breathed*",
@@ -1648,8 +1648,15 @@
       "last_episode": 161,
       "last_aired_at": 1796982900,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 161,
+      "latest_facts": 5,
+      "beats": [
+        "Navi and Ditto wake up alone on the island",
+        "The episode centers on Navi, Ditto, and memories of the team",
+        "Ditto uses Transform during the island journey",
+        "The island trek becomes a test of survival and resourcefulness",
+        "Kyogre appears at the climax"
+      ],
       "adaptation": null
     },
     {
@@ -1736,8 +1743,16 @@
       "last_episode": 11,
       "last_aired_at": 1797076800,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 11,
+      "latest_facts": 6,
+      "beats": [
+        "Romelia's party defeats the Demon King",
+        "Henri's charge makes the fight harder",
+        "Romelia is blamed after the battle",
+        "Henri breaks their engagement",
+        "Romelia is shut out and returns home",
+        "Her family greets her coldly"
+      ],
       "adaptation": null
     },
     {
@@ -1776,8 +1791,16 @@
       "last_episode": 12,
       "last_aired_at": 1797080400,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 12,
+      "latest_facts": 6,
+      "beats": [
+        "Uncertainty over the man's identity",
+        "His condition is treated like an illness caused by Fia",
+        "His future role around Fia is unclear",
+        "A local saint helps divert attention from Fia",
+        "Thanks could be directed to the Great Saint from 300 years ago",
+        "The Red Shields once handled the bodyguard duty"
+      ],
       "adaptation": null
     },
     {
@@ -1814,8 +1837,15 @@
       "last_episode": 11,
       "last_aired_at": 1796905800,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 11,
+      "latest_facts": 5,
+      "beats": [
+        "Episode 11 materials are released",
+        "Kurumi is a college student in a money game story",
+        "Kurumi enters FX trading",
+        "Her goal is tied to her late mother’s loss",
+        "The anime is airing and streaming weekly"
+      ],
       "adaptation": null
     },
     {
@@ -2643,7 +2673,19 @@
       "show": "FX Fighter Kurumi-chan",
       "episode": 11,
       "aired_at": 1796905800,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "searched_at": "2026-12-13T12:40:20+00:00",
+      "searches": 1,
+      "search_result": "found: times.abema.tv (found by Exa)",
+      "facts": [
+        "FFKC-001",
+        "FFKC-002",
+        "FFKC-003",
+        "FFKC-004",
+        "FFKC-005"
+      ],
+      "url": "https://times.abema.tv/en/articles/-/10295318",
+      "source": "times.abema.tv (found by Exa)"
     },
     "206401:10": {
       "show": "FX Fighter Kurumi-chan",
@@ -2679,7 +2721,19 @@
       "show": "Pokémon Horizons: The Series",
       "episode": 161,
       "aired_at": 1796982900,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "searched_at": "2026-12-13T12:40:20+00:00",
+      "searches": 1,
+      "search_result": "found: www.altbollywood.com (found by Exa)",
+      "facts": [
+        "PMHT-001",
+        "PMHT-002",
+        "PMHT-003",
+        "PMHT-004",
+        "PMHT-005"
+      ],
+      "url": "https://www.altbollywood.com/post/pok%C3%A9mon-horizons-episode-161-explained-why-navi-and-ditto-encounter-kyogre-on-the-island",
+      "source": "www.altbollywood.com (found by Exa)"
     },
     "178083:11": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -2849,13 +2903,39 @@
       "show": "Romelia War Chronicle",
       "episode": 11,
       "aired_at": 1797076800,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "searched_at": "2026-12-13T12:40:20+00:00",
+      "searches": 1,
+      "search_result": "found: nichedb.dev (found by Exa)",
+      "facts": [
+        "RWC-009",
+        "RWC-010",
+        "RWC-011",
+        "RWC-012",
+        "RWC-013",
+        "RWC-014"
+      ],
+      "url": "https://nichedb.dev/i/434167941",
+      "source": "nichedb.dev (found by Exa)"
     },
     "187402:12": {
       "show": "A Tale of the Secret Saint",
       "episode": 12,
       "aired_at": 1797080400,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "searched_at": "2026-12-13T12:40:20+00:00",
+      "searches": 1,
+      "search_result": "found: www.anisearch.de (found by Exa)",
+      "facts": [
+        "ATOT-001",
+        "ATOT-002",
+        "ATOT-003",
+        "ATOT-004",
+        "ATOT-005",
+        "ATOT-006"
+      ],
+      "url": "https://www.anisearch.de/anime/20325,tensei-shita-daiseijo-wa-seijo-de-aru-koto-o-hitakakusu/forum/thread/60402,episode-12-a-tale-of-the-secret-saint",
+      "source": "www.anisearch.de (found by Exa)"
     },
     "195571:10": {
       "show": "The Vermilion Mask",
@@ -2902,9 +2982,15 @@
       "episode": 11,
       "aired_at": 1797148800,
       "tried_at": "2026-12-13T09:40:39+00:00"
+    },
+    "186541:11": {
+      "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "episode": 11,
+      "aired_at": 1797165000,
+      "tried_at": "2026-12-13T12:40:20+00:00"
     }
   },
-  "updated_at": "2026-12-13T12:38:51+00:00",
+  "updated_at": "2026-12-13T12:40:20+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -2927,7 +3013,7 @@
     "185756:11": {
       "show": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
       "episode": 11,
-      "tried_at": "2026-12-11T07:18:57+00:00",
+      "tried_at": "2026-12-13T12:40:20+00:00",
       "searched_at": "2026-12-11T07:18:57+00:00",
       "searches": 1,
       "facts": [],
@@ -2985,7 +3071,7 @@
     "212888:11": {
       "show": "Overgeared",
       "episode": 11,
-      "tried_at": "2026-12-11T10:57:57+00:00"
+      "tried_at": "2026-12-13T12:40:20+00:00"
     },
     "235:1222": {
       "show": "Detective Conan",
@@ -2997,7 +3083,7 @@
     "180136:24": {
       "show": "The Exiled Heavy Knight Knows How to Game the System",
       "episode": 24,
-      "tried_at": "2026-12-11T10:57:57+00:00"
+      "tried_at": "2026-12-13T12:40:20+00:00"
     },
     "191656:9": {
       "show": "Even the Student Council Has Its Holes!",
@@ -3044,7 +3130,7 @@
     "213805:11": {
       "show": "The Ramparts of Ice Season 2",
       "episode": 11,
-      "tried_at": "2026-12-11T17:39:41+00:00",
+      "tried_at": "2026-12-13T12:40:20+00:00",
       "searched_at": "2026-12-11T17:39:41+00:00",
       "searches": 1
     },
@@ -3296,7 +3382,10 @@
     },
     "209872:11": {
       "show": "Ranma1/2 (2024) Season 3",
-      "episode": 11
+      "episode": 11,
+      "tried_at": "2026-12-13T12:40:20+00:00",
+      "searched_at": "2026-12-13T12:40:20+00:00",
+      "searches": 1
     },
     "189123:10": {
       "show": "Blue Box Season 2",
@@ -3317,22 +3406,37 @@
       "show": "Aoashi Season 2",
       "episode": 11,
       "tried_at": "2026-12-13T09:40:39+00:00"
+    },
+    "186541:11": {
+      "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "episode": 11,
+      "tried_at": "2026-12-13T12:40:20+00:00"
     }
   },
   "last_run": {
-    "at": "2026-12-13T12:38:51+00:00",
-    "only": "Blue Box Season 2",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-13T12:40:20+00:00",
+    "only": null,
+    "ingested": {
+      "Pokémon Horizons: The Series ep 161": 5,
+      "Romelia War Chronicle ep 11": 6,
+      "A Tale of the Secret Saint ep 12": 6,
+      "FX Fighter Kurumi-chan ep 11": 5
+    },
+    "searched": [
+      "Pokémon Horizons: The Series ep 161: 5 facts from www.altbollywood.com (found by Exa)",
+      "Romelia War Chronicle ep 11: 6 facts from nichedb.dev (found by Exa)",
+      "A Tale of the Secret Saint ep 12: 6 facts from www.anisearch.de (found by Exa)",
+      "FX Fighter Kurumi-chan ep 11: 5 facts from times.abema.tv (found by Exa)"
+    ],
     "search_budget": {
       "day": "2026-12-13",
-      "used": 14
+      "used": 18
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-13",
-    "used": 14
+    "used": 18
   },
   "bridges": {
     "updated_at": "2026-12-12T22:29:57+00:00",

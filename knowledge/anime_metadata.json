@@ -670,6 +670,60 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Pokémon Horizons: The Series",
+      "aliases": [
+        "Orizzonti Pokémon: La serie",
+        "Pocket Monsters (2023)",
+        "Pocket Monsters: Liko to Roy no Tabidachi (ポケットモンスター リコとロイの旅立ち)",
+        "Pocket Monsters: Mega Voltage (ポケットモンスター メガボルテージ)",
+        "Pocket Monsters: Rayquaza Rising (ポケットモンスター レックウザ ライジング)",
+        "Pocket Monsters: Terapagos no Kagayaki (ポケットモンスター テラパゴスのかがやき)",
+        "Pocket Monsters: Terastal Debut (ポケットモンスター テラスタルデビュー)",
+        "Pokémon (2023)",
+        "Pokémon Horisonter: Serien",
+        "Pokémon Horizontes: A Série",
+        "Pokémon Horyzonty: Seria",
+        "Pokémon Yeni Ufuklar: Dizi",
+        "Pokémon: Taivaanranta - Sarja",
+        "โปเกมอน เดอะซีรีส์ สุดขอบฟ้า"
+      ],
+      "anilist_id": 158871,
+      "knowledge_file": "pok_mon_horizons_the_series.jsonl",
+      "id_prefix": "PMHT",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "A Tale of the Secret Saint",
+      "aliases": [
+        "Daiseijo",
+        "Tensei shita Dai Seijo wa, Seijo de Aru Koto wo Hita Kakusu",
+        "สตรีศักดิ์สิทธิ์เกิดใหม่ แต่ไม่ขอบอกใครนะคะ",
+        "大聖女"
+      ],
+      "anilist_id": 187402,
+      "knowledge_file": "a_tale_of_the_secret_saint.jsonl",
+      "id_prefix": "ATOT",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "FX Fighter Kurumi-chan",
+      "aliases": [
+        "FX Senshi Kurumi-chan",
+        "Kurumi si Pejuang Forex",
+        "คุรุมิจัง นักสู้ FX"
+      ],
+      "anilist_id": 206401,
+      "knowledge_file": "fx_fighter_kurumi_chan.jsonl",
+      "id_prefix": "FFKC",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

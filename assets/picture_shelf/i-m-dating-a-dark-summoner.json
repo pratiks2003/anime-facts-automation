@@ -1,0 +1,127 @@
+{
+"anime": "I'm Dating a Dark Summoner",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/-YCols5lYow/maxres1.jpg",
+"source": "AniList",
+"h": "e0d292795149f0f0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A title card displaying the series title with Japanese text.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.25,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/-YCols5lYow/maxres2.jpg",
+"source": "AniList",
+"h": "581d3c38e4e243c6",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Roni Gardihaus",
+"Eury Lililala"
+],
+"what": "Roni Gardihaus shouts in panic while Eury Lililala stands calmly behind him.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/-YCols5lYow/maxres3.jpg",
+"source": "AniList",
+"h": "34cccccccccecccc",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Haru Parvain"
+],
+"what": "Haru Parvain looks surprised with wide eyes in an indoor setting.",
+"shot": "medium",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/-YCols5lYow/maxresdefault.jpg",
+"source": "AniList",
+"h": "a363b7d6ece86899",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Imp",
+"Eury Lililala",
+"Amona Jeane"
+],
+"what": "A collage showing Imp, Eury Lililala, and Amona Jeane in different panels.",
+"shot": "group",
+"mood": "playful",
+"period": "",
+"quality": "collage",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Amona Jeane",
+"Roni Gardihaus",
+"Imp",
+"Eury Lililala",
+"Haru Parvain"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 5,
+"updated": "2026-12-13T18:41:53Z"
+}

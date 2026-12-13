@@ -111,6 +111,7 @@ def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) ->
                       "emotion": " ".join(str(ln.get("emotion") or "").split())[:120],
                       "character": str(ln.get("character") or d.get("from") or "").strip()[:60],
                       "moment": " ".join(str(ln.get("moment") or "").split())[:160],
+                      "picture": str(ln.get("picture") or "").strip()[:12],
                       "fact_ids": ids, "kind": kind})
     if not MIN_LINES <= len(lines) <= MAX_LINES:
         raise LetterError(f"{len(lines)} lines; a letter has {MIN_LINES} to {MAX_LINES}")

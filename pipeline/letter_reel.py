@@ -195,6 +195,8 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
                 found = research(letter["from"], letter["to"])
             except Exception as exc:
                 log(f"character research unavailable ({type(exc).__name__}: {str(exc)[:120]}); writing from the episode facts")
+            if found and found.get("pictures"):
+                request["pictures"] = found["pictures"]   # the shelf now holds the two characters' own pictures too
             if found and found.get("facts"):
                 researched = True
                 request["facts"] = list(request.get("facts") or []) + found["facts"]
@@ -584,7 +586,6 @@ def generate(args, sf) -> int:
     log(f"plan: a letter about {plan.anime} from {len(plan.facts)} verified facts")
 
     # 2. the letter (agents)
-    stage("Writing the letter", f"{plan.anime}: the Letter Writer and the Critic")
     try:
         songs = scout(sf)
     except Exception as exc:
@@ -596,11 +597,30 @@ def generate(args, sf) -> int:
               "characters": f.get("characters") or [], "spoiler": f.get("spoiler_level") or "",
               "source_type": f.get("source_type"), "source_url": f.get("source_url"),
               "verified": f.get("verified")} for f in plan.facts]
+    # pictures first (owner, 13 Dec): the show's shelf is stocked before the letter, and the writer pictures each line
+    # with a picture we really have, instead of a moment the render then has to hunt for
+    from video.letters import shelf as picture_shelf
+    from video.reject_list import shared as rejected
+
+    stage("Pictures", "Stocking the show's picture shelf before the letter is written")
+    gemini = Gemini.from_env()
+    episode_no = plan.episode.get("number") if isinstance(plan.episode, dict) else None
+    named = list(dict.fromkeys(c for f in plan.facts for c in (f.get("characters") or []) if c))
+    recent_pics = recent_pictures(sf, limit=20, exclude=cid)
+    try:
+        shelf = picture_shelf.stock(plan.anime, OUTPUT / cid / "shelf", gemini, people=named,
+                                    episode=plan.episode if isinstance(plan.episode, dict) else None)
+    except Exception as exc:
+        log(f"picture shelf unavailable ({type(exc).__name__}: {str(exc)[:160]})")
+        shelf = picture_shelf.load(plan.anime)
+    bad_pictures = rejected()
+    shelf_menu = picture_shelf.menu(shelf, named, episode_no, recent_pics, bad_pictures)
+    log(f"picture shelf: {len(shelf.get('pictures') or [])} pictures, {len(shelf_menu)} offered to the writer")
+    stage("Writing the letter", f"{plan.anime}: the Letter Writer and the Critic")
     request = {"anime": plan.anime, "plan": {k: directive.get(k) for k in ("topic", "notes", "fix_notes", "hooks", "share_reason") if directive.get(k)},
                "facts": facts, "episode": plan.episode, "context": (plan.context or "")[:3000], "recent": recent,
                "forms": FORMS, "kinds": [{"kind": k, "what": KIND_NOTES.get(k, "")} for k in KINDS], "songs": songs[:40], "music_moods": LIBRARY_MOODS,
-               "voices": classic_voices(), "narrators": narrators(sf)}
-    episode_no = plan.episode.get("number") if isinstance(plan.episode, dict) else None
+               "voices": classic_voices(), "narrators": narrators(sf), "pictures": shelf_menu}
 
     researched: dict = {}
 
@@ -611,6 +631,13 @@ def generate(args, sf) -> int:
         found = character_research(sf, plan.anime, a, b, episode_no)
         researched["file"] = (found or {}).get("file") or {}
         researched["facts"] = (found or {}).get("facts") or []
+        nonlocal shelf
+        try:
+            shelf = picture_shelf.stock(plan.anime, OUTPUT / cid / "shelf", gemini, people=[a, b])
+            if found is not None:
+                found = dict(found, pictures=picture_shelf.menu(shelf, [a, b] + named, episode_no, recent_pics, bad_pictures))
+        except Exception as exc:
+            log(f"pictures of {a} and {b} unavailable ({type(exc).__name__}: {str(exc)[:120]})")
         return found
 
     try:
@@ -646,8 +673,7 @@ def generate(args, sf) -> int:
     log(f"voice: {voice.engine} {voice.voice}" + (f" (after: {' | '.join(voice.notes)})" if voice.notes else ""))
     if voice.engine == "gemini" and not same:
         keep_narrator(sf, gender, voice.voice)
-    stage("Pictures", "Story fit first, then quality; never a picture used before")
-    gemini = Gemini.from_env()
+    stage("Pictures", "The pictures the writer chose from the shelf")
     # like a story: each line shows who it is about, and cuts to a person as their name is spoken (owner, 12 Dec)
     from video.letters.pictures import beats
 
@@ -655,8 +681,13 @@ def generate(args, sf) -> int:
     cast += [c.get("name") for c in (researched.get("file") or {}).get("characters") or []]
     shots = beats(letter, [c for c in cast if c])
     log("pictures: " + " | ".join(f"line {b['line'] + 1}{'@' + str(b['word']) if b['word'] else ''} {b['who']}" for b in shots))
-    pictures = choose(letter, plan.anime, work / "pictures", gemini, recent_pictures(sf, limit=20, exclude=cid),
-                      extra_records=plan.extra_records, shots=shots)
+    try:
+        pictures, shots = picture_shelf.pick(letter, shots, shelf, work / "pictures", recent_pics, bad_pictures)
+        log("pictures from the shelf: " + " | ".join(f"{p['shelf_id']} {p['what'][:50]}" for p in pictures))
+    except LookupError as exc:   # the shelf is empty or used up: the old search over every source, once
+        log(f"{exc}; searching every source instead")
+        pictures = choose(letter, plan.anime, work / "pictures", gemini, recent_pics,
+                          extra_records=plan.extra_records, shots=shots)
     for line in letter["lines"]:
         line["cuts"] = []
     for k, b in enumerate(shots):

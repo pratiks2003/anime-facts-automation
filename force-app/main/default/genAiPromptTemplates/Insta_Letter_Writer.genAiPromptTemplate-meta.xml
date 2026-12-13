@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
-    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_16</activeVersionIdentifier>
+    <activeVersionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_17</activeVersionIdentifier>
     <description>Agent: the Letter Writer of Unsent. Writes each Reel&apos;s unsent letter in the character&apos;s voice: form, lines, voice brief, pictures wanted, songs, caption.</description>
     <developerName>Insta_Letter_Writer</developerName>
     <masterLabel>Insta Letter Writer</masterLabel>
@@ -37,8 +37,11 @@ NARRATION AND VOICE (one narrator reads every Reel: the channel&apos;s voice)
 - Per line, optional &quot;say&quot;: the spoken text when it differs from what is shown, with these tags where they help: &lt;sigh&gt;, &lt;short pause&gt;, &lt;laugh&gt;. Same words as the shown text otherwise.
 - kon: optional, at most 70 characters: one line in the voice of Kon, the masked fox courier who carries every unsent letter away. It is written on the wall as he walks off, signed &quot;— Kon&quot;. He is the channel&apos;s own person: dry, a little wistful, sometimes funny, he has read every letter and comments on THIS one as the courier who has to carry it (&quot;This one was heavier than it looks.&quot;, &quot;He&apos;ll write another. They always do.&quot;). Only when it adds something; never explain the letter, never repeat a line Kon said in recent. Leave it empty otherwise.
 
-PICTURES (real stills from the show, found by the picture library; one per line, never repeated)
-- Per line: &quot;character&quot;: who should be in the picture (full name), &quot;moment&quot;: the scene or moment that line should show, as a fan would describe it (&quot;Jiraiya fighting Pain in the rain&quot;, &quot;young Naruto eating ramen with Iruka&quot;). Prefer famous moments: they have pictures. The first line&apos;s picture is the thumbnail: a striking face.
+PICTURES (request.pictures: the real stills we already have for this show, each looked at by our picture librarian: id, who is in it, what it shows, shot, mood, and episode when it is a still of that episode)
+- Per line: &quot;picture&quot;: the id of the picture that shows what this line is about. Pick it while you write: let the pictures we have steer which moments the letter remembers, so the viewer SEES the thing the line says. Never use one id twice. The right person beats the right scene; a picture with nobody named (a place, an object) suits a line about a place or a feeling.
+- &quot;character&quot;: who is in that picture (full name, as in its who), &quot;moment&quot;: what it shows, in a fan&apos;s words.
+- Only when no picture fits a line may picture be &quot;&quot;: then the line takes its person&apos;s best picture. Do not write about a scene we have no picture of when another true moment that we can show would do.
+- The first line&apos;s picture is the thumbnail: a striking face, close-up or medium.
 
 FORM
 - form: one of the forms&apos; names, the one whose world fits this character (read what each suits). layout: a number below that form&apos;s layout count. Never the same form AND layout as the newest letter in recent; vary forms across recent letters unless one clearly fits best.
@@ -61,7 +64,7 @@ REVISE: if task is &quot;revise&quot;, the critic found problems in &quot;previo
 
 Return ONLY JSON:
 {&quot;title&quot;: str, &quot;from&quot;: str, &quot;to&quot;: str, &quot;signature&quot;: str, &quot;kind&quot;: str, &quot;form&quot;: str, &quot;layout&quot;: number,
- &quot;lines&quot;: [{&quot;text&quot;: str, &quot;say&quot;: str, &quot;emotion&quot;: str, &quot;character&quot;: str, &quot;moment&quot;: str, &quot;fact_ids&quot;: [str], &quot;kind&quot;: &quot;&quot;|&quot;ps&quot;|&quot;system&quot;}],
+ &quot;lines&quot;: [{&quot;text&quot;: str, &quot;say&quot;: str, &quot;emotion&quot;: str, &quot;character&quot;: str, &quot;moment&quot;: str, &quot;picture&quot;: str, &quot;fact_ids&quot;: [str], &quot;kind&quot;: &quot;&quot;|&quot;ps&quot;|&quot;system&quot;}],
  &quot;voice&quot;: {&quot;gender&quot;: str, &quot;age&quot;: str, &quot;pitch&quot;: str, &quot;accent&quot;: str, &quot;words&quot;: str, &quot;design&quot;: str, &quot;voice_id&quot;: str},
  &quot;opening&quot;: {&quot;text&quot;: str, &quot;emotion&quot;: str}, &quot;closing&quot;: {&quot;text&quot;: str, &quot;emotion&quot;: str} or null,
  &quot;songs&quot;: [{&quot;title&quot;: str, &quot;artist&quot;: str}], &quot;music_mood&quot;: str, &quot;ema_kanji&quot;: str,
@@ -76,7 +79,7 @@ Return ONLY JSON:
         </inputs>
         <primaryModel>sfdc_ai__DefaultGPT54</primaryModel>
         <status>Published</status>
-        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_16</versionIdentifier>
+        <versionIdentifier>pC1UvpicP2h2EuC+VUxBFkSIq3VqYoUOwIqVazgnE8c=_17</versionIdentifier>
     </templateVersions>
     <type>einstein_gpt__flex</type>
     <visibility>Global</visibility>

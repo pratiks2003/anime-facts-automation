@@ -199,8 +199,11 @@ def source_for(path: Optional[str]) -> Optional[dict]:
     return dict(_SOURCES[str(path)]) if path and str(path) in _SOURCES else None
 
 
-def describe(paths: List[str], gemini, anime: str, max_calls: int = MAX_DESCRIBE_CALLS) -> int:
-    """Describe every picture we have never seen (contact sheets, 72 a call). Returns how many were described now."""
+def describe(paths: List[str], gemini, anime: str, max_calls: int = MAX_DESCRIBE_CALLS,
+             hints: Optional[Dict[str, str]] = None, cast: Iterable[str] = ()) -> int:
+    """Describe every picture we have never seen (contact sheets, 72 a call). Returns how many were described now.
+    `hints`: path -> where it came from ("from Ran Mouri's gallery"); `cast`: the show's characters. Both help Gemini
+    name lesser-known characters, which it otherwise leaves out (13 Dec: most Magical Explorer pictures had none)."""
     from .picture_ranker import COLS, TILE, contact_sheets, memory
     from .visual_qa import jpeg_part
 
@@ -220,7 +223,15 @@ def describe(paths: List[str], gemini, anime: str, max_calls: int = MAX_DESCRIBE
         if start // PER_CALL >= max_calls or gemini is None:
             break
         batch = new[start:start + PER_CALL]
-        parts = [{"text": DESCRIBE_PROMPT.format(anime=anime)}]
+        prompt = DESCRIBE_PROMPT.format(anime=anime)
+        names = [c for c in dict.fromkeys(cast or ()) if c][:40]
+        if names:
+            prompt += "\nCharacters of this show (name them when you see them): " + ", ".join(names) + "."
+        noted = [f"{n + 1}: {hints[p]}" for n, (p, _) in enumerate(batch) if hints and hints.get(p)]
+        if noted:
+            prompt += ("\nWhere some pictures came from (a hint, not proof: name the person only if the picture shows "
+                       "them): " + "; ".join(noted) + ".")
+        parts = [{"text": prompt}]
         for k, sheet in enumerate(contact_sheets([(n + 1, p) for n, (p, _) in enumerate(batch)])):
             parts.append({"text": f"Contact sheet {k + 1}"})
             parts.append(jpeg_part(sheet, width=COLS * TILE))

@@ -151,7 +151,7 @@ class FandomWiki:
             candidates = self.page_images(title)
             if len(candidates) < limit * 2:  # character pages keep most pictures on subpages
                 seen = {c["url"] for c in candidates}
-                for sub in ("Gallery", "Abilities and Powers", "History", "Personality and Relationships"):
+                for sub in ("Gallery", "Image Gallery", "Images", "Abilities and Powers", "History", "Personality and Relationships"):
                     try:
                         for c in self.page_images(f"{title}/{sub}"):
                             if c["url"] not in seen:

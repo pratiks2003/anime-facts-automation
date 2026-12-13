@@ -23,7 +23,7 @@ concurrency:
 jobs:
   desk:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
@@ -45,14 +45,26 @@ jobs:
           IN_CALLS: ${{ inputs.calls || '8' }}
         run: python -m pipeline.episodes --only "$IN_ONLY" --max-llm-calls "$IN_CALLS"
 
+      - name: Stock the picture shelves of shows with a new episode
+        if: always()
+        continue-on-error: true
+        env:  # Gemini describes each new picture once (video/letters/shelf.py); the Reel then writes to those pictures
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          REEL_ID: SHELF-${{ github.run_id }}
+        run: |
+          pip install -q "$(grep '^pillow' requirements.txt)" "$(grep '^numpy' requirements.txt)"
+          python -m video.letters.shelf --max-shows 3
+
       - name: Commit new verified knowledge
         if: always()
         run: |
-          if [ -n "$(git status --porcelain knowledge/)" ]; then
+          if [ -n "$(git status --porcelain knowledge/ assets/picture_shelf/ assets/picture_memory/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add knowledge/
-            git commit -m "Episode desk: season snapshot and newest episode facts"
+            git add knowledge/ assets/picture_shelf/ assets/picture_memory/
+            git commit -m "Episode desk: season snapshot, newest episode facts and picture shelves"
             for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done
           fi
 

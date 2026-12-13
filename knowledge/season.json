@@ -90,7 +90,7 @@
         "episode": 11,
         "thread": "[Spoilers] The Apothecary Diaries Season 3 - Episode 11 Discussion ",
         "replies": 16,
-        "views": 583,
+        "views": 588,
         "top": [
           "Maybe just a theory, but Rikuson seems to know exactly what he is doing and that is to rile Jinshi up. Lahan himself incited MaoMao to have kids with Jinshi and it seems like they ",
           "basen, the goat",
@@ -146,7 +146,7 @@
         "episode": 11,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 11 Discussion ",
         "replies": 10,
-        "views": 234,
+        "views": 238,
         "top": [
           "While so far this season has been great, I just have this little annoyance I cant get rid of. The background music that they choose just doesn't fit the fights. Like why is classic",
           "Yami is back in action! Let the kicking of the @$$ begin!",
@@ -368,7 +368,7 @@
         "episode": 10,
         "thread": "[Spoilers] Firefly Wedding - Episode 10 Discussion",
         "replies": 3,
-        "views": 127,
+        "views": 129,
         "top": [
           "Honestly, I just had to think about this while watching the episode, but I think the discourse from last episode's discussion is so nonsensical imo. \"Oh, this is dangerous because "
         ]
@@ -424,7 +424,7 @@
         "episode": 10,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 10 Discussion",
         "replies": 6,
-        "views": 247,
+        "views": 253,
         "top": [
           "just leave the planet atp, kotobuki 😭🥀",
           ">\"I didn't get a good look...\" *Ume lied as easily as he breathed*",
@@ -606,9 +606,11 @@
       "fan_talk": {
         "episode": 10,
         "thread": "[Spoilers] Blue Box Season 2 – Episode 10 Discussion",
-        "replies": 0,
-        "views": 16,
-        "top": []
+        "replies": 1,
+        "views": 26,
+        "top": [
+          "If I heard the word nationals one more time.."
+        ]
       },
       "told_episode": 10,
       "latest_facts": 6,
@@ -661,7 +663,7 @@
         "episode": 11,
         "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 11 Discussion ",
         "replies": 22,
-        "views": 647,
+        "views": 648,
         "top": [
           "Miki's expression also changes in the ED omg!! Her voice acting at the river scene got me bawling daaamn",
           "Now that our two couples have finally found happiness, I can say that this run of episodes is excellent in every way, and my appreciation for the anime has skyrocketed. The kiss be",
@@ -811,8 +813,14 @@
       "last_episode": 10,
       "last_aired_at": 1796831100,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 10,
+      "latest_facts": 4,
+      "beats": [
+        "Shadow Worlds have devastated humanity",
+        "Six heroes make a last stand",
+        "Desir is sent back 13 years",
+        "Desir gains a chance to change history"
+      ],
       "adaptation": null
     },
     {
@@ -1882,8 +1890,13 @@
       "last_episode": 10,
       "last_aired_at": 1797064200,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 10,
+      "latest_facts": 3,
+      "beats": [
+        "The page shifts into general site sections",
+        "Listed items are unrelated news articles",
+        "The only Vermilion Mask mention is a separate event article"
+      ],
       "adaptation": null
     },
     {
@@ -1919,8 +1932,17 @@
       "last_episode": 1365,
       "last_aired_at": 1797060600,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 1365,
+      "latest_facts": 7,
+      "beats": [
+        "Viewer is on Episode 1365",
+        "Series follows Shin Nohara's antics",
+        "Family and community are part of the setting",
+        "Humor comes from Shin's language and behavior",
+        "Typical gag confuses his parents",
+        "Example of the phrase mix-up",
+        "The anime shifted away from the original manga"
+      ],
       "adaptation": null
     },
     {
@@ -2257,19 +2279,24 @@
       "show": "A Returner's Magic Should be Special Season 2",
       "episode": 10,
       "aired_at": 1796831100,
-      "tried_at": "2026-12-13T06:40:36+00:00",
-      "searched_at": "2026-12-12T05:58:26+00:00",
-      "searches": 1,
-      "search_result": "found: www.animenewsnetwork.com (found by Tavily)",
-      "facts": [],
-      "url": "https://www.animenewsnetwork.com/encyclopedia/anime/episodes/2026-12-04",
-      "source": "www.animenewsnetwork.com (found by Tavily)"
+      "tried_at": "2026-12-13T13:37:45+00:00",
+      "searched_at": "2026-12-13T13:37:45+00:00",
+      "searches": 2,
+      "search_result": "found: 9anime.by (found by Tavily)",
+      "facts": [
+        "ARSM-001",
+        "ARSM-002",
+        "ARSM-003",
+        "ARSM-004"
+      ],
+      "url": "https://9anime.by/a-returners-magic-should-be-special-season-2-episode-10-english-subbed",
+      "source": "9anime.by (found by Tavily)"
     },
     "172192:9": {
       "show": "A Returner's Magic Should be Special Season 2",
       "episode": 9,
       "aired_at": 1796226300,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T13:37:45+00:00"
     },
     "206949:10": {
       "show": "Nia Liston: The Merciless Maiden",
@@ -2697,7 +2724,7 @@
       "show": "Shin Chan",
       "episode": 1364,
       "aired_at": 1796455800,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T13:37:45+00:00"
     },
     "966:1363": {
       "show": "Shin Chan",
@@ -2709,7 +2736,7 @@
       "show": "The Vermilion Mask",
       "episode": 9,
       "aired_at": 1796459400,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T13:37:45+00:00"
     },
     "195571:8": {
       "show": "The Vermilion Mask",
@@ -2840,7 +2867,7 @@
       "show": "Even the Student Council Has Its Holes!",
       "episode": 10,
       "aired_at": 1797089400,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T13:37:45+00:00"
     },
     "202250:11": {
       "show": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
@@ -2941,25 +2968,52 @@
       "show": "The Vermilion Mask",
       "episode": 10,
       "aired_at": 1797064200,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T13:37:45+00:00",
+      "searched_at": "2026-12-13T13:37:45+00:00",
+      "searches": 1,
+      "search_result": "found: times.abema.tv (found by Tavily)",
+      "facts": [
+        "TVM-001",
+        "TVM-002",
+        "TVM-003"
+      ],
+      "url": "https://times.abema.tv/en/news",
+      "source": "times.abema.tv (found by Tavily)"
     },
     "966:1365": {
       "show": "Shin Chan",
       "episode": 1365,
       "aired_at": 1797060600,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T13:37:45+00:00",
+      "searched_at": "2026-12-13T13:37:45+00:00",
+      "searches": 1,
+      "search_result": "found: hianime.mov (found by Tavily)",
+      "facts": [
+        "SC-001",
+        "SC-002",
+        "SC-003",
+        "SC-004",
+        "SC-005",
+        "SC-006",
+        "SC-007"
+      ],
+      "url": "https://hianime.mov/watch/966/shin-chan/episode-1365",
+      "source": "hianime.mov (found by Tavily)"
     },
     "209872:11": {
       "show": "Ranma1/2 (2024) Season 3",
       "episode": 11,
       "aired_at": 1797090900,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T13:37:45+00:00",
+      "searched_at": "2026-12-13T13:37:45+00:00",
+      "searches": 1,
+      "search_result": "no page that names this episode"
     },
     "209872:10": {
       "show": "Ranma1/2 (2024) Season 3",
       "episode": 10,
       "aired_at": 1796486100,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T13:37:45+00:00"
     },
     "189123:10": {
       "show": "Blue Box Season 2",
@@ -2990,7 +3044,7 @@
       "tried_at": "2026-12-13T12:40:20+00:00"
     }
   },
-  "updated_at": "2026-12-13T13:01:39+00:00",
+  "updated_at": "2026-12-13T13:37:45+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -3107,7 +3161,13 @@
     "159042:11": {
       "show": "Reincarnated as a Sword Season 2",
       "episode": 11,
-      "tried_at": "2026-12-12T05:58:26+00:00"
+      "tried_at": "2026-12-13T13:37:45+00:00",
+      "searched_at": "2026-12-13T13:37:45+00:00",
+      "searches": 1,
+      "facts": [],
+      "url": "https://www.animenewsnetwork.com/views",
+      "source": "www.animenewsnetwork.com (found by Tavily)",
+      "changes": 0
     },
     "189123:9": {
       "show": "Blue Box Season 2",
@@ -3137,7 +3197,7 @@
     "207191:10": {
       "show": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
       "episode": 10,
-      "tried_at": "2026-12-12T05:58:26+00:00"
+      "tried_at": "2026-12-13T13:37:45+00:00"
     },
     "206949:10": {
       "show": "Nia Liston: The Merciless Maiden",
@@ -3183,7 +3243,7 @@
     "152677:10": {
       "show": "The Detective Is Already Dead Season 2",
       "episode": 10,
-      "tried_at": "2026-12-12T10:42:28+00:00",
+      "tried_at": "2026-12-13T13:37:45+00:00",
       "facts": [],
       "url": "https://the-detective-is-already-dead.fandom.com/wiki/Season_2_Episode_10",
       "source": "fan wiki",
@@ -3286,7 +3346,7 @@
     "205909:10": {
       "show": "Firefly Wedding",
       "episode": 10,
-      "tried_at": "2026-12-12T20:58:08+00:00",
+      "tried_at": "2026-12-13T13:37:45+00:00",
       "searched_at": "2026-12-13T06:09:50+00:00",
       "searches": 2,
       "facts": [],
@@ -3297,7 +3357,7 @@
     "204650:11": {
       "show": "TOUGEN ANKI: Nikko Kegon Falls Arc",
       "episode": 11,
-      "tried_at": "2026-12-12T06:17:00+00:00",
+      "tried_at": "2026-12-13T13:37:45+00:00",
       "searched_at": "2026-12-12T06:17:00+00:00",
       "searches": 1,
       "facts": [
@@ -3329,7 +3389,7 @@
     "191656:10": {
       "show": "Even the Student Council Has Its Holes!",
       "episode": 10,
-      "tried_at": "2026-12-12T22:29:57+00:00",
+      "tried_at": "2026-12-13T13:37:45+00:00",
       "searched_at": "2026-12-12T22:29:57+00:00",
       "searches": 1
     },
@@ -3414,19 +3474,28 @@
     }
   },
   "last_run": {
-    "at": "2026-12-13T13:01:39+00:00",
-    "only": "Blue Box Season 2",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-13T13:37:45+00:00",
+    "only": null,
+    "ingested": {
+      "The Vermilion Mask ep 10": 3,
+      "Shin Chan ep 1365": 7,
+      "A Returner's Magic Should be Special Season 2 ep 10": 4
+    },
+    "searched": [
+      "The Vermilion Mask ep 10: 3 facts from times.abema.tv (found by Tavily)",
+      "Shin Chan ep 1365: 7 facts from hianime.mov (found by Tavily)",
+      "Ranma1/2 (2024) Season 3 ep 11: nothing usable",
+      "A Returner's Magic Should be Special Season 2 ep 10: 4 facts from 9anime.by (found by Tavily)"
+    ],
     "search_budget": {
       "day": "2026-12-13",
-      "used": 18
+      "used": 23
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-13",
-    "used": 18
+    "used": 23
   },
   "bridges": {
     "updated_at": "2026-12-12T22:29:57+00:00",

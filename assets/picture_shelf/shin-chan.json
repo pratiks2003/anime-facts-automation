@@ -1,0 +1,1740 @@
+{
+"anime": "Shin Chan",
+"pictures": [
+{
+"id": "p1",
+"url": "https://shikimori.io/system/screenshots/original/00e45a172bed9b992432d29ab55fe2eff757e808.png?1517906458",
+"source": "Shikimori",
+"h": "0040797d78383727",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired woman stands by the kitchen counter.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.2,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://shikimori.io/system/screenshots/original/99d60d5330e8d2d8e9a0ebd2c88a36afaee583f8.png?1517906458",
+"source": "Shikimori",
+"h": "073331b181835b11",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a brown-haired woman speaking with a smile.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://shikimori.io/system/screenshots/original/5789ad384e42dd39f99bc21c60a54ad9e4756a24.png?1517906459",
+"source": "Shikimori",
+"h": "0f133363e0320606",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara has his cheek pinched by someone off-screen.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://shikimori.io/system/screenshots/original/4df32875034afbc8c8e227ee44c4c52e80af190f.png?1517906460",
+"source": "Shikimori",
+"h": "010034383c262034",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "A woman points at Shinnosuke Nohara who stands in front of a mirror.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.2,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/471db2ede6f82f2a9e12aa826b60a3b0094582bc.png?1517906460",
+"source": "Shikimori",
+"h": "0e0e7efc8c881800",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A man with a headband looks exhausted with his eyes closed.",
+"shot": "medium",
+"mood": "tired",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/d5b7f1390d24865a0d29301dc676a6fc94de5e86.png?1517906461",
+"source": "Shikimori",
+"h": "0091010023f17c6e",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "An elderly woman talks to Shinnosuke Nohara who holds a small purse.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/3939f69a65559dd5f8ec42881cf9315f34da43fa.png?1517906461",
+"source": "Shikimori",
+"h": "7161c088c0f02064",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "An elderly woman with a white headscarf smiles gently.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/00d35294b2dd6ed5af90fde68b3302f80b401c4b.png?1517906461",
+"source": "Shikimori",
+"h": "a61371f149091913",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "An overhead shot of a street with a railway crossing sign.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/a1556c91ee8216fc5957a9b163347bd98cee4d4e.png?1517906463",
+"source": "Shikimori",
+"h": "262c1e33584c2020",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara crouches down near a doorway looking thoughtful.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/6cfeceb6b6713710a7edb15316f2ceec3d1287fa.png?1517906464",
+"source": "Shikimori",
+"h": "c08098b4b0e0c8fc",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A young girl looks up at a large yellow monster with red eyes.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/09789c0e21327d9c9b197649fc2e29b164f20510.png?1517906465",
+"source": "Shikimori",
+"h": "989eacaea8a0a636",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Action Kamen"
+],
+"what": "Action Kamen poses heroically against a blue sky.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/8ec15daadd894b737ad1b6cab7e0d277f59dc0d5.png?1517906466",
+"source": "Shikimori",
+"h": "060202c8c4c29110",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Hiroshi Nohara"
+],
+"what": "Hiroshi Nohara speaks with an open mouth and closed eyes.",
+"shot": "close-up",
+"mood": "casual",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/afe693799a19f2f3967dacb28f5a35f74a0925dc.png?1517906467",
+"source": "Shikimori",
+"h": "6666626666666600",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired woman looks out a window with her eyes closed.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/e356f54f7452ad090bd69003f44d945794ffae2f.png?1517906469",
+"source": "Shikimori",
+"h": "0706040414020819",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "A woman gently places her hand on Shinnosuke Nohara's head.",
+"shot": "medium",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/a0ace7c1f55da2196809f5585490c00d5f8e17ef.png?1517906469",
+"source": "Shikimori",
+"h": "1727276331212303",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A yellow school bag has a magazine sticking out of the front pocket.",
+"shot": "object",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/ce16f8a5493d68c4f46bc9323c9b844ddbf7bf11.png?1517906470",
+"source": "Shikimori",
+"h": "2664c3c727070303",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara sleeps soundly in a bed with a bottle nearby.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/467caff8b891ac442c44b2e4455dec8fd834446d.png?1517906471",
+"source": "Shikimori",
+"h": "2361c0c424820001",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara sits at a breakfast table across from a woman.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/920adc5f9910223b9bb4c7d392de9cfd23e4b5d1.png?1517906471",
+"source": "Shikimori",
+"h": "0c1a1b0b19303060",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara looks down at a small object on a table.",
+"shot": "medium",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/1c757b3bbb11a41f687f524c24b4f5d20e7a9db2.png?1517906472",
+"source": "Shikimori",
+"h": "07030b0d0c454940",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "A woman stands with hands on hips looking down at Shinnosuke Nohara near the doorway.",
+"shot": "medium",
+"mood": "annoyed",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/6c8f239a7b19b8fd97dc1da01d2cbd58b76dba66.png?1517906473",
+"source": "Shikimori",
+"h": "060e0f0e1e5ee660",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara walks down a staircase carrying a yellow bag.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/906047bae947ecabc608c9bf8296adaf23b59b7d.png?1517906473",
+"source": "Shikimori",
+"h": "054d4b31372fa282",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "An exterior view of a house and yard bathed in morning light.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/7b187b48b6bded9c1239613b82d59d7b3d2df257.png?1517906474",
+"source": "Shikimori",
+"h": "0787109c98993305",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "An exterior view of a school building and fence under a partly cloudy sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/56810e946364388ec08a9f822a1d19fa926a4316.png?1517906474",
+"source": "Shikimori",
+"h": "77e7848002016090",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara sits at a desk with something stuck in his nose while a teacher looks on.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/dc233f991b874b3d9717392f82f8f873fbdf20a7.png?1517906475",
+"source": "Shikimori",
+"h": "313333314177b3a8",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired teacher stands with hands on her hips in a classroom.",
+"shot": "medium",
+"mood": "stern",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/9f8c8dc429ef214fb81ddefa4e4c7cf99a19dfb0.png?1517906476",
+"source": "Shikimori",
+"h": "2f2f173f0a4aa000",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara kneels and talks to two women behind a fence.",
+"shot": "medium",
+"mood": "casual",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/77a8438d55263e8708884c32d0d3857a2483e642.png?1517906476",
+"source": "Shikimori",
+"h": "0f366643c361c603",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired woman speaks and gestures with her hand.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/0acb8cde4983ab3eebbcf0126701c4220e070c3d.png?1517906477",
+"source": "Shikimori",
+"h": "7b67b73424368201",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A white chicken walks across the school yard.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/ef1f7120c4aeb006b855fe3a462b4e9a370d84f0.png?1517906477",
+"source": "Shikimori",
+"h": "676763ea20030b04",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A teacher comforts a crying child sitting at a desk.",
+"shot": "medium",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/2ebaee877e42091b230f2ae30b92a41d682f05e0.png?1517906477",
+"source": "Shikimori",
+"h": "273f77070d263636",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A teacher looks down kindly at children in the classroom.",
+"shot": "medium",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/8c2e291d849970c565ed97c41e833b94292202ed.png?1517906478",
+"source": "Shikimori",
+"h": "8f8f3ccccccc0301",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Tooru Kazama",
+"Shinnosuke Nohara"
+],
+"what": "Tooru Kazama stands with arms crossed while Shinnosuke Nohara strikes a pose in the classroom.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/f9eb7925afc8346c25a227a53a304d51b820128d.png?1517906478",
+"source": "Shikimori",
+"h": "43410100a5b5416b",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Tooru Kazama"
+],
+"what": "A teacher stands near Tooru Kazama and other children at their desks.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/2f805da9243cb85ec2895859fb0aede3cd2f3300.png?1517906479",
+"source": "Shikimori",
+"h": "0727610404868686",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "A teacher scolds Shinnosuke Nohara who is holding a crayon at his desk.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/fec189f1fd7d242f4f73a71bd23e9a611b9e2220.png?1517906479",
+"source": "Shikimori",
+"h": "0b37374353911000",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A teacher stretches out her arms happily in the classroom.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/530c1c3ad9760ec65cc948b3096c784d6e9e528d.png?1517906480",
+"source": "Shikimori",
+"h": "6f070b0111240c4c",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A teacher looks at children's drawings displayed on the wall.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://shikimori.io/system/screenshots/original/378c6e0c38afd606c966fa907f89f2b18901ba21.png?1517906480",
+"source": "Shikimori",
+"h": "0f37373737252505",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Ume Matsuzaka"
+],
+"what": "Ume Matsuzaka looks forward with a confident expression.",
+"shot": "close-up",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://shikimori.io/system/screenshots/original/a2f715d67f6dd72cd058d09803dec3cffa40b2f9.png?1517906481",
+"source": "Shikimori",
+"h": "0b0f0f0dc864a414",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "An exterior view of a two-story house at night with lit windows.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://shikimori.io/system/screenshots/original/3b0808257f42b705ecb67ad9cc9137549a3809ce.png?1517906481",
+"source": "Shikimori",
+"h": "8f2fe3a1cd993333",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara lies comfortably on a colorful sofa.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/6/6d/SHIN.png/revision/latest?cb=20200609184539",
+"source": "Fan wiki",
+"h": "e0d886f6d8d0d88c",
+"label": "Shinnosuke Nohara",
+"episode": null,
+"size": [
+1520,
+2212
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara stands with his arms crossed against a dark background.",
+"shot": "close-up",
+"mood": "stubborn",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/c/c2/2015_shin.png/revision/latest?cb=20161220121513",
+"source": "Fan wiki",
+"h": "0e1e3f1f59701707",
+"label": "Shinnosuke Nohara",
+"episode": null,
+"size": [
+2560,
+1440
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara looks up with a curious expression.",
+"shot": "close-up",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/c/cf/F-qZG4zbIAAKdsS.jpg/revision/latest?cb=20240217022759",
+"source": "Fan wiki",
+"h": "dbcb060a1e24d8f0",
+"label": "Shinnosuke Nohara",
+"episode": null,
+"size": [
+1419,
+1080
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara wears light blue pajamas in a room with decorated walls.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/c/c7/Nanako_shin.png/revision/latest?cb=20161220123419",
+"source": "Fan wiki",
+"h": "c6e692121a98d8d8",
+"label": "Shinnosuke Nohara",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara excitedly hugs a long-haired woman amidst sparkling pink hearts.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/b/b9/Nene_and_Shin.jpg/revision/latest?cb=20170101083503",
+"source": "Fan wiki",
+"h": "1f132b5983438b8f",
+"label": "Shinnosuke Nohara",
+"episode": null,
+"size": [
+1277,
+713
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Shinnosuke Nohara feeds a young girl with a fork across a table.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/2/2d/Shinobu_Sakai.webp/revision/latest?cb=20240501043132",
+"source": "Fan wiki",
+"h": "8684089919131202",
+"label": "Shinnosuke Nohara",
+"episode": null,
+"size": [
+1021,
+765
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "A brown-haired woman looks sideways with a serious expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/8/88/087c_-DUTDUB-.mp4_snapshot_06.24_-2016.12.31_13.20.02-.jpg/revision/latest?cb=20161231122023",
+"source": "Fan wiki",
+"h": "2633591797debab4",
+"label": "Shinnosuke Nohara",
+"episode": null,
+"size": [
+718,
+576
+],
+"colour": true,
+"who": [
+"Shinnosuke Nohara"
+],
+"what": "Hiroshi Nohara and family sleep together in a warm embrace.",
+"shot": "group",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/f/f1/Crayon_Shin-chan_-_0579a_-_English_subtitles_-ATTKC-.mkv_snapshot_00.15.png/revision/latest?cb=20180327195224",
+"source": "Fan wiki",
+"h": "1a1796524853c259",
+"label": "Hiroshi Nohara",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hiroshi Nohara"
+],
+"what": "Hiroshi Nohara holds hands with a woman amidst floating pink hearts.",
+"shot": "medium",
+"mood": "romantic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/2/29/Crayon_Shin-chan_-_Movie_09_-1080p--JG--E42640C7-.mkv_snapshot_01.01.11.png/revision/latest?cb=20180330124126",
+"source": "Fan wiki",
+"h": "829a90e8ccccc272",
+"label": "Hiroshi Nohara",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hiroshi Nohara"
+],
+"what": "Hiroshi Nohara and colleagues eat and drink at a restaurant table.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/1/17/Crayon_Shin-chan_-_Movie_09_-1080p--JG--E42640C7-.mkv_snapshot_01.01.44.png/revision/latest?cb=20180330124006",
+"source": "Fan wiki",
+"h": "7e535b938d8490b2",
+"label": "Hiroshi Nohara",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hiroshi Nohara"
+],
+"what": "Hiroshi Nohara smiles proudly while looking at a baby.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/2/26/Vlcsnap-2018-03-30-14h47m41s983.png/revision/latest?cb=20180330124903",
+"source": "Fan wiki",
+"h": "0956c731737392d3",
+"label": "Hiroshi Nohara",
+"episode": null,
+"size": [
+1415,
+1076
+],
+"colour": true,
+"who": [
+"Hiroshi Nohara"
+],
+"what": "Hiroshi Nohara carries luggage and holds Shinnosuke Nohara while family members stand nearby at a station.",
+"shot": "group",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/a/a6/CvVx9QzUIAAH_bM.jpg/revision/latest?cb=20161220082345",
+"source": "Fan wiki",
+"h": "c3e18cd7c1f17101",
+"label": "Hiroshi Nohara",
+"episode": null,
+"size": [
+846,
+1200
+],
+"colour": true,
+"who": [
+"Hiroshi Nohara"
+],
+"what": "A manga cover features Hiroshi Nohara eating a meal.",
+"shot": "",
+"mood": "cheerful",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/8/84/Vlcsnap-2018-03-30-14h46m47s904.png/revision/latest?cb=20180330124839",
+"source": "Fan wiki",
+"h": "3717cf8d0d372e0e",
+"label": "Hiroshi Nohara",
+"episode": null,
+"size": [
+708,
+540
+],
+"colour": true,
+"who": [
+"Hiroshi Nohara"
+],
+"what": "Hiroshi Nohara and a woman watch Shinnosuke Nohara sitting before a plate of cookies.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p51",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/d/d0/%C3%82%C2%AF%C2%B1%C2%B8%C2%B1%C3%98%C3%80%C3%A5%C3%86%C3%87_%C3%80%C3%BC%C2%BC%C2%B3%C3%80%C2%BB%C2%BA%C3%8E%C2%B8%C2%A3%C2%B4%C3%82%C3%83%C3%A3_%C2%BE%C3%86%C2%B9%C3%8C%C2%B0%C3%AD.avi_003532818_chadm2.jpg/revision/latest?cb=20120918075658",
+"source": "Fan wiki",
+"h": "1818181c989e1c0c",
+"label": "Hiroshi Nohara",
+"episode": null,
+"size": [
+720,
+480
+],
+"colour": true,
+"who": [
+"Hiroshi Nohara"
+],
+"what": "A smelly shoe is thrust into Hiroshi Nohara's face, making him recoil.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/c/c9/Misae_Nohara12.jpg/revision/latest?cb=20220226191937",
+"source": "Fan wiki",
+"h": "8f8f1317b71f8f0f",
+"label": "Misae Nohara",
+"episode": null,
+"size": [
+1120,
+1396
+],
+"colour": true,
+"who": [
+"Misae Nohara"
+],
+"what": "A brown-haired woman in a green cardigan walks outdoors holding a shoulder bag.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p53",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/f/ff/December_11%2C_2015_Misae.png/revision/latest?cb=20161220175607",
+"source": "Fan wiki",
+"h": "06cbcbdac8989afa",
+"label": "Misae Nohara",
+"episode": null,
+"size": [
+2560,
+1440
+],
+"colour": true,
+"who": [
+"Misae Nohara"
+],
+"what": "A brown-haired woman holds up a smartphone while Shinnosuke Nohara looks on.",
+"shot": "medium",
+"mood": "casual",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p54",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/6/6e/Screenshot_20250415_094306.jpg/revision/latest?cb=20250417013813",
+"source": "Fan wiki",
+"h": "e0c6c8d0f0f0f0f8",
+"label": "Misae Nohara",
+"episode": null,
+"size": [
+1600,
+720
+],
+"colour": true,
+"who": [
+"Misae Nohara"
+],
+"what": "Two women stand talking inside a store or office setting.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p55",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/a/ad/Crayon20Shinchan2010320720x720.jpg/revision/latest?cb=20120807121439",
+"source": "Fan wiki",
+"h": "0f17370f2b0f0f0f",
+"label": "Misae Nohara",
+"episode": null,
+"size": [
+720,
+720
+],
+"colour": true,
+"who": [
+"Misae Nohara"
+],
+"what": "A girl with brown pigtails wears a school uniform with a red bow.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p56",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/c/ce/Crayon_Shin-chan_-_0654_-_English_subtitles_-ATTKC-KA-.mkv_snapshot_05.41.png/revision/latest?cb=20180204114658",
+"source": "Fan wiki",
+"h": "971f37171f2f270f",
+"label": "Misae Nohara",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Misae Nohara"
+],
+"what": "A framed photograph shows three people celebrating with traditional lanterns at night.",
+"shot": "group",
+"mood": "festive",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p57",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/0/0c/325.avi_snapshot_04.39_-2016.12.20_18.43.44-.jpg/revision/latest?cb=20161220174506",
+"source": "Fan wiki",
+"h": "4e3b313133331313",
+"label": "Misae Nohara",
+"episode": null,
+"size": [
+720,
+576
+],
+"colour": true,
+"who": [
+"Misae Nohara"
+],
+"what": "A brown-haired woman smiles warmly with rosy cheeks.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p58",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/e/e1/325.avi_snapshot_13.06_-2016.12.20_18.44.23-.jpg/revision/latest?cb=20161220174508",
+"source": "Fan wiki",
+"h": "6672393c3f0e4c0c",
+"label": "Misae Nohara",
+"episode": null,
+"size": [
+720,
+576
+],
+"colour": true,
+"who": [
+"Misae Nohara"
+],
+"what": "A woman cries tears of joy while carrying a baby with Shinnosuke Nohara nearby.",
+"shot": "medium",
+"mood": "emotional",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p59",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/0/0f/Shin-chan_3_Ogawa_ep_24_1992.JPG/revision/latest?cb=20161120110222",
+"source": "Fan wiki",
+"h": "0e373363332780c8",
+"label": "Misae Nohara",
+"episode": null,
+"size": [
+720,
+576
+],
+"colour": true,
+"who": [
+"Misae Nohara"
+],
+"what": "A woman with reddish-brown hair looks forward with a surprised expression.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p60",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/1/1c/2016%EB%85%841%EC%9B%94_22_Himawari.png/revision/latest?cb=20161220142219",
+"source": "Fan wiki",
+"h": "0c9c98c8e88c0e0c",
+"label": "Himawari Nohara",
+"episode": null,
+"size": [
+2560,
+1440
+],
+"colour": true,
+"who": [
+"Himawari Nohara"
+],
+"what": "Himawari Nohara crawls on the grass with a happy expression.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p61",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/2/28/Himawariasteen.jpg/revision/latest?cb=20120929001810",
+"source": "Fan wiki",
+"h": "a88c8c0c0cccec2c",
+"label": "Himawari Nohara",
+"episode": null,
+"size": [
+800,
+450
+],
+"colour": true,
+"who": [
+"Himawari Nohara",
+"Nene Sakurada"
+],
+"what": "Nene Sakurada raises her hand cheerfully in front of a school building amid falling petals.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p62",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/0/0e/25590374.jpg/revision/latest?cb=20120806151255",
+"source": "Fan wiki",
+"h": "1e17071f3b1b1f0b",
+"label": "Himawari Nohara",
+"episode": null,
+"size": [
+720,
+720
+],
+"colour": true,
+"who": [
+"Himawari Nohara"
+],
+"what": "A character is surrounded by a pile of adorable rabbits.",
+"shot": "medium",
+"mood": "cute",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p63",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/6/60/Crayon20Shinchan206620720x498.jpg/revision/latest?cb=20120806150301",
+"source": "Fan wiki",
+"h": "e3d96be63313132b",
+"label": "Himawari Nohara",
+"episode": null,
+"size": [
+720,
+498
+],
+"colour": true,
+"who": [
+"Himawari Nohara"
+],
+"what": "A baby rests peacefully with large stuffed toy rabbits.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p64",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/4/48/CureWataame1.png/revision/latest?cb=20240530133341",
+"source": "Fan wiki",
+"h": "dff2f2e96f4fcdb7",
+"label": "Shiro",
+"episode": null,
+"size": [
+1366,
+768
+],
+"colour": true,
+"who": [
+"Shiro"
+],
+"what": "Shiro dressed in a magical girl costume poses enthusiastically.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p65",
+"url": "https://static.wikia.nocookie.net/crayonshinchan/images/7/75/-BuriBuri-_Crayon_Shin-chan_-_885_-720p--2487737A-.mkv_snapshot_02.52_-2016.12.20_15.09.04-.jpg/revision/latest?cb=20161220140942",
+"source": "Fan wiki",
+"h": "3331717173737133",
+"label": "Shiro",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Shiro"
+],
+"what": "Shiro stands on two legs looking perplexed.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Shinnosuke Nohara",
+"Hiroshi Nohara",
+"Misae Nohara",
+"Himawari Nohara",
+"Shiro",
+"BuriBuri Zaemon"
+],
+"episodes": [
+1365
+],
+"general": true,
+"next": 66,
+"updated": "2026-12-13T13:50:04Z"
+}

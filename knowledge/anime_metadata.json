@@ -724,6 +724,31 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "The Vermilion Mask",
+      "aliases": [
+        "Shuiro no Kamen",
+        "หน้ากากสีชาด"
+      ],
+      "anilist_id": 195571,
+      "knowledge_file": "the_vermilion_mask.jsonl",
+      "id_prefix": "TVM",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "Shin Chan",
+      "aliases": [
+        "Crayon Shin-chan"
+      ],
+      "anilist_id": 966,
+      "knowledge_file": "shin_chan.jsonl",
+      "id_prefix": "SC",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

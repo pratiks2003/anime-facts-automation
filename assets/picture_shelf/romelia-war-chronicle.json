@@ -1,0 +1,905 @@
+{
+"anime": "Romelia War Chronicle",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/PxXPcoo8uGM/maxres1.jpg",
+"source": "AniList",
+"h": "8e2e26a69e056571",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A middle-aged man with dark hair and a thin mustache smiles cunningly.",
+"shot": "close-up",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/PxXPcoo8uGM/maxres2.jpg",
+"source": "AniList",
+"h": "5a54dc4860203818",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Townspeople raise their arms and cheer in celebration outdoors.",
+"shot": "medium",
+"mood": "joyful",
+"period": "",
+"quality": "text",
+"focus": [
+0.41,
+0.17
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/PxXPcoo8uGM/maxres3.jpg",
+"source": "AniList",
+"h": "e0e0fcec9cf8d8f0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "The title logo for Romelia War Chronicle appears over a dark starry sky.",
+"shot": "object",
+"mood": "dramatic",
+"period": "",
+"quality": "text",
+"focus": [
+0.63,
+0.18
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/PxXPcoo8uGM/maxresdefault.jpg",
+"source": "AniList",
+"h": "13bb386c66960e1e",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "Romélia von Graham rides a horse urgently into battle.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "watermark",
+"focus": [
+0.82,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/7bcbda6edf8e262b983320cd61fa3c571010ab92.jpg",
+"source": "Shikimori",
+"h": "9f9f1b236b6b73b2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Elizabeth"
+],
+"what": "Elizabeth and a blonde knight wave from a palace balcony to an applauding crowd.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.16,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/ff83c274171207c08cd56e6d8c13ad4f78716518.jpg",
+"source": "Shikimori",
+"h": "0603436161333371",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "Romélia von Graham stares ahead with a resolute expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.37,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/8d13613a5ddaffa470ab5790e5c415459d997343.jpg",
+"source": "Shikimori",
+"h": "4d5d595c9a133131",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A king sits upon a grand throne flanked by ministers and guards in a high hall.",
+"shot": "wide",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.46
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/ac10a64b9487fb5a1c98b635d66a3cf39deb0d0e.jpg",
+"source": "Shikimori",
+"h": "44c6c6c6e42c3c3c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A blonde bearded nobleman in a navy uniform turns to look behind him.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.81,
+0.47
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/a08de1bbbffffe2afa8c9d59d9c411e3b76ac162.jpg",
+"source": "Shikimori",
+"h": "b0949cd49494d0c8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ekaterina",
+"Elizabeth",
+"Ryoki"
+],
+"what": "Ekaterina, Ryoki, Elizabeth, and a knight stand together inside a ceremonial hall.",
+"shot": "group",
+"mood": "solemn",
+"period": "",
+"quality": "",
+"focus": [
+0.13,
+0.88
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/b742fd3c7c8ccac961380656aa4fcae755333031.jpg",
+"source": "Shikimori",
+"h": "8e968e8ece2e6264",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A severed black demon head lies on red fabric amidst scattered jewelry and gold bars.",
+"shot": "object",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/602f5fa6a06d91b7f8613fd48c14669a27673477.jpg",
+"source": "Shikimori",
+"h": "b231717131d4968e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A stern blonde bearded man in military attire glares forward intently.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/9492ea3e48ef43eeb190565f1bb0bd0421cfa98d.jpg",
+"source": "Shikimori",
+"h": "b3f3ebf3b3b3f1cd",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "Romélia von Graham stands quietly indoors in simple travel clothes.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.86,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/ed5dafe062b476863987a37e8be256e49d0c818b.jpg",
+"source": "Shikimori",
+"h": "7bf3d7969e866428",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "Romélia von Graham rests on top of a heap of straw beside her travel backpack.",
+"shot": "medium",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.19,
+0.17
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/b3b2bdccc954f201db5a7a06840a89cf18238d83.jpg",
+"source": "Shikimori",
+"h": "f2c6f4bcf8d4c8d0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "Romélia von Graham walks behind a hay wagon driven by a farmer along a country road.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.27,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/2b9440d11255e0b8962bf59d06db6403328b1f2e.jpg",
+"source": "Shikimori",
+"h": "a6861a308081041c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A guard in chainmail and a helmet opens his mouth in astonishment.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.64,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/9338615fab8da9847a4b3096c754f1701923d513.jpg",
+"source": "Shikimori",
+"h": "f9f9f1e5e5ededc4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "Romélia von Graham speaks with two guards outside an estate gate.",
+"shot": "medium",
+"mood": "casual",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.23
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/ab643d3287cd7d8b061266ea57cc53672dbb159b.jpg",
+"source": "Shikimori",
+"h": "9898181830f3e3c1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "An elderly maid tearfully nuzzles Romélia von Graham, who smiles warmly.",
+"shot": "close-up",
+"mood": "touching",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/f53885132afd4a427a956481de820354554cd11b.jpg",
+"source": "Shikimori",
+"h": "96941c9c9c9cd8d8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "Romélia von Graham and an elderly maid walk down a vaulted white estate corridor.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.59
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/1530939df9c3f77b2a66769a8175a1f32c3e1be7.jpg",
+"source": "Shikimori",
+"h": "8c969e8e4d0f0f0f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A lady in red and a gentleman stand at the far end of an elongated meeting table.",
+"shot": "wide",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.61,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/2f5049ec33b667b00d95cd88196f4021e4739c25.jpg",
+"source": "Shikimori",
+"h": "f6f2f3b2ff4fdf9b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "An elderly maid chats with Romélia von Graham inside a spacious mansion room.",
+"shot": "medium",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.95,
+0.43
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/071edbed3e12ea094d7e9df399703e5c8c1e1355.jpg",
+"source": "Shikimori",
+"h": "848484840c840c1c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A woman in a red gown weeps into a handkerchief while a man stands beside her looking worried.",
+"shot": "medium",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.54,
+0.33
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/88d8dfbfeb0797a2ff0f72e0acf459b4dd0212b3.jpg",
+"source": "Shikimori",
+"h": "cd4d7d7d5d1d3737",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A refined middle-aged gentleman with sandy hair looks ahead with a gentle expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/9b4f8169ae055731607bcead56262aec9ebd6483.jpg",
+"source": "Shikimori",
+"h": "7561c3c9d9f9f9f9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Several colorful nightgowns are neatly laid out on a bed.",
+"shot": "object",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/e905cf5f741628cf0a02a307a8c1b36a7564bdf9.jpg",
+"source": "Shikimori",
+"h": "f3e7e5e5e4e4fcf6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "Romélia von Graham looks into a full-length mirror as an elderly maid stands by her side.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.86,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/120e99eb81b7313429a45a10f470fbab1d701d79.jpg",
+"source": "Shikimori",
+"h": "fefefefeececccc8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "Romélia von Graham rests wearily at a desk covered in piles of books as a maid enters.",
+"shot": "medium",
+"mood": "tired",
+"period": "",
+"quality": "",
+"focus": [
+0.19,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/b1514c62a0b19aa493a5433ac0b6ce770a7b54ee.jpg",
+"source": "Shikimori",
+"h": "f0d0d8989095990d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "Romélia von Graham turns her head around quizzically over her shoulder.",
+"shot": "close-up",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.37,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/7d4d47c1ed265828b4ce661aebd6cb71ef70694a.jpg",
+"source": "Shikimori",
+"h": "78585838b8f8f96b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A stout blond man in a white coat stands respectfully inside a private salon.",
+"shot": "medium",
+"mood": "polite",
+"period": "",
+"quality": "",
+"focus": [
+0.67,
+0.17
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/50484da7d5edd03b4e061153658ddc08777c30d1.jpg",
+"source": "Shikimori",
+"h": "1b6767535b3333f9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "Romélia von Graham in a blue gown sits on a couch across from a merchant among racks of dresses.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.95,
+0.16
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/07eeebba6e8f5d1643506d855fa35ea60b66d592.jpg",
+"source": "Shikimori",
+"h": "def4f8f4e4e8e4f4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A chubby blond young man beams with his eyes squeezed shut in pure happiness.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.13,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/cda7f78782deffef10b5a193f75a6a3587f7cc96.jpg",
+"source": "Shikimori",
+"h": "8686b6373b0b2764",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A fork and knife slice into a thick piece of cooked steak served with cherry tomatoes.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.39,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/6ebcd603afe15c0fae7fdadec82b4c2199d5d94c.jpg",
+"source": "Shikimori",
+"h": "a189a9292930d2d2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "Romélia von Graham dines at a long banquet table under tall arched windows with a maid serving her.",
+"shot": "wide",
+"mood": "quiet",
+"period": "",
+"quality": "",
+"focus": [
+0.61,
+0.57
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/8667a47aa85992cacc7449c594155bf0876507c0.jpg",
+"source": "Shikimori",
+"h": "d2d2f2d3d7f3de5c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired maid in uniform stands attentively beside an interior doorway.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.95,
+0.46
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/32c38de540ad6f238365522db29bf9d3e908d449.jpg",
+"source": "Shikimori",
+"h": "63292804a4beaeec",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romélia von Graham"
+],
+"what": "An overhead view shows Romélia von Graham in a blue dress receiving a guest in an office.",
+"shot": "wide",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.22,
+0.88
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/24033472f1eb3cbbe157d4f7f06d500936b02494.jpg",
+"source": "Shikimori",
+"h": "e1a2868eadb979bd",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two gentlemen in formal attire hold a conversation in a wood-paneled room.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.47,
+0.38
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Romélia von Graham",
+"Al",
+"Ray",
+"Gran",
+"Ragn",
+"Ekaterina"
+],
+"episodes": [
+11
+],
+"general": true,
+"next": 35,
+"updated": "2026-12-13T13:41:53Z"
+}

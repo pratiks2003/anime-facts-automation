@@ -1,0 +1,1936 @@
+{
+"anime": "The Vermilion Mask",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/iX4N-Z5Hbxw/maxres1.jpg",
+"source": "AniList",
+"h": "ceeae9743c2c2d33",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest holds a menacing mask next to his face.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "text",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/iX4N-Z5Hbxw/maxres2.jpg",
+"source": "AniList",
+"h": "7e76c6e6e9e86c61",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Rinne"
+],
+"what": "Rinne wears glasses and looks down with a sinister expression.",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "text",
+"focus": [
+0.4,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/iX4N-Z5Hbxw/maxres3.jpg",
+"source": "AniList",
+"h": "e0c4ce0b0f9e9cf0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "The title card reads 'THE VERMILION MASK' on a textured background.",
+"shot": "setting",
+"mood": "neutral",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/iX4N-Z5Hbxw/maxresdefault.jpg",
+"source": "AniList",
+"h": "9ebee4f8e8f17113",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest has blood on his face and clenches his teeth.",
+"shot": "close-up",
+"mood": "painful",
+"period": "",
+"quality": "text",
+"focus": [
+0.65,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/cce906cad96a3d03c872f043af1a3a35066041bb.jpg",
+"source": "Shikimori",
+"h": "e4eceee4ece8f9f9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest claps his hands together with a joyful smile.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/bb0301c9628f013cf2b3dcd034490c8cd58cfc3a.jpg",
+"source": "Shikimori",
+"h": "70e8dcf3692b71f5",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A person holds up a white theatrical mask with an exaggerated smiling expression.",
+"shot": "object",
+"mood": "creepy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/1bbe055a4c5ddd3a6dc5193790ca308c6e4c1661.jpg",
+"source": "Shikimori",
+"h": "098e8e8e0c6c989b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Townspeople converse in a cobblestone square in front of a large statue.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/1b418266499d588d56f0ebdda5a5d70d2a467dd3.jpg",
+"source": "Shikimori",
+"h": "4c4c4c040c141070",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Three young friends look excited and surprised while looking downwards.",
+"shot": "group",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/6fd5ee95c21753ffc91e371791da8266bef320a0.jpg",
+"source": "Shikimori",
+"h": "75756561696990b2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest stands behind a counter in a shop while three people converse nearby.",
+"shot": "wide",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/a4f1ba0536df27f59288edfe576e62e56f924015.jpg",
+"source": "Shikimori",
+"h": "cececa8c44262405",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest places his hand behind his head while smiling near two young friends.",
+"shot": "medium",
+"mood": "friendly",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/ecf2f129ed0a904b74a2d3de056e69d0f34ed6e9.jpg",
+"source": "Shikimori",
+"h": "6363532343c3c3c3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sonarue Maywood"
+],
+"what": "Sonarue Maywood in a pink coat bends down indoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.7
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/c88da8994034dbe82be356a741a7ddcb9f9a20eb.jpg",
+"source": "Shikimori",
+"h": "9e8a9af8f061959d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sonarue Maywood"
+],
+"what": "Sonarue Maywood hides her face beneath a large red hat brim, smiling mysteriously.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/0c1e4f34287313e2235d23f993865e101f8458f3.jpg",
+"source": "Shikimori",
+"h": "eea6b6b2b2170e0e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired youth smiles warmly with sweat on his face.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/2ffc93e9abdcb431b246ff2737ad37514189abb2.jpg",
+"source": "Shikimori",
+"h": "4f8d8f0e0c1f0f0f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A tall stone clock tower stands in a city under a cloudy sky.",
+"shot": "setting",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/523211471fb26e3b8fc64fb199d21d124a69aafa.jpg",
+"source": "Shikimori",
+"h": "8cac9c8c8cccce4e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Someone holds a wrapped package tied with rope and secured with a small padlock bearing a mask symbol.",
+"shot": "object",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/55353016a0b2ac9d471d25d67cc9687cd79757c7.jpg",
+"source": "Shikimori",
+"h": "0000202430e0d0d0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sonarue Maywood"
+],
+"what": "Sonarue Maywood sits on the floor excitedly offering a wrapped gift.",
+"shot": "medium",
+"mood": "excited",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/a223c7edb1446fe633ea6c78c31fded44c9295f1.jpg",
+"source": "Shikimori",
+"h": "cc9aaaaac6d8d8c0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sonarue Maywood"
+],
+"what": "Sonarue Maywood's pink eyes widen in sudden shock or awe.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/527b373dc996637092d2006c83c80d2b64c61155.jpg",
+"source": "Shikimori",
+"h": "7c72fafae9ead2c3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sonarue Maywood",
+"Peru D'Arrest"
+],
+"what": "Sonarue Maywood and Peru D'Arrest beam happily next to each other.",
+"shot": "medium",
+"mood": "joyful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/a146d6a4a0b8fe467287169d9d0b194fc575e4c5.jpg",
+"source": "Shikimori",
+"h": "f2f2f2f2f2f0d3b2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sonarue Maywood",
+"Peru D'Arrest"
+],
+"what": "Sonarue Maywood and Peru D'Arrest stand close by a tall window in a stone building.",
+"shot": "wide",
+"mood": "intimate",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/c7ae021869e5b63966db7556dd371918e1e6700c.jpg",
+"source": "Shikimori",
+"h": "3f7fc8e2e2c646a6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sonarue Maywood",
+"Peru D'Arrest"
+],
+"what": "Sonarue Maywood and Peru D'Arrest stare closely at each other with intense expressions.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/084a342a1b9c4627c1e89420e83ac523c7461abc.jpg",
+"source": "Shikimori",
+"h": "48eacce8aab2c1c8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sonarue Maywood",
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest stands directly behind Sonarue Maywood in a sunny courtyard.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/5ef07693ae6b518a0e63f68447e73e4a532ce90e.jpg",
+"source": "Shikimori",
+"h": "9cbc3c393d393739",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "People gather on the elevated balcony of a grand classical building with tall pillars.",
+"shot": "wide",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/8e0ca509f9da425340cb398352a33ac74bcb4507.jpg",
+"source": "Shikimori",
+"h": "6569a9e1c1e1e5e5",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Totoque"
+],
+"what": "Totoque smiles softly with a calm and gentle expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/55246a11ee8ea43505051e510de45cacd9f5fa14.jpg",
+"source": "Shikimori",
+"h": "ababb7b7f7c326f7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Several guards stand at attention on a colonnaded stone terrace.",
+"shot": "wide",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/7e49afc4852515f4babff872e5490cf812d05949.jpg",
+"source": "Shikimori",
+"h": "6d79f9f1f8b99b9f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sonarue Maywood",
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest embraces Sonarue Maywood from behind while she holds a small blade to her own neck.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/6388ba7ae11e54be793d4d45353e9496b1f7c781.jpg",
+"source": "Shikimori",
+"h": "b6b67753535b9b9b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Totoque"
+],
+"what": "Totoque and other guards aim crossbows forward.",
+"shot": "action",
+"mood": "hostile",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/59b1ce9e8ea958524844513bcee50fcf07451585.jpg",
+"source": "Shikimori",
+"h": "e4c6941726373737",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Totoque"
+],
+"what": "Totoque gently holds a young child close with a warm smile.",
+"shot": "medium",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/79d91e182c94db30241450682714d6b1e8f29dc4.jpg",
+"source": "Shikimori",
+"h": "cecac9e52c6c2923",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Peru D'Arrest"
+],
+"what": "A hand holding a terrifying mask touches Peru D'Arrest's scarred face.",
+"shot": "close-up",
+"mood": "ominous",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/f4078c851150577c24f22e5d20e49a4e926114f2.jpg",
+"source": "Shikimori",
+"h": "1f1f337b53e0c2c9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Peru D'Arrest",
+"Sonarue Maywood"
+],
+"what": "Peru D'Arrest and Sonarue Maywood charge forward through a chaotic scene.",
+"shot": "action",
+"mood": "frantic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/59945b30eb42870063094c2764a731405bd3381c.jpg",
+"source": "Shikimori",
+"h": "23270f5ededacccc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Totoque"
+],
+"what": "Totoque tips his hat down with a sharp and calculating look.",
+"shot": "close-up",
+"mood": "calculating",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/4c339e8b1149cd6f76240fc2df311f1dc44c3791.jpg",
+"source": "Shikimori",
+"h": "8480031303337919",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Peru D'Arrest",
+"Sonarue Maywood"
+],
+"what": "Sonarue Maywood clings to Peru D'Arrest's back as he wears a mask during a struggle.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/20f0d4364c0a6408a29454ac932010f8560bd1ab.jpg",
+"source": "Shikimori",
+"h": "79393173f3f9d9e3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Gouon"
+],
+"what": "Gouon glares forward with an intense, angry expression and heavy facial hair.",
+"shot": "close-up",
+"mood": "angry",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/01a2b4d419a04db2dee4b05fe2ec468e7342fb56.jpg",
+"source": "Shikimori",
+"h": "0fcf8f0733717757",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A grand fantasy castle with tall spires stands under a cloudy sky.",
+"shot": "setting",
+"mood": "majestic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/74c22823c7939322bc97fd2cea72e433a68e7039.jpg",
+"source": "Shikimori",
+"h": "606ccce9e2e26763",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A monstrous reptile-like creature with glowing eyes crouches and crawls forward.",
+"shot": "action",
+"mood": "terrifying",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/e/ee/Blue_Demon_Mask_Strength_2.png/revision/latest?cb=20251124115347",
+"source": "Fan wiki",
+"h": "935f8c9d15b5f217",
+"label": "Sonarue Maywood",
+"episode": null,
+"size": [
+2671,
+2765
+],
+"colour": false,
+"who": [
+"Sonarue Maywood"
+],
+"what": "Claws reach out amidst a scene of destruction and rubble in a manga panel.",
+"shot": "action",
+"mood": "chaotic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/7/78/Naba_Year_Horse.jpg/revision/latest?cb=20260305154250",
+"source": "Fan wiki",
+"h": "0c0f0f4f07070703",
+"label": "Sonarue Maywood",
+"episode": null,
+"size": [
+2892,
+4096
+],
+"colour": true,
+"who": [
+"Sonarue Maywood",
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest leads a white horse carrying Sonarue Maywood against a red sun backdrop.",
+"shot": "wide",
+"mood": "adventurous",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/a/ae/Nabana_New_Year_2023.jpg/revision/latest?cb=20251024175012",
+"source": "Fan wiki",
+"h": "0b913153338c8d39",
+"label": "Sonarue Maywood",
+"episode": null,
+"size": [
+2892,
+4096
+],
+"colour": true,
+"who": [
+"Sonarue Maywood",
+"Peru D'Arrest",
+"Mok Sharib"
+],
+"what": "Peru D'Arrest, Sonarue Maywood, and Mok Sharib pose cheerfully alongside fox mask decorations.",
+"shot": "group",
+"mood": "festive",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/c/c7/Nabana_Valentine_2023.jpg/revision/latest?cb=20251024175010",
+"source": "Fan wiki",
+"h": "0026232b0b236728",
+"label": "Sonarue Maywood",
+"episode": null,
+"size": [
+1446,
+2048
+],
+"colour": false,
+"who": [
+"Sonarue Maywood",
+"Peru D'Arrest",
+"Mok Sharib"
+],
+"what": "A sketch shows Peru D'Arrest, Sonarue Maywood, and Mok Sharib interacting with Japanese text.",
+"shot": "group",
+"mood": "funny",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/4/49/Nabana_Valentine_2024.jpg/revision/latest?cb=20251024175000",
+"source": "Fan wiki",
+"h": "0000000b232b2300",
+"label": "Sonarue Maywood",
+"episode": null,
+"size": [
+2892,
+4096
+],
+"colour": false,
+"who": [
+"Sonarue Maywood",
+"Peru D'Arrest",
+"Mok Sharib"
+],
+"what": "A Valentine's Day sketch depicts Peru D'Arrest, Sonarue Maywood, and Mok Sharib eating snacks.",
+"shot": "group",
+"mood": "funny",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/1/17/VMA_S1_C2_EN.jpg/revision/latest?cb=20260709030443",
+"source": "Fan wiki",
+"h": "faeaceed68ece0d0",
+"label": "Sonarue Maywood",
+"episode": null,
+"size": [
+1448,
+2048
+],
+"colour": true,
+"who": [
+"Sonarue Maywood",
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest and Sonarue Maywood are featured in promotional art with dramatic lighting.",
+"shot": "group",
+"mood": "dramatic",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/4/4f/Dead_Mask_Black_Scalper_2.jpg/revision/latest?cb=20251124115513",
+"source": "Fan wiki",
+"h": "1646461ebab89b58",
+"label": "Sonarue Maywood",
+"episode": null,
+"size": [
+1080,
+1643
+],
+"colour": false,
+"who": [
+"Sonarue Maywood"
+],
+"what": "A manga page shows a cloaked figure pointing forward on a walkway.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/3/37/Gowon_Presence.jpeg/revision/latest?cb=20251124120715",
+"source": "Fan wiki",
+"h": "e3d1c38cc8cacd7c",
+"label": "Peru D'Arrest",
+"episode": null,
+"size": [
+742,
+790
+],
+"colour": false,
+"who": [
+"Peru D'Arrest"
+],
+"what": "A shadowy figure stands before massive ornate doors surrounded by swirling dark energy.",
+"shot": "wide",
+"mood": "ominous",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/2/20/Dream_Mask_Dream_Calling_2.jpg/revision/latest?cb=20251124120558",
+"source": "Fan wiki",
+"h": "8c9c24604c4c5474",
+"label": "Peru D'Arrest",
+"episode": null,
+"size": [
+1080,
+1641
+],
+"colour": false,
+"who": [
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest sits upright in a bed looking startled in a manga panel.",
+"shot": "medium",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/b/b8/Kurama_questions_Pelle.jpg/revision/latest?cb=20251124120523",
+"source": "Fan wiki",
+"h": "20e1e3e3272eb3ab",
+"label": "Peru D'Arrest",
+"episode": null,
+"size": [
+1080,
+1621
+],
+"colour": false,
+"who": [
+"Peru D'Arrest"
+],
+"what": "A fierce-looking character stares wildly with wide eyes in a close-up manga panel.",
+"shot": "close-up",
+"mood": "mad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/c/c0/Dead_Mask_reveling_the_culprit.jpg/revision/latest?cb=20251124120615",
+"source": "Fan wiki",
+"h": "9b1919ab93ea62c3",
+"label": "Peru D'Arrest",
+"episode": null,
+"size": [
+1059,
+1649
+],
+"colour": false,
+"who": [
+"Peru D'Arrest"
+],
+"what": "An older character with a beard holds a small object in a manga panel.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/e/e5/Dream_Mask_Dream_Master_4.jpg/revision/latest?cb=20251124120552",
+"source": "Fan wiki",
+"h": "fbdbcb9b3d373729",
+"label": "Peru D'Arrest",
+"episode": null,
+"size": [
+1048,
+1649
+],
+"colour": false,
+"who": [
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest reacts with an open-mouthed scream amidst dark explosive energy.",
+"shot": "action",
+"mood": "desperate",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/8/81/Dead_Mask_Gate_0_Activated_3.jpg/revision/latest?cb=20251124115409",
+"source": "Fan wiki",
+"h": "f1c48c8434e19999",
+"label": "Peru D'Arrest",
+"episode": null,
+"size": [
+1080,
+1599
+],
+"colour": false,
+"who": [
+"Peru D'Arrest"
+],
+"what": "A bound figure stands wrapped in bandages inside a chamber.",
+"shot": "setting",
+"mood": "creepy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/e/e4/Mask_Control_Overtake_1.jpg/revision/latest?cb=20251124121418",
+"source": "Fan wiki",
+"h": "19230567272431d1",
+"label": "Peru D'Arrest",
+"episode": null,
+"size": [
+1080,
+1594
+],
+"colour": false,
+"who": [
+"Peru D'Arrest"
+],
+"what": "A horned, armored warrior charges forward with dynamic motion lines.",
+"shot": "action",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/a/ad/Nabana_Art_Moku_%281%29.jpg/revision/latest?cb=20251024175017",
+"source": "Fan wiki",
+"h": "0e0a0e06070feb65",
+"label": "Mok Sharib",
+"episode": null,
+"size": [
+1448,
+2048
+],
+"colour": false,
+"who": [
+"Mok Sharib"
+],
+"what": "Mok Sharib sits smoking a pipe with a small creature resting on his lap.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/b/b4/Nabana_Art_Moku_%282%29.jpg/revision/latest?cb=20251024175015",
+"source": "Fan wiki",
+"h": "3677238181414727",
+"label": "Mok Sharib",
+"episode": null,
+"size": [
+1446,
+2048
+],
+"colour": true,
+"who": [
+"Mok Sharib"
+],
+"what": "Mok Sharib blows smoke rings that form cute ghost-like shapes.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p51",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/5/5b/Smoke_Mask_Clones_Weaknesses.jpg/revision/latest?cb=20251124122136",
+"source": "Fan wiki",
+"h": "66679db938091d26",
+"label": "Mok Sharib",
+"episode": null,
+"size": [
+1080,
+1644
+],
+"colour": false,
+"who": [
+"Mok Sharib"
+],
+"what": "A fast-paced manga action panel shows figures dodging and attacking.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/d/dc/Smoke_Mask_Smoke_Clones_3.jpeg/revision/latest?cb=20251124122159",
+"source": "Fan wiki",
+"h": "ce8e1a160ece6969",
+"label": "Mok Sharib",
+"episode": null,
+"size": [
+1073,
+1649
+],
+"colour": false,
+"who": [
+"Mok Sharib"
+],
+"what": "A cloaked fighter throws numerous small weapons in a wide-angle action panel.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p53",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/0/00/Smoke_Mask_Creation_Stuff.jpeg/revision/latest?cb=20251124122154",
+"source": "Fan wiki",
+"h": "92838383f3989891",
+"label": "Mok Sharib",
+"episode": null,
+"size": [
+1080,
+1425
+],
+"colour": false,
+"who": [
+"Mok Sharib",
+"Peru D'Arrest"
+],
+"what": "Mok Sharib lounges on a cloud of smoke above Peru D'Arrest who walks below.",
+"shot": "wide",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p54",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/0/0d/Smoke_Mask_Smoke_Clock_1.jpeg/revision/latest?cb=20251124122203",
+"source": "Fan wiki",
+"h": "3b7e36576226c6c6",
+"label": "Mok Sharib",
+"episode": null,
+"size": [
+1080,
+1162
+],
+"colour": false,
+"who": [
+"Mok Sharib"
+],
+"what": "Mok Sharib exhales complex patterns of smoke filled with spirits.",
+"shot": "medium",
+"mood": "mystical",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p55",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/5/51/Moku_losing_in_style.jpg/revision/latest?cb=20251124121448",
+"source": "Fan wiki",
+"h": "f3bb8bdb9b899818",
+"label": "Mok Sharib",
+"episode": null,
+"size": [
+1080,
+1147
+],
+"colour": false,
+"who": [
+"Mok Sharib"
+],
+"what": "Mok Sharib smiles with a relaxed, slightly smug expression amidst smoke.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p56",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/0/06/Moku_as_a_Server.jpeg/revision/latest?cb=20251124121511",
+"source": "Fan wiki",
+"h": "c62f2e060717244e",
+"label": "Mok Sharib",
+"episode": null,
+"size": [
+713,
+1649
+],
+"colour": false,
+"who": [
+"Mok Sharib"
+],
+"what": "A person wearing an apron holds a tray of grilled skewers in a shop.",
+"shot": "medium",
+"mood": "casual",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p57",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/5/59/War_God_Mask_Equipping_1.jpeg/revision/latest?cb=20251124123627",
+"source": "Fan wiki",
+"h": "989bc7848cf9266f",
+"label": "Gouon",
+"episode": null,
+"size": [
+1065,
+1649
+],
+"colour": false,
+"who": [
+"Gouon"
+],
+"what": "A vast crowd gathers below swirling vortexes in the sky in a manga panel.",
+"shot": "wide",
+"mood": "ominous",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p58",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/5/51/Flame_Dragon_Mask_Ability.png/revision/latest?cb=20251124120707",
+"source": "Fan wiki",
+"h": "0c3e36662832799b",
+"label": "Gouon",
+"episode": null,
+"size": [
+1080,
+1585
+],
+"colour": false,
+"who": [
+"Gouon"
+],
+"what": "A colossal reptilian beast looms menacingly over a figure in the dark.",
+"shot": "action",
+"mood": "terrifying",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p59",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/4/45/Spider_Mask_Web_3.jpeg/revision/latest?cb=20251124122232",
+"source": "Fan wiki",
+"h": "3179381e94230c0b",
+"label": "Gouon",
+"episode": null,
+"size": [
+938,
+1649
+],
+"colour": false,
+"who": [
+"Gouon"
+],
+"what": "People scatter in a panic across a large courtyard during an attack.",
+"shot": "wide",
+"mood": "chaotic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p60",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/c/ce/Gowon_after_the_Massacre.jpeg/revision/latest?cb=20251124120711",
+"source": "Fan wiki",
+"h": "63e1a1a2a6ac6262",
+"label": "Gouon",
+"episode": null,
+"size": [
+1080,
+1119
+],
+"colour": false,
+"who": [
+"Gouon"
+],
+"what": "Gouon looks on with a stern, bearded expression near a small explosion.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p61",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/c/c0/War_God_Mask_Power_Increase_2.jpeg/revision/latest?cb=20251124123615",
+"source": "Fan wiki",
+"h": "42060f5bd34b4767",
+"label": "Gouon",
+"episode": null,
+"size": [
+1080,
+1112
+],
+"colour": false,
+"who": [
+"Gouon"
+],
+"what": "A flurry of fast-paced sword clashes fills a multi-panel action sequence.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p62",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/2/25/VMA_Gowon.png/revision/latest?cb=20260709030429",
+"source": "Fan wiki",
+"h": "030d090909490703",
+"label": "Gouon",
+"episode": null,
+"size": [
+670,
+950
+],
+"colour": true,
+"who": [
+"Gouon",
+"Gaston Roux"
+],
+"what": "Gaston Roux stands in a red military uniform holding a massive sword.",
+"shot": "medium",
+"mood": "stern",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p63",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/a/a6/War_God_Mask_Power_Increase_1.jpeg/revision/latest?cb=20251124123621",
+"source": "Fan wiki",
+"h": "61f127373f276eec",
+"label": "Gouon",
+"episode": null,
+"size": [
+722,
+855
+],
+"colour": false,
+"who": [
+"Gouon"
+],
+"what": "A skeletal figure reaches out across a desk in a dark room.",
+"shot": "action",
+"mood": "creepy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p64",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/8/89/Zento_moving_on_to_the_afterlife.jpg/revision/latest?cb=20251124123508",
+"source": "Fan wiki",
+"h": "cecedcd6e6a7a6cc",
+"label": "Zent",
+"episode": null,
+"size": [
+1080,
+1622
+],
+"colour": false,
+"who": [
+"Zent",
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest's face is half revealed as a grinning skeletal skull.",
+"shot": "close-up",
+"mood": "horrific",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p65",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/c/c4/Zento_helping_Pelle_fight_the_War_God_Mask.jpg/revision/latest?cb=20251124123515",
+"source": "Fan wiki",
+"h": "e4e66066c3dee7e7",
+"label": "Zent",
+"episode": null,
+"size": [
+1080,
+1613
+],
+"colour": false,
+"who": [
+"Zent"
+],
+"what": "A monstrous, jagged-toothed creature roars in a terrifying close-up.",
+"shot": "close-up",
+"mood": "terrifying",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p66",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/5/59/Zento_Manga.jpg/revision/latest?cb=20251124123514",
+"source": "Fan wiki",
+"h": "a8f83a4bccbe38f8",
+"label": "Zent",
+"episode": null,
+"size": [
+678,
+1649
+],
+"colour": false,
+"who": [
+"Zent",
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest holds a mask up to his face with a wide, sharp-toothed grin.",
+"shot": "close-up",
+"mood": "creepy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p67",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/8/84/Pelle_after_Zento_moving_away.jpg/revision/latest?cb=20251124121411",
+"source": "Fan wiki",
+"h": "616421232726a5a1",
+"label": "Zent",
+"episode": null,
+"size": [
+773,
+1162
+],
+"colour": false,
+"who": [
+"Zent"
+],
+"what": "A person screams in terror with sweat pouring down their face.",
+"shot": "close-up",
+"mood": "terrified",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p68",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/b/b7/Dead_Mask_Resurrection_Appearance.jpg/revision/latest?cb=20251124121015",
+"source": "Fan wiki",
+"h": "393121e9e1e07070",
+"label": "Zent",
+"episode": null,
+"size": [
+1080,
+1203
+],
+"colour": false,
+"who": [
+"Zent",
+"Shiryou no Kamen"
+],
+"what": "Shiryou no Kamen features a ghastly skull face decorated with flowers.",
+"shot": "close-up",
+"mood": "macabre",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p69",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/8/8d/VMA_Zento.png/revision/latest?cb=20260709030454",
+"source": "Fan wiki",
+"h": "010111110d09010f",
+"label": "Zent",
+"episode": null,
+"size": [
+670,
+950
+],
+"colour": true,
+"who": [
+"Zent"
+],
+"what": "A character in a striped purple sweater stands stiffly facing forward.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p70",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/9/90/Zento_hugging_Pelle.jpg/revision/latest?cb=20251124123510",
+"source": "Fan wiki",
+"h": "06068e3631d3cb89",
+"label": "Zent",
+"episode": null,
+"size": [
+1080,
+906
+],
+"colour": false,
+"who": [
+"Zent",
+"Peru D'Arrest"
+],
+"what": "Peru D'Arrest smiles playfully with his hair tied up in a manga panel.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p71",
+"url": "https://static.wikia.nocookie.net/the-vermilion-mask/images/7/7f/Gaston_approving_of_Zento%27s_Mask.jpg/revision/latest?cb=20251124120636",
+"source": "Fan wiki",
+"h": "93b3b69632101020",
+"label": "Zent",
+"episode": null,
+"size": [
+1080,
+789
+],
+"colour": false,
+"who": [
+"Zent",
+"Gaston Roux"
+],
+"what": "Gaston Roux looks down with a weary and troubled expression.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Sonarue Maywood",
+"Peru D'Arrest",
+"Mok Sharib",
+"Bushin no Kamen",
+"Gouon",
+"Zent"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 72,
+"updated": "2026-12-13T13:47:15Z"
+}

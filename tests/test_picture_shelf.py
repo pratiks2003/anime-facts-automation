@@ -53,6 +53,9 @@ class FakeFetcher:
     def url_of(self, path):
         return "file://" + path
 
+    def references(self, people=(), limit=12):
+        return {}
+
 
 class FakeGemini:
     """Describes every picture; recognises nobody (like Gemini on a lesser-known show)."""
@@ -87,11 +90,52 @@ class ShelfTest(unittest.TestCase):
         from video import picture_catalogue as cat
 
         cat._INFO.clear()
+        cat.FRESH.clear()
         self.addCleanup(self.tmp.cleanup)
 
     def stock(self, gemini, people=("Ran Mouri",)):
         return shelf.stock("Detective Conan", self.dir / "cache", gemini, people=people, fetcher=self.fetcher,
                            folder=self.shelves)
+
+    def test_names_guessed_before_the_portraits_are_dropped_and_looked_at_again(self):
+        # 13 Dec: with only a cast list Gemini called a brown-haired maid "Nia Liston" (silver hair)
+        import json
+
+        self.shelves.mkdir(parents=True, exist_ok=True)
+        old = {"anime": "Detective Conan", "people": ["Ran Mouri"], "episodes": [], "general": True, "next": 3,
+               "pictures": [{"id": "p1", "url": "u1", "source": "Shikimori", "h": "00ff00ff00ff00ff", "label": "",
+                             "who": ["Nia Liston"], "what": "Nia Liston smiles", "described": True},
+                            {"id": "p2", "url": "u2", "source": "Fan wiki", "h": "ff00ff00ff00ff00", "label": "Ran Mouri",
+                             "who": ["Ran Mouri", "Kazuha Toyama"], "what": "Ran and Kazuha", "described": True}]}
+        shelf.path_for("Detective Conan", self.shelves).write_text(json.dumps(old))
+        s = shelf.load("Detective Conan", self.shelves)
+        p1, p2 = s["pictures"]
+        self.assertEqual(([], "", False), (p1["who"], p1["what"], p1["described"]))
+        self.assertEqual(["Ran Mouri"], p2["who"])        # the gallery it came from still says who
+        self.assertFalse(p2["described"])
+        self.assertEqual(["Ran Mouri"], [m["who"][0] for m in shelf.menu(s)])   # nothing guessed reaches the writer
+
+    def test_gemini_names_people_by_reference_portraits_never_by_guessing(self):
+        from video import picture_catalogue as cat
+
+        ref = picture(self.dir / "files", "ref.jpg", 9)
+        text = cat.identify_text(["Ran Mouri", "Conan Edogawa"], {"Ran Mouri": ref})
+        self.assertIn("R1 = Ran Mouri", text)
+        self.assertIn("ONLY when", text)
+        self.assertNotIn("name them when you see them", text)
+        seen = []
+
+        class Looking(FakeGemini):
+            def json(self, parts):
+                seen.extend(p.get("text", "") for p in parts if isinstance(p, dict))
+                return super().json(parts)
+
+        pic = picture(self.dir / "files", "still.jpg", 10)
+        self.known[cat.fingerprint(pic)] = {"what": "an old description", "characters": ["Nia Liston"]}
+        self.assertEqual(0, cat.describe([pic], Looking(), "Detective Conan", refs={"Ran Mouri": ref}))   # known
+        self.assertEqual(1, cat.describe([pic], Looking(), "Detective Conan", refs={"Ran Mouri": ref}, fresh=True))
+        self.assertTrue(any(t.startswith("Reference portraits (tiles") for t in seen))
+        self.assertIn(pic, cat.FRESH)
 
     def test_the_source_says_who_even_when_gemini_does_not(self):
         s = self.stock(FakeGemini())

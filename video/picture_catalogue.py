@@ -183,6 +183,7 @@ def info(path: Optional[str]) -> Optional[dict]:
 
 
 _INFO: Dict[str, Optional[dict]] = {}
+FRESH: set = set()   # pictures described by this process (with the portraits), not just recalled from the memory
 _SOURCES: Dict[str, dict] = {}
 
 
@@ -199,11 +200,48 @@ def source_for(path: Optional[str]) -> Optional[dict]:
     return dict(_SOURCES[str(path)]) if path and str(path) in _SOURCES else None
 
 
+MAX_REFS = 12   # one contact sheet of reference portraits
+
+
+def reference_items(refs: Optional[Dict[str, str]]) -> List[Tuple[str, str]]:
+    """[("R1", path), ...] for the portraits that exist, at most one sheet."""
+    out = []
+    for name, path in (refs or {}).items():
+        if name and path and Path(path).exists():
+            out.append((f"R{len(out) + 1}", path))
+        if len(out) >= MAX_REFS:
+            break
+    return out
+
+
+def identify_text(cast: Iterable[str], refs: Optional[Dict[str, str]]) -> str:
+    """How Gemini may name people: by a reference portrait or the picture's source, never by guessing from a cast list."""
+    named = [n for n, p in (refs or {}).items() if n and p and Path(p).exists()][:MAX_REFS]
+    out = ""
+    if named:
+        out += ("\nReference portraits (official character art), on the last sheet: "
+                + "; ".join(f"R{i + 1} = {n}" for i, n in enumerate(named)) + ".")
+    names = [c for c in dict.fromkeys(cast or ()) if c][:40]
+    if names:
+        out += "\nCharacters of this show (for spelling): " + ", ".join(names) + "."
+    out += ("\nNAMING (most important): put a name in \"characters\" ONLY when that face, hair colour and outfit clearly "
+            "match the reference portrait of that character, or the picture's source below names them and the picture "
+            "matches. A character with no portrait and no source is named only if unmistakable. When in doubt leave the "
+            "name out and say how they look in \"what\" (e.g. \"a brown-haired maid\"): a wrong name puts the wrong "
+            "person on screen. Use a name in \"what\" only if it is in \"characters\".")
+    return out
+
+
 def describe(paths: List[str], gemini, anime: str, max_calls: int = MAX_DESCRIBE_CALLS,
-             hints: Optional[Dict[str, str]] = None, cast: Iterable[str] = ()) -> int:
+             hints: Optional[Dict[str, str]] = None, cast: Iterable[str] = (), refs: Optional[Dict[str, str]] = None,
+             fresh: bool = False) -> int:
     """Describe every picture we have never seen (contact sheets, 72 a call). Returns how many were described now.
     `hints`: path -> where it came from ("from Ran Mouri's gallery"); `cast`: the show's characters. Both help Gemini
-    name lesser-known characters, which it otherwise leaves out (13 Dec: most Magical Explorer pictures had none)."""
+    name lesser-known characters, which it otherwise leaves out (13 Dec: most Magical Explorer pictures had none).
+    `refs`: name -> a portrait of that character from their official art (AniList). A character is named only when the
+    picture matches a portrait or its source names them: with the cast list alone Gemini guessed (13 Dec: a brown-haired
+    maid was "Nia Liston", who has silver hair, and the visual check held nearly every Reel for the wrong person).
+    `fresh`: describe again even when the picture memory already has a description (one made before the portraits)."""
     from .picture_ranker import COLS, TILE, contact_sheets, memory
     from .visual_qa import jpeg_part
 
@@ -214,7 +252,7 @@ def describe(paths: List[str], gemini, anime: str, max_calls: int = MAX_DESCRIBE
         if h is None:
             continue
         known = mem.lookup(h)
-        if described(known):
+        if described(known) and not fresh:
             _INFO[path] = known
         else:
             new.append((path, h))
@@ -224,9 +262,7 @@ def describe(paths: List[str], gemini, anime: str, max_calls: int = MAX_DESCRIBE
             break
         batch = new[start:start + PER_CALL]
         prompt = DESCRIBE_PROMPT.format(anime=anime)
-        names = [c for c in dict.fromkeys(cast or ()) if c][:40]
-        if names:
-            prompt += "\nCharacters of this show (name them when you see them): " + ", ".join(names) + "."
+        prompt += identify_text(cast, refs)
         noted = [f"{n + 1}: {hints[p]}" for n, (p, _) in enumerate(batch) if hints and hints.get(p)]
         if noted:
             prompt += ("\nWhere some pictures came from (a hint, not proof: name the person only if the picture shows "
@@ -235,6 +271,11 @@ def describe(paths: List[str], gemini, anime: str, max_calls: int = MAX_DESCRIBE
         for k, sheet in enumerate(contact_sheets([(n + 1, p) for n, (p, _) in enumerate(batch)])):
             parts.append({"text": f"Contact sheet {k + 1}"})
             parts.append(jpeg_part(sheet, width=COLS * TILE))
+        ref_items = reference_items(refs)
+        if ref_items:
+            parts.append({"text": "Reference portraits (tiles R1, R2...; these are NOT pictures to describe)"})
+            for sheet in contact_sheets(ref_items):
+                parts.append(jpeg_part(sheet, width=COLS * TILE))
         result = gemini.json(parts)
         rows = result.get("pictures") if isinstance(result, dict) else None
         if not isinstance(rows, list):
@@ -252,6 +293,7 @@ def describe(paths: List[str], gemini, anime: str, max_calls: int = MAX_DESCRIBE
             shows = ", ".join(entry["characters"]) or entry["what"][:60]
             mem.save_details(h, shows, anime, entry)
             _INFO[path] = mem.lookup(h)
+            FRESH.add(str(path))
             done += 1
     return done
 

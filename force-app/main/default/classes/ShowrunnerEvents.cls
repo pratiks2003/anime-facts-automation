@@ -332,8 +332,7 @@ public with sharing class ShowrunnerEvents {
                 }
                 continue;  // only the checker was missing: ReelRecheck asks it again
             }
-            Boolean factProblem = (c.QA_Issues__c != null && c.QA_Issues__c.containsIgnoreCase('fact checker flagged'))
-                || (c.Render_Report__c != null && c.Render_Report__c.replace(' ', '').contains('"pass":false'));
+            Boolean factProblem = ShowrunnerSupport.factProblem(c);
             if (factProblem) {
                 // This version cannot go out - a claim is wrong and there are no remakes left. The bank simply makes another.
                 update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected', Hold_Reason__c = 'Dropped: fact problem, no remakes left');

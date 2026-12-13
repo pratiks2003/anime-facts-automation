@@ -334,6 +334,28 @@ private class ShowrunnerActionsTest {
     }
 
     @IsTest
+    static void aLetterIsAFactProblemOnlyWhenItsFactsFailed() {
+        // 13 Dec: the critic's overall "pass" is also its craft verdict; facts_ok true + pass false is a usable letter
+        String craftOnly = '{"format": "Letter", "critic": {"pass": false, "facts_ok": true, "score": 6.5},'
+            + ' "history": [{"pass": false, "facts_ok": false}]}';
+        String wrongClaim = '{"format": "Letter", "critic": {"pass": false, "facts_ok": false, "score": 6.5}}';
+        Assert.isFalse(ShowrunnerSupport.factProblem(new Anime_Content__c(Render_Report__c = craftOnly)));
+        Assert.isTrue(ShowrunnerSupport.factProblem(new Anime_Content__c(Render_Report__c = wrongClaim)));
+        Assert.isTrue(ShowrunnerSupport.factProblem(new Anime_Content__c(Render_Report__c = craftOnly,
+            QA_Issues__c = 'critic did not confirm all facts')));
+        Assert.isTrue(ShowrunnerSupport.factProblem(new Anime_Content__c(Render_Report__c = '{"fact_check": {"pass": false}}')));
+        Assert.isFalse(ShowrunnerSupport.factProblem(new Anime_Content__c()));
+
+        insert new Anime_Content__c(Name = 'R7', External_Id__c = 'SR-7', Format__c = 'Letter', Status__c = 'Rendered',
+            Approval_Status__c = 'Pending', Slot__c = ReelQueue.SLOT, Hold_Reason__c = 'Quality score 6.5 is below the bar of 8',
+            Remakes__c = 2, Render_Report__c = craftOnly);
+        ShowrunnerEvents.finishOutOfRemakes(new List<String>{ 'EVENT reel_held: Reel SR-7 was held.' });
+        Anime_Content__c kept = [SELECT Approval_Status__c, Hold_Reason__c FROM Anime_Content__c WHERE External_Id__c = 'SR-7'];
+        Assert.areEqual('Pending', kept.Approval_Status__c, 'a letter with checked facts stays in the bank');
+        Assert.isNull(kept.Hold_Reason__c, 'and is ready for the next slot');
+    }
+
+    @IsTest
     static void nothingIsApprovedWhilePostingIsPaused() {
         InstaAgentTestUtil.settings(false, true);
         insert new Anime_Content__c(Name = 'R6', External_Id__c = 'SR-6', Format__c = 'Letter', Status__c = 'Rendered',

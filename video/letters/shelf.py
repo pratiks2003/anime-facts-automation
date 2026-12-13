@@ -56,10 +56,21 @@ def load(anime: str, folder: Path = SHELF_DIR) -> dict:
     try:
         data = json.loads(path_for(anime, folder).read_text())
         if isinstance(data, dict) and isinstance(data.get("pictures"), list):
+            for x in data["pictures"]:
+                recheck(x)
             return data
     except (OSError, ValueError):
         pass
     return {"anime": anime, "pictures": [], "people": [], "episodes": [], "general": False, "next": 1}
+
+
+def recheck(x: dict) -> None:
+    """A picture described before the reference portraits (13 Dec) may carry a guessed name: keep only the name its
+    source gives (a character's gallery) and describe it again (redo)."""
+    if x.get("named") or not x.get("described"):
+        return
+    x["who"] = [x["label"]] if x.get("label") else []
+    x["what"], x["described"] = "", False
 
 
 def save(shelf: dict, folder: Path = SHELF_DIR) -> None:
@@ -134,6 +145,24 @@ class Fetcher:
         from video.picture_catalogue import source_for
 
         return (source_for(path) or {}).get("url")
+
+    def references(self, people: Iterable[str] = (), limit: int = 12) -> Dict[str, str]:
+        """name -> a downloaded portrait from AniList's character art (the show's leads first, then the named people),
+        so Gemini names a character only when the picture matches them."""
+        from video.shots import name_matches
+
+        chars = list(self.anilist.get("characters") or [])
+        wanted = [c for c in chars if any(name_matches(p, c[0], c[1]) for p in people if p)]
+        out: Dict[str, str] = {}
+        for cname, _aliases, url in wanted + [c for c in chars if c not in wanted]:
+            if len(out) >= limit:
+                break
+            if cname in out or not url:
+                continue
+            p = self.download(url)
+            if p:
+                out[cname] = p
+        return out
 
     def person(self, name: str) -> List[tuple]:
         """(path, source) pictures of one character: fan wiki gallery, AniList art."""
@@ -252,14 +281,15 @@ def stock(anime: str, cache: Path, gemini=None, people: Iterable[str] = (), epis
         cast = list(shelf["people"]) + [c for c, _, _ in f.anilist.get("characters") or []]
         hints = {x["path"]: (f"from {x['label']}'s gallery" if x["label"] else
                              f"a still of episode {x['episode']}" if x["episode"] else "") for x in new}
-        cat.describe([x["path"] for x in new], gemini, anime, hints=hints, cast=cast)
+        cat.describe([x["path"] for x in new], gemini, anime, hints=hints, cast=cast,
+                     refs=f.references(shelf["people"]) if gemini is not None else None, fresh=True)
         from .pictures import colourful, size_of
 
         for x in new:
             w, h = size_of(x["path"])
             item = {"id": f"p{shelf['next']}", "url": x["url"], "source": x["source"], "h": x["h"],
                     "label": x["label"], "episode": x["episode"], "size": [w, h], "colour": colourful(x["path"])}
-            _apply(item, cat.info(x["path"]) or {})
+            _apply(item, (cat.info(x["path"]) or {}) if x["path"] in cat.FRESH else {})
             shelf["pictures"].append(item)
             shelf["next"] += 1
         log(f"{anime}: {len(new)} new pictures on the shelf ({len(shelf['pictures'])} in all) from "
@@ -275,10 +305,12 @@ def _apply(x: dict, d: dict) -> None:
         x[k] = d.get(k) or ""
     x["focus"] = d.get("focus") or [.5, .4]
     x["described"] = bool(d.get("what"))
+    x["named"] = x["described"]   # named with the reference portraits (see recheck)
 
 
-def redo(shelf: dict, f: Fetcher, gemini, anime: str, limit: int = 72) -> int:
-    """Describe pictures a busy Gemini left undescribed on an earlier run (they were stocked by source only)."""
+def redo(shelf: dict, f: Fetcher, gemini, anime: str, limit: int = 144) -> int:
+    """Describe pictures a busy Gemini left undescribed on an earlier run (they were stocked by source only), and the
+    ones described before the reference portraits (recheck)."""
     from video import picture_catalogue as cat
 
     todo = [x for x in shelf["pictures"] if not x.get("described")][:limit]
@@ -293,10 +325,11 @@ def redo(shelf: dict, f: Fetcher, gemini, anime: str, limit: int = 72) -> int:
         return 0
     cast = list(shelf["people"]) + [c for c, _, _ in f.anilist.get("characters") or []]
     hints = {paths[x["id"]]: f"from {x['label']}'s gallery" if x.get("label") else "" for x in todo if x["id"] in paths}
-    cat.describe(list(paths.values()), gemini, anime, max_calls=1, hints=hints, cast=cast)
+    cat.describe(list(paths.values()), gemini, anime, max_calls=2, hints=hints, cast=cast,
+                 refs=f.references(shelf["people"]), fresh=True)
     done = 0
     for x in todo:
-        d = cat.info(paths.get(x["id"])) if x["id"] in paths else None
+        d = cat.info(paths[x["id"]]) if x["id"] in paths and paths[x["id"]] in cat.FRESH else None
         if d:
             _apply(x, d)
             done += 1
@@ -439,7 +472,8 @@ def due(season: dict, folder: Path = SHELF_DIR) -> List[dict]:
         if not n:
             continue
         shelf = load(s["name"], folder)
-        if int(n) in shelf["episodes"] and shelf.get("general"):
+        if (int(n) in shelf["episodes"] and shelf.get("general")
+                and all(x.get("described") for x in shelf["pictures"])):
             continue
         ep = (season.get("episodes") or {}).get(f"{s.get('anilist_id')}:{n}") or {}
         out.append({"anime": s["name"], "people": [c for c in s.get("characters") or [] if c and c != "Narrator"][:6],

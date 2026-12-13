@@ -104,8 +104,7 @@ public with sharing class ReelScheduler implements Schedulable {
                 ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'Undecided after a nudge, never seen by the quality '
                     + 'checker and with other problems: dropped instead of posting unchecked. The bank makes another.', false, 'info');
             } else {
-                Boolean factProblem = (c.QA_Issues__c != null && c.QA_Issues__c.containsIgnoreCase('fact checker flagged'))
-                    || (c.Render_Report__c != null && c.Render_Report__c.replace(' ', '').contains('"pass":false'));
+                Boolean factProblem = ShowrunnerSupport.factProblem(c);
                 if (factProblem) {
                     update new Anime_Content__c(Id = c.Id, Approval_Status__c = 'Rejected', Hold_Reason__c = 'Skipped: fact problem and no agent decision');
                     ShowrunnerSupport.log('Ops', 'Skipped Reel', c.External_Id__c, 'No agent decision and the fact checker flagged it: skipped this slot.', true, 'info');

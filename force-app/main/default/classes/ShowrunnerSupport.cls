@@ -20,6 +20,30 @@ public with sharing class ShowrunnerSupport {
         return rows[0];
     }
 
+    /**
+     * Is a claim in this Reel wrong (so it may never post)? A letter's report carries the critic's own verdict on the
+     * facts (critic.facts_ok); its "pass" is the craft verdict too, and false there only means "could be better".
+     * 13 Dec: reading any "pass":false as a fact problem dropped every held letter for two days (facts_ok was true).
+     */
+    public static Boolean factProblem(Anime_Content__c c) {
+        String qa = c.QA_Issues__c == null ? '' : c.QA_Issues__c;
+        if (qa.containsIgnoreCase('fact checker flagged') || qa.containsIgnoreCase('did not confirm all facts')) return true;
+        if (String.isBlank(c.Render_Report__c)) return false;
+        try {
+            Object parsed = JSON.deserializeUntyped(c.Render_Report__c);
+            if (parsed instanceof Map<String, Object>) {
+                Map<String, Object> report = (Map<String, Object>) parsed;
+                if (report.get('format') == 'Letter') {
+                    Object critic = report.get('critic');
+                    return !(critic instanceof Map<String, Object>) || ((Map<String, Object>) critic).get('facts_ok') != true;
+                }
+            }
+        } catch (Exception e) {
+            // a cut-off report (the field holds 131k): fall through to the older formats' check
+        }
+        return c.Render_Report__c.replace(' ', '').contains('"pass":false');
+    }
+
     public static void log(String agent, String action, String reelId, String details, Boolean needsOwner, String severity) {
         insert new Agent_Activity__c(
             Name = (action + ' · ' + (reelId == null ? '' : reelId)).abbreviate(80),

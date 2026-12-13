@@ -1,0 +1,140 @@
+{
+ "anime": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+ "from": "Empee",
+ "to": "Lent",
+ "episode": 11,
+ "fetched_at": "2026-12-13T00:22:30.435264+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Empee",
+    "voice": [
+     {
+      "point": "She carries a bright, expressive energy rather than a restrained tone.",
+      "evidence": "Empee's expressive energy create a contrast between wounded pride and playful possibility,",
+      "page": 2
+     },
+     {
+      "point": "Her presence reads bright but uncertain, so her manner likely mixes cheer with unease.",
+      "evidence": "with a support fairy adding a bright but uncertain presence.",
+      "page": 2
+     },
+     {
+      "point": "She comes off adorable and sassy, which suggests teasing or lively deflection.",
+      "evidence": "Her adorable yet sassy demeanor, gently floating hair, softly sculpted legs and jagged teeth are faithfully recreated,",
+      "page": 3
+     }
+    ],
+    "core": [
+     {
+      "point": "She stands beside Lent as his support fairy.",
+      "evidence": "Empee is the support fairy alongside Lent, bringing a bright presence to a situation shaped by resentment and uncertainty.",
+      "page": 2
+     },
+     {
+      "point": "She may see worth in Lent's Gift that others missed.",
+      "evidence": "Her connection with Lent raises the possibility that his unusual Gift may matter in ways his former companions failed to understand.",
+      "page": 2
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She seems to recognize value in Lent when others dismissed him.",
+      "evidence": "What does Empee recognize in Lent's power that others overlook?",
+      "page": 2
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Lent",
+    "voice": [
+     {
+      "point": "His manner is restrained, with frustration kept under control.",
+      "evidence": "Lent's restrained frustration and Empee's expressive energy create a contrast between wounded pride and playful possibility,",
+      "page": 2
+     }
+    ],
+    "core": [
+     {
+      "point": "He wants value despite a power that leaves him weak alone.",
+      "evidence": "Lent possesses a rare Gift that lets him lend magic to others, making him valuable to an adventuring party but ineffective on his own.",
+      "page": 2
+     },
+     {
+      "point": "He carries the hurt of being used and discarded by his party.",
+      "evidence": "When his party treats him as expendable, fantasy adventure collides with questions of dependence, value and repayment,",
+      "page": 2
+     },
+     {
+      "point": "His strength is support work, preparation, and endurance rather than flashy power.",
+      "evidence": "His value lies in preparation, endurance and the invisible arithmetic of magic rather than spectacular attacks.",
+      "page": 2
+     },
+     {
+      "point": "He is driven to answer what his support is worth after rejection.",
+      "evidence": "Their rejection leaves him facing the question of what his support is worth when the people who relied on it no longer value him.",
+      "page": 2
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "His pride is wounded, and Empee opens a possibility he may not know how to admit.",
+      "evidence": "Lent's restrained frustration and Empee's expressive energy create a contrast between wounded pride and playful possibility,",
+      "page": 2
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "Empee is introduced as Lent's support fairy companion.",
+     "evidence": "Empee is the support fairy alongside Lent, bringing a bright presence to a situation shaped by resentment and uncertainty.",
+     "page": 2
+    },
+    {
+     "point": "Their connection suggests she understands his Gift differently from his old party.",
+     "evidence": "Her connection with Lent raises the possibility that his unusual Gift may matter in ways his former companions failed to understand.",
+     "page": 2
+    },
+    {
+     "point": "Together they form a contrast: his hurt pride against her playful energy.",
+     "evidence": "Lent's restrained frustration and Empee's expressive energy create a contrast between wounded pride and playful possibility,",
+     "page": 2
+    }
+   ],
+   "views": [
+    {
+     "point": "Empee seems to see overlooked value in Lent's power.",
+     "evidence": "What does Empee recognize in Lent's power that others overlook?",
+     "page": 2
+    },
+    {
+     "point": "Lent appears affected by her playful presence, which opens new possibility after rejection.",
+     "evidence": "Lent's restrained frustration and Empee's expressive energy create a contrast between wounded pride and playful possibility,",
+     "page": 2
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out any episode-11-specific moments, exact dialogue, and detailed later developments because the provided pages do not date those events within the anime, and one page is about a different character entirely."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://anilist.co/search/characters?search=Lent",
+   "title": "Faye Valentine (AniList)"
+  },
+  {
+   "n": 2,
+   "url": "https://www.feyno.com/en/series/magic-repo-man-dumped-by-my-party-i-ll-cash-in-with-a-cute-support-fairy-to-become-the-strongest-2026",
+   "title": "Magic Repo Man: Dumped by My Party, I'll Cash In with a Cute Support Fairy to Become the Strongest! (Series 2026) - Feyno"
+  },
+  {
+   "n": 3,
+   "url": "https://shop.magicfranco.be/en/statuettes/69080-magic-repo-man-dumped-by-my-party-i-ll-cash-in-with-a-cute-support-fairy-to-become-the-strongest-pvc-figure-1-1-empee-19-cm-4934054084869.html",
+   "title": "MagicFranco | Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest! PVC Figure 1/1 Empee 19 cm"
+  }
+ ]
+}

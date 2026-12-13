@@ -1,0 +1,133 @@
+{
+ "anime": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+ "from": "Linka",
+ "to": "Empee",
+ "episode": 11,
+ "fetched_at": "2026-12-13T04:19:41.234410+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Linka",
+    "voice": [],
+    "core": [
+     {
+      "point": "She knows what it is to be left behind by a party and enters the story through that abandonment.",
+      "evidence": "Linka is abandoned by her party, and Lent takes on the powerful Quad Skeleton in order to save her.",
+      "page": 2
+     },
+     {
+      "point": "She becomes someone who fights beside Lent, not just someone he rescues.",
+      "evidence": "The Skypiercers struggle against weak enemies, while Lent and Linka fight for the first time together.",
+      "page": 2
+     },
+     {
+      "point": "She trains and tests herself physically, shown by sparring to help shape her gear.",
+      "evidence": "Linka spars with Rindou, the owner of Yagyu-do, so he can design the perfect kimono for her.",
+      "page": 2
+     }
+    ],
+    "unsaid": [],
+    "quotes": []
+   },
+   {
+    "name": "Empee",
+    "voice": [
+     {
+      "point": "She has an expressive, bright presence that contrasts with Lent's restraint.",
+      "evidence": "Lent's restrained frustration and Empee's expressive energy create a contrast between wounded pride and playful possibility",
+      "page": 1
+     }
+    ],
+    "core": [
+     {
+      "point": "She stays beside Lent as a support fairy in a situation marked by resentment and uncertainty.",
+      "evidence": "Empee is the support fairy alongside Lent, bringing a bright presence to a situation shaped by resentment and uncertainty.",
+      "page": 1
+     },
+     {
+      "point": "She understands his Gift in a way others did not, and sees value in it.",
+      "evidence": "Her connection with Lent raises the possibility that his unusual Gift may matter in ways his former companions failed to understand.",
+      "page": 1
+     },
+     {
+      "point": "She is tied to the evolution and explanation of his new power.",
+      "evidence": "Lent's gift fairy explains the features of his newly evolved gift, Infinite Magic Storage.",
+      "page": 2
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She appears to believe in Lent's worth when others treated him as disposable.",
+      "evidence": "What does Empee recognize in Lent's power that others overlook?",
+      "page": 1
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "They begin traveling together as Lent's support fairy joins him after his rejection.",
+     "evidence": "Empee is the support fairy alongside Lent, bringing a bright presence to a situation shaped by resentment and uncertainty.",
+     "page": 1
+    },
+    {
+     "point": "Episode 2. Empee explains Lent's evolved Gift, Infinite Magic Storage.",
+     "evidence": "Lent's gift fairy explains the features of his newly evolved gift, Infinite Magic Storage.",
+     "page": 2
+    },
+    {
+     "point": "Episode 4. Lent explores the Melva Labyrinth with Empee.",
+     "evidence": "Lent explores the Melva Labyrinth with Empee while the Skypiercers desperately search for him.",
+     "page": 2
+    },
+    {
+     "point": "Their dynamic is built on contrast: his held-in anger beside her playful energy.",
+     "evidence": "Lent's restrained frustration and Empee's expressive energy create a contrast between wounded pride and playful possibility",
+     "page": 1
+    },
+    {
+     "point": "Their bond centers on his Gift mattering in ways his old party failed to grasp.",
+     "evidence": "Her connection with Lent raises the possibility that his unusual Gift may matter in ways his former companions failed to understand.",
+     "page": 1
+    }
+   ],
+   "views": [
+    {
+     "point": "Empee seems to see hidden value in Lent's power and in Lent himself.",
+     "evidence": "What does Empee recognize in Lent's power that others overlook?",
+     "page": 1
+    },
+    {
+     "point": "Empee is positioned as a bright presence in Lent's uncertain life after betrayal.",
+     "evidence": "Empee is the support fairy alongside Lent, bringing a bright presence to a situation shaped by resentment and uncertainty.",
+     "page": 1
+    },
+    {
+     "point": "No page shows how Linka specifically sees Empee.",
+     "evidence": "Linka is abandoned by her party, and Lent takes on the powerful Quad Skeleton in order to save her.",
+     "page": 2
+    },
+    {
+     "point": "No page shows how Empee specifically sees Linka.",
+     "evidence": "The Skypiercers struggle against weak enemies, while Lent and Linka fight for the first time together.",
+     "page": 2
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out anything beyond episode 11 that the pages might imply, and I also left out traits, dialogue, or relationship details for Linka and Empee that the provided pages do not state directly enough to verify before that point."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://www.feyno.com/en/series/magic-repo-man-dumped-by-my-party-i-ll-cash-in-with-a-cute-support-fairy-to-become-the-strongest-2026",
+   "title": "Magic Repo Man: Dumped by My Party, I'll Cash In with a Cute Support Fairy to Become the Strongest! (Series 2026) - Feyno"
+  },
+  {
+   "n": 2,
+   "url": "https://www.primevideo.com/detail/0MQ95XFW907KH95CB4YD07992B",
+   "title": "Prime Video: Magic Repo Man: Dumped by My Party, I'll Cash In With a Cute Support Fairy to Become the Strongest!"
+  }
+ ]
+}

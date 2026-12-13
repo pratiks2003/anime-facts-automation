@@ -1,0 +1,257 @@
+{
+ "anime": "Blue Box Season 2",
+ "from": "Matsuoka",
+ "to": "Taiki Inomata",
+ "episode": 9,
+ "fetched_at": "2026-12-13T01:59:15.565119+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Matsuoka",
+    "voice": [
+     {
+      "point": "He talks down to Taiki and uses a patronising tone toward him.",
+      "evidence": "He has a patronising personality that he mainly shows towards Taiki",
+      "page": 1
+     },
+     {
+      "point": "He teases by framing Taiki as a fan orbiting Chinatsu rather than an equal.",
+      "evidence": "He tells Taiiki that he understands he might feel a little awkward, but that doesn't mean he has to bring his favorite girl to the cafe with him.",
+      "page": 5
+     },
+     {
+      "point": "He switches fast into a friendly, affectionate mode with Chinatsu in front of Taiki.",
+      "evidence": "Matsuoka immediately starts talking to Chinatu in a friendly and affectionate manner.",
+      "page": 5
+     },
+     {
+      "point": "He jabs with smug claims that he can balance romance and sports with ease.",
+      "evidence": "He then boasts that he can handle both relationships and sports without any trouble.",
+      "page": 5
+     }
+    ],
+    "core": [
+     {
+      "point": "He wants to be the one beside Chinatsu and sees himself as the only worthy match.",
+      "evidence": "Kazuma is an arrogant person who thinks that only he's worthy of standing beside Chinatsu.",
+      "page": 1
+     },
+     {
+      "point": "He dismisses Taiki's feelings as mere admiration, which lets him downplay Taiki as a rival.",
+      "evidence": "He believes that Taiki is only feeling admiration towards Chinatsu.",
+      "page": 1
+     },
+     {
+      "point": "He carries rivalry into social spaces and presses Taiki after his loss.",
+      "evidence": "Matsuoka then starts talking about Taiiki's recent loss, telling him that he lost pretty badly.",
+      "page": 5
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "He is threatened enough by Taiki to target him on purpose rather than ignore him.",
+      "evidence": "He starts thinking that Matsuoka is deliberately targeting him personally and trying to get under his skin.",
+      "page": 5
+     }
+    ],
+    "quotes": [
+     {
+      "point": "He believes that Taiki is only feeling admiration towards Chinatsu.",
+      "evidence": "He believes that Taiki is only feeling admiration towards Chinatsu.",
+      "page": 1
+     },
+     {
+      "point": "Matsuoka then tells them that if they want, they can join him and his group and enjoy themselves together.",
+      "evidence": "Matsuoka then tells them that if they want, they can join him and his group and enjoy themselves together.",
+      "page": 5
+     },
+     {
+      "point": "Matsuoka asks Chinatu what she's going to order.",
+      "evidence": "Matsuoka asks Chinatu what she's going to order.",
+      "page": 5
+     },
+     {
+      "point": "He then boasts that he can handle both relationships and sports without any trouble.",
+      "evidence": "He then boasts that he can handle both relationships and sports without any trouble.",
+      "page": 5
+     }
+    ]
+   },
+   {
+    "name": "Taiki Inomata",
+    "voice": [
+     {
+      "point": "He speaks in a direct, plain way and says hard truths even when they hurt.",
+      "evidence": "he is also shown to be prone to romance but remains patient in both allowing his relationship to develop whilst improving on his badminton. He's generally also kindhearted but is not afraid to state his opinions or feelings bluntly",
+      "page": 2
+     },
+     {
+      "point": "His self-talk is practical; he shuts down spirals and keeps moving.",
+      "evidence": "\"If I let myself get hung up about every little thing, it'll never end.\" (Ch. 5)",
+      "page": 2
+     },
+     {
+      "point": "He answers pressure with challenge language and forward motion.",
+      "evidence": "\"You gotta rise to the challenge. Because you miss 100% of the shots you don't take.\" (Ch. 1)",
+      "page": 2
+     },
+     {
+      "point": "With Matsuoka, he snaps back instead of staying deferential.",
+      "evidence": "Taiiki responds by pointing out that compared to the other players on his team, Matsuoka isn't exactly someone special either.",
+      "page": 5
+     }
+    ],
+    "core": [
+     {
+      "point": "He is driven by determination and stubborn effort in badminton.",
+      "evidence": "Taiki is a very determined individual when it comes to his passion for badminton.",
+      "page": 2
+     },
+     {
+      "point": "He keeps pushing through daunting work rather than backing off.",
+      "evidence": "This stubbornness paired with his determination are what drives him to improve as he progresses towards Nationals.",
+      "page": 2
+     },
+     {
+      "point": "He is observant, so little shifts in people and situations hit him fast.",
+      "evidence": "Taiki is a rather observant person scrutinizing everything to finest detail.",
+      "page": 2
+     },
+     {
+      "point": "Chinatsu inspires his effort, but he refuses to use her as an excuse.",
+      "evidence": "\"I'll admit. It's thanks to Chinatsu that I want to try even harder. But I also never want to use Chinatsu as an excuse for when I lose.\"",
+      "page": 2
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "Matsuoka gets under his skin because Taiki feels shut out by what Matsuoka shares with Chinatsu.",
+      "evidence": "As they talk about the past, Tiki starts feeling left out and doesn't particularly enjoy listening to their conversation.",
+      "page": 5
+     },
+     {
+      "point": "He suspects bad intentions from Matsuoka and keeps that judgment mostly to himself in the moment.",
+      "evidence": "Tikki starts wondering if he was wrong to suspect that Matsuoka had bad intentions.",
+      "page": 5
+     },
+     {
+      "point": "He does not like Matsuoka and reads his behavior as personal needling.",
+      "evidence": "Taiki doesn't like him.",
+      "page": 1
+     }
+    ],
+    "quotes": [
+     {
+      "point": "\"You gotta rise to the challenge. Because you miss 100% of the shots you don't take.\" (Ch. 1)",
+      "evidence": "\"You gotta rise to the challenge. Because you miss 100% of the shots you don't take.\" (Ch. 1)",
+      "page": 2
+     },
+     {
+      "point": "\"If I let myself get hung up about every little thing, it'll never end.\" (Ch. 5)",
+      "evidence": "\"If I let myself get hung up about every little thing, it'll never end.\" (Ch. 5)",
+      "page": 2
+     },
+     {
+      "point": "\"I'll admit. It's thanks to Chinatsu that I want to try even harder. But I also never want to use Chinatsu as an excuse for when I lose.\"",
+      "evidence": "\"I'll admit. It's thanks to Chinatsu that I want to try even harder. But I also never want to use Chinatsu as an excuse for when I lose.\"",
+      "page": 2
+     },
+     {
+      "point": "\"Next time, I'll win.\"",
+      "evidence": "\"Next time, I'll win.\"",
+      "page": 2
+     }
+    ]
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "They meet with Chinatsu at a cafe, and Matsuoka immediately tests whether they are dating.",
+     "evidence": "For a moment, he wonders if Taiki and Chinatu are dating.",
+     "page": 5
+    },
+    {
+     "point": "Matsuoka invites Taiki and Chinatsu to join him and his group at the cafe.",
+     "evidence": "Matsuoka then tells them that if they want, they can join him and his group and enjoy themselves together.",
+     "page": 5
+    },
+    {
+     "point": "When Chinatsu leaves briefly, Taiki doubts his own suspicion that Matsuoka means harm.",
+     "evidence": "Tikki starts wondering if he was wrong to suspect that Matsuoka had bad intentions.",
+     "page": 5
+    },
+    {
+     "point": "That doubt ends quickly when Matsuoka tells Taiki he should leave.",
+     "evidence": "However, his misunderstanding soon comes to an end when Matsuoka tells Chinatu that she should go home.",
+     "page": 5
+    },
+    {
+     "point": "Matsuoka needles Taiki about a recent defeat, and Taiki fires back that Matsuoka is not special either.",
+     "evidence": "Taiiki responds by pointing out that compared to the other players on his team, Matsuoka isn't exactly someone special either.",
+     "page": 5
+    },
+    {
+     "point": "Taiki concludes Matsuoka is targeting him personally to get a reaction.",
+     "evidence": "He starts thinking that Matsuoka is deliberately targeting him personally and trying to get under his skin.",
+     "page": 5
+    }
+   ],
+   "views": [
+    {
+     "point": "Matsuoka sees Taiki as beneath Chinatsu and not a true romantic rival.",
+     "evidence": "Kazuma is an arrogant person who thinks that only he's worthy of standing beside Chinatsu.",
+     "page": 1
+    },
+    {
+     "point": "Matsuoka reduces Taiki's feelings for Chinatsu to admiration.",
+     "evidence": "He believes that Taiki is only feeling admiration towards Chinatsu.",
+     "page": 1
+    },
+    {
+     "point": "Taiki plainly dislikes Matsuoka.",
+     "evidence": "Taiki doesn't like him.",
+     "page": 1
+    },
+    {
+     "point": "Taiki sees Matsuoka as someone who changes faces and behaves differently around Chinatsu.",
+     "evidence": "Tiki can't believe how quickly his attitude has changed. Just a moment ago, he was acting like a completely different person, but now he's being so nice.",
+     "page": 5
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later-life and post-graduation material about Taiki, plus any wiki details that could not be placed before episode 9, because the timing was not safely confirmed from the provided pages."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://bluebox.fandom.com/wiki/Kazuma_Matsuoka",
+   "title": "Kazuma Matsuoka (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://bluebox.fandom.com/wiki/Taiki_Inomata",
+   "title": "Taiki Inomata (fan wiki)"
+  },
+  {
+   "n": 3,
+   "url": "https://anilist.co/search/characters?search=Matsuoka",
+   "title": "Rin Matsuoka (AniList)"
+  },
+  {
+   "n": 4,
+   "url": "https://anilist.co/search/characters?search=Taiki%20Inomata",
+   "title": "Taiki Inomata (AniList)"
+  },
+  {
+   "n": 5,
+   "url": "https://www.youtube.com/watch?v=vwqmYC9iLB8",
+   "title": "Blue Box Season 2 Episodes 1–4 Recap"
+  },
+  {
+   "n": 6,
+   "url": "https://x.com/GuardianEnzo/status/2112131807898722642",
+   "title": "Kitamura Kou/BokuYaba Forever on X: \"https://t.co/7QrFf48aud Ao no Hako (Blue Box) Season 2 – 03 Taiki’s a much better man than Matsuoka and there’s absolutely no reason he should ever defer to him, in anything.\" / X"
+  }
+ ]
+}

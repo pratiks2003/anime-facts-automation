@@ -3445,6 +3445,116 @@
    ]
   }
  },
+ "magicrepomandumpedbymypartyillcashinwithacutesupportfairytobecomethestrongest": {
+  "bangumi": {
+   "at": "2026-12-13T02:20:52+00:00",
+   "characters": [
+    {
+     "id": 214775,
+     "image": "https://lain.bgm.tv/pic/crt/l/69/d6/214775_crt_0uupH.jpg",
+     "name": "レント",
+     "relation": "主角"
+    },
+    {
+     "id": 214776,
+     "image": "https://lain.bgm.tv/pic/crt/l/c8/4f/214776_crt_bu7L9.jpg",
+     "name": "エムピー",
+     "relation": "主角"
+    },
+    {
+     "id": 220747,
+     "image": "https://lain.bgm.tv/pic/crt/l/44/e5/220747_crt_W2AGQ.jpg",
+     "name": "リンカ",
+     "relation": "主角"
+    },
+    {
+     "id": 214777,
+     "image": "https://lain.bgm.tv/pic/crt/l/5d/f4/214777_crt_Hhe9K.jpg",
+     "name": "ガイ",
+     "relation": "配角"
+    },
+    {
+     "id": 214778,
+     "image": "https://lain.bgm.tv/pic/crt/l/49/b8/214778_crt_A47eV.jpg",
+     "name": "ミサ",
+     "relation": "配角"
+    },
+    {
+     "id": 214779,
+     "image": "https://lain.bgm.tv/pic/crt/l/57/dc/214779_crt_5uCTH.jpg",
+     "name": "エル",
+     "relation": "配角"
+    },
+    {
+     "id": 222139,
+     "image": "https://lain.bgm.tv/pic/crt/l/7f/5e/222139_crt_qc2ij.jpg",
+     "name": "ロジャー",
+     "relation": "配角"
+    },
+    {
+     "id": 227810,
+     "image": "https://lain.bgm.tv/pic/crt/l/16/0c/227810_crt_pE2jS.jpg",
+     "name": "ナミリア",
+     "relation": "配角"
+    },
+    {
+     "id": 227811,
+     "image": "https://lain.bgm.tv/pic/crt/l/c5/27/227811_crt_Uv1cr.jpg",
+     "name": "ジン",
+     "relation": "配角"
+    },
+    {
+     "id": 227812,
+     "image": "https://lain.bgm.tv/pic/crt/l/61/47/227812_crt_45mz2.jpg",
+     "name": "コメット",
+     "relation": "配角"
+    },
+    {
+     "id": 227813,
+     "image": "https://lain.bgm.tv/pic/crt/l/f4/a2/227813_crt_9PlKF.jpg",
+     "name": "フーガ",
+     "relation": "配角"
+    }
+   ],
+   "id": 606716
+  },
+  "shikimori": {
+   "at": "2026-12-13T02:20:52+00:00",
+   "id": 62922,
+   "screens": [
+    "https://shikimori.io/system/screenshots/original/86720f2ae858455425386fd6e4d0a887c9fe35e4.jpg",
+    "https://shikimori.io/system/screenshots/original/fb6d94cc61822261eae44c1739b19374affdf558.jpg",
+    "https://shikimori.io/system/screenshots/original/ac4ee82edee5eca19061d3f415c02e3f8ebcf06f.jpg",
+    "https://shikimori.io/system/screenshots/original/ef85ba52c338076d9e79639769e1e8b037203bee.jpg",
+    "https://shikimori.io/system/screenshots/original/df4f206d531a0c92058257d393559328f2f90d3f.jpg",
+    "https://shikimori.io/system/screenshots/original/b12596799c0404d8e07baf2ba6974923ff916966.jpg",
+    "https://shikimori.io/system/screenshots/original/0404887304a1aba91fa1a6efca46393d9377f39d.jpg",
+    "https://shikimori.io/system/screenshots/original/cf5b2b4b4daa214d22a0650fd42532480de86ae0.jpg",
+    "https://shikimori.io/system/screenshots/original/0cabbf1ac402e69b5c7b709f81e3a423237b8e00.jpg",
+    "https://shikimori.io/system/screenshots/original/9ba4d885add95aaaf77563fdd760c227a0a85264.jpg",
+    "https://shikimori.io/system/screenshots/original/de655696dffd936896abd6d574ec8c71be3cd962.jpg",
+    "https://shikimori.io/system/screenshots/original/e99317c96c231676a4f4f01bfe0551d40596b561.jpg",
+    "https://shikimori.io/system/screenshots/original/32a9bdc44ec64c5a4a270b4bf2298b650363a811.jpg",
+    "https://shikimori.io/system/screenshots/original/133ef6cef2386fecd3edaea30d94b010854d64c7.jpg",
+    "https://shikimori.io/system/screenshots/original/c7df23346c3fc8478b65cf10fb99d0db82ebdcce.jpg",
+    "https://shikimori.io/system/screenshots/original/0372efae88c414e9dda81262bb4f95757bb09343.jpg",
+    "https://shikimori.io/system/screenshots/original/c081e3c271348244ac60553e6b2ec48d10a0c54b.jpg",
+    "https://shikimori.io/system/screenshots/original/d42a8f1762576f55582083d993878215d246e77e.jpg",
+    "https://shikimori.io/system/screenshots/original/5294cb4056532b71633cfd60ed7111b0f66f3414.jpg",
+    "https://shikimori.io/system/screenshots/original/fbbe06846081ae88866a87a61446b1e11e4438e2.jpg",
+    "https://shikimori.io/system/screenshots/original/b8741d5bdc6386571e9ff81300ed91a76e5d1343.jpg",
+    "https://shikimori.io/system/screenshots/original/0a7859337584be53aa7f34dcf0fc6b7b0a6e7b2e.jpg",
+    "https://shikimori.io/system/screenshots/original/31ca2621c1bf58fac497a45349d903f0af214a21.jpg",
+    "https://shikimori.io/system/screenshots/original/bdbd11cd4c3f9f474e78d304b2626a61f4a8e00c.jpg",
+    "https://shikimori.io/system/screenshots/original/3488ef20e44cfe5d84fb8f9b60514a13ff0550c9.jpg",
+    "https://shikimori.io/system/screenshots/original/865f0575aa68bfedaee667d038d40e70da437916.jpg",
+    "https://shikimori.io/system/screenshots/original/bd0bc0a8d5731cb807ae2790b9aa08f410753cbd.jpg",
+    "https://shikimori.io/system/screenshots/original/5d48e378eae42635914599619f540387e3a186c5.jpg",
+    "https://shikimori.io/system/screenshots/original/76afe4ae0165a48d8a8ecace071f7edc87e92d45.jpg",
+    "https://shikimori.io/system/screenshots/original/8b293bf96f858645c6e010fcd193ef1701dfd075.jpg"
+   ]
+  }
+ },
  "naruto": {
   "bangumi": {
    "aliases": {

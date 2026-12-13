@@ -1,0 +1,200 @@
+{
+  "anime": "Black Clover Season 2",
+  "from": "Mimosa Vermillion",
+  "to": "Asta",
+  "episode": 11,
+  "fetched_at": "2026-12-13T08:36:40.862211+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Mimosa Vermillion",
+        "voice": [
+          {
+            "point": "She speaks with a polite, smiling register.",
+            "evidence": "Mimosa is a polite and sweet young girl who does not forget to show her smile when speaking to others.",
+            "page": 1
+          },
+          {
+            "point": "Her sweetness can turn blunt, even rude.",
+            "evidence": "behind her smiles, she could also give a rude comment as she has been noted to be blunt to the point of rudeness.",
+            "page": 1
+          },
+          {
+            "point": "She tends to speak honestly about her own mistakes.",
+            "evidence": "Mimosa tries to admit her mishap and clumsiness, but her cousin activates a protective spell around her",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "She values people by their character, not rank.",
+            "evidence": "Mimosa tends to look deeper than those nobles and royals and appreciate people according to their worth",
+            "page": 1
+          },
+          {
+            "point": "She wants to grow stronger because of Asta.",
+            "evidence": "her growing affection for Asta and her desire to become stronger because of him",
+            "page": 1
+          },
+          {
+            "point": "She chose her squad to avoid leaning on family privilege.",
+            "evidence": "Mimosa joins the Golden Dawn squad because she does not want to rely on her family background in the Crimson Lions.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Romantic feelings for Asta have started, and she cannot face him plainly.",
+            "evidence": "Mimosa, suddenly startled, turns away with a flushed face when Asta greets her.",
+            "page": 1
+          },
+          {
+            "point": "She privately admits her feelings to Noelle, not to Asta.",
+            "evidence": "She reveals to her cousin that it would seem that romantic feelings for Asta have started to emerge",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Asta",
+        "voice": [
+          {
+            "point": "He speaks loudly and says his goals outright.",
+            "evidence": "He tends to shout to express his thoughts and goals, much to the annoyance of some of those around him",
+            "page": 2
+          },
+          {
+            "point": "His simple, outgoing talk can become comedy in tense moments.",
+            "evidence": "Asta's simple yet outgoing personality is frequently played to comedic effect during more serious situations.",
+            "page": 2
+          },
+          {
+            "point": "He can answer insults with sarcasm to defend himself.",
+            "evidence": "Asta appears to have developed a slightly sarcastic nature as he tries to defend himself.",
+            "page": 2
+          },
+          {
+            "point": "He is direct and prefers plain explanations.",
+            "evidence": "Asta is also the simple and direct type, as he prefers simple and direct explanations",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He is driven by the goal of becoming Wizard King.",
+            "evidence": "He dreams of becoming ​the Wizard King but is unable to use magic, so he trains to build up his physical strength.",
+            "page": 4
+          },
+          {
+            "point": "He refuses to give up and wins respect through sheer determination.",
+            "evidence": "Asta's determination to never give up, added with his own steel fortitude during grueling or harsh battles",
+            "page": 2
+          },
+          {
+            "point": "He protects people broadly, even enemies, from a strong sense of justice.",
+            "evidence": "Asta also has a very strong sense of justice, which is shown during his fight against Heath Graice, as he believes that everyone deserves to be protected.",
+            "page": 2
+          },
+          {
+            "point": "He hides insecurity about having no magic behind loud confidence.",
+            "evidence": "Asta has shown to have struggled accepting his lack of magic, using his boisterous attitude as a front to hide his insecurity.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He seems oblivious to Mimosa's feelings and to girls' affection in general.",
+            "evidence": "It has also earned him the affection of numerous girls, though his love for Sister Lily, combined with his somewhat dense personality, has made him largely oblivious of this fact.",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "In the dungeon, Mimosa meets Asta as Noelle's partner and he challenges her team to a race.",
+          "evidence": "After a few conversations, Noelle's partner, Asta, challenges them to a race to the center of the dungeon",
+          "page": 1
+        },
+        {
+          "point": "Asta saves Yuno against Mars, and Mimosa sees him do what her squadmates could not.",
+          "evidence": "Mimosa witnesses as Asta manages to overpower Mars, a feat that her two squadmates were unable to achieve.",
+          "page": 1
+        },
+        {
+          "point": "When Mimosa is healing Noelle and left open to attack, Asta saves them.",
+          "evidence": "Fortunately, Asta manages to save them while Noelle regains her consciousness.",
+          "page": 1
+        },
+        {
+          "point": "As the dungeon collapses, Mimosa tries to heal Asta despite low magic.",
+          "evidence": "Due to the low amount of magical power left in her, Mimosa begins to doubt whether she could heal him.",
+          "page": 1
+        },
+        {
+          "point": "After the mission, Asta greets her and Mimosa flusters and turns away.",
+          "evidence": "Mimosa, suddenly startled, turns away with a flushed face when Asta greets her.",
+          "page": 1
+        },
+        {
+          "point": "Mimosa later admits to Noelle that feelings for Asta began during the dungeon mission.",
+          "evidence": "romantic feelings for Asta have started to emerge from their experience during the dungeon exploring mission.",
+          "page": 1
+        }
+      ],
+      "views": [
+        {
+          "point": "Mimosa sees Asta as inspiring and worth growing stronger for.",
+          "evidence": "her growing affection for Asta and her desire to become stronger because of him",
+          "page": 1
+        },
+        {
+          "point": "Mimosa is struck by Asta's unexpected strength and vitality.",
+          "evidence": "The moment Asta opens his eyes, Mimosa is surprised that Asta could survive his injuries",
+          "page": 1
+        },
+        {
+          "point": "Asta is generally non-judgmental toward people others look down on, which fits how he treats nobles like Mimosa.",
+          "evidence": "Therefore, Asta seems to see the positive side of everyone and never takes an insult too seriously",
+          "page": 2
+        },
+        {
+          "point": "Asta appears unaware of Mimosa's affection.",
+          "evidence": "his somewhat dense personality, has made him largely oblivious of this fact.",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-rank information, later arcs, and end-state biography details because the pages mix in events beyond episode 11 and some timing cannot be verified from the provided text."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://blackclover.fandom.com/wiki/Mimosa_Vermillion",
+      "title": "Mimosa Vermillion (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://blackclover.fandom.com/wiki/Asta",
+      "title": "Asta (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Mimosa%20Vermillion",
+      "title": "Mimosa Vermillion (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Asta",
+      "title": "Asta (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://linkedin.com/in/asta-🌻-351b79b7",
+      "title": "Asta"
+    }
+  ]
+}

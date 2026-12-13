@@ -1,0 +1,267 @@
+{
+  "anime": "Blue Box Season 2",
+  "from": "Taiki Inomata",
+  "to": "Chinatsu Kano",
+  "episode": 10,
+  "fetched_at": "2026-12-13T09:23:05.883208+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Taiki Inomata",
+        "voice": [
+          {
+            "point": "He talks to himself in firm, push-forward lines when pressure hits.",
+            "evidence": "\"If I let myself get hung up about every little thing, it'll never end.\" (Ch. 5)",
+            "page": 1
+          },
+          {
+            "point": "He speaks to Chinatsu with respect and encouragement, using \"Chinatsu-senpai.\"",
+            "evidence": "\"Chinatsu-senpai, you have to go to nationals! You taught me, Chinatsu-senpai, that you need to keep your eye on the goal and put in the effort every day.",
+            "page": 1
+          },
+          {
+            "point": "He uses challenge language to steady himself and act instead of hesitating.",
+            "evidence": "\"You gotta rise to the challenge. Because you miss 100% of the shots you don't take.\" (Ch. 1)",
+            "page": 1
+          },
+          {
+            "point": "He can be blunt about feelings, even when it may hurt someone.",
+            "evidence": "He's generally also kindhearted but is not afraid to state his opinions or feelings bluntly such as when he told Hina that he had no desire of dating her",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants nationals and keeps working even when talent alone will not carry him.",
+            "evidence": "While not the most-talented player, Taiki is nonetheless extremely hardworking.",
+            "page": 3
+          },
+          {
+            "point": "He pushes past limits and treats distance from a goal as a reason to work more.",
+            "evidence": "he likes to push himself beyond his own limits in order to achieve his goals, no matter how far away said goals are from him.",
+            "page": 3
+          },
+          {
+            "point": "Chinatsu's example drives him, but he does not want to hide behind that if he loses.",
+            "evidence": "\"I'll admit. It's thanks to Chinatsu that I want to try even harder. But I also never want to use Chinatsu as an excuse for when I lose.\"",
+            "page": 1
+          },
+          {
+            "point": "He vows to reach nationals after learning she will stay at his house for her own goal.",
+            "evidence": "He vows to go to nationals after learning that Chinatsu will stay at his house so that she can focus on doing the same.",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Her presence makes him want to become better, and he keeps that feeling tied to effort, not excuses.",
+            "evidence": "\"I'll admit. It's thanks to Chinatsu that I want to try even harder. But I also never want to use Chinatsu as an excuse for when I lose.\"",
+            "page": 1
+          },
+          {
+            "point": "He is inspired by watching her work, and that admiration sits under his feelings.",
+            "evidence": "Chinatsu is frequently shown to be an inspiration for Taiki, as seeing her do her best motivates him to work harder.",
+            "page": 3
+          }
+        ],
+        "quotes": [
+          {
+            "point": "\"You gotta rise to the challenge. Because you miss 100% of the shots you don't take.\"",
+            "evidence": "\"You gotta rise to the challenge. Because you miss 100% of the shots you don't take.\" (Ch. 1)",
+            "page": 1
+          },
+          {
+            "point": "\"If I let myself get hung up about every little thing, it'll never end.\"",
+            "evidence": "\"If I let myself get hung up about every little thing, it'll never end.\" (Ch. 5)",
+            "page": 1
+          },
+          {
+            "point": "\"I've always loved badminton.\"",
+            "evidence": "\"I've always loved badminton.\"",
+            "page": 1
+          },
+          {
+            "point": "\"Next time, I'll win.\"",
+            "evidence": "\"Next time, I'll win.\"",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Chinatsu Kano",
+        "voice": [
+          {
+            "point": "She speaks in calm, direct support when Taiki is under pressure.",
+            "evidence": "\"Don't worry, Taiki. You'll be fine.\" (Ch. 7)",
+            "page": 2
+          },
+          {
+            "point": "She often encourages by stripping things down to the task in front of him.",
+            "evidence": "\"Don't think about anything else, and just go out there and give it all you've got.\" (Ch. 10)",
+            "page": 2
+          },
+          {
+            "point": "Her tone can be playful and teasing in close moments.",
+            "evidence": "\"You have a six pack, huh!\" (Ch. 10)",
+            "page": 2
+          },
+          {
+            "point": "She does not speak romantically by default and tends to keep such feelings to herself.",
+            "evidence": "By her own admission and through the remarks of others, Chinatsu is not particularly prone to romance",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "She wants nationals and builds her life around basketball practice.",
+            "evidence": "Chinatsu is very passionate about basketball to which she comes across as rather tenacious in her efforts to win at the national level competition.",
+            "page": 2
+          },
+          {
+            "point": "She is disciplined enough to train early and shape hard choices around that goal.",
+            "evidence": "Her passion and extreme motivation in basketball extends to practice where she attends school early in the morning just to train",
+            "page": 2
+          },
+          {
+            "point": "She is mature, humble, and supports people around her without making herself the center.",
+            "evidence": "Chinatsu is a fairly mature person, and always remains humble despite her popularity. She's very kind and approachable, and is selflessly supportive of her peers.",
+            "page": 2
+          },
+          {
+            "point": "She carries her own insecurity and knows when her words come from it.",
+            "evidence": "\"My words weren't meant to cheer Taiki up. I was just broadcasting my own insecurities. And I feel bad about that.\" (Ch. 11)",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She watches Taiki closely and feels eased by being around him.",
+            "evidence": "\"I'm always watching you in the gym.\" (Ch. 2)",
+            "page": 2
+          },
+          {
+            "point": "She wants him to reach nationals too, linking his path to hers.",
+            "evidence": "\"Please make it to nationals too, Taiki.\" (Ch. 2)",
+            "page": 2
+          },
+          {
+            "point": "She had begun to return his feelings but kept them to herself at first.",
+            "evidence": "the two grow closer together with her eventually reciprocating his feelings (albeit initially keeping to herself).",
+            "page": 2
+          }
+        ],
+        "quotes": [
+          {
+            "point": "\"I feel so at ease.\"",
+            "evidence": "\"I feel so at ease.\" (Ch. 2)",
+            "page": 2
+          },
+          {
+            "point": "\"I'm always watching you in the gym.\"",
+            "evidence": "\"I'm always watching you in the gym.\" (Ch. 2)",
+            "page": 2
+          },
+          {
+            "point": "\"Please make it to nationals too, Taiki.\"",
+            "evidence": "\"Please make it to nationals too, Taiki.\" (Ch. 2)",
+            "page": 2
+          },
+          {
+            "point": "\"Don't worry, Taiki. You'll be fine.\"",
+            "evidence": "\"Don't worry, Taiki. You'll be fine.\" (Ch. 7)",
+            "page": 2
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They share the gym in the mornings before school through their own routines.",
+          "evidence": "He very routinely goes to Eimei's gymnasium for morning open practice, sharing the floor with his crush, Chinatsu Kano.",
+          "page": 3
+        },
+        {
+          "point": "She arrives even earlier and they sometimes play one-on-one on the shared court.",
+          "evidence": "Chinatsu can be quite competitive, as she always arrives to Elmei's gymnasium in the morning for open practice even earlier than Taiki Inomata, whom she frequently shares the floor and sometimes plays one-on-one games with.",
+          "page": 4
+        },
+        {
+          "point": "Her moving into his house changes their routine and brings them closer.",
+          "evidence": "Things get more complicated when Chinatsu ends up living in Taiki’s house, pushing their relationship into new territory while both continue to chase their sporting goals.",
+          "page": 5
+        },
+        {
+          "point": "She stays at his house because her family moves overseas and their mothers are connected.",
+          "evidence": "To get around this, she stays at Taiki's house due to their mothers being friends and former teammates.",
+          "page": 4
+        },
+        {
+          "point": "He urges her not to give up on nationals and frames her as his example.",
+          "evidence": "\"Chinatsu-senpai, you have to go to nationals! You taught me, Chinatsu-senpai, that you need to keep your eye on the goal and put in the effort every day.",
+          "page": 1
+        },
+        {
+          "point": "She gives him a matching foot bracelet after learning he plans for nationals too.",
+          "evidence": "She gives Taiki a matching foot bracelet when she learns that he also plans to go to nationals.",
+          "page": 4
+        }
+      ],
+      "views": [
+        {
+          "point": "Taiki sees Chinatsu as the example that sharpens his effort and goal.",
+          "evidence": "Chinatsu is frequently shown to be an inspiration for Taiki, as seeing her do her best motivates him to work harder.",
+          "page": 3
+        },
+        {
+          "point": "He admires her enough that his feelings begin through admiration.",
+          "evidence": "unlike Taiki who developed a crush on her through admiration.",
+          "page": 2
+        },
+        {
+          "point": "Chinatsu sees Taiki as someone she watches closely in the gym.",
+          "evidence": "\"I'm always watching you in the gym.\" (Ch. 2)",
+          "page": 2
+        },
+        {
+          "point": "She sees him as a fellow striver whose nationals goal matters to her too.",
+          "evidence": "\"Please make it to nationals too, Taiki.\" (Ch. 2)",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out post-high-school material, explicit boyfriend-girlfriend status, the Chapter 103 confession quote, and study-abroad or university details because the pages indicate later developments beyond what episode 10 can safely confirm."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://bluebox.fandom.com/wiki/Taiki_Inomata",
+      "title": "Taiki Inomata (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://bluebox.fandom.com/wiki/Chinatsu_Kano",
+      "title": "Chinatsu Kano (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Taiki%20Inomata",
+      "title": "Taiki Inomata (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Chinatsu%20Kano",
+      "title": "Chinatsu Kano (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://in.ign.com/news/257259",
+      "title": "Popular High School Romance Anime Blue Box Confirms Season 2 Return Date"
+    },
+    {
+      "n": 6,
+      "url": "https://in.ign.com/blue-box/250064/news/blue-box-season-2-anime-sets-premiere-window",
+      "title": "Blue Box Season 2 Anime Sets Premiere Window"
+    }
+  ]
+}

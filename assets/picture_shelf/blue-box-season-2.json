@@ -1,0 +1,1796 @@
+{
+"anime": "Blue Box Season 2",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/hJ6Y8PAOUk8/maxres1.jpg",
+"source": "AniList",
+"h": "9f9757575db7b733",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu hurries down a sunlit school corridor.",
+"shot": "medium",
+"mood": "rushed",
+"period": "High school",
+"quality": "",
+"focus": [
+0.86,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/hJ6Y8PAOUk8/maxres2.jpg",
+"source": "AniList",
+"h": "2424240404101616",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A schoolgirl in a dark sailor uniform stands crying and wiping her eye on a street.",
+"shot": "medium",
+"mood": "sad",
+"period": "High school",
+"quality": "",
+"focus": [
+0.5,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/hJ6Y8PAOUk8/maxres3.jpg",
+"source": "AniList",
+"h": "1d3fb6f2706af272",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu stares wide-eyed in astonishment with glistening eyes.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "High school",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/hJ6Y8PAOUk8/maxresdefault.jpg",
+"source": "AniList",
+"h": "cece0f1f0989cbcd",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu wears a beanie and scarf while blushing in profile against the cold air.",
+"shot": "close-up",
+"mood": "shy",
+"period": "Winter",
+"quality": "watermark",
+"focus": [
+0.55,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/bb1f68375ee667b50d1c69767cb4706212cfd026.jpg",
+"source": "Shikimori",
+"h": "cecadbf9f3f39391",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Taiki looks ahead with wide, captivated eyes while outside in uniform.",
+"shot": "close-up",
+"mood": "awestruck",
+"period": "High school",
+"quality": "",
+"focus": [
+0.65,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/b1930c72a81673dda35662d15c3542a220c143da.jpg",
+"source": "Shikimori",
+"h": "981a1ab6a4a4b090",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu stands on the sidewalk holding her shoulder bag in the morning light.",
+"shot": "medium",
+"mood": "calm",
+"period": "High school",
+"quality": "",
+"focus": [
+0.72,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/4a63d0f6e2a49e5b7309d7292042e437aa48867e.jpg",
+"source": "Shikimori",
+"h": "b0808005559696f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chinatsu Kano",
+"Taiki Inomata"
+],
+"what": "Chinatsu and Taiki stand on opposite sides of a street garden divider outside.",
+"shot": "wide",
+"mood": "hesitant",
+"period": "High school",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/bc0e9c7486a9700f496864a08dcd17067c26e825.jpg",
+"source": "Shikimori",
+"h": "b0283892bba8a8ac",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "High-angle view of a city plaza and bus terminal surrounded by modern buildings.",
+"shot": "setting",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/d39836806acf615c264044fd117b6c8d6cea1d68.jpg",
+"source": "Shikimori",
+"h": "797b7e7e76f2f8f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chinatsu Kano",
+"Taiki Inomata"
+],
+"what": "Pedestrians including Taiki and Chinatsu wait at a zebra crosswalk in town.",
+"shot": "group",
+"mood": "casual",
+"period": "High school",
+"quality": "",
+"focus": [
+0.63,
+0.54
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/18d2f4d9d78961758e374d50fb8ab3ad80fde06f.jpg",
+"source": "Shikimori",
+"h": "0e8e0e0e0d148c88",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Pedestrian traffic signal displaying a green illuminated walking figure.",
+"shot": "object",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/a7182ad7163ecbf3c741206d279fdc9cd9f3e147.jpg",
+"source": "Shikimori",
+"h": "f9f9f9faf8f8f8dc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chinatsu Kano",
+"Taiki Inomata"
+],
+"what": "Taiki and Chinatsu walk down a quiet tree-lined shopping street in the distance.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "High school",
+"quality": "",
+"focus": [
+0.55,
+0.75
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/3d21799216e0006056461424376910848fbe0367.jpg",
+"source": "Shikimori",
+"h": "939333e60e9bc9c4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Interior of a sports specialty shop displaying golf bags and apparel.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/1406c13edf706a9e1655d52545382d64ca8aea0e.jpg",
+"source": "Shikimori",
+"h": "353d6153637363e3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiki Inomata",
+"Chinatsu Kano"
+],
+"what": "Taiki and Chinatsu stand together looking at a floor guide directory inside a store.",
+"shot": "medium",
+"mood": "curious",
+"period": "High school",
+"quality": "",
+"focus": [
+0.58,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/87861b2cbb7c543e1cc3aa00cfb2f56d2136b131.jpg",
+"source": "Shikimori",
+"h": "1c34343634363232",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu rides an escalator downward while looking back over her shoulder and waving.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "High school",
+"quality": "",
+"focus": [
+0.72,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/8aa5e966e67a5174b3423d43f17615e265681792.jpg",
+"source": "Shikimori",
+"h": "070a2b2b292b2b3b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chinatsu Kano",
+"Taiki Inomata"
+],
+"what": "Chinatsu and Taiki stand facing each other outside a traditional residential gate at dusk.",
+"shot": "wide",
+"mood": "quiet",
+"period": "High school",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/6359e1ac583219c6fa0580bb772e19c5a1f36749.jpg",
+"source": "Shikimori",
+"h": "1891d9f1f3c3db1b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Taiki walks outside carrying his gym backpack in his school uniform.",
+"shot": "medium",
+"mood": "casual",
+"period": "High school",
+"quality": "",
+"focus": [
+0.54,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/58e087e72815b0641bcefc1f3b74686f0d01b03b.jpg",
+"source": "Shikimori",
+"h": "33232f3616333bbc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu swings a tennis racket during a lively doubles match fantasy sequence.",
+"shot": "action",
+"mood": "energetic",
+"period": "High school",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/f94518dd56509729ad6a4cbbd41879c166e72be6.jpg",
+"source": "Shikimori",
+"h": "0f1f2e2b676f4d31",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu rests her chin on a folded blanket wearing winter goggles and a beanie.",
+"shot": "close-up",
+"mood": "sweet",
+"period": "Winter",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/621ff05f21745bb7c857e10cc7f00ecfefb427a7.jpg",
+"source": "Shikimori",
+"h": "cc8c262666703231",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Taiki glares with intense determination and blushing cheeks in front of badminton gear.",
+"shot": "close-up",
+"mood": "determined",
+"period": "High school",
+"quality": "",
+"focus": [
+0.52,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/1d23529fdc16950fd365cd925b78242a2612a94c.jpg",
+"source": "Shikimori",
+"h": "e3e0f8e8e8e070f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Taiki panics with a comically sweat-drenched, flustered chibi face.",
+"shot": "close-up",
+"mood": "funny",
+"period": "High school",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/3ee7c196239639faca0bff8d108480074301a8be.jpg",
+"source": "Shikimori",
+"h": "ba82c0cdcbc3cbce",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chinatsu Kano",
+"Taiki Inomata"
+],
+"what": "Chinatsu playfully presents a boldly patterned jacket to Taiki in a clothing store.",
+"shot": "medium",
+"mood": "funny",
+"period": "High school",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/17c821093d68ec324fada25194661d28853b9ef5.jpg",
+"source": "Shikimori",
+"h": "b4bab8383bf59595",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Taiki tries on an oversized athletic tracksuit jacket in a shop.",
+"shot": "medium",
+"mood": "playful",
+"period": "High school",
+"quality": "",
+"focus": [
+0.72,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/e8869c3aed1c12f8b8200cb6cf42caccc791e348.jpg",
+"source": "Shikimori",
+"h": "cfd1d1d1d1ccc8c8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chinatsu Kano",
+"Taiki Inomata"
+],
+"what": "Chinatsu watches amusedly as Taiki happily models an athletic jacket in a store.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "High school",
+"quality": "",
+"focus": [
+0.58,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/1d0eb0c97fb10e67a2ff83b3a64a036226843356.jpg",
+"source": "Shikimori",
+"h": "f0f0e0f0f0f0f0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Taiki Inomata stands beside a curtained dressing room stall.",
+"shot": "medium",
+"mood": "calm",
+"period": "High School",
+"quality": "",
+"focus": [
+0.77,
+0.83
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/fe5fabf2a72d9507a0a05b282d13c89b51a3e0e7.jpg",
+"source": "Shikimori",
+"h": "18286c6860e4e4e4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Taiki stares forward in shock with blushed cheeks.",
+"shot": "close-up",
+"mood": "flustered",
+"period": "High school",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/1aa44997ee19a42c5bfc3c950e997418077b8252.jpg",
+"source": "Shikimori",
+"h": "ceced2f2f0b27260",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu gazes forward tenderly wrapped in a warm yellow scarf.",
+"shot": "close-up",
+"mood": "gentle",
+"period": "Winter",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/41ad364fe24b10ed7f85148d1f876ad69757b832.jpg",
+"source": "Shikimori",
+"h": "377373636667e7e7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Taiki looks sideways in mild panic while his friend chats smugly with closed eyes.",
+"shot": "medium",
+"mood": "funny",
+"period": "High school",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/f7d87f328e86512e2a1b7e3500cf6466e2d9b598.jpg",
+"source": "Shikimori",
+"h": "c0e0e0f0f8d8989a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A school shoulder bag with blue trim and an attached penguin keychain rests on a shelf.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/159cf746bfe43ed328bc1df0e266ab81ad5b98a3.jpg",
+"source": "Shikimori",
+"h": "f0f0f0a020a48c88",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A sunlit, curving city street slopes downward past residential buildings.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/6ba677bf4a7d7dd1dae939046ebf57096c6196e2.jpg",
+"source": "Shikimori",
+"h": "342727667272d2f2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chinatsu Kano",
+"Taiki Inomata"
+],
+"what": "Chinatsu and Taiki chat outdoors with comedic dot-eyed expressions.",
+"shot": "medium",
+"mood": "funny",
+"period": "High school",
+"quality": "",
+"focus": [
+0.6,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/9427f0c8e31ddc7ff8e14c095bf872f2c4763fe4.jpg",
+"source": "Shikimori",
+"h": "9c9c9cfcf8f8fcf8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Taiki's face in side profile showing wide, captivated eyes.",
+"shot": "close-up",
+"mood": "awestruck",
+"period": "High school",
+"quality": "",
+"focus": [
+0.85,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/83a3c504b64e51527c261c4141d2682d7ec8c4f6.jpg",
+"source": "Shikimori",
+"h": "73f3f1f1f0b4b2b3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Taiki is depicted in a dramatically shaded, hollow-eyed comical shock expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "High school",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/54b5c5066a9d28ba75a93be5dcb2b3383cba0fcd.jpg",
+"source": "Shikimori",
+"h": "5ceee6b294d8f070",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Chinatsu Kano",
+"Taiki Inomata"
+],
+"what": "High-angle view of an empty cafe booth table with a smartphone left behind as students walk past.",
+"shot": "setting",
+"mood": "suspenseful",
+"period": "High school",
+"quality": "",
+"focus": [
+0.45,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/a724ad5a5404a6a3a80b58bf40d362fa08a10d7e.jpg",
+"source": "Shikimori",
+"h": "cc55d4d6b6333333",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A silver-haired boy beams warmly with closed eyes and blushing cheeks.",
+"shot": "close-up",
+"mood": "happy",
+"period": "High school",
+"quality": "",
+"focus": [
+0.62,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://static.wikia.nocookie.net/blue-box/images/c/c9/Inomata_Taiki_Anime.png/revision/latest?cb=20231119153432",
+"source": "Fan wiki",
+"h": "39f8f4f4f46c69e9",
+"label": "Taiki Inomata",
+"episode": null,
+"size": [
+532,
+1438
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Model sheet reference of a male school uniform with a blue blazer, white shirt, red tie, and blue trousers.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://static.wikia.nocookie.net/blue-box/images/2/22/Blue_Box_Anime_Taiki_Character_Design.jpg/revision/latest?cb=20231119202411",
+"source": "Fan wiki",
+"h": "3131696531313131",
+"label": "Taiki Inomata",
+"episode": null,
+"size": [
+750,
+842
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Character design turnaround sheet showing Taiki Inomata's full body and various facial expressions.",
+"shot": "group",
+"mood": "neutral",
+"period": "High School",
+"quality": "collage",
+"focus": [
+0.88,
+0.83
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://static.wikia.nocookie.net/blue-box/images/9/9f/Taiki_Illust.jpg/revision/latest?cb=20210429164908",
+"source": "Fan wiki",
+"h": "333333596f0f9f86",
+"label": "Taiki Inomata",
+"episode": null,
+"size": [
+1464,
+2048
+],
+"colour": false,
+"who": [
+"Taiki Inomata"
+],
+"what": "Manga panel of Taiki Inomata straddling a classroom chair and looking back.",
+"shot": "medium",
+"mood": "casual",
+"period": "High School",
+"quality": "",
+"focus": [
+0.08,
+0.08
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://static.wikia.nocookie.net/blue-box/images/3/3e/Taiki_Manga.jpg/revision/latest?cb=20210411214801",
+"source": "Fan wiki",
+"h": "0f1f1e3331713131",
+"label": "Taiki Inomata",
+"episode": null,
+"size": [
+700,
+1050
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Taiki holds a badminton racket over his shoulder and gazes intently ahead in an illustration.",
+"shot": "close-up",
+"mood": "determined",
+"period": "High school",
+"quality": "",
+"focus": [
+0.86,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://static.wikia.nocookie.net/blue-box/images/5/5e/One-shot_ThankYou_Illus_.jpg/revision/latest?cb=20210429165104",
+"source": "Fan wiki",
+"h": "061e1f0b0f173737",
+"label": "Taiki Inomata",
+"episode": null,
+"size": [
+1822,
+2048
+],
+"colour": true,
+"who": [
+"Taiki Inomata",
+"Chinatsu Kano"
+],
+"what": "Color manga art of Chinatsu Kano and Taiki Inomata posing together playfully in sports tees.",
+"shot": "medium",
+"mood": "playful",
+"period": "High School",
+"quality": "",
+"focus": [
+0.63,
+0.08
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://static.wikia.nocookie.net/blue-box/images/d/d9/6569f8714994ed75dd367321e0645df8.jpg/revision/latest?cb=20261128154908",
+"source": "Fan wiki",
+"h": "4e1430317868f0f0",
+"label": "Taiki Inomata",
+"episode": null,
+"size": [
+1199,
+1048
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Taiki Inomata stands on a gymnasium badminton court wearing athletic apparel.",
+"shot": "medium",
+"mood": "serious",
+"period": "High School",
+"quality": "",
+"focus": [
+0.88,
+0.09
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://static.wikia.nocookie.net/blue-box/images/8/8a/Kano_Chinatsu_Anime.png/revision/latest?cb=20231119154058",
+"source": "Fan wiki",
+"h": "0101303111111121",
+"label": "Chinatsu Kano",
+"episode": null,
+"size": [
+532,
+1438
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Model sheet reference of a female school uniform consisting of a blue blazer, yellow sweater, and pleated skirt.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://static.wikia.nocookie.net/blue-box/images/6/67/Blue_Box_Anime_Chinatsu_Character_Design.jpg/revision/latest?cb=20231119202432",
+"source": "Fan wiki",
+"h": "6069696f6d616363",
+"label": "Chinatsu Kano",
+"episode": null,
+"size": [
+750,
+786
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Character design sheet showing Chinatsu Kano's school uniform full body and head expressions.",
+"shot": "group",
+"mood": "neutral",
+"period": "High School",
+"quality": "collage",
+"focus": [
+0.38,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://static.wikia.nocookie.net/blue-box/images/6/6f/Chinatsu_Illust.jpg/revision/latest?cb=20210429164853",
+"source": "Fan wiki",
+"h": "020206471631337b",
+"label": "Chinatsu Kano",
+"episode": null,
+"size": [
+1348,
+2048
+],
+"colour": false,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Manga illustration of Chinatsu Kano sitting on the floor leaning against a wall.",
+"shot": "medium",
+"mood": "relaxed",
+"period": "High School",
+"quality": "",
+"focus": [
+0.63,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://static.wikia.nocookie.net/blue-box/images/8/80/Chinatsu_Illust_2.jpg/revision/latest?cb=20210429165127",
+"source": "Fan wiki",
+"h": "c10980e0ae1e9f8f",
+"label": "Chinatsu Kano",
+"episode": null,
+"size": [
+1418,
+2047
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Color illustration of Chinatsu Kano smiling warmly while holding a basketball.",
+"shot": "close-up",
+"mood": "happy",
+"period": "High School",
+"quality": "",
+"focus": [
+0.88,
+0.46
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/blue-box/images/e/ee/Chinatsu_Manga.jpg/revision/latest?cb=20210411214925",
+"source": "Fan wiki",
+"h": "0f072727ddecb84e",
+"label": "Chinatsu Kano",
+"episode": null,
+"size": [
+700,
+1050
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu sits with a basketball in hand, looking warmly forward in an illustration.",
+"shot": "medium",
+"mood": "gentle",
+"period": "High school",
+"quality": "",
+"focus": [
+0.62,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://static.wikia.nocookie.net/blue-box/images/2/2f/Blue_Box_Anime_Kyo_Character_Design.png/revision/latest?cb=20240619210926",
+"source": "Fan wiki",
+"h": "023333339b1b1b9b",
+"label": "Kyo",
+"episode": null,
+"size": [
+733,
+928
+],
+"colour": true,
+"who": [
+"Kyo",
+"Kyou Kasahara"
+],
+"what": "Character reference sheet showing Kyou Kasahara's full body and facial expressions.",
+"shot": "group",
+"mood": "neutral",
+"period": "High School",
+"quality": "collage",
+"focus": [
+0.38,
+0.78
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://static.wikia.nocookie.net/blue-box/images/4/47/Screenshot-03-20-2025-103654.jpg/revision/latest?cb=20250803135603",
+"source": "Fan wiki",
+"h": "fef6f7e7f7e7e7e6",
+"label": "Kyo",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kyo",
+"Kyou Kasahara"
+],
+"what": "Kyou Kasahara looks calmly sideways through his glasses.",
+"shot": "close-up",
+"mood": "calm",
+"period": "High School",
+"quality": "",
+"focus": [
+0.62,
+0.79
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://static.wikia.nocookie.net/blue-box/images/e/e3/Kazuma_Matsuoka_Character_Design.png/revision/latest?cb=20261010153537",
+"source": "Fan wiki",
+"h": "70f0e8f0e8ec6ce4",
+"label": "Matsuoka",
+"episode": null,
+"size": [
+532,
+1438
+],
+"colour": true,
+"who": [
+"Matsuoka"
+],
+"what": "Kazuma Matsuoka's athletic outfit of layered t-shirt and orange shorts cropped at the head.",
+"shot": "medium",
+"mood": "neutral",
+"period": "High School",
+"quality": "",
+"focus": [
+0.88,
+0.81
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://static.wikia.nocookie.net/blue-box/images/0/02/Chono_Hina_Anime.png/revision/latest?cb=20231216021142",
+"source": "Fan wiki",
+"h": "0908103120010101",
+"label": "Hina Chouno",
+"episode": null,
+"size": [
+532,
+1438
+],
+"colour": true,
+"who": [
+"Hina Chouno"
+],
+"what": "Hina Chouno's school uniform blazer and pleated skirt cropped from waist down.",
+"shot": "medium",
+"mood": "neutral",
+"period": "High School",
+"quality": "",
+"focus": [
+0.12,
+0.15
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://static.wikia.nocookie.net/blue-box/images/c/ce/99376714-CB1F-49E9-8B6B-FEA28C0BFBF0.jpeg/revision/latest?cb=20210713221555",
+"source": "Fan wiki",
+"h": "1e1e1f6b69753747",
+"label": "Hina Chouno",
+"episode": null,
+"size": [
+1468,
+1099
+],
+"colour": true,
+"who": [
+"Hina Chouno"
+],
+"what": "Close-up color manga illustration of Hina Chouno looking up with large eyes.",
+"shot": "close-up",
+"mood": "tender",
+"period": "High School",
+"quality": "",
+"focus": [
+0.38,
+0.17
+],
+"described": true,
+"named": true
+},
+{
+"id": "p51",
+"url": "https://static.wikia.nocookie.net/blue-box/images/3/38/Blue_Box_Anime_S2_KV_1.jpg/revision/latest?cb=20251221043543",
+"source": "Fan wiki",
+"h": "8d157c4cc88f0f03",
+"label": "",
+"episode": 10,
+"size": [
+1448,
+2048
+],
+"colour": true,
+"who": [],
+"what": "Teaser visual showing an empty gymnasium interior stylized with ice and underwater aesthetic.",
+"shot": "setting",
+"mood": "calm",
+"period": "Season 1",
+"quality": "cover",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://static.wikia.nocookie.net/blue-box/images/6/60/Blue_Box_Anime_S2_KV_2.png/revision/latest?cb=20260111121603",
+"source": "Fan wiki",
+"h": "f3f2e240918991e0",
+"label": "",
+"episode": 10,
+"size": [
+2899,
+4096
+],
+"colour": true,
+"who": [],
+"what": "Promotional poster of the school gym entrance decorated with a small Christmas tree beneath clear blue tones.",
+"shot": "setting",
+"mood": "calm",
+"period": "Winter",
+"quality": "cover",
+"focus": [
+0.5,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p53",
+"url": "https://static.wikia.nocookie.net/blue-box/images/d/dc/Blue_Box_Anime_S2_KV_5.png/revision/latest?cb=20260315090924",
+"source": "Fan wiki",
+"h": "3a3370f1b6447030",
+"label": "",
+"episode": 10,
+"size": [
+2897,
+4096
+],
+"colour": true,
+"who": [],
+"what": "Teaser visual depicting a school rooftop submerged beneath clear water with sunlight streaming through.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "Season 1",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p54",
+"url": "https://static.wikia.nocookie.net/blue-box/images/4/4b/Blue_Box_Anime_S2_KV_6.jpg/revision/latest?cb=20260328063802",
+"source": "Fan wiki",
+"h": "c0cccc91c2e87040",
+"label": "",
+"episode": 10,
+"size": [
+1419,
+2006
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Broadcast poster showing Chinatsu looking out over the city at sunrise from a glass floor.",
+"shot": "wide",
+"mood": "inspirational",
+"period": "High school",
+"quality": "cover",
+"focus": [
+0.48,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p55",
+"url": "https://static.wikia.nocookie.net/blue-box/images/4/45/Blue_Box_Anime_S2_KV_8.png/revision/latest?cb=20261129103100",
+"source": "Fan wiki",
+"h": "e6272f1a03ececcc",
+"label": "",
+"episode": 10,
+"size": [
+2997,
+4096
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu stands bundled in a white winter coat in a vast snowy field looking back.",
+"shot": "wide",
+"mood": "serene",
+"period": "Winter",
+"quality": "",
+"focus": [
+0.56,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p56",
+"url": "https://static.wikia.nocookie.net/blue-box/images/8/81/Blue_Box_Anime_S2_KV_9.png/revision/latest?cb=20261206142048",
+"source": "Fan wiki",
+"h": "9f19b333333373f0",
+"label": "",
+"episode": 10,
+"size": [
+2997,
+4096
+],
+"colour": true,
+"who": [
+"Chinatsu Kano",
+"Taiki Inomata"
+],
+"what": "Chinatsu and Taiki sit opposite each other in deep snow against distant mountains.",
+"shot": "wide",
+"mood": "romantic",
+"period": "Winter",
+"quality": "",
+"focus": [
+0.58,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p57",
+"url": "https://static.wikia.nocookie.net/blue-box/images/c/cc/Episode_26_Illustration.png/revision/latest?cb=20261129134307",
+"source": "Fan wiki",
+"h": "0707330b0f0b0b0f",
+"label": "",
+"episode": 10,
+"size": [
+2497,
+3353
+],
+"colour": true,
+"who": [
+"Taiki Inomata"
+],
+"what": "Taiki poses in uniform while surrounded by miniature chibi versions of his friends.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "High school",
+"quality": "",
+"focus": [
+0.52,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p58",
+"url": "https://static.wikia.nocookie.net/blue-box/images/2/2b/Episode_27_Illustration.png/revision/latest?cb=20261129103529",
+"source": "Fan wiki",
+"h": "373319656537151e",
+"label": "",
+"episode": 10,
+"size": [
+2894,
+3356
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu rests seated on the floor with a basketball between her feet in an illustration.",
+"shot": "medium",
+"mood": "relaxed",
+"period": "High school",
+"quality": "",
+"focus": [
+0.48,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p59",
+"url": "https://static.wikia.nocookie.net/blue-box/images/1/1e/Episode_28_Illustration.png/revision/latest?cb=20261129104120",
+"source": "Fan wiki",
+"h": "1121617922660423",
+"label": "",
+"episode": 10,
+"size": [
+2894,
+4093
+],
+"colour": true,
+"who": [
+"Hina Chono"
+],
+"what": "Hina poses cutely in cozy pink homewear holding a finger to her lip in an illustration.",
+"shot": "medium",
+"mood": "cute",
+"period": "High school",
+"quality": "",
+"focus": [
+0.62,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p60",
+"url": "https://static.wikia.nocookie.net/blue-box/images/e/ef/Episode_29_Illustration.png/revision/latest?cb=20261129104216",
+"source": "Fan wiki",
+"h": "aa33270743532333",
+"label": "",
+"episode": 10,
+"size": [
+2572,
+3355
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu and a dark-haired classmate form heart shapes with their hands in an illustration.",
+"shot": "group",
+"mood": "cheerful",
+"period": "High school",
+"quality": "",
+"focus": [
+0.48,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p61",
+"url": "https://static.wikia.nocookie.net/blue-box/images/9/9f/Episode_31_Illustration.png/revision/latest?cb=20261129110050",
+"source": "Fan wiki",
+"h": "072767674f0f0f0f",
+"label": "",
+"episode": 10,
+"size": [
+2048,
+1448
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu crouches down beside a potted cactus in a casual illustration.",
+"shot": "medium",
+"mood": "calm",
+"period": "High school",
+"quality": "",
+"focus": [
+0.66,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p62",
+"url": "https://static.wikia.nocookie.net/blue-box/images/6/6d/Episode_32_Illustration.png/revision/latest?cb=20261129104253",
+"source": "Fan wiki",
+"h": "191d3e744c6cdddd",
+"label": "",
+"episode": 10,
+"size": [
+2894,
+3701
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu snuggles warmly under blankets by a basket of oranges in a winter illustration.",
+"shot": "close-up",
+"mood": "cozy",
+"period": "Winter",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p63",
+"url": "https://static.wikia.nocookie.net/blue-box/images/4/48/Episode_33_Illustration.png/revision/latest?cb=20261129110108",
+"source": "Fan wiki",
+"h": "39475353430d0a1a",
+"label": "",
+"episode": 10,
+"size": [
+2048,
+1448
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu holds up her smartphone in the falling snow, looking moved in an illustration.",
+"shot": "close-up",
+"mood": "emotional",
+"period": "Winter",
+"quality": "",
+"focus": [
+0.88,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p64",
+"url": "https://static.wikia.nocookie.net/blue-box/images/2/24/Episode_33_Illustration_2.png/revision/latest?cb=20261129133736",
+"source": "Fan wiki",
+"h": "7870e4233038d997",
+"label": "",
+"episode": 10,
+"size": [
+1466,
+2048
+],
+"colour": true,
+"who": [
+"Chinatsu Kano",
+"Taiki Inomata"
+],
+"what": "Taiki and Chinatsu lie side by side on their backs in the snow smiling upward.",
+"shot": "wide",
+"mood": "romantic",
+"period": "Winter",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p65",
+"url": "https://static.wikia.nocookie.net/blue-box/images/a/af/Episode_34_Illustration.png/revision/latest?cb=20261206113932",
+"source": "Fan wiki",
+"h": "1e1e537331359293",
+"label": "",
+"episode": 10,
+"size": [
+1448,
+2048
+],
+"colour": true,
+"who": [
+"Chinatsu Kano"
+],
+"what": "Chinatsu holds her hands to her cheeks while blushing in an expressive line sketch.",
+"shot": "close-up",
+"mood": "flustered",
+"period": "High school",
+"quality": "",
+"focus": [
+0.58,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p66",
+"url": "https://static.wikia.nocookie.net/blue-box/images/a/ad/Blue_Box_Anime_S2_KV_3.png/revision/latest?cb=20260201094921",
+"source": "Fan wiki",
+"h": "7c6c6666676333fa",
+"label": "",
+"episode": 10,
+"size": [
+849,
+1200
+],
+"colour": true,
+"who": [],
+"what": "Sunlight streams through sheer curtains onto a basketball and a cactus on a windowsill.",
+"shot": "setting",
+"mood": "nostalgic",
+"period": "",
+"quality": "text",
+"focus": [
+0.38,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Taiki Inomata",
+"Chinatsu Kano",
+"Taiki",
+"Kyo",
+"Chinatsu",
+"Karen",
+"Matsuoka",
+"Hina Chouno",
+"Kyou Kasahara"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 67,
+"updated": "2026-12-13T09:23:05Z"
+}

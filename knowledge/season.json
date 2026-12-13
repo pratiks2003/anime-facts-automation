@@ -146,7 +146,7 @@
         "episode": 11,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 11 Discussion ",
         "replies": 9,
-        "views": 212,
+        "views": 213,
         "top": [
           "While so far this season has been great, I just have this little annoyance I cant get rid of. The background music that they choose just doesn't fit the fights. Like why is classic",
           "Yami is back in action! Let the kicking of the @$$ begin!",
@@ -295,7 +295,7 @@
         "เกิดใหม่เป็นอัศวินเกราะหนักผู้ถูกขับไล่แต่ใช้ความรู้จากเกมจนไร้เทียมทาน"
       ],
       "url": "https://anilist.co/anime/180136",
-      "popularity": 82085,
+      "popularity": 82276,
       "trending": 85,
       "score": 68,
       "episodes": 26,
@@ -395,7 +395,7 @@
         "สภานักเรียนฉบับรั่ว!"
       ],
       "url": "https://anilist.co/anime/191656",
-      "popularity": 63825,
+      "popularity": 64299,
       "trending": 220,
       "score": 75,
       "episodes": 12,
@@ -578,7 +578,7 @@
         "アオのハコ 第2期"
       ],
       "url": "https://anilist.co/anime/189123",
-      "popularity": 57605,
+      "popularity": 57725,
       "trending": 45,
       "score": 83,
       "episodes": 12,
@@ -603,15 +603,15 @@
       "last_episode": 10,
       "last_aired_at": 1797147000,
       "finale": false,
-      "told_episode": 9,
+      "told_episode": 10,
       "latest_facts": 6,
       "beats": [
-        "Taiki returns after the confession",
-        "They agree to keep dating secret",
-        "A quiet gym lunch brings them closer",
-        "Karen learns about their relationship",
-        "Matsuoka warns Taiki after losing",
-        "Chinatsu asks Taiki to keep his birthday night free"
+        "Taiki attends a sports-focused school and joins badminton",
+        "Chinatsu is always ahead of him at practice",
+        "Taiki admires Chinatsu despite the gap between them",
+        "Taiki doubts his feelings will be returned",
+        "Chinatsu ends up living in Taiki's house",
+        "Taiki trains harder to reach Nationals and grow closer to Chinatsu"
       ],
       "adaptation": null
     },
@@ -654,7 +654,7 @@
         "episode": 11,
         "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 11 Discussion ",
         "replies": 21,
-        "views": 628,
+        "views": 629,
         "top": [
           "Now that our two couples have finally found happiness, I can say that this run of episodes is excellent in every way, and my appreciation for the anime has skyrocketed. The kiss be",
           "I loved that this episode focused on Miki and Yota's relationship, and that it didn't kill the mood. That said, I feel like they're rushing the ending a bit, and they skipped Koyuk",
@@ -685,7 +685,7 @@
         "Tokyo Revengers: Wojna trzech tytanów"
       ],
       "url": "https://anilist.co/anime/178083",
-      "popularity": 43320,
+      "popularity": 43449,
       "trending": 68,
       "score": 78,
       "episodes": 13,
@@ -864,7 +864,7 @@
         "ตื่นมาพร้อมอุปกรณ์ขั้นเทพกับยานอวกาศรอบนี้ พี่ขอเป็นทหารรับจ้างเสรี หาที่ซื้อบ้านเดี่ยวสักหลัง"
       ],
       "url": "https://anilist.co/anime/186541",
-      "popularity": 35646,
+      "popularity": 35715,
       "trending": 23,
       "score": 68,
       "episodes": 13,
@@ -1045,7 +1045,7 @@
         "เกิดใหม่เป็นขุนนางขึ้นเป็นใหญ่ด้วยสกิลประเมิน ซีซัน 3"
       ],
       "url": "https://anilist.co/anime/185756",
-      "popularity": 34074,
+      "popularity": 34142,
       "trending": 17,
       "score": 68,
       "episodes": 12,
@@ -1189,7 +1189,7 @@
         "AOASHI แข้งเด็กหัวใจนักสู้ ซีซัน 2"
       ],
       "url": "https://anilist.co/anime/191788",
-      "popularity": 30742,
+      "popularity": 30809,
       "trending": 12,
       "score": 82,
       "episodes": 24,
@@ -1678,7 +1678,7 @@
         "บันทึกสงครามโรเมเลีย"
       ],
       "url": "https://anilist.co/anime/180894",
-      "popularity": 23846,
+      "popularity": 24096,
       "trending": 88,
       "score": 74,
       "episodes": 12,
@@ -1718,9 +1718,9 @@
         "สตรีศักดิ์สิทธิ์เกิดใหม่ แต่ไม่ขอบอกใครนะคะ"
       ],
       "url": "https://anilist.co/anime/187402",
-      "popularity": 22641,
+      "popularity": 22850,
       "trending": 90,
-      "score": 70,
+      "score": 69,
       "episodes": null,
       "status": "RELEASING",
       "season": "FALL 2026",
@@ -2801,9 +2801,25 @@
       "episode": 10,
       "aired_at": 1796486100,
       "tried_at": "2026-12-13T06:40:36+00:00"
+    },
+    "189123:10": {
+      "show": "Blue Box Season 2",
+      "episode": 10,
+      "aired_at": 1797147000,
+      "tried_at": "2026-12-13T09:18:36+00:00",
+      "facts": [
+        "BBS-013",
+        "BBS-014",
+        "BBS-015",
+        "BBS-016",
+        "BBS-017",
+        "BBS-018"
+      ],
+      "url": "https://bluebox.fandom.com/wiki/Season_2",
+      "source": "fan wiki"
     }
   },
-  "updated_at": "2026-12-13T09:10:36+00:00",
+  "updated_at": "2026-12-13T09:18:36+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -3185,12 +3201,19 @@
     "209872:11": {
       "show": "Ranma1/2 (2024) Season 3",
       "episode": 11
+    },
+    "189123:10": {
+      "show": "Blue Box Season 2",
+      "episode": 10,
+      "tried_at": "2026-12-13T09:18:36+00:00"
     }
   },
   "last_run": {
-    "at": "2026-12-13T09:10:36+00:00",
-    "only": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
-    "ingested": {},
+    "at": "2026-12-13T09:18:36+00:00",
+    "only": "Blue Box Season 2",
+    "ingested": {
+      "Blue Box Season 2 ep 10": 6
+    },
     "searched": [],
     "search_budget": {
       "day": "2026-12-13",

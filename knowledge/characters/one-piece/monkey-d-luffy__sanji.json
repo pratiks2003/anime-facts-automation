@@ -1,0 +1,226 @@
+{
+  "anime": "One Piece",
+  "from": "Monkey D. Luffy",
+  "to": "Sanji",
+  "episode": null,
+  "fetched_at": "2026-12-13T10:41:56.311433+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Monkey D. Luffy",
+        "voice": [
+          {
+            "point": "He reads simply and bluntly, often sounding childish, but that plainness lets him cut through confusion.",
+            "evidence": "At first glance, Luffy does not appear to be very intelligent, often seeing things in childish manner",
+            "page": 3
+          },
+          {
+            "point": "He is easy to amaze and reacts openly to simple things instead of hiding it.",
+            "evidence": "can easily be amazed by the simplest things.",
+            "page": 3
+          },
+          {
+            "point": "He speaks from fixed resolve and keeps going with optimism and commitment.",
+            "evidence": "he has an unstoppable sense of determination, optimism and commitment",
+            "page": 3
+          },
+          {
+            "point": "With Sanji, he acts carefree beside Sanji's more refined manner.",
+            "evidence": "Luffy's carefree and adventurous nature complements Sanji's refined and chivalrous personality.",
+            "page": 5
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to find Roger's treasure, become Pirate King, and reach a further dream known only to close people.",
+            "evidence": "He pursues the legendary treasure of the late Gol D. Roger in order to become the new Pirate King and reach a further, untold dream",
+            "page": 1
+          },
+          {
+            "point": "To him, Pirate King means freedom more than status.",
+            "evidence": "He believes that being the Pirate King means having the most freedom in the world.",
+            "page": 1
+          },
+          {
+            "point": "He values his crew above everything and will fight powers across the world for them.",
+            "evidence": "Luffy is the captain of the Straw Hat Pirates and is best friends with all of them and values them over all else.",
+            "page": 3
+          },
+          {
+            "point": "He fears his grandfather in a way he does not fear enemies.",
+            "evidence": "His only display of true fear is towards his grandfather, to the point that he does not fight back",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He sees Sanji as necessary to his own dream, not just useful to the crew.",
+            "evidence": "he \"cannot become Pirate King without [Sanji]\".",
+            "page": 6
+          },
+          {
+            "point": "He trusted Sanji from the start because Sanji fed someone starving for free.",
+            "evidence": "He was immediately impressed by Sanji's kindness—specifically his act of feeding a starving pirate for free",
+            "page": 6
+          }
+        ],
+        "quotes": [
+          {
+            "point": "cannot become Pirate King without [Sanji]",
+            "evidence": "he \"cannot become Pirate King without [Sanji]\".",
+            "page": 6
+          }
+        ]
+      },
+      {
+        "name": "Sanji",
+        "voice": [
+          {
+            "point": "He is trash-talking, serious, gruff, and impatient, especially around men.",
+            "evidence": "Sanji is trash-talking and serious, and usually gruff and impatient, especially around men.",
+            "page": 4
+          },
+          {
+            "point": "Around women, he flips into an amorous, swooning love-cook mode and loses composure.",
+            "evidence": "This is contrasted by his \"love-cook\" side, as he is very amorous around women.",
+            "page": 4
+          },
+          {
+            "point": "He quarrels in petty ways with crewmates, especially Zoro, using mocking nicknames.",
+            "evidence": "He is constantly in petty fights with Zoro (sometimes calling him Marimo)",
+            "page": 4
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to find the All Blue, a cook's paradise where all four seas meet.",
+            "evidence": "His dream is to find the rumored chef's paradise, the All Blue, which is where the East Blue, West Blue, North Blue, and South Blue meet",
+            "page": 2
+          },
+          {
+            "point": "Cooking is his calling. He protects his hands and treats food, ingredients, and feeding others as sacred duties.",
+            "evidence": "So great is his devotion to his calling, that Sanji will not let any person or creature starve, regardless of them being friend or foe.",
+            "page": 4
+          },
+          {
+            "point": "He carries a rejected birth identity and cut ties with his family twice.",
+            "evidence": "he disowned his family twice, once in his youth and again after reuniting with them as an adult.",
+            "page": 2
+          },
+          {
+            "point": "He follows a strict code with women and would rather die than hurt one.",
+            "evidence": "he can't attack female opponents, and would rather die than hurt them.",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He believes Luffy's dream will happen and backs him from that faith.",
+            "evidence": "Sanji is the man who believes Luffy will inevitably become the Pirate King.",
+            "page": 6
+          },
+          {
+            "point": "He respects Luffy as captain even while complaining about him.",
+            "evidence": "Sanji respects Luffy as a captain, but often gets angry at him",
+            "page": 4
+          },
+          {
+            "point": "He tried to drive Luffy away to protect him and Zeff, not because he wanted to leave him.",
+            "evidence": "To protect Luffy and his mentor, Zeff, from the Vinsmoke Family and Big Mom, Sanji physically attacked Luffy to drive him away.",
+            "page": 6
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They met at Baratie, where Luffy first saw Sanji feed a starving pirate for free.",
+          "evidence": "The Meeting at Baratie: Luffy first encountered Sanji at the sea-faring restaurant, Baratie.",
+          "page": 6
+        },
+        {
+          "point": "Luffy chose him as cook after being impressed by his kindness to a starving pirate.",
+          "evidence": "He was immediately impressed by Sanji's kindness—specifically his act of feeding a starving pirate for free—and decided he had to be his cook.",
+          "page": 6
+        },
+        {
+          "point": "Sanji joined Luffy's crew at the end of the Baratie Arc.",
+          "evidence": "He is the fifth member of the crew and the fourth to join, doing so at the end of the Baratie Arc.",
+          "page": 2
+        },
+        {
+          "point": "They support the same goal as crewmates: helping their captain find the One Piece.",
+          "evidence": "both share a common goal and motivation: to support their captain, Monkey D. Luffy, and the crew in their quest to find the One Piece.",
+          "page": 5
+        },
+        {
+          "point": "Whole Cake Island tested them when Sanji beat Luffy to push him away for protection.",
+          "evidence": "Their relationship faced its ultimate test during the Whole Cake Island Arc.",
+          "page": 6
+        },
+        {
+          "point": "Luffy refused to hit back and said he could not become Pirate King without Sanji.",
+          "evidence": "Luffy refused to fight back, famously shouting that he \"cannot become Pirate King without [Sanji]\".",
+          "page": 6
+        }
+      ],
+      "views": [
+        {
+          "point": "Luffy sees Sanji as kind, essential, and worth insisting on when Sanji tries to leave.",
+          "evidence": "Luffy's belief in Sanji is relentless, and he consistently recognizes Sanji's culinary talents and importance to the crew.",
+          "page": 5
+        },
+        {
+          "point": "Sanji sees Luffy as his captain and follows him with trust.",
+          "evidence": "In return, Sanji trusts Luffy's leadership and follows him wholeheartedly.",
+          "page": 5
+        },
+        {
+          "point": "Their bond is built on trust, loyalty, and understanding despite opposite temperaments.",
+          "evidence": "Their friendship forms the series' backbone and is characterized by trust, loyalty, and a deep understanding of one another.",
+          "page": 5
+        },
+        {
+          "point": "Their personalities differ but fit: carefree captain beside refined, chivalrous cook.",
+          "evidence": "Luffy's carefree and adventurous nature complements Sanji's refined and chivalrous personality.",
+          "page": 5
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out wiki material that clearly reaches beyond unspecified anime progress, including later bounty increases, late-arc enemies, family reveals framed as later reunions, and any status or events not safely dated by the provided pages."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+      "title": "Monkey D. Luffy (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://onepiece.fandom.com/wiki/Sanji",
+      "title": "Sanji (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Monkey%20D.%20Luffy",
+      "title": "Luffy Monkey (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Sanji",
+      "title": "Sanji (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://gamerant.com/one-piece-sanji-best-friends-ranked",
+      "title": "One Piece: Sanji's Best Friends, Ranked"
+    },
+    {
+      "n": 6,
+      "url": "https://www.instagram.com/reel/DU2BYGGkj7k",
+      "title": "Talkative Saifi on Instagram: \"In the world of One Piece, Sanji and Luffy share one of the most profound bonds in the Straw Hat cre…\""
+    }
+  ]
+}

@@ -1,0 +1,2413 @@
+{
+"anime": "One Piece",
+"pictures": [
+{
+"id": "p1",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/d80b3fbce742e6deb4d2caf37d08ca6e1395451246_full.jpg",
+"source": "AniList",
+"h": "0e929316171f1f33",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Usopp thinking while holding a pen and looking at paper.",
+"shot": "medium",
+"mood": "pensive",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/7952451fa68d1dabaac8ad83488c4eaf1395451132_full.jpg",
+"source": "AniList",
+"h": "19191b1999911309",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Nefertari Vivi holding a shell and smiling.",
+"shot": "close-up",
+"mood": "warm",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/e589e3221145a17bacdcc102e8181efc1395451652_full.jpg",
+"source": "AniList",
+"h": "23074f8a98998191",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Roronoa Zoro resting or injured in the rain.",
+"shot": "medium",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/3796f820fc47a1042253a73bee0fcd381395450881_full.jpg",
+"source": "AniList",
+"h": "630330f16b332b2b",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Tony Tony Chopper looking surprised and alarmed.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/6410233fd30b326746e6a397367aa70d1395451607_full.jpg",
+"source": "AniList",
+"h": "0f6935353727319a",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Carue wearing a frog hat alongside another character.",
+"shot": "medium",
+"mood": "funny",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/f37c688368d79ad91fce89f59f283da31395450861_full.jpg",
+"source": "AniList",
+"h": "111111909292d393",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Nico Robin standing in front of a stone tablet next to a giant creature.",
+"shot": "wide",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/32d07c1c15b42a9a6cbb178d96bf4de01395451444_full.jpg",
+"source": "AniList",
+"h": "7231310101838a08",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Crocodile's face in profile showing his scar and hook.",
+"shot": "close-up",
+"mood": "sinister",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/612860faccd7ffecbfac9a41129034481395450747_full.jpg",
+"source": "AniList",
+"h": "389a32343160a584",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A Marine officer shouting with others in the background.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/063736e62a3deb2031bb32c4d883d1951395452272_full.jpg",
+"source": "AniList",
+"h": "e2b3b1f1f266c69c",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Nefertari Vivi shouting with a bruised and dirty face.",
+"shot": "close-up",
+"mood": "desperate",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/f486bf9d01a1af98b5d5c27c85b4b9781395451606_full.jpg",
+"source": "AniList",
+"h": "0002258b4b4bcbc3",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Nefertari Vivi looking worried while being held by another character.",
+"shot": "medium",
+"mood": "tense",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/554423a0e3c8e19f86de5d674199fc9c1395450686_full.jpg",
+"source": "AniList",
+"h": "098f163527078e0c",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Roronoa Zoro wearing a bandana and looking sternly to the side.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/b6888351895dc46598deb78d8d0b708c1395450706_full.jpg",
+"source": "AniList",
+"h": "cf9e169e9f17161e",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Nami looking bruised and battle-worn in her Alabasta outfit.",
+"shot": "close-up",
+"mood": "determined",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/70d35cea8fe5171ed857079dffcb607b1395451231_full.jpg",
+"source": "AniList",
+"h": "868692a3e77df327",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Nami looking intently with her hair tied back.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/0e8717d8adbd37652ffba134e1f6198c1395450676_full.jpg",
+"source": "AniList",
+"h": "080c0e0e0c0b0955",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Mr. 2 Bon Clay laughing with an exaggerated expression.",
+"shot": "medium",
+"mood": "funny",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/2a8217c029ef1e314dcf66f3c89bcb821395450639_full.jpg",
+"source": "AniList",
+"h": "821c1034d4c0c002",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Usopp screaming in pain and agony with blood on his face.",
+"shot": "close-up",
+"mood": "painful",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/98a2ae43f977f28a41a6f455802a79241395451119_full.jpg",
+"source": "AniList",
+"h": "707530b8c3069c98",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A character with a green hat and orange scarf looking surprised.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/4dc9487a227cc4a0bda09fbbf68ea38b1395450635_full.jpg",
+"source": "AniList",
+"h": "ac8cd4afcf070f1f",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Carue wearing a special helmet and goggles.",
+"shot": "close-up",
+"mood": "funny",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/187975dcc98f37dcba03d23f32345dcf1395451423_full.jpg",
+"source": "AniList",
+"h": "4c2c588ccccd9c3c",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "The Straw Hat crew members wading through water in the desert.",
+"shot": "wide",
+"mood": "exhausting",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/26ac62cb682591b7e9cc06a1e9075ba41395450537_full.jpg",
+"source": "AniList",
+"h": "030303060707050b",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Nico Robin smiling wearing a cowboy hat with bright sunlight behind her.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/c21afad4c00c46d43a6f0c65a84435771395450536_full.jpg",
+"source": "AniList",
+"h": "b139399191313333",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A character laughing hysterically next to Sanji standing with hands in pockets.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/1c17330dac1e21a30e26b13e3135ddd91395450541_full.jpg",
+"source": "AniList",
+"h": "3a1acaaaa6c24302",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Monkey D. Luffy and Nami wrapped in winter scarves looking startled.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/1933c458ff1c4261128cfe170394748c1395450509_full.jpg",
+"source": "AniList",
+"h": "c1c11c4c5c1a0a88",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Baroque Works members Mr. 5 and Miss Valentine standing outdoors.",
+"shot": "medium",
+"mood": "sinister",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/47d61ce83e5e02ce639a29845e22e1c21395451673_full.jpg",
+"source": "AniList",
+"h": "6723260167476321",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Monkey D. Luffy tied up or wrapped in fabric while lying down.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/644ccb0288deb635cf8b1fe50fc39b891395450500_full.jpg",
+"source": "AniList",
+"h": "706c56d23a1f1e1c",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Monkey D. Luffy holding a small barrel and shouting happily.",
+"shot": "close-up",
+"mood": "excited",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/e8f3b5cb4318a51ac688c295e12cf75e1395450520_full.jpg",
+"source": "AniList",
+"h": "cdf6f2f3e1e9eed7",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Mr. 3 with bandages on his face and a strange hairstyle.",
+"shot": "close-up",
+"mood": "defeated",
+"period": "Little Garden / Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/a82b493a8e7a0dc459a5dbc735fb37681395450466_full.jpg",
+"source": "AniList",
+"h": "bc1c9a9c8c565c8c",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Nami and Zoro shouting with desert headwear in Alabasta.",
+"shot": "medium",
+"mood": "frustrated",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/f1dd44434fa23d9807c57affc4bc145e1395450457_full.jpg",
+"source": "AniList",
+"h": "098886c662303332",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Characters wearing desert turbans traveling in Alabasta.",
+"shot": "medium",
+"mood": "calm",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/b099e04520e6b0240a8dd19e827e3eb21395450437_full.jpg",
+"source": "AniList",
+"h": "0c86e68cccd8116c",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Two young boys looking at a piece of paper together.",
+"shot": "close-up",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/c36f2878dd54b8b243cc4914ea98de2c1395450410_full.jpg",
+"source": "AniList",
+"h": "1717551716263626",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A swordsman with red hair grinning widely while holding a sword.",
+"shot": "medium",
+"mood": "wild",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/69687d03cc46ac10a1185bc7e4b567261394836327_full.jpg",
+"source": "AniList",
+"h": "879633313933170f",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A large-bearded man laughing with a huge open mouth.",
+"shot": "close-up",
+"mood": "jolly",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/9db0ea6f4b2b9af270a28e265cbc717c1394836633_full.jpg",
+"source": "AniList",
+"h": "ccf8d2de9ede4e4f",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Zoro, Chopper, and Usopp resting together in a tent.",
+"shot": "medium",
+"mood": "cozy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/91d1b19ac66bcbdd4a46d8313aee02d41394836278_full.jpg",
+"source": "AniList",
+"h": "362222395371e22a",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "A large sea animal on a beach with a character lying injured nearby.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/319e4df12cb45d077fb6636c28ef705a1394836814_full.jpg",
+"source": "AniList",
+"h": "1b090713230d4d4d",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Monkey D. Luffy and Portgas D. Ace arm wrestling across a barrel.",
+"shot": "medium",
+"mood": "playful",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/95c51c473c159ff872b70fd66130bd311394836164_full.jpg",
+"source": "AniList",
+"h": "0731313133939313",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Portgas D. Ace smiling with his iconic hat and freckles.",
+"shot": "close-up",
+"mood": "confident",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/4d0e70a1f7a1cfc7375e82c243a631571394835901_full.jpg",
+"source": "AniList",
+"h": "0febabb732323333",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Sanji, Chopper, and Zoro standing together on a desert landscape.",
+"shot": "wide",
+"mood": "calm",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/9e0b9a24e4a950b0747a91188a14ca3b1394835893_full.jpg",
+"source": "AniList",
+"h": "9636261e8e9eba39",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Mr. 2 Bon Clay shouting with dramatic makeup and expression.",
+"shot": "close-up",
+"mood": "dramatic",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/f2af5caf9562ab077a8c8274af1238f11394835867_full.jpg",
+"source": "AniList",
+"h": "e0e0e0e48cc46c64",
+"label": "",
+"episode": null,
+"size": [
+640,
+480
+],
+"colour": true,
+"who": [],
+"what": "Zoro and Sanji smiling happily next to each other in winter coats.",
+"shot": "medium",
+"mood": "friendly",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://shikimori.io/system/screenshots/original/625f8903677439e2a2a34878b8f619d57f537f0e.jpg?1620559070",
+"source": "Shikimori",
+"h": "6273337171313327",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A bird flying across a bright sun with lens flare.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://shikimori.io/system/screenshots/original/67af2e8f99488836ac0f0fb51ec15c30f52f229c.jpg?1620559070",
+"source": "Shikimori",
+"h": "cdcccc5d09c1d8d8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Marine officers looking down from the deck of a ship.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://shikimori.io/system/screenshots/original/777f7cb5e81dba4301853fa718c97cb51b1e69fc.jpg?1620559071",
+"source": "Shikimori",
+"h": "f7e6c6e6e5e5a3c2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A hand reaching out toward a window inside a palace hall.",
+"shot": "medium",
+"mood": "dramatic",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://shikimori.io/system/screenshots/original/4758713f9c69d904235d5755608219c17923d0a4.jpg?1620559071",
+"source": "Shikimori",
+"h": "8c9e9e1e1616b2d1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A pirate ship with heart symbols on its sails firing a cannon.",
+"shot": "wide",
+"mood": "action",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://shikimori.io/system/screenshots/original/f15e81a507e14aefaecc078c77ef47f83cb0d722.jpg?1620559072",
+"source": "Shikimori",
+"h": "e1e0c1c9eb60646c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Nami walking in a light-colored dress with a hand reaching out.",
+"shot": "medium",
+"mood": "dramatic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://shikimori.io/system/screenshots/original/9660ab808b942c7e02e66b2adfefe7609f757140.jpg?1620559072",
+"source": "Shikimori",
+"h": "4f9d33580d0d2153",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An overhead wide shot of characters running around inside a grand palace hall.",
+"shot": "wide",
+"mood": "chaotic",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://shikimori.io/system/screenshots/original/3e94e7a4dd734d6cb30e846778034ac1679c7c91.jpg?1620559073",
+"source": "Shikimori",
+"h": "ce9c9c98a808484d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Nami standing near a pillar inside a palace.",
+"shot": "medium",
+"mood": "pensive",
+"period": "Alabasta",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://shikimori.io/system/screenshots/original/ccfdc96f630ddbde7bf66e836756834a86e07e5a.jpg?1620559073",
+"source": "Shikimori",
+"h": "33737579515d6161",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wooden barrel rolling across a floor.",
+"shot": "object",
+"mood": "action",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://shikimori.io/system/screenshots/original/c62021b5859b96d7e677143b15ed9ef088e274d6.jpg?1620559074",
+"source": "Shikimori",
+"h": "51491d0e4c4f0f0f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Monkey D. Luffy cheering with arms raised in joy.",
+"shot": "medium",
+"mood": "joyful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://shikimori.io/system/screenshots/original/4eaeaab6633fce150a646ad27651c541cca8267e.jpg?1620559074",
+"source": "Shikimori",
+"h": "921b19191919191b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Monkey D. Luffy looking surprised toward a wooden door.",
+"shot": "medium",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://shikimori.io/system/screenshots/original/e45970ab52d1b5e69050304dc12d93b18c65d71c.jpg?1620559075",
+"source": "Shikimori",
+"h": "8e1e7c76e4e7e5f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Coby screaming in extreme shock and panic.",
+"shot": "close-up",
+"mood": "panicked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://shikimori.io/system/screenshots/original/86c17140bc00e8756ea04f36149083e2a4630442.jpg?1620559075",
+"source": "Shikimori",
+"h": "f08cc8b8b8a28210",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Coby lifting Luffy's leg in celebration or excitement.",
+"shot": "medium",
+"mood": "excited",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://shikimori.io/system/screenshots/original/4aafba851fcb20e545ea2be799d830f8d26294da.jpg?1620559076",
+"source": "Shikimori",
+"h": "32170d6b6b693333",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Monkey D. Luffy smiling broadly with wide eyes.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p51",
+"url": "https://shikimori.io/system/screenshots/original/a0cf199cb9527f00d8acb7e8ccaaa19870570898.jpg?1620559077",
+"source": "Shikimori",
+"h": "0b2bedcdccccecf2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Monkey D. Luffy leaning against a mast while eating or smiling.",
+"shot": "medium",
+"mood": "casual",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://shikimori.io/system/screenshots/original/97277471ba4ce7be7f8431237c4aac724be9958e.jpg?1620559077",
+"source": "Shikimori",
+"h": "e1e0d0c8f8e34999",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Coby looking nervous and sweating with wide eyes.",
+"shot": "close-up",
+"mood": "nervous",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p53",
+"url": "https://shikimori.io/system/screenshots/original/ac183d42378b9cae6b1a215f5871cea6563b1d30.jpg?1620559078",
+"source": "Shikimori",
+"h": "9f9b078f8b86e3f7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Monkey D. Luffy laughing with his mouth wide open.",
+"shot": "close-up",
+"mood": "jolly",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p54",
+"url": "https://shikimori.io/system/screenshots/original/703c519f9de7d65e77a3a262e8d58d38cfd9fd45.jpg?1620559078",
+"source": "Shikimori",
+"h": "9392929296950339",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Monkey D. Luffy running along the deck of a ship with his straw hat.",
+"shot": "action",
+"mood": "energetic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p55",
+"url": "https://shikimori.io/system/screenshots/original/fa2540a23806435b9914504fa40203a012d6f34b.jpg?1620559079",
+"source": "Shikimori",
+"h": "f031e4e6d9697171",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A massive splash of water or explosion of white foam.",
+"shot": "action",
+"mood": "dynamic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p56",
+"url": "https://shikimori.io/system/screenshots/original/bd57d7ffe681c77aa9ca8212957cdf1c3599a3c0.jpg?1620559079",
+"source": "Shikimori",
+"h": "e323352d6d6d2d18",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Marine battleships sail in formation across a calm blue sea under a clear sky.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p57",
+"url": "https://shikimori.io/system/screenshots/original/fa833c4c0ebc57b96c10d9f1e2fde12c21d7f324.jpg?1620559080",
+"source": "Shikimori",
+"h": "131b9d9b8b89cd4d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Donquixote Doflamingo"
+],
+"what": "Doflamingo grits his teeth in rage with veins bulging across his forehead.",
+"shot": "close-up",
+"mood": "angry",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p58",
+"url": "https://shikimori.io/system/screenshots/original/c01059070964da3e4f6b0d8bfc3c483a6731d5e6.jpg?1620559080",
+"source": "Shikimori",
+"h": "82a7375e6cecc8cc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nico Robin"
+],
+"what": "Nico Robin stands alert in a white winter coat and sunglasses.",
+"shot": "medium",
+"mood": "serious",
+"period": "Punk Hazard Arc",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p59",
+"url": "https://shikimori.io/system/screenshots/original/c89ce97065530d1e4a3b7ff9779d08514d725bc2.jpg?1620559081",
+"source": "Shikimori",
+"h": "7830b0e4e4f6331b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Roronoa Zoro"
+],
+"what": "Zoro grits his teeth tensely with sweat dripping down his face.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p60",
+"url": "https://shikimori.io/system/screenshots/original/aa626b42330627ee295e8152a4f07ff4f75acd23.jpg?1620559081",
+"source": "Shikimori",
+"h": "4cdf97b3321241c9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Issho"
+],
+"what": "Admiral Fujitora grips the hilt of his cane sword with his eyes closed in deep concentration.",
+"shot": "close-up",
+"mood": "serious",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p61",
+"url": "https://shikimori.io/system/screenshots/original/9b0ed780e2ba72cad3e06d7c3ab610c9dcb1e3c1.jpg?1620559081",
+"source": "Shikimori",
+"h": "f434c8c888181858",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "Luffy in his Lucy gladiator disguise delivers a glowing punch to an opponent.",
+"shot": "action",
+"mood": "intense",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p62",
+"url": "https://shikimori.io/system/screenshots/original/cf6a61f213c8cd8542bf1d4e0ef4b8072baaeb0d.jpg?1620559082",
+"source": "Shikimori",
+"h": "0000010383c2f0e8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "Luffy lies bloody and battered on the stone ground of the battlefield.",
+"shot": "wide",
+"mood": "defeated",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.72,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p63",
+"url": "https://shikimori.io/system/screenshots/original/da02aaa2ced733ed8824c5ed5699433cacef1289.jpg?1620559082",
+"source": "Shikimori",
+"h": "38d8c0f41c683110",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Bartolomeo"
+],
+"what": "Bartolomeo cries comedic streams of tears of pure joy and fanboy excitement.",
+"shot": "close-up",
+"mood": "funny",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.7,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p64",
+"url": "https://shikimori.io/system/screenshots/original/2e3b59ab3eb0ac60fc586789eb1efa1ced23be13.jpg?1620559083",
+"source": "Shikimori",
+"h": "5184c7d6d4cdccd4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Usopp"
+],
+"what": "Usopp shouts in alarm while wearing an orange racing suit and helmet.",
+"shot": "medium",
+"mood": "panicked",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.55,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p65",
+"url": "https://shikimori.io/system/screenshots/original/ef8508bf8fefbcca1d6b8313b9d8eef26fdcd209.jpg?1620559083",
+"source": "Shikimori",
+"h": "ece7f7f6e6f0f0a4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Franky"
+],
+"what": "Franky grins aggressively through battle wounds with his mechanical eye glowing red.",
+"shot": "close-up",
+"mood": "confident",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.48,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p66",
+"url": "https://shikimori.io/system/screenshots/original/355015babde40b1da2cc6e82a733bc7be1f5799c.jpg?1620559084",
+"source": "Shikimori",
+"h": "1130e8c8cc8c8c8c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Donquixote Doflamingo"
+],
+"what": "A bloodied and battered Doflamingo stands tall in his pink feather coat.",
+"shot": "medium",
+"mood": "menacing",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.61,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p67",
+"url": "https://shikimori.io/system/screenshots/original/a693fccbcd5bbb2857ae15abd924bfebd88f4680.jpg?1620559084",
+"source": "Shikimori",
+"h": "1f1f0b0b0b0f1707",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "Luffy lies sprawled out exhausted on the stone pavement seen from high above.",
+"shot": "wide",
+"mood": "exhausted",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.86,
+0.83
+],
+"described": true,
+"named": true
+},
+{
+"id": "p68",
+"url": "https://shikimori.io/system/screenshots/original/e904c86130825df1a23c3cf6cd87fea69ad1ba9c.jpg?1620559085",
+"source": "Shikimori",
+"h": "260cdce4e4e4e0e4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up of a female gladiator's golden chainmail chest armor.",
+"shot": "close-up",
+"mood": "neutral",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p69",
+"url": "https://shikimori.io/system/screenshots/original/f51b0eb88ada8ccaac12292d2f73170ad9f43657.jpg?1620559085",
+"source": "Shikimori",
+"h": "130207030707018c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Trafalgar D. Water Law",
+"Baby 5"
+],
+"what": "Law gestures with his fingers to use his Room ability while Baby 5 lies defeated behind him.",
+"shot": "medium",
+"mood": "confident",
+"period": "Punk Hazard Arc",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p70",
+"url": "https://shikimori.io/system/screenshots/original/20c745cc1c2da9d5654a620f9bf4f9a17b8d9b37.jpg?1620559085",
+"source": "Shikimori",
+"h": "e4e3e3e4d8d44061",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Trafalgar D. Water Law"
+],
+"what": "Law looks calmly forward with a bandage on his cheek under the brim of his spotted hat.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.62,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p71",
+"url": "https://shikimori.io/system/screenshots/original/de8aaa3e17e7eaa726e57525547d4e141870c899.jpg?1620559086",
+"source": "Shikimori",
+"h": "07ab666e69e9ed65",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Issho"
+],
+"what": "Admiral Fujitora raises his sword to levitate massive chunks of stone debris into the air.",
+"shot": "action",
+"mood": "powerful",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.88,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p72",
+"url": "https://shikimori.io/system/screenshots/original/87cd27955398190809b538cb794d90f00268b8ac.jpg?1620559086",
+"source": "Shikimori",
+"h": "f8f8f8f27a797a5a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Roronoa Zoro",
+"Nico Robin",
+"Usopp"
+],
+"what": "Zoro walks warily with his hand on his swords while Robin and Usopp stand behind him.",
+"shot": "group",
+"mood": "tense",
+"period": "Punk Hazard Arc",
+"quality": "",
+"focus": [
+0.52,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p73",
+"url": "https://shikimori.io/system/screenshots/original/baf4043c5885046be98c4f7246aec4e2567fa155.jpg?1620559087",
+"source": "Shikimori",
+"h": "c870e0e8707064a4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Usopp"
+],
+"what": "Usopp bites his knuckles in exaggerated terror with wide-open eyes.",
+"shot": "close-up",
+"mood": "funny",
+"period": "Punk Hazard Arc",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p74",
+"url": "https://shikimori.io/system/screenshots/original/e9155b3e5031beea010cd01389bec6e3e4963c66.jpg?1620559087",
+"source": "Shikimori",
+"h": "7bf3b2323232126a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Bartolomeo"
+],
+"what": "Bartolomeo and his companion scream in comedic horror with wildly dislocated jaws.",
+"shot": "medium",
+"mood": "funny",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p75",
+"url": "https://shikimori.io/system/screenshots/original/44a7090aa82fd10501fa2612781a5118bd8a6d83.jpg?1620559088",
+"source": "Shikimori",
+"h": "60e2d29a33035efe",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "Luffy stands ready in Gear Second pose facing a thick cloud of dust.",
+"shot": "medium",
+"mood": "tense",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.96,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p76",
+"url": "https://shikimori.io/system/screenshots/original/a593ba47972c22ef383ce0e0ab96726270c8ffdf.jpg?1620559088",
+"source": "Shikimori",
+"h": "f166a6e2e26363e0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "Luffy unleashes a Haki-clad punch that causes a bright burst on impact.",
+"shot": "action",
+"mood": "intense",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p77",
+"url": "https://shikimori.io/system/screenshots/original/7ccbe504d9459b45201bd7e96ced8323af98703e.jpg?1620559089",
+"source": "Shikimori",
+"h": "716169e8e869b123",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "Luffy stares forward with wide sparkling eyes and blushed cheeks in pure wonder.",
+"shot": "close-up",
+"mood": "joyful",
+"period": "Dressrosa Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p78",
+"url": "https://static.wikia.nocookie.net/onepiece/images/b/b6/Sanji_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20240122012744",
+"source": "Fan wiki",
+"h": "f0fcea8b93333131",
+"label": "Sanji",
+"episode": null,
+"size": [
+968,
+2898
+],
+"colour": true,
+"who": [
+"Sanji"
+],
+"what": "Sanji stands with his hands in his pockets before a cheering crowd, shown from the neck down.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p79",
+"url": "https://static.wikia.nocookie.net/onepiece/images/7/70/Sanji_Color_Walk_4.png/revision/latest?cb=20150802005219",
+"source": "Fan wiki",
+"h": "2d1f0f870f17171f",
+"label": "Sanji",
+"episode": null,
+"size": [
+2036,
+2597
+],
+"colour": true,
+"who": [
+"Sanji"
+],
+"what": "Sanji aims a flintlock rifle and pistol while sporting a pink feathered coat.",
+"shot": "medium",
+"mood": "cool",
+"period": "",
+"quality": "text",
+"focus": [
+0.63,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p80",
+"url": "https://static.wikia.nocookie.net/onepiece/images/b/b6/Sanji_Digitally_Colored_Manga.png/revision/latest?cb=20211105211200",
+"source": "Fan wiki",
+"h": "5e1fbbb392141818",
+"label": "Sanji",
+"episode": null,
+"size": [
+634,
+1286
+],
+"colour": true,
+"who": [
+"Sanji"
+],
+"what": "Sanji stands in a suit with a towel draped over his arm, shown from the chest down.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.83,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p81",
+"url": "https://static.wikia.nocookie.net/onepiece/images/2/2e/Sanji%27s_Arabasta_Arc_Appearance%27s_Color_Scheme_in_the_Manga.png/revision/latest?cb=20240622194853",
+"source": "Fan wiki",
+"h": "65050d9d65796fe7",
+"label": "Sanji",
+"episode": null,
+"size": [
+1200,
+1051
+],
+"colour": true,
+"who": [
+"Sanji"
+],
+"what": "Sanji smiles with a cigarette between his lips in a side-profile illustration.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Alabasta Arc",
+"quality": "",
+"focus": [
+0.15,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p82",
+"url": "https://static.wikia.nocookie.net/onepiece/images/2/23/Sanji_Jump_Force.png/revision/latest?cb=20200616020542",
+"source": "Fan wiki",
+"h": "e0e0c8c8c86870e8",
+"label": "Sanji",
+"episode": null,
+"size": [
+927,
+2346
+],
+"colour": true,
+"who": [
+"Sanji"
+],
+"what": "Sanji stands in a dark uniform against a black background, cropped below the neck.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.36,
+0.53
+],
+"described": true,
+"named": true
+},
+{
+"id": "p83",
+"url": "https://static.wikia.nocookie.net/onepiece/images/0/0f/Sanji_Enies_Lobby.png/revision/latest?cb=20230920215933",
+"source": "Fan wiki",
+"h": "dd37978717b73737",
+"label": "Sanji",
+"episode": null,
+"size": [
+758,
+2065
+],
+"colour": true,
+"who": [
+"Sanji"
+],
+"what": "Sanji rests a hand on his hip while wearing a black suit with gold buttons, shown from the chest down.",
+"shot": "medium",
+"mood": "confident",
+"period": "Alabasta Arc",
+"quality": "",
+"focus": [
+0.61,
+0.54
+],
+"described": true,
+"named": true
+},
+{
+"id": "p84",
+"url": "https://static.wikia.nocookie.net/onepiece/images/4/43/Sanji_Dream_Soccer_King_Outfit.png/revision/latest?cb=20220120085719",
+"source": "Fan wiki",
+"h": "392884870f0c5859",
+"label": "Sanji",
+"episode": null,
+"size": [
+1552,
+1452
+],
+"colour": true,
+"who": [
+"Sanji"
+],
+"what": "Sanji stands on a soccer pitch in a red jersey with his eyes closed.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p85",
+"url": "https://static.wikia.nocookie.net/onepiece/images/a/a8/Sanji_Adventure_Log.png/revision/latest?cb=20211205041351",
+"source": "Fan wiki",
+"h": "e66569890f1b1b4b",
+"label": "Sanji",
+"episode": null,
+"size": [
+1040,
+1412
+],
+"colour": true,
+"who": [
+"Sanji"
+],
+"what": "Pixel art shows Sanji in a black uniform with a cigarette in his mouth.",
+"shot": "close-up",
+"mood": "cool",
+"period": "",
+"quality": "",
+"focus": [
+0.14,
+0.28
+],
+"described": true,
+"named": true
+},
+{
+"id": "p86",
+"url": "https://static.wikia.nocookie.net/onepiece/images/6/6d/Monkey_D._Luffy_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20260611004637",
+"source": "Fan wiki",
+"h": "17131313730f1f1b",
+"label": "Monkey D. Luffy",
+"episode": null,
+"size": [
+686,
+1435
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "Monkey D. Luffy's torso showing a large X-shaped scar.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p87",
+"url": "https://static.wikia.nocookie.net/onepiece/images/e/e5/Monkey_D._Luffy_Anime_Pre_Timeskip_Infobox.png/revision/latest?cb=20260611005119",
+"source": "Fan wiki",
+"h": "131352d2969e864c",
+"label": "Monkey D. Luffy",
+"episode": null,
+"size": [
+843,
+1080
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "Monkey D. Luffy sitting on a deck smiling.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p88",
+"url": "https://static.wikia.nocookie.net/onepiece/images/1/11/Lego_Luffy_LA.png/revision/latest?cb=20260930014450",
+"source": "Fan wiki",
+"h": "492b73928e8e8c1c",
+"label": "Monkey D. Luffy",
+"episode": null,
+"size": [
+1067,
+1867
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "A Lego minifigure version of Monkey D. Luffy.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "merch",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p89",
+"url": "https://static.wikia.nocookie.net/onepiece/images/2/23/Luffy_Anime_Concept_Art.png/revision/latest?cb=20181017091242",
+"source": "Fan wiki",
+"h": "03031b1b17333171",
+"label": "Monkey D. Luffy",
+"episode": null,
+"size": [
+421,
+1033
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "Monkey D. Luffy standing with his hands on his hips.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p90",
+"url": "https://static.wikia.nocookie.net/onepiece/images/1/11/Gear_2_Techniques_Infobox.png/revision/latest?cb=20141006152806",
+"source": "Fan wiki",
+"h": "8c060f0f0f696973",
+"label": "Monkey D. Luffy",
+"episode": null,
+"size": [
+2000,
+2866
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "Monkey D. Luffy powering up in a cloud of smoke.",
+"shot": "action",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p91",
+"url": "https://static.wikia.nocookie.net/onepiece/images/2/2c/Giant_Luffy.png/revision/latest?cb=20230212135224",
+"source": "Fan wiki",
+"h": "121a095c7ce90c4c",
+"label": "Monkey D. Luffy",
+"episode": null,
+"size": [
+1914,
+1080
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "A bizarre edited image of Luffy with buff arms standing near islands.",
+"shot": "wide",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p92",
+"url": "https://static.wikia.nocookie.net/onepiece/images/3/3c/Luffy_Dream_Soccer_King_Outfit.png/revision/latest?cb=20220120085037",
+"source": "Fan wiki",
+"h": "dc9c1f373739393c",
+"label": "Monkey D. Luffy",
+"episode": null,
+"size": [
+2104,
+1452
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "Monkey D. Luffy running in a red and black sports jersey.",
+"shot": "action",
+"mood": "energetic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p93",
+"url": "https://static.wikia.nocookie.net/onepiece/images/5/56/Gear_4_Infobox.png/revision/latest?cb=20170830213511",
+"source": "Fan wiki",
+"h": "9696e4e2b29c84c6",
+"label": "Monkey D. Luffy",
+"episode": null,
+"size": [
+2538,
+2380
+],
+"colour": true,
+"who": [
+"Monkey D. Luffy"
+],
+"what": "Monkey D. Luffy in Gear Fourth form surrounded by steam.",
+"shot": "action",
+"mood": "fearsome",
+"period": "Wano / Dressrosa",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Sanji",
+"Monkey D. Luffy"
+],
+"episodes": [],
+"general": true,
+"next": 94,
+"updated": "2026-12-13T10:41:56Z"
+}

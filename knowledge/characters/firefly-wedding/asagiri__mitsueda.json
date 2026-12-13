@@ -1,0 +1,128 @@
+{
+ "anime": "Firefly Wedding",
+ "from": "Asagiri",
+ "to": "Mitsueda",
+ "episode": 10,
+ "fetched_at": "2026-12-13T02:49:09.125291+00:00",
+ "file": {
+  "characters": [
+   {
+    "name": "Asagiri",
+    "voice": [],
+    "core": [
+     {
+      "point": "She holds status and influence inside the brothel's power structure.",
+      "evidence": "She is the highest-ranking courtesan at the Isekichi brothel on Tennyo Island.",
+      "page": 1
+     },
+     {
+      "point": "She protects her right to choose her own future.",
+      "evidence": "Experienced and fiercely protective of her right to choose, she understands the money and power that govern life in the brothel.",
+      "page": 5
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "She and Mitsueda are lovers, but she resists letting him decide her future for her.",
+      "evidence": "Mitsueda is her lover and wants to buy her freedom, though she resists having her future decided for her.",
+      "page": 5
+     }
+    ],
+    "quotes": []
+   },
+   {
+    "name": "Mitsueda",
+    "voice": [],
+    "core": [
+     {
+      "point": "He works through crime for pay and accepts abduction jobs.",
+      "evidence": "He is a yakuza from Tennyo Island who takes the job of kidnapping Satoko Kirigaya",
+      "page": 2
+     },
+     {
+      "point": "Money drives him, but he is not without compassion.",
+      "evidence": "He will do anything for the sake of making money, but he also has a compassionate side.",
+      "page": 4
+     },
+     {
+      "point": "He is tied up in money, influence, and other people's control.",
+      "evidence": "He deals in abduction, money and influence, but his love for Asagiri draws him into conflict with the people controlling him.",
+      "page": 5
+     },
+     {
+      "point": "He wants a future with Asagiri and to free her.",
+      "evidence": "He wants to buy Asagiri’s freedom and build a future with her",
+      "page": 5
+     }
+    ],
+    "unsaid": [
+     {
+      "point": "His love for Asagiri pulls against the life and pressures around him.",
+      "evidence": "He deals in abduction, money and influence, but his love for Asagiri draws him into conflict with the people controlling him.",
+      "page": 5
+     }
+    ],
+    "quotes": []
+   }
+  ],
+  "pair": {
+   "moments": [
+    {
+     "point": "They are lovers.",
+     "evidence": "Mitsueda is her lover",
+     "page": 5
+    },
+    {
+     "point": "He tries to buy her freedom.",
+     "evidence": "Mitsueda is her lover and wants to buy her freedom",
+     "page": 5
+    }
+   ],
+   "views": [
+    {
+     "point": "Asagiri sees him as a lover, but not someone who gets to choose her future for her.",
+     "evidence": "Mitsueda is her lover and wants to buy her freedom, though she resists having her future decided for her.",
+     "page": 5
+    },
+    {
+     "point": "Mitsueda sees Asagiri as the person he wants to free and build a future with.",
+     "evidence": "He wants to buy Asagiri’s freedom and build a future with her",
+     "page": 5
+    }
+   ]
+  },
+  "cut_for_spoilers": "I left out later material such as Asagiri's later losses and later help to Satoko, and Mitsueda's fate, because the pages do not make clear that all of it happens by episode 10."
+ },
+ "pages": [
+  {
+   "n": 1,
+   "url": "https://firefly-wedding.fandom.com/wiki/Asagiri",
+   "title": "Asagiri (fan wiki)"
+  },
+  {
+   "n": 2,
+   "url": "https://firefly-wedding.fandom.com/wiki/Mitsueda",
+   "title": "Mitsueda (fan wiki)"
+  },
+  {
+   "n": 3,
+   "url": "https://anilist.co/search/characters?search=Asagiri",
+   "title": "Gen Asagiri (AniList)"
+  },
+  {
+   "n": 4,
+   "url": "https://anilist.co/search/characters?search=Mitsueda",
+   "title": "Mitsueda (AniList)"
+  },
+  {
+   "n": 5,
+   "url": "https://fireflywedding.space/characters",
+   "title": "Firefly Wedding Characters & Relationship Guide"
+  },
+  {
+   "n": 6,
+   "url": "https://www.youtube.com/watch?v=E8seC7cvYpE",
+   "title": "Firefly Wedding Episode 9 Release Date & What Will Happen Next?!"
+  }
+ ]
+}

@@ -1,0 +1,1110 @@
+{
+"anime": "Nia Liston: The Merciless Maiden",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/gxG4vntLtbk/maxres1.jpg",
+"source": "AniList",
+"h": "033394ddb8acac3c",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A cameraman looks surprised beside a smiling blonde man wearing a colorful floral shirt.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.68,
+0.32
+],
+"described": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/gxG4vntLtbk/maxres2.jpg",
+"source": "AniList",
+"h": "4e56579292560d19",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston closes her eyes with a gentle, serene smile.",
+"shot": "close-up",
+"mood": "sweet",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.44
+],
+"described": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/gxG4vntLtbk/maxres3.jpg",
+"source": "AniList",
+"h": "f1e9717070eae8e8",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston stares forward with a wide, earnest expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.86,
+0.45
+],
+"described": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/gxG4vntLtbk/maxresdefault.jpg",
+"source": "AniList",
+"h": "ce132b3309f0766e",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston looks upward with bright joyful eyes and an open mouth.",
+"shot": "close-up",
+"mood": "joyful",
+"period": "",
+"quality": "text",
+"focus": [
+0.45,
+0.42
+],
+"described": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/a930fb5b133718fa3d41387716d685c3f7977f99.jpg",
+"source": "Shikimori",
+"h": "f9f8f4f0f0f0f0f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close up of a person looking anxious with wide eyes.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/cca2defee8cdc5e1de31018ffe55bb73df7af9d6.jpg",
+"source": "Shikimori",
+"h": "ceee7e787b5be8dc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A grand estate with courtyard steps sits beneath a blue sky with a floating landmass.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.4
+],
+"described": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/0b70a68831e9f48be06e00994097e68f39f1190f.jpg",
+"source": "Shikimori",
+"h": "6666666a6e64646d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired maid peers into a room with a kind smile.",
+"shot": "medium",
+"mood": "gentle",
+"period": "",
+"quality": "",
+"focus": [
+0.72,
+0.35
+],
+"described": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/2109e677a91381b4b0de6e1db0a1807615dd2393.jpg",
+"source": "Shikimori",
+"h": "e5e56bcec6828880",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "An extreme close-up highlights Nia Liston's blue eye sweating with exertion.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.9,
+0.45
+],
+"described": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/9b8a0804ca0730a4c78185aa5db98fc0cb460381.jpg",
+"source": "Shikimori",
+"h": "d8d8e46465e0e0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An empty plate with a spoon and an empty bowl sit on a wooden table.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/9b50847a9429640cde55bd7f8ae2e7f1c6c3a5f7.jpg",
+"source": "Shikimori",
+"h": "9f9e1f96169cdcd8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston sits in bed next to a large teddy bear seen through a doorway.",
+"shot": "wide",
+"mood": "lonely",
+"period": "",
+"quality": "",
+"focus": [
+0.44,
+0.26
+],
+"described": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/428dc216427119fafda59d254f3d7aa25e11ef8d.jpg",
+"source": "Shikimori",
+"h": "83a383938330d0d2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A maid seen from behind stands inside a bedroom near a teddy bear on the bed.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.22
+],
+"described": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/23132e3c97d64f781f94291170b7dda3ed0946b3.jpg",
+"source": "Shikimori",
+"h": "737b0d0d8dce4c1f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "A blonde man in a suit smiles warmly across a table at Nia Liston.",
+"shot": "medium",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.16
+],
+"described": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/35b5d01a78471aed2f40e9725e6b49f605afd26f.jpg",
+"source": "Shikimori",
+"h": "43102861636b2b1b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The maid smiles anxiously with a nervous drop of sweat on her face.",
+"shot": "close-up",
+"mood": "anxious",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.5
+],
+"described": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/828b76680277251c40c4cd6819b3f906c19dc4a2.jpg",
+"source": "Shikimori",
+"h": "8d2d6fefffefdfd9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston smiles and waves from her bed behind a large green teddy bear.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.48,
+0.46
+],
+"described": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/bedefdfde6361fbdb45fbadda5cb0146184954d1.jpg",
+"source": "Shikimori",
+"h": "9eb6363737373636",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston sits patiently in a tall wooden chair with her maid standing nearby.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.56
+],
+"described": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/688646012c38b91c9e9e78e2a2513f79a526600e.jpg",
+"source": "Shikimori",
+"h": "a375858494b4b3f3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The maid happily points at a growth chart on the wall.",
+"shot": "close-up",
+"mood": "proud",
+"period": "",
+"quality": "",
+"focus": [
+0.94,
+0.5
+],
+"described": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/7aaaaf9ccb9a902f9501fe9cac7376bd6fe64356.jpg",
+"source": "Shikimori",
+"h": "c9cbe3f5e5f7e3e2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A fantasy airship glides through the bright blue sky above rooftops.",
+"shot": "setting",
+"mood": "adventurous",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.25
+],
+"described": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/230593dc94e2afe874b588e2007d4a8dc3579d04.jpg",
+"source": "Shikimori",
+"h": "53733331111c0ece",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young blonde boy looks up at the sky and raises his hand with excitement.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.42,
+0.35
+],
+"described": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/84de6cf0f4d0e7de62991451b9308218d1e86ab2.jpg",
+"source": "Shikimori",
+"h": "0f4b0b2b292d2515",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "A young blonde boy takes Nia Liston's hand while she sits in a wheelchair.",
+"shot": "medium",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.42
+],
+"described": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/af56fa633d193de4987d5b32a8e10dd4c6d0046e.jpg",
+"source": "Shikimori",
+"h": "70692df0f0d2c656",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The blonde boy waves goodbye with a soft, gentle expression.",
+"shot": "close-up",
+"mood": "friendly",
+"period": "",
+"quality": "",
+"focus": [
+0.88,
+0.35
+],
+"described": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/276f27825fc021f5c89ab6909aa92a2e9af8baf4.jpg",
+"source": "Shikimori",
+"h": "d2d393d78d9cdcec",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "A blonde boy visits Nia Liston while she sits propped up in her bed.",
+"shot": "medium",
+"mood": "quiet",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.24
+],
+"described": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/d986ca467dbac2d211a9ac07d98eff317efcd395.jpg",
+"source": "Shikimori",
+"h": "6bf9f1f75b5911f1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston and the blonde boy lean in close to look at a framed sunset picture.",
+"shot": "close-up",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.2
+],
+"described": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/cbf5aecd3204fe9257242fc7f68815875016507e.jpg",
+"source": "Shikimori",
+"h": "b3b3b3b38ececed0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "A man in a vest talks to Nia Liston as she sits in her wheelchair by the fireplace.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.54,
+0.22
+],
+"described": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/dd50bf916188c95c2fdc00abe2953822a4051b42.jpg",
+"source": "Shikimori",
+"h": "0b03387674f2f2f6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston joyfully holds up a picture frame alongside her laughing maid and friend.",
+"shot": "medium",
+"mood": "joyful",
+"period": "",
+"quality": "",
+"focus": [
+0.86,
+0.25
+],
+"described": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/861b7692417845688d6d97c5dc28bb9fcfb72fa7.jpg",
+"source": "Shikimori",
+"h": "989cdeda4767a9f1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "The maid leans forward over the bed to attend to Nia Liston.",
+"shot": "medium",
+"mood": "caring",
+"period": "",
+"quality": "",
+"focus": [
+0.15,
+0.46
+],
+"described": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/0d83f5061302acd51516cd78eab327abcc2321d4.jpg",
+"source": "Shikimori",
+"h": "f9b999989cf0d4c8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The maid holds a teapot and talks happily with closed eyes.",
+"shot": "medium",
+"mood": "content",
+"period": "",
+"quality": "",
+"focus": [
+0.42,
+0.44
+],
+"described": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/c025ac8a470f3a82732fadbf0dd6755db337cc4d.jpg",
+"source": "Shikimori",
+"h": "470bc9c989296125",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The maid blushes warmly with a soft, smitten smile on a pink background.",
+"shot": "close-up",
+"mood": "loving",
+"period": "",
+"quality": "",
+"focus": [
+0.66,
+0.45
+],
+"described": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/fc50cf92cc91e9d393274980c3d394f62b5e2c42.jpg",
+"source": "Shikimori",
+"h": "d8d8183c367afaf2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston lies back against her pillows wearing a smug, confident smirk.",
+"shot": "close-up",
+"mood": "sly",
+"period": "",
+"quality": "",
+"focus": [
+0.9,
+0.45
+],
+"described": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/ebf696ebaff3286422ef00773ee8013e38971dad.jpg",
+"source": "Shikimori",
+"h": "008a9a8e8e8ec198",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The maid brandishes a wooden practice sword over a boy lying knocked down on the lawn.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.22,
+0.8
+],
+"described": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/dea213013a78aed2cabfdcb4c176d15209b2470c.jpg",
+"source": "Shikimori",
+"h": "d1d1d2f6f2b6b6b6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston holds a wooden sword horizontally with a focused expression.",
+"shot": "medium",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.37,
+0.35
+],
+"described": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/8c3abf2141350db9add2087c6bfb2ea7472dfed3.jpg",
+"source": "Shikimori",
+"h": "7ce78c1f7fe6c7e3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide overhead view shows a courtyard with a fountain where two figures spar with wooden swords.",
+"shot": "wide",
+"mood": "active",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.82
+],
+"described": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/a8c1f3174f0eafaa28ef5a5e6746935dfcc2beaa.jpg",
+"source": "Shikimori",
+"h": "838dc5c5c5d87050",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A camera crew sets up equipment in front of the grand mansion courtyard.",
+"shot": "wide",
+"mood": "busy",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.85
+],
+"described": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/1ef74200760452d3820b8a77e22073d5e03c1548.jpg",
+"source": "Shikimori",
+"h": "eef3f2cecacaaaeb",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston in her wheelchair and her maid listen to a blonde man in a colorful shirt.",
+"shot": "medium",
+"mood": "polite",
+"period": "",
+"quality": "",
+"focus": [
+0.17,
+0.25
+],
+"described": true
+},
+{
+"id": "p34",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/01.jpg",
+"source": "Official site",
+"h": "869f9b8b3bbaaccc",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston rests her chin in her hands with a flushed, dreamy expression.",
+"shot": "close-up",
+"mood": "flustered",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true
+},
+{
+"id": "p35",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/02.jpg",
+"source": "Official site",
+"h": "d8cccccecccccecc",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rinokis",
+"Nia Liston"
+],
+"what": "Rinokis looks concerned next to Nia Liston with her silver hair.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.45
+],
+"described": true
+},
+{
+"id": "p36",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/03.jpg",
+"source": "Official site",
+"h": "c040408c50b0b020",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston smiles gently with her eyes closed while touching her hair.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.45
+],
+"described": true
+},
+{
+"id": "p37",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/04.jpg",
+"source": "Official site",
+"h": "8e6e6ddcdcd0f0f0",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Lynokis Funk",
+"Nia Liston"
+],
+"what": "Lynokis Funk leans in closely toward Nia Liston with a determined look.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.45
+],
+"described": true
+},
+{
+"id": "p38",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/05.jpg",
+"source": "Official site",
+"h": "f9f0f8e4ce56998c",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston and companions stand in a cavern surrounded by strange mushroom monsters and creatures.",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.55
+],
+"described": true
+},
+{
+"id": "p39",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/06.jpg",
+"source": "Official site",
+"h": "e04050e0a0606068",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston touches a glowing blue magical portal or barrier.",
+"shot": "medium",
+"mood": "mystical",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true
+},
+{
+"id": "p40",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/NL_EP10_bamen000007s.jpg",
+"source": "Official site",
+"h": "e8e8e0e2b2b2a0a8",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston wears a maid-like headdress and smiles warmly at the camera.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.55
+],
+"described": true
+},
+{
+"id": "p41",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/NL_EP10_bamen000008s.jpg",
+"source": "Official site",
+"h": "8b8b18283d343434",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston smiles joyfully against a sparkling background of orange light.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.45
+],
+"described": true
+},
+{
+"id": "p42",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/NL_EP10_bamen000038s.jpg",
+"source": "Official site",
+"h": "d8f8f8f8f0f8e8e8",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide shot of hooded figures gathered around a glowing ritual in a stone arena.",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true
+},
+{
+"id": "p43",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/NL_EP10_bamen000060s.jpg",
+"source": "Official site",
+"h": "ecbcd8ccd4dcccd4",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston",
+"Rinokis",
+"Lynokis Funk"
+],
+"what": "Nia Liston, Rinokis, and Lynokis Funk gather outside outdoors wearing summer hats.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.75
+],
+"described": true
+}
+],
+"people": [
+"Nia",
+"Rinokis",
+"Princess Hildetaura",
+"King Hyurence Altoire",
+"Reliared",
+"Nia Liston",
+"Lynokis Funk",
+"Reliared Silver",
+"Hildetaura Altoire"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 44,
+"updated": "2026-12-13T07:50:38Z"
+}

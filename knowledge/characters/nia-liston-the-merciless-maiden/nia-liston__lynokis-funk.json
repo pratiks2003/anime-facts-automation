@@ -1,0 +1,150 @@
+{
+  "anime": "Nia Liston: The Merciless Maiden",
+  "from": "Nia Liston",
+  "to": "Lynokis Funk",
+  "episode": 10,
+  "fetched_at": "2026-12-13T07:50:38.882648+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Nia Liston",
+        "voice": [
+          {
+            "point": "She presents herself as a refined noble girl in public.",
+            "evidence": "While she typically conducts herself like a refined lady",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "She is driven by a warrior's wish to live and die in battle after a peaceful death she hated.",
+            "evidence": "Now that she’s been given a second shot at life, however, she’s determined to get what she wants. She’s going to live—and die—for battle this time!",
+            "page": 1
+          },
+          {
+            "point": "She carries duty toward the original Nia and honors the life that body endured.",
+            "evidence": "she possesses a strong sense of duty and holds deep respect for the original Nia, who fought so valiantly against her illness.",
+            "page": 2
+          },
+          {
+            "point": "She feels obligated to repay her parents for trying to save her.",
+            "evidence": "to honor her obligation to her parents—who spared no expense on her medical treatment—she takes on the role of a public face",
+            "page": 2
+          },
+          {
+            "point": "Her old hunger for violence and strong opponents still rules her beneath the lady mask.",
+            "evidence": "her true nature—a deep-seated craving for the bloodshed and violence of her past life, and an insatiable thirst for combat against strong opponents",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She trusts Lynokis enough to make her a disciple and keep her close in violent situations.",
+            "evidence": "As she trains disciples—such as her handmaiden, Lynokis—she frequently finds herself embroiled in all manner of violent affairs",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Lynokis Funk",
+        "voice": [
+          {
+            "point": "Her devotion shows openly. She fusses over Nia and does not hide it.",
+            "evidence": "She dotes on Nia, and her loyalty knows no bounds",
+            "page": 3
+          },
+          {
+            "point": "She drops maid decorum when someone shady approaches Nia.",
+            "evidence": "she has even gone so far as to openly click her tongue in their presence",
+            "page": 3
+          },
+          {
+            "point": "Her manner can turn sharp and rude if she thinks Nia is threatened.",
+            "evidence": "a display of behavior hardly befitting a maid",
+            "page": 3
+          }
+        ],
+        "core": [
+          {
+            "point": "Her main drive is protecting Nia and staying loyal to her.",
+            "evidence": "She dotes on Nia, and her loyalty knows no bounds—it’s truly off the charts.",
+            "page": 3
+          },
+          {
+            "point": "She is merciless toward people she sees as bad news around Nia.",
+            "evidence": "She shows no mercy toward any unsavory characters who try to get close to Nia",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Her protectiveness is possessive enough that she rejects anyone she distrusts near Nia.",
+            "evidence": "She shows no mercy toward any unsavory characters who try to get close to Nia",
+            "page": 3
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Nia takes Lynokis as a disciple while Lynokis serves as her handmaiden.",
+          "evidence": "As she trains disciples—such as her handmaiden, Lynokis—she frequently finds herself embroiled in all manner of violent affairs",
+          "page": 2
+        },
+        {
+          "point": "Lynokis acts as Nia's personal attendant.",
+          "evidence": "Nia's personal attendant.",
+          "page": 3
+        },
+        {
+          "point": "They are close enough that Lynokis openly guards access to Nia.",
+          "evidence": "She shows no mercy toward any unsavory characters who try to get close to Nia",
+          "page": 3
+        }
+      ],
+      "views": [
+        {
+          "point": "Nia sees Lynokis as a disciple and trusted attendant who can follow her into danger.",
+          "evidence": "As she trains disciples—such as her handmaiden, Lynokis—she frequently finds herself embroiled in all manner of violent affairs",
+          "page": 2
+        },
+        {
+          "point": "Lynokis sees Nia as someone to adore and protect without limits.",
+          "evidence": "She dotes on Nia, and her loyalty knows no bounds—it’s truly off the charts.",
+          "page": 3
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-arc monikers, broader career outcomes, and any events not clearly placed by episode 10, because the pages do not date them within the anime timeline."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://nia-liston.fandom.com/wiki/Nia_Liston%3A_The_Merciless_Maiden_%28Light_Novel%29",
+      "title": "Nia Liston: The Merciless Maiden (Light Novel) (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Nia%20Liston",
+      "title": "Nia Liston (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Lynokis%20Funk",
+      "title": "Lynokis Funk (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://animecorner.me/nia-liston-the-merciless-maiden-anime-reveals-key-visual-trailer",
+      "title": "Nia Liston: The Merciless Maiden Anime Reveals Key Visual, Trailer - Anime Corner"
+    },
+    {
+      "n": 5,
+      "url": "https://animecorner.me/nia-liston-the-merciless-maiden-anime-unveils-new-trailer",
+      "title": "Nia Liston: The Merciless Maiden Anime Unveils New Trailer - Anime Corner"
+    }
+  ]
+}

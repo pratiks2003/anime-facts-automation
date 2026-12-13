@@ -25,7 +25,8 @@
 0.5,
 0.7
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p2",
@@ -51,7 +52,8 @@
 0.5,
 0.7
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p3",
@@ -77,7 +79,8 @@
 0.5,
 0.8
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p4",
@@ -103,7 +106,8 @@
 0.7,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p5",
@@ -129,7 +133,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p6",
@@ -156,7 +161,8 @@
 0.6,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p7",
@@ -182,7 +188,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p8",
@@ -206,7 +213,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p9",
@@ -232,7 +240,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p10",
@@ -256,7 +265,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p11",
@@ -282,7 +292,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p12",
@@ -308,7 +319,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p13",
@@ -335,7 +347,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p14",
@@ -361,7 +374,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p15",
@@ -385,7 +399,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p16",
@@ -409,7 +424,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p17",
@@ -433,7 +449,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p18",
@@ -460,7 +477,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p19",
@@ -484,7 +502,8 @@
 0.6,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p20",
@@ -510,7 +529,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p21",
@@ -536,7 +556,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p22",
@@ -562,7 +583,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p23",
@@ -588,7 +610,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p24",
@@ -614,7 +637,8 @@
 0.6,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p25",
@@ -638,7 +662,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p26",
@@ -662,7 +687,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p27",
@@ -688,7 +714,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p28",
@@ -712,7 +739,8 @@
 0.81,
 0.23
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p29",
@@ -736,7 +764,8 @@
 0.55,
 0.28
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p30",
@@ -762,7 +791,8 @@
 0.65,
 0.21
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p31",
@@ -788,7 +818,8 @@
 0.46,
 0.23
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p32",
@@ -814,7 +845,8 @@
 0.35,
 0.29
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p33",
@@ -838,7 +870,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p34",
@@ -864,7 +897,8 @@
 0.65,
 0.49
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p35",
@@ -890,7 +924,8 @@
 0.5,
 0.1
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p36",
@@ -916,7 +951,8 @@
 0.75,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p37",
@@ -942,7 +978,8 @@
 0.5,
 0.35
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p38",
@@ -968,7 +1005,8 @@
 0.7,
 0.35
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p39",
@@ -994,7 +1032,8 @@
 0.5,
 0.4
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p40",
@@ -1020,7 +1059,8 @@
 0.85,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p41",
@@ -1046,7 +1086,8 @@
 0.35,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p42",
@@ -1072,7 +1113,8 @@
 0.65,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p43",
@@ -1089,16 +1131,17 @@
 "who": [
 "Inspector Megure"
 ],
-"what": "A scientist-like character stands inside a glowing green containment tube.",
-"shot": "medium",
-"mood": "dark",
+"what": "Inspector Megure glares forward with a grim and suspicious expression.",
+"shot": "close-up",
+"mood": "tense",
 "period": "",
 "quality": "",
 "focus": [
-0.5,
-0.5
+0.63,
+0.53
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p44",
@@ -1124,7 +1167,8 @@
 0.75,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p45",
@@ -1142,16 +1186,17 @@
 "Inspector Megure",
 "Conan Edogawa"
 ],
-"what": "Conan Edogawa looks panicked and says 'It's gone! The body is gone!'.",
-"shot": "medium",
+"what": "Conan Edogawa turns around in panic upon discovering that the victim's body is missing.",
+"shot": "close-up",
 "mood": "tense",
 "period": "",
 "quality": "watermark",
 "focus": [
-0.5,
-0.45
+0.14,
+0.81
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p46",
@@ -1177,7 +1222,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p47",
@@ -1203,7 +1249,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p48",
@@ -1230,7 +1277,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p49",
@@ -1257,7 +1305,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p50",
@@ -1284,7 +1333,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p51",
@@ -1311,7 +1361,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p52",
@@ -1338,7 +1389,8 @@
 0.5,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p53",
@@ -1364,7 +1416,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p54",
@@ -1390,7 +1443,8 @@
 0.25,
 0.75
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p55",
@@ -1407,16 +1461,17 @@
 "who": [
 "Ran"
 ],
-"what": "A stone figure crumbles into dust amidst smoke and debris.",
-"shot": "action",
-"mood": "tense",
-"period": "Shippuden",
-"quality": "",
+"what": "Ran Mouri poses in her karate uniform within an illustrated card sequence.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "text",
 "focus": [
-0.5,
-0.5
+0.63,
+0.47
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p56",
@@ -1442,7 +1497,8 @@
 0.6,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p57",
@@ -1468,7 +1524,8 @@
 0.55,
 0.75
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p58",
@@ -1494,7 +1551,8 @@
 0.85,
 0.75
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p59",
@@ -1520,7 +1578,8 @@
 0.65,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p60",
@@ -1550,7 +1609,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p61",
@@ -1580,7 +1640,8 @@
 0.6,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p62",
@@ -1609,7 +1670,8 @@
 0.65,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p63",
@@ -1635,7 +1697,8 @@
 0.75,
 0.6
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p64",
@@ -1650,18 +1713,23 @@
 ],
 "colour": true,
 "who": [
-"Detective Boys"
+"Detective Boys",
+"Conan Edogawa",
+"Ai Haibara",
+"Genta",
+"Mitsuhiko"
 ],
-"what": "A teacup filled with dark tea rests on a saucer over a lace doily.",
-"shot": "object",
-"mood": "calm",
+"what": "An illustrated group photo frame shows the Detective Boys smiling together.",
+"shot": "group",
+"mood": "cheerful",
 "period": "",
-"quality": "",
+"quality": "text",
 "focus": [
-0.56,
-0.48
+0.88,
+0.17
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p65",
@@ -1690,7 +1758,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p66",
@@ -1720,7 +1789,8 @@
 0.57,
 0.21
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p67",
@@ -1747,7 +1817,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p68",
@@ -1773,7 +1844,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p69",
@@ -1799,7 +1871,8 @@
 0.75,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p70",
@@ -1826,7 +1899,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p71",
@@ -1852,7 +1926,8 @@
 0.6,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p72",
@@ -1879,7 +1954,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p73",
@@ -1906,7 +1982,8 @@
 0.35,
 0.7
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p74",
@@ -1933,7 +2010,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p75",
@@ -1963,7 +2041,8 @@
 0.5,
 0.7
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p76",
@@ -1989,7 +2068,8 @@
 0.5,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p77",
@@ -2016,7 +2096,8 @@
 0.6,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p78",
@@ -2031,19 +2112,19 @@
 ],
 "colour": true,
 "who": [
-"Conan Edogawa",
-"Heiji Hattori"
+"Conan Edogawa"
 ],
-"what": "Heiji Hattori sweats nervously while looking aside.",
+"what": "Conan Edogawa looks back with an awkward, sweaty smile.",
 "shot": "close-up",
-"mood": "nervous",
+"mood": "funny",
 "period": "",
 "quality": "",
 "focus": [
-0.5,
-0.5
+0.36,
+0.48
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p79",
@@ -2069,7 +2150,8 @@
 0.6,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p80",
@@ -2095,7 +2177,8 @@
 0.75,
 0.4
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p81",
@@ -2121,7 +2204,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p82",
@@ -2147,7 +2231,8 @@
 0.25,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p83",
@@ -2164,16 +2249,17 @@
 "who": [
 "Kaito Kuroba"
 ],
-"what": "A replica of Luffy's straw hat with a red band and hanging chin strap.",
-"shot": "object",
-"mood": "neutral",
+"what": "Kaito Kuroba smirks beneath his white top hat while wearing his monocle.",
+"shot": "close-up",
+"mood": "mysterious",
 "period": "",
-"quality": "photo",
+"quality": "",
 "focus": [
-0.5,
-0.3
+0.62,
+0.83
 ],
-"described": true
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -2202,5 +2288,5 @@
 ],
 "general": true,
 "next": 84,
-"updated": "2026-12-13T08:59:57Z"
+"updated": "2026-12-13T09:16:23Z"
 }

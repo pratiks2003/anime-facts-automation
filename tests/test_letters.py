@@ -924,3 +924,30 @@ class MangaLastTest(unittest.TestCase):
             Image.fromarray(sheet).save(f"{d}/sheet.jpg")
             self.assertFalse(colourful(f"{d}/manga.jpg"))
             self.assertTrue(colourful(f"{d}/sheet.jpg"))
+
+
+class LookMomentTest(unittest.TestCase):
+    """The visual check's frame for a line is never inside a picture fade (13 Dec: false "ghosted imagery" fails)."""
+
+    def lines(self):
+        w = lambda s, e: {"w": "x", "s": s, "e": e}
+        return [{"words": [w(1.0, 1.4), w(1.5, 3.0)], "cuts": []},
+                {"words": [w(3.2, 3.6), w(3.7, 4.0), w(4.1, 5.0)], "cuts": [{"pic": 2, "at": 2}]},
+                {"words": [w(8.0, 9.0)], "cuts": []}]
+
+    def test_the_frame_is_taken_before_the_next_line_fades_in(self):
+        from pipeline.letter_reel import FADE, NEXT_LEAD, look_moment
+
+        lines = self.lines()
+        t = look_moment(lines, 0, 30)
+        self.assertLess(t, 3.2 - NEXT_LEAD)                       # line 2's picture starts fading at 2.95
+        self.assertGreaterEqual(t, 1.0 - NEXT_LEAD + FADE)        # line 1's own picture is fully in
+
+    def test_a_mid_line_cut_has_faded_in_before_the_frame(self):
+        from pipeline.letter_reel import CUT_LEAD, FADE, look_moment
+
+        t = look_moment(self.lines(), 1, 30)
+        self.assertGreaterEqual(t, 4.1 - CUT_LEAD + FADE)
+        self.assertAlmostEqual(5.35, look_moment(self.lines(), 1, 30))   # a long pause: just after the line, as before
+        self.assertAlmostEqual(9.35, look_moment(self.lines(), 2, 30))
+        self.assertAlmostEqual(7.7, look_moment(self.lines(), 2, 10))    # before Kon walks in

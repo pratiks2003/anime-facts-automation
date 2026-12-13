@@ -354,6 +354,24 @@ Frames:
 {frames}"""
 
 
+FADE = .5         # a picture change fades over 0.5 s (video/letters/engine.js draw)
+NEXT_LEAD = .25   # and starts 0.25 s before the next line's first word (forms.js cutsFor)
+CUT_LEAD = .12    # a mid-line cut starts 0.12 s before its word
+
+
+def look_moment(cfg_lines: List[dict], i: int, take: float) -> float:
+    """When to grab line i's frame: just after the line is written (mid-line it looks "cut off"), never inside a picture
+    fade (13 Dec: at 1.25x pace the next line's fade had begun 0.35 s after a line ended, and the check failed Reels for
+    "doubled / ghosted imagery" that no viewer sees as a fault), and before Kon walks in."""
+    words = cfg_lines[i]["words"]
+    want = words[-1]["e"] + .35
+    cuts = [words[c["at"]]["s"] - CUT_LEAD for c in cfg_lines[i].get("cuts") or [] if 0 <= int(c.get("at", -1)) < len(words)]
+    settled = max([words[0]["s"] - NEXT_LEAD] + cuts) + FADE + .05          # this line's last picture has faded in
+    nxt = cfg_lines[i + 1]["words"][0]["s"] - NEXT_LEAD - .05 if i + 1 < len(cfg_lines) and cfg_lines[i + 1].get("words") else None
+    t = min(want, nxt) if nxt is not None else want
+    return max(min(max(t, settled), take - 2.3), 0.0)
+
+
 def look(video: str, letter: dict, config: dict, anime: str, gemini) -> Optional[dict]:
     """Gemini looks at the finished frames. None when it is not available (never blocks: the gate reads the score)."""
     if gemini is None:
@@ -366,10 +384,9 @@ def look(video: str, letter: dict, config: dict, anime: str, gemini) -> Optional
     from video.visual_qa import jpeg_part
 
     moments, labels = [], []
-    for i, (line, cfg_line) in enumerate(zip(letter["lines"], config["lines"])):
-        w = cfg_line["words"]
-        # just after the line is fully written (mid-line it looks "cut off"), and before Kon walks in
-        moments.append(min(w[-1]["e"] + .35, config["take"] - 2.3))
+    cfg_lines = config["lines"]
+    for i, (line, cfg_line) in enumerate(zip(letter["lines"], cfg_lines)):
+        moments.append(look_moment(cfg_lines, i, config["take"]))
         ends_on = line["cuts"][-1]["who"] if line.get("cuts") else (line.get("character") or "")
         labels.append(f"{len(moments)}: line \"{line['text'][:80]}\" - should show: {ends_on} "
                       f"{'' if line.get('cuts') else line.get('moment') or ''}".strip())

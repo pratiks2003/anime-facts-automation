@@ -1,0 +1,130 @@
+{
+  "anime": "Dragon Ball Super: Beerus",
+  "from": "Gohan",
+  "to": "Gokuu Son",
+  "episode": 9,
+  "fetched_at": "2026-12-13T12:11:38.531511+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Gohan",
+        "voice": [
+          {
+            "point": "Unknown from the provided pages.",
+            "evidence": "Gohan is a shy and studious intellectual, and as a child lacks the Saiyan fighting spirit.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He is shy and studious rather than battle-driven.",
+            "evidence": "Gohan is a shy and studious intellectual, and as a child lacks the Saiyan fighting spirit.",
+            "page": 1
+          },
+          {
+            "point": "He fights when loved ones need protection.",
+            "evidence": "However, because he is forced to protect the ones he loves, he taps into his vast half-breed Saiyan potential and emotional reserves",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Protecting family appears to matter more to him than pride or fighting itself.",
+            "evidence": "However, because he is forced to protect the ones he loves, he taps into his vast half-breed Saiyan potential and emotional reserves",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Gokuu Son",
+        "voice": [
+          {
+            "point": "He speaks to his grandfather's keepsake as if still talking to him.",
+            "evidence": "he only has this special orb-like object called a Dragon Ball to remember him by, which he will sometimes talk to as if it is his Grandpa Gohan.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He begins in isolation and carries his grandfather's loss with him.",
+            "evidence": "He lives in this forest alone as his grandpa passed away, he only has this special orb-like object called a Dragon Ball to remember him by",
+            "page": 2
+          },
+          {
+            "point": "He is drawn into journeys, friendship, and training.",
+            "evidence": "As the series continues, Gokuu meets Bulma, a brilliant teenage girl, and they go on a journey to collect these 7 magical dragon balls",
+            "page": 2
+          },
+          {
+            "point": "He builds close bonds through training and tournaments.",
+            "evidence": "Gokuu also encounters one his closest friends, Kuririn, and others during his time training. Participating in several World Martials Arts Tournaments,",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He still holds his grandfather close and treats the Dragon Ball like a living connection.",
+            "evidence": "which he will sometimes talk to as if it is his Grandpa Gohan.",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "A game animation imagines father and son using a joint Kamehameha against Cell Max.",
+          "evidence": "el manga nos dejó un breve vistazo a un combate de entrenamiento entre Gohan y Goku. Pero no es todo, ya que, como parte de la celebración",
+          "page": 3
+        },
+        {
+          "point": "The same article says fans longed to see father and son together again.",
+          "evidence": "Y desde la aparición de esta forma, los fans han soñado con ver nuevamente a padre e hijo juntos.",
+          "page": 3
+        },
+        {
+          "point": "The animation frames them as fighting side by side at full power.",
+          "evidence": "El clímax de este encuentro hipotético ocurre cuando Goku y Gohan, en sus respectivas transformaciones más poderosas, utilizan un Kamehameha en conjunto",
+          "page": 3
+        }
+      ],
+      "views": [
+        {
+          "point": "Gohan's view of Gokuu Son is unknown from the provided pages.",
+          "evidence": "Gohan was extremely powerful, surpassing powerhouses like Goku and Vegeta at times.",
+          "page": 1
+        },
+        {
+          "point": "Gokuu Son's view of Gohan is unknown from the provided pages.",
+          "evidence": "El clímax de este encuentro hipotético ocurre cuando Goku y Gohan, en sus respectivas transformaciones más poderosas, utilizan un Kamehameha en conjunto",
+          "page": 3
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out page 3 and page 4 claims tied to Dragon Ball Super: Super Hero, Beast, Ultra Instinct, manga developments, and the 2026 remake because they are after episode 9 or not clearly shown by this anime point."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://anilist.co/search/characters?search=Gohan",
+      "title": "Gohan Son (AniList)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Gokuu%20Son",
+      "title": "Gokuu Son (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://areajugones.sport.es/anime/el-sueno-de-los-fans-de-dragon-ball-super-se-cumple-asi-es-el-kamehameha-padre-hijo-de-gohan-bestia-y-goku-mui/amp",
+      "title": "El sueño de los fans de Dragon Ball Super se cumple: así es el Kamehameha padre-hijo de Gohan Bestia y Goku MUI"
+    },
+    {
+      "n": 4,
+      "url": "https://pt.wikipedia.org/wiki/Dragon_Ball_Super:_Beerus",
+      "title": "Dragon Ball Super: Beerus – Wikipédia, a enciclopédia livre"
+    }
+  ]
+}

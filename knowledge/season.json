@@ -146,7 +146,7 @@
         "episode": 11,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 11 Discussion ",
         "replies": 9,
-        "views": 214,
+        "views": 215,
         "top": [
           "While so far this season has been great, I just have this little annoyance I cant get rid of. The background music that they choose just doesn't fit the fights. Like why is classic",
           "Yami is back in action! Let the kicking of the @$$ begin!",
@@ -488,7 +488,7 @@
         "episode": 10,
         "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 10 Discussion ",
         "replies": 13,
-        "views": 319,
+        "views": 320,
         "top": [
           "another great episode that is over too fast. the details of electronics killing mana use is a great little world building detail. people having to live in entirely seperate worlds ",
           "WTF CLIFFHANGER???????",
@@ -551,7 +551,7 @@
         "episode": 11,
         "thread": "[Spoilers] Reincarnated as a Sword Season 2 - Episode 11 Discussion",
         "replies": 9,
-        "views": 256,
+        "views": 257,
         "top": [
           "It's crazy how much this season one-upped season 1, like s1 was already peak, but s2 managed to completely surpass it in all categories; Characters, World Building, Plot, Fights, A",
           "Fran really pulled the Strat of turning off the lightsaber and turning it back on lol",
@@ -1447,8 +1447,16 @@
       "last_episode": 10,
       "last_aired_at": 1796821200,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 10,
+      "latest_facts": 6,
+      "beats": [
+        "Marlireen moves after being exposed",
+        "A sealed mythic monster is about to be released",
+        "The power gap is spelled out",
+        "Lulu and the Sea King prepare to die stopping it",
+        "Lorna relies on her Internet skill instead of panicking",
+        "Lorna begins the trick with her World Tree staff"
+      ],
       "adaptation": null
     },
     {
@@ -1488,8 +1496,11 @@
       "last_episode": 10,
       "last_aired_at": 1796648400,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 10,
+      "latest_facts": 1,
+      "beats": [
+        "Episode identification only"
+      ],
       "adaptation": null
     },
     {
@@ -1526,8 +1537,15 @@
       "last_episode": 7,
       "last_aired_at": 1796652000,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 7,
+      "latest_facts": 5,
+      "beats": [
+        "Ageha finds a mysterious phone card",
+        "Amamiya disappears after having the same card",
+        "Ageha investigates the disappearances",
+        "Contact with Psyren starts a deadly game",
+        "Ageha's fate is changed"
+      ],
       "adaptation": "anime vs manga: 7 verified changes for ep 7"
     },
     {
@@ -1565,8 +1583,16 @@
       "last_episode": 10,
       "last_aired_at": 1796920080,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 10,
+      "latest_facts": 6,
+      "beats": [
+        "A kingdom-wide crisis erupts and Ray's cover is blown",
+        "Ray confronts ghosts from his past",
+        "Astral reunites after years apart",
+        "Linus attacks Ray through psychological warfare",
+        "Episode 10 ends as a major turning point for the series",
+        "The cliffhanger leaves Amelia captured while Ray's secret is exposed"
+      ],
       "adaptation": null
     },
     {
@@ -2464,7 +2490,15 @@
       "show": "So What's Wrong with Getting Reborn as a Goblin?",
       "episode": 10,
       "aired_at": 1796648400,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "searched_at": "2026-12-13T09:40:39+00:00",
+      "searches": 1,
+      "search_result": "found: www.animenewsnetwork.com (found by Tavily)",
+      "facts": [
+        "SWSW-001"
+      ],
+      "url": "https://www.animenewsnetwork.com/encyclopedia/anime/episodes/2026-12-02",
+      "source": "www.animenewsnetwork.com (found by Tavily)"
     },
     "209219:9": {
       "show": "So What's Wrong with Getting Reborn as a Goblin?",
@@ -2476,7 +2510,20 @@
       "show": "The World's Strongest Witch",
       "episode": 10,
       "aired_at": 1796821200,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "searched_at": "2026-12-13T09:40:39+00:00",
+      "searches": 1,
+      "search_result": "found: animeartmagazine.com (found by Tavily)",
+      "facts": [
+        "TWSS-011",
+        "TWSS-012",
+        "TWSS-013",
+        "TWSS-014",
+        "TWSS-015",
+        "TWSS-016"
+      ],
+      "url": "https://animeartmagazine.com/the-worlds-strongest-witch-episode-10-preview",
+      "source": "animeartmagazine.com (found by Tavily)"
     },
     "211778:9": {
       "show": "The World's Strongest Witch",
@@ -2488,7 +2535,19 @@
       "show": "PSYREN",
       "episode": 7,
       "aired_at": 1796652000,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "searched_at": "2026-12-13T09:40:39+00:00",
+      "searches": 1,
+      "search_result": "found: www.animenewsnetwork.com (found by Tavily)",
+      "facts": [
+        "PSY-008",
+        "PSY-009",
+        "PSY-010",
+        "PSY-011",
+        "PSY-012"
+      ],
+      "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=38129",
+      "source": "www.animenewsnetwork.com (found by Tavily)"
     },
     "204011:6": {
       "show": "PSYREN",
@@ -2500,7 +2559,20 @@
       "show": "The Iceblade Sorcerer Shall Rule the World II",
       "episode": 10,
       "aired_at": 1796920080,
-      "tried_at": "2026-12-13T06:40:36+00:00"
+      "tried_at": "2026-12-13T06:40:36+00:00",
+      "searched_at": "2026-12-13T09:40:39+00:00",
+      "searches": 1,
+      "search_result": "found: diy-film.com (found by Exa)",
+      "facts": [
+        "TISS-001",
+        "TISS-002",
+        "TISS-003",
+        "TISS-004",
+        "TISS-005",
+        "TISS-006"
+      ],
+      "url": "https://diy-film.com/the-iceblade-sorcerer-shall-rule-the-world-season-2-ending-explained-light-novel-arcs-episode-10-cliffhanger-and-fan-analysis/",
+      "source": "diy-film.com (found by Exa)"
     },
     "212503:9": {
       "show": "The Iceblade Sorcerer Shall Rule the World II",
@@ -2817,9 +2889,15 @@
       ],
       "url": "https://bluebox.fandom.com/wiki/Season_2",
       "source": "fan wiki"
+    },
+    "191788:11": {
+      "show": "Aoashi Season 2",
+      "episode": 11,
+      "aired_at": 1797148800,
+      "tried_at": "2026-12-13T09:40:39+00:00"
     }
   },
-  "updated_at": "2026-12-13T09:33:36+00:00",
+  "updated_at": "2026-12-13T09:40:39+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -3073,7 +3151,8 @@
     },
     "206401:11": {
       "show": "FX Fighter Kurumi-chan",
-      "episode": 11
+      "episode": 11,
+      "tried_at": "2026-12-13T09:40:39+00:00"
     },
     "966:1364": {
       "show": "Shin Chan",
@@ -3184,19 +3263,29 @@
     },
     "180894:11": {
       "show": "Romelia War Chronicle",
-      "episode": 11
+      "episode": 11,
+      "tried_at": "2026-12-13T09:40:39+00:00",
+      "searched_at": "2026-12-13T09:40:39+00:00",
+      "searches": 1,
+      "facts": [],
+      "url": "https://www.animenewsnetwork.com/views",
+      "source": "www.animenewsnetwork.com (found by Tavily)",
+      "changes": 0
     },
     "187402:12": {
       "show": "A Tale of the Secret Saint",
-      "episode": 12
+      "episode": 12,
+      "tried_at": "2026-12-13T09:40:39+00:00"
     },
     "195571:10": {
       "show": "The Vermilion Mask",
-      "episode": 10
+      "episode": 10,
+      "tried_at": "2026-12-13T09:40:39+00:00"
     },
     "966:1365": {
       "show": "Shin Chan",
-      "episode": 1365
+      "episode": 1365,
+      "tried_at": "2026-12-13T09:40:39+00:00"
     },
     "209872:11": {
       "show": "Ranma1/2 (2024) Season 3",
@@ -3206,22 +3295,37 @@
       "show": "Blue Box Season 2",
       "episode": 10,
       "tried_at": "2026-12-13T09:18:36+00:00"
+    },
+    "191788:11": {
+      "show": "Aoashi Season 2",
+      "episode": 11,
+      "tried_at": "2026-12-13T09:40:39+00:00"
     }
   },
   "last_run": {
-    "at": "2026-12-13T09:33:36+00:00",
-    "only": "Detective Conan",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-13T09:40:39+00:00",
+    "only": null,
+    "ingested": {
+      "The World's Strongest Witch ep 10": 6,
+      "So What's Wrong with Getting Reborn as a Goblin? ep 10": 1,
+      "PSYREN ep 7": 5,
+      "The Iceblade Sorcerer Shall Rule the World II ep 10": 6
+    },
+    "searched": [
+      "The World's Strongest Witch ep 10: 6 facts from animeartmagazine.com (found by Tavily)",
+      "So What's Wrong with Getting Reborn as a Goblin? ep 10: 1 facts from www.animenewsnetwork.com (found by Tavily)",
+      "PSYREN ep 7: 5 facts from www.animenewsnetwork.com (found by Tavily)",
+      "The Iceblade Sorcerer Shall Rule the World II ep 10: 6 facts from diy-film.com (found by Exa)"
+    ],
     "search_budget": {
       "day": "2026-12-13",
-      "used": 8
+      "used": 13
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-13",
-    "used": 8
+    "used": 13
   },
   "bridges": {
     "updated_at": "2026-12-12T22:29:57+00:00",

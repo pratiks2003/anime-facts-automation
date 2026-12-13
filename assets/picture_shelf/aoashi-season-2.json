@@ -1,0 +1,1177 @@
+{
+"anime": "Aoashi Season 2",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/phKPnPXm74c/maxres1.jpg",
+"source": "AniList",
+"h": "a0ac0c9cdc141e29",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Several Esperion youth players stand side by side on the pitch in their blue team kits.",
+"shot": "group",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.28
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/phKPnPXm74c/maxres2.jpg",
+"source": "AniList",
+"h": "42d0cc6d31308686",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A standard black-and-white soccer ball rests on the grass.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/phKPnPXm74c/maxres3.jpg",
+"source": "AniList",
+"h": "1b4fcd9c998d0d1d",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A boy with a bandage on his forehead winces with a gentle smile.",
+"shot": "close-up",
+"mood": "pained",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.28
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/phKPnPXm74c/maxresdefault.jpg",
+"source": "AniList",
+"h": "392c2c486b2b1616",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Ashito Aoi",
+"Eisaku Otomo"
+],
+"what": "Ashito Aoi smiles eagerly while Eisaku Otomo panics behind him indoors.",
+"shot": "medium",
+"mood": "excited",
+"period": "",
+"quality": "text",
+"focus": [
+0.87,
+0.28
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/8c8736a44b031ca76eeb735682f744ca7836400e.jpg",
+"source": "Shikimori",
+"h": "697363f7f7cfc7fd",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The yellow and blue exterior of the Esperion Youth facility under a clear sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/95e54c0e70d21febff03885ac7e337084f64d47a.jpg",
+"source": "Shikimori",
+"h": "a7a7a7f7e7cf8bcb",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ashito Aoi"
+],
+"what": "Ashito Aoi smirks confidently while traveling at night.",
+"shot": "close-up",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.42,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/0cd296b6d66a25c21e0e0244a13a02f5e9aca34f.jpg",
+"source": "Shikimori",
+"h": "2e623278696acb0e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A coach watches from the sideline as spectators and players gather near the benches.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/221695941cdf70e6237471492dca3eba2bc47fc1.jpg",
+"source": "Shikimori",
+"h": "464c18382c604ccc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ashito Aoi",
+"Eisaku Otomo"
+],
+"what": "Eisaku Otomo looks utterly terrified beside an astonished Ashito Aoi.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/c59ec338feb9b68066597e6b0a5cbf7984528021.jpg",
+"source": "Shikimori",
+"h": "b139317970353673",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Haruhisa Kuribayashi"
+],
+"what": "Haruhisa Kuribayashi rests his head against his hand with a relaxed, lazy expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/cbd0223cbe5230f71e96fbb667918462e5e8ead8.jpg",
+"source": "Shikimori",
+"h": "cce8f0b296d4f068",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A large soccer stadium lit up under stadium floodlights at night.",
+"shot": "setting",
+"mood": "grand",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/9f7456b3b8fe88fffa527d8e4939db435a35534d.jpg",
+"source": "Shikimori",
+"h": "8f51b2b013b1d1b1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Haruhisa Kuribayashi"
+],
+"what": "Haruhisa Kuribayashi stands in his light blue kit on the stadium pitch.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/57cb459345a7c3facd2fadd6c21a5c09f1d2a7a1.jpg",
+"source": "Shikimori",
+"h": "30f3e28cb2727665",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Spectators with shoulder bags watch the field from the stadium stands.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/071e6ffc6cf74d3007bfba4ae6bdff29e7708be9.jpg",
+"source": "Shikimori",
+"h": "ece2e3e2e1636327",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Haruhisa Kuribayashi"
+],
+"what": "Haruhisa Kuribayashi looks ahead in profile with sweat glistening on his face.",
+"shot": "close-up",
+"mood": "focused",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/0d728acd4e2724f60fe011705c2f108df465e88e.jpg",
+"source": "Shikimori",
+"h": "63636c6c6c2c2a3a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tatsuya Fukuda",
+"Haruhisa Kuribayashi"
+],
+"what": "Coach Tatsuya Fukuda converses with Haruhisa Kuribayashi in a concrete tunnel.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/af2411df5a8e51a96907a0681d44ac6d9a5d6c72.jpg",
+"source": "Shikimori",
+"h": "72b0f87899e3f2a2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tatsuya Fukuda",
+"Haruhisa Kuribayashi"
+],
+"what": "Tatsuya Fukuda and Haruhisa Kuribayashi stand talking along an empty stadium corridor.",
+"shot": "wide",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.71,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/e5ab8acf78716f6b890390f1765a2220013cf5eb.jpg",
+"source": "Shikimori",
+"h": "c8b29cc6c7cdff9c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Exterior view of the Esperion training club buildings across a street and hedge.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/2c06b0fa0ce675f24b5fe3b3a9e6546508c3618c.jpg",
+"source": "Shikimori",
+"h": "ccccccccccecbc33",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A buzz-cut player shouts passionately with clenched fists.",
+"shot": "close-up",
+"mood": "passionate",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/bf3963749988113cff712ad9a744a87da543c35e.jpg",
+"source": "Shikimori",
+"h": "e33b1393f363fbb3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Esperion players relax outdoors on an open patio terrace under a sunny sky.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/3733fe2ff1dac9a3e493aa38b3c61c9f2f563eeb.jpg",
+"source": "Shikimori",
+"h": "99993aeaea6e3332",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A red-haired player turns his head to cast a sharp sideways glance.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/03280aa8db57deb47a8bc8a23640b001649057b9.jpg",
+"source": "Shikimori",
+"h": "70b03071f17c5a32",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kenta Yoshitsune"
+],
+"what": "Kenta Yoshitsune looks calmly downward while holding a sports magazine.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/1639c7e6f2e3ee653186aa4ef855e81acc9ab626.jpg",
+"source": "Shikimori",
+"h": "3331d9d8cc4d6b4d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A senior player with purple hair turns to speak with an intense expression.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/e26215a8122b16b398a778c788450f194da43da1.jpg",
+"source": "Shikimori",
+"h": "6242616989adb1b1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kenta Yoshitsune",
+"Haruhisa Kuribayashi"
+],
+"what": "Kenta Yoshitsune directs playful affection toward Haruhisa Kuribayashi on the patio.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/1e39aa1d216a679e0f9e76a10cca92f98fa0fbf5.jpg",
+"source": "Shikimori",
+"h": "4653d3d3cbdddd71",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Haruhisa Kuribayashi"
+],
+"what": "Haruhisa Kuribayashi smiles warmly while a teammate clings affectionately to his cheek.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/aeeaa02aa1502ec9422e9d0950372e59b07be10f.jpg",
+"source": "Shikimori",
+"h": "b0b7b7b5b0f070f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Haruhisa Kuribayashi"
+],
+"what": "Close-up view of Haruhisa Kuribayashi's focused eyes and nose in profile.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/532f774c76f3ef72a9dfb5ec1b6e3d0c8c638a28.jpg",
+"source": "Shikimori",
+"h": "833379f898999d9d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kenta Yoshitsune"
+],
+"what": "Kenta Yoshitsune offers a calm, confident smirk in his blue kit.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/a53362e229ad8b5fed757ad94bfad6c053416c2a.jpg",
+"source": "Shikimori",
+"h": "8f84f2f4f4b53521",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Haruhisa Kuribayashi"
+],
+"what": "Haruhisa Kuribayashi stands in casual clothing looking straight ahead among his teammates.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/87958775fb34676a5fdaaf8e1c1cdba134a66784.jpg",
+"source": "Shikimori",
+"h": "060e101111102171",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tatsuya Fukuda"
+],
+"what": "Coach Tatsuya Fukuda smiles warmly with his eyes closed.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/adb9523f0070d795a2f2acb8857a76491b09bf14.jpg",
+"source": "Shikimori",
+"h": "33073d3c59310646",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two senior players stand side by side having a serious conversation.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/e87a98906cf1e0304a7a3e79175283a7c4dcee4d.jpg",
+"source": "Shikimori",
+"h": "060e1e1c1c0c6c6c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tatsuya Fukuda"
+],
+"what": "Close-up on Tatsuya Fukuda's tousled hair and tired, half-lidded eyes.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/d71da24cb5cd25c4e38bb61aa2aeccb3e6e25a73.jpg",
+"source": "Shikimori",
+"h": "2f1b2f6c48591112",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A high-angle view of spectators, coaches, and staff mingling on the sideline pavement.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/19377b039f7da729d6c49c6e89af0eae04403b25.jpg",
+"source": "Shikimori",
+"h": "f0f0f0b2b2b33333",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tatsuya Fukuda",
+"Haruhisa Kuribayashi"
+],
+"what": "Chibi figures of Tatsuya Fukuda and Haruhisa Kuribayashi face each other comically.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.54,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/363f2147561480a6463ecab54f86df9f53931b0d.jpg",
+"source": "Shikimori",
+"h": "4e46ca2818d0f171",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagisa Akutsu"
+],
+"what": "Nagisa Akutsu leans against a tiled wall, gritting his teeth in frustration.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/278e88e09cb39c5f31d14926f492cb7ff6c0376b.jpg",
+"source": "Shikimori",
+"h": "26070b034f191040",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An empty green soccer pitch sits under a clear sky bordered by distant trees.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/1a7852f474b91754be3bdfcfd768be41df42e13b.jpg",
+"source": "Shikimori",
+"h": "0009090880c0e060",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ashito Aoi"
+],
+"what": "Ashito Aoi smiles softly in profile with a gentle blush on his cheek.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://aoashi-pr.com/wp/wp-content/themes/aoashi-honban-theme-2/img/season2/story/12-1-1pn.webp",
+"source": "Official site",
+"h": "0f1697f6ecf4f011",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ashito Aoi"
+],
+"what": "Ashito Aoi beams excitedly with a wide grin on the soccer pitch.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://aoashi-pr.com/wp/wp-content/themes/aoashi-honban-theme-2/img/season2/story/12-2-b1f.webp",
+"source": "Official site",
+"h": "06060e0c0e070f07",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Eisaku Otomo"
+],
+"what": "Eisaku Otomo looks forward with intense determination and reaches out his hand.",
+"shot": "medium",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.68,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://aoashi-pr.com/wp/wp-content/themes/aoashi-honban-theme-2/img/season2/story/12-3-ugc.webp",
+"source": "Official site",
+"h": "c8c9e8e4c4c48cac",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Anri Kaido"
+],
+"what": "Anri Kaido and astonished spectators react with wide eyes from the stands.",
+"shot": "group",
+"mood": "excited",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://aoashi-pr.com/wp/wp-content/themes/aoashi-honban-theme-2/img/season2/story/12-4-ju3.webp",
+"source": "Official site",
+"h": "8a8a9a98c8ac8ca9",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired player stares forward with sharp, determined eyes and beads of sweat.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://aoashi-pr.com/wp/wp-content/themes/aoashi-honban-theme-2/img/season2/story/12-5-yqz.webp",
+"source": "Official site",
+"h": "c444dc149a9b9b81",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A coach wearing a baseball cap leans against the fence with an amused grin.",
+"shot": "close-up",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://aoashi-pr.com/wp/wp-content/themes/aoashi-honban-theme-2/img/season2/story/12-6-m3b.webp",
+"source": "Official site",
+"h": "e2d2f1b930337939",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A red-haired player rubs his eye while squinting across the field.",
+"shot": "close-up",
+"mood": "focused",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://aoashi-pr.com/wp/wp-content/themes/aoashi-honban-theme-2/img/season2/story/12-7-7wt.webp",
+"source": "Official site",
+"h": "0606060606060b2b",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ashito Aoi"
+],
+"what": "Ashito Aoi prepares to strike a soccer ball in a burst of bright light.",
+"shot": "action",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://aoashi-pr.com/wp/wp-content/themes/aoashi-honban-theme-2/img/season2/story/12-8-i2f.webp",
+"source": "Official site",
+"h": "787838382021b1f0",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hana Ichijou"
+],
+"what": "Hana Ichijou gazes forward with a gentle, warm smile in the sunset glow.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://aoashi-pr.com/wp/wp-content/themes/aoashi-honban-theme-2/img/season2/story/11-1-0rq.webp",
+"source": "Official site",
+"h": "98b8b2f2b6b6b2b3",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Haruhisa Kuribayashi"
+],
+"what": "Haruhisa Kuribayashi stands in profile beside a red-haired teammate.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://aoashi-pr.com/wp/wp-content/themes/aoashi-honban-theme-2/img/season2/story/11-2-1c1.webp",
+"source": "Official site",
+"h": "8e1c96b47c7c6e67",
+"label": "",
+"episode": 10,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tatsuya Fukuda"
+],
+"what": "Coach Tatsuya Fukuda bellows intensely from the sidelines.",
+"shot": "close-up",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Ashito Aoi",
+"Hana Ichijou",
+"Nagisa Akutsu",
+"Tatsuya Fukuda",
+"Yuuma Motoki",
+"Eisaku Otomo"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 45,
+"updated": "2026-12-13T09:44:14Z"
+}

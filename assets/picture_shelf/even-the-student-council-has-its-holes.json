@@ -23,7 +23,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p2",
@@ -47,7 +48,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p3",
@@ -71,7 +73,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p4",
@@ -95,7 +98,8 @@
 0.8,
 0.3
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p5",
@@ -119,7 +123,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p6",
@@ -143,7 +148,8 @@
 0.7,
 0.6
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p7",
@@ -167,7 +173,8 @@
 0.6,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p8",
@@ -191,7 +198,8 @@
 0.7,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p9",
@@ -215,7 +223,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p10",
@@ -239,7 +248,8 @@
 0.5,
 0.6
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p11",
@@ -263,7 +273,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p12",
@@ -287,7 +298,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p13",
@@ -311,7 +323,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p14",
@@ -335,7 +348,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p15",
@@ -359,7 +373,8 @@
 0.6,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p16",
@@ -383,7 +398,8 @@
 0.8,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p17",
@@ -407,7 +423,8 @@
 0.7,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p18",
@@ -431,7 +448,8 @@
 0.6,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p19",
@@ -446,18 +464,20 @@
 ],
 "colour": true,
 "who": [
-"Vermouth"
+"Tan Otori",
+"Ume Mizunoe"
 ],
-"what": "Vermouth looks sideways with a sly and calculating smirk.",
+"what": "Tan Otori licks Ume Mizunoe's ear from behind, leaving him startled and blushing.",
 "shot": "close-up",
-"mood": "mysterious",
+"mood": "shocked",
 "period": "",
 "quality": "",
 "focus": [
-0.5,
-0.5
+0.63,
+0.54
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p20",
@@ -481,7 +501,8 @@
 0.5,
 0.6
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p21",
@@ -505,7 +526,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p22",
@@ -529,7 +551,8 @@
 0.5,
 0.8
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p23",
@@ -553,7 +576,8 @@
 0.5,
 0.7
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p24",
@@ -577,7 +601,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p25",
@@ -601,7 +626,8 @@
 0.7,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p26",
@@ -625,7 +651,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p27",
@@ -649,7 +676,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p28",
@@ -673,7 +701,8 @@
 0.6,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p29",
@@ -697,7 +726,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p30",
@@ -721,7 +751,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p31",
@@ -745,7 +776,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p32",
@@ -769,7 +801,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p33",
@@ -793,7 +826,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p34",
@@ -817,7 +851,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p35",
@@ -841,7 +876,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p36",
@@ -865,7 +901,8 @@
 0.5,
 0.6
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p37",
@@ -889,7 +926,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p38",
@@ -913,7 +951,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p39",
@@ -937,7 +976,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p40",
@@ -961,7 +1001,8 @@
 0.5,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -977,5 +1018,5 @@
 ],
 "general": true,
 "next": 41,
-"updated": "2026-12-13T06:44:52Z"
+"updated": "2026-12-13T09:48:55Z"
 }

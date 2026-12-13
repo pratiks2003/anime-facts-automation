@@ -641,6 +641,35 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "So What's Wrong with Getting Reborn as a Goblin?",
+      "aliases": [
+        "Tengobu",
+        "Tensei Goblin Dakedo Shitsumon Aru?",
+        "เกิดใหม่เป็นก็อบลินแล้วไง มีคำถามอะไรไหม?",
+        "転ゴブ"
+      ],
+      "anilist_id": 209219,
+      "knowledge_file": "so_what_s_wrong_with_getting_reborn_as_a_goblin.jsonl",
+      "id_prefix": "SWSW",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "The Iceblade Sorcerer Shall Rule the World II",
+      "aliases": [
+        "Hyouken no Majutsushi ga Sekai wo Suberu II",
+        "The Iceblade Sorcerer Shall Rule the World Season 2",
+        "เรย์ไวท์ จอมเวทดาบเหมันต์ เด็กหนุ่มจอมเวทผู้แข็งแกร่งที่สุดในโลกได้เข้าร่ำเรียนในโรงเรียนเวทมนตร์ ภาคที่ 2"
+      ],
+      "anilist_id": 212503,
+      "knowledge_file": "the_iceblade_sorcerer_shall_rule_the_world_ii.jsonl",
+      "id_prefix": "TISS",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

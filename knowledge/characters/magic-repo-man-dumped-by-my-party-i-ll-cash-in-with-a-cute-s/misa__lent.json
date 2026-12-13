@@ -1,0 +1,74 @@
+{
+"anime": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
+"from": "Misa",
+"to": "Lent",
+"episode": 11,
+"fetched_at": "2026-12-13T06:49:35.986740+00:00",
+"file": {
+"characters": [
+{
+"name": "Misa",
+"voice": [
+{
+"point": "Insufficient page evidence to describe how Misa speaks in this anime.",
+"evidence": "Misa is a famous model, singer and actress and has an immense crush on Light Yagami.",
+"page": 1
+}
+],
+"core": [],
+"unsaid": [],
+"quotes": []
+},
+{
+"name": "Lent",
+"voice": [],
+"core": [
+{
+"point": "He starts as a kind young man who wants to support his team on their journey.",
+"evidence": "Lent, a kind-hearted young man from a remote border village, obtains an extremely rare support skill called “Magic Vault,” which allows him to lend his magic power to his companions.",
+"page": 3
+},
+{
+"point": "He is driven by being cast out as useless by the party he helped build.",
+"evidence": "He forms an adventuring party called the Skypiercers with his friends, helping them become powerful heroes, only to be later cast aside as dead weight.",
+"page": 4
+},
+{
+"point": "His story turns on revenge after awakening a power to take magic back.",
+"evidence": "Furious, Lent awakens the true power of his Gift: Forced Collection, the power to repossess magic. His revenge starts now.",
+"page": 4
+}
+],
+"unsaid": [],
+"quotes": []
+}
+],
+"pair": {
+"moments": [],
+"views": []
+},
+"cut_for_spoilers": "I left out all claims about any bond between Lent and Misa because the pages only show that Misa is in the cast and do not state any shared scenes by episode 11."
+},
+"pages": [
+{
+"n": 1,
+"url": "https://anilist.co/search/characters?search=Misa",
+"title": "Misa Amane (AniList)"
+},
+{
+"n": 2,
+"url": "https://anilist.co/search/characters?search=Lent",
+"title": "Faye Valentine (AniList)"
+},
+{
+"n": 3,
+"url": "https://www.iq.com/wiki/en_us/album/magic-repo-man-dumped-by-my-party-i-ll-cash-in-with-a-cute-support-fairy-to-become-the-strongest-2026-209dja1qme5",
+"title": "Magic Repo Man: Dumped by My Party. I'll Cash In With a Cute Support Fairy to Become the Strongest! (2026) | Plot"
+},
+{
+"n": 4,
+"url": "https://www.themoviedb.org/tv/333622?language=en-US",
+"title": "Magic Repo Man: Dumped by My Party, I'll Cash In with a Cute Support Fairy to Become the Strongest! (TV Series 2026) — The Movie Database (TMDB)"
+}
+]
+}

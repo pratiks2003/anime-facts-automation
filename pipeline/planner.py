@@ -85,11 +85,21 @@ def choose_anime(store: KnowledgeStore, recent_anime: List[str], hint: str, slot
     `avoid`: anime already in the bank (owner: one Reel per anime). Unlike `recent_anime`, never relaxed.
     """
     if hint:
-        media = search_media(hint, opener)
+        try:
+            media = search_media(hint, opener)
+        except Exception:
+            media = None
         if media:
             return {"name": title_of(media), "anilist_id": media["id"],
                     "aliases": [t for t in [media["title"].get("romaji"), media["title"].get("english"), *(media.get("synonyms") or [])] if t],
                     "characters": [character_titles(c) for c in media["characters"]["nodes"]]}
+        # AniList did not answer: the team named this show, so it stays this show (13 Dec: with AniList unreachable
+        # the daily rotation below turned a named One Piece Reel into Naruto). Our own library knows most shows.
+        key = normalize(hint)
+        for e in store.metadata:
+            if key in {normalize(e["name"]), *(normalize(a) for a in e.get("aliases") or [])}:
+                return {"name": e["name"], "anilist_id": e.get("anilist_id"), "aliases": e.get("aliases", []), "characters": []}
+        return {"name": hint, "anilist_id": None, "aliases": [], "characters": []}
     recent = {normalize(a) for a in recent_anime[:4]}
     candidates: List[dict] = []
     try:

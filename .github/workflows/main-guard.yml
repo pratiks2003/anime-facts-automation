@@ -54,6 +54,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           subject=$(git log -1 --pretty=%s "$SHA")
+          git reset -q --hard HEAD && git clean -qfd   # the tests leave files behind; a dirty tree blocked the revert (13 Dec)
           if git revert --no-edit -m 1 "$SHA" 2>/dev/null || git revert --no-edit "$SHA"; then
             git commit --amend -q -m "Revert \"$subject\" - it broke the tests on main [guard]"
             for i in 1 2 3; do git pull --rebase -q && git push -q && break || sleep 5; done

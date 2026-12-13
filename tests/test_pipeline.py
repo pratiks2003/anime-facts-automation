@@ -526,3 +526,17 @@ class WorkflowFilesTests(unittest.TestCase):
             with self.subTest(workflow=path.name):
                 data = yaml.safe_load(path.read_text())
                 self.assertIn("jobs", data)
+
+
+class NamedShowWithoutAniListTests(unittest.TestCase):
+    """13 Dec: with AniList unreachable (GitHub runners) a named One Piece Reel became Naruto via the daily rotation."""
+
+    def test_the_named_show_stays_when_anilist_is_down(self):
+        import pipeline.planner as planner
+
+        def down(*a, **k):
+            raise OSError("no network")
+
+        store = KnowledgeStore(FIXTURES)
+        self.assertEqual("One Piece", planner.choose_anime(store, [], "One Piece", "seed", down)["name"])
+        self.assertEqual("Some New Show", planner.choose_anime(store, [], "Some New Show", "seed", down)["name"])

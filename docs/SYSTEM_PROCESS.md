@@ -260,6 +260,7 @@ Python executes and reports back.
 ---
 
 ## 4. Change log (newest first; one line per change, with commit)
+- 13 Dec 2026: A named show stays the show when AniList does not answer (`planner.choose_anime` falls back to our library, then the name itself): on GitHub runners AniList was unreachable and the daily rotation turned named One Piece / Black Clover plans into Naruto / Hunter x Hunter, failing Guard main. The guard cleans the work tree before reverting (its revert had failed on files the tests leave).
 - 13 Dec 2026: Fewer lost letters and no false red runs: a line a few characters over 110 is split at a pause instead of discarding the draft (`spec.split_long`); the critic (Critic _12) is told a line's "character"/"moment" are its picture, not its speaker; a critic quality stop (LetterReviewError) still marks the Reel Failed but the GitHub run exits green (`run_reel.QUALITY_STOPS`), so a red run and its email mean real breakage.
 - 13 Dec 2026: The visual check grabs each line's frame outside any picture fade (`letter_reel.look_moment`): at the faster pace the next line's 0.5 s fade had begun when the frame was taken, and Reels failed for "doubled / ghosted imagery" no viewer sees.
 - 13 Dec 2026: A letter that failed its video check (wrong person, not anime, a mark, score under 5) is dropped when out of remakes, never kept for posting (`ShowrunnerSupport.failedVideoCheck`).

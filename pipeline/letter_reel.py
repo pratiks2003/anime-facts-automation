@@ -15,6 +15,7 @@ GitHub Actions only); YouTube and Facebook get the free-music cut.
 from __future__ import annotations
 
 import json
+import time
 import os
 import sys
 from pathlib import Path
@@ -41,8 +42,22 @@ def log(msg: str) -> None:
 
 
 # ------------------------------------------------------------------ agents
+STUDIO_WAIT = 30.0     # seconds between tries while a prompt template has no active version
+STUDIO_TRIES = 5
+
+
 def studio(sf, payload: dict) -> str:
-    reply = sf.apex_post("insta/studio/letter", payload)
+    # 13 Dec: a prompt deploy leaves the template without an active version for a moment, and a Reel that called the
+    # writer in that moment failed ("No active template version"). Wait it out instead (about 2 minutes at most).
+    for attempt in range(STUDIO_TRIES):
+        try:
+            reply = sf.apex_post("insta/studio/letter", payload)
+            break
+        except Exception as exc:
+            if "No active template version" not in str(exc) or attempt == STUDIO_TRIES - 1:
+                raise
+            log(f"the prompt template is being updated (no active version); trying again in {STUDIO_WAIT:.0f} s")
+            time.sleep(STUDIO_WAIT)
     if not isinstance(reply, dict) or "error" in reply or not reply.get("text"):
         raise RuntimeError(f"letter studio unavailable: {str(reply)[:300]}")
     return reply["text"]
@@ -235,12 +250,9 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
         words = spec_words(letter)
         raw_problems = feedback.get("problems")
         revision_problems = list(raw_problems) if isinstance(raw_problems, list) else []
-        if words > MAX_WORDS:
-            revision_problems.insert(0, {
-                "line": 0, "kind": "craft", "issue": f"{words} spoken words: the Reel must run 30 to 45 seconds, "
-                f"55 to 85 words with the opening and closing", "fix": f"cut about {words - 80} words: drop or merge "
-                "the line that repeats another's feeling; keep the hook, the turn and the last line"})
-        passed = facts_ok and feedback.get("pass") is True and words <= MAX_WORDS
+        # owner, 13 Dec: no word limit, only pace: a long letter is read faster (voice.MAX_PACE); the critic judges
+        # whether it drags
+        passed = facts_ok and feedback.get("pass") is True
         history.append({"attempt": critic_attempts, "writer_attempt": writer_attempts, "spoken_words": words,
                         "facts_ok": facts_ok, "pass": passed, "feedback": feedback, "raw": review_text})
         review = dict(feedback, facts_ok=facts_ok, **{"pass": passed}, critic_feedback=feedback,
@@ -254,11 +266,8 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
         for prob in revision_problems[:6]:
             if isinstance(prob, dict):
                 log(f"  critic, line {prob.get('line')} ({prob.get('kind')}): {str(prob.get('issue'))[:200]}")
-        # the letter used when none passes: one that fits 30-45 s beats a longer one scored up to a point higher
-        # (test Reel 12 Dec: 102 words at 6.5 was kept over a shorter 6.4 and ran 53.9 s); a longer one still beats
-        # no Reel at all (13 Dec: "no 55-85-word version" failed Reels)
-        fit = lambda w, sc: sc + (1.0 if w <= MAX_WORDS else 0.0)
-        if facts_ok and (best is None or fit(words, score) > fit(spec_words(best[0]), _num(best[1].get("score")))):
+        # the letter used when none passes: the best-scored fact-checked one (length is not judged, only pace)
+        if facts_ok and (best is None or score > _num(best[1].get("score"))):
             best = (letter, review)
         if passed:
             return letter, review, calls
@@ -280,7 +289,6 @@ def write_letter(sf, request: dict, fact_ids: List[str], avoid: List[str], resea
         return trimmed, report, calls
     last = history[-1] if history else {}
     reason = ("no critic-confirmed factual version after revisions" if not last.get("facts_ok") else
-              "no 55-85-word version after revisions" if last.get("spoken_words", 0) > MAX_WORDS else
               "the critic did not approve any revised version")
     report = {"pass": False, "facts_ok": bool(last.get("facts_ok")),
               "attempts": {"writer": writer_attempts, "critic": critic_attempts,

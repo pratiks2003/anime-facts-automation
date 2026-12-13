@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bank_Size__c</fullName>
+    <defaultValue>4</defaultValue>
+    <description>How many finished Reels the bank keeps ready (1-12). The owner sets it on the HQ page; 13 Dec: 4, for 2 posts a day.</description>
+    <label>Bank Size</label>
+    <precision>2</precision>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+</CustomField>

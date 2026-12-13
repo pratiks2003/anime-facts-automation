@@ -59,6 +59,20 @@ private class SenpaiControlRoomTest {
     }
 
     @IsTest
+    static void theOwnerSetsTheBankSize() {
+        String token = loggedIn();
+        Map<String, Object> s = SenpaiControlRoom.setBankSize(token, 4);
+        Assert.areEqual(4, ((Map<String, Object>) s.get('bank')).get('target'));
+        Assert.areEqual(4, ReelQueue.target());
+        try {
+            SenpaiControlRoom.setBankSize(token, 0);
+            Assert.fail('0 is refused');
+        } catch (AuraHandledException e) {
+            Assert.areEqual(4, ReelQueue.target());
+        }
+    }
+
+    @IsTest
     static void switchesTurnPlatformsOffAndOn() {
         String token = loggedIn();
         Map<String, Object> s = SenpaiControlRoom.setSwitch(token, 'instagram', false);

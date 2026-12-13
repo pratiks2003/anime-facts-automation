@@ -182,6 +182,20 @@ public without sharing class SenpaiControlRoom {
         return state(token);
     }
 
+    /** How many finished Reels the bank keeps ready (1-12). Fewer = fewer Reels made and fewer free quotas spent. */
+    @AuraEnabled
+    public static Map<String, Object> setBankSize(String token, Integer size) {
+        requireAdmin(token);
+        if (size == null || size < 1 || size > ReelQueue.MAX_DEPTH) throw error('Bank size is 1 to ' + ReelQueue.MAX_DEPTH + '.');
+        InstaAgent_Settings__c s = settings();
+        Integer old = ReelQueue.target();
+        s.Bank_Size__c = size;
+        upsert s;
+        InstaAgentConfig.refresh();
+        note('Bank size', 'The owner set the bank to ' + size + ' Reels (was ' + old + ') on the HQ page.', 'info');
+        return state(token);
+    }
+
     /** Give the posting times back to the agents (they may move them again, within the owner's daily limit). */
     @AuraEnabled
     public static Map<String, Object> releaseSchedule(String token) {
@@ -391,7 +405,7 @@ public without sharing class SenpaiControlRoom {
                 'cover' => c.Cover_URL__c, 'video' => (st == 'ready' || st == 'held') ? c.Video_URL__c : null
             });
         }
-        return new Map<String, Object>{ 'items' => items, 'target' => ReelQueue.TARGET, 'ready' => readyCount,
+        return new Map<String, Object>{ 'items' => items, 'target' => ReelQueue.target(), 'ready' => readyCount,
             'building' => building, 'held' => held, 'maxBuilding' => ReelQueue.MAX_BUILDING, 'ttlHours' => ReelQueue.TTL_HOURS,
             'lateHours' => ReelQueue.LATE_HOURS };
     }

@@ -28,20 +28,21 @@ def letter_json(**over):
 
 
 class SpecTest(unittest.TestCase):
-    def test_a_letter_too_long_for_45_seconds_is_sent_back(self):
-        """Owner, 12 Dec: Reels of 30 to 45 seconds."""
+    def test_only_a_letter_too_long_even_read_fast_is_sent_back(self):
+        """Owner, 13 Dec: no word limit as long as it is fast-paced; only past a minute even at the fastest read."""
         from video.letters.spec import LetterError, normalise
 
         long_line = {"text": "I kept every word you said that night and I still do not know what to do with them.",
                      "emotion": "quiet", "fact_ids": []}
         with self.assertRaises(LetterError) as ctx:
             normalise(json.dumps(letter_json(lines=[dict(long_line, fact_ids=["NAR-001"])] * 8)), FACTS)
-        self.assertIn("30 to 45 seconds", str(ctx.exception))
+        self.assertIn("past a minute", str(ctx.exception))
         letter, _ = normalise(json.dumps(letter_json(lines=[dict(long_line, fact_ids=["NAR-001"])] * 6)), FACTS)
-        self.assertGreater(len(letter["lines"]), 5, "101-120 words: usable, the writer is asked to cut")
+        self.assertGreater(len(letter["lines"]), 5, "~120 words: usable, read faster")
 
-    def test_a_long_letter_is_cut_not_lost(self):
-        """Actions, 12 Dec: 127 -> 112 -> 107 -> 101 words and the Reel failed on a hard 100-word wall."""
+    def test_a_long_letter_the_critic_passes_is_used_as_it_is(self):
+        """Owner, 13 Dec: "I don't care [about the word limit] as long as the reel is a little fast-paced": length alone
+        never sends a letter back (it is read faster); the critic judges the pace."""
         from pipeline.letter_reel import write_letter
 
         line = {"text": "I kept every word you said that night and I still do not know what to do with them.",
@@ -62,9 +63,8 @@ class SpecTest(unittest.TestCase):
                 return {"text": json.dumps(draft)}
 
         letter, review, calls = write_letter(SF(), {"anime": "Naruto", "facts": []}, FACTS, [])
-        self.assertEqual(len(letter["lines"]), 3, "the revised in-range letter is used")
-        self.assertIn("spoken words", sent[2]["notes"]["problems"][0]["issue"], "the writer is told to cut")
-        self.assertEqual(review["attempts"], {"writer": 2, "critic": 2, "revisions": 1})
+        self.assertEqual(len(letter["lines"]), 6, "the long letter the critic passed")
+        self.assertEqual(review["attempts"], {"writer": 1, "critic": 1, "revisions": 0})
 
     def test_a_good_letter_reads_clean(self):
         from video.letters.spec import brief_of, caption_text, normalise
@@ -204,9 +204,38 @@ class LetterMusicTest(unittest.TestCase):
         self.assertTrue(all(n in LIBRARY_MOODS for v in NEAR_MOODS.values() for n in v))
 
 
+class StudioRetryTest(unittest.TestCase):
+    def test_a_template_being_deployed_is_waited_out(self):
+        """13 Dec: a Reel failed because it called the writer while its prompt was being deployed."""
+        from unittest import mock
+
+        from pipeline import letter_reel
+
+        class SF:
+            calls = 0
+
+            def apex_post(self, path, body):
+                self.calls += 1
+                if self.calls < 3:
+                    raise RuntimeError('HTTP 500 {"error":"ConnectApi.ConnectApiException: No active template version"}')
+                return {"text": "ok"}
+
+        sf = SF()
+        with mock.patch.object(letter_reel, "STUDIO_WAIT", 0):
+            self.assertEqual("ok", letter_reel.studio(sf, {}))
+        self.assertEqual(3, sf.calls)
+
+        class Down:
+            def apex_post(self, path, body):
+                raise RuntimeError("HTTP 500 something else")
+
+        with self.assertRaises(RuntimeError):
+            letter_reel.studio(Down(), {})
+
+
 class FallbackLengthTest(unittest.TestCase):
-    def test_a_letter_that_fits_beats_a_longer_one_scored_a_little_higher(self):
-        """Test Reel 12 Dec: 102 words at 6.5 kept over a shorter 6.4 ran 53.9 s."""
+    def test_the_best_scored_letter_wins_whatever_its_length(self):
+        """Owner, 13 Dec: length is not judged, only pace (the critic's score)."""
         from pipeline.letter_reel import write_letter
 
         long_line = {"text": "I kept every word you said that night and I still do not know what to do with them.",
@@ -226,7 +255,7 @@ class FallbackLengthTest(unittest.TestCase):
                 return {"text": json.dumps(d)}
 
         letter, review, calls = write_letter(SF(), {"anime": "Naruto", "facts": []}, FACTS, [])
-        self.assertEqual(len(letter["lines"]), 3, "the short letter")
+        self.assertEqual(len(letter["lines"]), 6, "the long letter scored 6.5 beats the short one at 6.4")
 
 
 class SearchWordsTest(unittest.TestCase):
@@ -622,12 +651,13 @@ class LetterGateReportTest(unittest.TestCase):
         self.assertEqual(report[0]["picture_source"], {"provider": "official", "url": image_url})
         self.assertEqual(report[0]["verified_facts"][0]["source_url"], "https://example.org/fact")
 
-    def test_writer_and_critic_prompts_enforce_words_and_verified_context(self):
+    def test_writer_and_critic_prompts_judge_pace_and_verified_context(self):
         writer = (ROOT / "force-app/main/default/genAiPromptTemplates/Insta_Letter_Writer.genAiPromptTemplate-meta.xml").read_text()
         critic = (ROOT / "force-app/main/default/genAiPromptTemplates/Insta_Letter_Critic.genAiPromptTemplate-meta.xml").read_text()
-        self.assertIn("86 or more must be cut", writer)
+        self.assertIn("there is no word limit", writer)   # owner, 13 Dec: pace, not length
         self.assertIn("event or reason stated in the letter must also be supported by a cited fact", writer)
-        self.assertIn("above 85 is a craft failure and pass must be false", critic)
+        self.assertIn("word count is NOT judged", critic)
+        self.assertIn("pass must be false", critic)
         self.assertIn("who is absent", critic)
         self.assertIn("claim_type", critic)
 

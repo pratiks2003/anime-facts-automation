@@ -9,6 +9,7 @@ import doCancelPostNow from '@salesforce/apex/SenpaiControlRoom.cancelPostNow';
 import doRemove from '@salesforce/apex/SenpaiControlRoom.removeFromBank';
 import doMakeTest from '@salesforce/apex/SenpaiControlRoom.makeTest';
 import doSetSchedule from '@salesforce/apex/SenpaiControlRoom.setSchedule';
+import doSetBankSize from '@salesforce/apex/SenpaiControlRoom.setBankSize';
 import doReleaseSchedule from '@salesforce/apex/SenpaiControlRoom.releaseSchedule';
 
 const TOKEN_KEY = 'senpaiHqToken';
@@ -336,7 +337,7 @@ export default class SenpaiHq extends LightningElement {
     }
     get bankTiles() {
         const items = this.bankItems;
-        const target = this.bank.target || 7;
+        const target = this.bank.target || 4;
         const tiles = items.slice();
         for (let i = items.length; i < target; i++) {
             tiles.push({ key: 'empty-' + i, empty: true, cls: 'tile empty' });
@@ -367,11 +368,11 @@ export default class SenpaiHq extends LightningElement {
     get bankSummary() {
         const b = this.bank;
         const total = (b.items || []).length;
-        return `${total} of ${b.target || 7}`;
+        return `${total} of ${b.target || 4}`;
     }
     get bankFill() {
         const b = this.bank;
-        const pct = Math.min(100, Math.round((((b.items || []).length) / (b.target || 7)) * 100));
+        const pct = Math.min(100, Math.round((((b.items || []).length) / (b.target || 4)) * 100));
         return `width:${pct}%`;
     }
     get postNowId() {
@@ -491,6 +492,17 @@ export default class SenpaiHq extends LightningElement {
             return r;
         }, 'Schedule saved');
         if (saved) this.schedDraft = null;
+    }
+    get bankTarget() { return (this.bank && this.bank.target) || 4; }
+    bankSizeInput(e) { this.bankDraft = Number(e.target.value); }
+    async saveBankSize() {
+        const size = this.bankDraft || this.bankTarget;
+        if (!(size >= 1 && size <= 12)) {
+            this.flash('Bank size is 1 to 12');
+            return;
+        }
+        await this.act(() => doSetBankSize({ token: this.token, size }), `Bank keeps ${size} Reels`);
+        this.bankDraft = null;
     }
     async releaseSchedule() {
         // eslint-disable-next-line no-alert

@@ -32,6 +32,10 @@ SR = 24000
 MAX_GAP = .7       # s: a pause longer than this between two lines is shortened to KEEP_GAP (owner, 12 Dec: the 0.9-1.6 s
 KEEP_GAP = .5      # gaps Gemini leaves between turns sounded like artificial pauses; a sentence break is ~0.5 s)
 PACE = 1.10        # owner, 12 Dec: "a little fast reading ... will keep the viewer attached": 10% faster, same pitch
+# Owner, 13 Dec: "I don't care [about the word limit] as long as the reel is a little fast-paced and no one feels sleepy".
+# A long letter is read faster instead of being cut: the narration is sped up until it fits VOICE_SECONDS, at most MAX_PACE.
+VOICE_SECONDS = 40.0   # + ~8.5 s of reveal, signature and Kon = a Reel under ~50 s
+MAX_PACE = 1.25
 TAG_RE = re.compile(r"<[^<>]{1,30}>")
 KOKORO = {("male", "low"): "bm_george", ("male", "medium"): "am_michael", ("male", "high"): "am_puck",
           ("female", "low"): "af_bella", ("female", "medium"): "af_heart", ("female", "high"): "af_heart",
@@ -305,6 +309,11 @@ def voice_letter(lines: List[dict], brief: dict, intro: float, work: Path, seed:
             words = time_words(spoken, audio)
             audio = tighten(audio, words)
             audio = quicken(audio, words, PACE)
+            secs = len(audio) / SR
+            if secs > VOICE_SECONDS:   # a long letter is read faster, not cut (owner, 13 Dec)
+                extra = min(MAX_PACE / PACE, secs / VOICE_SECONDS)
+                audio = quicken(audio, words, extra)
+                notes.append(f"read {PACE * extra:.2f}x to keep the pace ({secs:.0f} s at {PACE}x)")
             # 13 Dec: Gemini's quota was gone and Kokoro's take (68% heard) was refused, so the whole Reel failed. The
             # last engine now passes from LAST_HEARD and the Reel is held for the owner to listen, never lost.
             last = k == len(engines) - 1

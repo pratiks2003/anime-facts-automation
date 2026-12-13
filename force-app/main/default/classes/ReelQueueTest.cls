@@ -188,7 +188,7 @@ private class ReelQueueTest {
     @IsTest
     static void fillStopsAtTheTarget() {
         InstaAgentTestUtil.settings(true, false);
-        for (Integer i = 0; i < ReelQueue.TARGET; i++) banked(7, null);
+        for (Integer i = 0; i < ReelQueue.target(); i++) banked(7, null);
         Assert.isNull(ReelQueue.fill(Datetime.now()));
     }
 

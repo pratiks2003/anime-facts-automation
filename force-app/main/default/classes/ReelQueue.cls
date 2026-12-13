@@ -19,8 +19,13 @@
 public with sharing class ReelQueue {
     public static final String SLOT = 'Queue';
 
-    /** Owner, 9 Dec: keep seven Reels in the bank (ready, being made, or waiting on the Editor). */
-    public static final Integer TARGET = 7;
+    /** Reels the bank keeps: the owner's HQ setting (Bank_Size__c, 1..MAX_DEPTH); 13 Dec: 4, for 2 posts a day. */
+    public static final Integer DEFAULT_TARGET = 4;
+
+    public static Integer target() {
+        Decimal size = InstaAgentConfig.get().Bank_Size__c;
+        return size == null ? DEFAULT_TARGET : Math.max(1, Math.min(MAX_DEPTH, size.intValue()));
+    }
 
     /** Storage ceiling, not a content rule: a full org refuses new records and the channel stops. */
     public static final Integer MAX_DEPTH = 12;
@@ -125,7 +130,7 @@ public with sharing class ReelQueue {
                 + (c.Format__c == null ? '?' : c.Format__c) + ' "' + (c.Topic__c == null ? '(not planned yet)' : c.Topic__c.abbreviate(50))
                 + '" - ' + state + (c.Edit_Score__c == null ? '' : ' (edit ' + c.Edit_Score__c + ')'));
         }
-        return 'BANK: ' + pool.size() + ' of ' + TARGET + ', ' + readyCount + ' ready to post. ' + String.join(items, '; ')
+        return 'BANK: ' + pool.size() + ' of ' + target() + ', ' + readyCount + ' ready to post. ' + String.join(items, '; ')
             + '. Each slot posts a ready Reel; one Reel per anime in the bank.';
     }
 
@@ -328,7 +333,7 @@ public with sharing class ReelQueue {
         if (!settings.Automation_Enabled__c) return null;
         if (unstick(now)) return null;  // one queueable per run: the stuck Reel goes first
         List<Anime_Content__c> pool = all();
-        if (pool.size() >= TARGET) return null;
+        if (pool.size() >= target()) return null;
         Integer building = 0;
         for (Anime_Content__c c : pool) {
             if (c.Status__c == 'Queued' || c.Status__c == 'Generating' || c.Status__c == 'Planned') building++;
@@ -339,7 +344,7 @@ public with sharing class ReelQueue {
         Anime_Content__c c = newReel(now, settings);
         insert c;
         ShowrunnerEvents.planSlots(new List<Id>{ c.Id });
-        ShowrunnerSupport.log('Ops', 'Bank fill', c.External_Id__c, 'The bank has ' + pool.size() + ' of ' + TARGET
+        ShowrunnerSupport.log('Ops', 'Bank fill', c.External_Id__c, 'The bank has ' + pool.size() + ' of ' + target()
             + ': starting one more. The Planner chooses what it is.', false, 'info');
         return c;
     }

@@ -20,8 +20,8 @@ MIN_LINES, MAX_LINES = 3, 8
 # words a second (Gemini's pace with pauses, read 10% faster: voice.PACE), so 60-90 words; over MAX_WORDS the writer
 # revises. Measured on 12 letter Reels of 12 Dec: 100-142 words made 52-66 s.
 KON_CHARS = 70
-MAX_WORDS = 85     # the writer and critic target 55-85 spoken words, including narrator lines
-HARD_WORDS = 115   # over it the letter cannot be used at all (~55 s)
+MAX_WORDS = 85     # a guide only since 13 Dec: around this the Reel reads at the normal pace (voice.PACE)
+HARD_WORDS = 150   # over it even the fastest read (voice.MAX_PACE) runs past a minute: the letter is sent back
 AGES = ("child", "young", "adult", "older")
 PITCHES = ("low", "medium", "high")
 TAG_RE = re.compile(r"<[^<>]{1,30}>")
@@ -161,8 +161,8 @@ def normalise(raw, fact_ids: Iterable[str], avoid_frames: Iterable[str] = ()) ->
         raise LetterError("no caption")
     n = spoken_words(letter)
     if n > HARD_WORDS:
-        raise LetterError(f"{n} spoken words; the Reel must run 30 to 45 seconds: 55 to 85 words with the opening and "
-                          "closing. Cut the lines that repeat a feeling, keep the turn")
+        raise LetterError(f"{n} spoken words: even read fast that runs past a minute. Cut the lines that slow it down "
+                          "or repeat a feeling, keep the turn")
     return letter, notes
 
 

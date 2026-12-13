@@ -182,6 +182,13 @@
                             </div>
                         </template>
                     </template>
+                    <div class="sched-row">
+                        <span class="fine">Bank: keep <b>{bankTarget}</b> finished Reels ready</span>
+                        <template lwc:if={isAdmin}>
+                            <input type="number" min="1" max="12" aria-label="Bank size" value={bankTarget} onchange={bankSizeInput} style="width:4em"/>
+                            <button class="btn" onclick={saveBankSize} disabled={busy}>Save</button>
+                        </template>
+                    </div>
                     <template lwc:if={hasSlots}>
                         <template for:each={slots} for:item="s">
                             <div key={s.key} class={s.cls}>

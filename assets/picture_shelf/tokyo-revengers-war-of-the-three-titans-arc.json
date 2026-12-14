@@ -3089,6 +3089,33 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p115",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/c/c7/Senju_and_Akashi_argue_%28manga%29.png/revision/latest?cb=20210928230848",
+"source": "Fan wiki",
+"h": "838f9d0c64a4e5e5",
+"label": "Senju Akashi",
+"episode": null,
+"size": [
+1055,
+1038
+],
+"colour": false,
+"who": [
+"Senju Akashi"
+],
+"what": "Takeomi screams angrily in the rain while Senju stands beside him shocked.",
+"shot": "medium",
+"mood": "angry",
+"period": "War of the Three Titans arc",
+"quality": "",
+"focus": [
+0.93,
+0.17
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -3109,12 +3136,13 @@
 "Manjirou Sano",
 "Chifuyu Matsuno",
 "Ken Ryuuguji",
-"Senju Kawaragi"
+"Senju Kawaragi",
+"Senju Akashi"
 ],
 "episodes": [
 11
 ],
 "general": true,
-"next": 115,
-"updated": "2026-12-14T03:43:44Z"
+"next": 116,
+"updated": "2026-12-14T05:44:17Z"
 }

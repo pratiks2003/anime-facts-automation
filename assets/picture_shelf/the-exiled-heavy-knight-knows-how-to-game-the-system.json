@@ -1,0 +1,1018 @@
+{
+"anime": "The Exiled Heavy Knight Knows How to Game the System",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/uC13b3_8riU/maxres1.jpg",
+"source": "AniList",
+"h": "f1f0f0f0b0f0f0a0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Luce Rubis"
+],
+"what": "Luce Rubis stands with arms outstretched as a bright pink magical aura surrounds her.",
+"shot": "medium",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/uC13b3_8riU/maxres2.jpg",
+"source": "AniList",
+"h": "fdfcdecccecfcfcf",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A knight and a fair-haired woman in a pink hat look sideways with confident expressions.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/uC13b3_8riU/maxres3.jpg",
+"source": "AniList",
+"h": "eb86c4eca8f8f0f0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a fair-haired character with striking golden, cat-like eyes.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/uC13b3_8riU/maxresdefault.jpg",
+"source": "AniList",
+"h": "c686b0b092efe114",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Luce Rubis"
+],
+"what": "Luce Rubis reaches forward playfully with a wide smile beneath a hood.",
+"shot": "close-up",
+"mood": "playful",
+"period": "",
+"quality": "text",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/5667b97d0acd18e6347619d93b6e6176e25741a9.jpg?1783010914",
+"source": "Shikimori",
+"h": "86e264713272100e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An older man with a grey beard and focused expression looks off to the side.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/83d15500a380beafe6b83c7b774c20407de1e80d.jpg?1783010914",
+"source": "Shikimori",
+"h": "6940101c0d3c3c3c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Luce Rubis"
+],
+"what": "Elymas Edvan in armored battle gear stands alongside Luce Rubis in a courtyard.",
+"shot": "wide",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/5c3093ab7993132ada9c6d0c4cd3632ea3ee0d62.jpg?1783010915",
+"source": "Shikimori",
+"h": "c1c1e1e1e0c8c8e8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young fair-haired boy sits indoors reading an open book.",
+"shot": "medium",
+"mood": "calm",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/9fe307992c3ae89046ca485567520ad6c25ca58c.jpg?1783010915",
+"source": "Shikimori",
+"h": "f838381830360c24",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young fair-haired character stands from behind in a dimly lit, grand hall.",
+"shot": "wide",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/60648b0932a9f4831fd0733346f7c562fefc5805.jpg?1783010915",
+"source": "Shikimori",
+"h": "69c2e2e6e5b1d28f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A silver-haired warrior in heavy armor grips a large sword while leaning forward.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/e627756f6196f55481e63241eae21ae5f0b32b75.jpg?1783010916",
+"source": "Shikimori",
+"h": "4466610939346763",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A fair-haired warrior in fur-trimmed armor runs forward through a forest.",
+"shot": "action",
+"mood": "urgent",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/11b1b79c0f376351195c3cfdec19b074895fd2b9.jpg?1783010916",
+"source": "Shikimori",
+"h": "65a9880808080928",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A warrior in armor leaps and strikes down towards a large dark spider monster.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/e499cf961e611a7a5b4b81713ee7b8cd0bc5ce70.jpg?1783010917",
+"source": "Shikimori",
+"h": "3933393b333b63d3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Luce Rubis"
+],
+"what": "Luce Rubis poses dramatically in a jester-like outfit against a patterned background.",
+"shot": "medium",
+"mood": "energetic",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/81bdafac6f4042f493c593d316e0071e91eec050.jpg?1783010918",
+"source": "Shikimori",
+"h": "e9edfcbc9c6d6f6f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A silver-haired warrior lunges forward dynamically over a shimmering surface.",
+"shot": "action",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/08b624fa0caa77fa5daf4d9445e7908d43140705.jpg?1783010918",
+"source": "Shikimori",
+"h": "c7c7c7c7c7cdd5d3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character stands at the end of a grand staircase flanked by rows of onlookers.",
+"shot": "wide",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/2a64a6c281de9206c0a76fba1199d4e944bfccc1.jpg?1783010919",
+"source": "Shikimori",
+"h": "fd4d099849194949",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A group of formally dressed people stand inside a decorated hall, watching intently.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/892968544014ec790b47946d8c17a42294c23e5a.jpg?1783010920",
+"source": "Shikimori",
+"h": "f333b6d4b1cccc0d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young fair-haired character kneels with hands clasped together in prayer.",
+"shot": "medium",
+"mood": "solemn",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/3ffcfc27b12c8d955343eb8bae742480c1821080.jpg?1783010920",
+"source": "Shikimori",
+"h": "2021e181a0303090",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A profile view of a fair-haired character praying devoutly in a crowded hall.",
+"shot": "medium",
+"mood": "solemn",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/e03afb3025f74ca35584274d47caaf0bce4aef5d.jpg?1783010921",
+"source": "Shikimori",
+"h": "f7f6fcd4d591939b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An official with a mustache raises his hand dramatically beneath a large chandelier.",
+"shot": "medium",
+"mood": "authoritative",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/38f29f5ad8d490870909dc83b34188bae93c1f06.jpg?1783010921",
+"source": "Shikimori",
+"h": "5ebf7a7e7a3c3838",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Luce Rubis"
+],
+"what": "A close-up of Luce Rubis with eyes closed and a calm expression bathed in blue light.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/eb1b60b0824d7e3be08eadad9a30cb597a2f4ab2.jpg?1783010922",
+"source": "Shikimori",
+"h": "270c4c0404444e0e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An extreme close-up of a tearful eye reflecting a bright sparkling light.",
+"shot": "close-up",
+"mood": "emotional",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/db2de17dc26f8265ab086fbed607d5ee38e4c696.jpg?1783010922",
+"source": "Shikimori",
+"h": "5b6948c9c9612931",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An older bearded man screams in shock or fury with a contorted face.",
+"shot": "close-up",
+"mood": "furious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/bb065e76dcbc3adc6e2afc1bcd1e1472b2da47a1.jpg?1783010923",
+"source": "Shikimori",
+"h": "b392021c10327353",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Maris Edvan"
+],
+"what": "Maris Edvan descends from above with long black hair flowing around her in a crowd.",
+"shot": "wide",
+"mood": "dramatic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/4678dfdabdf19053e7b6976e12193f6efec4ee8a.jpg?1783010923",
+"source": "Shikimori",
+"h": "a02070a8ccd8cc86",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An older bearded man in an ornate white coat stands outside a grand building.",
+"shot": "medium",
+"mood": "stern",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/9194ef51ba4f96632eb1dc8587c8300b0a74d2f7.jpg?1783010924",
+"source": "Shikimori",
+"h": "4e123233e17161b9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Maris Edvan"
+],
+"what": "Maris Edvan looks forward with striking pink eyes and flowing dark hair.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/468eab98e95bb60cb92f6ee6e3e0a13da5bddfea.jpg?1783010924",
+"source": "Shikimori",
+"h": "8ca6e6f6daf2e1a9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Maris Edvan"
+],
+"what": "A side profile of Maris Edvan looking thoughtfully with her long dark hair streaming back.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/8bac7c92a589dcd1e3302607eafecd1822c6352a.jpg?1783010924",
+"source": "Shikimori",
+"h": "30b0e0e1e0f8e8a8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide shot of a crowd gathered in a large ornate hall observing a central event.",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/ef86aa5e5f0b878ed37d61dcf45fec5a0193382a.jpg?1783010925",
+"source": "Shikimori",
+"h": "ac0c8cdc949a9e8d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Maris Edvan"
+],
+"what": "Maris Edvan kneels with hands clasped inside a glowing magical square platform.",
+"shot": "medium",
+"mood": "mystical",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/9236a0ef5441430e426806e6890fe48d11667862.jpg?1783010925",
+"source": "Shikimori",
+"h": "797179787070f878",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Maris Edvan"
+],
+"what": "An extreme close-up of Maris Edvan's detailed pink eye and long eyelashes.",
+"shot": "close-up",
+"mood": "intimate",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/83caa036e63a853b6d265c0413f2727d14449b38.jpg?1783010926",
+"source": "Shikimori",
+"h": "fde7d3e9e0e0cbdb",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Maris Edvan"
+],
+"what": "Maris Edvan smirks wickedly with a hand near her face in a dark setting.",
+"shot": "close-up",
+"mood": "cunning",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/c693e6b7a4f2950805adab706b6afe3d723e66e0.jpg?1783010926",
+"source": "Shikimori",
+"h": "e6f3f3e9ddd19180",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character in a dark cloak stands outside large iron gates during a heavy rainstorm.",
+"shot": "wide",
+"mood": "gloomy",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/160d1b88099f687e405d78cef5e1378e7c21a592.jpg?1783010927",
+"source": "Shikimori",
+"h": "c9e8cefb60603090",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A scenic wide shot of a sprawling medieval fantasy city under a bright sky with sunbeams.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/38bd3c083d07f286824b2911cd4357e07160097d.jpg?1783010927",
+"source": "Shikimori",
+"h": "1b1b2b2b294b2707",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A hooded wizard-like figure stands next to a knight in full plate armor indoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/7d8d43e9c0fd4e8bd2bf58fe23ab6555987face6.jpg?1783010928",
+"source": "Shikimori",
+"h": "0680b8a0a0e8e8c8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Luce Rubis"
+],
+"what": "Luce Rubis smiles cheerfully in a festive jester outfit on a town street.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/b7cd838a2c8a60dac606976942c1b52ca8c72f7e.jpg?1783010928",
+"source": "Shikimori",
+"h": "020191d0707c7c71",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A low-angle view of traditional wooden houses framed by green tree branches and blue sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://shikimori.io/system/screenshots/original/7443271a9505233552d83bf385befe3e398d2fea.jpg?1783010928",
+"source": "Shikimori",
+"h": "e7e6fcf0f0703819",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close profile of a fair-haired character looking sternly ahead indoors.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://shikimori.io/system/screenshots/original/fae5a4355c1ed792605381e83d7a36dac39fd8b0.jpg?1783010929",
+"source": "Shikimori",
+"h": "73b3b4f6effefee6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A fair-haired character with a dark choker looks back over their shoulder indoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://shikimori.io/system/screenshots/original/14df75098f5e54343dac109f104246fbda409fdf.jpg?1783010930",
+"source": "Shikimori",
+"h": "3130727171408486",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A warrior in gleaming plate armor stands surrounded by a dark purple and blue aura.",
+"shot": "medium",
+"mood": "powerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://shikimori.io/system/screenshots/original/bb670060064bb1806ac619eacb3f2a2490159558.jpg?1783010931",
+"source": "Shikimori",
+"h": "bf3979b97c787c3d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A sunny dirt path leads through a lush green forest toward distant mountains.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://shikimori.io/system/screenshots/original/af23bed008961298e8ce65943a4053c7364df3aa.jpg?1783010931",
+"source": "Shikimori",
+"h": "5173a921272363e7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Elymas Edvan stands proudly in detailed armor outdoors with a castle in the background.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Luce Rubis",
+"Elymas Edvan",
+"Maris Edvan",
+"Hilde",
+"Carlos",
+"Maebel"
+],
+"episodes": [
+24
+],
+"general": true,
+"next": 40,
+"updated": "2026-12-14T05:48:30Z"
+}

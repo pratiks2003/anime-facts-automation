@@ -1,0 +1,893 @@
+{
+"anime": "The Iceblade Sorcerer Shall Rule the World II",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/oxkxyAcKv2g/maxres1.jpg",
+"source": "AniList",
+"h": "1113131313310555",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Amelia Rose"
+],
+"what": "Amelia Rose smiles warmly in a bright indoor setting.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/oxkxyAcKv2g/maxres2.jpg",
+"source": "AniList",
+"h": "0c8c9c39298b8313",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Ray White"
+],
+"what": "Ray White is enraged with glowing red and yellow markings on his face.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/oxkxyAcKv2g/maxres3.jpg",
+"source": "AniList",
+"h": "79f1f1f0e0e0e0a0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Elisa Griffith"
+],
+"what": "Elisa Griffith looks surprised with a blush on her cheeks.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://shikimori.io/system/screenshots/original/f8b8a03308da5bde214cfed44307a80c2c68eb26.jpg",
+"source": "Shikimori",
+"h": "c9d1dcec64ec2c24",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rebecca Bradley"
+],
+"what": "Rebecca Bradley looks on with a calm expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/8d1b7a7a9422749788576c3bd817a6802131681d.jpg",
+"source": "Shikimori",
+"h": "78747070f4b03030",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Carol Caroline"
+],
+"what": "Carol Caroline poses with a playful smile.",
+"shot": "close-up",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/be9788e5c35713f9adf46db536c474cf87f9b0a9.jpg",
+"source": "Shikimori",
+"h": "e8e8e8e8e8c0c2f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide view of a grand council room with a glowing blue table.",
+"shot": "wide",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/754ed81c8fd68663260810b40a32bfbc9cdbea06.jpg",
+"source": "Shikimori",
+"h": "fec7c7e3e3dbdb9b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Carol Caroline",
+"Abbie Garnet"
+],
+"what": "Carol Caroline talks to Abbie Garnet who looks stern.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/3c48feb7edef732b8ad5350b94d3c67905a31a69.jpg",
+"source": "Shikimori",
+"h": "40820000088a08e0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rebecca Bradley",
+"Dina Sera"
+],
+"what": "Rebecca Bradley and Dina Sera sit together indoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/04d5152bf9f26a0149d6199ba395a6d0dc3c66e4.jpg",
+"source": "Shikimori",
+"h": "d8c1cb46e4f0e0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up on a bright blue eye reflecting light.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/2de4493dd0346fb8289b0c76c68c55c5efdc80ec.jpg",
+"source": "Shikimori",
+"h": "03c8693d75f0e8cc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An exterior view of a large academy campus under a sunny sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/5ec7d22308afd15091ddf8437706dfbe2c5ce163.jpg",
+"source": "Shikimori",
+"h": "75777173737e6c6c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ariane Algren"
+],
+"what": "Ariane Algren cups her blushing cheeks with both hands.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/378c68f08cd6db4de0005fda826096687e7c825c.jpg",
+"source": "Shikimori",
+"h": "303034248c8c606c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Students stand in a classroom while a teacher extends their arms out.",
+"shot": "medium",
+"mood": "lively",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/159c01468acb8aef8857a8f1ece74d696fda0edb.jpg",
+"source": "Shikimori",
+"h": "e2e2e2e2eacacaea",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A purple-haired student touches her chin thoughtfully near a window.",
+"shot": "medium",
+"mood": "thoughtful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/2aef4a04023115756159a3476beab03af6e98bb9.jpg",
+"source": "Shikimori",
+"h": "150c94d443677766",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An exterior view of an academy building's entrance tower.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/b9c6061c9361e0dbee2a635d58d1b63bf41f3ddb.jpg",
+"source": "Shikimori",
+"h": "c1939b1b181a381b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two students converse outside near a building entrance and garden.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/75c200ac65955ba547a67a7fbdfb059e5b8a4788.jpg",
+"source": "Shikimori",
+"h": "076f9a8d8ee9a991",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Albert Alium"
+],
+"what": "Albert Alium sits solemnly on a bench outdoors.",
+"shot": "medium",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/65e8e73c8dafcdcb6fc04fa907626efb1071e367.jpg",
+"source": "Shikimori",
+"h": "4919189c9ccccd73",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A green-haired student looks forward with a serious expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/074264142fb950e269e634f519bea759126915fc.jpg",
+"source": "Shikimori",
+"h": "d8d8910d4ac4eca8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two muscular male characters surrounded by glowing magical auras.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/0e3a6acf3fd4d9c468e7c46c3138f62f674057d0.jpg",
+"source": "Shikimori",
+"h": "f070707070506564",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Claris Cleveland"
+],
+"what": "Claris Cleveland smiles happily while holding a spoon with food.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/ec1358b928c59d59f12fbef45d8951c6da502a88.jpg",
+"source": "Shikimori",
+"h": "26667672313987cc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Amelia Rose"
+],
+"what": "Amelia Rose lies down with a blushing expression.",
+"shot": "close-up",
+"mood": "embarrassed",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/8d39bf3f505ecefed64e289e906913e556e1dd35.jpg",
+"source": "Shikimori",
+"h": "b15010889998a898",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Amelia Rose"
+],
+"what": "Amelia Rose blushes while holding a book next to a green stuffed animal.",
+"shot": "medium",
+"mood": "embarrassed",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/9cb80cbd3577e2a7611dd5ec2f1aa02c2101b2e0.jpg",
+"source": "Shikimori",
+"h": "060e1e56169494f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Amelia Rose"
+],
+"what": "Amelia Rose stands in a white shirt in front of large wooden doors.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/bba7f750a8c5e42212f1c3def34697636b696dcb.jpg",
+"source": "Shikimori",
+"h": "cc8c9494b0a854d4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ray White"
+],
+"what": "Ray White looks surprised with his mouth open.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/3e68a72ea9fe38219e8b28251523db053785bf07.jpg",
+"source": "Shikimori",
+"h": "ee6ecfc4e4f6f6f6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An exterior view of a large classical academy building.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/e24b3b08242fcd8d4d4d8691c830a030be09a151.jpg",
+"source": "Shikimori",
+"h": "4717252fe6e4d4d8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Elisa Griffith"
+],
+"what": "Elisa Griffith sits elegantly on a couch indoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/257a75a0f8008cb50df3c1c8c2f3f90a27f431a5.jpg",
+"source": "Shikimori",
+"h": "3b33313b2bfb7363",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Amelia Rose",
+"Ray White"
+],
+"what": "Amelia Rose sits holding a teacup while Ray White stands nearby.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/6838bba3731ca2cd0baf84aa0f0060e18de0fb31.jpg",
+"source": "Shikimori",
+"h": "cf0ef6e68e0e1e0e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ray White"
+],
+"what": "Ray White smiles gently while looking forward.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/4d4a5275e5488ea9ab04a66ddba8012d7b430b6b.jpg",
+"source": "Shikimori",
+"h": "f35bcbcbcbaab2ae",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Elisa Griffith",
+"Ray White",
+"Amelia Rose"
+],
+"what": "Ray White stands in a room while Elisa Griffith and Amelia Rose sit across from each other.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/2eeece856634bbc93eebbfaf93a6c9b72f169b73.jpg",
+"source": "Shikimori",
+"h": "684c4c4464644444",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ray White"
+],
+"what": "Ray White looks ahead with a focused expression near a window.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/039c934f6d3a12b679d9e7be3fff5ffd84d7d12d.jpg",
+"source": "Shikimori",
+"h": "46c6e6b2f4f4e4e4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Amelia Rose"
+],
+"what": "A close-up of Amelia Rose's wide, teary eyes.",
+"shot": "close-up",
+"mood": "emotional",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/3648e98133819e29c1271cc0143a717396b010ea.jpg",
+"source": "Shikimori",
+"h": "44713133d4d4c44c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Elisa Griffith"
+],
+"what": "Elisa Griffith holds a tissue to her face, looking overwhelmed.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/fed435aea8d9175659057b8454ab10d44f8c5f19.jpg",
+"source": "Shikimori",
+"h": "f17161616366c2a2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A purple-haired character smiles gently outdoors at dusk.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/71430d33eb2839901a464a316ed60a08041fcc43.jpg",
+"source": "Shikimori",
+"h": "b83838f859d9d5ab",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Amelia Rose"
+],
+"what": "Amelia Rose smiles sweetly with a bright, warm background.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Amelia Rose",
+"Ray White",
+"Elisa Griffith",
+"Rebecca Bradley",
+"Ariane Algren",
+"Carol Caroline"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 34,
+"updated": "2026-12-14T05:47:25Z"
+}

@@ -1003,6 +1003,31 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p41",
+"url": "http://img.youtube.com/vi/FwimHcMxZ2o/maxresdefault.jpg",
+"source": "Official site",
+"h": "bf9ffff3b39bb1b9",
+"label": "",
+"episode": 10,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A wooden desk with episode title text overlaid on the left side.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.1,
+0.1
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1014,9 +1039,10 @@
 "Ume Mizunoe"
 ],
 "episodes": [
-9
+9,
+10
 ],
 "general": true,
-"next": 41,
-"updated": "2026-12-13T09:48:55Z"
+"next": 42,
+"updated": "2026-12-14T05:46:34Z"
 }

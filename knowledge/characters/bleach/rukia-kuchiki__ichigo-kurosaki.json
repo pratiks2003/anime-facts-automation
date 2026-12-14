@@ -1,0 +1,231 @@
+{
+  "anime": "Bleach",
+  "from": "Rukia Kuchiki",
+  "to": "Ichigo Kurosaki",
+  "episode": null,
+  "fetched_at": "2026-12-14T04:51:23.833079+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Rukia Kuchiki",
+        "voice": [
+          {
+            "point": "She speaks with restraint and keeps distance, even when she is close to someone.",
+            "evidence": "her cool and lone demeanor often forces her to hide her personal troubles, even from her friends.",
+            "page": 1
+          },
+          {
+            "point": "She can be direct and severe, especially when duty or resolve is at stake.",
+            "evidence": "\"Even if you save that kid here, nothing will matter if you don't become a Shinigami!",
+            "page": 1
+          },
+          {
+            "point": "She deflects by waiting instead of prying, framing care as patience and permission.",
+            "evidence": "\"...If I ask, will you answer? ...It's your problem. A deep, deep problem. I have no right to know.",
+            "page": 1
+          },
+          {
+            "point": "She is good at acting her way through trouble and can talk herself into belonging.",
+            "evidence": "She is very good at acting, having acted her way through a number of tough situations",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "She carries herself modestly despite status and stays connected to ordinary people.",
+            "evidence": "Initially born into a lower class, Rukia retains her modesty, even as an adopted member of the nobility.",
+            "page": 1
+          },
+          {
+            "point": "She struggles to open her heart and tends to hide pain rather than share it.",
+            "evidence": "According to Ukitake, Rukia never opens up her heart, and has difficulty making friends.",
+            "page": 1
+          },
+          {
+            "point": "She believes protecting others demands full commitment, not selective compassion.",
+            "evidence": "A Shinigami has to treat all spirits equally! You cannot just conveniently save those you can see",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She sees love and friendship as painful attachments, so she tries to deny their hold on her.",
+            "evidence": "\"Whether I like him, whether I hate him, it's just all so troublesome. Love, companionship and friendship... it's nothing but trouble.\"",
+            "page": 1
+          },
+          {
+            "point": "She tried to cut ties when leaving, which reads as protection she would not name aloud.",
+            "evidence": "\"Don't even try to move one step from there. If you try to follow me... I'll never forgive you!\"",
+            "page": 1
+          }
+        ],
+        "quotes": [
+          {
+            "point": "\"Even if you save that kid here, nothing will matter if you don't become a Shinigami!\"",
+            "evidence": "\"Even if you save that kid here, nothing will matter if you don't become a Shinigami!",
+            "page": 1
+          },
+          {
+            "point": "\"...If I ask, will you answer? ...It's your problem. A deep, deep problem. I have no right to know.\"",
+            "evidence": "\"...If I ask, will you answer? ...It's your problem. A deep, deep problem. I have no right to know.",
+            "page": 1
+          },
+          {
+            "point": "\"Don't even try to move one step from there. If you try to follow me... I'll never forgive you!\"",
+            "evidence": "\"Don't even try to move one step from there. If you try to follow me... I'll never forgive you!\"",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Ichigo Kurosaki",
+        "voice": [
+          {
+            "point": "He projects a detached, cool front and often sounds blunt or combative.",
+            "evidence": "he attempts to maintain a detached and \"cool\" image. He generally keeps his face set in a near-permanent scowl",
+            "page": 2
+          },
+          {
+            "point": "He is outspoken and hot-headed, and he rises to provocation instead of ignoring it.",
+            "evidence": "His outspoken, hot-headed demeanor is a trait Ichigo himself has acknowledged, and if somebody picks a fight with him, he cannot help fighting back.",
+            "page": 2
+          },
+          {
+            "point": "He can be disrespectful with elders and speaks without much ceremony.",
+            "evidence": "Ichigo is often disrespectful when talking to those older than himself, calling Genryūsai Shigekuni Yamamoto \"gramps\"",
+            "page": 2
+          },
+          {
+            "point": "Under the roughness, he can turn gentle and attentive when someone is hurting.",
+            "evidence": "yet he is also genuinely compassionate and empathetic towards others",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He is driven by protection, a duty rooted in his family from childhood onward.",
+            "evidence": "which instilled in him a desire to protect his mother.",
+            "page": 2
+          },
+          {
+            "point": "The circle of people he wants to protect keeps expanding beyond family.",
+            "evidence": "the number of people he wishes to protect has continued to grow, causing Ichigo to risk his life",
+            "page": 2
+          },
+          {
+            "point": "He is ashamed by failure and can spiral when he cannot save someone.",
+            "evidence": "goes into a state of depression and self-loathing when he loses a major battle or lets a friend down.",
+            "page": 2
+          },
+          {
+            "point": "He wants to win in a way he can respect, not by taking power he sees as wrong.",
+            "evidence": "Ichigo has a strong desire to win his fights, but in what he views as a legitimate manner.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He valued their bond enough to defy her attempt to sever it and go after her.",
+            "evidence": "Despite Rukia's intentions, though, Ichigo valued their strong friendship",
+            "page": 5
+          },
+          {
+            "point": "He relied on her guidance early and treated her as someone he needed, not just met.",
+            "evidence": "Ichigo was still inexpereinced in the ways of Soul Reapers & Hollow hunting",
+            "page": 5
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Their meeting starts the story when Rukia comes to Karakura Town and Ichigo can see her.",
+          "evidence": "It all began in the anime's very first episode, when Rukia arrived in Karakura Town to hunt a Hollow called Fishbone D.",
+          "page": 5
+        },
+        {
+          "point": "When his family is cornered, she transfers power to him so he can fight as a Soul Reaper.",
+          "evidence": "Rukia lent Ichigo her Soul Reaper powers, turning the latter into a rookie Soul Reaper himself.",
+          "page": 5
+        },
+        {
+          "point": "After that, they stay together because she cannot go home and he needs a guide.",
+          "evidence": "Since Rukia was in no shape to return home and Ichigo needed a coach, the two strangers knew they needed each other",
+          "page": 5
+        },
+        {
+          "point": "She lives hidden in his room and they become classmates while hunting Hollows.",
+          "evidence": "Bleach arranged to have Rukia live in the Kurosaki house, more specifically Ichigo's closet, and the two became classmates, too.",
+          "page": 5
+        },
+        {
+          "point": "She leaves and tries to cut ties, but he refuses to let the bond end there.",
+          "evidence": "Rukia knew she was in trouble with her superiors, and when Ichigo was mortally injured trying to protect Rukia, the latter coldly tried to cut ties with them.",
+          "page": 5
+        },
+        {
+          "point": "He then goes to Soul Society to save her when she is condemned for giving him powers.",
+          "evidence": "Rukia was condemned to death for giving her powers to a human like Ichigo, but he was ready to fight anyone and everyone to save his friend",
+          "page": 5
+        }
+      ],
+      "views": [
+        {
+          "point": "Rukia sees Ichigo as someone who must commit fully if he wants to save others.",
+          "evidence": "If you want to save him now... accept that you must save all spirits.",
+          "page": 1
+        },
+        {
+          "point": "Rukia respects his inner privacy and chooses to wait for his trust.",
+          "evidence": "I don't have a method of stepping into the depths of your heart without getting it dirty. So I'll wait.",
+          "page": 1
+        },
+        {
+          "point": "Ichigo sees her as a friend worth fighting Soul Society for.",
+          "evidence": "he was ready to fight anyone and everyone to save his friend",
+          "page": 5
+        },
+        {
+          "point": "Early on, Ichigo sees her as mentor and coach in a world he does not know.",
+          "evidence": "Primarily, they were student and mentor during their reverse isekai days together.",
+          "page": 5
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-arc material and endgame relationship outcomes, including marriage, children, captaincy, Bankai, and post-Soul Society developments, because the episode field is null and the pages mix anime-safe early material with later spoilers that are not cleanly bounded by episode."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://bleach.fandom.com/wiki/Rukia_Kuchiki",
+      "title": "Rukia Kuchiki (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://bleach.fandom.com/wiki/Ichigo_Kurosaki",
+      "title": "Ichigo Kurosaki (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Rukia%20Kuchiki",
+      "title": "Rukia Kuchiki (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Ichigo%20Kurosaki",
+      "title": "Ichigo Kurosaki (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://www.cbr.com/bleach-ichigo-rukia-relationship",
+      "title": "Bleach: Ichigo & Rukia’s Relationship, Explained"
+    },
+    {
+      "n": 6,
+      "url": "https://daddyjim.ai/bleach/character/Rukia-Kuchiki",
+      "title": "Rukia Kuchiki | Bleach Wiki | Daddy Jim Headquarters"
+    }
+  ]
+}

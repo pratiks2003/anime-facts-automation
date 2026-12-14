@@ -1,0 +1,3839 @@
+{
+"anime": "Bleach",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/0c4IoCA5fY0/maxres1.jpg",
+"source": "AniList",
+"h": "a4f4a686a6a2a6a6",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki walking down the street with a young girl in the background",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/0c4IoCA5fY0/maxres2.jpg",
+"source": "AniList",
+"h": "c8c8e8e8e8e4e6a6",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A split comparison view showing a Hollow on the left and Ichigo Kurosaki on the right",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "text",
+"focus": [
+0.75,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/0c4IoCA5fY0/maxres3.jpg",
+"source": "AniList",
+"h": "96928aa2abaa9e97",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "A Blu-ray promotional advertisement showing Ichigo Kurosaki with a sword",
+"shot": "",
+"mood": "triumphant",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/0c4IoCA5fY0/maxresdefault.jpg",
+"source": "AniList",
+"h": "cccccececc52e2ee",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Rukia Kuchiki",
+"Ichigo Kurosaki"
+],
+"what": "A split view showing Rukia Kuchiki on the left and Ichigo Kurosaki on the right",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "text",
+"focus": [
+0.25,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/3873f2dbcef91cf5919ec90176d4f7611279747858_full.jpg",
+"source": "AniList",
+"h": "3133f3e3e3cb8b0f",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [
+"Rukia Kuchiki"
+],
+"what": "Rukia Kuchiki holding a sword in combat stance",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/e0ae548ed0fc96568a217e49d41dc4801279757208_full.jpg",
+"source": "AniList",
+"h": "93b1f8787070e8e1",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki looking surprised and wide-eyed",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/0a1ea978f1279da4a07074420a77b7891279764550_full.jpg",
+"source": "AniList",
+"h": "0b1f0f1f160e9f1b",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [],
+"what": "A monstrous Hollow roaring with its mouth wide open",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/7cd5fc1235f641294007b0b84765fd971279770807_full.jpg",
+"source": "AniList",
+"h": "c8e0497969692131",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [
+"Yasutora Sado"
+],
+"what": "Close-up portrait of Yasutora Sado with hair covering one eye",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/f414fcce81a5735aca37b0db8e65a52f1279776673_full.jpg",
+"source": "AniList",
+"h": "0f0f0f1f1b1d1919",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [
+"Rukia Kuchiki",
+"Yasutora Sado"
+],
+"what": "Yasutora Sado carrying a mini Rukia Kuchiki",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/4f2269e9d9829e0f8316e385dc1a7b2f1279782598_full.jpg",
+"source": "AniList",
+"h": "d3b1544ccc8baba7",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [],
+"what": "A short-haired girl and a smiling boy with messy brown hair looking together",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/e2a93f5105ec79a675b597ab5860a3bb1279789747_full.jpg",
+"source": "AniList",
+"h": "6ce45653a3a3c2e2",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki looking forward with a serious, determined expression",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/b20f4aadcfb1f7821d4f47ab91432d3b1279794264_full.jpg",
+"source": "AniList",
+"h": "1f1f6d4d4d5c3c2f",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [
+"Orihime Inoue"
+],
+"what": "Orihime Inoue sitting and talking cheerfully with a black-haired boy",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/e111417107694e9b0bdb34ab5e6fc32c1279798939_full.jpg",
+"source": "AniList",
+"h": "a0c0c8c971919191",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [],
+"what": "A masked Hollow roaring while someone stands in the background",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/92004cc0fa9f07bdce107ff0af762af41279741437_full.jpg",
+"source": "AniList",
+"h": "c8c9880800819018",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [],
+"what": "Side profile of an older man with sunglasses and facial hair using an ability",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/0c58299f9db287a925a428c64db90dcf1279741180_full.jpg",
+"source": "AniList",
+"h": "8e8786c5c9d86c66",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [
+"Uryuu Ishida"
+],
+"what": "Side profile of Uryuu Ishida looking back seriously",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/3822ad302d17b09643a83243762a1cfb1279741190_full.jpg",
+"source": "AniList",
+"h": "1b3b3b7af0f83c9f",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [
+"Yasutora Sado"
+],
+"what": "Side profile portrait of Yasutora Sado sweating",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://img1.ak.crunchyroll.com/i/spire3-tmb/f0a948da54bd85354f08ccb57eaf20141279743393_full.jpg",
+"source": "AniList",
+"h": "286940898dfc3931",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [
+"Orihime Inoue"
+],
+"what": "Orihime Inoue looking up at a floating purple spiritual entity",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/4b5fdd73a9fc65302c8f21e29a9446d31279743219_full.jpg",
+"source": "AniList",
+"h": "54a9a9c8e04c1913",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [],
+"what": "A central entity surrounded by many small spider-like creatures connected by threads",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/4a7603eca3b0c5f3b7fb4bdb5a8c9f361279745510_full.jpg",
+"source": "AniList",
+"h": "cf97b333f3cbc9e1",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired student resting their chin on their hand in a classroom",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/9c5dd7f0e0b9596e939e21eb418442131279744481_full.jpg",
+"source": "AniList",
+"h": "983830101032323a",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [
+"Byakuya Kuchiki"
+],
+"what": "Byakuya Kuchiki looking back with a cold expression outdoors",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://img1.ak.crunchyroll.com/i/spire2-tmb/a4c7fcdd501afccce947682f60d70bcb1279745630_full.jpg",
+"source": "AniList",
+"h": "e4e470d0c0d0dfb7",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [
+"Renji Abarai"
+],
+"what": "Renji Abarai holding a sword outside at dusk with a smirk",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://img1.ak.crunchyroll.com/i/spire4-tmb/058d765fbd994ac9ae76d098455dd6b91279744346_full.jpg",
+"source": "AniList",
+"h": "1c2e666777373337",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [
+"Orihime Inoue"
+],
+"what": "Close-up portrait of Orihime Inoue looking concerned",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/22fd939ffe605c413188dd2fb0e3099f1279747741_full.jpg",
+"source": "AniList",
+"h": "e3a3e3f1f121a383",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [],
+"what": "A man's face viewed upside down with a shadowed expression",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://img1.ak.crunchyroll.com/i/spire1-tmb/8724eab72832289570eb6dc1cb1ec5f51279748903_full.jpg",
+"source": "AniList",
+"h": "3129c9f1f1f27676",
+"label": "",
+"episode": null,
+"size": [
+640,
+464
+],
+"colour": true,
+"who": [
+"Kisuke Urahara"
+],
+"what": "Kisuke Urahara wearing his signature striped bucket hat with a calm smirk",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/226d9990c5300e964883cdbfb28ea663950a8397.jpg?1677933236",
+"source": "Shikimori",
+"h": "f0a2a3c3c3c2e0f0",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A figure standing tiny on a massive, textured full moon",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/05c642ffc8578b481556939798726b47768f1a93.jpg?1677933236",
+"source": "Shikimori",
+"h": "0018101018c8c889",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Rukia Kuchiki"
+],
+"what": "Rukia Kuchiki looking forward with a stern expression",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/46a1ad719e07013934bf1403d4de1bab87d44dde.jpg?1677933237",
+"source": "Shikimori",
+"h": "880418484b4b303a",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A figure walking among a vast field of small rectangular grave markers",
+"shot": "wide",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/4263fd92e90636adfa2ce0b280a599bd8b683e09.jpg?1677933237",
+"source": "Shikimori",
+"h": "01246ccdc4cc9c8d",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki talking to a man wearing a Maple Leaf Canadian shirt and beanie",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/b25feea39dfdf962b4d72c6d5d06cb0de7e09d26.jpg?1677933238",
+"source": "Shikimori",
+"h": "f8f8a8b0e8889cc8",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki walking down a street past someone kneeling on the ground",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/89eebffb3b7956645a0e44f68d67f6edb2a02efa.jpg?1677933238",
+"source": "Shikimori",
+"h": "131535d4c7c7cfce",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Three rowdy men acting aggressively and making faces",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/e13eb0f797ddb3d742b904b95cbb25455f471be8.jpg?1677933239",
+"source": "Shikimori",
+"h": "f8feedf59f87ddbb",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A shattered glass bottle with spilled liquid and flowers on the pavement",
+"shot": "object",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/3eb1628e2839e6baac267cf2d18beb6c00d2c76a.jpg?1677933240",
+"source": "Shikimori",
+"h": "8f9fb6227266ede9",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki looking at a group of thugs standing over someone lying on the ground",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/b8fba348b4b7350dc3943f57a4e9161c58583216.jpg?1677933241",
+"source": "Shikimori",
+"h": "f7bbabba9f97999d",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man kicking another person during a street altercation",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/c91318a18b0505b17eb9624200ceffce313d8d17.jpg?1677933241",
+"source": "Shikimori",
+"h": "d8d8e8e9caccc8f0",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki standing over a person knocked down on the street at sunset",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://shikimori.io/system/screenshots/original/eb46bc88bd66eb7100285528ee0a9a3a43f5e0a0.jpg?1677933241",
+"source": "Shikimori",
+"h": "8e8ece8e8e8a8a8a",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki screaming in furious rage with dark shadowed eyes",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://shikimori.io/system/screenshots/original/f86a8e0669f485be997fd12481c8ecfdb89a5dbe.jpg?1677933242",
+"source": "Shikimori",
+"h": "b9b9bcbebcfcccce",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A cheerful girl with twin pigtails smiling brightly in front of a building at sunset",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://shikimori.io/system/screenshots/original/49868ff6c9df89b93f3857f0245a3d2ca1bd2b54.jpg?1677933242",
+"source": "Shikimori",
+"h": "66646767464e4646",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki standing outside at sunset with a girl smiling in the background",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://shikimori.io/system/screenshots/original/8ccdbff1f74b8dd25aab0f0f24e49ab4517a37cb.jpg?1677933242",
+"source": "Shikimori",
+"h": "0f171b59f0fdffff",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki walking down a quiet suburban street at night",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://shikimori.io/system/screenshots/original/a600a0036a80ad81930b5c2ac4290e4f133cd5a1.jpg?1677933243",
+"source": "Shikimori",
+"h": "c8ca8acec6cf2f1f",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki shouting angrily face-to-face with a bearded man",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://shikimori.io/system/screenshots/original/3aba7ae3d5ec6460d8fb1f2d64b5648638694df3.jpg?1677933243",
+"source": "Shikimori",
+"h": "3373737367472125",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young girl eating at a dining table while talking to someone",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://shikimori.io/system/screenshots/original/575a1b3f3cc225d4928e62b016f3c790db6b1666.jpg?1677933244",
+"source": "Shikimori",
+"h": "3373716141493173",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki angrily pointing his finger forward and yelling",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://shikimori.io/system/screenshots/original/a7e8fe723a19b5cda3833e587f306dfa5d951218.jpg?1677933244",
+"source": "Shikimori",
+"h": "33238786c1652667",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A short-haired girl sitting at a table eating with chopsticks",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://shikimori.io/system/screenshots/original/88cdf1fe1cdb3a1c63e38b7035dba642edd1c60b.jpg?1677933244",
+"source": "Shikimori",
+"h": "c4f4f17336527276",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki storming out of a room while a girl eats at the table",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://shikimori.io/system/screenshots/original/d4447d7d7de3ec0b5de2a14116a5ed7262b5ec50.jpg?1677933245",
+"source": "Shikimori",
+"h": "c2c6c7a7a7c74ece",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up of a short-haired girl looking unimpressed and tired",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://shikimori.io/system/screenshots/original/d7a946f8194dca85bfa5b8157e77e8b537f62c75.jpg?1677933245",
+"source": "Shikimori",
+"h": "12133354141c181c",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young girl standing outdoors with a cartoon sweatdrop and sparkle effects",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://shikimori.io/system/screenshots/original/8672529df1979d72a1eeaea12d95a084554a8d43.jpg?1677933246",
+"source": "Shikimori",
+"h": "a3e3f3ebb2b2a363",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki punching a bearded man in a patterned lab coat",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://shikimori.io/system/screenshots/original/195e3cdb9b00eee2a45d6688d38b4e29dd67a10e.jpg?1677933246",
+"source": "Shikimori",
+"h": "00646466e2c6c2c3",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man face-down on the floor in defeat while two people eat at the table",
+"shot": "wide",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://shikimori.io/system/screenshots/original/2de40c0229e0ea0c90324461f1679c407225230f.jpg?1677933246",
+"source": "Shikimori",
+"h": "ec5c3c3f7f060408",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki lying in bed looking disgruntled",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://shikimori.io/system/screenshots/original/4dd4f09d7926a877c4c28addd344d6a007dd3002.jpg?1677933247",
+"source": "Shikimori",
+"h": "e3e3c3c69630e0e0",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki lying fast asleep on a bed in his room",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://shikimori.io/system/screenshots/original/bd8ada52518f42826bac8970ae0feec5ae775b1f.jpg?1677933247",
+"source": "Shikimori",
+"h": "27237561716e6e6d",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A bearded man holding a hand mirror up for a young girl",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p51",
+"url": "https://shikimori.io/system/screenshots/original/6b6af44863898bc15089de0ab7abc4c0bb661826.jpg?1677933247",
+"source": "Shikimori",
+"h": "fee6e7e3230b4c68",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A bearded man looking stressed at a dining table with a short-haired girl",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://shikimori.io/system/screenshots/original/1f83ff907d6a7e85194a2fe4398eb1980e889d95.jpg?1677933248",
+"source": "Shikimori",
+"h": "282c0404061a722a",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man in a white coat reaching up excitedly toward a framed portrait of a smiling blonde woman",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p53",
+"url": "https://shikimori.io/system/screenshots/original/3f5b6ed61460350d06e090aa3a9325d5ee46d1f3.jpg?1677933248",
+"source": "Shikimori",
+"h": "818086b3331e0f8f",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Exterior wall of a school building with windows and surrounding trees",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p54",
+"url": "https://shikimori.io/system/screenshots/original/f9a8f3ae6395399551d3c0ae2b42def8ca62bdd8.jpg?1677933249",
+"source": "Shikimori",
+"h": "d9d9d1f5e6ce8ccc",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A news broadcast scene showing a crowd gathered behind police tape at an incident",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p55",
+"url": "https://shikimori.io/system/screenshots/original/6cf28a8846ddabcbeac5f49877746d093f2e5abd.jpg?1677933249",
+"source": "Shikimori",
+"h": "c3f3f3f777773323",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Ichigo Kurosaki walking away inside a home while two people sit at the table",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p56",
+"url": "https://shikimori.io/system/screenshots/original/526f1600dae277a85816faa0846d0b768e1211c5.jpg?1677933249",
+"source": "Shikimori",
+"h": "1e1e0613034b43c3",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A television screen playing a news broadcast inside a room",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p57",
+"url": "https://shikimori.io/system/screenshots/original/6762e89a64fc150917f4d57acdd811ceb46b72a4.jpg?1677933250",
+"source": "Shikimori",
+"h": "1714199b9d151121",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki walking past police officers and caution tape on a city street",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p58",
+"url": "https://shikimori.io/system/screenshots/original/3a33df710febdb806241853c8790f724c9b600e9.jpg?1677933250",
+"source": "Shikimori",
+"h": "060c0c3414150b0d",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Close-up on Ichigo Kurosaki's bag strap with yellow flowers tucked into it",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p59",
+"url": "https://shikimori.io/system/screenshots/original/f583d91e456e3ee459820b4262af435aedc7a5fc.jpg?1677933251",
+"source": "Shikimori",
+"h": "223307f3bbbb3939",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "People walking on a city street near a storefront with a small figure falling from above",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p60",
+"url": "https://shikimori.io/system/screenshots/original/3d37bac116ef932c10109db7f6524fa7d6ecbe57.jpg?1677933251",
+"source": "Shikimori",
+"h": "e673f6797969c180",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A grinning, menacing Hollow head amidst billowing smoke",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p61",
+"url": "https://shikimori.io/system/screenshots/original/9637d8b8c32a9e636da86a5169a30b4090e0e43a.jpg?1677933252",
+"source": "Shikimori",
+"h": "ffe7e7e3f5f8f8dd",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Side profile of Ichigo Kurosaki looking determined",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p62",
+"url": "https://shikimori.io/system/screenshots/original/677a02e4b738d87c0f1766c67e8d3735a1161a2c.jpg?1677933252",
+"source": "Shikimori",
+"h": "434b474d5c787169",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki running alongside a girl with pigtails holding school supplies",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p63",
+"url": "https://shikimori.io/system/screenshots/original/ea832667617d0d7d38ffb35ce1604d0b3121d76d.jpg?1677933252",
+"source": "Shikimori",
+"h": "10220e1c59418981",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A girl with brown hair running fast with her hair streaming behind her",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p64",
+"url": "https://shikimori.io/system/screenshots/original/1e3799f8aa44726ff455dc930bb17c08a80154f4.jpg?1677933253",
+"source": "Shikimori",
+"h": "fffef6eeeef7ffff",
+"label": "",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki looking wide-eyed and shocked in close-up",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p65",
+"url": "https://static.wikia.nocookie.net/bleach/images/1/16/Ep266IchigoKurosaki.png/revision/latest?cb=20231105043618&path-prefix=en",
+"source": "Fan wiki",
+"h": "7070707070703032",
+"label": "Ichigo Kurosaki",
+"episode": null,
+"size": [
+886,
+843
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki looking forward with a calm and confident expression",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p66",
+"url": "https://static.wikia.nocookie.net/bleach/images/1/1d/Ep20UraharaPressuresIchigo.png/revision/latest?cb=20210329010714&path-prefix=en",
+"source": "Fan wiki",
+"h": "942c30e58d88263a",
+"label": "Ichigo Kurosaki",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki clashing swords with someone off-screen",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p67",
+"url": "https://static.wikia.nocookie.net/bleach/images/3/38/512Ichigo_arrives.png/revision/latest?cb=20170830215934&path-prefix=en",
+"source": "Fan wiki",
+"h": "c0ccce8e8d1c0c4c",
+"label": "Ichigo Kurosaki",
+"episode": null,
+"size": [
+1200,
+1520
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki in Bankai form standing atop ruined rubble with his massive sword",
+"shot": "wide",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p68",
+"url": "https://static.wikia.nocookie.net/bleach/images/1/1f/Ep342_Ichigo%26Rukia.png/revision/latest?cb=20111004152113&path-prefix=en",
+"source": "Fan wiki",
+"h": "0616161616161616",
+"label": "Ichigo Kurosaki",
+"episode": null,
+"size": [
+1280,
+1366
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki",
+"Rukia Kuchiki"
+],
+"what": "Rukia Kuchiki in Soul Reaper attire facing Ichigo Kurosaki casually in casual clothes",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p69",
+"url": "https://static.wikia.nocookie.net/bleach/images/c/c2/417Ichigo%27s_new_appearance.png/revision/latest?cb=20251124064140&path-prefix=en",
+"source": "Fan wiki",
+"h": "ff3e3c1c1e07038c",
+"label": "Ichigo Kurosaki",
+"episode": null,
+"size": [
+902,
+820
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki standing heroically with his Zanpakutou drawn amid a stark white background",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p70",
+"url": "https://static.wikia.nocookie.net/bleach/images/5/50/271Ichigo%27s_hole.png/revision/latest?cb=20220708053553&path-prefix=en",
+"source": "Fan wiki",
+"h": "70e0e06078587a66",
+"label": "Ichigo Kurosaki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki looking down in horror at the massive hole through his chest",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p71",
+"url": "https://static.wikia.nocookie.net/bleach/images/9/96/294Ichigo_pounces.png/revision/latest?cb=20220910193027&path-prefix=en",
+"source": "Fan wiki",
+"h": "0030300407070d9c",
+"label": "Ichigo Kurosaki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki",
+"Sousuke Aizen"
+],
+"what": "Sousuke Aizen standing against a dramatic red and black sky",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p72",
+"url": "https://static.wikia.nocookie.net/bleach/images/8/87/Captainsmeetichigo.png/revision/latest?cb=20220906041817&path-prefix=en",
+"source": "Fan wiki",
+"h": "6961e1a2b5d4d49c",
+"label": "Ichigo Kurosaki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki standing before several Soul Reaper Captains in a meeting room",
+"shot": "group",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p73",
+"url": "https://static.wikia.nocookie.net/bleach/images/0/0a/Ep411IchigoRukiaPrepare.png/revision/latest?cb=20260823040715&path-prefix=en",
+"source": "Fan wiki",
+"h": "3434b4d0d0f4e4f0",
+"label": "Rukia Kuchiki",
+"episode": null,
+"size": [
+1470,
+952
+],
+"colour": true,
+"who": [
+"Rukia Kuchiki"
+],
+"what": "Rukia Kuchiki stands on the left while Ichigo Kurosaki stands in silhouette on the right in a dark hallway.",
+"shot": "medium",
+"mood": "tense",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p74",
+"url": "https://static.wikia.nocookie.net/bleach/images/b/bc/BBSCaptain_Rukia.png/revision/latest?cb=20210108074047&path-prefix=en",
+"source": "Fan wiki",
+"h": "1801a1e9cbcecccc",
+"label": "Rukia Kuchiki",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Rukia Kuchiki"
+],
+"what": "Rukia Kuchiki holds her sword out dynamically against a dark swirling background.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p75",
+"url": "https://static.wikia.nocookie.net/bleach/images/1/1c/BBSNew_Year_Rukia.png/revision/latest?cb=20230116080046&path-prefix=en",
+"source": "Fan wiki",
+"h": "2f6dcdcd4c8f8b2b",
+"label": "Rukia Kuchiki",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Rukia Kuchiki"
+],
+"what": "Rukia Kuchiki wears a vibrant red kimono with floral patterns while holding a golden folding fan.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p76",
+"url": "https://static.wikia.nocookie.net/bleach/images/a/aa/BBSSpirit_Society_Rukia.png/revision/latest?cb=20210402044317&path-prefix=en",
+"source": "Fan wiki",
+"h": "622664d8d838f074",
+"label": "Rukia Kuchiki",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Rukia Kuchiki"
+],
+"what": "A stylized portrait of Rukia Kuchiki adorned with black feathered wings and traditional garments.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p77",
+"url": "https://static.wikia.nocookie.net/bleach/images/4/42/BBSSwimsuit_Rukia.png/revision/latest?cb=20210703163059&path-prefix=en",
+"source": "Fan wiki",
+"h": "919094d4c5e56533",
+"label": "Rukia Kuchiki",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Rukia Kuchiki"
+],
+"what": "Rukia Kuchiki wears a blue bikini while floating underwater with bubbles around her.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p78",
+"url": "https://static.wikia.nocookie.net/bleach/images/2/27/Ep268ExequiasSurroundRukia.png/revision/latest?cb=20220629180959&path-prefix=en",
+"source": "Fan wiki",
+"h": "fffffc9c8b8d8c4e",
+"label": "Rukia Kuchiki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": false,
+"who": [
+"Rukia Kuchiki"
+],
+"what": "Rukia Kuchiki stands back-to-back with multiple opponents in white uniforms wielding swords.",
+"shot": "medium",
+"mood": "tense",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p79",
+"url": "https://static.wikia.nocookie.net/bleach/images/7/7d/Ep361RukiaStabsIchigo.png/revision/latest?cb=20220920234420&path-prefix=en",
+"source": "Fan wiki",
+"h": "60e243939736383a",
+"label": "Rukia Kuchiki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rukia Kuchiki"
+],
+"what": "Ichigo Kurosaki and Rukia Kuchiki stand side by side with glowing blue spiritual energy crackling around Rukia's sword.",
+"shot": "medium",
+"mood": "tense",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p80",
+"url": "https://static.wikia.nocookie.net/bleach/images/8/82/199Kenpachi_vs._Nnoitra.png/revision/latest?cb=20220421030945&path-prefix=en",
+"source": "Fan wiki",
+"h": "99b189c470781a1a",
+"label": "Kenpachi Zaraki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kenpachi Zaraki"
+],
+"what": "Kenpachi Zaraki grins wildly with a scarred eye, clashing his sword against an opponent.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p81",
+"url": "https://static.wikia.nocookie.net/bleach/images/f/f4/BBSArena_Kenpachi.png/revision/latest?cb=20210813145856&path-prefix=en",
+"source": "Fan wiki",
+"h": "8f4747c7ccefc7d7",
+"label": "Kenpachi Zaraki",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Kenpachi Zaraki"
+],
+"what": "Kenpachi Zaraki swings his heavy sword with a fierce expression amidst swirling yellow energy.",
+"shot": "action",
+"mood": "triumphant",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p82",
+"url": "https://static.wikia.nocookie.net/bleach/images/a/a8/BBSCFYOWKenpachi.png/revision/latest?cb=20210417211855&path-prefix=en",
+"source": "Fan wiki",
+"h": "8d9633368e949c19",
+"label": "Kenpachi Zaraki",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Kenpachi Zaraki"
+],
+"what": "Kenpachi Zaraki stands heroically outdoors with his captain haori draped over his shoulders.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p83",
+"url": "https://static.wikia.nocookie.net/bleach/images/9/91/BBSKenpachiThousandYearBloodWarArc.png/revision/latest?cb=20200730023142&path-prefix=en",
+"source": "Fan wiki",
+"h": "0e0e161637377f2a",
+"label": "Kenpachi Zaraki",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Kenpachi Zaraki"
+],
+"what": "Kenpachi Zaraki stands shirtless under his captain haori with powerful wind lines sweeping across the frame.",
+"shot": "medium",
+"mood": "tense",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.6,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p84",
+"url": "https://static.wikia.nocookie.net/bleach/images/a/a9/Ep201KenpachiVsNnoitra.png/revision/latest?cb=20220427014633&path-prefix=en",
+"source": "Fan wiki",
+"h": "8d9f8b8ce4e63290",
+"label": "Kenpachi Zaraki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kenpachi Zaraki"
+],
+"what": "Kenpachi Zaraki clashes swords with a horned opponent in mid-air.",
+"shot": "action",
+"mood": "tense",
+"period": "Hueco Mundo arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p85",
+"url": "https://static.wikia.nocookie.net/bleach/images/7/76/Ep202KenpachiKillsNnoitra.png/revision/latest?cb=20220427194342&path-prefix=en",
+"source": "Fan wiki",
+"h": "c342444647450130",
+"label": "Kenpachi Zaraki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kenpachi Zaraki"
+],
+"what": "Kenpachi Zaraki looks forward in profile while a bright yellow energy blast erupts behind him.",
+"shot": "medium",
+"mood": "tense",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p86",
+"url": "https://static.wikia.nocookie.net/bleach/images/5/51/Ep286KenpachiByakuyaArrive.png/revision/latest?cb=20220824014051&path-prefix=en",
+"source": "Fan wiki",
+"h": "9d8c0c2cc5c5c5c6",
+"label": "Kenpachi Zaraki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kenpachi Zaraki",
+"Byakuya Kuchiki"
+],
+"what": "Kenpachi Zaraki and Byakuya Kuchiki stand side by side looking sternly ahead.",
+"shot": "medium",
+"mood": "tense",
+"period": "Hueco Mundo arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p87",
+"url": "https://static.wikia.nocookie.net/bleach/images/f/f4/Ep289KenpachiByakuyaVsYammy.png/revision/latest?cb=20220830020840&path-prefix=en",
+"source": "Fan wiki",
+"h": "3249d5f3fafb6763",
+"label": "Kenpachi Zaraki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kenpachi Zaraki"
+],
+"what": "Kenpachi Zaraki charges fiercely at a massive grotesque enemy towering over him.",
+"shot": "action",
+"mood": "tense",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p88",
+"url": "https://static.wikia.nocookie.net/bleach/images/7/74/CFYOWIkomikidomoe_Hollow_Form.png/revision/latest?cb=20200904093713&path-prefix=en",
+"source": "Fan wiki",
+"h": "16648c0a8aa43010",
+"label": "Hollows",
+"episode": null,
+"size": [
+2455,
+3139
+],
+"colour": false,
+"who": [
+"Hollows"
+],
+"what": "A manga sketch panel shows a massive giant Hollow standing over tiny figures of Soul Reapers.",
+"shot": "wide",
+"mood": "dark",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p89",
+"url": "https://static.wikia.nocookie.net/bleach/images/a/ac/Ep267BattikaroaProfile.png/revision/latest?cb=20220622144211&path-prefix=en",
+"source": "Fan wiki",
+"h": "38307068ca9232f3",
+"label": "Hollows",
+"episode": null,
+"size": [
+1518,
+1080
+],
+"colour": true,
+"who": [
+"Hollows"
+],
+"what": "A large stone-like Hollow with a glowing dark sphere on its chest stands against a sky background.",
+"shot": "medium",
+"mood": "dark",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p90",
+"url": "https://static.wikia.nocookie.net/bleach/images/0/04/Ep146BawabawaProfile.png/revision/latest?cb=20230603031441&path-prefix=en",
+"source": "Fan wiki",
+"h": "f2f86ce0f0e07131",
+"label": "Hollows",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Hollows"
+],
+"what": "A close-up of a monstrous Hollow's gaping jaw lined with human-like teeth.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p91",
+"url": "https://static.wikia.nocookie.net/bleach/images/0/03/Ep146RunugangaProfile.png/revision/latest?cb=20230603033852&path-prefix=en",
+"source": "Fan wiki",
+"h": "b0f0f0d4d4b2a2e0",
+"label": "Hollows",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": false,
+"who": [
+"Hollows"
+],
+"what": "A massive armored Hollow figure sits with its long arms resting on columns.",
+"shot": "wide",
+"mood": "dark",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p92",
+"url": "https://static.wikia.nocookie.net/bleach/images/7/7e/Ep278HooleerProfile.png/revision/latest?cb=20220807012938&path-prefix=en",
+"source": "Fan wiki",
+"h": "e0e2e3c1c8cd6d37",
+"label": "Hollows",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Hollows"
+],
+"what": "A bulky, rounded Hollow creature presses against a barrier while vibrating with distress.",
+"shot": "medium",
+"mood": "tense",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p93",
+"url": "https://static.wikia.nocookie.net/bleach/images/2/24/Ep115Cuerno.png/revision/latest?cb=20260123131123&path-prefix=en",
+"source": "Fan wiki",
+"h": "eca8888ceeeaeaeb",
+"label": "Hollows",
+"episode": null,
+"size": [
+1439,
+1076
+],
+"colour": true,
+"who": [
+"Hollows"
+],
+"what": "A muscular grey Hollow with a glowing hole in its chest stands in an urban setting.",
+"shot": "medium",
+"mood": "dark",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p94",
+"url": "https://static.wikia.nocookie.net/bleach/images/b/b7/Ep225AyonProfile.png/revision/latest?cb=20190312134321&path-prefix=en",
+"source": "Fan wiki",
+"h": "4ff5331797933333",
+"label": "Hollows",
+"episode": null,
+"size": [
+780,
+1154
+],
+"colour": true,
+"who": [
+"Hollows"
+],
+"what": "A humanoid brown Hollow with a fleshy torso and a long bony tail stands from behind.",
+"shot": "medium",
+"mood": "dark",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p95",
+"url": "https://static.wikia.nocookie.net/bleach/images/0/09/Ep10TheDemiHollow.png/revision/latest?cb=20210321000830&path-prefix=en",
+"source": "Fan wiki",
+"h": "f1f8f64af98f0e1e",
+"label": "Hollows",
+"episode": null,
+"size": [
+872,
+937
+],
+"colour": true,
+"who": [
+"Hollows"
+],
+"what": "A creepy Hollow with a large white helmet-like skull head grins menacingly indoors.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p96",
+"url": "https://static.wikia.nocookie.net/bleach/images/e/ec/Ep206PrincessYoruichiShih%C5%8Din.png/revision/latest?cb=20220320234211&path-prefix=en",
+"source": "Fan wiki",
+"h": "ea8c0e0c88cecec6",
+"label": "Yoruichi Shihōin",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Yoruichi Shihōin"
+],
+"what": "Yoruichi Shihouin stands in profile wearing traditional yellow robes against a warm sunset backdrop.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p97",
+"url": "https://static.wikia.nocookie.net/bleach/images/6/62/Ep246YoruichiShih%C5%8Din.png/revision/latest?cb=20231105202606&path-prefix=en",
+"source": "Fan wiki",
+"h": "481838313130324e",
+"label": "Yoruichi Shihōin",
+"episode": null,
+"size": [
+1400,
+1080
+],
+"colour": true,
+"who": [
+"Yoruichi Shihōin"
+],
+"what": "A close-up portrait of Yoruichi Shihouin looking forward with golden eyes and purple hair.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p98",
+"url": "https://static.wikia.nocookie.net/bleach/images/a/a4/Ep47YoruichiShih%C5%8Din.png/revision/latest?cb=20210411025958&path-prefix=en",
+"source": "Fan wiki",
+"h": "3e1e58f0781c0e98",
+"label": "Yoruichi Shihōin",
+"episode": null,
+"size": [
+524,
+781
+],
+"colour": true,
+"who": [
+"Yoruichi Shihōin"
+],
+"what": "Yoruichi Shihouin dashes forward in a white martial arts uniform with a sword at her side.",
+"shot": "action",
+"mood": "triumphant",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p99",
+"url": "https://static.wikia.nocookie.net/bleach/images/e/ef/BBSCacao_Society_Yoruichi.png/revision/latest?cb=20220530072351&path-prefix=en",
+"source": "Fan wiki",
+"h": "d716060b0d4e48c0",
+"label": "Yoruichi Shihōin",
+"episode": null,
+"size": [
+2261,
+1080
+],
+"colour": true,
+"who": [
+"Yoruichi Shihōin"
+],
+"what": "Yoruichi Shihouin leaps dynamically through the air with red and white battle gear amidst falling petals.",
+"shot": "action",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p100",
+"url": "https://static.wikia.nocookie.net/bleach/images/6/6a/BBSCaptain_Yoruichi.png/revision/latest?cb=20210423032604&path-prefix=en",
+"source": "Fan wiki",
+"h": "1b0b0bc3c7c7c7e7",
+"label": "Yoruichi Shihōin",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Yoruichi Shihōin"
+],
+"what": "Yoruichi Shihouin strikes a dynamic combat pose while wearing her captain haori over Shinigami robes.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p101",
+"url": "https://static.wikia.nocookie.net/bleach/images/7/73/BBSMachine_Society_Yoruichi.png/revision/latest?cb=20210201080222&path-prefix=en",
+"source": "Fan wiki",
+"h": "6e4646420e062361",
+"label": "Yoruichi Shihōin",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Yoruichi Shihōin"
+],
+"what": "Yoruichi Shihouin lunges forward in specialized combat armor with lightning crackling around her hands.",
+"shot": "action",
+"mood": "triumphant",
+"period": "Thousand-Year Blood War arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p102",
+"url": "https://static.wikia.nocookie.net/bleach/images/d/d4/BBSPast_Yoruichi.png/revision/latest?cb=20210506225226&path-prefix=en",
+"source": "Fan wiki",
+"h": "2727070f4f8f8f9b",
+"label": "Yoruichi Shihōin",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Yoruichi Shihōin"
+],
+"what": "Yoruichi Shihouin fights with glowing spiritual energy in her fists surrounded by sweeping motion lines.",
+"shot": "action",
+"mood": "triumphant",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p103",
+"url": "https://static.wikia.nocookie.net/bleach/images/3/3d/BBSSwimsuit_Yoruichi.png/revision/latest?cb=20210604060054&path-prefix=en",
+"source": "Fan wiki",
+"h": "ccc4c4cccede460c",
+"label": "Yoruichi Shihōin",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Yoruichi Shihōin"
+],
+"what": "Yoruichi Shihouin jumps joyfully on a sunny beach wearing a white bikini and yellow unbuttoned shirt.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p104",
+"url": "https://static.wikia.nocookie.net/bleach/images/2/2d/Byakuya_Kuchiki_Sh%C5%ABkei_Hakuteiken_%28ep252%29.png/revision/latest?cb=20220527005156&path-prefix=en",
+"source": "Fan wiki",
+"h": "8e8cccecf0f0f0e8",
+"label": "Byakuya Kuchiki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Byakuya Kuchiki"
+],
+"what": "Byakuya Kuchiki stands in the center of a glowing circular barrier releasing massive amounts of spiritual pressure.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p105",
+"url": "https://static.wikia.nocookie.net/bleach/images/1/1b/198Byakuya_slashes.png/revision/latest?cb=20220421015242&path-prefix=en",
+"source": "Fan wiki",
+"h": "1021644c5c989cdc",
+"label": "Byakuya Kuchiki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Byakuya Kuchiki"
+],
+"what": "Byakuya Kuchiki looks sternly back over his shoulder while a defeated enemy lies behind him.",
+"shot": "medium",
+"mood": "tense",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p106",
+"url": "https://static.wikia.nocookie.net/bleach/images/b/bc/BBSLost_Agent_Byakuya.png/revision/latest?cb=20210716174348&path-prefix=en",
+"source": "Fan wiki",
+"h": "1f1f17c39b9e8e8d",
+"label": "Byakuya Kuchiki",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Byakuya Kuchiki"
+],
+"what": "Byakuya Kuchiki poses dramatically in his captain uniform with swirling purple background energy.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p107",
+"url": "https://static.wikia.nocookie.net/bleach/images/b/ba/BBSNew_Year_Byakuya.png/revision/latest?cb=20220215204336&path-prefix=en",
+"source": "Fan wiki",
+"h": "b0b937332b2d6d15",
+"label": "Byakuya Kuchiki",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Byakuya Kuchiki"
+],
+"what": "Byakuya Kuchiki holds a traditional New Year paddle outdoors amidst golden flakes and festive decorations.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p108",
+"url": "https://static.wikia.nocookie.net/bleach/images/f/f5/BBSSenkei_Byakuya.png/revision/latest?cb=20210506225049&path-prefix=en",
+"source": "Fan wiki",
+"h": "0f0f0f8fcfcb8f9f",
+"label": "Byakuya Kuchiki",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Byakuya Kuchiki"
+],
+"what": "Byakuya Kuchiki wields his sword with thousands of petal-like blade fragments floating behind him.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p109",
+"url": "https://static.wikia.nocookie.net/bleach/images/0/0e/BBSShukei_Hakuteiken_Byakuya.png/revision/latest?cb=20200808152506&path-prefix=en",
+"source": "Fan wiki",
+"h": "cce860f0f0f48c8e",
+"label": "Byakuya Kuchiki",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": false,
+"who": [
+"Byakuya Kuchiki"
+],
+"what": "Byakuya Kuchiki stands surrounded by glowing white wings and spiritual energy.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Thousand-Year Blood War arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p110",
+"url": "https://static.wikia.nocookie.net/bleach/images/d/d0/BBSSpirit_Society_Byakuya.png/revision/latest?cb=20210402044546&path-prefix=en",
+"source": "Fan wiki",
+"h": "90b030322924224b",
+"label": "Byakuya Kuchiki",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Byakuya Kuchiki"
+],
+"what": "Byakuya Kuchiki wears an ornate dark and red traditional ceremonial robe while holding a red box.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p111",
+"url": "https://static.wikia.nocookie.net/bleach/images/8/83/BBSSwimsuit_Byakuya.png/revision/latest?cb=20230825071305&path-prefix=en",
+"source": "Fan wiki",
+"h": "3fecc6d6f3b3cacc",
+"label": "Byakuya Kuchiki",
+"episode": null,
+"size": [
+2312,
+1080
+],
+"colour": true,
+"who": [
+"Byakuya Kuchiki"
+],
+"what": "Byakuya Kuchiki stands shirtless with an open white shirt and purple swim trunks at a sunny beach.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p112",
+"url": "https://static.wikia.nocookie.net/bleach/images/5/58/Ep49ConfrontingMetastacia.png/revision/latest?cb=20210411044150&path-prefix=en",
+"source": "Fan wiki",
+"h": "c19030a0e0e0e6f0",
+"label": "Metastacia",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Metastacia"
+],
+"what": "A large multi-limbed Hollow crouches in the distance as figures stand watching in the foreground.",
+"shot": "wide",
+"mood": "dark",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p113",
+"url": "https://static.wikia.nocookie.net/bleach/images/3/37/Ep49Metastacia.png/revision/latest?cb=20200417002345&path-prefix=en",
+"source": "Fan wiki",
+"h": "f8f8ccc4f0b21e72",
+"label": "Metastacia",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Metastacia"
+],
+"what": "A terrifying multi-limbed Hollow with a mask and long red hair crawls toward the viewer.",
+"shot": "medium",
+"mood": "dark",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p114",
+"url": "https://static.wikia.nocookie.net/bleach/images/2/2a/Ep49MetastaciaAttacksRukia.png/revision/latest?cb=20210411044707&path-prefix=en",
+"source": "Fan wiki",
+"h": "87c7159f961d4d89",
+"label": "Metastacia",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Metastacia"
+],
+"what": "A Hollow leaps through the air with its arms outstretched and a terrifying painted mask.",
+"shot": "action",
+"mood": "tense",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p115",
+"url": "https://static.wikia.nocookie.net/bleach/images/f/f3/Ep49MetastaciaProfile.png/revision/latest?cb=20200417002206&path-prefix=en",
+"source": "Fan wiki",
+"h": "8434f8d074e4e61a",
+"label": "Metastacia",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Metastacia"
+],
+"what": "A close-up shot of the Hollow's grotesque orange and white mask with gaping black eye sockets.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p116",
+"url": "https://static.wikia.nocookie.net/bleach/images/8/8b/Ep49KaienConfrontsMetastacia.png/revision/latest?cb=20200417002317&path-prefix=en",
+"source": "Fan wiki",
+"h": "8ec0c1e0e07878e8",
+"label": "Metastacia",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Metastacia"
+],
+"what": "A Hollow's long red appendage stretches across the foreground toward a distant figure.",
+"shot": "medium",
+"mood": "tense",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p117",
+"url": "https://static.wikia.nocookie.net/bleach/images/6/65/Ep49KaienGrabsMetastacia.png/revision/latest?cb=20200419011140&path-prefix=en",
+"source": "Fan wiki",
+"h": "fcbc86c6cbebf2f2",
+"label": "Metastacia",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Metastacia"
+],
+"what": "A Soul Reaper fights fiercely against a monstrous Hollow amidst glowing energy.",
+"shot": "action",
+"mood": "tense",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p118",
+"url": "https://static.wikia.nocookie.net/bleach/images/1/1b/Ep49KaienSlashesMetastacia.png/revision/latest?cb=20200417002524&path-prefix=en",
+"source": "Fan wiki",
+"h": "6d696bd38736191d",
+"label": "Metastacia",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Metastacia"
+],
+"what": "A Soul Reaper swings their sword at a towering monstrous Hollow.",
+"shot": "action",
+"mood": "tense",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p119",
+"url": "https://static.wikia.nocookie.net/bleach/images/2/2d/Ep49MetastaciaDescribesProcess.png/revision/latest?cb=20200417002450&path-prefix=en",
+"source": "Fan wiki",
+"h": "6c697171713978f0",
+"label": "Metastacia",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Metastacia"
+],
+"what": "A macro close-up of the Hollow's mask detailing its nostrils and menacing teeth.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p120",
+"url": "https://static.wikia.nocookie.net/bleach/images/2/29/206Aizen%27s_appearance.png/revision/latest?cb=20220312231337&path-prefix=en",
+"source": "Fan wiki",
+"h": "2723233222323432",
+"label": "Sousuke Aizen",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sousuke Aizen"
+],
+"what": "Sousuke Aizen smiles gently while wearing glasses and his Soul Reaper captain uniform.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p121",
+"url": "https://static.wikia.nocookie.net/bleach/images/e/e0/203Aizen_reveals.png/revision/latest?cb=20220430035852&path-prefix=en",
+"source": "Fan wiki",
+"h": "c1c18130365a4c54",
+"label": "Sousuke Aizen",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sousuke Aizen"
+],
+"what": "Sousuke Aizen stands in front of a massive white dome structure and descending stairs.",
+"shot": "medium",
+"mood": "tense",
+"period": "Arrancar arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p122",
+"url": "https://static.wikia.nocookie.net/bleach/images/1/18/206Aizen_tells.png/revision/latest?cb=20220313023619&path-prefix=en",
+"source": "Fan wiki",
+"h": "afee9eeece9e9dbb",
+"label": "Sousuke Aizen",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sousuke Aizen"
+],
+"what": "A close-up of a blonde-haired character looking sideways with a serious expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Arrancar arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p123",
+"url": "https://static.wikia.nocookie.net/bleach/images/3/3c/278Aizen%2C_Gin%2C_and_Tosen_are_freed.png/revision/latest?cb=20220807020433&path-prefix=en",
+"source": "Fan wiki",
+"h": "8c94d269e9e8684c",
+"label": "Sousuke Aizen",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sousuke Aizen"
+],
+"what": "Sousuke Aizen stands outdoors in white Arrancar attire with his sword resting at his waist.",
+"shot": "medium",
+"mood": "tense",
+"period": "Arrancar arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p124",
+"url": "https://static.wikia.nocookie.net/bleach/images/d/dc/291Aizen_is_cut.png/revision/latest?cb=20220829161653&path-prefix=en",
+"source": "Fan wiki",
+"h": "27af66753030b0b1",
+"label": "Sousuke Aizen",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sousuke Aizen"
+],
+"what": "Sousuke Aizen looks forward with a splash of blood appearing near his shoulder.",
+"shot": "medium",
+"mood": "tense",
+"period": "Arrancar arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p125",
+"url": "https://static.wikia.nocookie.net/bleach/images/2/2d/293Aizen_defeats.png/revision/latest?cb=20220902042448&path-prefix=en",
+"source": "Fan wiki",
+"h": "72626a62f4f47163",
+"label": "Sousuke Aizen",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sousuke Aizen"
+],
+"what": "A battle scene features characters clashing amidst swirling ice and dark shadows.",
+"shot": "action",
+"mood": "tense",
+"period": "Arrancar arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p126",
+"url": "https://static.wikia.nocookie.net/bleach/images/e/ea/293Aizen_slashes.png/revision/latest?cb=20220902041244&path-prefix=en",
+"source": "Fan wiki",
+"h": "d696960400627353",
+"label": "Sousuke Aizen",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sousuke Aizen"
+],
+"what": "Sousuke Aizen draws his sword while an opponent is restrained with ropes.",
+"shot": "medium",
+"mood": "tense",
+"period": "Soul Society arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p127",
+"url": "https://static.wikia.nocookie.net/bleach/images/e/ee/307Aizen_slashes.png/revision/latest?cb=20220925195023&path-prefix=en",
+"source": "Fan wiki",
+"h": "19193931322b1b1e",
+"label": "Sousuke Aizen",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sousuke Aizen"
+],
+"what": "A character in white Arrancar attire unleashes a glowing blue energy attack from their hand.",
+"shot": "action",
+"mood": "tense",
+"period": "Arrancar arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p128",
+"url": "https://static.wikia.nocookie.net/bleach/images/f/fe/Ep299TogabitoShrieker.png/revision/latest?cb=20190414204156&path-prefix=en",
+"source": "Fan wiki",
+"h": "f0f0f05570707171",
+"label": "Shrieker",
+"episode": null,
+"size": [
+1664,
+1080
+],
+"colour": true,
+"who": [
+"Shrieker"
+],
+"what": "A large dark-clad figure with a white mask featuring vertical red slits stands silently.",
+"shot": "medium",
+"mood": "dark",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p129",
+"url": "https://static.wikia.nocookie.net/bleach/images/3/3c/Ep4ShriekerMocksRukia.png/revision/latest?cb=20210312064450&path-prefix=en",
+"source": "Fan wiki",
+"h": "800024646e525c78",
+"label": "Shrieker",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Shrieker"
+],
+"what": "A Hollow grabs a schoolgirl by the arm on a dark street at night.",
+"shot": "medium",
+"mood": "tense",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p130",
+"url": "https://static.wikia.nocookie.net/bleach/images/3/38/Ep5ShriekerDefeatedGate.png/revision/latest?cb=20210312074558&path-prefix=en",
+"source": "Fan wiki",
+"h": "f1f1f1f1f0e0e0e0",
+"label": "Shrieker",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Shrieker"
+],
+"what": "A bright beam of light erupts during a tense confrontation on a red-tinted background.",
+"shot": "action",
+"mood": "tense",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p131",
+"url": "https://static.wikia.nocookie.net/bleach/images/3/3e/Ep5ShriekerProfile.png/revision/latest?cb=20190720123052&path-prefix=en",
+"source": "Fan wiki",
+"h": "f8f2f3f3b7ad6560",
+"label": "Shrieker",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Shrieker"
+],
+"what": "A muscular grey Hollow with a skull mask charges forward on a city street.",
+"shot": "medium",
+"mood": "dark",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p132",
+"url": "https://static.wikia.nocookie.net/bleach/images/f/f6/Ep4SadoEvadesShrieker.png/revision/latest?cb=20190718160501&path-prefix=en",
+"source": "Fan wiki",
+"h": "c8e8f8bebeecfcfc",
+"label": "Shrieker",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": false,
+"who": [
+"Shrieker",
+"Yasutora Sado"
+],
+"what": "Yasutora Sado crouches indoors with a protective stance as debris flies around him.",
+"shot": "medium",
+"mood": "tense",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p133",
+"url": "https://static.wikia.nocookie.net/bleach/images/2/2f/Ep4ShriekerAmbushesRukia.png/revision/latest?cb=20210312064333&path-prefix=en",
+"source": "Fan wiki",
+"h": "70f8b8f064ccc8e9",
+"label": "Shrieker",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Shrieker"
+],
+"what": "A close-up of a character reacting in shock as a masked entity approaches.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p134",
+"url": "https://static.wikia.nocookie.net/bleach/images/6/6f/Ep5IchigoEngagesShrieker.png/revision/latest?cb=20210312074215&path-prefix=en",
+"source": "Fan wiki",
+"h": "1111181226866041",
+"label": "Shrieker",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Shrieker",
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki swings his large sword at a grey Hollow attacking him.",
+"shot": "action",
+"mood": "tense",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p135",
+"url": "https://static.wikia.nocookie.net/bleach/images/6/68/Ep5IchigoFightsShrieker.png/revision/latest?cb=20210312074319&path-prefix=en",
+"source": "Fan wiki",
+"h": "008011988c928565",
+"label": "Shrieker",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Shrieker",
+"Ichigo Kurosaki"
+],
+"what": "Ichigo Kurosaki blocks a Hollow's bite with his massive sword blade.",
+"shot": "medium",
+"mood": "tense",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p136",
+"url": "https://static.wikia.nocookie.net/bleach/images/1/1e/Ep4Y%C5%ABichiShibata.png/revision/latest?cb=20210312064420&path-prefix=en",
+"source": "Fan wiki",
+"h": "e3e0d0d0d0e0e0e0",
+"label": "Yūichi Shibata",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Yūichi Shibata"
+],
+"what": "A close-up of a small white pet parakeet with an orange cheek patch looking sad.",
+"shot": "close-up",
+"mood": "sad",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p137",
+"url": "https://static.wikia.nocookie.net/bleach/images/a/aa/Ep22Y%C5%ABichiShibata.png/revision/latest?cb=20210330211859&path-prefix=en",
+"source": "Fan wiki",
+"h": "a47cd2e1e1d1e162",
+"label": "Yūichi Shibata",
+"episode": null,
+"size": [
+921,
+814
+],
+"colour": true,
+"who": [
+"Yūichi Shibata"
+],
+"what": "A close-up portrait of a young boy with brown messy hair and large expressive eyes.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p138",
+"url": "https://static.wikia.nocookie.net/bleach/images/4/4b/Ep22SadoBringsY%C5%ABichiHome.png/revision/latest?cb=20210330211432&path-prefix=en",
+"source": "Fan wiki",
+"h": "e4db7b2fb4f0e974",
+"label": "Yūichi Shibata",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Yūichi Shibata",
+"Yasutora Sado"
+],
+"what": "A young Yasutora Sado carries a small boy sitting on his shoulders outdoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p139",
+"url": "https://static.wikia.nocookie.net/bleach/images/e/e7/Ep22SadoY%C5%ABichiHoriuchi.png/revision/latest?cb=20210330211602&path-prefix=en",
+"source": "Fan wiki",
+"h": "3fb6f4740e4c6c70",
+"label": "Yūichi Shibata",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Yūichi Shibata",
+"Yasutora Sado"
+],
+"what": "A young Yasutora Sado sits on a wooden ledge outdoors alongside other boys.",
+"shot": "medium",
+"mood": "calm",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p140",
+"url": "https://static.wikia.nocookie.net/bleach/images/5/50/Ep4Y%C5%ABichiWarnsSado.png/revision/latest?cb=20210312063352&path-prefix=en",
+"source": "Fan wiki",
+"h": "cf0f9ec4f4b4bddd",
+"label": "Yūichi Shibata",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Yūichi Shibata",
+"Yasutora Sado"
+],
+"what": "Yasutora Sado looks through a cage at a parakeet with a gentle expression.",
+"shot": "medium",
+"mood": "calm",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p141",
+"url": "https://static.wikia.nocookie.net/bleach/images/e/e1/Ep4SadoCatchesBeam.png/revision/latest?cb=20210312063427&path-prefix=en",
+"source": "Fan wiki",
+"h": "383c2e881a4d6487",
+"label": "Yūichi Shibata",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Yūichi Shibata",
+"Yasutora Sado"
+],
+"what": "Yasutora Sado lifts a heavy piece of furniture to protect a bird cage underneath during an indoor struggle.",
+"shot": "action",
+"mood": "tense",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p142",
+"url": "https://static.wikia.nocookie.net/bleach/images/2/27/Ep4SadoFeedsBird.png/revision/latest?cb=20210312063606&path-prefix=en",
+"source": "Fan wiki",
+"h": "382e2e2e4f4f4fce",
+"label": "Yūichi Shibata",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Yūichi Shibata",
+"Yasutora Sado"
+],
+"what": "Yasutora Sado sits on the ground outdoors protecting a bird cage while peers look on.",
+"shot": "medium",
+"mood": "calm",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p143",
+"url": "https://static.wikia.nocookie.net/bleach/images/f/fa/Ep5YuichiExplains.png/revision/latest?cb=20210312074359&path-prefix=en",
+"source": "Fan wiki",
+"h": "e4c4c4cc9c9c1e1e",
+"label": "Yūichi Shibata",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Yūichi Shibata",
+"Yasutora Sado"
+],
+"what": "Yasutora Sado stands outdoors in a floral shirt looking at a parakeet in a cage.",
+"shot": "medium",
+"mood": "calm",
+"period": "Substitute Shinigami arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Ichigo Kurosaki",
+"Rukia Kuchiki",
+"Kenpachi Zaraki",
+"Hollows",
+"Yoruichi Shihōin",
+"Byakuya Kuchiki",
+"Bounts",
+"Metastacia",
+"Sousuke Aizen",
+"Shrieker",
+"Yūichi Shibata"
+],
+"episodes": [],
+"general": true,
+"next": 144,
+"updated": "2026-12-14T04:51:23Z"
+}

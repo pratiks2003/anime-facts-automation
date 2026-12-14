@@ -1059,6 +1059,171 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p41",
+"url": "https://horemajo-anime.com/core_sys/images/contents/00000023/block/00000068/00000089.jpg",
+"source": "Official site",
+"h": "fbfbfbf3f3f6f7e7",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose",
+"Hariju Azumu"
+],
+"what": "Rose looks up in surprise while facing Hariju Azumu.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://horemajo-anime.com/core_sys/images/contents/00000023/block/00000068/00000090.jpg",
+"source": "Official site",
+"h": "c0e2e4e8e8f0b038",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose",
+"Hariju Azumu"
+],
+"what": "Hariju Azumu looks down tenderly with a flushed face close to Rose.",
+"shot": "close-up",
+"mood": "romantic",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://horemajo-anime.com/core_sys/images/contents/00000023/block/00000068/00000091.jpg",
+"source": "Official site",
+"h": "f0f0f0f0f0f4f0f0",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose",
+"Hariju Azumu"
+],
+"what": "Hariju Azumu places his hand on Rose's shoulder in front of a snowy window.",
+"shot": "medium",
+"mood": "tender",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://horemajo-anime.com/core_sys/images/contents/00000023/block/00000068/00000092.jpg",
+"source": "Official site",
+"h": "edeff7f3f9f9f9e3",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Rose blushes deeply with her eyes half-closed.",
+"shot": "close-up",
+"mood": "flustered",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://horemajo-anime.com/core_sys/images/contents/00000023/block/00000068/00000093.jpg",
+"source": "Official site",
+"h": "72f4f6fdfbfbfdff",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hariju Azumu"
+],
+"what": "Hariju Azumu gazes downward with a gentle, subdued expression.",
+"shot": "close-up",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.18,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://horemajo-anime.com/core_sys/images/contents/00000023/block/00000068/00000094.jpg",
+"source": "Official site",
+"h": "c6cef8f0f8d0dcf8",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Rose clutches her burning cheeks in tearful embarrassment.",
+"shot": "close-up",
+"mood": "flustered",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.48
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1069,9 +1234,10 @@
 "Rose Haha"
 ],
 "episodes": [
-10
+10,
+11
 ],
 "general": true,
-"next": 41,
-"updated": "2026-12-14T12:45:57Z"
+"next": 47,
+"updated": "2026-12-14T15:59:36Z"
 }

@@ -1,0 +1,2281 @@
+{
+"anime": "The Detective Is Already Dead Season 2",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/8AnNxEp733c/maxres1.jpg",
+"source": "AniList",
+"h": "382c1c180889efed",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Alicia"
+],
+"what": "Alicia sits up in bed looking startled with wide green eyes.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "text",
+"focus": [
+0.49,
+0.47
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/8AnNxEp733c/maxres2.jpg",
+"source": "AniList",
+"h": "dca52b6971739797",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Hel"
+],
+"what": "Hel glares forward with glowing red eyes in intense red lighting.",
+"shot": "close-up",
+"mood": "angry",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/8AnNxEp733c/maxres3.jpg",
+"source": "AniList",
+"h": "d8f0767070b2d4cc",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Close-up of Siesta looking forward with wide, emotional blue eyes.",
+"shot": "close-up",
+"mood": "emotional",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/8AnNxEp733c/maxresdefault.jpg",
+"source": "AniList",
+"h": "8484d4c4c4c86032",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Close-up of Siesta's face bathed in dim blue light as she looks ahead.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.47
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/a423881e081e53d0a4d07ac4f7cf00e2558cd9e9.jpg",
+"source": "Shikimori",
+"h": "f0f0b0b0e8e86068",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Siesta sits outdoors in a patio chair gently holding a teacup and saucer.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.36
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/3257486bfb50c9fb22e713ecdca1f11a1b3b3a82.jpg",
+"source": "Shikimori",
+"h": "236b73696969e9f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka"
+],
+"what": "Kimihiko Kimizuka stares in shock with wide eyes and his mouth slightly open.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/4294d1cf692292133c5f250bed11976bfbb6cd55.jpg",
+"source": "Shikimori",
+"h": "a7879a9b99092929",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka",
+"Nagisa Natsunagi"
+],
+"what": "Kimihiko Kimizuka turns his head to listen beside Nagisa Natsunagi.",
+"shot": "medium",
+"mood": "attentive",
+"period": "",
+"quality": "",
+"focus": [
+0.74,
+0.34
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/7280e18f65f6275b49867757bdf0b4c659d4532b.jpg",
+"source": "Shikimori",
+"h": "3317161c0ccececf",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi",
+"Kimihiko Kimizuka",
+"Siesta",
+"Charlotte Arisaka Anderson"
+],
+"what": "The group gathers in a spacious modern living room seated around the coffee table.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.48,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/07af8f2cb58d19ae4c19819d4a178777deef8680.jpg",
+"source": "Shikimori",
+"h": "1210587062520060",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Exterior view of a large two-story residential house flanked by lush green trees.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/0e7c86055d42c91b592485afeadd226293ef5663.jpg",
+"source": "Shikimori",
+"h": "7071613430501e0e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Siesta in a maid uniform drinks from a teacup with peaceful closed eyes.",
+"shot": "close-up",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/50fb22c0ec8dbdd471902b6259558f4c372cd65a.jpg",
+"source": "Shikimori",
+"h": "484862ccd6d355f3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Siesta",
+"Charlotte Arisaka Anderson"
+],
+"what": "Charlotte watches with mild concern as Siesta drinks tea beside her.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.76,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/a3488d43bd174da2c695cbead1b38bf7061cb239.jpg",
+"source": "Shikimori",
+"h": "73f1f1dcf3f6b7af",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Siesta in maid attire looks to the side with an open expression.",
+"shot": "close-up",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/84255d0bd86a2d09097c8c467a4834bbb6eb4b5e.jpg",
+"source": "Shikimori",
+"h": "0b33236b18060319",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Close-up of maid Siesta holding a teacup and saucer in her lap.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.44,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/69faedb71767bfd99f752802f58e71885428ef53.jpg",
+"source": "Shikimori",
+"h": "30313094c95313b3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Siesta",
+"Yui Saikawa",
+"Nagisa Natsunagi",
+"Kimihiko Kimizuka"
+],
+"what": "Maid Siesta is viewed from behind at the tea table as the others sit facing her.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/2335351f19b9d1e613bc4503efc9196a2c1d395c.jpg",
+"source": "Shikimori",
+"h": "2626666f76723c1c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka",
+"Siesta"
+],
+"what": "Kimihiko turns from the couch to address maid Siesta sitting across the room.",
+"shot": "wide",
+"mood": "conversational",
+"period": "",
+"quality": "",
+"focus": [
+0.68,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/140b084d5378cfec7a56ee3f2df99daa2eceeaf1.jpg",
+"source": "Shikimori",
+"h": "8c8d8d8f8d8ece72",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Charlotte Arisaka Anderson",
+"Yui Saikawa"
+],
+"what": "Charlotte and Yui sit listening in front of a flat-screen television.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/d049b7fa34268d748d38f7ca15f5b5be5b8e5858.jpg",
+"source": "Shikimori",
+"h": "070707131313491c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "Nagisa Natsunagi gazes downward in profile with a quiet, thoughtful expression.",
+"shot": "close-up",
+"mood": "pensive",
+"period": "",
+"quality": "",
+"focus": [
+0.43,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/636afe7a168c2b5d64d61c21ca217e512acbd410.jpg",
+"source": "Shikimori",
+"h": "59d8b1f171786868",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "Close-up of Nagisa Natsunagi's face showing her red eyes and soft gaze.",
+"shot": "close-up",
+"mood": "gentle",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/168e38ab2dd33f36b8ac6d58124b8a87e625a965.jpg",
+"source": "Shikimori",
+"h": "f0e8d4ccc4cce8e0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A teacup filled with dark tea rests on a saucer over a lace doily.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.56,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/f2cab27724af743f78094c106660fe4f1c95f4de.jpg",
+"source": "Shikimori",
+"h": "3434322a1a190902",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Maid Siesta looks down sadly with a downcast profile expression.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.46
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/3bc55b072f10df8fca869a4b7e1c0a54d82f162f.jpg",
+"source": "Shikimori",
+"h": "dae9d57c7e62680c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Siesta",
+"Charlotte Arisaka Anderson"
+],
+"what": "Charlotte stands by the tea table while maid Siesta sits quietly at the far end.",
+"shot": "wide",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.42,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/7b5bfec341b558988f8dd30cfa1e6a8f1e425660.jpg",
+"source": "Shikimori",
+"h": "c2e2a2a7d77767f6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka",
+"Siesta",
+"Nagisa Natsunagi",
+"Charlotte Arisaka Anderson"
+],
+"what": "The companions rest among ruined concrete structures under a cloudy sky.",
+"shot": "wide",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/650dd8da10036d91f3604a852aab21ca46329895.jpg",
+"source": "Shikimori",
+"h": "bb333376706065c7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "Nagisa Natsunagi crosses her arms and glances upward thoughtfully.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.53,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/c824ce51b2c41ba5ad018e98cbc87899cf7016b7.jpg",
+"source": "Shikimori",
+"h": "ce5f9b7bf13b3315",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Aerial perspective of a high school campus building overlooking the surrounding city.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/f90d23050e8fb015dca6b6f152a5a2c9bfe550d5.jpg",
+"source": "Shikimori",
+"h": "1ec8c9890932f6df",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka"
+],
+"what": "Students sit spaced apart at desks inside a brightly lit classroom.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/e839d1b3bb31f03f0b8a977085d0526649b6616b.jpg",
+"source": "Shikimori",
+"h": "cfcf9f9bfbb99918",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka"
+],
+"what": "Kimihiko Kimizuka rests on his back on the school roof with hands behind his head.",
+"shot": "medium",
+"mood": "relaxed",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/31204ef4ca5d05054ec39e84568db57416a12042.jpg",
+"source": "Shikimori",
+"h": "1617233313450446",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "Nagisa Natsunagi turns back with an open, wistful look bathed in golden evening light.",
+"shot": "close-up",
+"mood": "poignant",
+"period": "",
+"quality": "",
+"focus": [
+0.56,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/05d87757ff16023fa763010325dba9ac63079d19.jpg",
+"source": "Shikimori",
+"h": "3f8fafa9e9edefef",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi",
+"Kimihiko Kimizuka"
+],
+"what": "Nagisa and Kimihiko sit side by side against a low brick wall at sunset.",
+"shot": "wide",
+"mood": "intimate",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/9d363cd7d70788adcf592ea362341abbb1840bdc.jpg",
+"source": "Shikimori",
+"h": "317978786c6c6080",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "Extreme close-up of Nagisa's glowing eye illuminated by the warm colors of sunset.",
+"shot": "close-up",
+"mood": "dramatic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/00cfb19688c3c12880b80c81d2127e6ba5999803.jpg",
+"source": "Shikimori",
+"h": "e9e9f1303292b074",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "Nagisa Natsunagi flushes red with embarrassment and grits her teeth.",
+"shot": "close-up",
+"mood": "flustered",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/0b488f6ef891601e022347ee5d7f1f8e579ab30d.jpg",
+"source": "Shikimori",
+"h": "ebcbcac9c9ccc84d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka",
+"Nagisa Natsunagi"
+],
+"what": "Kimihiko Kimizuka and Nagisa Natsunagi walk together under a streetlamp at night.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.56,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/25cb170c0084b7ce81decee58a9b6f56728bface.jpg",
+"source": "Shikimori",
+"h": "2f07c3c1e0646340",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Exterior night view of an apartment complex with glowing walkway lights.",
+"shot": "setting",
+"mood": "quiet",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/e3176d40eeadde86101dcf721c3559a344e9f8be.jpg",
+"source": "Shikimori",
+"h": "646c7c7c38b87311",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Siesta",
+"Nagisa Natsunagi",
+"Kimihiko Kimizuka"
+],
+"what": "Kimihiko and Nagisa enter a dark tatami room where maid Siesta kneels by a single candle.",
+"shot": "wide",
+"mood": "eerie",
+"period": "",
+"quality": "",
+"focus": [
+0.46,
+0.56
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/ccbd6c336423c877d2a04d58233b66aa507e8e76.jpg",
+"source": "Shikimori",
+"h": "ccced696965633b2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "Nagisa Natsunagi gazes into a handheld mirror that frames her reflection.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.59,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/9/94/Siesta_Anime_2.png/revision/latest?cb=20210530030039",
+"source": "Fan wiki",
+"h": "1809141107010100",
+"label": "Siesta",
+"episode": null,
+"size": [
+561,
+1200
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Full-body artwork of Siesta posing in her monochrome detective dress.",
+"shot": "wide",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/8/8b/EP1_-_Siesta_with_her_school_outfit.png/revision/latest?cb=20211124041122",
+"source": "Fan wiki",
+"h": "b0d0ccb81416148c",
+"label": "Siesta",
+"episode": null,
+"size": [
+1919,
+4235
+],
+"colour": true,
+"who": [
+"Siesta",
+"Nagisa Natsunagi"
+],
+"what": "Nagisa Natsunagi walks along a sidewalk, shown from the neck down.",
+"shot": "medium",
+"mood": "casual",
+"period": "",
+"quality": "",
+"focus": [
+0.48,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/2/20/Charlotte_and_SiestaS1E4.jpg/revision/latest?cb=20240604140016",
+"source": "Fan wiki",
+"h": "181c83c7d7f3d1e9",
+"label": "Siesta",
+"episode": null,
+"size": [
+1646,
+1920
+],
+"colour": true,
+"who": [
+"Siesta",
+"Charlotte Arisaka Anderson"
+],
+"what": "Siesta gently touches blonde-haired Charlotte Arisaka Anderson's head as she sleeps.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/9/91/Daily_Siesta_uses_musket_%28Ep1%29.jpg/revision/latest?cb=20221119230413",
+"source": "Fan wiki",
+"h": "b9c6e66c5b4aab2b",
+"label": "Siesta",
+"episode": null,
+"size": [
+1536,
+1763
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Siesta stands in an aircraft aisle holding a long silver weapon.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/6/62/Phone_Case_Siesta_Tantei_wa_Mou_Shindeiru.jpg/revision/latest?cb=20221220102030",
+"source": "Fan wiki",
+"h": "e7e4cccccececc34",
+"label": "Siesta",
+"episode": null,
+"size": [
+1522,
+1536
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "A smartphone screen displaying Siesta's character profile and images.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/7/7b/Pillow_Case_-_Siesta.jpg/revision/latest?cb=20220904083302",
+"source": "Fan wiki",
+"h": "3333373f5b377666",
+"label": "Siesta",
+"episode": null,
+"size": [
+1305,
+2048
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Siesta in her detective outfit next to someone wrapped in a pink towel.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/f/fc/SiestaS1E6.jpg/revision/latest?cb=20240605090235",
+"source": "Fan wiki",
+"h": "1b1a1e1c3ce2e4d4",
+"label": "Siesta",
+"episode": null,
+"size": [
+1588,
+1920
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Siesta sits indoors wearing a white hoodie and bandages on her leg.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/f/f2/Siesta_Bikini_Ep05.jpg/revision/latest?cb=20240511180724",
+"source": "Fan wiki",
+"h": "1838e8993a7b6333",
+"label": "Siesta",
+"episode": null,
+"size": [
+1921,
+2121
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Siesta poses in a striped bikini and a white sun hat outdoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/0/03/Nagisa_Natsunagi_Sea_Bikini.jpg/revision/latest?cb=20240511184425",
+"source": "Fan wiki",
+"h": "0393336662321411",
+"label": "Nagisa Natsunagi",
+"episode": null,
+"size": [
+1792,
+4096
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "Nagisa Natsunagi in a red bikini and white cover-up holds sandals on a beach.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/a/a8/Nagisa_Natsunagi_Ep_07.jpg/revision/latest?cb=20240511184620",
+"source": "Fan wiki",
+"h": "68b171c125b1f323",
+"label": "Nagisa Natsunagi",
+"episode": null,
+"size": [
+800,
+1141
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "Nagisa Natsunagi wears a white t-shirt with sunglasses on a sunny deck.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/2/22/Yui_and_Nagisa_-_Ilustration_Anime.jpg/revision/latest?cb=20240511184549",
+"source": "Fan wiki",
+"h": "9492270f0bb33afe",
+"label": "Nagisa Natsunagi",
+"episode": null,
+"size": [
+809,
+1129
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi",
+"Yui Saikawa"
+],
+"what": "Two girls in swimsuits pose together indoors.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/e/eb/Nagisa_Anime_2.png/revision/latest?cb=20210530030111",
+"source": "Fan wiki",
+"h": "78f8b0e878397169",
+"label": "Nagisa Natsunagi",
+"episode": null,
+"size": [
+561,
+1200
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "A school uniform skirt and legs seen from the side.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/0/04/EP2_-_Nagisa_showing_her_attractive_clothes.png/revision/latest?cb=20211127090612",
+"source": "Fan wiki",
+"h": "1112313397fbf1f3",
+"label": "Nagisa Natsunagi",
+"episode": null,
+"size": [
+1920,
+3148
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "Nagisa Natsunagi stands in a room wearing a white top and dark shorts.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/2/27/EP10_-_Nagisa_in_her_sick_bed.png/revision/latest?cb=20210907061940",
+"source": "Fan wiki",
+"h": "94b494a7b3f36b68",
+"label": "Nagisa Natsunagi",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "A white bed sheet with sunlight casting shadows across it.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/c/cc/BD-DVD_-_Nagisa_and_Yui_Tobogan_Pool.jpg/revision/latest?cb=20240511190327",
+"source": "Fan wiki",
+"h": "9e166d654c4bc293",
+"label": "Nagisa Natsunagi",
+"episode": null,
+"size": [
+2000,
+1414
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi",
+"Yui Saikawa"
+],
+"what": "Two girls in swimsuits playing in water with splashes.",
+"shot": "group",
+"mood": "funny",
+"period": "",
+"quality": "watermark",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/0/07/EP10_-_Chameleon_catching_Nagisa.png/revision/latest?cb=20210907061942",
+"source": "Fan wiki",
+"h": "9cccc8c8d8dcd4f4",
+"label": "Nagisa Natsunagi",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi",
+"Chameleon"
+],
+"what": "Chameleon in a tuxedo stands next to someone wrapped by a giant tentacle.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p51",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/4/42/Kimihiko_Anime_2.png/revision/latest?cb=20210530030058",
+"source": "Fan wiki",
+"h": "0111170f01010101",
+"label": "Kimihiko Kimizuka",
+"episode": null,
+"size": [
+561,
+1200
+],
+"colour": false,
+"who": [
+"Kimihiko Kimizuka"
+],
+"what": "Kimihiko Kimizuka's torso in a black suit with hands in pockets.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/0/0e/EP10_-_Kimihiko_and_Yui_investigating.png/revision/latest?cb=20210907061940",
+"source": "Fan wiki",
+"h": "3131307058d93c3c",
+"label": "Kimihiko Kimizuka",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka",
+"Nagisa Natsunagi"
+],
+"what": "Kimihiko Kimizuka in a suit looks thoughtfully while Nagisa Natsunagi stands beside him.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p53",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/6/6f/EP10_-_Kimihiko_looking_at_Yui_and_Nagisa_in_water.png/revision/latest?cb=20210907061941",
+"source": "Fan wiki",
+"h": "dc9cdcdcdccc74b8",
+"label": "Kimihiko Kimizuka",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka"
+],
+"what": "People swimming in a bright blue resort pool seen from a distance.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p54",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/7/74/EP10_-_Kimihiko_runs_into_Charl.png/revision/latest?cb=20210907061939",
+"source": "Fan wiki",
+"h": "363e3e7666ce3cfc",
+"label": "Kimihiko Kimizuka",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka",
+"Charlotte Arisaka Anderson"
+],
+"what": "Kimihiko Kimizuka looks at blonde-haired Charlotte Arisaka Anderson by the ocean.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p55",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/3/3e/EP10_-_Kimihiko_talking_with_Charl.png/revision/latest?cb=20210907061940",
+"source": "Fan wiki",
+"h": "68686858586d483a",
+"label": "Kimihiko Kimizuka",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka",
+"Charlotte Arisaka Anderson"
+],
+"what": "Kimihiko Kimizuka and Charlotte Arisaka Anderson stand on a ship deck overlooking the sea.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p56",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/a/a6/EP10_-_Kimizuka_and_Yui_with_Nagisa_on_shipboard.png/revision/latest?cb=20210907061939",
+"source": "Fan wiki",
+"h": "01c76171d9919191",
+"label": "Kimihiko Kimizuka",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka",
+"Yui Saikawa"
+],
+"what": "Yui Saikawa wearing a white hat and eyepatch stands near Kimihiko Kimizuka outdoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p57",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/7/78/EP10_-_Nagisa_and_Kimihiko_having_dinner_together.png/revision/latest?cb=20210907061940",
+"source": "Fan wiki",
+"h": "860606868f8f0e8c",
+"label": "Kimihiko Kimizuka",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka"
+],
+"what": "A hand holding a fork up against a warm background.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p58",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/5/5a/EP9_-_Kimihiko_and_Charlotte_observe.png/revision/latest?cb=20210831090422",
+"source": "Fan wiki",
+"h": "88181868ac080a8e",
+"label": "Kimihiko Kimizuka",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka",
+"Charlotte Arisaka Anderson"
+],
+"what": "Kimihiko Kimizuka and Charlotte Arisaka Anderson hold firearms ready for action.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p59",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/c/ca/Yui_Anime_%28Idol%29.png/revision/latest?cb=20210522025005",
+"source": "Fan wiki",
+"h": "3030301010100000",
+"label": "Yui Saikawa",
+"episode": null,
+"size": [
+696,
+1200
+],
+"colour": true,
+"who": [
+"Yui Saikawa"
+],
+"what": "Yui Saikawa in a pink frilled idol outfit posing dynamically.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p60",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/5/56/Ogdesign_yui.jpg/revision/latest?cb=20210125181108",
+"source": "Fan wiki",
+"h": "99aba92d1a12962b",
+"label": "Yui Saikawa",
+"episode": null,
+"size": [
+1335,
+1000
+],
+"colour": true,
+"who": [
+"Yui Saikawa"
+],
+"what": "Character design sheet showing Yui Saikawa in various poses and outfits.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p61",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/0/07/Charades_yui.jpg/revision/latest?cb=20210120133440",
+"source": "Fan wiki",
+"h": "f210381858989818",
+"label": "Yui Saikawa",
+"episode": null,
+"size": [
+1280,
+800
+],
+"colour": true,
+"who": [
+"Yui Saikawa"
+],
+"what": "Character reference sheet for Yui Saikawa with icons and text.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p62",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/9/91/Tantei_V1-08.jpg/revision/latest?cb=20210524225216",
+"source": "Fan wiki",
+"h": "1c16969f13381861",
+"label": "Yui Saikawa",
+"episode": null,
+"size": [
+1443,
+2048
+],
+"colour": false,
+"who": [
+"Yui Saikawa",
+"Nagisa Natsunagi"
+],
+"what": "Manga panels showing Nagisa Natsunagi reacting with different expressions.",
+"shot": "",
+"mood": "funny",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p63",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/0/05/Charlotte_Anime_2.png/revision/latest?cb=20210530030126",
+"source": "Fan wiki",
+"h": "11100c0c08090101",
+"label": "Charlotte Arisaka Anderson",
+"episode": null,
+"size": [
+561,
+1200
+],
+"colour": true,
+"who": [
+"Charlotte Arisaka Anderson"
+],
+"what": "Lower body shot of Charlotte Arisaka Anderson wearing a white blouse and red pleated skirt.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p64",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/c/c0/The_Detective_Is_Already_Dead_official_art_-_Siesta_%26_Charlotte.png/revision/latest?cb=20240511182852",
+"source": "Fan wiki",
+"h": "8486879696d6d6f6",
+"label": "Charlotte Arisaka Anderson",
+"episode": null,
+"size": [
+802,
+1120
+],
+"colour": true,
+"who": [
+"Charlotte Arisaka Anderson",
+"Siesta"
+],
+"what": "Siesta and blonde-haired Charlotte Arisaka Anderson stand together in blue bikinis.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p65",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/2/2d/Ogdesign_charlotte.jpg/revision/latest?cb=20210125181050",
+"source": "Fan wiki",
+"h": "3a029716882e3a19",
+"label": "Charlotte Arisaka Anderson",
+"episode": null,
+"size": [
+1328,
+1000
+],
+"colour": true,
+"who": [
+"Charlotte Arisaka Anderson"
+],
+"what": "Character art sheet for Charlotte Arisaka Anderson showing multiple angles and outfits.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p66",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/f/fc/Charades_charlotte.jpg/revision/latest?cb=20210120133433",
+"source": "Fan wiki",
+"h": "81b9b96864b0b871",
+"label": "Charlotte Arisaka Anderson",
+"episode": null,
+"size": [
+1280,
+800
+],
+"colour": true,
+"who": [
+"Charlotte Arisaka Anderson"
+],
+"what": "Character reference panel for Charlotte Arisaka Anderson with Japanese text and portraits.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p67",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/5/5e/Tantei_V1-12.jpg/revision/latest?cb=20210524225338",
+"source": "Fan wiki",
+"h": "38180c1f1b9bd415",
+"label": "Charlotte Arisaka Anderson",
+"episode": null,
+"size": [
+1443,
+2048
+],
+"colour": false,
+"who": [
+"Charlotte Arisaka Anderson",
+"Alicia"
+],
+"what": "Alicia wearing a dark tactical bodysuit holding a weapon.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p68",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/7/7e/Tantei_V3-01.jpg/revision/latest?cb=20210524231453",
+"source": "Fan wiki",
+"h": "1b5b26361645fffe",
+"label": "Charlotte Arisaka Anderson",
+"episode": null,
+"size": [
+1443,
+2048
+],
+"colour": true,
+"who": [
+"Charlotte Arisaka Anderson"
+],
+"what": "Charlotte Arisaka Anderson with pink hair and a pink shirt looking forward with Japanese text overlay.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p69",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/a/a6/Tantei_V3-10.jpg/revision/latest?cb=20210524231619",
+"source": "Fan wiki",
+"h": "0010180830310504",
+"label": "Charlotte Arisaka Anderson",
+"episode": null,
+"size": [
+1443,
+2048
+],
+"colour": false,
+"who": [
+"Charlotte Arisaka Anderson"
+],
+"what": "Monochrome panel showing Charlotte Arisaka Anderson's face and a small charm.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p70",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/2/24/Alicia_Anime.jpg/revision/latest?cb=20210520132919",
+"source": "Fan wiki",
+"h": "0c0e0f26260e0616",
+"label": "Alicia",
+"episode": null,
+"size": [
+1440,
+2112
+],
+"colour": true,
+"who": [
+"Alicia"
+],
+"what": "Alicia standing in a blue and white frilled maid dress with striped stockings.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p71",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/d/dc/Alicia_LN_Sketch.jpg/revision/latest?cb=20210517190400",
+"source": "Fan wiki",
+"h": "0c0607210b4f0e0c",
+"label": "Alicia",
+"episode": null,
+"size": [
+1046,
+2048
+],
+"colour": true,
+"who": [
+"Alicia"
+],
+"what": "Sketch-style illustration of Alicia in a frilled dress with long pink hair.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p72",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/a/ac/Alicia_LN.jpg/revision/latest?cb=20210514210116",
+"source": "Fan wiki",
+"h": "c7431713230b0b09",
+"label": "Alicia",
+"episode": null,
+"size": [
+498,
+964
+],
+"colour": true,
+"who": [
+"Alicia"
+],
+"what": "Alicia wearing a trench coat over a blue frilled maid dress.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p73",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/4/4d/Charades_Alicia.jpg/revision/latest?cb=20210520122545",
+"source": "Fan wiki",
+"h": "d019181cec5c5850",
+"label": "Alicia",
+"episode": null,
+"size": [
+1200,
+750
+],
+"colour": true,
+"who": [
+"Alicia"
+],
+"what": "A character design sheet featuring Alicia in different poses and expressions.",
+"shot": "",
+"mood": "calm",
+"period": "",
+"quality": "collage",
+"focus": [
+0.25,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p74",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/8/88/Ep7-2.jpg/revision/latest?cb=20210812101706",
+"source": "Fan wiki",
+"h": "4d440db9b8785458",
+"label": "Alicia",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Alicia"
+],
+"what": "A close-up of Alicia looking surprised with a red flower in the foreground.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p75",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/b/b5/Ep8-1%271.jpg/revision/latest?cb=20210823065120",
+"source": "Fan wiki",
+"h": "c8c0c1e035b921f2",
+"label": "Alicia",
+"episode": null,
+"size": [
+3840,
+2160
+],
+"colour": true,
+"who": [
+"Alicia",
+"Siesta"
+],
+"what": "Alicia leans over a table to talk to Siesta who is sitting and looking at her.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p76",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/6/64/Ep8-6.1.jpg/revision/latest?cb=20210823064432",
+"source": "Fan wiki",
+"h": "cfc7ed99d85854d4",
+"label": "Alicia",
+"episode": null,
+"size": [
+3840,
+2160
+],
+"colour": true,
+"who": [
+"Alicia"
+],
+"what": "Alicia looks down with a concerned or sad expression.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p77",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/1/12/Ep8-7.jpg/revision/latest?cb=20210823064343",
+"source": "Fan wiki",
+"h": "b737333b3c3d393d",
+"label": "Alicia",
+"episode": null,
+"size": [
+3840,
+2160
+],
+"colour": true,
+"who": [
+"Alicia",
+"Kimihiko Kimizuka"
+],
+"what": "Kimihiko Kimizuka stands by a bed while Alicia sits on it looking at him.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p78",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000025/block/00000077/00000096.jpg",
+"source": "Official site",
+"h": "1c1c343d7cf1d193",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka"
+],
+"what": "Kimihiko Kimizuka is in a bathtub looking upwards.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p79",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000025/block/00000077/00000097.jpg",
+"source": "Official site",
+"h": "f4f4f4f0f8f3e7ee",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "A close-up of Siesta looking forward with a serious expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p80",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000025/block/00000077/00000098.jpg",
+"source": "Official site",
+"h": "3838313434343617",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A girl with long light blue hair in a traditional outfit looks over her shoulder.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p81",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000025/block/00000077/00000099.jpg",
+"source": "Official site",
+"h": "6f6fd7d797b7b77f",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Scarlet"
+],
+"what": "Scarlet stands outdoors with a gentle smile.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p82",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000025/block/00000077/00000100.jpg",
+"source": "Official site",
+"h": "f1f3f07072160e0e",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A pale-haired man with a serious expression looks directly at the camera.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p83",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000025/block/00000077/00000101.jpg",
+"source": "Official site",
+"h": "869c9981d9591a99",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Siesta aims a large musket rifle forward in a dark environment.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Siesta",
+"Nagisa Natsunagi",
+"Kimihiko Kimizuka",
+"Yui Saikawa",
+"Charlotte Arisaka Anderson",
+"Alicia"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 84,
+"updated": "2026-12-14T13:04:18Z"
+}

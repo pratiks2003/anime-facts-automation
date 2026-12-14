@@ -1,0 +1,998 @@
+{
+"anime": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/BJXBr_aFF8s/maxres1.jpg",
+"source": "AniList",
+"h": "f0f0f0d8eccdcdbb",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A terrified young man screams with wide, bulging eyes and sweat dripping down his face.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/BJXBr_aFF8s/maxres2.jpg",
+"source": "AniList",
+"h": "37e3eb722221131e",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A rugged man with an eyepatch lunges forward fiercely to throw a punch.",
+"shot": "medium",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.67,
+0.54
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/BJXBr_aFF8s/maxres3.jpg",
+"source": "AniList",
+"h": "43627268697070f0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A minimalistic cartoon doodle of a happy white dog with dot eyes and an open mouth.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.56,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/BJXBr_aFF8s/maxresdefault.jpg",
+"source": "AniList",
+"h": "65e1e0e2e0e52565",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Chibi illustration of a blonde warrior girl laughing happily alongside her companion.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "cover",
+"focus": [
+0.9,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/de640d1a47233dd4d3d0b47bf556975936a1a4ea.jpg",
+"source": "Shikimori",
+"h": "08c7c7e4a7cedccc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired boy rests sitting cross-legged on a grassy hill with eyes closed peacefully.",
+"shot": "medium",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/f9505027ba22ab17061e1fee0c5632132a28a468.jpg",
+"source": "Shikimori",
+"h": "85b0a1b8f8a9e1f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Wide scenic view of a sprawling fantasy city surrounded by massive stone defensive walls and rivers.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/dd774e75a03e47dfd507686c795cf3557ab8f83e.jpg",
+"source": "Shikimori",
+"h": "9ce0c3c6c6a72561",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Rustic European-style townhouses and stone architecture under a clear sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/d15f21eb3df56164075207a7dea471399dd74443.jpg",
+"source": "Shikimori",
+"h": "70e0e0c3870f3e74",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up of a freshly baked golden croissant.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/1544c1a657a51557f2bc1e3337ed9c29eea9c756.jpg",
+"source": "Shikimori",
+"h": "cab8fafafa959d31",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A baker in a white chef uniform stands behind a wooden stall counter packed with fresh bread and pastries.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/43a2265d4b86821733977d8a1ba8ceaae0373af4.jpg",
+"source": "Shikimori",
+"h": "3030f0f0f1f1f1f3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy happily chews on a freshly baked croissant with stuffed cheeks.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/9eb2b4a551aa0efcf53f762172581fe9a1c45836.jpg",
+"source": "Shikimori",
+"h": "18d8d8c8c8c8f0f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A baker wearing a chef hat looks forward with a wide, blank expression.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.51
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/b0ae04692183546e9b0a975c1e27cb1bb40ad367.jpg",
+"source": "Shikimori",
+"h": "9fdbd9496d656767",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "High-angle overhead view of a colorful market street lined with shop awnings and walking pedestrians.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/ffc971935215260541cff0e3e3f69ed970d26905.jpg",
+"source": "Shikimori",
+"h": "9b8fcdf0f4b1b4b4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy wearing a tiny top hat walks through town carrying a paper grocery bag, snacks, and a pink balloon dog.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.46,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/1e5fcd41df3c86675b8217160a2e5f0132338370.jpg",
+"source": "Shikimori",
+"h": "f0b0f0f0f0f0e0e0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young brown-haired boy looks extremely startled and nervous, holding a bag.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/0899c961123c759d0a2652bf60630ca763183336.jpg",
+"source": "Shikimori",
+"h": "8180000031393464",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired boy smiles eagerly while carrying a sack over his shoulder through the city.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/3086614c40338481126208267e16c6f9afb37626.jpg",
+"source": "Shikimori",
+"h": "3e5fc58494940404",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy and a dark-haired girl look alarmed inside a dark alley illuminated by purple lighting.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/fd39a7cc5127c1e53b3be771a4462a5e477d624c.jpg",
+"source": "Shikimori",
+"h": "8c8ce4e4646c7c6a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A muscular thug pins a boy against an alley wall with a powerful kick.",
+"shot": "action",
+"mood": "violent",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/9cdbddfabf318bd8e776059ecd0a3ecf1cff7107.jpg",
+"source": "Shikimori",
+"h": "f3c5c4e1f1717556",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired girl panics and screams in shock beside a screaming man.",
+"shot": "close-up",
+"mood": "panicked",
+"period": "",
+"quality": "",
+"focus": [
+0.72,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/3e9f572466336fb5af9316f758f2290c8dde2a3b.jpg",
+"source": "Shikimori",
+"h": "3939cdcd4f7431b4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A bruised and beaten boy stares in horror as an angry man violently assaults him with punches.",
+"shot": "action",
+"mood": "violent",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.47
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/6fb0e493556bea299c560ed6794a8d7a7dea9339.jpg",
+"source": "Shikimori",
+"h": "f4a725014929e7ee",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "View of weathered tiled rooftops and a narrow church steeple in a fantasy city.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/14cd57130d4cb71c6b1d6d5cab17e2885680a604.jpg",
+"source": "Shikimori",
+"h": "07a1c9c9cccccccc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy and a dark-haired girl stand side by side wearing deadpan, bewildered expressions.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.61,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/f8bb1fd2c6859e49c5038373f95ef8120f795584.jpg",
+"source": "Shikimori",
+"h": "604052cc65646464",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy and a dark-haired girl stand together in a courtyard framed by rustic European town buildings.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.49,
+0.58
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/bca072de21fe26fd044e69e7ac5bb6677ab540e4.jpg",
+"source": "Shikimori",
+"h": "edc9c9c951514c0f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A pink-haired girl leans against a brick building on a paved street as someone peers from behind the corner.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.46,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/32038ffb372dcc01110a9178eba06c6f8c983182.jpg",
+"source": "Shikimori",
+"h": "f8fefaf85c597161",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A pink-haired girl grins excitedly with sparkling golden star eyes.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.67,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/aff767cb8f445da9ca33dfefa469258fb4077f07.jpg",
+"source": "Shikimori",
+"h": "787878783818181c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young woman with bright pink hair smiles pleasantly against a sunny brick wall background.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.72,
+0.46
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/232758a3a322382c3de037c02f540b3bcfc8f3e7.jpg",
+"source": "Shikimori",
+"h": "3b7b7bdbbe3e3e3e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A pink-haired girl gestures toward the reception counter of an adventurer guild while a young boy watches.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/d7dfccdf156c6de66d1c0ac2a5ffd0b483c3f5c4.jpg",
+"source": "Shikimori",
+"h": "c2d3b3b3b3b3a333",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A menacing bald thug smirks wickedly beside a companion holding a battle axe.",
+"shot": "close-up",
+"mood": "sinister",
+"period": "",
+"quality": "",
+"focus": [
+0.61,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/60f84cddd7f9136a47d60d0882878222ac101b89.jpg",
+"source": "Shikimori",
+"h": "4840686020222227",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two sketchy thugs grin maliciously leaning over a wooden counter with their weapons ready.",
+"shot": "medium",
+"mood": "sinister",
+"period": "",
+"quality": "",
+"focus": [
+0.64,
+0.53
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/ee4ffc64b983bff44a27932e060738076431549e.jpg",
+"source": "Shikimori",
+"h": "84a4070b41421212",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A large intimidating mob of thugs confronts a young boy and girl standing in front of them.",
+"shot": "group",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/9930ea049bc7bfdd0ba015bcfead126118e92ee8.jpg",
+"source": "Shikimori",
+"h": "80a0a0b078580283",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up of the lower face of a blonde girl smirking confidently in the shadows.",
+"shot": "close-up",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.47
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/ba82e9e853c46a1e8911c9976781abef8cde5c0d.jpg",
+"source": "Shikimori",
+"h": "9190109080001013",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Close-up of a gloved hand firmly gripping the hilt of a sheathed sword.",
+"shot": "object",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/98654a47eaff65863887c7d2d566b97ce0469711.jpg",
+"source": "Shikimori",
+"h": "c0e06062234ac070",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two distant figures stand facing each other in a paved town street between tall buildings.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.56,
+0.53
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/eafb484c789f369643959cf6efa76319fce68151.jpg",
+"source": "Shikimori",
+"h": "31e466e6e2e1e1e1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A blonde warrior girl with green eyes and red-and-white armor glares sternly to the side.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.53,
+0.47
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/3970cad0bd7a2b366ee5fb856fe7d4312eb00cef.jpg",
+"source": "Shikimori",
+"h": "f8bcd9ddc8f4b5a8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A fierce blonde swordswoman swings her blade down to attack a roaring reptilian beast.",
+"shot": "action",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.68,
+0.46
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://static.wikia.nocookie.net/chiifuyo/images/b/b8/Lily_Flambert.png/revision/latest?cb=20260610174910",
+"source": "Fan wiki",
+"h": "0101011131010101",
+"label": "Lily Flambert",
+"episode": null,
+"size": [
+500,
+760
+],
+"colour": true,
+"who": [
+"Lily Flambert"
+],
+"what": "A character reference sheet displays Lily Flambert in her red and white armor outfit.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "merch",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://static.wikia.nocookie.net/chiifuyo/images/0/08/Margaret_Ells.png/revision/latest?cb=20260610174927",
+"source": "Fan wiki",
+"h": "1101090900010109",
+"label": "Margaret Ells",
+"episode": null,
+"size": [
+500,
+801
+],
+"colour": true,
+"who": [
+"Margaret Ells"
+],
+"what": "A character reference sheet shows Margaret Ells in her detailed dark armor and outfit.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "merch",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/wordpress/wp-content/uploads/9f570c48b58499e818f651c0040805bc.jpg",
+"source": "Official site",
+"h": "163626ce16262551",
+"label": "",
+"episode": 10,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A group of anime characters stands together looking into the distance against a sunset sky.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/wordpress/wp-content/uploads/6b9ed1d3fabf1165f96d3210ed7a0886.jpg",
+"source": "Official site",
+"h": "7171717131694d70",
+"label": "",
+"episode": 10,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A smiling pink-haired woman with braided hair looks forward warmly.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/wordpress/wp-content/uploads/00518427c09af41004dfe88316130ae2.jpg",
+"source": "Official site",
+"h": "f4f6323b7bfab978",
+"label": "",
+"episode": 10,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A shocked purple creature holds its head in panic amidst a surreal background of shadowy hands.",
+"shot": "medium",
+"mood": "terrified",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Lily Flambert",
+"Margaret Ells",
+"Rain Garland",
+"Mirabelle",
+"Nina",
+"Elsia Zola"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 40,
+"updated": "2026-12-14T13:11:42Z"
+}

@@ -1,0 +1,1077 @@
+{
+"anime": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/hGRtocAh3iw/maxres1.jpg",
+"source": "AniList",
+"h": "5b3991d9ecf4f8d8",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A bare hand reaches out to touch a white-gloved hand extended toward it.",
+"shot": "close-up",
+"mood": "gentle",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/hGRtocAh3iw/maxres2.jpg",
+"source": "AniList",
+"h": "fcffefefefc79e06",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Hariju Azumu"
+],
+"what": "Hariju Azumu stares intently forward with a serious and focused expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.42,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/hGRtocAh3iw/maxres3.jpg",
+"source": "AniList",
+"h": "bcbc383878daccd8",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Rose looks startled and flustered with wide green eyes and open mouth.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/hGRtocAh3iw/maxresdefault.jpg",
+"source": "AniList",
+"h": "a6a6f2f2f2e3e3d1",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Rose looks up in shock with blushing cheeks and wide eyes.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "text",
+"focus": [
+0.83,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/2099b2ba05424db583741b6d680fcb54878e3b54.jpg",
+"source": "Shikimori",
+"h": "5edede9cba343434",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Rose pulls her dark patterned hood over her head and glances sideways.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.15,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/a8e16a437cd76036bc58d06ef1e5b75ccd95a50b.jpg",
+"source": "Shikimori",
+"h": "0011080800070607",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A small rowboat floats moored by a wooden pier on a calm lake at sunrise.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.41,
+0.54
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/e54f9a37e5e64d2b37ec8832ad22b24f9cdf4901.jpg",
+"source": "Shikimori",
+"h": "f0f0696878f8dcfe",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Rose eats a cabbage leaf inside her dimly lit cottage while wearing her hood.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.66,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/7feeb5bcd590052a9ce0e8a64c0f17d1fd51be04.jpg",
+"source": "Shikimori",
+"h": "fcfcfcfcfcfcfc7e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Rose looks through the window as a rowboat crosses the lake outside.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/7a7a35ebd21d0c75e2f1ad8f8e3d63b8411e8903.jpg",
+"source": "Shikimori",
+"h": "88b4b2eae8c80000",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "An extreme close-up of Rose's green eye wide with shock.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.13,
+0.81
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/3b55d38246d6e8ae05eda781cb2863cd32a41814.jpg",
+"source": "Shikimori",
+"h": "78787871f1d1d9f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hariju Azumu"
+],
+"what": "Hariju Azumu wears a brown hood and looks forward with a somber gaze.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.54
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/2a27c72b7c7b7fc308ee7810ef7d661b3b90ab87.jpg",
+"source": "Shikimori",
+"h": "e4f6e7e3cbebebe3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Chibi Rose munches happily on a head of lettuce against a green patterned background.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "text",
+"focus": [
+0.68,
+0.73
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/d687efadb19148ab482de93815054a3bfcb9a6fd.jpg",
+"source": "Shikimori",
+"h": "3c5d2f2e26662605",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Chibi Rose clasps her hands together nervously against a pink backdrop.",
+"shot": "medium",
+"mood": "nervous",
+"period": "",
+"quality": "",
+"focus": [
+0.89,
+0.72
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/176f0a0fb28bf458a2f5eac4c0fb3baf893c4deb.jpg",
+"source": "Shikimori",
+"h": "76e1e4e4707938f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hariju Azumu"
+],
+"what": "Hariju Azumu looks down with a shadowed, distressed expression and a tear on his cheek.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.16,
+0.51
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/f75e4be0026a20a05bb6dbc6a1f618d361430739.jpg",
+"source": "Shikimori",
+"h": "c5f1e0e0d8d8c98a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Chibi Rose pulls down the brim of her hat with a flat, blushing expression.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.41,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/a96548ac81f4219331461a787aca8248a38b2f29.jpg",
+"source": "Shikimori",
+"h": "0504440404046000",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An open grimoire, an inkwell, and a small tied pouch lie on a wooden table.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.41
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/fe7cb2e94e0b573bf852fb5ef3821f4f31bd2609.jpg",
+"source": "Shikimori",
+"h": "ecc5e3e3e31313b3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hariju Azumu",
+"Rose"
+],
+"what": "Hariju Azumu turns away pouting while holding a note in front of Rose.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.81,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/611adc4ca7d08dc08a34ae451d989096f13ce6d3.jpg",
+"source": "Shikimori",
+"h": "eb73b39796961632",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Several silver knight helmets sit aligned on wooden shelves.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/9764c7ae0d74d12dbfface459525f002bed6762b.jpg",
+"source": "Shikimori",
+"h": "f03818f8b1cacfdc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hariju Azumu"
+],
+"what": "Hariju Azumu rubs his eye with a gloved hand as if tired.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.41,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/dbc1c037c9c4d75531469e0dd781efc1edd51150.jpg",
+"source": "Shikimori",
+"h": "decec7e7e6e6ae9e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired knight smiles slyly toward the viewer.",
+"shot": "close-up",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.57,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/7d8b0e4e3153e2d1249e63d0b2bf8e8df181621f.jpg",
+"source": "Shikimori",
+"h": "4c4a024292948484",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An elevated view shows a wooden cottage surrounded by green foliage.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/a43522f8210bcab57c2ccc3b92afe19ed8dc95b6.jpg",
+"source": "Shikimori",
+"h": "0603170606846020",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tien"
+],
+"what": "Tien smiles serenely with closed eyes while wearing a wide straw hat.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.12,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/f5a2dc3b63f3d3e3157d7d3519e8576432904927.jpg",
+"source": "Shikimori",
+"h": "4000001010109090",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tien"
+],
+"what": "Tien sits indoors on a wooden chair, smiling gently in profile.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.39,
+0.47
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/1ad851c815e37169d7f3e6e8293f73eb32abd359.jpg",
+"source": "Shikimori",
+"h": "7e7f7fbedecec6f6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A collection of glass potion bottles gleams under bright sunlight on a wooden table.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.53
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/9fb4c0340c4a0f7dc96eb5d868bb1cfd3b1c9cdf.jpg",
+"source": "Shikimori",
+"h": "800000149c9c1c10",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose",
+"Tien"
+],
+"what": "Tien holds up a small potion vial while speaking to the hooded Rose.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.93,
+0.81
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/ecc6b3e6b7d5c8502eb4fdddc90518770212965b.jpg",
+"source": "Shikimori",
+"h": "7fd6727ae2e7fdfe",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An assortment of alchemy equipment and a burning candle rest on a workbench.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/7e60ffcd119d8df8d5b2603f3b87108c470e2cd2.jpg",
+"source": "Shikimori",
+"h": "0f979785c5cecf2b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tien"
+],
+"what": "Tien smiles broadly and warmly with sparkles shimmering around him.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/6d3b13be91144a068af9df73f4a99fc50e0f5365.jpg",
+"source": "Shikimori",
+"h": "db9babab22a0a4c4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Rose casts a skeptical, unamused side-eye glance.",
+"shot": "close-up",
+"mood": "skeptical",
+"period": "",
+"quality": "",
+"focus": [
+0.61,
+0.51
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/e4894900dc012f3659e60eda82d65386556b95ee.jpg",
+"source": "Shikimori",
+"h": "d7d7d25371734f0b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tien"
+],
+"what": "Tien recoils in comical panic and shock with exaggerated wide eyes.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.89,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/07bd1cf11d326a8faa60315634eed1a5feffce73.jpg",
+"source": "Shikimori",
+"h": "29674e4c484d4c4c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The stone exterior and windows of a town building are shown in profile.",
+"shot": "setting",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/8ae5bf61b0e37411f896764091350782fe879321.jpg",
+"source": "Shikimori",
+"h": "6c64a4e9d8525666",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A bearded man with a gloomy face sits at an outdoor table holding a drink.",
+"shot": "medium",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.44,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/576d74928ae4bd387b429e1a93641f2d4cb28610.jpg",
+"source": "Shikimori",
+"h": "7ede3cbcecf8b8b0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up shot captures a person laughing heartily with mouth wide open.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/ef57b42e836ae475eb75122987ef1c8a6ec087d6.jpg",
+"source": "Shikimori",
+"h": "f9f3e3febe87b7f3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wooden boat sits on a bright, clear blue lake in front of a lakeside cottage.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.86,
+0.53
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/dc274765e3527d34075fda8b81c9860560cc5bd1.jpg",
+"source": "Shikimori",
+"h": "26226535b9bd2d35",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Rose looks sideways with a concentrated gaze next to a decorative potion flask.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.17,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/08c6226d622997101c209e482147a49673105006.jpg",
+"source": "Shikimori",
+"h": "0204c0e46424321a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Rose floats on the water looking upward toward the open sky.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.41,
+0.81
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://horemajo-anime.com/core_sys/images/contents/00000022/block/00000064/00000083.jpg",
+"source": "Official site",
+"h": "fafadadefefffbdd",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Hariju Azumu"
+],
+"what": "Hariju Azumu pants in distress with sweat running down his face.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.64,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://horemajo-anime.com/core_sys/images/contents/00000022/block/00000064/00000084.jpg",
+"source": "Official site",
+"h": "8e8e878f8f8cccc8",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "A tight close-up focuses on Rose's determined green eyes beneath her bangs.",
+"shot": "close-up",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.87,
+0.47
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://horemajo-anime.com/core_sys/images/contents/00000022/block/00000064/00000085.jpg",
+"source": "Official site",
+"h": "70f0f870724a4669",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Rose rests quietly with her eyes closed in the dim night.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.13,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://horemajo-anime.com/core_sys/images/contents/00000022/block/00000064/00000086.jpg",
+"source": "Official site",
+"h": "8c979686a2222232",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Hariju Azumu",
+"Rose"
+],
+"what": "Hariju Azumu and Rose stand separated amid glowing pink and white bokeh light.",
+"shot": "wide",
+"mood": "emotional",
+"period": "",
+"quality": "",
+"focus": [
+0.47,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://horemajo-anime.com/core_sys/images/contents/00000022/block/00000064/00000087.jpg",
+"source": "Official site",
+"h": "f9e8e8e9f97971d9",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Hariju Azumu"
+],
+"what": "Hariju Azumu clutches his temple with a troubled, brooding look.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.64,
+0.46
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://horemajo-anime.com/core_sys/images/contents/00000022/block/00000064/00000088.jpg",
+"source": "Official site",
+"h": "76e663e1f3f3f3fb",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Rose"
+],
+"what": "Rose wears her green embroidered hood and looks forward with firm determination.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.87,
+0.51
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Rose",
+"Hariju Azumu",
+"Billaura",
+"Tien",
+"Rose Haha"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 41,
+"updated": "2026-12-14T12:45:57Z"
+}

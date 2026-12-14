@@ -23,7 +23,8 @@
 0.68,
 0.32
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p2",
@@ -49,7 +50,8 @@
 0.52,
 0.44
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p3",
@@ -75,7 +77,8 @@
 0.86,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p4",
@@ -101,7 +104,8 @@
 0.45,
 0.42
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p5",
@@ -115,17 +119,20 @@
 1080
 ],
 "colour": true,
-"who": [],
-"what": "Close up of a person looking anxious with wide eyes.",
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston looks forward with heavy dark circles under her tired blue eyes.",
 "shot": "close-up",
-"mood": "tense",
+"mood": "exhausted",
 "period": "",
 "quality": "",
 "focus": [
 0.5,
-0.5
+0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p6",
@@ -149,7 +156,8 @@
 0.35,
 0.4
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p7",
@@ -173,7 +181,8 @@
 0.72,
 0.35
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p8",
@@ -199,7 +208,8 @@
 0.9,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p9",
@@ -223,7 +233,8 @@
 0.5,
 0.3
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p10",
@@ -249,7 +260,8 @@
 0.44,
 0.26
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p11",
@@ -273,7 +285,8 @@
 0.58,
 0.22
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p12",
@@ -299,7 +312,8 @@
 0.85,
 0.16
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p13",
@@ -323,7 +337,8 @@
 0.45,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p14",
@@ -349,7 +364,8 @@
 0.48,
 0.46
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p15",
@@ -375,7 +391,8 @@
 0.62,
 0.56
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p16",
@@ -399,7 +416,8 @@
 0.94,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p17",
@@ -423,7 +441,8 @@
 0.52,
 0.25
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p18",
@@ -447,7 +466,8 @@
 0.42,
 0.35
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p19",
@@ -473,7 +493,8 @@
 0.6,
 0.42
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p20",
@@ -497,7 +518,8 @@
 0.88,
 0.35
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p21",
@@ -523,7 +545,8 @@
 0.3,
 0.24
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p22",
@@ -549,7 +572,8 @@
 0.38,
 0.2
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p23",
@@ -575,7 +599,8 @@
 0.54,
 0.22
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p24",
@@ -601,7 +626,8 @@
 0.86,
 0.25
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p25",
@@ -627,7 +653,8 @@
 0.15,
 0.46
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p26",
@@ -651,7 +678,8 @@
 0.42,
 0.44
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p27",
@@ -675,7 +703,8 @@
 0.66,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p28",
@@ -701,7 +730,8 @@
 0.9,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p29",
@@ -725,7 +755,8 @@
 0.22,
 0.8
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p30",
@@ -751,7 +782,8 @@
 0.37,
 0.35
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p31",
@@ -775,7 +807,8 @@
 0.63,
 0.82
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p32",
@@ -799,7 +832,8 @@
 0.85,
 0.85
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p33",
@@ -825,7 +859,8 @@
 0.17,
 0.25
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p34",
@@ -851,7 +886,8 @@
 0.65,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p35",
@@ -878,7 +914,8 @@
 0.35,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p36",
@@ -904,7 +941,8 @@
 0.6,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p37",
@@ -931,7 +969,8 @@
 0.35,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p38",
@@ -957,7 +996,8 @@
 0.45,
 0.55
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p39",
@@ -983,7 +1023,8 @@
 0.75,
 0.5
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p40",
@@ -1009,7 +1050,8 @@
 0.5,
 0.55
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p41",
@@ -1035,7 +1077,8 @@
 0.75,
 0.45
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p42",
@@ -1050,16 +1093,17 @@
 ],
 "colour": true,
 "who": [],
-"what": "A wide shot of hooded figures gathered around a glowing ritual in a stone arena.",
-"shot": "wide",
-"mood": "dark",
+"what": "A girl with black and yellow braided hair smirks with sharp yellow eyes.",
+"shot": "close-up",
+"mood": "mischievous",
 "period": "",
-"quality": "",
+"quality": "watermark",
 "focus": [
-0.5,
-0.5
+0.62,
+0.48
 ],
-"described": true
+"described": true,
+"named": true
 },
 {
 "id": "p43",
@@ -1087,7 +1131,8 @@
 0.55,
 0.75
 ],
-"described": true
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1099,12 +1144,14 @@
 "Nia Liston",
 "Lynokis Funk",
 "Reliared Silver",
-"Hildetaura Altoire"
+"Hildetaura Altoire",
+"Sharro White",
+"Neil Liston"
 ],
 "episodes": [
 10
 ],
 "general": true,
 "next": 44,
-"updated": "2026-12-13T08:12:28Z"
+"updated": "2026-12-14T18:48:20Z"
 }

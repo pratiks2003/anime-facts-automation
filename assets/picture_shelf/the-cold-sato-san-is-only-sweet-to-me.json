@@ -1,0 +1,929 @@
+{
+"anime": "The Cold Sato-san is Only Sweet to Me",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/8XgKVzuLmJw/maxres1.jpg",
+"source": "AniList",
+"h": "63645072706c6c39",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Koharu Satou"
+],
+"what": "Koharu Satou smiles brightly with sparkling pink eyes.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/8XgKVzuLmJw/maxres2.jpg",
+"source": "AniList",
+"h": "6a7999586cefcfcf",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Koharu Satou",
+"Souta Oshio"
+],
+"what": "Souta Oshio leans close beside a smiling Koharu Satou.",
+"shot": "close-up",
+"mood": "romantic",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/8XgKVzuLmJw/maxres3.jpg",
+"source": "AniList",
+"h": "32f3f7f737333331",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A promotional text card featuring website links and QR codes beside a schoolgirl.",
+"shot": "object",
+"mood": "neutral",
+"period": "",
+"quality": "text",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/8XgKVzuLmJw/maxresdefault.jpg",
+"source": "AniList",
+"h": "6727bbba12536737",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Koharu Satou",
+"Souta Oshio"
+],
+"what": "Koharu Satou tugs on Souta Oshio's shirt as he turns around.",
+"shot": "medium",
+"mood": "sweet",
+"period": "",
+"quality": "text",
+"focus": [
+0.85,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/f89d0d549a56db09e0d210baf0b5bd02837a11f0.jpg",
+"source": "Shikimori",
+"h": "f41e1e9d5d6d7070",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A waitress carries a tray outside a brick cafe with garden patio seating.",
+"shot": "wide",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.13,
+0.53
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/58d4a2118ac21474921eb76fa8c404ad4c2fd015.jpg",
+"source": "Shikimori",
+"h": "1f2f323244362664",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Souta Oshio"
+],
+"what": "Souta Oshio serves drinks to two girls seated at an outdoor cafe table.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/93a54f1c7059d5c7e6a51d29bcbb363eaa1fb39b.jpg",
+"source": "Shikimori",
+"h": "86a7e7e7e7c7c7c7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Souta Oshio"
+],
+"what": "Souta Oshio smiles gently while holding a cafe menu.",
+"shot": "medium",
+"mood": "pleasant",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/083804f5d630befe8940dcf624335e208c00cc43.jpg",
+"source": "Shikimori",
+"h": "373752f978383838",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou",
+"Souta Oshio"
+],
+"what": "Souta Oshio looks back at Koharu Satou as she takes a picture with her phone at a cafe table.",
+"shot": "wide",
+"mood": "amusing",
+"period": "",
+"quality": "",
+"focus": [
+0.83,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/03028fa07ed1aa8e382704884add6e96c963464c.jpg",
+"source": "Shikimori",
+"h": "97b7b7b7dfd7f7bc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou"
+],
+"what": "Koharu Satou looks up with flushed cheeks while holding her smartphone.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/3b04b7f678df2b48f39954ffb6c580ce869dffdd.jpg",
+"source": "Shikimori",
+"h": "a080c44c8c8ce8f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Souta Oshio"
+],
+"what": "An extreme close-up captures Souta Oshio's sparkling blue eye.",
+"shot": "close-up",
+"mood": "focused",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/87bd0d3a4ae9ae7bb3c4e95a240eaf1768b0097f.jpg",
+"source": "Shikimori",
+"h": "b2767b9ac78798cf",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Cherry blossoms bloom in the courtyard outside the high school building.",
+"shot": "setting",
+"mood": "bright",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/182262b5c48d93962674838bab171b6bf4b325e6.jpg",
+"source": "Shikimori",
+"h": "1f1f5b5f4f777363",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "High school students chat and gather along a sunlit hallway.",
+"shot": "wide",
+"mood": "lively",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/1d38b0e6cc9199c9ded69ae13fd1c330299688e3.jpg",
+"source": "Shikimori",
+"h": "fff3f3f2d3d9b16d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou"
+],
+"what": "Koharu Satou takes a photo of a cake and drink served at an outdoor table.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.22,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/aabb51d16cb52afe489dc3aecfc92aad07ec8b5b.jpg",
+"source": "Shikimori",
+"h": "6161b030301b9e8e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A blonde boy converses with another young man outdoors.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/b1e0faa8a6e11593523355bc964115e95d71cebe.jpg",
+"source": "Shikimori",
+"h": "dfffe3e3e7e7f170",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou"
+],
+"what": "Koharu Satou gazes forward with wide magenta eyes and blushing cheeks.",
+"shot": "close-up",
+"mood": "wonder",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/31db05443c00d533d771004fa2b2f0d865e23977.jpg",
+"source": "Shikimori",
+"h": "1d3d9f97965662e2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Souta Oshio"
+],
+"what": "Three older boys confront Souta Oshio in the garden patio of the cafe.",
+"shot": "group",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.89,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/7cff823d272568a180eab6a9e6ccf951bf48923a.jpg",
+"source": "Shikimori",
+"h": "e06b7171fbf1f3f3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Souta Oshio"
+],
+"what": "Souta Oshio stares ahead with a calm, composed expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/2ecac33566c2b9a03279298e30472e743abd1342.jpg",
+"source": "Shikimori",
+"h": "bc2c2c3e1ed6d6d6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Seizaemon Oshio"
+],
+"what": "Seizaemon Oshio delivers a high kick seen from a low angle.",
+"shot": "action",
+"mood": "fierce",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/1c8f0825ea35c8b245e730ee5c2ba1f94e250afe.jpg",
+"source": "Shikimori",
+"h": "4f0f971312901030",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young man recoils in terror with sweat dripping down his face.",
+"shot": "close-up",
+"mood": "terrified",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/2c05a8ce156ff9af32be1372828c74318b5f0739.jpg",
+"source": "Shikimori",
+"h": "18128232383c3c3e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Souta Oshio",
+"Seizaemon Oshio"
+],
+"what": "Seizaemon Oshio flexes his bicep proudly beside Souta Oshio at the cafe.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.82,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/8a4c82b44f3b821818552a5360ee02f0ca1999c1.jpg",
+"source": "Shikimori",
+"h": "b713677331b08c88",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou",
+"Souta Oshio"
+],
+"what": "Koharu Satou sits at a study desk while Souta Oshio sits by the low table in a room.",
+"shot": "wide",
+"mood": "quiet",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/9cac87e845195ff5aff55e6eb21627bcb99ca717.jpg",
+"source": "Shikimori",
+"h": "1e0e2626aec75955",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou"
+],
+"what": "Koharu Satou looks over with a surprised expression while holding a teacup.",
+"shot": "medium",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/c8ad3635cd70b2593388c9814bafaef6bed081dd.jpg",
+"source": "Shikimori",
+"h": "c8d890babaf0d0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Souta Oshio"
+],
+"what": "An extreme close-up of Souta Oshio's wide blue eyes looking upward in shock.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/2ad1e3a388f011d9ffd9a059000636905d90ded3.jpg",
+"source": "Shikimori",
+"h": "db9b9a3931b5b2bb",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou"
+],
+"what": "A chibi Koharu Satou stands surrounded by floating cakes and pastries.",
+"shot": "medium",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/d8860e2f1f6fc700d72136f95df2599ae09acb70.jpg",
+"source": "Shikimori",
+"h": "26264b6312d0d0e0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Tea is poured from a blue-patterned ceramic teapot into a matching teacup.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.15,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/087b633de0bb814e0f53b5f43ec5448490c11dab.jpg",
+"source": "Shikimori",
+"h": "dedcbcb824a7c3c7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou"
+],
+"what": "Koharu Satou falls upside down in a school hallway as her shoe flies off.",
+"shot": "action",
+"mood": "panicked",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/5208837c3a6684c75c1428744801a396913c086c.jpg",
+"source": "Shikimori",
+"h": "61e96bebfbf9e8ae",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou"
+],
+"what": "Koharu Satou looks at her phone against a collage of photos of desserts.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "collage",
+"focus": [
+0.62,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/abb4a31792642d954766cc7a69c8798657e5d24d.jpg",
+"source": "Shikimori",
+"h": "301c9d9dddc98980",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou"
+],
+"what": "An extreme close-up shows Koharu Satou's sparkling purple eye.",
+"shot": "close-up",
+"mood": "wonder",
+"period": "",
+"quality": "",
+"focus": [
+0.86,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/d08b6e3a17f72322fda6f1e1d1849b6cbdbb0e92.jpg",
+"source": "Shikimori",
+"h": "681c1c1c0e0b6a5a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Seizaemon Oshio"
+],
+"what": "Seizaemon Oshio shouts with a furious scowl.",
+"shot": "close-up",
+"mood": "angry",
+"period": "",
+"quality": "",
+"focus": [
+0.2,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/d86d24f3c7403737b49fc1b131c8805c3455caab.jpg",
+"source": "Shikimori",
+"h": "d33331355a5a3ab8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou",
+"Souta Oshio"
+],
+"what": "Koharu Satou and Souta Oshio stand back to back blushing shyly.",
+"shot": "medium",
+"mood": "shy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/192b3ba7c6b11107dff13546e0e84fed9e2eee53.jpg",
+"source": "Shikimori",
+"h": "bdade6f47c64dd93",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Clusters of purple and blue hydrangea flowers glisten in bright sunlight.",
+"shot": "object",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/da3991e7ebd960cac07fe2b762c088adb75ca29b.jpg",
+"source": "Shikimori",
+"h": "c8c8c1c81c1c1414",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou",
+"Souta Oshio"
+],
+"what": "Souta Oshio speaks with Koharu Satou at the entrance gate of the cafe.",
+"shot": "wide",
+"mood": "shy",
+"period": "",
+"quality": "",
+"focus": [
+0.82,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/f53e6ccdac6831252158e568a318ee9458fbc18d.jpg",
+"source": "Shikimori",
+"h": "00000cdcec2c3823",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou",
+"Souta Oshio"
+],
+"what": "Souta Oshio smiles beside Koharu Satou as she takes photos in the garden at sunset.",
+"shot": "medium",
+"mood": "sweet",
+"period": "",
+"quality": "",
+"focus": [
+0.21,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/041eef996b6c12a8c554f4fd150e37e940c0fe81.jpg",
+"source": "Shikimori",
+"h": "686060e0c606e6c4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koharu Satou"
+],
+"what": "Koharu Satou walks away through the cafe gate into the sunset.",
+"shot": "wide",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.44,
+0.9
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Koharu Satou",
+"Souta Oshio",
+"Rinka Sudou",
+"Mayo Nezu",
+"Madoka Murasaki",
+"Shizuku Misono"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 35,
+"updated": "2026-12-14T18:43:50Z"
+}

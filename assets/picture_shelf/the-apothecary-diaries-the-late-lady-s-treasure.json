@@ -1,0 +1,815 @@
+{
+"anime": "The Apothecary Diaries: The Late Lady’s Treasure",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/1riTxHHBTX4/maxres1.jpg",
+"source": "AniList",
+"h": "42e6ecececcccccc",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A palace building engulfed in dramatic orange fire at sunset or night.",
+"shot": "setting",
+"mood": "dark",
+"period": "The Late Lady's Treasure",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/1riTxHHBTX4/maxres2.jpg",
+"source": "AniList",
+"h": "7232b3bbb3e6e6ee",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Maomao",
+"Jinshi"
+],
+"what": "Jinshi gently touches Maomao's head outdoors at dusk.",
+"shot": "medium",
+"mood": "tender",
+"period": "The Late Lady's Treasure",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/1riTxHHBTX4/maxres3.jpg",
+"source": "AniList",
+"h": "8090c0c0f0783d35",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Movie title logo for The Apothecary Diaries: The Late Lady's Treasure on a dark background.",
+"shot": "object",
+"mood": "mysterious",
+"period": "The Late Lady's Treasure",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/1riTxHHBTX4/maxresdefault.jpg",
+"source": "AniList",
+"h": "e7e7ebebebebe3e3",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Maomao",
+"Jinshi"
+],
+"what": "An ensemble poster featuring the main cast of characters gathered together.",
+"shot": "group",
+"mood": "epic",
+"period": "The Late Lady's Treasure",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/2/26/Maomao_%28Anime%29.png/revision/latest?cb=20261101183225",
+"source": "Fan wiki",
+"h": "697071f073b3b2b2",
+"label": "Maomao",
+"episode": null,
+"size": [
+1060,
+1360
+],
+"colour": true,
+"who": [
+"Maomao"
+],
+"what": "Maomao looks forward with a serious and neutral expression in an indoor setting.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/c/cc/Maomao_%28Netflix_anime%29.png/revision/latest?cb=20260403010751",
+"source": "Fan wiki",
+"h": "4f377165434746e6",
+"label": "Maomao",
+"episode": null,
+"size": [
+1200,
+1200
+],
+"colour": true,
+"who": [
+"Maomao"
+],
+"what": "Maomao stands outdoors holding a green plant stem near her mouth.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/1/1e/Maomao_anime_render.png/revision/latest?cb=20260318043837",
+"source": "Fan wiki",
+"h": "3070f0f0f0e0e0e0",
+"label": "Maomao",
+"episode": null,
+"size": [
+634,
+1200
+],
+"colour": true,
+"who": [
+"Maomao"
+],
+"what": "Maomao holds a woven basket against a plain dark background.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/1/1f/Maomao_Anime_Design_Season_2.png/revision/latest?cb=20250122003534",
+"source": "Fan wiki",
+"h": "303070707070f0f0",
+"label": "Maomao",
+"episode": null,
+"size": [
+690,
+753
+],
+"colour": true,
+"who": [
+"Maomao"
+],
+"what": "Maomao stands fully visible in her green and purple palace servant robes.",
+"shot": "wide",
+"mood": "calm",
+"period": "Imperial Palace Arc",
+"quality": "",
+"focus": [
+0.61,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/5/5f/KusuriyaHitorigoto-Anime-MainArt-S2-01.png/revision/latest?cb=20241022150344",
+"source": "Fan wiki",
+"h": "f0f2f2e2f8f8c0c0",
+"label": "Maomao",
+"episode": null,
+"size": [
+1560,
+2211
+],
+"colour": true,
+"who": [
+"Maomao",
+"Jinshi"
+],
+"what": "Maomao and Jinshi stand together at dusk with Jinshi holding a lantern.",
+"shot": "medium",
+"mood": "romantic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/2/22/KusuriyaHitorigoto-Anime-MainArt-S2-02.png/revision/latest?cb=20250328203135",
+"source": "Fan wiki",
+"h": "f3f1b67efec9c997",
+"label": "Maomao",
+"episode": null,
+"size": [
+1809,
+2560
+],
+"colour": true,
+"who": [
+"Maomao"
+],
+"what": "An official promotional poster for the series featuring Maomao in a hooded cape.",
+"shot": "wide",
+"mood": "triumphant",
+"period": "",
+"quality": "cover",
+"focus": [
+0.8,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/f/f2/KusuriyaHitorigoto-Anime-MainVisual-S1-03.png/revision/latest?cb=20240111031207",
+"source": "Fan wiki",
+"h": "affa8c6878303232",
+"label": "Maomao",
+"episode": null,
+"size": [
+1600,
+2273
+],
+"colour": true,
+"who": [
+"Maomao",
+"Jinshi"
+],
+"what": "Jinshi sits on the floor while Maomao stands in a beam of light inside a traditional room.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/f/f8/Twitter-kusuriya_PR-AnimeJapan2026_TOHO_booth_maomao_jinshi_eggs-29mar2026.png/revision/latest?cb=20260409001402",
+"source": "Fan wiki",
+"h": "b7a4a42628636265",
+"label": "Jinshi",
+"episode": null,
+"size": [
+1477,
+1108
+],
+"colour": true,
+"who": [
+"Jinshi",
+"Maomao"
+],
+"what": "Jinshi holds a golden object while Maomao stands nearby dressed in orange and green with bunny ears.",
+"shot": "medium",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/5/5b/Jinshi_Anime_Design_Season_3.png/revision/latest?cb=20260815163812",
+"source": "Fan wiki",
+"h": "3074787464707070",
+"label": "Jinshi",
+"episode": null,
+"size": [
+690,
+753
+],
+"colour": true,
+"who": [
+"Jinshi"
+],
+"what": "Jinshi stands in dark blue robes holding a small white object.",
+"shot": "medium",
+"mood": "",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/0/06/Jinshi_Colored.jpg/revision/latest?cb=20200823065752",
+"source": "Fan wiki",
+"h": "1a1e0f0e0c0c0f07",
+"label": "Jinshi",
+"episode": null,
+"size": [
+626,
+793
+],
+"colour": true,
+"who": [
+"Jinshi"
+],
+"what": "Jinshi poses with long purple hair flowing in front of a palace courtyard.",
+"shot": "medium",
+"mood": "graceful",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/b/bd/Jinshi_Colored_2.png/revision/latest?cb=20200904163515",
+"source": "Fan wiki",
+"h": "cf13938b1f9e8eea",
+"label": "Jinshi",
+"episode": null,
+"size": [
+483,
+742
+],
+"colour": true,
+"who": [
+"Jinshi"
+],
+"what": "Portrait sketch of Jinshi in pale blue robes with his hair tied back.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/a/a6/Jinshi_Colored_3.png/revision/latest?cb=20200904163542",
+"source": "Fan wiki",
+"h": "06070b0b1b3b1b3b",
+"label": "Jinshi",
+"episode": null,
+"size": [
+800,
+628
+],
+"colour": true,
+"who": [
+"Jinshi"
+],
+"what": "Soft portrait of Jinshi with flowing purple hair smiling gently.",
+"shot": "close-up",
+"mood": "serene",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/4/4a/KusuriyaHitorigoto-Anime-Movie-Art.png/revision/latest?cb=20260820194334",
+"source": "Fan wiki",
+"h": "c5cdd4d4d4c6c466",
+"label": "",
+"episode": 1,
+"size": [
+2036,
+2880
+],
+"colour": true,
+"who": [
+"Maomao"
+],
+"what": "Promotional poster for the anime movie featuring Maomao holding a torch in a dark cave.",
+"shot": "wide",
+"mood": "mysterious",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/7/7b/KusuriyaHitorigoto-Anime-TeaserArt-S3.png/revision/latest?cb=20251022154132",
+"source": "Fan wiki",
+"h": "ddd8f2d899998bc7",
+"label": "",
+"episode": 1,
+"size": [
+2508,
+3549
+],
+"colour": true,
+"who": [
+"Maomao"
+],
+"what": "A dramatic close-up of Maomao's face surrounded by colorful lighting and text overlay.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "",
+"quality": "watermark",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/e/e6/KusuriyaHitorigoto-Anime-The_Deceased_Empress%27_Treasure-Key_Visual.png/revision/latest?cb=20260820194558",
+"source": "Fan wiki",
+"h": "ccc4c0e4ecf0f6d4",
+"label": "",
+"episode": 1,
+"size": [
+2000,
+1500
+],
+"colour": true,
+"who": [
+"Maomao"
+],
+"what": "Promotional movie poster featuring Maomao holding a torch with release date text.",
+"shot": "wide",
+"mood": "dramatic",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/b/b6/Twitter-kusuriya_PR-The_Deceased_Empress%27_Treasure_movie-jinshi.png/revision/latest?cb=20260820222212",
+"source": "Fan wiki",
+"h": "4d594d4f5d5c5838",
+"label": "",
+"episode": 1,
+"size": [
+849,
+1200
+],
+"colour": true,
+"who": [
+"Jinshi"
+],
+"what": "Character poster for Jinshi with blue tones and falling cherry blossoms.",
+"shot": "medium",
+"mood": "",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/1/12/KusuriyaHitorigoto-Anime-Movie-Art-2.png/revision/latest?cb=20261023012911",
+"source": "Fan wiki",
+"h": "8e37373333030707",
+"label": "",
+"episode": 1,
+"size": [
+848,
+1200
+],
+"colour": true,
+"who": [
+"Maomao"
+],
+"what": "Movie poster featuring an ensemble cast gathered around Maomao with a purple magical glow.",
+"shot": "group",
+"mood": "epic",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/e/e5/Twitter-kusuriya_PR-The_Deceased_Empress%27_Treasure_movie-basen.png/revision/latest?cb=20260820222202",
+"source": "Fan wiki",
+"h": "19383c1c3c1d19d9",
+"label": "",
+"episode": 1,
+"size": [
+848,
+1200
+],
+"colour": true,
+"who": [],
+"what": "Character poster of a man in dark blue holding a staff against a blue background.",
+"shot": "medium",
+"mood": "",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/5/56/Twitter-kusuriya_PR-The_Deceased_Empress%27_Treasure_movie-gaoshun.png/revision/latest?cb=20260820222209",
+"source": "Fan wiki",
+"h": "7b692d2d6d2d6129",
+"label": "",
+"episode": 1,
+"size": [
+848,
+1200
+],
+"colour": true,
+"who": [
+"Gaoshun"
+],
+"what": "Character poster of Gaoshun in dark robes against a blue background.",
+"shot": "medium",
+"mood": "",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/6/6b/Twitter-kusuriya_PR-The_Deceased_Empress%27_Treasure_movie-lihaku.png/revision/latest?cb=20260820222205",
+"source": "Fan wiki",
+"h": "4f3d3d3d3c3d3939",
+"label": "",
+"episode": 1,
+"size": [
+848,
+1200
+],
+"colour": true,
+"who": [
+"Lihaku"
+],
+"what": "Character poster of Lihaku holding a sword against a yellow background.",
+"shot": "medium",
+"mood": "",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/2/2c/Twitter-kusuriya_PR-The_Deceased_Empress%27_Treasure_movie-ruoqing.png/revision/latest?cb=20260820222230",
+"source": "Fan wiki",
+"h": "49191c49c4c4c161",
+"label": "",
+"episode": 1,
+"size": [
+848,
+1200
+],
+"colour": true,
+"who": [],
+"what": "Character poster of a woman in pale pink traditional robes against a pink background.",
+"shot": "medium",
+"mood": "",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/8/8f/Twitter-kusuriya_PR-The_Deceased_Empress%27_Treasure_movie-seisei.png/revision/latest?cb=20260820222223",
+"source": "Fan wiki",
+"h": "519d1d1d1c5c5c19",
+"label": "",
+"episode": 1,
+"size": [
+848,
+1200
+],
+"colour": true,
+"who": [],
+"what": "Character poster of a man with long brown hair in a blue martial outfit against a blue background.",
+"shot": "medium",
+"mood": "",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/c/cd/Twitter-kusuriya_PR-The_Deceased_Empress%27_Treasure_movie-suija.png/revision/latest?cb=20260820222219",
+"source": "Fan wiki",
+"h": "7351494d4d5d7939",
+"label": "",
+"episode": 1,
+"size": [
+848,
+1200
+],
+"colour": true,
+"who": [],
+"what": "Character poster of a man with spiky brown hair in blue fighting gear.",
+"shot": "medium",
+"mood": "",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/1/17/Twitter-kusuriya_PR-The_Deceased_Empress%27_Treasure_movie-yinshan.png/revision/latest?cb=20260820222226",
+"source": "Fan wiki",
+"h": "49194c0d4d4d4959",
+"label": "",
+"episode": 1,
+"size": [
+848,
+1200
+],
+"colour": true,
+"who": [],
+"what": "Character poster of a woman with dark hair in blue and green robes against a green background.",
+"shot": "medium",
+"mood": "",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/3/37/Twitter-kusuriya_PR-The_Deceased_Empress%27_Treasure_movie-maomao.png/revision/latest?cb=20260820222216",
+"source": "Fan wiki",
+"h": "4709194d4d4d394d",
+"label": "",
+"episode": 1,
+"size": [
+848,
+1199
+],
+"colour": true,
+"who": [
+"Maomao"
+],
+"what": "Character poster of Maomao in green robes against a green background.",
+"shot": "medium",
+"mood": "",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/d/df/Twitter-kusuriya_PR-The_Deceased_Empress%27_Treasure_movie-muqing.png/revision/latest?cb=20260820222233",
+"source": "Fan wiki",
+"h": "41591d595d4d5868",
+"label": "",
+"episode": 1,
+"size": [
+848,
+1199
+],
+"colour": true,
+"who": [],
+"what": "Character poster of a young person in light tan robes with a red headband.",
+"shot": "medium",
+"mood": "",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Maomao",
+"Jinshi",
+"Mu Qing"
+],
+"episodes": [
+1
+],
+"general": true,
+"next": 31,
+"updated": "2026-12-14T06:49:58Z"
+}

@@ -1424,6 +1424,267 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p57",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000041/block/00000100/00000162.jpg",
+"source": "Official site",
+"h": "f0f0e9c1d0d0c3c3",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Yeong-U Sin"
+],
+"what": "An enraged elderly man shouts directly in Yeong-U Sin's face.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.25,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p58",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000041/block/00000100/00000161.jpg",
+"source": "Official site",
+"h": "684968682828e88e",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A glowing elderly man with a symbol on his forehead screams in fury or agony.",
+"shot": "close-up",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p59",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000041/block/00000100/00000163.jpg",
+"source": "Official site",
+"h": "0ecfd3d1f0ea70f4",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Yeong-U Sin"
+],
+"what": "Yeong-U Sin smiles calmly while looking forward in a white high-collared coat.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p60",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000041/block/00000100/00000164.jpg",
+"source": "Official site",
+"h": "dfcffff3b7e3f373",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Jishuka",
+"Vantner"
+],
+"what": "Jishuka kneels with a smile and a fist over her chest, flanked by Vantner and another ally.",
+"shot": "group",
+"mood": "respectful",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p61",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000041/block/00000100/00000165.jpg",
+"source": "Official site",
+"h": "e7e3cbcbe3c7c9c9",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired young man in a red cowl smiles warmly against a sunset sky.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p62",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000041/block/00000100/00000166.jpg",
+"source": "Official site",
+"h": "2622424212286462",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A girl with pinkish hair and a purple capelet looks ahead under the night sky.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p63",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000041/block/00000100/00000167.jpg",
+"source": "Official site",
+"h": "aba3a2e2b1b2baf8",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A stout elderly man with long white hair and a white beard looks ahead in regal armor.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p64",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000041/block/00000100/00000168.jpg",
+"source": "Official site",
+"h": "2363426060e0c1c1",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Irene"
+],
+"what": "Irene smiles softly outdoors with a bright blue sky behind her.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.93,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p65",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000041/block/00000100/00000169.jpg",
+"source": "Official site",
+"h": "71f1797474545469",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "An elderly grey-haired man with a full beard looks slightly worried in front of stone walls.",
+"shot": "close-up",
+"mood": "concerned",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p66",
+"url": "https://tempal-anime.net/core_sys/images/contents/00000041/block/00000100/00000170.jpg",
+"source": "Official site",
+"h": "d86878787074e4c4",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Yeong-U Sin"
+],
+"what": "Yeong-U Sin glares forward with an intense, determined gaze in warm light.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1435,9 +1696,10 @@
 "Irene"
 ],
 "episodes": [
-11
+11,
+12
 ],
 "general": true,
-"next": 57,
-"updated": "2026-12-13T15:46:28Z"
+"next": 67,
+"updated": "2026-12-14T00:43:41Z"
 }

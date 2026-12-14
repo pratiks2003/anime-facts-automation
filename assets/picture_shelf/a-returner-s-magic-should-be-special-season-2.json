@@ -1,0 +1,926 @@
+{
+"anime": "A Returner's Magic Should be Special Season 2",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/YBWOrQCB9r0/maxres1.jpg",
+"source": "AniList",
+"h": "c1c1c89c98787828",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": false,
+"who": [
+"Desir Herrman"
+],
+"what": "Desir Herrman turns his head with a wide-eyed, stunned expression.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/YBWOrQCB9r0/maxres2.jpg",
+"source": "AniList",
+"h": "c80c14329f8d2f0f",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Desir Herrman"
+],
+"what": "Desir Herrman stands against the sky wearing his fur-collared cloak and looking resolute.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/YBWOrQCB9r0/maxres3.jpg",
+"source": "AniList",
+"h": "86d29af8f9f8f8f8",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Desir Herrman"
+],
+"what": "Desir Herrman shouts furiously as blood drips from his glowing red eye.",
+"shot": "close-up",
+"mood": "furious",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/YBWOrQCB9r0/maxresdefault.jpg",
+"source": "AniList",
+"h": "620e36343da988c8",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Desir Herrman"
+],
+"what": "Desir Herrman wields magical lightning with a fierce glare and glowing red eye.",
+"shot": "medium",
+"mood": "intense",
+"period": "",
+"quality": "text",
+"focus": [
+0.65,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/56327a8e0dac0ac1037e1a63404a8c5c18a77247.jpg",
+"source": "Shikimori",
+"h": "3f1f1b5b595fdfdb",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Desir Herrman",
+"Pram Schneider"
+],
+"what": "Desir Herrman and Pram Schneider stand side-by-side on a red carpet flanked by guards.",
+"shot": "group",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/1378b1874ff17c7195176e023be2199ff34fa5e3.jpg",
+"source": "Shikimori",
+"h": "90846832048484c4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An older man furrows his brow in an intense glare with piercing blue eyes.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/2355250fedfecefb73afa4012478bcae10d17fce.jpg",
+"source": "Shikimori",
+"h": "2727272323232323",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Desir Herrman"
+],
+"what": "Desir Herrman is shown in profile near a bright window with a calm look.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/cd84126bf6cbb30442dc0939403fb9b85e816120.jpg",
+"source": "Shikimori",
+"h": "fc7d79796b6f6f6f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Pram Schneider"
+],
+"what": "Pram Schneider clutches a cloak brooch while looking upward with a gentle, worried look.",
+"shot": "close-up",
+"mood": "concerned",
+"period": "",
+"quality": "",
+"focus": [
+0.9,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/ab3d3673a37c3cbd24b1f157acace982a57205d3.jpg",
+"source": "Shikimori",
+"h": "0808480a2a3a351d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two armored soldiers stand vigilantly side-by-side indoors.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/10d542201598e20a2c5bdc8ab7e6a169dc3d3f97.jpg",
+"source": "Shikimori",
+"h": "f3f3232331313539",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Desir Herrman",
+"Pram Schneider"
+],
+"what": "Pram Schneider freaks out comically while Desir Herrman reaches down to help a sleeping child.",
+"shot": "group",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/535c31936ed181520751090bd91fe9125b0ca359.jpg",
+"source": "Shikimori",
+"h": "ccc8cac4d8badab8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Pram Schneider",
+"Desir Herrman"
+],
+"what": "Pram Schneider raises his hands in comedic panic as Desir Herrman comforts a child.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/2bae2274bf83aa8a519e92c4c59e7e4212e585b1.jpg",
+"source": "Shikimori",
+"h": "f0f0f0e0e0e8a8f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Desir Herrman",
+"Pram Schneider"
+],
+"what": "Desir Herrman and Pram Schneider stand with children and a worker in a warm room.",
+"shot": "wide",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.9,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/eed1afc872a4c4c5dc1ba20d5154d8b8cba91883.jpg",
+"source": "Shikimori",
+"h": "d8d2c28381889818",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Desir Herrman"
+],
+"what": "Desir Herrman looks down warmly in soft lighting.",
+"shot": "close-up",
+"mood": "gentle",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/48d46cc5a2bea4ea8a9a7bef6e618fa27af9365d.jpg",
+"source": "Shikimori",
+"h": "b0e0e0e070e0c8c8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Azest Kingscrown"
+],
+"what": "Azest Kingscrown smiles softly with a tender, slightly tired expression.",
+"shot": "close-up",
+"mood": "gentle",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/1d1e6ecf2ae93cc529f5731287ac12acba408d36.jpg",
+"source": "Shikimori",
+"h": "41414141c1e3e3c0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A blonde-bearded official sits at a wooden desk under a large wall map in an expansive room.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/ab7e408b0d3cd4f8bb9504ebab8845ec594988f9.jpg",
+"source": "Shikimori",
+"h": "21f0b0168e8c050d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A bearded older man sits holding a teacup and saucer at a table.",
+"shot": "medium",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/d541aa61a349dd1f7ac66a9bf49573e576536ba0.jpg",
+"source": "Shikimori",
+"h": "3b7b3b7f4f4f4f4f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Desir Herrman"
+],
+"what": "Desir Herrman stands indoors with a warm, reassuring smile.",
+"shot": "medium",
+"mood": "friendly",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/7733088058f05e0111b91f2c16cdc7f8585f187d.jpg",
+"source": "Shikimori",
+"h": "80b0b436362b9b92",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A blonde-bearded older man smiles gently with closed eyes.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/9f07cd599d580e1fde139877d41fc1535b658724.jpg",
+"source": "Shikimori",
+"h": "c06165626c6c6165",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Desir Herrman",
+"Azest Kingscrown"
+],
+"what": "Desir Herrman and Azest Kingscrown walk away down a snowy town street.",
+"shot": "wide",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/2aa47075b6d9ec90616485748dc9c14d1132cb67.jpg",
+"source": "Shikimori",
+"h": "cb4a6b6773767273",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Azest Kingscrown",
+"Desir Herrman"
+],
+"what": "Azest Kingscrown and Desir Herrman stand side-by-side in winter cloaks in a snowy village.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/63f5d5c1dff86c81d80bdd27abb91893f9a7f9bc.jpg",
+"source": "Shikimori",
+"h": "f0f0717270707078",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A quiet cobblestone alleyway in a town covered in snow and hanging sheets.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/28ae401d85451e9adbc692f67e7ee28c3be6aad6.jpg",
+"source": "Shikimori",
+"h": "1f07060accc4c48b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Desir Herrman"
+],
+"what": "Desir Herrman smiles cheerfully against a clear blue sky.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/7e5cd59550e2c61920980e8f3c3783e3eab9f16e.jpg",
+"source": "Shikimori",
+"h": "c2f3f1aaaaaabb3d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Desir Herrman",
+"Azest Kingscrown"
+],
+"what": "Desir Herrman and Azest Kingscrown talk intimately outside a wooden building in the snow.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/e1e0124d6c8ca519d25b41f042b61acca69d4121.jpg",
+"source": "Shikimori",
+"h": "20b83171b1eccccc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A plump, blonde older woman in winter clothing smiles kindly.",
+"shot": "close-up",
+"mood": "friendly",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/dfeaed5b89c284fcab89c2b29770515fe1c6e612.jpg",
+"source": "Shikimori",
+"h": "e0e4e4a6b69686c6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A blonde older woman holding a paper package laughs warmly.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/a54c11bb1ce201cf7cb6951bdad26713328d4e33.jpg",
+"source": "Shikimori",
+"h": "e0b0b03131373733",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Azest Kingscrown"
+],
+"what": "Azest Kingscrown exchanges a paper package with an older woman with a friendly smile.",
+"shot": "medium",
+"mood": "heartwarming",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/7d47f281f292ad44e830f3357f9c14f0c857fdf2.jpg",
+"source": "Shikimori",
+"h": "0010b03236b6f7d7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Desir Herrman",
+"Azest Kingscrown"
+],
+"what": "Desir Herrman and Azest Kingscrown stand by a snowy stone battlement watching the golden sunset.",
+"shot": "wide",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.56,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/52fa5728818887da41e77b32b9670f6e258b2f45.jpg",
+"source": "Shikimori",
+"h": "c11139213a33573a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Desir Herrman",
+"Azest Kingscrown"
+],
+"what": "Desir Herrman turns with a warm smile toward Azest Kingscrown against the sunset glow.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/eae36838115317c2656b32036dc85d30bdb027f6.jpg",
+"source": "Shikimori",
+"h": "f5f78f371f152221",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A massive formation of cloaked soldiers stands organized in ranks in an open courtyard.",
+"shot": "wide",
+"mood": "grand",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/e431553195d1d289baae4fa8d315d31166c6c160.jpg",
+"source": "Shikimori",
+"h": "07878797869e8ecc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Desir Herrman"
+],
+"what": "Desir Herrman looks up from a high bird's-eye perspective with a thoughtful expression.",
+"shot": "close-up",
+"mood": "thoughtful",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/1e9c18a89b749e0a0d3c67185a784ae251e44c6c.jpg",
+"source": "Shikimori",
+"h": "e0f0f0f0f0f0e0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An aerial night view of a fortified medieval city with illuminated streets enclosed by a river.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/4bedbc68ebb40843c49fdb8fffca9a9bd5f73f3f.jpg",
+"source": "Shikimori",
+"h": "941430340c3095b1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romantica Eru"
+],
+"what": "Romantica Eru grits her teeth and clutches her head in comedic fury.",
+"shot": "close-up",
+"mood": "frustrated",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/9e8e5e3e0b15677de232aede57be21bec67d200f.jpg",
+"source": "Shikimori",
+"h": "881828c6ce9e9cf9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romantica Eru"
+],
+"what": "Romantica Eru collapses backward in her desk chair with her arms thrown up in despair.",
+"shot": "wide",
+"mood": "exhausted",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.65
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/ae30ed65dade7a0bad94f4c7fe28f0c6e70191d9.jpg",
+"source": "Shikimori",
+"h": "b8bcb6b2a8a8a8e8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Romantica Eru"
+],
+"what": "Romantica Eru sits behind her office desk scowling at a dark-haired boy standing before her.",
+"shot": "wide",
+"mood": "annoyed",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.6
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Desir Herrman",
+"Azest Kingscrown",
+"Romantica Eru",
+"Pram Schneider",
+"Zod Exarion",
+"Priscilla Heisilgard"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 35,
+"updated": "2026-12-14T09:45:58Z"
+}

@@ -1,0 +1,1495 @@
+{
+"anime": "Reincarnated as a Sword Season 2",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/kbtRqqa2GyA/maxres1.jpg",
+"source": "AniList",
+"h": "f8f4d4f0f0f2e266",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Jean du Vix"
+],
+"what": "Jean du Vix smirks with sharp fangs and glowing red eyes.",
+"shot": "close-up",
+"mood": "sinister",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/kbtRqqa2GyA/maxres2.jpg",
+"source": "AniList",
+"h": "56d6e6e1e4e58494",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Fran"
+],
+"what": "Fran glares with glowing purple magical energy swirling around her face.",
+"shot": "close-up",
+"mood": "intense",
+"period": "",
+"quality": "text",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/kbtRqqa2GyA/maxres3.jpg",
+"source": "AniList",
+"h": "f8e0ccccfcece8f0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "The Japanese title logo for Reincarnated as a Sword Season 2 appears over a dark red backdrop.",
+"shot": "object",
+"mood": "dramatic",
+"period": "",
+"quality": "text",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/kbtRqqa2GyA/maxresdefault.jpg",
+"source": "AniList",
+"h": "c3c0889010901030",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Fran"
+],
+"what": "Fran shouts fiercely with bared teeth during battle.",
+"shot": "close-up",
+"mood": "furious",
+"period": "",
+"quality": "text",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/e1aef32db941b8cc8a1e44d350426f2c67b43fab.jpg",
+"source": "Shikimori",
+"h": "60f0f0e88ccde32b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Urushi"
+],
+"what": "Urushi and Fran lie bloated and content on the grass after eating a big meal.",
+"shot": "wide",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/7eec107e85aefff01c0ba9b4c816e18c0ada0f33.jpg",
+"source": "Shikimori",
+"h": "21a3b2b8c8cececf",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou"
+],
+"what": "Fran glances sideways with wide eyes while Shishou sits on her shoulder.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/adbda272ad1c8e87fc5f6e128166e094eea737fe.jpg",
+"source": "Shikimori",
+"h": "9144a10c4645c2e0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou"
+],
+"what": "Fran strikes a battle stance as Shishou hovers horizontally near the ground.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/147bda47f28ad07a28219e4772d440b6361cec93.jpg",
+"source": "Shikimori",
+"h": "80ccd434268c8aab",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran"
+],
+"what": "Fran reaches her hand backward while looking up against a cloudy sky.",
+"shot": "medium",
+"mood": "focused",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/54205651082c13667f4b94237c0157de05fe0037.jpg",
+"source": "Shikimori",
+"h": "b1f1c34343c7c3c2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A skeleton warrior with a headband and glowing red eye sockets stares menacingly.",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.42,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/fc4ab4432883ad38f9ac3c3f44bd67b9b90cbc84.jpg",
+"source": "Shikimori",
+"h": "8fffffffed356343",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An undead knight soars across the blue sky with a flying ship in the distance.",
+"shot": "wide",
+"mood": "action",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/ef6681b0c4623c3d75aeaeebfd7eac888bebfb6c.jpg",
+"source": "Shikimori",
+"h": "e1e2d0919191999c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shishou"
+],
+"what": "Shishou's hilt face displays a wide-eyed, expressive look.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/9c89c662b55b39b2b0526dd79c41aa015f2dc430.jpg",
+"source": "Shikimori",
+"h": "33333330619c8880",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou"
+],
+"what": "Fran dives forward through the air while gripping Shishou.",
+"shot": "action",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/f98a7e9c8bd57a6211b223188b0266dc96daaee9.jpg",
+"source": "Shikimori",
+"h": "d84c4d8c8e0e0e2c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Urushi"
+],
+"what": "Urushi descends from the clouds towards the land below.",
+"shot": "action",
+"mood": "energetic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/7affdb656c103706ef37f031dcc09784377c2899.jpg",
+"source": "Shikimori",
+"h": "e4f4f1e3e6646430",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou"
+],
+"what": "Fran holds Shishou upright with a calm expression.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/0b5425fbc2a708a64436c55f5a71c3335f9082f6.jpg",
+"source": "Shikimori",
+"h": "f0f0f0c0dcf0f0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou"
+],
+"what": "Fran sits inside a barn looking at glowing purple crops beside Shishou.",
+"shot": "medium",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.68,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/bfb7c39a452ea3dfd5ad08b1148950968c20a81c.jpg",
+"source": "Shikimori",
+"h": "f8ceded69e9eb6b6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou"
+],
+"what": "Fran stands inside a wooden room with Shishou resting next to her.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/c3e40d96e2c49eb1617bc4f7a193dbb3a7ec10b4.jpg",
+"source": "Shikimori",
+"h": "bfbffffffff6fcf8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou"
+],
+"what": "Fran holds Shishou inside a dimly lit barn filled with purple glowing plants.",
+"shot": "wide",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.53
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/950d641cb37067d2e29a41607914b6ed834a788f.jpg",
+"source": "Shikimori",
+"h": "f3f3f3f3f3ffffff",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A skeleton wearing a hooded cloak and a tiny pink flower clasps its hands together.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.48,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/ea82903dbd267205dc44c05bc86b7ad88dc852e1.jpg",
+"source": "Shikimori",
+"h": "202030364ed79585",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Jean du Vix"
+],
+"what": "Jean du Vix stretches his hand out while laughing with a glowing purple aura.",
+"shot": "medium",
+"mood": "sinister",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/294834a1812cdf53d7a1da3fbe414a47f8fc7e83.jpg",
+"source": "Shikimori",
+"h": "d444515838989c5c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wooden barn with a hole in its roof sits on a grassy hillside.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/106310f7bb6aaeb434f3ce55edfb5a06ac4362a3.jpg",
+"source": "Shikimori",
+"h": "fcfcece8e8ecfcec",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou",
+"Jean du Vix"
+],
+"what": "Fran and Shishou look towards Jean du Vix standing on a balcony with a staff.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.42,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/68d5ce7b7bd84ef021591e0f7d99360b0d1ebdea.jpg",
+"source": "Shikimori",
+"h": "337371f1d0d4c4aa",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Jean du Vix"
+],
+"what": "Jean du Vix looks downward with shadowed eyes beneath his hooded robe.",
+"shot": "medium",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/7f21b1c142f9e23444c1a8bca3334c73489bd426.jpg",
+"source": "Shikimori",
+"h": "7230333373636767",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Jean du Vix"
+],
+"what": "Jean du Vix smiles from the side, revealing his skull shoulder pauldrons.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/c61bb7a1903a0a2aa69334388b99aaa2660cb10a.jpg",
+"source": "Shikimori",
+"h": "e838684c6c7870b3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A skull-shaped teacup holds swirling, steaming purple tea.",
+"shot": "object",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/38ddc5f6ecd0475905e44bc0990241b4ab86977d.jpg",
+"source": "Shikimori",
+"h": "e0d0c4e0888c9e16",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Jean du Vix"
+],
+"what": "Jean du Vix laughs wildly as bright purple light flashes around his face.",
+"shot": "close-up",
+"mood": "furious",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/142ee63a6377f5c5580bdd0d343ac911a46346ad.jpg",
+"source": "Shikimori",
+"h": "311f0b0b8fcc4e97",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran"
+],
+"what": "Fran happily raises a massive sheathed blade above her head with star-filled eyes.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/b57a398bf690f88bcfa5f75954e92246448b3c44.jpg",
+"source": "Shikimori",
+"h": "9694b0f0d4c88eae",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Jean du Vix"
+],
+"what": "Jean du Vix holds a skull teacup and smirks slyly at the viewer.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/92d82704714297142035883ba23912b5f314a608.jpg",
+"source": "Shikimori",
+"h": "1892d23a3392948c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Jean du Vix"
+],
+"what": "Jean du Vix walks from behind toward an erupting mound of purple magic in the field.",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.48,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/0bc05348ed1aee71f318c8ccd466d3e57d8fb267.jpg",
+"source": "Shikimori",
+"h": "fe7b78fcdcdcdcec",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou"
+],
+"what": "Fran and Shishou react with startled, comical expressions.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/bd77b6e0c0f24341a0413caec73a67612be14532.jpg",
+"source": "Shikimori",
+"h": "e0f2f0f2f2d40c2c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A skeleton warrior with dark horns glares amidst fiery red light.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/6f9f7be7d12979d92649158b2c45beb1e7f041e4.jpg",
+"source": "Shikimori",
+"h": "b991d1d0d4d8da5a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Jean du Vix"
+],
+"what": "A colossal skeletal dragon looms in front of Jean du Vix.",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/88d36cb0065ae982c4d3f1ea9e59c6745d6ff10a.jpg",
+"source": "Shikimori",
+"h": "d5ccccf2f0e8a8b2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Urushi"
+],
+"what": "Urushi looks directly forward with a composed expression.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/cd9e5a7b0a71f9069306ba7101fbeded19d33388.jpg",
+"source": "Shikimori",
+"h": "04a4b6ac9e1e2a2a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran"
+],
+"what": "Fran panics comically as red sauce spurts uncontrollably from her mouth.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/c6d8fc9271507c5f0ec254cd8e119ae94aed111e.jpg",
+"source": "Shikimori",
+"h": "f8ecb0b0848eac48",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou",
+"Jean du Vix"
+],
+"what": "Fran laughs cheerfully as she walks alongside Jean du Vix with Shishou on her back.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://static.wikia.nocookie.net/i-was-a-sword-when-i-reincarnated/images/0/08/Fran_Anime.png/revision/latest?cb=20220927155524",
+"source": "Fan wiki",
+"h": "7070e8e8e8e86870",
+"label": "Fran",
+"episode": null,
+"size": [
+696,
+1800
+],
+"colour": false,
+"who": [
+"Fran"
+],
+"what": "Fran stands wearing a white skirt and knee-high stockings against a black background.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://static.wikia.nocookie.net/i-was-a-sword-when-i-reincarnated/images/c/c9/Fran%27s_first_armor.png/revision/latest?cb=20251008123035",
+"source": "Fan wiki",
+"h": "8d8dcecce6e6e4e4",
+"label": "Fran",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran"
+],
+"what": "Fran raises her fist enthusiastically against a burst of light rays.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://static.wikia.nocookie.net/i-was-a-sword-when-i-reincarnated/images/4/46/Fran_becomes_an_adventurer.png/revision/latest?cb=20251007234118",
+"source": "Fan wiki",
+"h": "63eec7cedc9697b2",
+"label": "Fran",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran"
+],
+"what": "Fran holds up a glowing blue crystal while wearing a tattered cloak.",
+"shot": "medium",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://static.wikia.nocookie.net/i-was-a-sword-when-i-reincarnated/images/4/43/Fran_cleans_Teacher.png/revision/latest?cb=20251008121922",
+"source": "Fan wiki",
+"h": "cdcccacc8c3a7870",
+"label": "Fran",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou"
+],
+"what": "Fran carries Shishou wrapped in cloth across a desolate wasteland.",
+"shot": "medium",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://static.wikia.nocookie.net/i-was-a-sword-when-i-reincarnated/images/b/be/Fran_hugs_Teacher.png/revision/latest?cb=20251007234252",
+"source": "Fan wiki",
+"h": "3f381a584cccccce",
+"label": "Fran",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou"
+],
+"what": "Fran happily polishes Shishou's glowing blade as a blacksmith watches with a sweat drop.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://static.wikia.nocookie.net/i-was-a-sword-when-i-reincarnated/images/7/75/Fran_is_about_to_depart.jpg/revision/latest?cb=20251204030853",
+"source": "Fan wiki",
+"h": "e6efefefef8f0f0f",
+"label": "Fran",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou"
+],
+"what": "Fran looks back over her shoulder with Shishou strapped to her back.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.42,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://static.wikia.nocookie.net/i-was-a-sword-when-i-reincarnated/images/c/c8/Fran_is_fascinated_by_adventurers_and_monsters.png/revision/latest?cb=20251008122104",
+"source": "Fan wiki",
+"h": "ece8f8f0f0f0ecec",
+"label": "Fran",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran"
+],
+"what": "Fran gasps in awe with sparkling eyes and clenched fists.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://static.wikia.nocookie.net/i-was-a-sword-when-i-reincarnated/images/c/c7/Fran_is_just_done.png/revision/latest?cb=20251007235604",
+"source": "Fan wiki",
+"h": "2f2b69617161f163",
+"label": "Fran",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran"
+],
+"what": "Fran rests her cheek on a wooden surface with a soft, curious look.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://static.wikia.nocookie.net/i-was-a-sword-when-i-reincarnated/images/1/10/Jean_du_Vix_Anime.png/revision/latest?cb=20261011170142",
+"source": "Fan wiki",
+"h": "70e0cca8e0f0d8cc",
+"label": "Jean du Vix",
+"episode": null,
+"size": [
+900,
+1570
+],
+"colour": true,
+"who": [
+"Jean du Vix"
+],
+"what": "Jean du Vix wears a black necromancer robe with skull shoulder guards on a black background.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://static.wikia.nocookie.net/i-was-a-sword-when-i-reincarnated/images/9/98/Jean_manga.png/revision/latest?cb=20240421201034",
+"source": "Fan wiki",
+"h": "d6c2821c3b2fc670",
+"label": "Jean du Vix",
+"episode": null,
+"size": [
+1054,
+1600
+],
+"colour": false,
+"who": [
+"Jean du Vix"
+],
+"what": "Jean du Vix extends his hand while cackling in a black-and-white manga panel.",
+"shot": "action",
+"mood": "sinister",
+"period": "",
+"quality": "collage",
+"focus": [
+0.62,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/i-was-a-sword-when-i-reincarnated/images/5/55/Jean.jpg/revision/latest?cb=20200603212232",
+"source": "Fan wiki",
+"h": "c0d866c68fa7cfd3",
+"label": "Jean du Vix",
+"episode": null,
+"size": [
+771,
+1186
+],
+"colour": false,
+"who": [
+"Jean du Vix"
+],
+"what": "Jean du Vix smirks from beneath his hooded cloak in a monochrome illustration.",
+"shot": "medium",
+"mood": "sinister",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://tenken-anime.com/assets/story/11/1.webp",
+"source": "Official site",
+"h": "828180a0e1e1c9d1",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran"
+],
+"what": "Fran grits her teeth with intense blue lightning sparking from her eye.",
+"shot": "close-up",
+"mood": "furious",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://tenken-anime.com/assets/story/11/2.webp",
+"source": "Official site",
+"h": "ece9f1f393993939",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A red-haired warrior woman clashes weapons against a bearded swordsman.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://tenken-anime.com/assets/story/11/3.webp",
+"source": "Official site",
+"h": "e4e0f0f8f0e8f8f2",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A purple-haired woman reaches forward with her hand as she draws her sword.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://tenken-anime.com/assets/story/11/4.webp",
+"source": "Official site",
+"h": "c2e2e2e2f4b4f4b0",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran"
+],
+"what": "A white-haired swordsman clashes blades while Fran watches in shock behind him.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://tenken-anime.com/assets/story/11/5.webp",
+"source": "Official site",
+"h": "7272727270db3130",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A white-haired man with facial scars smiles wickedly holding a blood-red blade.",
+"shot": "close-up",
+"mood": "sinister",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p51",
+"url": "https://tenken-anime.com/assets/story/11/6.webp",
+"source": "Official site",
+"h": "48d8c8e868603030",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran"
+],
+"what": "Fran bares a wild, menacing grin with wide unhinged eyes.",
+"shot": "close-up",
+"mood": "sinister",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://tenken-anime.com/assets/story/10/1.webp",
+"source": "Official site",
+"h": "4eced4f2d2d69796",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fran",
+"Shishou"
+],
+"what": "Fran sweats nervously with Shishou resting behind her shoulder.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p53",
+"url": "https://tenken-anime.com/assets/story/10/2.webp",
+"source": "Official site",
+"h": "33b3b6b232333b3b",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A woman in white raises a glowing sword summoning serpentine hydra auras.",
+"shot": "action",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p54",
+"url": "https://tenken-anime.com/assets/story/10/3.webp",
+"source": "Official site",
+"h": "5ccc4c3474b27a68",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A group of three adventurers stand together ready for combat.",
+"shot": "group",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.48,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p55",
+"url": "https://tenken-anime.com/assets/story/10/4.webp",
+"source": "Official site",
+"h": "62e0e8e4e4cad0c8",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A tanned beastman warrior with a golden gauntlet smiles confidently.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.45
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Fran",
+"Shishou",
+"Urushi",
+"Jean du Vix",
+"Stephan",
+"Lich"
+],
+"episodes": [
+11
+],
+"general": true,
+"next": 56,
+"updated": "2026-12-14T09:48:21Z"
+}

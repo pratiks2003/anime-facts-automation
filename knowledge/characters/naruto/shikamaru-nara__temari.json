@@ -1,0 +1,222 @@
+{
+  "anime": "Naruto",
+  "from": "Shikamaru Nara",
+  "to": "Temari",
+  "episode": null,
+  "fetched_at": "2026-12-15T15:17:27.632799+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Shikamaru Nara",
+        "voice": [
+          {
+            "point": "He defaults to calling things bothersome before he commits.",
+            "evidence": "When he is faced with the potential for conflict or commitment, he responds first by saying, \"how troublesome,\"",
+            "page": 1
+          },
+          {
+            "point": "He avoids direct effort with excuses, stalling, or flat refusal.",
+            "evidence": "then by trying to find some way out of it, either by pretending to be indisposed or even outright saying that he doesn't want to do whatever it is.",
+            "page": 1
+          },
+          {
+            "point": "He speaks with dry self-deprecation when courage is at stake.",
+            "evidence": "Although Shikamaru describes himself as \"the number one coward\", he has a strong moral compass and dedication to his friends.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants a quiet, unremarkable life with as little friction as possible.",
+            "evidence": "His goal is to live unremarkably, free of anything of noticeably good or bad, and then to die just as unremarkably as he lived.",
+            "page": 1
+          },
+          {
+            "point": "Even so, loyalty pulls him into responsibility for friends and team.",
+            "evidence": "but he gladly accepts them so that he may be of service to his fellow members of Team Asuma",
+            "page": 1
+          },
+          {
+            "point": "He will set laziness aside when allies need him.",
+            "evidence": "he finds himself volunteering to do work or to sacrifice himself if it will in some way benefit his allies.",
+            "page": 1
+          },
+          {
+            "point": "He is driven by a wish to secure an easier world for the next generation.",
+            "evidence": "to instead make a world where his children or grandchildren can live that way if they choose to.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He keeps ending up around her, even when both deny it means anything.",
+            "evidence": "Naruto Uzumaki asks if they are on a date, though both Shikamaru and Temari state that this is not the case.",
+            "page": 3
+          },
+          {
+            "point": "He does not treat her as someone to rescue; he treats her as an equal.",
+            "evidence": "Shikamaru never tries to bail Temari out as though she's a damsel in distress",
+            "page": 5
+          }
+        ],
+        "quotes": [
+          {
+            "point": "how troublesome",
+            "evidence": "\"how troublesome,\"",
+            "page": 1
+          },
+          {
+            "point": "the number one coward",
+            "evidence": "\"the number one coward\"",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Temari",
+        "voice": [
+          {
+            "point": "She speaks plainly and does not soften her opinions.",
+            "evidence": "Temari is a prudent, stoic and blunt individual who is rarely afraid to speak her mind",
+            "page": 2
+          },
+          {
+            "point": "Her tone toward others can be overbearing or crude.",
+            "evidence": "Temari is generally overbearing, if not crude, toward those around her, often not being afraid to speak her mind.",
+            "page": 4
+          },
+          {
+            "point": "Around him, her hard edge loosens and she shows more softness.",
+            "evidence": "Despite her usual tough demeanour, she has a tendency to show a softer nature around Shikamaru",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "She values peace and questions needless conflict.",
+            "evidence": "However, she values peace, as she questioned the reasoning of starting a war with Konoha in Part I",
+            "page": 2
+          },
+          {
+            "point": "She cares for others across village lines, not just her own side.",
+            "evidence": "in her eyes, it didn't matter if they were from her village or not as it initially did for other shinobi.",
+            "page": 2
+          },
+          {
+            "point": "Her deepest family wish is to be trusted and relied on by her siblings.",
+            "evidence": "Temari cares greatly for her siblings and her greatest desire is for them to trust and rely on her.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She expected a level of trust and private honesty from him that went beyond friendship.",
+            "evidence": "apparently having considered them to be able to confide in each other anything",
+            "page": 2
+          },
+          {
+            "point": "She is shown to have feelings for him before either says it openly.",
+            "evidence": "in the anime, it is implied that Temari has feelings for Shikamaru",
+            "page": 2
+          }
+        ],
+        "quotes": [
+          {
+            "point": "look alive",
+            "evidence": "She tells him to \"look alive\" and act more like a leader now that he was essentially the division's acting general in Gaara's place.",
+            "page": 2
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They start as opponents in the Chūnin Exams and later become allies.",
+          "evidence": "Though they were opponents during the Chūnin Exams, they came to each others' aid at different points in Part I.",
+          "page": 2
+        },
+        {
+          "point": "After his failed Sasuke rescue mission, she shows him sympathy.",
+          "evidence": "such as showing sympathy for him after his father scolded him for questioning if he should be a ninja after the Sasuke Uchiha rescue mission failed.",
+          "page": 2
+        },
+        {
+          "point": "When Naruto sees them walking together early in Part II, he asks if it is a date.",
+          "evidence": "When Naruto returned to Konoha at the start of Part II and saw the two of them walking together, he asked them if they were on a date",
+          "page": 2
+        },
+        {
+          "point": "After he escorts her to the gates, she pushes him to take duty and rank more seriously.",
+          "evidence": "Later, after Shikamaru had escorted her to the village gates near the beginning of Part II, she told him that he should take his duties more seriously",
+          "page": 2
+        },
+        {
+          "point": "During the war, she tells him to act like the leader he has become.",
+          "evidence": "This topic was continued when she was assigned to the Fourth Division of the Allied Shinobi Forces with Shikamaru.",
+          "page": 2
+        },
+        {
+          "point": "Their early dynamic is teasing banter that both understand is not meant to wound.",
+          "evidence": "Most of their early interactions following the Chunin Exams involve the two of them teasing one another.",
+          "page": 5
+        }
+      ],
+      "views": [
+        {
+          "point": "He sees her as capable and does not patronize her.",
+          "evidence": "They respect that they are both capable shinobi, just in different areas.",
+          "page": 5
+        },
+        {
+          "point": "She sees him as someone who should step up, because she knows he can.",
+          "evidence": "she told him that he should take his duties more seriously, and to quickly become a jōnin like herself.",
+          "page": 2
+        },
+        {
+          "point": "He finds her frustrating in the same strong-willed way he reads other women.",
+          "evidence": "Meanwhile, Shikamaru finds Temari about as frustrating as he finds his mother.",
+          "page": 6
+        },
+        {
+          "point": "Her opinion softens as they work together and know each other personally.",
+          "evidence": "But their opinion of each other softens as they become political allies, and get to know each other on a personal level.",
+          "page": 6
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out marriage, their son, Boruto-era roles, Shikamaru Hiden material, Infinite Tsukuyomi dream details tied to later context, and late-war or later developments because page text places them after early anime periods or does not date them safely enough."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://naruto.fandom.com/wiki/Shikamaru_Nara",
+      "title": "Shikamaru Nara (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://naruto.fandom.com/wiki/Temari",
+      "title": "Temari (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Shikamaru%20Nara",
+      "title": "Shikamaru Nara (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Temari",
+      "title": "Temari (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://screenrant.com/shikamaru-temari-naruto-couple-goals-cute-moments",
+      "title": "Naruto: 15 Times Shikamaru & Temari Are Couple Goals"
+    },
+    {
+      "n": 6,
+      "url": "https://www.ranker.com/list/best-canon-naruto-couples/keithmurphy",
+      "title": "Which 'Naruto' Relationship Is The Best? Every Canon Couple, Ranked By Fans"
+    }
+  ]
+}

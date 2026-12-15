@@ -1066,6 +1066,174 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p41",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_11-01.jpg",
+"source": "Official site",
+"h": "9387121a4e16974f",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ranma Saotome",
+"Shampoo",
+"Soun Tendou",
+"Akane Tendou",
+"Ryouga Hibiki"
+],
+"what": "Shampoo clings tightly to Ranma Saotome while Soun Tendou, Akane Tendou, and Ryouga Hibiki watch from behind.",
+"shot": "group",
+"mood": "funny",
+"period": "2024 remake",
+"quality": "",
+"focus": [
+0.15,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_11-02.jpg",
+"source": "Official site",
+"h": "8f8f8f939091939b",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shampoo"
+],
+"what": "Shampoo points her finger forward with a confident expression while holding a board.",
+"shot": "close-up",
+"mood": "confident",
+"period": "2024 remake",
+"quality": "",
+"focus": [
+0.38,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_11-03.jpg",
+"source": "Official site",
+"h": "7879727170f0fcfb",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tatewaki Kunou"
+],
+"what": "Tatewaki Kunou tilts his head back in shock with blank white eyes under an open sky.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "2024 remake",
+"quality": "",
+"focus": [
+0.55,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_11-04.jpg",
+"source": "Official site",
+"h": "b1b3b1b9f8f0f4f4",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou"
+],
+"what": "Akane Tendou glares sideways with a flushed, heavily shadowed face surrounded by dark tension marks.",
+"shot": "close-up",
+"mood": "angry",
+"period": "2024 remake",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_11-05.jpg",
+"source": "Official site",
+"h": "9090f2f2f07051f1",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou",
+"Shampoo"
+],
+"what": "Shampoo holds Akane Tendou's chin and stares closely into her face in a school hallway.",
+"shot": "medium",
+"mood": "tense",
+"period": "2024 remake",
+"quality": "",
+"focus": [
+0.45,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_11-06.jpg",
+"source": "Official site",
+"h": "6345cccc4c4f2f3e",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou",
+"Ranma Saotome"
+],
+"what": "Akane Tendou and Ranma Saotome glare intensely at each other across raging flames.",
+"shot": "close-up",
+"mood": "tense",
+"period": "2024 remake",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1077,9 +1245,10 @@
 "Nabiki Tendou"
 ],
 "episodes": [
-10
+10,
+11
 ],
 "general": true,
-"next": 41,
-"updated": "2026-12-13T15:49:53Z"
+"next": 47,
+"updated": "2026-12-15T18:49:06Z"
 }

@@ -1,0 +1,221 @@
+{
+  "anime": "One Piece",
+  "from": "Roronoa Zoro",
+  "to": "Kuina",
+  "episode": null,
+  "fetched_at": "2026-12-15T02:49:45.121148+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Roronoa Zoro",
+        "voice": [
+          {
+            "point": "He comes off stern, serious, and emotionally distant in how he carries himself.",
+            "evidence": "Zoro has a stern, serious and distanced personality,",
+            "page": 3
+          },
+          {
+            "point": "His impatience makes his reactions blunt and sometimes exaggerated for comic effect.",
+            "evidence": "however he often reacts in a goofy and exaggerated comic style due to his gruff, impatient attitude.",
+            "page": 3
+          },
+          {
+            "point": "He states harsh truths plainly, even when others do not want to hear them.",
+            "evidence": "Zoro often reminds others of the harsh facts, which often shocks some of the other crew members, although they usually decide he is right.",
+            "page": 3
+          },
+          {
+            "point": "He does not bluff about skill. He will admit weakness, even to an enemy.",
+            "evidence": "he adheres to a strict sword master's code of honor, and never falsely brags or lies about his abilities, sometimes outright admitting a weakness, even to an enemy.",
+            "page": 3
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to become the world's greatest swordsman for a promise he made to Kuina.",
+            "evidence": "His dream is to become the greatest swordsman in the world, to honor a promise he made to his deceased childhood friend and distant cousin, Kuina.",
+            "page": 1
+          },
+          {
+            "point": "He is driven by defeat and keeps training because he knows he has not reached his limit.",
+            "evidence": "Even so, Zoro knows that he still has a lot of untapped potential, and is constantly seen training and trying to improve his fighting skills.",
+            "page": 3
+          },
+          {
+            "point": "He rejects cowardice and refuses to run or rely on tricks in a fight.",
+            "evidence": "He also never tries to escape from a fight or use trickery to win, believing that doing so is cowardly and scorning anyone who uses such tactics.",
+            "page": 3
+          },
+          {
+            "point": "He is forceful, stubborn, and determined once he decides on a path.",
+            "evidence": "Zoro is very vigorous, strong-willed, and determined.",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He cared for Kuina deeply and kept their promise as a life-defining bond.",
+            "evidence": "Still, Zoro undoubtedly cared about her, and he considered the promise he gave her to become the best swordsman in the world as a very dear memory",
+            "page": 5
+          },
+          {
+            "point": "Her death became the reason he keeps going when he is near breaking.",
+            "evidence": "whenever he is in a near-death situation, he remembers her and the promise to encourage himself to keep fighting.",
+            "page": 5
+          }
+        ],
+        "quotes": [
+          {
+            "point": "Luffy must be the man who will become the Pirate King.",
+            "evidence": "“Luffy must be the man who will become the Pirate King,”",
+            "page": 5
+          }
+        ]
+      },
+      {
+        "name": "Shimotsuki Kuina",
+        "voice": [
+          {
+            "point": "She presents herself as self-assured and can sound arrogant toward other trainees.",
+            "evidence": "Outwardly, Kuina was always self-assured and confident, bordering on arrogant toward fellow trainees.",
+            "page": 2
+          },
+          {
+            "point": "She often mocked Zoro as weak, using sharp rivalry as a cover.",
+            "evidence": "These factors led to a complicated relationship between her and Roronoa Zoro, whom she often mocked as weak",
+            "page": 2
+          },
+          {
+            "point": "With others, she is described as cold, arrogant, and haughty, especially toward Zoro.",
+            "evidence": "As for Kuina, she is shown to be cold, arrogant, and haughty with his other comrades, especially with Zoro.",
+            "page": 5
+          }
+        ],
+        "core": [
+          {
+            "point": "She wants to be the world's greatest swordsman.",
+            "evidence": "As she dreamed of being the world's greatest swordsman,",
+            "page": 2
+          },
+          {
+            "point": "She fears her body will bar her from that dream because she is a girl.",
+            "evidence": "she came to resent her own body as an obstacle",
+            "page": 2
+          },
+          {
+            "point": "Her father's view that men would surpass her planted a lasting anxiety.",
+            "evidence": "her father maintained concerns that males would \"naturally\" surpass her swordsmanship with age, sowing a bitter anxiety within her.",
+            "page": 2
+          },
+          {
+            "point": "She envies Zoro for being male because she thinks he can keep chasing the dream she cannot.",
+            "evidence": "she confessed her own insecurities, including her dream of being the world's greatest swordsman and her jealousy that Zoro, as a male, could pursue it where she could not.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Under the taunting, she accepted Zoro as a true friend and rival after he answered her fear seriously.",
+            "evidence": "on hearing him rebuke her fears and assert his own, egalitarian views on swordsmanship, she accepted him as both friend and rival.",
+            "page": 2
+          },
+          {
+            "point": "She trusted him enough to show the fear she hid from everyone else.",
+            "evidence": "she nevertheless ends up confessing to him, through tears, that she always lived knowing that when she grew up, she would no longer be able to compete with boys",
+            "page": 5
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "As children at the dojo, they were rivals, and Kuina beat Zoro over and over.",
+          "evidence": "Notably, she met two thousand bouts against the next-strongest trainee, Roronoa Zoro—and won all of them, much to Zoro's frustration.",
+          "page": 2
+        },
+        {
+          "point": "They fought a private duel at night with real swords, and Kuina won again.",
+          "evidence": "Eventually, Kuina accepted a fresh challenge from Zoro: to fight a duel with genuine steel swords.",
+          "page": 2
+        },
+        {
+          "point": "After that duel, Kuina opened up about her fear that being female would stop her dream.",
+          "evidence": "she confessed her own insecurities, including her dream of being the world's greatest swordsman and her jealousy that Zoro, as a male, could pursue it where she could not.",
+          "page": 2
+        },
+        {
+          "point": "Zoro rejected her belief that birth decides a swordsman's worth.",
+          "evidence": "Zoro furiously rejected Kuina's reasoning, and insisted that only effort and skill, not birth, would decide their standings as swordsmen",
+          "page": 2
+        },
+        {
+          "point": "They made a promise that one of them would become the world's greatest swordsman.",
+          "evidence": "together they made a mutual vow: that one day, one of them would become the world's greatest swordsman.",
+          "page": 2
+        },
+        {
+          "point": "After her death, Zoro accused her of breaking that promise and took it on himself.",
+          "evidence": "On seeing her lifeless body, Zoro tearfully accused her of breaking their vow; then, to subsume his grief and honor her memory, he swore anew",
+          "page": 2
+        }
+      ],
+      "views": [
+        {
+          "point": "Zoro sees Kuina as the rival he could never beat and the standard he had to reach.",
+          "evidence": "when they were children, he never managed to beat her (he lost their 2001 matches in a row) and aspired to be as strong as her.",
+          "page": 5
+        },
+        {
+          "point": "Zoro also sees her promise as sacred and still lives by it.",
+          "evidence": "he considered the promise he gave her to become the best swordsman in the world as a very dear memory",
+          "page": 5
+        },
+        {
+          "point": "Kuina sees Zoro as weak on the surface, but also as the boy who could understand her fear.",
+          "evidence": "she often mocked as weak but simultaneously envied for being male.",
+          "page": 2
+        },
+        {
+          "point": "Kuina came to see Zoro as both friend and rival, not just another trainee.",
+          "evidence": "she accepted him as both friend and rival.",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-status material and lineage details such as Zoro being publicly recognized as Luffy's number two, Grand Fleet roles, Worst Generation framing, and Wano family revelations because page timing against a null older-story prompt is not safely bounded."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://onepiece.fandom.com/wiki/Roronoa_Zoro",
+      "title": "Roronoa Zoro (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://onepiece.fandom.com/wiki/Shimotsuki_Kuina",
+      "title": "Shimotsuki Kuina (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Roronoa%20Zoro",
+      "title": "Zoro Roronoa (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Kuina",
+      "title": "Kuina Natsukawa (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://fictionhorizon.com/one-piece-were-zoro-and-kuina-in-love-relationship-explained",
+      "title": "One Piece: Were Zoro and Kuina in Love? Relationship Explained!"
+    },
+    {
+      "n": 6,
+      "url": "https://www.yahoo.com/entertainment/one-piece-shimotsuki-kuina-relationship-155358623.html",
+      "title": "One Piece: What is Shimotsuki Kuina’s Relationship With Roronoa Zoro?"
+    }
+  ]
+}

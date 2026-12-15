@@ -2400,14 +2400,503 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p94",
+"url": "https://static.wikia.nocookie.net/onepiece/images/5/52/Roronoa_Zoro_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20241029161719",
+"source": "Fan wiki",
+"h": "71f0f08a2b233371",
+"label": "Zoro",
+"episode": null,
+"size": [
+901,
+2397
+],
+"colour": true,
+"who": [
+"Zoro"
+],
+"what": "Zoro Roronoa stands with his hand clenched into a fist and his swords at his waist.",
+"shot": "medium",
+"mood": "tense",
+"period": "Post-Timeskip",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p95",
+"url": "https://static.wikia.nocookie.net/onepiece/images/5/5d/Roronoa_Zoro_Manga_Pre_Timeskip_Infobox.png/revision/latest?cb=20230322162223",
+"source": "Fan wiki",
+"h": "b0f8dcf8b1a68bc3",
+"label": "Zoro",
+"episode": null,
+"size": [
+1095,
+1348
+],
+"colour": true,
+"who": [
+"Zoro"
+],
+"what": "Zoro Roronoa takes a bottle of wine out of a refrigerator.",
+"shot": "medium",
+"mood": "calm",
+"period": "Post-Timeskip",
+"quality": "",
+"focus": [
+0.45,
+0.15
+],
+"described": true,
+"named": true
+},
+{
+"id": "p96",
+"url": "https://static.wikia.nocookie.net/onepiece/images/4/42/Roronoa_Zoro_Manga_Post_Timeskip_Infobox.png/revision/latest?cb=20230403220027",
+"source": "Fan wiki",
+"h": "d6323390190f0f19",
+"label": "Zoro",
+"episode": null,
+"size": [
+905,
+1500
+],
+"colour": true,
+"who": [
+"Zoro"
+],
+"what": "Zoro Roronoa stands with his green coat open revealing his chest scar.",
+"shot": "medium",
+"mood": "calm",
+"period": "Post-Timeskip",
+"quality": "",
+"focus": [
+0.62,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p97",
+"url": "https://static.wikia.nocookie.net/onepiece/images/1/1d/Roronoa_Zoro_Manga_Color_Scheme.png/revision/latest?cb=20230419033721",
+"source": "Fan wiki",
+"h": "c7c7ccc891818131",
+"label": "Zoro",
+"episode": null,
+"size": [
+1075,
+1200
+],
+"colour": true,
+"who": [
+"Zoro"
+],
+"what": "Zoro Roronoa crouches in a three-sword combat stance wearing a dark bandana.",
+"shot": "action",
+"mood": "fierce",
+"period": "East Blue",
+"quality": "",
+"focus": [
+0.6,
+0.15
+],
+"described": true,
+"named": true
+},
+{
+"id": "p98",
+"url": "https://static.wikia.nocookie.net/onepiece/images/b/b8/Zoro%27s_initial_color_scheme_in_Sabaody.png/revision/latest?cb=20230403162312",
+"source": "Fan wiki",
+"h": "0f6643f298b8704c",
+"label": "Zoro",
+"episode": null,
+"size": [
+828,
+1500
+],
+"colour": true,
+"who": [
+"Zoro"
+],
+"what": "Zoro Roronoa bites down on the hilt of a katana with an intense expression.",
+"shot": "close-up",
+"mood": "fierce",
+"period": "Pre-Timeskip",
+"quality": "",
+"focus": [
+0.35,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p99",
+"url": "https://static.wikia.nocookie.net/onepiece/images/e/ec/Zoro_Digitally_Colored_Manga.png/revision/latest?cb=20211105201532",
+"source": "Fan wiki",
+"h": "0bb377632187050d",
+"label": "Zoro",
+"episode": null,
+"size": [
+680,
+1314
+],
+"colour": true,
+"who": [
+"Zoro"
+],
+"what": "Zoro Roronoa rests his hand near the hilt of his katana sheathed at his hip.",
+"shot": "medium",
+"mood": "calm",
+"period": "Post-Timeskip",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p100",
+"url": "https://static.wikia.nocookie.net/onepiece/images/d/dd/Young_Zoro_LA.png/revision/latest?cb=20230815181213",
+"source": "Fan wiki",
+"h": "e14705a7170fc685",
+"label": "Zoro",
+"episode": null,
+"size": [
+1467,
+1797
+],
+"colour": true,
+"who": [
+"Zoro"
+],
+"what": "A young Zoro Roronoa crouches with two swords in a live-action training scene.",
+"shot": "medium",
+"mood": "determined",
+"period": "East Blue",
+"quality": "photo",
+"focus": [
+0.63,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p101",
+"url": "https://static.wikia.nocookie.net/onepiece/images/0/0a/Zoro_Anime_Concept_Art.png/revision/latest?cb=20190823135045",
+"source": "Fan wiki",
+"h": "582e270f0e273763",
+"label": "Zoro",
+"episode": null,
+"size": [
+487,
+1023
+],
+"colour": true,
+"who": [
+"Zoro"
+],
+"what": "Zoro Roronoa wears a green coat with swords tucked into his red sash.",
+"shot": "medium",
+"mood": "calm",
+"period": "Post-Timeskip",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p102",
+"url": "https://static.wikia.nocookie.net/onepiece/images/b/b8/Kuina_Digitally_Colored_Manga.png/revision/latest?cb=20211109070151",
+"source": "Fan wiki",
+"h": "40d9fb9398182463",
+"label": "Kuina",
+"episode": null,
+"size": [
+848,
+1276
+],
+"colour": true,
+"who": [
+"Kuina"
+],
+"what": "Kuina grips a katana with both hands in a ready stance.",
+"shot": "medium",
+"mood": "focused",
+"period": "East Blue",
+"quality": "",
+"focus": [
+0.36,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p103",
+"url": "https://static.wikia.nocookie.net/onepiece/images/0/0c/Kuina_Anime_Concept_Art.png/revision/latest?cb=20180906061122",
+"source": "Fan wiki",
+"h": "0c0c3e1e1e1b2d26",
+"label": "Kuina",
+"episode": null,
+"size": [
+568,
+920
+],
+"colour": true,
+"who": [
+"Kuina"
+],
+"what": "Kuina holds a long sheathed katana against her body.",
+"shot": "medium",
+"mood": "calm",
+"period": "East Blue",
+"quality": "",
+"focus": [
+0.36,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p104",
+"url": "https://static.wikia.nocookie.net/onepiece/images/c/c1/Shimotsuki_Kuina_Anime_Infobox.png/revision/latest?cb=20241110050028",
+"source": "Fan wiki",
+"h": "063397eee9f4970e",
+"label": "Kuina",
+"episode": null,
+"size": [
+564,
+889
+],
+"colour": true,
+"who": [
+"Kuina"
+],
+"what": "Kuina smiles with hands on her hips in a confident posture.",
+"shot": "medium",
+"mood": "confident",
+"period": "East Blue",
+"quality": "",
+"focus": [
+0.63,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p105",
+"url": "https://static.wikia.nocookie.net/onepiece/images/d/d7/Kuina_Live_Action.png/revision/latest?cb=20250714230003",
+"source": "Fan wiki",
+"h": "48c81011e1d98b05",
+"label": "Kuina",
+"episode": null,
+"size": [
+1831,
+1831
+],
+"colour": true,
+"who": [
+"Kuina"
+],
+"what": "Kuina unsheathes a wooden training sword in a live-action scene.",
+"shot": "medium",
+"mood": "serious",
+"period": "East Blue",
+"quality": "photo",
+"focus": [
+0.87,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p106",
+"url": "https://static.wikia.nocookie.net/onepiece/images/d/d5/Kuina_When_She_Died.png/revision/latest?cb=20250714225846",
+"source": "Fan wiki",
+"h": "e8d4868eb2a36161",
+"label": "Kuina",
+"episode": null,
+"size": [
+1912,
+1324
+],
+"colour": true,
+"who": [
+"Kuina"
+],
+"what": "Kuina lies deceased on a bed with a white cloth covering her face.",
+"shot": "medium",
+"mood": "sad",
+"period": "East Blue",
+"quality": "",
+"focus": [
+0.5,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p107",
+"url": "https://static.wikia.nocookie.net/onepiece/images/e/e3/Kuina_Funeral_Outfit.png/revision/latest?cb=20230430031941",
+"source": "Fan wiki",
+"h": "307878b032260202",
+"label": "Kuina",
+"episode": null,
+"size": [
+770,
+970
+],
+"colour": true,
+"who": [
+"Kuina"
+],
+"what": "A young Kuina cries and rubs her eye as a hand rests on her shoulder.",
+"shot": "close-up",
+"mood": "sad",
+"period": "East Blue",
+"quality": "",
+"focus": [
+0.55,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p108",
+"url": "https://static.wikia.nocookie.net/onepiece/images/2/26/Kuina_as_an_Infant.png/revision/latest?cb=20250714225744",
+"source": "Fan wiki",
+"h": "0d377372bc88f052",
+"label": "Kuina",
+"episode": null,
+"size": [
+982,
+972
+],
+"colour": true,
+"who": [
+"Kuina"
+],
+"what": "Infant Kuina smiles peacefully while bundled up in a blanket.",
+"shot": "close-up",
+"mood": "peaceful",
+"period": "East Blue",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p109",
+"url": "https://static.wikia.nocookie.net/onepiece/images/4/46/Kuina%27s_Grave.png/revision/latest?cb=20250714225853",
+"source": "Fan wiki",
+"h": "bb9a9ab3d3929b98",
+"label": "Kuina",
+"episode": null,
+"size": [
+546,
+822
+],
+"colour": false,
+"who": [
+"Kuina"
+],
+"what": "A manga panel shows a wooden gravestone marker dedicated to Kuina.",
+"shot": "setting",
+"mood": "somber",
+"period": "East Blue",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p110",
+"url": "https://static.wikia.nocookie.net/onepiece/images/6/64/Roronoa_Zoro_Anime_Pre_Timeskip_Infobox.png/revision/latest?cb=20240101000317",
+"source": "Fan wiki",
+"h": "0f478df93e874703",
+"label": "Roronoa Zoro",
+"episode": null,
+"size": [
+480,
+826
+],
+"colour": true,
+"who": [
+"Roronoa Zoro"
+],
+"what": "Zoro Roronoa stands with his swords resting at his hip in his green haramaki and white shirt.",
+"shot": "medium",
+"mood": "calm",
+"period": "East Blue Saga",
+"quality": "",
+"focus": [
+0.54,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p111",
+"url": "https://static.wikia.nocookie.net/onepiece/images/5/51/Roronoa_Zoro_Gomu_Gomu_no_Mi.png/revision/latest?cb=20230413000002",
+"source": "Fan wiki",
+"h": "233175b7ee7ac61b",
+"label": "Roronoa Zoro",
+"episode": null,
+"size": [
+1097,
+1550
+],
+"colour": true,
+"who": [
+"Roronoa Zoro"
+],
+"what": "Zoro Roronoa leaps forward ready to strike with his three-sword style behind a gleaming katana blade.",
+"shot": "action",
+"mood": "tense",
+"period": "post-timeskip",
+"quality": "",
+"focus": [
+0.37,
+0.23
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
 "Sanji",
-"Monkey D. Luffy"
+"Monkey D. Luffy",
+"Zoro",
+"Kuina",
+"Roronoa Zoro"
 ],
 "episodes": [],
 "general": true,
-"next": 94,
-"updated": "2026-12-13T10:53:48Z"
+"next": 112,
+"updated": "2026-12-15T02:50:04Z"
 }

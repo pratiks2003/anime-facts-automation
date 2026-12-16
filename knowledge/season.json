@@ -146,7 +146,7 @@
         "episode": 11,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 11 Discussion ",
         "replies": 10,
-        "views": 447,
+        "views": 449,
         "top": [
           "While so far this season has been great, I just have this little annoyance I cant get rid of. The background music that they choose just doesn't fit the fights. Like why is classic",
           "Yami is back in action! Let the kicking of the @$$ begin!",
@@ -206,7 +206,7 @@
         "episode": 12,
         "thread": "[Spoilers] Overgeared - Episode 12 Discussion",
         "replies": 15,
-        "views": 911,
+        "views": 914,
         "top": [
           "Just loved the conclusion of the first season and now they have set-up the premise for the 2nd season with some world-level event. Excited to see that. Damn, that last scene where ",
           "The dub made this show. Aside from that one very impressive action scene (thank you mr vincent) it's a real 6/10 throwaway validationslop typical JC Staff mid release. The english ",
@@ -438,7 +438,7 @@
         "episode": 10,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 10 Discussion",
         "replies": 9,
-        "views": 471,
+        "views": 472,
         "top": [
           "I think there’s no longer any doubt that Komaro is the central character of the anime, and I’m enjoying it to the fullest. It’s so rewarding to see her become more independent and ",
           "just leave the planet atp, kotobuki 😭🥀",
@@ -503,7 +503,7 @@
         "episode": 11,
         "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 11 Discussion",
         "replies": 10,
-        "views": 202,
+        "views": 206,
         "top": [
           "they're not \"new\", the OP just added SFX and the ED the karaoke lyrics",
           "Love the sound effects in the OP - that made me laugh hard. I was counting on Rein to do the only thing that he does well other than enchanting - to be sincere and kindhearted and ",
@@ -565,7 +565,7 @@
         "episode": 12,
         "thread": "[Spoilers] Reincarnated as a Sword Season 2 - Episode 12 Discussion",
         "replies": 0,
-        "views": 11,
+        "views": 17,
         "top": []
       },
       "told_episode": 12,
@@ -618,7 +618,7 @@
         "episode": 10,
         "thread": "[Spoilers] Blue Box Season 2 – Episode 10 Discussion",
         "replies": 15,
-        "views": 277,
+        "views": 279,
         "top": [
           "If I hear the word nationals one more time..",
           "These episodes are filling me with so much happiness, I can't",
@@ -3403,7 +3403,7 @@
       "source": "aniworld.to (found by Exa)"
     }
   },
-  "updated_at": "2026-12-16T21:14:42+00:00",
+  "updated_at": "2026-12-16T21:40:18+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -3686,7 +3686,13 @@
     "206401:11": {
       "show": "FX Fighter Kurumi-chan",
       "episode": 11,
-      "tried_at": "2026-12-16T09:40:22+00:00"
+      "tried_at": "2026-12-16T09:40:22+00:00",
+      "searched_at": "2026-12-16T21:40:18+00:00",
+      "searches": 1,
+      "facts": [],
+      "url": "https://www.youtube.com/watch?v=pL9qaL4hGOs",
+      "source": "www.youtube.com (found by Tavily)",
+      "changes": 0
     },
     "966:1364": {
       "show": "Shin Chan",
@@ -3985,23 +3991,19 @@
     }
   },
   "last_run": {
-    "at": "2026-12-16T21:14:42+00:00",
+    "at": "2026-12-16T21:40:18+00:00",
     "only": null,
-    "ingested": {
-      "A Returner's Magic Should be Special Season 2 ep 11": 4
-    },
-    "searched": [
-      "A Returner's Magic Should be Special Season 2 ep 11: 4 facts from aniworld.to (found by Exa)"
-    ],
+    "ingested": {},
+    "searched": [],
     "search_budget": {
       "day": "2026-12-16",
-      "used": 15
+      "used": 16
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-16",
-    "used": 15
+    "used": 16
   },
   "bridges": {
     "updated_at": "2026-12-16T09:40:22+00:00",

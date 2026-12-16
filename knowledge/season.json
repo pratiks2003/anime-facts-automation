@@ -90,7 +90,7 @@
         "episode": 11,
         "thread": "[Spoilers] The Apothecary Diaries Season 3 - Episode 11 Discussion ",
         "replies": 22,
-        "views": 802,
+        "views": 803,
         "top": [
           "Maybe just a theory, but Rikuson seems to know exactly what he is doing and that is to rile Jinshi up. Lahan himself incited MaoMao to have kids with Jinshi and it seems like they ",
           "basen, the goat",
@@ -146,7 +146,7 @@
         "episode": 11,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 11 Discussion ",
         "replies": 10,
-        "views": 437,
+        "views": 438,
         "top": [
           "While so far this season has been great, I just have this little annoyance I cant get rid of. The background music that they choose just doesn't fit the fights. Like why is classic",
           "Yami is back in action! Let the kicking of the @$$ begin!",
@@ -206,7 +206,7 @@
         "episode": 12,
         "thread": "[Spoilers] Overgeared - Episode 12 Discussion",
         "replies": 15,
-        "views": 882,
+        "views": 884,
         "top": [
           "Just loved the conclusion of the first season and now they have set-up the premise for the 2nd season with some world-level event. Excited to see that. Damn, that last scene where ",
           "The dub made this show. Aside from that one very impressive action scene (thank you mr vincent) it's a real 6/10 throwaway validationslop typical JC Staff mid release. The english ",
@@ -379,7 +379,7 @@
         "episode": 10,
         "thread": "[Spoilers] Firefly Wedding - Episode 10 Discussion",
         "replies": 8,
-        "views": 231,
+        "views": 232,
         "top": [
           "Honestly, I just had to think about this while watching the episode, but I think the discourse from last episode's discussion is so nonsensical imo. \"Oh, this is dangerous because ",
           "So is anyone surprised that it was the stepmother who was behind Satoko’s kidnapping? Because I’m not!",
@@ -503,7 +503,7 @@
         "episode": 11,
         "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 11 Discussion",
         "replies": 8,
-        "views": 161,
+        "views": 167,
         "top": [
           "they're not \"new\", the OP just added SFX and the ED the karaoke lyrics",
           "They did that specifically for this episode when Lily is more concerned about Rein's safety than villagers and openly shows her care for him. The ED lyrics talk about how she was g",
@@ -555,23 +555,11 @@
         "Stephan",
         "Lich"
       ],
-      "next_episode": 12,
-      "next_airing_at": 1797435000,
-      "last_episode": 11,
-      "last_aired_at": 1796830200,
-      "finale": false,
-      "fan_talk": {
-        "episode": 11,
-        "thread": "[Spoilers] Reincarnated as a Sword Season 2 - Episode 11 Discussion",
-        "replies": 9,
-        "views": 292,
-        "top": [
-          "It's crazy how much this season one-upped season 1, like s1 was already peak, but s2 managed to completely surpass it in all categories; Characters, World Building, Plot, Fights, A",
-          "Fran really pulled the Strat of turning off the lightsaber and turning it back on lol",
-          "This was definitely one of the best fights I seen this year and this season. This episode was really good and the animation was on point imo.",
-          "Finally Fran killed the Vuvuzela guy. Very nice fight, she really put in that cat-like agility this time. Also Teacher just went IMMA FIRIN MAH LAZER!!! at the end, that was also p"
-        ]
-      },
+      "next_episode": null,
+      "next_airing_at": null,
+      "last_episode": 12,
+      "last_aired_at": 1797435000,
+      "finale": true,
       "told_episode": 11,
       "latest_facts": 3,
       "beats": [
@@ -680,7 +668,7 @@
         "episode": 11,
         "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 11 Discussion ",
         "replies": 24,
-        "views": 784,
+        "views": 787,
         "top": [
           "Miki's expression also changes in the ED omg!! Her voice acting at the river scene got me bawling daaamn",
           "I loved that this episode focused on Miki and Yota's relationship, and that it didn't kill the mood. That said, I feel like they're rushing the ending a bit, and they skipped Koyuk",
@@ -1388,14 +1376,14 @@
       "last_episode": 11,
       "last_aired_at": 1797424200,
       "finale": false,
-      "told_episode": 10,
+      "told_episode": 11,
       "latest_facts": 5,
       "beats": [
-        "Kimizuka reunites with Siesta after a year",
-        "Kimizuka senses a contradiction in Siesta's return",
-        "Siesta refuses to give up on Nagisa",
-        "They go to Mia for answers about the revival",
-        "Mia begins explaining Natsunagi's resolve"
+        "Kimihiko and Siesta stop a hijacking",
+        "Their life becomes globe-trotting crime-solving",
+        "A year passes after her death",
+        "A new case reopens old wounds",
+        "The case connects murder and conspiracy to his dead partner"
       ],
       "adaptation": null
     },
@@ -3321,10 +3309,34 @@
       "show": "The Detective Is Already Dead Season 2",
       "episode": 11,
       "aired_at": 1797424200,
-      "tried_at": "2026-12-16T12:40:23+00:00"
+      "tried_at": "2026-12-16T12:40:23+00:00",
+      "searched_at": "2026-12-16T15:40:50+00:00",
+      "searches": 1,
+      "search_result": "found: nichedb.dev (found by Exa)",
+      "facts": [
+        "TDIA-007",
+        "TDIA-008",
+        "TDIA-009",
+        "TDIA-010",
+        "TDIA-011"
+      ],
+      "url": "https://nichedb.dev/i/517641967",
+      "source": "nichedb.dev (found by Exa)"
+    },
+    "159042:12": {
+      "show": "Reincarnated as a Sword Season 2",
+      "episode": 12,
+      "aired_at": 1797435000,
+      "tried_at": "2026-12-16T15:40:50+00:00"
+    },
+    "211778:11": {
+      "show": "The World's Strongest Witch",
+      "episode": 11,
+      "aired_at": 1797426000,
+      "tried_at": "2026-12-16T15:40:50+00:00"
     }
   },
-  "updated_at": "2026-12-16T15:09:02+00:00",
+  "updated_at": "2026-12-16T15:40:50+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -3670,7 +3682,7 @@
     "235:1223": {
       "show": "Detective Conan",
       "episode": 1223,
-      "tried_at": "2026-12-16T03:40:35+00:00",
+      "tried_at": "2026-12-16T15:40:50+00:00",
       "searched_at": "2026-12-15T00:40:19+00:00",
       "searches": 2
     },
@@ -3709,9 +3721,9 @@
     "169581:12": {
       "show": "Magical Explorer",
       "episode": 12,
-      "tried_at": "2026-12-16T03:40:35+00:00",
-      "searched_at": "2026-12-13T02:57:52+00:00",
-      "searches": 1
+      "tried_at": "2026-12-16T15:40:50+00:00",
+      "searched_at": "2026-12-16T15:40:50+00:00",
+      "searches": 2
     },
     "204389:12": {
       "show": "A Wild Last Boss Appeared! Season 2",
@@ -3802,7 +3814,7 @@
     "212888:12": {
       "show": "Overgeared",
       "episode": 12,
-      "tried_at": "2026-12-16T03:40:35+00:00",
+      "tried_at": "2026-12-16T15:40:50+00:00",
       "searched_at": "2026-12-15T15:40:16+00:00",
       "searches": 2,
       "facts": [],
@@ -3831,7 +3843,7 @@
     "208025:11": {
       "show": "I'm Dating a Dark Summoner",
       "episode": 11,
-      "tried_at": "2026-12-16T03:40:35+00:00",
+      "tried_at": "2026-12-16T15:40:50+00:00",
       "searched_at": "2026-12-16T03:40:35+00:00",
       "searches": 1
     },
@@ -3889,22 +3901,36 @@
       "show": "The Detective Is Already Dead Season 2",
       "episode": 11,
       "tried_at": "2026-12-16T12:40:23+00:00"
+    },
+    "159042:12": {
+      "show": "Reincarnated as a Sword Season 2",
+      "episode": 12,
+      "tried_at": "2026-12-16T15:40:50+00:00"
+    },
+    "211778:11": {
+      "show": "The World's Strongest Witch",
+      "episode": 11,
+      "tried_at": "2026-12-16T15:40:50+00:00"
     }
   },
   "last_run": {
-    "at": "2026-12-16T15:09:02+00:00",
-    "only": "Reincarnated as a Sword Season 2",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-16T15:40:50+00:00",
+    "only": null,
+    "ingested": {
+      "The Detective Is Already Dead Season 2 ep 11": 5
+    },
+    "searched": [
+      "The Detective Is Already Dead Season 2 ep 11: 5 facts from nichedb.dev (found by Exa)"
+    ],
     "search_budget": {
       "day": "2026-12-16",
-      "used": 6
+      "used": 8
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-16",
-    "used": 6
+    "used": 8
   },
   "bridges": {
     "updated_at": "2026-12-16T09:40:22+00:00",

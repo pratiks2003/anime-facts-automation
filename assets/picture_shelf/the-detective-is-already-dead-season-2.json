@@ -2262,6 +2262,168 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p84",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000026/block/00000081/00000102.jpg",
+"source": "Official site",
+"h": "c4cec6ce8e862626",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Hel"
+],
+"what": "Hel stands with her hand over her chest wearing her black military cap and uniform.",
+"shot": "medium",
+"mood": "serious",
+"period": "Season 1, episode 11",
+"quality": "",
+"focus": [
+0.14,
+0.12
+],
+"described": true,
+"named": true
+},
+{
+"id": "p85",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000026/block/00000081/00000103.jpg",
+"source": "Official site",
+"h": "f1d1d4f4f0f0f129",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Siesta looks forward with tears in her eyes and an open, emotional expression.",
+"shot": "close-up",
+"mood": "sad",
+"period": "Season 1, episode 11",
+"quality": "",
+"focus": [
+0.38,
+0.17
+],
+"described": true,
+"named": true
+},
+{
+"id": "p86",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000026/block/00000081/00000104.jpg",
+"source": "Official site",
+"h": "a646d3715a095919",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka"
+],
+"what": "Kimihiko Kimizuka leans forward and shouts with an urgent expression.",
+"shot": "medium",
+"mood": "tense",
+"period": "Season 1, episode 11",
+"quality": "",
+"focus": [
+0.65,
+0.14
+],
+"described": true,
+"named": true
+},
+{
+"id": "p87",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000026/block/00000081/00000105.jpg",
+"source": "Official site",
+"h": "32060b7171b1b191",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Hel"
+],
+"what": "Hel glares ahead with an intense, stern look.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Season 1, episode 11",
+"quality": "",
+"focus": [
+0.87,
+0.18
+],
+"described": true,
+"named": true
+},
+{
+"id": "p88",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000026/block/00000081/00000106.jpg",
+"source": "Official site",
+"h": "ffdfefefcfcecece",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "Nagisa Natsunagi looks off to the side in profile against a dim background.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Season 1, episode 11",
+"quality": "",
+"focus": [
+0.04,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p89",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000026/block/00000081/00000107.jpg",
+"source": "Official site",
+"h": "a6a7f79f9f8f85e1",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "An injured Siesta lies on the ground with blood on her chest while raising her musket.",
+"shot": "action",
+"mood": "tense",
+"period": "Season 1, episode 11",
+"quality": "",
+"focus": [
+0.38,
+0.51
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -2273,9 +2435,10 @@
 "Alicia"
 ],
 "episodes": [
-10
+10,
+11
 ],
 "general": true,
-"next": 84,
-"updated": "2026-12-14T13:04:18Z"
+"next": 90,
+"updated": "2026-12-16T15:47:33Z"
 }

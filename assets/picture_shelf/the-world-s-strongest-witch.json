@@ -1093,6 +1093,111 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p42",
+"url": "https://sekamajo-anime.com/assets/img/story/smh_11_001_1.webp",
+"source": "Official site",
+"h": "e9694b0d05044ece",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Rona Hermit"
+],
+"what": "Rona Hermit performs a water clone dance that creates duplicates of herself.",
+"shot": "medium",
+"mood": "focused",
+"period": "",
+"quality": "text",
+"focus": [
+0.58,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://sekamajo-anime.com/assets/img/story/smh_11_001_2.webp",
+"source": "Official site",
+"h": "c7c6cce4e597bfbd",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Rona Hermit",
+"Ruru Rie"
+],
+"what": "Rona Hermit in a ruffled white bikini stands on a sunny beach behind Ruru Rie and a clone.",
+"shot": "medium",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.24
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://sekamajo-anime.com/assets/img/story/smh_11_001_3.webp",
+"source": "Official site",
+"h": "0e8c86c646d69696",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A glowing blonde girl in an elegant white dress looks forward with a concerned expression.",
+"shot": "medium",
+"mood": "concerned",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://sekamajo-anime.com/assets/img/story/smh_11_001_4.webp",
+"source": "Official site",
+"h": "3f1f3f5bdbcb7f3f",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A reddish-brown haired girl in a brown hat holds up a glowing blue magical orb in her gloved hand.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.89,
+0.18
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1104,9 +1209,10 @@
 "Elhaur"
 ],
 "episodes": [
-10
+10,
+11
 ],
 "general": true,
-"next": 42,
-"updated": "2026-12-14T09:56:55Z"
+"next": 46,
+"updated": "2026-12-16T18:43:13Z"
 }

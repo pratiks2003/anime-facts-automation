@@ -979,6 +979,138 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p40",
+"url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/wordpress/wp-content/uploads/03c626a754a4a86798d349bf110ade89.jpg",
+"source": "Official site",
+"h": "181d051185872327",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Lily Flambert"
+],
+"what": "Lily Flambert angrily grabs a brown-haired young man by the collar.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/wordpress/wp-content/uploads/eec304aa51345e6d9df722b4e8202d65.jpg",
+"source": "Official site",
+"h": "79f0f0f0d8581819",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired young man looks flustered in a comical expression while holding a wooden toy dog.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/wordpress/wp-content/uploads/be819ae59b7f417ee59f12da6db70e2e.jpg",
+"source": "Official site",
+"h": "f1d1e1e0e2c3c048",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A young woman with reddish-brown braided hair shouts in shock with bare shoulders.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/wordpress/wp-content/uploads/e7ddb85d2ef6bbe21099f0a4a01eb9ff.jpg",
+"source": "Official site",
+"h": "7a6a32123216167e",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Margaret Ells",
+"Lily Flambert"
+],
+"what": "Margaret Ells peers into the distance while Lily Flambert stands with arms crossed beside her.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/wordpress/wp-content/uploads/7b04dab6e5127aca327c3b630d823060.jpg",
+"source": "Official site",
+"h": "6e0e0e0e4e4e4e74",
+"label": "",
+"episode": 11,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Lily Flambert"
+],
+"what": "Lily Flambert and a young man stand facing a giant purple cyclops monster in a snowy landscape.",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.47,
+0.35
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -990,9 +1122,10 @@
 "Elsia Zola"
 ],
 "episodes": [
-10
+10,
+11
 ],
 "general": true,
-"next": 40,
-"updated": "2026-12-14T13:11:42Z"
+"next": 45,
+"updated": "2026-12-16T18:45:05Z"
 }

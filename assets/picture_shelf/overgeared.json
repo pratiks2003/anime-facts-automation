@@ -1685,6 +1685,358 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p67",
+"url": "https://static.wikia.nocookie.net/overgeared/images/e/e3/Overgeared_God_Grid.png/revision/latest?cb=20220913071605",
+"source": "Fan wiki",
+"h": "e5c6dcdcbc320373",
+"label": "Grid",
+"episode": null,
+"size": [
+1091,
+1455
+],
+"colour": true,
+"who": [
+"Grid"
+],
+"what": "A warrior in detailed armor stands amidst glowing red swords.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p68",
+"url": "https://static.wikia.nocookie.net/overgeared/images/3/3d/Grid_%28Dainslef_and_Valhalla%29.png/revision/latest?cb=20200406072936",
+"source": "Fan wiki",
+"h": "cc8f190daef6dac2",
+"label": "Grid",
+"episode": null,
+"size": [
+719,
+1728
+],
+"colour": true,
+"who": [
+"Grid"
+],
+"what": "A close-up of a massive golden sword and golden armor.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p69",
+"url": "https://static.wikia.nocookie.net/overgeared/images/e/e1/Grid_and_Irene.jpg/revision/latest?cb=20200406094327",
+"source": "Fan wiki",
+"h": "e0c2a2a109006010",
+"label": "Grid",
+"episode": null,
+"size": [
+720,
+900
+],
+"colour": true,
+"who": [
+"Grid"
+],
+"what": "A man in dark medieval attire embraces a woman in a white veil.",
+"shot": "medium",
+"mood": "romantic",
+"period": "",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p70",
+"url": "https://static.wikia.nocookie.net/overgeared/images/5/55/Grid_-_Butcher_Outfit.png/revision/latest?cb=20210630223035",
+"source": "Fan wiki",
+"h": "f9717f9bc9392267",
+"label": "Grid",
+"episode": null,
+"size": [
+531,
+857
+],
+"colour": true,
+"who": [
+"Grid"
+],
+"what": "A white-haired character in blue and white fantasy attire.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p71",
+"url": "https://static.wikia.nocookie.net/overgeared/images/4/43/Giant_Brown_Bear_Leather_Set.jpg/revision/latest?cb=20200725155156",
+"source": "Fan wiki",
+"h": "ecd6135bcf92d2e6",
+"label": "Grid",
+"episode": null,
+"size": [
+1012,
+1574
+],
+"colour": true,
+"who": [
+"Grid"
+],
+"what": "A warrior seen from the waist down wearing armor and a cape.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p72",
+"url": "https://static.wikia.nocookie.net/overgeared/images/1/15/Wind_Blast.png/revision/latest?cb=20210628051819",
+"source": "Fan wiki",
+"h": "3d697162808301c0",
+"label": "Grid",
+"episode": null,
+"size": [
+529,
+846
+],
+"colour": true,
+"who": [
+"Grid"
+],
+"what": "A character spins while generating a massive wave of blue water energy.",
+"shot": "action",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p73",
+"url": "https://static.wikia.nocookie.net/overgeared/images/b/b7/Restraint.png/revision/latest?cb=20210630223713",
+"source": "Fan wiki",
+"h": "50041233672fd8f8",
+"label": "Grid",
+"episode": null,
+"size": [
+526,
+777
+],
+"colour": true,
+"who": [
+"Grid"
+],
+"what": "A fierce creature or character surrounded by dynamic blue energy bursts.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p74",
+"url": "https://static.wikia.nocookie.net/overgeared/images/e/e9/Wave.png/revision/latest?cb=20210630223756",
+"source": "Fan wiki",
+"h": "d21334250e1e0c8d",
+"label": "Grid",
+"episode": null,
+"size": [
+515,
+770
+],
+"colour": true,
+"who": [
+"Grid"
+],
+"what": "A horned character leaps downward striking with a glowing blue weapon.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p75",
+"url": "https://static.wikia.nocookie.net/overgeared/images/3/36/Drevigo_-_Portrait.png/revision/latest?cb=20210123103336",
+"source": "Fan wiki",
+"h": "73615533636371f0",
+"label": "Drevigo",
+"episode": null,
+"size": [
+508,
+781
+],
+"colour": true,
+"who": [
+"Drevigo"
+],
+"what": "Drevigo smirks with his dark robe pulled open.",
+"shot": "medium",
+"mood": "arrogant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p76",
+"url": "https://static.wikia.nocookie.net/overgeared/images/6/63/Drevigo_-_Pope_-_2.png/revision/latest?cb=20210418152637",
+"source": "Fan wiki",
+"h": "70c4d4f494ce4e4e",
+"label": "Drevigo",
+"episode": null,
+"size": [
+509,
+784
+],
+"colour": true,
+"who": [
+"Drevigo"
+],
+"what": "A shirtless, furious Drevigo radiates intense golden divine energy.",
+"shot": "medium",
+"mood": "furious",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p77",
+"url": "https://static.wikia.nocookie.net/overgeared/images/0/0e/Goddess%27_Breath.png/revision/latest?cb=20210418152134",
+"source": "Fan wiki",
+"h": "ca0c8ccc87e1e058",
+"label": "Drevigo",
+"episode": null,
+"size": [
+455,
+704
+],
+"colour": true,
+"who": [
+"Drevigo"
+],
+"what": "Drevigo looks up arrogantly as holy light gathers within his raised palm.",
+"shot": "medium",
+"mood": "arrogant",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p78",
+"url": "https://static.wikia.nocookie.net/overgeared/images/f/f5/Doran_-_Portrait.png/revision/latest?cb=20200403152519",
+"source": "Fan wiki",
+"h": "cc86850d27636163",
+"label": "Doran",
+"episode": null,
+"size": [
+646,
+702
+],
+"colour": true,
+"who": [
+"Doran"
+],
+"what": "Doran smirks confidently with a hand raised near his shoulder.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p79",
+"url": "https://static.wikia.nocookie.net/overgeared/images/a/af/Doran_-_Death.png/revision/latest?cb=20210612064010",
+"source": "Fan wiki",
+"h": "cec7e6c7d2950d2e",
+"label": "Doran",
+"episode": null,
+"size": [
+713,
+480
+],
+"colour": true,
+"who": [
+"Doran",
+"Irene"
+],
+"what": "Irene cries out in alarm as Doran slumps beside her.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.24,
+0.24
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1693,13 +2045,18 @@
 "Yu-Ra",
 "Piaro",
 "Euphemina",
-"Irene"
+"Irene",
+"Grid",
+"Drevigo",
+"Doran",
+"Rebecca",
+"Pope"
 ],
 "episodes": [
 11,
 12
 ],
 "general": true,
-"next": 67,
-"updated": "2026-12-14T00:43:41Z"
+"next": 80,
+"updated": "2026-12-16T02:51:27Z"
 }

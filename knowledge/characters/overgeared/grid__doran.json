@@ -1,0 +1,200 @@
+{
+  "anime": "Overgeared",
+  "from": "Grid",
+  "to": "Doran",
+  "episode": 12,
+  "fetched_at": "2026-12-16T02:51:27.632410+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Grid",
+        "voice": [
+          {
+            "point": "He reacts fast under pressure and makes split-second choices when cornered.",
+            "evidence": "Grid realizes he is about to be killed and makes a split-second decision.",
+            "page": 4
+          },
+          {
+            "point": "He is blunt about profit and tends to frame choices around money or value.",
+            "evidence": "Shin Youngwoo lives and dies for money.",
+            "page": 1
+          },
+          {
+            "point": "He can come off as greedy or desperate before people understand him.",
+            "evidence": "The episode shows his greedy and desperate side when he tries to sell Pagma’s Rare Book instead of using it",
+            "page": 4
+          },
+          {
+            "point": "Others misread his motives as brave or noble because of misunderstandings around his behavior.",
+            "evidence": "through this misunderstanding, Grid accepts the quest to rescue Irene.",
+            "page": 4
+          }
+        ],
+        "core": [
+          {
+            "point": "Money drives him because debt and poverty shape how he lives.",
+            "evidence": "This personality comes mainly from him having an insane debt and also living life insanely cheaply",
+            "page": 1
+          },
+          {
+            "point": "He keeps going through hardship and work because he knows he lacks talent.",
+            "evidence": "Since Youngwoo himself understands he has no talents in any field, he tries to compensate this with extreme dedication and endless hardwork.",
+            "page": 1
+          },
+          {
+            "point": "He loves his family and carries their needs with him.",
+            "evidence": "Besides that, he cares deeply about his sister and parents.",
+            "page": 1
+          },
+          {
+            "point": "He is realistic and avoids risks he thinks are impossible.",
+            "evidence": "He doesn't do something he deems impossible, rejecting quests that he believes are much too hard for him.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Doran's sacrifice bothers him more than he shows, even if he hides behind thoughts of loot.",
+            "evidence": "Grid watches the news, sees Doran crawl out of the ruins with a woman in his arms and feels uncomfortable.",
+            "page": 5
+          },
+          {
+            "point": "He likely recognizes Doran credited him with help he did not fully earn.",
+            "evidence": "In his last moments, Doran tells Irene about Grid's help and gives her his ring.",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Doran",
+        "voice": [
+          {
+            "point": "He speaks in a calm, reasoning way, even in danger.",
+            "evidence": "He tries to calmly reason with people, though he can grow more desperate if they don't listen to his words.",
+            "page": 2
+          },
+          {
+            "point": "He stays relaxed under threat instead of panicking.",
+            "evidence": "He is a relaxed person, even when threatened or when people are in danger.",
+            "page": 2
+          },
+          {
+            "point": "He reads Grid's behavior as courage and addresses him like a capable ally.",
+            "evidence": "He misinterprets Grid’s lack of a ‘fear’ status as a sign of strength",
+            "page": 4
+          }
+        ],
+        "core": [
+          {
+            "point": "Loyalty is central to him, and he will die for the family he serves.",
+            "evidence": "Doran possesses a strong loyalty, which he is willing to sacrifice his life for.",
+            "page": 2
+          },
+          {
+            "point": "His goal in this arc is to rescue Irene despite not being strong enough alone.",
+            "evidence": "He was tasked by Earl Steim to rescue his daughter, Irene, who had been kidnapped by Yatan followers.",
+            "page": 4
+          },
+          {
+            "point": "He seeks help when needed rather than pretending he can do it alone.",
+            "evidence": "Doran is not strong enough to take on the temple by himself, so he tries to recruit Grid.",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He places real trust in Grid and wants Irene to remember him as her helper.",
+            "evidence": "In his last moments, Doran tells Irene about Grid's help and gives her his ring.",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "At the Yatan temple, Doran tries to recruit Grid for Irene's rescue.",
+          "evidence": "He tries to recruit Grid, whom he offers the quest Rescue the Earl's Esteemed Daughter",
+          "page": 2
+        },
+        {
+          "point": "Doran mistakes Grid's lack of fear for strength, which starts their team-up.",
+          "evidence": "He misinterprets Grid’s lack of a ‘fear’ status as a sign of strength",
+          "page": 4
+        },
+        {
+          "point": "They fight together against the temple's followers and Yura.",
+          "evidence": "They fight together against the Yatan followers including Blood Witch Yura.",
+          "page": 2
+        },
+        {
+          "point": "Grid dies during the temple quest.",
+          "evidence": "Grid dies, but Yura's magic breaks the temple.",
+          "page": 2
+        },
+        {
+          "point": "Doran rescues Irene and dies in the process.",
+          "evidence": "In the turmoil, Doran manages to rescue Irene at the cost of his life.",
+          "page": 2
+        },
+        {
+          "point": "With his last act, Doran credits Grid and passes on his ring through Irene.",
+          "evidence": "In his last moments, Doran tells Irene about Grid's help and gives her his ring.",
+          "page": 2
+        }
+      ],
+      "views": [
+        {
+          "point": "Doran sees Grid as fearless and useful in a crisis.",
+          "evidence": "Doran decides he must be a fearless warrior.",
+          "page": 5
+        },
+        {
+          "point": "Doran trusts Grid enough to attach his name to Irene's rescue.",
+          "evidence": "In his last moments, Doran tells Irene about Grid's help and gives her his ring.",
+          "page": 2
+        },
+        {
+          "point": "Grid first sees Doran through profit and quest logic more than friendship.",
+          "evidence": "Grid keeps refusing the quest, but he is too overloaded to walk away.",
+          "page": 5
+        },
+        {
+          "point": "Afterward, Grid is unsettled by what Doran did, though he masks it.",
+          "evidence": "Grid watches the news, sees Doran crawl out of the ruins with a woman in his arms and feels uncomfortable.",
+          "page": 5
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later material such as Irene's later storyline, marriage outcomes, children, later relationships, and post-episode consequences because the pages discuss events beyond episode 12 or do not clearly date them before that point."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://overgeared.fandom.com/wiki/Grid",
+      "title": "Grid (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://overgeared.fandom.com/wiki/Doran",
+      "title": "Doran (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Grid",
+      "title": "Yeong-U Sin (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://vviptimes.com/overgeared-episode-2-release-date-streaming-times-episode-1-recap",
+      "title": "Overgeared Episode 2 Release Date, Exact Streaming Times And Episode 1 Recap"
+    },
+    {
+      "n": 5,
+      "url": "https://www.youtube.com/watch?v=_ustka07pMo",
+      "title": "Overgeared After the Anime: How Grid Marries Irene"
+    }
+  ]
+}

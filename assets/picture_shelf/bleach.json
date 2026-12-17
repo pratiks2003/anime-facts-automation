@@ -3817,6 +3817,362 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p144",
+"url": "https://static.wikia.nocookie.net/bleach/images/1/18/FTBHisanaCoughingFit.png/revision/latest?cb=20190915225338&path-prefix=en",
+"source": "Fan wiki",
+"h": "908cd4d5c4c4848c",
+"label": "Hisana",
+"episode": null,
+"size": [
+1594,
+1034
+],
+"colour": true,
+"who": [
+"Hisana",
+"Rukia Kuchiki"
+],
+"what": "Rukia Kuchiki is supported by a tall figure in white robes, looking unwell.",
+"shot": "medium",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p145",
+"url": "https://static.wikia.nocookie.net/bleach/images/e/e9/FTBHisanaProfile.png/revision/latest?cb=20190916164140&path-prefix=en",
+"source": "Fan wiki",
+"h": "0723333323276568",
+"label": "Hisana",
+"episode": null,
+"size": [
+1288,
+966
+],
+"colour": true,
+"who": [
+"Hisana",
+"Rukia Kuchiki"
+],
+"what": "Rukia Kuchiki smiles softly with a bright background.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p146",
+"url": "https://static.wikia.nocookie.net/bleach/images/f/f3/Ep62HisanaDies.png/revision/latest?cb=20210414024033&path-prefix=en",
+"source": "Fan wiki",
+"h": "0e1c393131190f0f",
+"label": "Hisana",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": false,
+"who": [
+"Hisana",
+"Rukia Kuchiki"
+],
+"what": "Rukia Kuchiki lies with her eyes closed and hair falling over her face.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p147",
+"url": "https://static.wikia.nocookie.net/bleach/images/7/71/Ep62HisanaLeavesRukia.png/revision/latest?cb=20210414023849&path-prefix=en",
+"source": "Fan wiki",
+"h": "636161d19332165e",
+"label": "Hisana",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": false,
+"who": [
+"Hisana",
+"Rukia Kuchiki"
+],
+"what": "A young Rukia Kuchiki walks down a dim alleyway next to a bundled baby.",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p148",
+"url": "https://static.wikia.nocookie.net/bleach/images/1/12/Ep51HisanaShrine.png/revision/latest?cb=20210411224104&path-prefix=en",
+"source": "Fan wiki",
+"h": "86aa8ea2aaf0f0f0",
+"label": "Hisana",
+"episode": null,
+"size": [
+1249,
+937
+],
+"colour": true,
+"who": [
+"Hisana",
+"Rukia Kuchiki"
+],
+"what": "A framed portrait of Rukia Kuchiki is displayed on a wall.",
+"shot": "object",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p149",
+"url": "https://static.wikia.nocookie.net/bleach/images/c/c2/Ep416Post-War_Renji.png/revision/latest?cb=20261027140452&path-prefix=en",
+"source": "Fan wiki",
+"h": "1b337179727bf9f1",
+"label": "Renji Abarai",
+"episode": null,
+"size": [
+1000,
+1059
+],
+"colour": true,
+"who": [
+"Renji Abarai"
+],
+"what": "Renji Abarai smirks slightly with his trademark headband and red hair.",
+"shot": "close-up",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p150",
+"url": "https://static.wikia.nocookie.net/bleach/images/5/5e/BBSRenji.png/revision/latest?cb=20210131173341&path-prefix=en",
+"source": "Fan wiki",
+"h": "0f1717078f9f8f1f",
+"label": "Renji Abarai",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Renji Abarai"
+],
+"what": "Renji Abarai stands in a dynamic combat stance drawing his sword.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p151",
+"url": "https://static.wikia.nocookie.net/bleach/images/7/72/BBSSwimsuit_Renji.png/revision/latest?cb=20210604060030&path-prefix=en",
+"source": "Fan wiki",
+"h": "3fd6decec7c38e4c",
+"label": "Renji Abarai",
+"episode": null,
+"size": [
+2260,
+1080
+],
+"colour": true,
+"who": [
+"Renji Abarai"
+],
+"what": "Renji Abarai stands shirtless on a sunny beach holding a surfboard.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p152",
+"url": "https://static.wikia.nocookie.net/bleach/images/9/90/Ep363RenjiAttacksJackie.png/revision/latest?cb=20221226023607&path-prefix=en",
+"source": "Fan wiki",
+"h": "f06c70f0b0908820",
+"label": "Renji Abarai",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Renji Abarai"
+],
+"what": "A close-up shot of a hand clutching a sword handle wrapped in bandages.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p153",
+"url": "https://static.wikia.nocookie.net/bleach/images/f/fa/RenjiVsYammy.png/revision/latest?cb=20220825234019&path-prefix=en",
+"source": "Fan wiki",
+"h": "919b19090d070303",
+"label": "Renji Abarai",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Renji Abarai"
+],
+"what": "Renji Abarai is seen from behind with his hair tied back.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p154",
+"url": "https://static.wikia.nocookie.net/bleach/images/9/92/BBSNew_Year_Renji.png/revision/latest?cb=20230213173017&path-prefix=en",
+"source": "Fan wiki",
+"h": "a9e9a3070e878f8d",
+"label": "Renji Abarai",
+"episode": null,
+"size": [
+1919,
+886
+],
+"colour": true,
+"who": [
+"Renji Abarai"
+],
+"what": "Renji Abarai poses dramatically in traditional festive attire against a decorative background.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p155",
+"url": "https://static.wikia.nocookie.net/bleach/images/4/45/BBSBankai_Renji.png/revision/latest?cb=20220128091503&path-prefix=en",
+"source": "Fan wiki",
+"h": "1d0e0f098ece672f",
+"label": "Renji Abarai",
+"episode": null,
+"size": [
+1920,
+882
+],
+"colour": true,
+"who": [
+"Renji Abarai"
+],
+"what": "Renji Abarai wears a fur-lined cloak over his shihakusho with skeletal accessories.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p156",
+"url": "https://static.wikia.nocookie.net/bleach/images/d/df/Ep120RenjiFacesYylfordt.png/revision/latest?cb=20230518172453&path-prefix=en",
+"source": "Fan wiki",
+"h": "2333372b1a0620a0",
+"label": "Renji Abarai",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Renji Abarai"
+],
+"what": "Renji Abarai stands on an elevated circular arena overlooking a city at night while a large Hollow looms above.",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.25
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -3830,10 +4186,12 @@
 "Metastacia",
 "Sousuke Aizen",
 "Shrieker",
-"Yūichi Shibata"
+"Yūichi Shibata",
+"Hisana",
+"Renji Abarai"
 ],
 "episodes": [],
 "general": true,
-"next": 144,
-"updated": "2026-12-14T06:50:30Z"
+"next": 157,
+"updated": "2026-12-17T05:21:35Z"
 }

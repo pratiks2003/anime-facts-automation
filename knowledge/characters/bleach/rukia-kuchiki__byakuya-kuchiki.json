@@ -1,0 +1,241 @@
+{
+  "anime": "Bleach",
+  "from": "Rukia Kuchiki",
+  "to": "Byakuya Kuchiki",
+  "episode": null,
+  "fetched_at": "2026-12-17T05:21:35.833716+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Rukia Kuchiki",
+        "voice": [
+          {
+            "point": "She speaks with modest restraint and keeps distance, even from friends.",
+            "evidence": "her cool and lone demeanor often forces her to hide her personal troubles, even from her friends.",
+            "page": 1
+          },
+          {
+            "point": "She can perform confidence and improvise her way through trouble.",
+            "evidence": "She is very good at acting, having acted her way through a number of tough situations",
+            "page": 1
+          },
+          {
+            "point": "She turns blunt and severe when duty is at stake.",
+            "evidence": "Don't be naive. A Shinigami has to treat all spirits equally!",
+            "page": 1
+          },
+          {
+            "point": "She reacts sharply when exasperated.",
+            "evidence": "Quite often when Rukia is annoyed with a situation or when conversing with people that exasperate her",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "She still carries a modest self from lower origins despite noble status.",
+            "evidence": "Initially born into a lower class, Rukia retains her modesty, even as an adopted member of the nobility.",
+            "page": 1
+          },
+          {
+            "point": "She struggles to open her heart and make close bonds.",
+            "evidence": "According to Ukitake, Rukia never opens up her heart, and has difficulty making friends.",
+            "page": 1
+          },
+          {
+            "point": "Duty asks for full commitment from her, not half-measures.",
+            "evidence": "If you want to save him now... accept that you must save all spirits.",
+            "page": 1
+          },
+          {
+            "point": "She sees attachment as painful because leaving makes feelings harder to bear.",
+            "evidence": "Love, companionship and friendship. It's troublesome. It's really, really nothing but a saddening emotion.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She had long wanted Byakuya to be a real brother, not only a distant guardian.",
+            "evidence": "Such a happy family scene was what Rukia had wanted all along.",
+            "page": 5
+          },
+          {
+            "point": "She accepted distance from him and tied herself to duty instead.",
+            "evidence": "Only a common duty and the family name linked Rukia to Byakuya, and she meekly accepted this status quo",
+            "page": 5
+          }
+        ],
+        "quotes": [
+          {
+            "point": "...If I ask, will you answer? ...It's your problem. A deep, deep problem.",
+            "evidence": "...If I ask, will you answer? ...It's your problem. A deep, deep problem.",
+            "page": 1
+          },
+          {
+            "point": "When you want to talk, when you think it's okay to talk... Talk to me. Until that time, I'll wait.",
+            "evidence": "When you want to talk, when you think it's okay to talk... Talk to me. Until that time, I'll wait.",
+            "page": 1
+          },
+          {
+            "point": "In a battle, the ones who get in the way are not the ones that lack power, but the ones that lack resolve.",
+            "evidence": "In a battle, the ones who get in the way are not the ones that lack power, but the ones that lack resolve.",
+            "page": 1
+          },
+          {
+            "point": "Don't even try to move one step from there. If you try to follow me... I'll never forgive you!",
+            "evidence": "Don't even try to move one step from there. If you try to follow me... I'll never forgive you!",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Byakuya Kuchiki",
+        "voice": [
+          {
+            "point": "He speaks in a dignified, formal register at all times.",
+            "evidence": "he always acts and speaks in a dignified manner.",
+            "page": 2
+          },
+          {
+            "point": "He stays formal even when dismissing or belittling someone.",
+            "evidence": "Byakuya nonetheless never strays from formality in speech, even when belittling them.",
+            "page": 2
+          },
+          {
+            "point": "He insists on proper address and rank in conversation.",
+            "evidence": "He is easily offended when his interlocutors refer to him by name without the adequate honorifics",
+            "page": 2
+          },
+          {
+            "point": "He appears cold and controlled even when conflicted.",
+            "evidence": "He appears inflexibly stoic as well as apathetic towards everyone, even when actually deeply conflicted.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "Law, order, and duty define his choices.",
+            "evidence": "Byakuya strongly believes in law, order and duty.",
+            "page": 2
+          },
+          {
+            "point": "He believes leaders must obey rules first if society is to obey them at all.",
+            "evidence": "if those of his status do not follow the rules, it would be unreasonable to expect others to do so",
+            "page": 2
+          },
+          {
+            "point": "He protects those important to him, especially Rukia.",
+            "evidence": "In spite of this, Byakuya cares for and protects those important to him. This holds especially true for Rukia",
+            "page": 2
+          },
+          {
+            "point": "He quietly limited Rukia's advancement to keep her out of danger.",
+            "evidence": "he made sure she would never become a seated officer, despite her competence",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Rukia is a point of pride and a promise he takes personally.",
+            "evidence": "This holds especially true for Rukia, whom he considers his pride",
+            "page": 2
+          },
+          {
+            "point": "He cared for her while letting her believe he did not.",
+            "evidence": "Byakuya's regal demeanor and seeming apathetic disposition made her believe he never cared about her",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "He adopted Rukia into the Kuchiki clan after Hisana's final wish.",
+          "evidence": "One year later, Byakuya, finding Rukia at the Shin'ō Academy, immediately adopted her into the Kuchiki Clan.",
+          "page": 2
+        },
+        {
+          "point": "For years their bond stayed cold and distant.",
+          "evidence": "Rukia knew Byakuya since before Ichigo was even born, but for much of that time, their relationship was a cold and distant one.",
+          "page": 5
+        },
+        {
+          "point": "Rukia felt she got little from him beyond a model of duty.",
+          "evidence": "Rukia got very little out of Byakuya other than an example of how to be a model Soul Reaper.",
+          "page": 5
+        },
+        {
+          "point": "He came to the human world to capture and return her to Soul Society.",
+          "evidence": "Byakuya first appears on a mission with his lieutenant, Renji Abarai, to capture and return Rukia Kuchiki to Soul Society",
+          "page": 2
+        },
+        {
+          "point": "Ichigo's intervention pushed their bond into a new stage.",
+          "evidence": "It took Ichigo's arrival on the scene to push their relationship to its next stage",
+          "page": 5
+        },
+        {
+          "point": "Afterward, Rukia became the little sister she had wanted to be to him.",
+          "evidence": "becoming Byakuya's true little sister.",
+          "page": 5
+        }
+      ],
+      "views": [
+        {
+          "point": "Byakuya sees Rukia as someone he must protect because of love and promise.",
+          "evidence": "he loved Hisana dearly and promised he would protect her younger sister no matter what.",
+          "page": 2
+        },
+        {
+          "point": "Byakuya sees Rukia as his pride.",
+          "evidence": "This holds especially true for Rukia, whom he considers his pride",
+          "page": 2
+        },
+        {
+          "point": "Rukia saw him as a distant guardian bound to decorum and tradition.",
+          "evidence": "Rukia never felt that close to Byakuya, who fixated entirely on decorum and tradition",
+          "page": 5
+        },
+        {
+          "point": "Rukia later had someone in him she could truly look up to.",
+          "evidence": "Byakuya became a proper foster brother and Rukia had someone to truly look up to.",
+          "page": 5
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later promotions, marriage and child details, Bankai training and praise, Hueco Mundo and war-era developments, and any material that pages place after the early anime or that cannot be dated safely from the provided pages."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://bleach.fandom.com/wiki/Rukia_Kuchiki",
+      "title": "Rukia Kuchiki (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://bleach.fandom.com/wiki/Byakuya_Kuchiki",
+      "title": "Byakuya Kuchiki (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Rukia%20Kuchiki",
+      "title": "Rukia Kuchiki (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Byakuya%20Kuchiki",
+      "title": "Byakuya Kuchiki (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://www.cbr.com/bleach-rukia-brother-byakuya-relationship-changed",
+      "title": "Bleach: How Rukia & Byakuya's Relationship COMPLETELY Changed"
+    },
+    {
+      "n": 6,
+      "url": "https://daddyjim.ai/bleach/character/Byakuya-Kuchiki",
+      "title": "Byakuya Kuchiki | Bleach Wiki | Daddy Jim Headquarters"
+    }
+  ]
+}

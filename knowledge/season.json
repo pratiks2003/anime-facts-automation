@@ -146,7 +146,7 @@
         "episode": 11,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 11 Discussion ",
         "replies": 12,
-        "views": 475,
+        "views": 476,
         "top": [
           "While so far this season has been great, I just have this little annoyance I cant get rid of. The background music that they choose just doesn't fit the fights. Like why is classic",
           "Yami is back in action! Let the kicking of the @$$ begin!",
@@ -206,7 +206,7 @@
         "episode": 12,
         "thread": "[Spoilers] Overgeared - Episode 12 Discussion",
         "replies": 16,
-        "views": 983,
+        "views": 985,
         "top": [
           "Just loved the conclusion of the first season and now they have set-up the premise for the 2nd season with some world-level event. Excited to see that. Damn, that last scene where ",
           "Did Grid do the 'title drop' at the beginning of the episode? Yoo, it's at the end of the episode too.! Also, Grid seems overgeared now, no pun intended",
@@ -259,18 +259,11 @@
         "Carlos",
         "Reiss"
       ],
-      "next_episode": 25,
-      "next_airing_at": 1797521160,
-      "last_episode": 24,
-      "last_aired_at": 1796916360,
+      "next_episode": 26,
+      "next_airing_at": 1798125960,
+      "last_episode": 25,
+      "last_aired_at": 1797521160,
       "finale": false,
-      "fan_talk": {
-        "episode": 24,
-        "thread": "[Spoilers] The Exiled Heavy Knight Knows How to Game the System - Episode 24 Discussion ",
-        "replies": 0,
-        "views": 44,
-        "top": []
-      },
       "told_episode": 24,
       "latest_facts": 5,
       "beats": [
@@ -1863,14 +1856,15 @@
       "last_episode": 12,
       "last_aired_at": 1797510600,
       "finale": true,
-      "told_episode": 11,
-      "latest_facts": 5,
+      "told_episode": 12,
+      "latest_facts": 6,
       "beats": [
-        "Episode 11 materials are released",
-        "Kurumi is a college student in a money game story",
-        "Kurumi enters FX trading",
-        "Her goal is tied to her late mother’s loss",
-        "The anime is airing and streaming weekly"
+        "Mebuki loses everything",
+        "Mebuki comes clean to her parents",
+        "Mochiko frames it as a harsh lesson",
+        "Kurumi's mother gets a flashback",
+        "Mebuki quits forex",
+        "Kurumi keeps playing forex after the ending"
       ],
       "adaptation": null
     },
@@ -3399,10 +3393,35 @@
       "show": "FX Fighter Kurumi-chan",
       "episode": 12,
       "aired_at": 1797510600,
-      "tried_at": "2026-12-17T12:40:20+00:00"
+      "tried_at": "2026-12-17T12:40:20+00:00",
+      "searched_at": "2026-12-17T15:40:50+00:00",
+      "searches": 1,
+      "search_result": "found: gamefaqs.gamespot.com (found by Exa)",
+      "facts": [
+        "FFKC-006",
+        "FFKC-007",
+        "FFKC-008",
+        "FFKC-009",
+        "FFKC-010",
+        "FFKC-011"
+      ],
+      "url": "https://gamefaqs.gamespot.com/boards/2000121-anime-and-manga-other-titles/81224480",
+      "source": "gamefaqs.gamespot.com (found by Exa)"
+    },
+    "180136:25": {
+      "show": "The Exiled Heavy Knight Knows How to Game the System",
+      "episode": 25,
+      "aired_at": 1797521160,
+      "tried_at": "2026-12-17T15:40:50+00:00"
+    },
+    "213805:12": {
+      "show": "The Ramparts of Ice Season 2",
+      "episode": 12,
+      "aired_at": 1797519360,
+      "tried_at": "2026-12-17T15:40:50+00:00"
     }
   },
-  "updated_at": "2026-12-17T15:22:24+00:00",
+  "updated_at": "2026-12-17T15:40:50+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -3820,7 +3839,7 @@
     "180894:11": {
       "show": "Romelia War Chronicle",
       "episode": 11,
-      "tried_at": "2026-12-17T00:40:24+00:00",
+      "tried_at": "2026-12-17T15:40:50+00:00",
       "searched_at": "2026-12-14T12:40:18+00:00",
       "searches": 2,
       "facts": [],
@@ -3831,7 +3850,7 @@
     "187402:12": {
       "show": "A Tale of the Secret Saint",
       "episode": 12,
-      "tried_at": "2026-12-17T00:40:24+00:00",
+      "tried_at": "2026-12-17T15:40:50+00:00",
       "searched_at": "2026-12-15T21:40:20+00:00",
       "searches": 2,
       "facts": [],
@@ -3842,7 +3861,7 @@
     "195571:10": {
       "show": "The Vermilion Mask",
       "episode": 10,
-      "tried_at": "2026-12-17T00:40:24+00:00",
+      "tried_at": "2026-12-17T15:40:50+00:00",
       "searched_at": "2026-12-17T00:40:24+00:00",
       "searches": 1,
       "facts": [
@@ -3886,7 +3905,7 @@
     "191788:11": {
       "show": "Aoashi Season 2",
       "episode": 11,
-      "tried_at": "2026-12-17T00:40:24+00:00",
+      "tried_at": "2026-12-17T15:40:50+00:00",
       "searched_at": "2026-12-15T03:40:19+00:00",
       "searches": 2,
       "facts": [],
@@ -3905,8 +3924,8 @@
       "show": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
       "episode": 12,
       "tried_at": "2026-12-17T03:40:25+00:00",
-      "searched_at": "2026-12-16T12:40:23+00:00",
-      "searches": 1
+      "searched_at": "2026-12-17T15:40:50+00:00",
+      "searches": 2
     },
     "212888:12": {
       "show": "Overgeared",
@@ -3964,7 +3983,7 @@
     "209219:11": {
       "show": "So What's Wrong with Getting Reborn as a Goblin?",
       "episode": 11,
-      "tried_at": "2026-12-17T00:40:24+00:00",
+      "tried_at": "2026-12-17T15:40:50+00:00",
       "searched_at": "2026-12-16T09:40:22+00:00",
       "searches": 2,
       "facts": [],
@@ -4029,22 +4048,35 @@
       "show": "FX Fighter Kurumi-chan",
       "episode": 12,
       "tried_at": "2026-12-17T12:40:20+00:00"
+    },
+    "213805:12": {
+      "show": "The Ramparts of Ice Season 2",
+      "episode": 12,
+      "tried_at": "2026-12-17T15:40:50+00:00"
+    },
+    "180136:25": {
+      "show": "The Exiled Heavy Knight Knows How to Game the System",
+      "episode": 25
     }
   },
   "last_run": {
-    "at": "2026-12-17T15:22:24+00:00",
-    "only": "Overgeared",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-17T15:40:50+00:00",
+    "only": null,
+    "ingested": {
+      "FX Fighter Kurumi-chan ep 12": 6
+    },
+    "searched": [
+      "FX Fighter Kurumi-chan ep 12: 6 facts from gamefaqs.gamespot.com (found by Exa)"
+    ],
     "search_budget": {
       "day": "2026-12-17",
-      "used": 9
+      "used": 11
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-17",
-    "used": 9
+    "used": 11
   },
   "bridges": {
     "updated_at": "2026-12-17T06:40:19+00:00",

@@ -1,0 +1,169 @@
+{
+  "anime": "Overgeared",
+  "from": "Grid",
+  "to": "Kahn",
+  "episode": 12,
+  "fetched_at": "2026-12-17T15:09:28.327528+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Grid",
+        "voice": [
+          {
+            "point": "He is usually snarky, and dropping that tone marks real feeling.",
+            "evidence": "it's the only time we see Grid drop enough of his usual snark long enough to actually empathize with another person.",
+            "page": 4
+          },
+          {
+            "point": "He can be crude and dismissive toward people he does not value yet.",
+            "evidence": "watching Grid treat him like dirt for largely petty reasons, edges a little past mean spirited humor into just being mean for the sake of it.",
+            "page": 4
+          },
+          {
+            "point": "He speaks and acts from profit first, unless his own people or things are involved.",
+            "evidence": "He won't save a village from destruction but if there's a benefit involved or if his belongings and his people are affected he will act accordingly.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "Money rules him because debt and poverty shaped him.",
+            "evidence": "Shin Youngwoo lives and dies for money. This personality comes mainly from him having an insane debt",
+            "page": 1
+          },
+          {
+            "point": "He keeps grinding because he thinks talent will not save him.",
+            "evidence": "Since Youngwoo himself understands he has no talents in any field, he tries to compensate this with extreme dedication and endless hardwork.",
+            "page": 1
+          },
+          {
+            "point": "Family care is one of his few clear soft spots.",
+            "evidence": "Besides that, he cares deeply about his sister and parents.",
+            "page": 1
+          },
+          {
+            "point": "He does not ignore NPCs as fake people, and that changes his bonds.",
+            "evidence": "He also doesn't discriminate against the NPCs of Satisfy and treats them as if they were real humans",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Kahn matters to him enough that he sees him as his closest friend.",
+            "evidence": "He even acknowledges Kahn as being his best friend, and promises to his son to look after him.",
+            "page": 4
+          },
+          {
+            "point": "He feels responsible for Kahn in a way that goes beyond game logic.",
+            "evidence": "When Kahn goes to visit his late son's grave and brag to him about his new apprentice",
+            "page": 4
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Kahn",
+        "voice": [],
+        "core": [
+          {
+            "point": "He is an older blacksmith mentor figure who takes pride in Grid as his apprentice.",
+            "evidence": "his blacksmithing master Kahn",
+            "page": 4
+          },
+          {
+            "point": "He carries grief for his dead son and still speaks to him.",
+            "evidence": "When Kahn goes to visit his late son's grave and brag to him about his new apprentice",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He is proud enough of Grid to bring him into the most private part of his grief.",
+            "evidence": "When Kahn goes to visit his late son's grave and brag to him about his new apprentice",
+            "page": 4
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "By episode 6, Kahn is established as Grid's blacksmith master.",
+          "evidence": "his blacksmithing master Kahn",
+          "page": 4
+        },
+        {
+          "point": "Kahn gives Grid someone he can relate to without turning him into a target.",
+          "evidence": "Having him around has also worked as a way of giving Grid someone to bounce off of that he isn't using as a punching bag",
+          "page": 4
+        },
+        {
+          "point": "Kahn visits his late son's grave and boasts about Grid there.",
+          "evidence": "When Kahn goes to visit his late son's grave and brag to him about his new apprentice",
+          "page": 4
+        },
+        {
+          "point": "At the grave, Grid empathizes with Kahn instead of hiding behind snark.",
+          "evidence": "it's the only time we see Grid drop enough of his usual snark long enough to actually empathize with another person.",
+          "page": 4
+        },
+        {
+          "point": "Grid calls Kahn his best friend and vows to look after him.",
+          "evidence": "He even acknowledges Kahn as being his best friend, and promises to his son to look after him.",
+          "page": 4
+        }
+      ],
+      "views": [
+        {
+          "point": "Grid sees Kahn as his best friend, not just an NPC master.",
+          "evidence": "He even acknowledges Kahn as being his best friend",
+          "page": 4
+        },
+        {
+          "point": "Grid's care for Kahn fits his habit of treating NPCs like real humans.",
+          "evidence": "He also doesn't discriminate against the NPCs of Satisfy and treats them as if they were real humans",
+          "page": 1
+        },
+        {
+          "point": "Kahn appears to see Grid as an apprentice worth telling his son about.",
+          "evidence": "brag to him about his new apprentice",
+          "page": 4
+        },
+        {
+          "point": "Kahn gives Grid one of his first positive relationships in the story.",
+          "evidence": "the closest we've seen the latter have to a positive relationship",
+          "page": 4
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later romance, kingdom, and long-term character-growth material because the pages say those developments happen later or do not make clear they are shown by episode 12."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://overgeared.fandom.com/wiki/Grid",
+      "title": "Grid (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Grid",
+      "title": "Yeong-U Sin (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Kahn",
+      "title": "Iskahn (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://www.animenewsnetwork.com/review/overgeared/episode-6/.243516",
+      "title": "Episode 6 - Overgeared - Anime News Network"
+    },
+    {
+      "n": 5,
+      "url": "https://www.overgeared.wiki/story/Overgeared-love-interest",
+      "title": "Overgeared love interest: Grid’s Romance Explained - Overgeared Wiki"
+    }
+  ]
+}

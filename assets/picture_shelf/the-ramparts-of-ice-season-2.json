@@ -1522,6 +1522,34 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p61",
+"url": "https://static.wikia.nocookie.net/the-ramparts-of-ice/images/6/61/E26_1.webp/revision/latest?cb=20261215100213",
+"source": "Fan wiki",
+"h": "73d8cce4ecdcfc72",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Minato Amamiya",
+"Koyuki Hikawa"
+],
+"what": "Minato Amamiya and Koyuki Hikawa lean close together with blushing cheeks and gentle smiles.",
+"shot": "close-up",
+"mood": "romantic",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.55
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1533,9 +1561,10 @@
 "Akine Atagawa"
 ],
 "episodes": [
-11
+11,
+12
 ],
 "general": true,
-"next": 61,
-"updated": "2026-12-14T06:50:45Z"
+"next": 62,
+"updated": "2026-12-17T18:06:38Z"
 }

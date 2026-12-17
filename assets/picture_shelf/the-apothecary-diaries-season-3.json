@@ -1868,6 +1868,169 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p73",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/c/c3/Lahan_Anime_Design_Season_3.png/revision/latest?cb=20260815164237",
+"source": "Fan wiki",
+"h": "3070703030303038",
+"label": "Lahan",
+"episode": null,
+"size": [
+690,
+753
+],
+"colour": true,
+"who": [
+"Lahan"
+],
+"what": "Lahan stands full-body in dark robes adjusting his glasses while holding a wooden book.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p74",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/8/84/Lahan-s3e5.png/revision/latest?cb=20261101004329",
+"source": "Fan wiki",
+"h": "14dc32b0b0b23030",
+"label": "Lahan",
+"episode": null,
+"size": [
+680,
+740
+],
+"colour": true,
+"who": [
+"Lahan",
+"Loulan"
+],
+"what": "Loulan wears glasses and looks forward with a neutral expression.",
+"shot": "close-up",
+"mood": "neutral",
+"period": "Imperial Palace Arc",
+"quality": "",
+"focus": [
+0.38,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p75",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/5/54/Rikuson-s3e5.png/revision/latest?cb=20261101004021",
+"source": "Fan wiki",
+"h": "3123233333333333",
+"label": "Rikuson",
+"episode": null,
+"size": [
+800,
+740
+],
+"colour": true,
+"who": [
+"Rikuson"
+],
+"what": "Rikuson looks forward with a gentle, friendly smile.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p76",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/9/96/Ayla_5.png/revision/latest?cb=20260210124704",
+"source": "Fan wiki",
+"h": "0766666666646465",
+"label": "Aylin",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aylin"
+],
+"what": "Aylin stands in ornate red and gold attire looking towards the side.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p77",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/9/9b/Ayla_6.png/revision/latest?cb=20260210124721",
+"source": "Fan wiki",
+"h": "cccc888888c8cccc",
+"label": "Aylin",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aylin"
+],
+"what": "Aylin is shown in profile with a serious expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p78",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/f/f1/Ayla_7.png/revision/latest?cb=20260210124809",
+"source": "Fan wiki",
+"h": "8726262626262624",
+"label": "Aylin",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aylin"
+],
+"what": "Aylin sits in formal attire looking forward with a calm expression.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1875,12 +2038,20 @@
 "Jinshi",
 "Gaoshun",
 "Lakan",
-"Aaduo"
+"Aaduo",
+"Lahan",
+"Rikuson",
+"Lishu",
+"Basen",
+"Uryuu",
+"White Lady",
+"Aylin",
+"Narrator"
 ],
 "episodes": [
 11
 ],
 "general": true,
-"next": 73,
-"updated": "2026-12-13T21:44:10Z"
+"next": 79,
+"updated": "2026-12-17T09:12:27Z"
 }

@@ -4562,6 +4562,224 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p171",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/8e/Nacht%27s_impression_of_Dark_Triad.png/revision/latest?cb=20210316144851",
+"source": "Fan wiki",
+"h": "6be67672b38e9e9f",
+"label": "Nacht Faust",
+"episode": null,
+"size": [
+1809,
+1078
+],
+"colour": true,
+"who": [
+"Nacht Faust",
+"Jack the Ripper"
+],
+"what": "Jack the Ripper smiles with glowing eyes surrounded by dark purple aura.",
+"shot": "close-up",
+"mood": "intense",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.6,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p172",
+"url": "https://static.wikia.nocookie.net/blackclover/images/f/f7/Nacht_in_Gallus_%C3%97_Felis_%C3%97_Canis_Mode.png/revision/latest?cb=20241115161547",
+"source": "Fan wiki",
+"h": "fbb5ebe6d1d8b8b9",
+"label": "Nacht Faust",
+"episode": null,
+"size": [
+1033,
+1497
+],
+"colour": false,
+"who": [
+"Nacht Faust"
+],
+"what": "A panel showing a humanoid demon in white armor with vertical Japanese text.",
+"shot": "medium",
+"mood": "dark",
+"period": "Spade Kingdom Arc",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p173",
+"url": "https://static.wikia.nocookie.net/blackclover/images/5/5d/Nacht_holds_fused_devil.png/revision/latest?cb=20261031165232",
+"source": "Fan wiki",
+"h": "8020a6821206a624",
+"label": "Nacht Faust",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nacht Faust"
+],
+"what": "A chaotic tangle of dark, thorny vines and magical energy fills the frame.",
+"shot": "action",
+"mood": "dark",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p174",
+"url": "https://static.wikia.nocookie.net/blackclover/images/b/b8/Nacht_in_Felis_Mode.png/revision/latest?cb=20261010200819",
+"source": "Fan wiki",
+"h": "d8d8185018080f07",
+"label": "Nacht Faust",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nacht Faust",
+"Asta"
+],
+"what": "Asta wearing black gear crouches low in a stealthy stance.",
+"shot": "medium",
+"mood": "tense",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p175",
+"url": "https://static.wikia.nocookie.net/blackclover/images/a/ac/Nacht%27s_four_devils.png/revision/latest?cb=20210330140109",
+"source": "Fan wiki",
+"h": "e72627a5cdd5f1b1",
+"label": "Nacht Faust",
+"episode": null,
+"size": [
+1801,
+1078
+],
+"colour": true,
+"who": [
+"Nacht Faust"
+],
+"what": "Nacht Faust stands with eyes closed, flanked by small shadowy devil creatures.",
+"shot": "medium",
+"mood": "calm",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true,
+"named": true
+},
+{
+"id": "p176",
+"url": "https://static.wikia.nocookie.net/blackclover/images/1/19/Dark_Disciple_catches_Nacht.png/revision/latest?cb=20210223172550",
+"source": "Fan wiki",
+"h": "d0d6d4d192b22221",
+"label": "Nacht Faust",
+"episode": null,
+"size": [
+1769,
+1078
+],
+"colour": true,
+"who": [
+"Nacht Faust"
+],
+"what": "Nacht Faust in uniform stands indoors next to a hooded figure.",
+"shot": "medium",
+"mood": "mysterious",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p177",
+"url": "https://static.wikia.nocookie.net/blackclover/images/4/45/Nacht_restrains_Lucifero.png/revision/latest?cb=20261213043605",
+"source": "Fan wiki",
+"h": "e1f3e6ced2daf4d0",
+"label": "Nacht Faust",
+"episode": null,
+"size": [
+1756,
+1080
+],
+"colour": true,
+"who": [
+"Nacht Faust"
+],
+"what": "A large menacing creature with glowing eyes and toothy maw looms in a blue-lit abyss.",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p178",
+"url": "https://static.wikia.nocookie.net/blackclover/images/4/46/Nacht_in_Gallus_%C3%97_Felis_Mode.png/revision/latest?cb=20261024171136",
+"source": "Fan wiki",
+"h": "c8d8e4ace4e2ccf4",
+"label": "Nacht Faust",
+"episode": null,
+"size": [
+1744,
+1080
+],
+"colour": true,
+"who": [
+"Nacht Faust"
+],
+"what": "A large winged demon or devil figure stands amidst swirling magical energy.",
+"shot": "medium",
+"mood": "dark",
+"period": "Spade Kingdom Arc",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -4586,12 +4804,13 @@
 "Noelle Silva",
 "Yami Sukehiro",
 "Sekke Bronzazza",
-"Mimosa Vermillion"
+"Mimosa Vermillion",
+"Nacht Faust"
 ],
 "episodes": [
 11
 ],
 "general": true,
-"next": 171,
-"updated": "2026-12-17T04:56:19Z"
+"next": 179,
+"updated": "2026-12-17T15:40:49Z"
 }

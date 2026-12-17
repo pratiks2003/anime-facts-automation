@@ -3421,7 +3421,7 @@
       "tried_at": "2026-12-17T15:40:50+00:00"
     }
   },
-  "updated_at": "2026-12-17T15:40:50+00:00",
+  "updated_at": "2026-12-17T15:38:35+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -4060,8 +4060,8 @@
     }
   },
   "last_run": {
-    "at": "2026-12-17T15:40:50+00:00",
-    "only": null,
+    "at": "2026-12-17T15:38:35+00:00",
+    "only": "Black Clover Season 2",
     "ingested": {
       "FX Fighter Kurumi-chan ep 12": 6
     },

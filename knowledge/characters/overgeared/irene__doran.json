@@ -1,0 +1,170 @@
+{
+  "anime": "Overgeared",
+  "from": "Irene",
+  "to": "Doran",
+  "episode": 12,
+  "fetched_at": "2026-12-17T07:00:27.983031+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Irene",
+        "voice": [
+          {
+            "point": "She speaks with restraint and keeps a noble bearing in front of others.",
+            "evidence": "Well aware of her status, she tries hard to keep a bearing suiting it.",
+            "page": 1
+          },
+          {
+            "point": "She will remind people of her standing when she thinks it is needed, but she does not show off.",
+            "evidence": "Irene will muster courage to remind others of it when she deems necessary, but does not flaunt her position.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "She is shaped by rank and duty, and tries to act in a way that fits her place.",
+            "evidence": "Well aware of her status, she tries hard to keep a bearing suiting it.",
+            "page": 1
+          },
+          {
+            "point": "She is put in danger by the Yatan Church and needs rescue.",
+            "evidence": "Irene is kidnapped by the Yatan Church as a sacrifice.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She carries Doran's last trust and the weight of what he placed in her hands.",
+            "evidence": "She receives his ring from him.",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Doran",
+        "voice": [
+          {
+            "point": "He speaks calmly, even under threat, and tries reason before panic.",
+            "evidence": "He is a relaxed person, even when threatened or when people are in danger. He tries to calmly reason with people",
+            "page": 2
+          },
+          {
+            "point": "If words fail, his calm can turn into urgency.",
+            "evidence": "though he can grow more desperate if they don't listen to his words.",
+            "page": 2
+          },
+          {
+            "point": "He keeps a relaxed manner even during attacks.",
+            "evidence": "He had been shown to be a relaxed character, even when he was attacked by Grid.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "Loyalty drives him, and he will die for the family he serves.",
+            "evidence": "Doran possesses a strong loyalty, which he is willing to sacrifice his life for.",
+            "page": 2
+          },
+          {
+            "point": "He protects a noble house from the shadows rather than seeking notice.",
+            "evidence": "Covert man that protects a noble family.",
+            "page": 2
+          },
+          {
+            "point": "He knows when he is outmatched, but still acts to save Irene.",
+            "evidence": "Doran carries out Earl Steim's order to rescue his daughter, knowing that his strength alone is not enough.",
+            "page": 2
+          },
+          {
+            "point": "He is willing to sacrifice himself for Irene specifically.",
+            "evidence": "He was also shown to be extremely loyal, willing to sacrifice himself for Irene.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He values Irene enough to spend his life to bring her back alive.",
+            "evidence": "In the turmoil, Doran manages to rescue Irene at the cost of his life.",
+            "page": 2
+          },
+          {
+            "point": "He chooses to leave her something personal in his final moments.",
+            "evidence": "In his last moments, Doran tells Irene about Grid's help and gives her his ring.",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "The Yatan Church kidnaps Irene as a sacrifice.",
+          "evidence": "Irene is kidnapped by the Yatan Church as a sacrifice.",
+          "page": 1
+        },
+        {
+          "point": "Doran rescues Irene during the Chapter 4-9 story arc.",
+          "evidence": "Story: === Chapter 4-9 === In a Yatan temple, where Irene was abducted for her virgin blood",
+          "page": 2
+        },
+        {
+          "point": "He goes after her even though he knows he cannot handle it alone.",
+          "evidence": "Doran carries out Earl Steim's order to rescue his daughter, knowing that his strength alone is not enough.",
+          "page": 2
+        },
+        {
+          "point": "He gets Irene out during the chaos and loses his life doing it.",
+          "evidence": "In the turmoil, Doran manages to rescue Irene at the cost of his life.",
+          "page": 2
+        },
+        {
+          "point": "Before dying, he speaks to Irene about who helped save her.",
+          "evidence": "In his last moments, Doran tells Irene about Grid's help",
+          "page": 2
+        },
+        {
+          "point": "He gives Irene his ring, and she receives it from him.",
+          "evidence": "In his last moments, Doran tells Irene about Grid's help and gives her his ring.",
+          "page": 2
+        }
+      ],
+      "views": [
+        {
+          "point": "Doran sees Irene as someone he must protect, even with his life.",
+          "evidence": "He was also shown to be extremely loyal, willing to sacrifice himself for Irene.",
+          "page": 2
+        },
+        {
+          "point": "Irene is left holding the ring Doran entrusted to her.",
+          "evidence": "She receives his ring from him.",
+          "page": 1
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later marriage, second kidnapping, escort quest, and other post-temple plot points because the pages place them after the early Doran and Irene material and the given episode does not confirm them."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://overgeared.fandom.com/wiki/Irene",
+      "title": "Irene (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://overgeared.fandom.com/wiki/Doran",
+      "title": "Doran (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://www.youtube.com/watch?v=_ustka07pMo",
+      "title": "Overgeared After the Anime: How Grid Marries Irene"
+    },
+    {
+      "n": 4,
+      "url": "https://vviptimes.com/overgeared-episode-2-release-date-streaming-times-episode-1-recap",
+      "title": "Overgeared Episode 2 Release Date, Exact Streaming Times And Episode 1 Recap"
+    }
+  ]
+}

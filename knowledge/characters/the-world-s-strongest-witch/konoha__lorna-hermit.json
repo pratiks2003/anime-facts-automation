@@ -1,0 +1,106 @@
+{
+  "anime": "The World's Strongest Witch",
+  "from": "Konoha",
+  "to": "Lorna Hermit",
+  "episode": 11,
+  "fetched_at": "2026-12-17T16:29:43.410021+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Konoha",
+        "voice": [],
+        "core": [],
+        "unsaid": [],
+        "quotes": []
+      },
+      {
+        "name": "Lorna Hermit",
+        "voice": [
+          {
+            "point": "She comes off lively and a little unaware, which makes others underestimate her.",
+            "evidence": "Our spunky and more than a little oblivious main heroine, who at the start of the story finds herself kicked out of the Guugelheit family",
+            "page": 4
+          },
+          {
+            "point": "She jokes about using shortcuts and says so in a playful haiku.",
+            "evidence": "She even composes a haiku on her viewpoint.I can't be bothered. So I'll look up the answers On the Internet",
+            "page": 4
+          },
+          {
+            "point": "She avoids duties by cutting herself off from information she does not want to face.",
+            "evidence": "Whenever any info she looks up states a major responsibility has fallen into her hands for having obtained great power she tends to immediately shut off the Internet",
+            "page": 4
+          }
+        ],
+        "core": [
+          {
+            "point": "She wants a free, peaceful life after exile, and the exile itself feels like release.",
+            "evidence": "Lorna now has to learn how to deal with both her impressive access to knowledge and her newfound strength, despite her desire to live a peaceful life.",
+            "page": 3
+          },
+          {
+            "point": "Being cast out as worthless shaped her, but she cuts ties and keeps moving.",
+            "evidence": "The Un-Favorite: It's made abundantly cleared that Lorna was the Black Sheep in the eyes of the greedy and short-sighted Guugelheit family.",
+            "page": 4
+          },
+          {
+            "point": "She is driven by care rather than revenge and does not hold grudges, even against people who wrong her.",
+            "evidence": "The girl doesn't have a mean bone in her body and doesn't hold it against anyone, even her despicable family, when they offend or even try to hurt her.",
+            "page": 4
+          },
+          {
+            "point": "She begins with little practical ability and has to learn what her skill can do.",
+            "evidence": "Lorna initially struggles to understand even the basic function of her skill and what it can do as she has no prior knowledge of Earth-based cultural terminologies and technologies.",
+            "page": 4
+          }
+        ],
+        "unsaid": [],
+        "quotes": [
+          {
+            "point": "I can't be bothered. So I'll look up the answers On the Internet",
+            "evidence": "I can't be bothered. So I'll look up the answers On the Internet",
+            "page": 4
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "moments": [],
+      "views": [
+        {
+          "point": "Elmina fears Lorna because she has seen how overwhelming Lorna's mana is.",
+          "evidence": "Her right eye lets her read the mana value in other people. This means she gets a front-row seat to Lorna's now titanic mana capacity",
+          "page": 4
+        },
+        {
+          "point": "Elmina grows fearful after seeing Lorna pass her tests and reveal her power.",
+          "evidence": "but after Lorna passed her tests with ease and after she saw how powerful Lorna is, she grew fearful of her",
+          "page": 3
+        }
+      ]
+    },
+    "cut_for_spoilers": "No page provided any usable information about Konoha from this anime, so I could not build her file or the two-character relationship from the pages only. I also left out later-series material on Lorna because the pages mix anime, manga, and light novel content and do not mark what is confirmed by e"
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://anilist.co/search/characters?search=Konoha",
+      "title": "Izumi Miyamura (AniList)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Lorna%20Hermit",
+      "title": "Rona Hermit (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://en.wikipedia.org/wiki/The_World's_Strongest_Witch",
+      "title": "The World's Strongest Witch - Wikipedia"
+    },
+    {
+      "n": 4,
+      "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/TheWorldsStrongestWitch",
+      "title": "Characters in The World's Strongest Witch - TV Tropes"
+    }
+  ]
+}

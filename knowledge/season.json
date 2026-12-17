@@ -496,7 +496,7 @@
         "episode": 11,
         "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 11 Discussion",
         "replies": 14,
-        "views": 260,
+        "views": 261,
         "top": [
           "they're not \"new\", the OP just added SFX and the ED the karaoke lyrics",
           "Love the sound effects in the OP - that made me laugh hard. I was counting on Rein to do the only thing that he does well other than enchanting - to be sincere and kindhearted and ",
@@ -559,7 +559,7 @@
         "episode": 12,
         "thread": "[Spoilers] Reincarnated as a Sword Season 2 - Episode 12 Discussion",
         "replies": 4,
-        "views": 170,
+        "views": 173,
         "top": [
           "Fran making friends is wonderful, but Fran punching her sword so hard her hand hurts so that she can hug him and make sure he knows he's the best sword-teacher around was the best.",
           "I hope we don't have to wait 3 years for S3.",
@@ -617,7 +617,7 @@
         "episode": 10,
         "thread": "[Spoilers] Blue Box Season 2 – Episode 10 Discussion",
         "replies": 15,
-        "views": 303,
+        "views": 304,
         "top": [
           "If I hear the word nationals one more time..",
           "These episodes are filling me with so much happiness, I can't",
@@ -673,6 +673,13 @@
       "last_episode": 12,
       "last_aired_at": 1797519360,
       "finale": false,
+      "fan_talk": {
+        "episode": 12,
+        "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 12 Discussion",
+        "replies": 0,
+        "views": 22,
+        "top": []
+      },
       "told_episode": 11,
       "latest_facts": 6,
       "beats": [
@@ -1603,8 +1610,8 @@
         "Ariane Algren",
         "Carol Caroline"
       ],
-      "next_episode": 11,
-      "next_airing_at": 1797524880,
+      "next_episode": 12,
+      "next_airing_at": 1798129680,
       "last_episode": 10,
       "last_aired_at": 1796920080,
       "finale": false,
@@ -3421,7 +3428,7 @@
       "tried_at": "2026-12-17T15:40:50+00:00"
     }
   },
-  "updated_at": "2026-12-17T16:06:19+00:00",
+  "updated_at": "2026-12-17T16:27:59+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -4042,7 +4049,9 @@
     "211778:11": {
       "show": "The World's Strongest Witch",
       "episode": 11,
-      "tried_at": "2026-12-17T06:40:19+00:00"
+      "tried_at": "2026-12-17T06:40:19+00:00",
+      "searched_at": "2026-12-17T16:27:59+00:00",
+      "searches": 1
     },
     "206401:12": {
       "show": "FX Fighter Kurumi-chan",
@@ -4060,19 +4069,19 @@
     }
   },
   "last_run": {
-    "at": "2026-12-17T16:06:19+00:00",
-    "only": "Black Clover Season 2",
+    "at": "2026-12-17T16:27:59+00:00",
+    "only": "The World's Strongest Witch",
     "ingested": {},
     "searched": [],
     "search_budget": {
       "day": "2026-12-17",
-      "used": 11
+      "used": 12
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-17",
-    "used": 11
+    "used": 12
   },
   "bridges": {
     "updated_at": "2026-12-17T06:40:19+00:00",

@@ -1,0 +1,190 @@
+{
+  "anime": "One Piece",
+  "from": "Donquixote Doflamingo",
+  "to": "Monkey D. Luffy",
+  "episode": null,
+  "fetched_at": "2026-12-17T07:13:14.959261+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Donquixote Doflamingo",
+        "voice": [
+          {
+            "point": "He speaks in dramatic declarations and likes to make a scene of his own words.",
+            "evidence": "He seems to have a penchant for dramatic phrasing, as well as a habit of exaggerated posing when giving declarations.",
+            "page": 3
+          },
+          {
+            "point": "He taunts powerful people openly and talks as if nothing can shake him.",
+            "evidence": "he openly taunts Fleet Admiral Sengoku, sits on the table during the Shichibukai meeting and shows only gleeful interest at the thought of warring with Whitebeard.",
+            "page": 3
+          },
+          {
+            "point": "He treats conflict like entertainment and lets amusement guide what he says.",
+            "evidence": "During the Battle of Marineford, all of Doflamingo's interactions have all been for the sake of personal amusement, hinting a sadistic side.",
+            "page": 3
+          },
+          {
+            "point": "He frames his worldview like a grand warning about winners and the weak.",
+            "evidence": "The weak should run while they still can or be swept away by the tides of time, as they roll back to reveal a new era of champions!",
+            "page": 6
+          }
+        ],
+        "core": [
+          {
+            "point": "He carries resentment from losing his old status and builds his life around hatred of the world.",
+            "evidence": "From the moment he was rejected by the celestial dragons, he nurtured an intense hatred toward the world and developed an ambition to destroy the order ruled by them.",
+            "page": 5
+          },
+          {
+            "point": "He wants power through control, crime, and influence over whole systems.",
+            "evidence": "Doflamingo eventually becomes the Underworld's top broker under the alias \"Joker\", and has countless underworld connections",
+            "page": 6
+          },
+          {
+            "point": "He values his crew as family, but in a warped way that mirrors possession as much as love.",
+            "evidence": "he is affectionate towards his quirky crew, who he insists to be his family (in a twisted reflection of Luffy's relationship with his crew).",
+            "page": 6
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Luffy matters to him as more than a random enemy; Doflamingo comes to hate him on the level of a personal grudge.",
+            "evidence": "even during his final confrontation with Luffy (who he comes to hate almost as much as he does Law)",
+            "page": 6
+          }
+        ],
+        "quotes": [
+          {
+            "point": "The beginning is upon us! I suggest you prepare.",
+            "evidence": "The beginning is upon us! I suggest you prepare.",
+            "page": 6
+          },
+          {
+            "point": "We're drawing close to a new world in which only true pirates can survive.",
+            "evidence": "We're drawing close to a new world in which only true pirates can survive.",
+            "page": 6
+          },
+          {
+            "point": "The weak should run while they still can or be swept away by the tides of time, as they roll back to reveal a new era of champions!",
+            "evidence": "The weak should run while they still can or be swept away by the tides of time, as they roll back to reveal a new era of champions!",
+            "page": 6
+          }
+        ]
+      },
+      {
+        "name": "Monkey D. Luffy",
+        "voice": [
+          {
+            "point": "He speaks in a simple, direct way that cuts through confusion.",
+            "evidence": "because he views the world in a straightforward and simple manner, he is occasionally the only person who can see past the events and see what should be done.",
+            "page": 4
+          },
+          {
+            "point": "He can sound childish or easily amazed, which shapes how light his speech feels.",
+            "evidence": "At first glance, Luffy does not appear to be very intelligent, often seeing things in childish manner and can easily be amazed by the simplest things.",
+            "page": 4
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to become Pirate King because to him that means freedom.",
+            "evidence": "He believes that being the Pirate King means having the most freedom in the world.",
+            "page": 2
+          },
+          {
+            "point": "He is driven by loyalty and will go to any length for his friends.",
+            "evidence": "Luffy is the captain of the Straw Hat Pirates and is best friends with all of them and values them over all else.",
+            "page": 4
+          },
+          {
+            "point": "He does not kill enemies; he wants them to live with their ruined ambitions.",
+            "evidence": "he considers letting them live to see their dreams be ruined a far more fitting punishment.",
+            "page": 4
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They were enemies in the Marineford Arc, where Doflamingo fought on the Marines' side.",
+          "evidence": "He is also a major antagonist in the Marineford Arc where he took part in the Summit War of Marineford and sided with the Marines",
+          "page": 1
+        },
+        {
+          "point": "Doflamingo becomes the main antagonist of Dressrosa, the saga Luffy confronts him in.",
+          "evidence": "the main antagonist of the Dressrosa Arc and the Dressrosa Saga as a whole",
+          "page": 1
+        },
+        {
+          "point": "Luffy defeats Doflamingo near the end of Dressrosa.",
+          "evidence": "he was defeated by Monkey D. Luffy near the end of the Dressrosa Arc.",
+          "page": 1
+        },
+        {
+          "point": "After that defeat, Doflamingo is arrested and sent to Impel Down.",
+          "evidence": "After Doflamingo was arrested by Admiral Fujitora along with most of his crew, he was locked up at Impel Down and placed in Level 6.",
+          "page": 1
+        },
+        {
+          "point": "Doflamingo is the first enemy to see and fall to Gear Four.",
+          "evidence": "he's also notable for being the first enemy to witness and fall to Gear Four, Luffy's incredibly powerful Next Tier Power-Up.",
+          "page": 6
+        }
+      ],
+      "views": [
+        {
+          "point": "Doflamingo sees Luffy as a hated opponent, nearly on the level of his grudge with Law.",
+          "evidence": "even during his final confrontation with Luffy (who he comes to hate almost as much as he does Law)",
+          "page": 6
+        },
+        {
+          "point": "Luffy opposes figures like Doflamingo as part of his larger fight against oppressive powers.",
+          "evidence": "As a pirate, Luffy has actively opposed countless regional, national, and global powers, beginning with several established East Blue pirates and extending to the Marines, the Seven Warlords of the Sea",
+          "page": 2
+        },
+        {
+          "point": "Doflamingo's bond with his crew is a dark mirror of Luffy's bond with his own crew.",
+          "evidence": "he is affectionate towards his quirky crew, who he insists to be his family (in a twisted reflection of Luffy's relationship with his crew).",
+          "page": 6
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out page 5 details because it is a 2026 lore video transcript that mixes broad life-story material and later information, and I could not verify from the page alone which parts were safely within the anime shown."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://onepiece.fandom.com/wiki/Donquixote_Doflamingo",
+      "title": "Donquixote Doflamingo (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+      "title": "Monkey D. Luffy (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Donquixote%20Doflamingo",
+      "title": "Doflamingo Donquixote (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Monkey%20D.%20Luffy",
+      "title": "Luffy Monkey (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://www.youtube.com/watch?v=LtKdkfGgIIM",
+      "title": "Doflamingo’s Entire Life in Chronological Order | One Piece"
+    },
+    {
+      "n": 6,
+      "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/OnePieceDonquixoteDoflamingo",
+      "title": "Characters in One Piece: Donquixote Doflamingo - TV Tropes"
+    }
+  ]
+}

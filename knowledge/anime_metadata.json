@@ -761,6 +761,20 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "A Certain Dark Item",
+      "aliases": [
+        "A Certain Dark Side's Item",
+        "Toaru Anbu no ITEM",
+        "ไอเทม ปฏิบัติการลับด้านมืด"
+      ],
+      "anilist_id": 186742,
+      "knowledge_file": "a_certain_dark_item.jsonl",
+      "id_prefix": "ACDI",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

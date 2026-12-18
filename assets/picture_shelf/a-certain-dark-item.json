@@ -1,0 +1,1065 @@
+{
+"anime": "A Certain Dark Item",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/NNHxQJgZdbQ/maxres1.jpg",
+"source": "AniList",
+"h": "8cae2727266662c2",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired girl in a sailor uniform stands facing a tall modern building under a cloudy sky.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/NNHxQJgZdbQ/maxres2.jpg",
+"source": "AniList",
+"h": "f0f0d0d4d4d4d4d0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Five girls are sitting together in a movie theater watching a screen.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/NNHxQJgZdbQ/maxres3.jpg",
+"source": "AniList",
+"h": "83e32b89e1601070",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Shizuri Mugino"
+],
+"what": "Shizuri Mugino is seen in profile with a slight smile outdoors near green foliage.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/NNHxQJgZdbQ/maxresdefault.jpg",
+"source": "AniList",
+"h": "3c3c74151c3cf9f9",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Rikou Takitsubo",
+"Shizuri Mugino",
+"Frenda Seivelun"
+],
+"what": "A promotional collage shows three girls side by side with Japanese text at the bottom.",
+"shot": "group",
+"mood": "tense",
+"period": "",
+"quality": "text",
+"focus": [
+0.6,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/c40b8930babd8d910ea0ea1d912fc926fd5abc2f.jpg",
+"source": "Shikimori",
+"h": "d898bcbcfe3e363e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuri Mugino"
+],
+"what": "Shizuri Mugino lies in bed holding a smartphone and a stuffed animal.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/633ae028a1852b1004e3f7adb12fe584e7df6c10.jpg",
+"source": "Shikimori",
+"h": "8f8fcccc989899f2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Saiai Kinuhata",
+"Rikou Takitsubo"
+],
+"what": "Saiai Kinuhata and Rikou Takitsubo sit side by side on a park bench.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/c73cc0fb13a7e94ebbfd0b464e2ad247cf0e6a52.jpg",
+"source": "Shikimori",
+"h": "8e0e06868f8dcccc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Saiai Kinuhata",
+"Rikou Takitsubo"
+],
+"what": "Saiai Kinuhata and Rikou Takitsubo sit close on a wooden park bench with trees in the background.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/9fcac9406f3d7a6f07b8c611ed2cfdf8f65e9497.jpg",
+"source": "Shikimori",
+"h": "8c9898191d98143d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A sunny public park features green trees, a walking path, and a trash can.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/ff3de2b507d95dee0a83b8e2e645aaa8a0b0bd0b.jpg",
+"source": "Shikimori",
+"h": "030303c9c959b0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuri Mugino"
+],
+"what": "Shizuri Mugino is seen from behind walking along a paved path carrying a shoulder bag.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/da331161d705d5a47661068fa4bf70043f23161a.jpg",
+"source": "Shikimori",
+"h": "a8e0e1c3cbc58787",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuri Mugino"
+],
+"what": "Shizuri Mugino stands outside wearing a white top with a yellow ribbon and holding a bag.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/7f7a4221ca9401fd355133e055960697b0daf0ab.jpg",
+"source": "Shikimori",
+"h": "03030989c8486b6b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuri Mugino"
+],
+"what": "Shizuri Mugino talks on a purple smartphone while standing near a brick wall.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/0e808439a540699c604256ea9900491d90a14a45.jpg",
+"source": "Shikimori",
+"h": "282c2c3737369398",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A student stands outside near a brick school building with metal stairs and bushes.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/39605ca11fca9cafe3e6829cd6e30b1b956d7a19.jpg",
+"source": "Shikimori",
+"h": "b9f76f3b929ccedb",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuri Mugino"
+],
+"what": "Shizuri Mugino sits on outdoor metal stairs talking on her phone.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/5a084144da30562de4638f281f6575652d4a595b.jpg",
+"source": "Shikimori",
+"h": "1c1c569ed8999cfc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuri Mugino"
+],
+"what": "Shizuri Mugino sits on concrete steps looking at her phone.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/3936ca14677b3e0675722d47bad8e8830fd62a57.jpg",
+"source": "Shikimori",
+"h": "ccace6e4e92be1d0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rikou Takitsubo"
+],
+"what": "Rikou Takitsubo smiles while looking up indoors near a staircase.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/8e8e6281bcf0611ad6a0d75e3c721cffdfec06eb.jpg",
+"source": "Shikimori",
+"h": "076767e7c3e1f1f3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Frenda Seivelun",
+"Fremea Seivelun"
+],
+"what": "Two blonde girls sit together in the back of a car playing with a red toy.",
+"shot": "group",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/a9e2b8679471756a1f09404aad19eba6d6d6f5b9.jpg",
+"source": "Shikimori",
+"h": "6beb693dbcf2eccc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An empty city street with trees and an overhead overpass under a clear sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/10a3d9be50211d88f74fc925e06d8c7cdd11de06.jpg",
+"source": "Shikimori",
+"h": "c08283c38bcacaca",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Frenda Seivelun"
+],
+"what": "Frenda Seivelun smiles happily while looking out the window of a moving car.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/cb7756e13dd493a31c0da1a0aba13ccac9660fd5.jpg",
+"source": "Shikimori",
+"h": "a0a4a4ae8e899ada",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "People stand outside the entrance of a toy store with a colorful sign.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/1880c20f52ec36805f543d42dbba9bdf9e0d5403.jpg",
+"source": "Shikimori",
+"h": "2e2c2c2ccc444c5c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Mikoto Misaka",
+"Misaki Shokuhou"
+],
+"what": "Mikoto Misaka and Misaki Shokuhou stand outside near a train station platform talking to a boy.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/e81ed138b19df2b34f2c893681868852f731e0b8.jpg",
+"source": "Shikimori",
+"h": "d0f4f6e0c020c4d0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide city intersection features multiple lane roads and modern buildings.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/8532be4f318d3a0c5d29d85fe54198b811df9267.jpg",
+"source": "Shikimori",
+"h": "e9e9e9e9cbcbdbeb",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A tall modern skyscraper with blue glass windows reflects the bright daylight.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/33194b909b9440de8dcf5cdffc52e12797859535.jpg",
+"source": "Shikimori",
+"h": "323a3a3238f4c8c0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two figures walk across a zebra crossing on a sunny city street lined with buildings.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/2e4994d1816a0b02ef5e77c37cb28e2c6d6d8b63.jpg",
+"source": "Shikimori",
+"h": "363233313939c8d1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Frenda Seivelun"
+],
+"what": "Frenda Seivelun holds up a small red toy figurine and looks surprised.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/aa28344e3374674fdff9d80ab1e0ceca8e0f7a4d.jpg",
+"source": "Shikimori",
+"h": "fce8eb39f9bbbbfd",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A person holds up a small red frog figurine in front of a neutral background.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/0440857d6ae6eb0049e45f05ae3e220eff4374e6.jpg",
+"source": "Shikimori",
+"h": "021c399d3d387953",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An aerial view of a dense city skyline with numerous skyscrapers under a blue sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/9b5fce674a1414d588213a153b2aa5dcdeffef7e.jpg",
+"source": "Shikimori",
+"h": "edcce1e3f3f0e2c2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A workbench displays various metal tools including a handsaw and pliers near a dark area with blood stains.",
+"shot": "object",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/3a6b7afac4a61de0a1d0635a73a1d15e04cccc9a.jpg",
+"source": "Shikimori",
+"h": "9614142636163ecb",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A car drives along a city street surrounded by tall modern buildings during daytime.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/00324d3449b2435295aecacb2b819a63b123eae1.jpg",
+"source": "Shikimori",
+"h": "3830307030b0f0e4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young dark-haired boy with bandages around his neck rests with his eyes closed.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/f8f5ab1854b299bdfef13e0726c6291e0a2d299c.jpg",
+"source": "Shikimori",
+"h": "8ece8c2e3f474703",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man in a lab coat sits at a desk in an office with stacks of cardboard boxes on the floor.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.2,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/6ffb144d6e52a6d15f8fd071f39e48d5465751ba.jpg",
+"source": "Shikimori",
+"h": "213133230d0d4d0d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young dark-haired boy sits alone on a green couch in a simple room.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/de6620b803de87d3a610679599a3daeb2de39356.jpg",
+"source": "Shikimori",
+"h": "cccccc9c989892d3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A smiling man in a white lab coat and glasses gestures widely with both arms spread out.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/6fba404390ec6687c4b9595c9ca71461f9a4cfbf.jpg",
+"source": "Shikimori",
+"h": "0f1f0f0f1f1e1090",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man in a lab coat and glasses looks off to the side with a serious expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/1bd779ce54bc2a6fd7bda8ed972beadb7144e95e.jpg",
+"source": "Shikimori",
+"h": "7033b2b2b2f0e0e0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Rikou Takitsubo",
+"Shizuri Mugino"
+],
+"what": "Rikou Takitsubo and Shizuri Mugino stand in a hallway under green emergency exit lighting.",
+"shot": "group",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000021/block/00000045/00000077.jpg",
+"source": "Official site",
+"h": "707070e260787878",
+"label": "",
+"episode": 9,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A close-up shows the side of a character's face with white hair and blue eyes, showing slight injury.",
+"shot": "close-up",
+"mood": "tense",
+"period": "episode 9",
+"quality": "",
+"focus": [
+0.6,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000021/block/00000045/00000078.jpg",
+"source": "Official site",
+"h": "3f373b737373f2f2",
+"label": "",
+"episode": 9,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired girl with a green headband looks intently to the side.",
+"shot": "close-up",
+"mood": "tense",
+"period": "episode 9",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000021/block/00000045/00000079.jpg",
+"source": "Official site",
+"h": "73f3e36373fbfafa",
+"label": "",
+"episode": 9,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Frenda Seivelun"
+],
+"what": "Frenda Seivelun wears a military helmet with a scope attached over her eye in a dark environment.",
+"shot": "medium",
+"mood": "tense",
+"period": "episode 9",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000021/block/00000045/00000080.jpg",
+"source": "Official site",
+"h": "f8f848f0f9f0f0b8",
+"label": "",
+"episode": 9,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Shizuri Mugino",
+"Rikou Takitsubo"
+],
+"what": "Shizuri Mugino kneels over an injured Rikou Takitsubo while generating a glowing green energy attack.",
+"shot": "action",
+"mood": "tense",
+"period": "episode 9",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000021/block/00000045/00000081.jpg",
+"source": "Official site",
+"h": "ffebe969f0f2d0d9",
+"label": "",
+"episode": 9,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Choubi Hanano"
+],
+"what": "A dark-haired girl weeps with tears and blood on her face, covering her mouth with her hand.",
+"shot": "close-up",
+"mood": "sad",
+"period": "episode 9",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000021/block/00000045/00000082.jpg",
+"source": "Official site",
+"h": "e0e0f0f0f0c4c4c4",
+"label": "",
+"episode": 9,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A blonde girl with braided hair smiles softly while touching her cheek with her hand.",
+"shot": "close-up",
+"mood": "calm",
+"period": "episode 9",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Frenda Seivelun",
+"Shizuri Mugino",
+"Saiai Kinuhata",
+"Rikou Takitsubo",
+"Mikoto Misaka",
+"Misaki Shokuhou"
+],
+"episodes": [
+9
+],
+"general": true,
+"next": 41,
+"updated": "2026-12-18T15:51:47Z"
+}

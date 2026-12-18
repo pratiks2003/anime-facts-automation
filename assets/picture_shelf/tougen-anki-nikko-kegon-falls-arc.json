@@ -1407,6 +1407,139 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p56",
+"url": "https://static.wikia.nocookie.net/tougen_anki/images/c/cb/Episode_36-1.png/revision/latest?cb=20261218034725",
+"source": "Fan wiki",
+"h": "d149cd6969f1b2d2",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shiki Ichinose"
+],
+"what": "Shiki Ichinose grinds his teeth with an angry expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Nikko Kegon Falls Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p57",
+"url": "https://static.wikia.nocookie.net/tougen_anki/images/3/3a/Episode_36-2.png/revision/latest?cb=20261218034709",
+"source": "Fan wiki",
+"h": "707071f0dcd1e0e4",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Naito Mudano"
+],
+"what": "Naito Mudano glares with a dark, intense shadow cast over half of his face.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Nikko Kegon Falls Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p58",
+"url": "https://static.wikia.nocookie.net/tougen_anki/images/5/52/Episode_36-3.png/revision/latest?cb=20261218034655",
+"source": "Fan wiki",
+"h": "8763eb6b7b5b4343",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ikari Yaoroshi"
+],
+"what": "Ikari Yaoroshi bares his teeth aggressively during action.",
+"shot": "action",
+"mood": "tense",
+"period": "Nikko Kegon Falls Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p59",
+"url": "https://static.wikia.nocookie.net/tougen_anki/images/7/7d/Episode_36-3_ENG.png/revision/latest?cb=20261218034614",
+"source": "Fan wiki",
+"h": "0f0f0fb7737372b6",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A blue-haired character with bangs covering their eyes smiles gently.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Nikko Kegon Falls Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p60",
+"url": "https://static.wikia.nocookie.net/tougen_anki/images/d/df/Episode_36-4.png/revision/latest?cb=20261218034635",
+"source": "Fan wiki",
+"h": "1f6565b9b1797373",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Jin Kougasaki"
+],
+"what": "Jin Kougasaki looks forward with a stern, neutral expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Nikko Kegon Falls Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1418,9 +1551,10 @@
 "Mikado Momodera"
 ],
 "episodes": [
-11
+11,
+12
 ],
 "general": true,
-"next": 56,
-"updated": "2026-12-13T18:43:56Z"
+"next": 61,
+"updated": "2026-12-18T15:42:31Z"
 }

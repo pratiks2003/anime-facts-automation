@@ -1111,6 +1111,33 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/chiifuyo/images/7/71/Martina_Jeera.png/revision/latest?cb=20261211073435",
+"source": "Fan wiki",
+"h": "f092f0e8312b3369",
+"label": "Martina",
+"episode": null,
+"size": [
+500,
+778
+],
+"colour": true,
+"who": [
+"Martina"
+],
+"what": "A smiling young woman with braided pink hair and warm red eyes looks forward.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1119,13 +1146,18 @@
 "Rain Garland",
 "Mirabelle",
 "Nina",
-"Elsia Zola"
+"Elsia Zola",
+"Rein",
+"Martina",
+"unknown",
+"Lily",
+"AJ"
 ],
 "episodes": [
 10,
 11
 ],
 "general": true,
-"next": 45,
-"updated": "2026-12-16T18:45:05Z"
+"next": 46,
+"updated": "2026-12-18T02:50:34Z"
 }

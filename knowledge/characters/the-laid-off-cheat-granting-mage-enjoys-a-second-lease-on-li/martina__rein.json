@@ -1,0 +1,84 @@
+{
+  "anime": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+  "from": "Martina",
+  "to": "Rein",
+  "episode": 11,
+  "fetched_at": "2026-12-18T02:50:34.573555+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Rein",
+        "voice": [],
+        "core": [
+          {
+            "point": "He starts from betrayal and dismissal by people he treated as comrades.",
+            "evidence": "Feeling betrayed by the people he regarded as his companions, Rein revokes the enchantments on their gear and recovers his accumulated bonus points.",
+            "page": 5
+          },
+          {
+            "point": "He acts by reclaiming what is his and building a life on his own power.",
+            "evidence": "When he applies these bonus points to his own low-grade equipment, they become extraordinarily powerful, allowing him to embark on a successful solo career.",
+            "page": 5
+          },
+          {
+            "point": "His work is defined by enchantment magic and unusual control over bonus points.",
+            "evidence": "Rein is unusual in that he can withdraw abnormally large amount of points he has already granted and reuse them elsewhere, as well as apply them to a wider range of objects than conventional equipment.",
+            "page": 4
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      },
+      {
+        "name": "Martina",
+        "voice": [],
+        "core": [
+          {
+            "point": "I do not know if this Martina is the anime's Martina, because the pages conflict on identity and source.",
+            "evidence": "Martina Zoana Mel Navratilova is the princess of the kingdom of Zoana who, along with her father the king, plotted to capture Amelia.",
+            "page": 2
+          },
+          {
+            "point": "One page names a different Martina tied to Rein's story, but gives no personality beyond status.",
+            "evidence": "Rein's growing reputation draws the attention of Lily Flambert, an S-rank knight from the guild Emperor's Shields, and Martina Jeera, a noblewoman from the Uralis Kingdom who is a candidate to become the next Hero.",
+            "page": 4
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [],
+      "views": []
+    },
+    "cut_for_spoilers": "I left out nearly all Martina material and all later Rein plot, because the pages do not clearly show which Martina belongs to this anime by episode 11 and much of Rein's story is marked as novel or manga material beyond what the anime is confirmed to have shown."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://chiifuyo.fandom.com/wiki/Rein_Garland",
+      "title": "Rein Garland (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Martina",
+      "title": "Martina Zoana Mel Navratilova (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Rein",
+      "title": "Reiner Braun (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://en.wikipedia.org/wiki/The_Laid-Off_Cheat-Granting_Mage_Enjoys_a_Second_Lease_on_Life",
+      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life"
+    },
+    {
+      "n": 5,
+      "url": "https://en.wikipedia.org/wiki/Tsuih%C5%8D_Sareta_Cheat_Fuyo_Majutsushi_wa_Kimama_na_Second_Life_o_%C5%8Cka_Suru",
+      "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Wikipedia"
+    }
+  ]
+}

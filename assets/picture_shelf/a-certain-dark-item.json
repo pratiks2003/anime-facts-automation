@@ -1046,6 +1046,164 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p41",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000022/block/00000048/00000083.jpg",
+"source": "Official site",
+"h": "f7f7eceda878f8e8",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A close-up view of blonde hair obscuring the face of a character looking downward.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "Battle Royale arc",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000022/block/00000048/00000084.jpg",
+"source": "Official site",
+"h": "7ff7b5a5a7270f4f",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Rikou Takitsubo",
+"Shizuri Mugino",
+"Frenda Seivelun"
+],
+"what": "Rikou Takitsubo, Shizuri Mugino, and Frenda Seivelun stand together on a city street at night.",
+"shot": "group",
+"mood": "serious",
+"period": "Battle Royale arc",
+"quality": "",
+"focus": [
+0.38,
+0.28
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000022/block/00000048/00000085.jpg",
+"source": "Official site",
+"h": "f2f0f170717168f1",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A blonde girl wearing a grey face mask holds her cheek with her eyes closed.",
+"shot": "medium",
+"mood": "pained",
+"period": "Battle Royale arc",
+"quality": "",
+"focus": [
+0.63,
+0.21
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000022/block/00000048/00000086.jpg",
+"source": "Official site",
+"h": "2d616362e4c4e4e6",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": false,
+"who": [
+"Rikou Takitsubo"
+],
+"what": "Rikou Takitsubo looks forward attentively with wide eyes.",
+"shot": "close-up",
+"mood": "alert",
+"period": "Battle Royale arc",
+"quality": "",
+"focus": [
+0.82,
+0.21
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000022/block/00000048/00000087.jpg",
+"source": "Official site",
+"h": "c2c2e0e1e1e0e0e0",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": false,
+"who": [
+"Shizuri Mugino"
+],
+"what": "Shizuri Mugino gives a sinister smirk with half-lidded eyes.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Battle Royale arc",
+"quality": "",
+"focus": [
+0.09,
+0.51
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000022/block/00000048/00000088.jpg",
+"source": "Official site",
+"h": "7e70707070183030",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A blonde girl in a frilly dress holds her palm open toward the viewer.",
+"shot": "medium",
+"mood": "tense",
+"period": "Battle Royale arc",
+"quality": "",
+"focus": [
+0.37,
+0.43
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1057,9 +1215,10 @@
 "Misaki Shokuhou"
 ],
 "episodes": [
-9
+9,
+10
 ],
 "general": true,
-"next": 41,
-"updated": "2026-12-18T15:51:47Z"
+"next": 47,
+"updated": "2026-12-18T18:47:05Z"
 }

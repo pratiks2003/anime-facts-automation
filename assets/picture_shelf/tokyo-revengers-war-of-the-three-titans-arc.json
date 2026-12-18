@@ -3116,6 +3116,438 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p116",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/8/82/Takashi_Mitsuya_%282003_-_Anime%29.png/revision/latest?cb=20220411081411",
+"source": "Fan wiki",
+"h": "4229e9e1c359f1f0",
+"label": "Takashi Mitsuya",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Takashi Mitsuya"
+],
+"what": "Takashi Mitsuya looks sideways with a calm, attentive expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p117",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/f/fa/Takashi_Mitsuya_%282005_-_Anime%29.png/revision/latest?cb=20220411081906",
+"source": "Fan wiki",
+"h": "cad0d4f0c8908ccc",
+"label": "Takashi Mitsuya",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Takashi Mitsuya"
+],
+"what": "Takashi Mitsuya gazes forward with a relaxed and neutral expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p118",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/3/31/Takashi_Mitsuya_%28Full_body_-_Manga%29.png/revision/latest?cb=20230327022654",
+"source": "Fan wiki",
+"h": "7070e2e2ece8e8b8",
+"label": "Takashi Mitsuya",
+"episode": null,
+"size": [
+1317,
+4096
+],
+"colour": true,
+"who": [
+"Takashi Mitsuya"
+],
+"what": "A person stands wearing a navy blue tracksuit with orange and white stripes, seen from the neck down.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p119",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/7/76/Takashi_Mitsuya_%282018_-_Anime%29.png/revision/latest?cb=20261201030710",
+"source": "Fan wiki",
+"h": "e08ce8e8f0e1e98d",
+"label": "Takashi Mitsuya",
+"episode": null,
+"size": [
+800,
+1000
+],
+"colour": true,
+"who": [
+"Takashi Mitsuya"
+],
+"what": "Takashi Mitsuya smiles gently while dressed in a collared shirt.",
+"shot": "close-up",
+"mood": "gentle",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p120",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/a/aa/Takashi_Mitsuya_%28Anime%29.png/revision/latest?cb=20261201030740",
+"source": "Fan wiki",
+"h": "e9e1f9617173dcc0",
+"label": "Takashi Mitsuya",
+"episode": null,
+"size": [
+800,
+1000
+],
+"colour": true,
+"who": [
+"Takashi Mitsuya"
+],
+"what": "Takashi Mitsuya with longer wavy hair smirks confidently.",
+"shot": "close-up",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p121",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/3/32/Takashi_Mitsuya_%28c._2000_-_Anime%29.png/revision/latest?cb=20230311222617",
+"source": "Fan wiki",
+"h": "7371717070e8f0f0",
+"label": "Takashi Mitsuya",
+"episode": null,
+"size": [
+800,
+1000
+],
+"colour": true,
+"who": [
+"Takashi Mitsuya"
+],
+"what": "Young Takashi Mitsuya holds chopsticks with a concerned expression at a table.",
+"shot": "medium",
+"mood": "worried",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.48,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p122",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/4/45/Takashi_Mitsuya_%2814th_Time_Leap_-_Manga%29.png/revision/latest?cb=20220411053733",
+"source": "Fan wiki",
+"h": "232121311b0b090b",
+"label": "Takashi Mitsuya",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Takashi Mitsuya"
+],
+"what": "Takashi Mitsuya in a school uniform and cross earring smiles subtly in a manga panel.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p123",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/2/22/Kazutora_Hanemiya_%282003_-_Anime%29.png/revision/latest?cb=20220411082618",
+"source": "Fan wiki",
+"h": "4d7151f0e8717933",
+"label": "Kazutora Hanemiya",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Kazutora Hanemiya"
+],
+"what": "Young Kazutora Hanemiya smiles with bandages on his face and a tiger tattoo visible on his neck.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.85,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p124",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/b/b7/Kazutora_Hanemiya_%282005_-_Anime%29.png/revision/latest?cb=20220411081852",
+"source": "Fan wiki",
+"h": "e5b130e2e5383b39",
+"label": "Kazutora Hanemiya",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Kazutora Hanemiya"
+],
+"what": "Kazutora Hanemiya smiles gently with his signature black-and-yellow streaked hair.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p125",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/0/01/Kazutora_Hanemiya_%282017_Full_body_-_Manga%29.png/revision/latest?cb=20210331095433",
+"source": "Fan wiki",
+"h": "7676707070dcec6c",
+"label": "Kazutora Hanemiya",
+"episode": null,
+"size": [
+1492,
+2036
+],
+"colour": false,
+"who": [
+"Kazutora Hanemiya"
+],
+"what": "Kazutora Hanemiya looks over his shoulder while standing in a bomber jacket in a manga panel.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p126",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/c/cb/Kazutora_Hanemiya_%28Unknown_-_Anime%29.png/revision/latest?cb=20220411063456",
+"source": "Fan wiki",
+"h": "d8d033794c8a976d",
+"label": "Kazutora Hanemiya",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Kazutora Hanemiya"
+],
+"what": "Young Kazutora Hanemiya looks wide-eyed in distress as hands grasp his cheeks.",
+"shot": "close-up",
+"mood": "tense",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p127",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/8/84/Kazutora_Hanemiya_%282008_-_Anime%29.png/revision/latest?cb=20261201023158",
+"source": "Fan wiki",
+"h": "cfc8b7f0f9f3f75f",
+"label": "Kazutora Hanemiya",
+"episode": null,
+"size": [
+1080,
+1080
+],
+"colour": false,
+"who": [
+"Kazutora Hanemiya"
+],
+"what": "Kazutora Hanemiya lies down looking upwards with a melancholy expression.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p128",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/4/4e/Kazutora_Hanemiya_%28Anime%29.png/revision/latest?cb=20261201023217",
+"source": "Fan wiki",
+"h": "49e8e1e961e198f4",
+"label": "Kazutora Hanemiya",
+"episode": null,
+"size": [
+864,
+1080
+],
+"colour": true,
+"who": [
+"Kazutora Hanemiya"
+],
+"what": "Adult Kazutora Hanemiya with tied-back streaked hair gazes quietly to the side.",
+"shot": "close-up",
+"mood": "pensive",
+"period": "adult",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p129",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/d/db/Kazutora_Hanemiya_%2812th_Time_Leap_-_Anime%29.png/revision/latest?cb=20230620195602",
+"source": "Fan wiki",
+"h": "17333d6af1d3c3e3",
+"label": "Kazutora Hanemiya",
+"episode": null,
+"size": [
+752,
+940
+],
+"colour": true,
+"who": [
+"Kazutora Hanemiya"
+],
+"what": "Kazutora Hanemiya looks forward with a calm and serious expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p130",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/8/88/Kazutora_Hanemiya_%28Full_body_-_Anime%29.png/revision/latest?cb=20210411033744",
+"source": "Fan wiki",
+"h": "307068e860706868",
+"label": "Kazutora Hanemiya",
+"episode": null,
+"size": [
+592,
+860
+],
+"colour": true,
+"who": [
+"Kazutora Hanemiya"
+],
+"what": "Full-length character visual of Kazutora Hanemiya standing in a white jacket and dark pants.",
+"shot": "wide",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p131",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/b/be/Episode_62_%28Thumbnail%29.png/revision/latest?cb=20261215103734",
+"source": "Fan wiki",
+"h": "e84e16f0f0d4ccd0",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Takemichi Hanagaki"
+],
+"what": "Takemichi Hanagaki looks ahead with a focused and determined expression.",
+"shot": "close-up",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.45
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -3137,12 +3569,15 @@
 "Chifuyu Matsuno",
 "Ken Ryuuguji",
 "Senju Kawaragi",
-"Senju Akashi"
+"Senju Akashi",
+"Takashi Mitsuya",
+"Kazutora Hanemiya"
 ],
 "episodes": [
-11
+11,
+12
 ],
 "general": true,
-"next": 116,
-"updated": "2026-12-14T05:44:17Z"
+"next": 132,
+"updated": "2026-12-18T18:43:55Z"
 }

@@ -1304,6 +1304,196 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p51",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/HY_ep11_Still_001.jpg",
+"source": "Official site",
+"h": "dfe6c69d9f3f1f1c",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sawarabi"
+],
+"what": "Sawarabi leans against a wooden balcony railing, smiling and chuckling with her hand to her cheek.",
+"shot": "medium",
+"mood": "amused",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/HY_ep11_Still_030.jpg",
+"source": "Official site",
+"h": "179797969696a686",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shinpei Gotou"
+],
+"what": "Shinpei Gotou stands inside holding a folded letter with an alert, wide-eyed expression.",
+"shot": "medium",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p53",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/HY_ep11_Still_035.jpg",
+"source": "Official site",
+"h": "1d353d352d2b730b",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya"
+],
+"what": "Satoko Kirigaya kneels at a low writing desk with a calligraphy brush in hand.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.51,
+0.28
+],
+"described": true,
+"named": true
+},
+{
+"id": "p54",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/HY_ep11_Still_079.jpg",
+"source": "Official site",
+"h": "9bb3134343c11111",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shinpei Gotou",
+"Satoko Kirigaya"
+],
+"what": "Shinpei Gotou embraces Satoko Kirigaya from behind, resting his hand gently against her head.",
+"shot": "close-up",
+"mood": "emotional",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p55",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/HY_ep11_Still_099.jpg",
+"source": "Official site",
+"h": "3131317165545414",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya"
+],
+"what": "Satoko Kirigaya clasps her hands over her chest with a gentle, blushing smile.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p56",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/HY_ep11_Still_102.jpg",
+"source": "Official site",
+"h": "4646c8c1d1b1011c",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya",
+"Shinpei Gotou",
+"Koutarou Ogawa"
+],
+"what": "Shinpei Gotou looks back alertly while standing beside a downcast Satoko Kirigaya and Koutarou Ogawa.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p57",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/hotaru_arasuji_6-12_12.jpg",
+"source": "Official site",
+"h": "ac4858ccec6969f9",
+"label": "",
+"episode": 11,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A blank sheet of letter paper lies beside vertical Japanese narration text.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1322,9 +1512,10 @@
 "Aoi"
 ],
 "episodes": [
-10
+10,
+11
 ],
 "general": true,
-"next": 51,
-"updated": "2026-12-16T06:01:12Z"
+"next": 58,
+"updated": "2026-12-18T18:45:07Z"
 }

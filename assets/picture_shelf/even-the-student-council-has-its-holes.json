@@ -1028,6 +1028,31 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p42",
+"url": "http://img.youtube.com/vi/TlZImVipbUk/maxresdefault.jpg",
+"source": "Official site",
+"h": "9293913171494111",
+"label": "",
+"episode": 11,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A row of blue school lockers with white cloth hanging from one locker door and episode preview text overlaid.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.2,
+0.4
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1040,9 +1065,10 @@
 ],
 "episodes": [
 9,
-10
+10,
+11
 ],
 "general": true,
-"next": 42,
-"updated": "2026-12-14T05:46:34Z"
+"next": 43,
+"updated": "2026-12-19T18:42:53Z"
 }

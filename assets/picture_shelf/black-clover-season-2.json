@@ -4780,6 +4780,274 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p179",
+"url": "https://static.wikia.nocookie.net/blackclover/images/9/9e/Mereoleona_anime_profile.png/revision/latest?cb=20190204163624",
+"source": "Fan wiki",
+"h": "0e0e17333b6bebb7",
+"label": "Mereoleona Vermillion",
+"episode": null,
+"size": [
+544,
+861
+],
+"colour": true,
+"who": [
+"Mereoleona Vermillion"
+],
+"what": "Mereoleona Vermillion stands in a full-body pose wearing her Crimson Lion Kings cape.",
+"shot": "wide",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.08
+],
+"described": true,
+"named": true
+},
+{
+"id": "p180",
+"url": "https://static.wikia.nocookie.net/blackclover/images/2/2e/Mereoleona_defeats_demon.png/revision/latest?cb=20261207154259",
+"source": "Fan wiki",
+"h": "5c3c3c1c1cccc840",
+"label": "Mereoleona Vermillion",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Mereoleona Vermillion"
+],
+"what": "A large, dark, injured creature lies on the ground while a bright fiery figure approaches it.",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.88,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p181",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/8f/Mereoleona_fights_revived_demon.png/revision/latest?cb=20261024221432",
+"source": "Fan wiki",
+"h": "e4ec6c6cd88898c8",
+"label": "Mereoleona Vermillion",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Mereoleona Vermillion"
+],
+"what": "A large horned demon covered in blazing fire roars aggressively.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p182",
+"url": "https://static.wikia.nocookie.net/blackclover/images/4/40/Mereoleona_erupts.png/revision/latest?cb=20190221201457",
+"source": "Fan wiki",
+"h": "8c0e0e33ccc8c8c8",
+"label": "Mereoleona Vermillion",
+"episode": null,
+"size": [
+1166,
+1268
+],
+"colour": true,
+"who": [
+"Mereoleona Vermillion"
+],
+"what": "Mereoleona Vermillion blazes with fierce fiery magic above silhouetted onlookers.",
+"shot": "medium",
+"mood": "fierce",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.09
+],
+"described": true,
+"named": true
+},
+{
+"id": "p183",
+"url": "https://static.wikia.nocookie.net/blackclover/images/5/5e/Mereoleona_burns_two_Astas.png/revision/latest?cb=20190709155138",
+"source": "Fan wiki",
+"h": "1809283838787c78",
+"label": "Mereoleona Vermillion",
+"episode": null,
+"size": [
+1734,
+1078
+],
+"colour": true,
+"who": [
+"Mereoleona Vermillion"
+],
+"what": "A character looks on as a massive burst of bright yellow flames erupts beside them.",
+"shot": "medium",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.51,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p184",
+"url": "https://static.wikia.nocookie.net/blackclover/images/f/f4/Mereoleona_comes_for_Black_Bull.png/revision/latest?cb=20190611180010",
+"source": "Fan wiki",
+"h": "e7e6e7e3f3e7bf9b",
+"label": "Mereoleona Vermillion",
+"episode": null,
+"size": [
+1728,
+1078
+],
+"colour": true,
+"who": [
+"Mereoleona Vermillion"
+],
+"what": "A male character with a cigarette in his mouth yells loudly with his hand up while a fiery figure stands behind him.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.39,
+0.66
+],
+"described": true,
+"named": true
+},
+{
+"id": "p185",
+"url": "https://static.wikia.nocookie.net/blackclover/images/e/e9/Mereoleona_challenges_five_elves.png/revision/latest?cb=20190903191933",
+"source": "Fan wiki",
+"h": "6cac90b23690bc1c",
+"label": "Mereoleona Vermillion",
+"episode": null,
+"size": [
+1690,
+1078
+],
+"colour": true,
+"who": [
+"Mereoleona Vermillion"
+],
+"what": "Multiple glowing winged figures hover in a dark cavern before a cloaked onlooker.",
+"shot": "wide",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.64,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p186",
+"url": "https://static.wikia.nocookie.net/blackclover/images/4/4d/Mereoleona_pummels_giant_demon.png/revision/latest?cb=20210402130039",
+"source": "Fan wiki",
+"h": "b2d6b6a8ebfbe5e8",
+"label": "Mereoleona Vermillion",
+"episode": null,
+"size": [
+1139,
+1157
+],
+"colour": false,
+"who": [
+"Mereoleona Vermillion"
+],
+"what": "A manga panel shows a massive fiery explosion destroying the surrounding terrain.",
+"shot": "action",
+"mood": "intense",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p187",
+"url": "https://img.imageimg.net/artist/bclover2/img/story_thumbnail_image_1001580.jpg",
+"source": "Official site",
+"h": "12981d395d591919",
+"label": "",
+"episode": 12,
+"size": [
+1000,
+562
+],
+"colour": true,
+"who": [
+"Yami Sukehiro"
+],
+"what": "A bruised Yami Sukehiro stands beside a dark-haired companion looking forward.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.2,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p188",
+"url": "https://static.wikia.nocookie.net/blackclover/images/2/2b/Episode_180.png/revision/latest?cb=20261206032748",
+"source": "Fan wiki",
+"h": "b2f6c4dcf0f0f0f0",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An episode title card displays Japanese calligraphy against a red and black background.",
+"shot": "object",
+"mood": "dark",
+"period": "",
+"quality": "text",
+"focus": [
+0.38,
+0.42
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -4805,12 +5073,15 @@
 "Yami Sukehiro",
 "Sekke Bronzazza",
 "Mimosa Vermillion",
-"Nacht Faust"
+"Nacht Faust",
+"Mereoleona Vermillion",
+"Julius Novachrono"
 ],
 "episodes": [
-11
+11,
+12
 ],
 "general": true,
-"next": 179,
-"updated": "2026-12-18T06:58:24Z"
+"next": 189,
+"updated": "2026-12-19T17:15:37Z"
 }

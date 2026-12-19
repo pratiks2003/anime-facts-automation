@@ -1,0 +1,210 @@
+{
+  "anime": "One Piece",
+  "from": "Shanks",
+  "to": "Monkey D. Luffy",
+  "episode": null,
+  "fetched_at": "2026-12-19T15:58:30.394951+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Shanks",
+        "voice": [
+          {
+            "point": "He comes off laid-back and unhurried, choosing enjoyment over urgency.",
+            "evidence": "Shanks is an extremely laid-back man, preferring to take his time by traveling around the world with his crew while enjoying himself",
+            "page": 1
+          },
+          {
+            "point": "He jokes and teases, using humor to keep things light.",
+            "evidence": "Shanks is also quite the jokester and has a penchant for teasing others.",
+            "page": 1
+          },
+          {
+            "point": "He laughs off insults or trouble instead of escalating.",
+            "evidence": "prefers others to see him as someone who cares little about his own well-being, preferring to laugh off even dire situations",
+            "page": 1
+          },
+          {
+            "point": "He can turn serious at once when the subject matters.",
+            "evidence": "Shanks can be surprisingly serious and mature while dealing with certain topics, which runs opposite to his normal, fun-loving persona.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He values freedom and pirate life over status or wealth.",
+            "evidence": "Generally, Shanks has little to no interest in power and wealth in spite of his World Noble background",
+            "page": 1
+          },
+          {
+            "point": "He avoids needless violence and favors peace first.",
+            "evidence": "Shanks is a pacifist by nature who does not actively seek to cause chaos and disorder.",
+            "page": 1
+          },
+          {
+            "point": "He steps in when friends or people under his protection are threatened.",
+            "evidence": "His carefree nature ends, however, when those under his leadership or protection are threatened",
+            "page": 1
+          },
+          {
+            "point": "He still accepts hard action when his role or territory requires it.",
+            "evidence": "as an Emperor with many people relying on his name for protection, he could not risk being perceived as weak",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He cares deeply for Luffy's safety and respects his resolve.",
+            "evidence": "Throughout the story, it's clear that Shanks cares deeply for Luffy's well-being and respects his determination.",
+            "page": 6
+          },
+          {
+            "point": "He sees enough of himself in Luffy that his crew notices it too.",
+            "evidence": "Shanks' crew mates, including Benn Beckman and Lucky Roux, also hold Luffy in high regard because they see their own captain's qualities in him.",
+            "page": 6
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Monkey D. Luffy",
+        "voice": [
+          {
+            "point": "He speaks in a simple, childlike way and is easily delighted.",
+            "evidence": "Luffy does not appear to be very intelligent, often seeing things in childish manner and can easily be amazed by the simplest things.",
+            "page": 4
+          },
+          {
+            "point": "His thinking is direct, and he says what he thinks should be done.",
+            "evidence": "because he views the world in a straightforward and simple manner, he is occasionally the only person who can see past the events",
+            "page": 4
+          },
+          {
+            "point": "His manner is carefree and youthful even when his convictions are firm.",
+            "evidence": "Luffy's character is defined by his unyielding optimism, boundless appetite, and fierce loyalty to his friends and ideals, often displaying a carefree and childlike demeanor",
+            "page": 5
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to become Pirate King because to him that means freedom.",
+            "evidence": "He believes that being the Pirate King means having the most freedom in the world.",
+            "page": 2
+          },
+          {
+            "point": "He will do anything to protect friends and comrades.",
+            "evidence": "he has an unstoppable sense of determination, optimism and commitment and will do anything to stand up for his friends and comrades.",
+            "page": 4
+          },
+          {
+            "point": "Shanks is his deepest model for what a pirate can be.",
+            "evidence": "he draws his greatest inspiration from the pirate Shanks",
+            "page": 2
+          },
+          {
+            "point": "He knows his path includes someday facing Shanks.",
+            "evidence": "He knows that to achieve his goal, he will have to defeat many strong opponents, including the World Government and his childhood hero Shanks.",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "The hat is not just gear to him. It is a promise tied to Shanks.",
+            "evidence": "The straw hat given by Shanks to Luffy symbolizes their bond and Luffy's promise to become a powerful pirate king.",
+            "page": 6
+          },
+          {
+            "point": "He has shaped his life around the example Shanks gave him.",
+            "evidence": "Luffy was inspired in his childhood by the pirate \"Red-Haired\" Shanks and his crew, who stayed in the village and shared tales of adventure",
+            "page": 5
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Shanks stayed in Luffy's village and sparked his dream of piracy.",
+          "evidence": "Luffy was inspired in his childhood by the pirate \"Red-Haired\" Shanks and his crew, who stayed in the village",
+          "page": 5
+        },
+        {
+          "point": "Luffy accidentally ate the fruit because of Shanks' crew's presence.",
+          "evidence": "He gave Luffy the straw hat that Roger once wore, as a symbol of their promise to meet again once Luffy had surpassed him, and also accidentally enabled Luffy to eat the Gomu Gomu no Mi.",
+          "page": 1
+        },
+        {
+          "point": "Shanks lost his left arm saving Luffy from a Sea King.",
+          "evidence": "He has a missing left arm, that he had lost when he saved Luffy from a Sea King.",
+          "page": 3
+        },
+        {
+          "point": "Shanks gave Luffy the straw hat as a vow to meet again.",
+          "evidence": "gifted his signature straw hat as a symbol of their vow to reunite someday, after Luffy became a great pirate.",
+          "page": 2
+        },
+        {
+          "point": "Since that childhood promise, they have not met again.",
+          "evidence": "Since these childhood events, Luffy and Shanks have not reunited or confronted each other.",
+          "page": 5
+        }
+      ],
+      "views": [
+        {
+          "point": "Luffy sees Shanks as his childhood hero and lasting inspiration.",
+          "evidence": "Furthermore, he is Monkey D. Luffy's childhood hero.",
+          "page": 3
+        },
+        {
+          "point": "Shanks is Luffy's role model, mentor, and standard for greatness.",
+          "evidence": "In the manga, Shanks is Luffy's greatest inspiration and role model",
+          "page": 6
+        },
+        {
+          "point": "Shanks sees Luffy with respect, not just fondness.",
+          "evidence": "the relationship between the two is depicted as one of mentorship and deep mutual respect.",
+          "page": 6
+        },
+        {
+          "point": "Their bond is framed by respect and friendship on both sides.",
+          "evidence": "Overall, the relationship between Luffy and Shanks, along with his crew members, is one of deep respect and friendship in One Piece.",
+          "page": 6
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-arc material and uncertain timeline items from the pages, including Emperor politics, Wano, Marineford follow-up details, One Piece pursuit timing, and biographical reveals that the pages present beyond clearly established early anime events."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://onepiece.fandom.com/wiki/Shanks",
+      "title": "Shanks (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+      "title": "Monkey D. Luffy (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Shanks",
+      "title": "Shanks (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Monkey%20D.%20Luffy",
+      "title": "Luffy Monkey (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://grokipedia.com/page/Monkey_D._Luffy",
+      "title": "Monkey D. Luffy — Grokipedia"
+    },
+    {
+      "n": 6,
+      "url": "https://screenrant.com/one-piece-show-luffy-shanks-relationship-explained-director",
+      "title": "One Piece: How 3 Key Things Helped Shape Luffy & Shanks' Relationship In Live-Action"
+    }
+  ]
+}

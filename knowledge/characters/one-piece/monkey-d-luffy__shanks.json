@@ -1,0 +1,220 @@
+{
+  "anime": "One Piece",
+  "from": "Monkey D. Luffy",
+  "to": "Shanks",
+  "episode": null,
+  "fetched_at": "2026-12-19T15:08:54.549558+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Monkey D. Luffy",
+        "voice": [
+          {
+            "point": "He speaks in a simple, childlike way and is easily amazed by basic things.",
+            "evidence": "At first glance, Luffy does not appear to be very intelligent, often seeing things in childish manner and can easily be amazed by the simplest things.",
+            "page": 3
+          },
+          {
+            "point": "He sees problems directly and says what needs to be done without overthinking.",
+            "evidence": "because he views the world in a straightforward and simple manner, he is occasionally the only person who can see past the events and see what should be done.",
+            "page": 3
+          },
+          {
+            "point": "He declares his dream openly and bluntly.",
+            "evidence": "Luffy declared that he would become a pirate and assemble his own crew, which impressed Shanks.",
+            "page": 6
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to find the One Piece and become Pirate King.",
+            "evidence": "he must find the One Piece and become King of the Pirates.",
+            "page": 3
+          },
+          {
+            "point": "He believes Pirate King means the most freedom in the world.",
+            "evidence": "He believes that being the Pirate King means having the most freedom in the world.",
+            "page": 1
+          },
+          {
+            "point": "He is driven by loyalty and will do anything for friends and crewmates.",
+            "evidence": "he has an unstoppable sense of determination, optimism and commitment and will do anything to stand up for his friends and comrades.",
+            "page": 3
+          },
+          {
+            "point": "His clearest fear is his grandfather.",
+            "evidence": "His only display of true fear is towards his grandfather, to the point that he does not fight back and is intimidated at the mere mention of him.",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He treasures Shanks as his hero and model, and holds to his promise through the hat.",
+            "evidence": "Since then, Luffy has treasured Shanks’ hat and his words. He sees Shanks as his hero and idol",
+            "page": 6
+          },
+          {
+            "point": "He wants to surpass Shanks, not just meet him again.",
+            "evidence": "the latter being the leader of the Red-Haired Pirates who was Luffy's childhood idol and inspired him to start his own crew.",
+            "page": 5
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Shanks",
+        "voice": [
+          {
+            "point": "He is laid-back and unhurried in how he carries himself.",
+            "evidence": "Shanks is an extremely laid-back man, preferring to take his time by traveling around the world with his crew while enjoying himself as opposed to rushing from one place to another.",
+            "page": 2
+          },
+          {
+            "point": "He jokes and teases people instead of meeting things head-on at first.",
+            "evidence": "Shanks is also quite the jokester and has a penchant for teasing others.",
+            "page": 2
+          },
+          {
+            "point": "He laughs off insults and tries not to escalate personal slights.",
+            "evidence": "preferring to laugh off even dire situations as opposed to taking direct conflict.",
+            "page": 2
+          },
+          {
+            "point": "He values friendship over pride and does not fight without reason.",
+            "evidence": "He also respects Shanks’ decision to not fight unnecessarily and to value friendship over pride.",
+            "page": 6
+          }
+        ],
+        "core": [
+          {
+            "point": "He prefers freedom, travel, parties, and the pirate life over status or wealth.",
+            "evidence": "Generally, Shanks has little to no interest in power and wealth in spite of his World Noble background",
+            "page": 2
+          },
+          {
+            "point": "He avoids needless bloodshed and seeks peace when he can.",
+            "evidence": "Shanks is a pacifist by nature who does not actively seek to cause chaos and disorder.",
+            "page": 2
+          },
+          {
+            "point": "He turns serious when people under his protection are threatened.",
+            "evidence": "His carefree nature ends, however, when those under his leadership or protection are threatened",
+            "page": 2
+          },
+          {
+            "point": "He carries a duty to maintain his reputation because others rely on his name.",
+            "evidence": "as an Emperor with many people relying on his name for protection, he could not risk being perceived as weak",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He cares deeply for Luffy and follows his path with pride.",
+            "evidence": "Shanks also cares deeply for Luffy and follows his progress as a pirate.",
+            "page": 6
+          },
+          {
+            "point": "He placed his hopes on Luffy as part of the new era.",
+            "evidence": "He then told Luffy that he had bet on the new era and that he expected great things from him.",
+            "page": 6
+          },
+          {
+            "point": "He longs to see Luffy again and complete their promise.",
+            "evidence": "Shanks longs to see Luffy again and fulfill their promise.",
+            "page": 6
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They first met in Foosha Village when Luffy was seven.",
+          "evidence": "Luffy first met Shanks in his hometown of Foosha Village when he was seven years old.",
+          "page": 6
+        },
+        {
+          "point": "Shanks and his crew became regulars at the local pub and befriended Luffy.",
+          "evidence": "Shanks and his crew were frequent visitors of the local pub, where they befriended Luffy and his friends.",
+          "page": 6
+        },
+        {
+          "point": "Luffy stood up for Shanks and his crew against Higuma.",
+          "evidence": "However, things changed when Luffy stood up for Shanks and his crew against a bandit named Higuma",
+          "page": 6
+        },
+        {
+          "point": "Shanks accidentally led to Luffy eating the Devil Fruit.",
+          "evidence": "He also accidentally provided Luffy with the Gomu Gomu no Mi, a Devil Fruit that gave him rubber powers.",
+          "page": 6
+        },
+        {
+          "point": "Shanks saved Luffy from a sea monster and lost his left arm.",
+          "evidence": "He sacrificed his left arm to rescue Luffy and scare away the beast.",
+          "page": 6
+        },
+        {
+          "point": "Shanks gave Luffy the straw hat as a promise to return when Luffy became a great pirate.",
+          "evidence": "He told Luffy to return it to him someday when he became a great pirate.",
+          "page": 6
+        }
+      ],
+      "views": [
+        {
+          "point": "Luffy sees Shanks as his hero and idol.",
+          "evidence": "He sees Shanks as his hero and idol",
+          "page": 6
+        },
+        {
+          "point": "Shanks sees a likeness between Luffy, his younger self, and Roger.",
+          "evidence": "He saw a resemblance between Luffy and himself when he was young, as well as his former captain, Gol D. Roger.",
+          "page": 6
+        },
+        {
+          "point": "Their bond is framed as mentorship and deep mutual respect.",
+          "evidence": "the relationship between the two is depicted as one of mentorship and deep mutual respect.",
+          "page": 5
+        },
+        {
+          "point": "Shanks' crew values Luffy because they recognize their captain in him.",
+          "evidence": "Shanks' crew mates, including Benn Beckman and Lucky Roux, also hold Luffy in high regard because they see their own captain's qualities in him.",
+          "page": 5
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-arc material and uncertain reveal timing from the wiki pages, including post-Wano goals, noble-family backstory, and future conflicts, because the episode field is null and the pages mix anime-safe facts with later content."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+      "title": "Monkey D. Luffy (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://onepiece.fandom.com/wiki/Shanks",
+      "title": "Shanks (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Monkey%20D.%20Luffy",
+      "title": "Luffy Monkey (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Shanks",
+      "title": "Shanks (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://screenrant.com/one-piece-show-luffy-shanks-relationship-explained-director",
+      "title": "One Piece: How 3 Key Things Helped Shape Luffy & Shanks' Relationship In Live-Action"
+    },
+    {
+      "n": 6,
+      "url": "https://doms2cents.com/is-shanks-related-to-luffy-the-truth-behind-one-pieces-most-mysterious-pirate",
+      "title": "Is Shanks Related to Luffy? The Truth Behind One Piece's Most Mysterious Pirate - Doms2cents.com ®"
+    }
+  ]
+}

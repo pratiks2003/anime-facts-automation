@@ -90,7 +90,7 @@
         "episode": 12,
         "thread": "[Spoilers] The Apothecary Diaries Season 3 - Episode 12 Discussion ",
         "replies": 64,
-        "views": 1482,
+        "views": 1490,
         "top": [
           "Ah-duo is like:",
           "an excellent time for the light novel readers to take a break from reading the comments <3 let me just put the [translation of the actual scene](https://www.reddit.com/r/KusuriyaNo",
@@ -385,7 +385,7 @@
         "episode": 11,
         "thread": "[Spoilers] Firefly Wedding - Episode 11 Discussion",
         "replies": 7,
-        "views": 108,
+        "views": 109,
         "top": [
           "HUGE L from Kotaro, I expected better from him.",
           "kotaro was extremely selfish i wonder how theyre going to conclude the anime i have heard about the manga ending i hope they stay true to the original even if it is bad",
@@ -542,7 +542,7 @@
         "TENKEN - Reincarnato in una spada"
       ],
       "url": "https://anilist.co/anime/159042",
-      "popularity": 60928,
+      "popularity": 61100,
       "trending": 64,
       "score": 75,
       "episodes": 12,
@@ -689,13 +689,13 @@
       "fan_talk": {
         "episode": 12,
         "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 12 Discussion",
-        "replies": 24,
-        "views": 771,
+        "replies": 25,
+        "views": 773,
         "top": [
           "MINATO GOTTA CHILL HOLYY also, the look on her mother's face is all too familiar.. ( ,_,)",
           "NOOOO dont make the last episode depression xD",
-          "I want to get married.",
           "ngl I want a girl like Minato",
+          "I want to get married.",
           "This episode got me like that"
         ]
       },
@@ -1328,7 +1328,7 @@
         "たんもし 2"
       ],
       "url": "https://anilist.co/anime/152677",
-      "popularity": 28853,
+      "popularity": 28889,
       "trending": 5,
       "score": 69,
       "episodes": 13,
@@ -1669,7 +1669,7 @@
         "โปเกมอน เดอะซีรีส์ สุดขอบฟ้า"
       ],
       "url": "https://anilist.co/anime/158871",
-      "popularity": 25393,
+      "popularity": 25402,
       "trending": 17,
       "score": 73,
       "episodes": 162,
@@ -3631,7 +3631,7 @@
       "tried_at": "2026-12-19T09:26:46+00:00"
     }
   },
-  "updated_at": "2026-12-19T09:26:46+00:00",
+  "updated_at": "2026-12-19T09:40:36+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -4014,7 +4014,7 @@
     "191656:10": {
       "show": "Even the Student Council Has Its Holes!",
       "episode": 10,
-      "tried_at": "2026-12-18T19:50:46+00:00",
+      "tried_at": "2026-12-19T09:40:36+00:00",
       "searched_at": "2026-12-15T23:28:32+00:00",
       "searches": 2,
       "facts": [
@@ -4054,7 +4054,7 @@
     "180894:11": {
       "show": "Romelia War Chronicle",
       "episode": 11,
-      "tried_at": "2026-12-18T18:40:27+00:00",
+      "tried_at": "2026-12-19T09:40:36+00:00",
       "searched_at": "2026-12-14T12:40:18+00:00",
       "searches": 2,
       "facts": [],
@@ -4065,7 +4065,7 @@
     "187402:12": {
       "show": "A Tale of the Secret Saint",
       "episode": 12,
-      "tried_at": "2026-12-18T18:40:27+00:00",
+      "tried_at": "2026-12-19T09:40:36+00:00",
       "searched_at": "2026-12-15T21:40:20+00:00",
       "searches": 2,
       "facts": [],
@@ -4131,7 +4131,7 @@
     "186541:11": {
       "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
       "episode": 11,
-      "tried_at": "2026-12-18T19:50:46+00:00",
+      "tried_at": "2026-12-19T09:40:36+00:00",
       "searched_at": "2026-12-18T05:37:59+00:00",
       "searches": 2
     },
@@ -4216,7 +4216,7 @@
     "206949:11": {
       "show": "Nia Liston: The Merciless Maiden",
       "episode": 11,
-      "tried_at": "2026-12-18T19:50:46+00:00",
+      "tried_at": "2026-12-19T09:40:36+00:00",
       "searched_at": "2026-12-17T09:40:19+00:00",
       "searches": 2
     },
@@ -4309,7 +4309,7 @@
     "212503:11": {
       "show": "The Iceblade Sorcerer Shall Rule the World II",
       "episode": 11,
-      "tried_at": "2026-12-18T19:50:46+00:00",
+      "tried_at": "2026-12-19T09:40:36+00:00",
       "searched_at": "2026-12-19T09:26:46+00:00",
       "searches": 2
     },
@@ -4351,7 +4351,16 @@
     "195516:12": {
       "show": "The Apothecary Diaries Season 3",
       "episode": 12,
-      "tried_at": "2026-12-18T15:40:23+00:00"
+      "tried_at": "2026-12-18T15:40:23+00:00",
+      "searched_at": "2026-12-19T09:40:36+00:00",
+      "searches": 1,
+      "facts": [
+        "TADS-022",
+        "TADS-023"
+      ],
+      "url": "https://gamerant.com/the-apothecary-diaries-season-3-part-2-release-date-what-to-expect/",
+      "source": "gamerant.com (found by Exa)",
+      "changes": 0
     },
     "178083:12": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -4380,19 +4389,19 @@
     }
   },
   "last_run": {
-    "at": "2026-12-19T09:26:46+00:00",
+    "at": "2026-12-19T09:40:36+00:00",
     "only": null,
     "ingested": {},
     "searched": [],
     "search_budget": {
       "day": "2026-12-19",
-      "used": 4
+      "used": 5
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-19",
-    "used": 4
+    "used": 5
   },
   "bridges": {
     "updated_at": "2026-12-19T00:42:25+00:00",

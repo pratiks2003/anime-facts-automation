@@ -1012,6 +1012,162 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p41",
+"url": "https://revo-anime.com/wordpress/wp-content/uploads/2026/10/14151845/12_01.png",
+"source": "Official site",
+"h": "22e2c2c2c2c2c2ca",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired young woman with blue eyes looks down with a melancholic expression.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://revo-anime.com/wordpress/wp-content/uploads/2026/10/14151849/12_02.png",
+"source": "Official site",
+"h": "f8ccccc8ccceccad",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Lent"
+],
+"what": "Lent stands in a dim alleyway holding a small basket while talking to a young woman.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.29,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://revo-anime.com/wordpress/wp-content/uploads/2026/10/14151852/12_03.png",
+"source": "Official site",
+"h": "f4d4d292f0f0eca8",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Empee"
+],
+"what": "Empee smiles brightly with sharp fangs showing in an extreme close-up.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://revo-anime.com/wordpress/wp-content/uploads/2026/10/14151855/12_04.png",
+"source": "Official site",
+"h": "10113333737179e9",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A little girl in a pink kimono closes one eye as a hand pats her head.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.86,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://revo-anime.com/wordpress/wp-content/uploads/2026/10/14151859/12_05.png",
+"source": "Official site",
+"h": "e8d8989892a2b0a0",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Lent"
+],
+"what": "A muscular man drapes his arm over Lent, who smiles happily while holding a wooden tankard.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.15,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://revo-anime.com/wordpress/wp-content/uploads/2026/10/14151841/12_06.png",
+"source": "Official site",
+"h": "f3b93ca3ab635464",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A red-haired warrior with stubble looks on in shock beside a masked companion with long silver hair.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.32,
+0.45
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1024,9 +1180,10 @@
 "Skypiercers"
 ],
 "episodes": [
-11
+11,
+12
 ],
 "general": true,
-"next": 41,
-"updated": "2026-12-13T14:20:07Z"
+"next": 47,
+"updated": "2026-12-19T21:32:00Z"
 }

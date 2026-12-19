@@ -1234,6 +1234,167 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p47",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_12-01.jpg",
+"source": "Official site",
+"h": "0e161793d3733331",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Akane Tendou"
+],
+"what": "Akane Tendou touches her short hair with a surprised and bewildered expression.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "Ranma 1/2 (2024)",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_12-02.jpg",
+"source": "Official site",
+"h": "9e8e8e8697333632",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shampoo"
+],
+"what": "Shampoo peers forward with an attentive and pouting expression.",
+"shot": "close-up",
+"mood": "cute",
+"period": "Ranma 1/2 (2024)",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_12-03.jpg",
+"source": "Official site",
+"h": "47171b7b71716162",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man with glasses and dark hair looks to the side with sweat dripping from his face.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Ranma 1/2 (2024)",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_12-04.jpg",
+"source": "Official site",
+"h": "0b2d3c7963797938",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ranma Saotome",
+"Ryouga Hibiki"
+],
+"what": "Ryouga Hibiki angrily grabs Ranma Saotome by the shirt collar and yells at him.",
+"shot": "medium",
+"mood": "angry",
+"period": "Ranma 1/2 (2024)",
+"quality": "",
+"focus": [
+0.65,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p51",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_12-05.jpg",
+"source": "Official site",
+"h": "1d4cc8d333b7878f",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ranma Saotome"
+],
+"what": "Ranma Saotome in female form stands soaking wet with her arms raised behind her head.",
+"shot": "medium",
+"mood": "flustered",
+"period": "Ranma 1/2 (2024)",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://ranma-pr.com/wp/wp-content/uploads/2024/12/ranma_12-06.jpg",
+"source": "Official site",
+"h": "032950d0e16928b0",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shampoo"
+],
+"what": "Shampoo stares ahead with a focused and serious expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "Ranma 1/2 (2024)",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1246,9 +1407,10 @@
 ],
 "episodes": [
 10,
-11
+11,
+12
 ],
 "general": true,
-"next": 47,
-"updated": "2026-12-15T18:49:06Z"
+"next": 53,
+"updated": "2026-12-19T21:32:32Z"
 }

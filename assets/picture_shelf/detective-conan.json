@@ -2260,6 +2260,307 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p84",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/8/8f/Haibara_Crying_Episode_129/revision/latest?cb=20171029061059",
+"source": "Fan wiki",
+"h": "9afee3e2e2f2faf0",
+"label": "Ai Haibara",
+"episode": null,
+"size": [
+1441,
+1080
+],
+"colour": true,
+"who": [
+"Ai Haibara",
+"Conan Edogawa"
+],
+"what": "Ai Haibara cries into Conan Edogawa's shoulder while he looks on sympathetically.",
+"shot": "medium",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.13,
+0.17
+],
+"described": true,
+"named": true
+},
+{
+"id": "p85",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/7/73/Ai_Haibara_First_Appearance.png/revision/latest?cb=20171029060555",
+"source": "Fan wiki",
+"h": "4c0cdcda8882a327",
+"label": "Ai Haibara",
+"episode": null,
+"size": [
+1440,
+1080
+],
+"colour": true,
+"who": [
+"Ai Haibara"
+],
+"what": "Ai Haibara wearing a backpack is led into a classroom by a woman teacher.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.44,
+0.24
+],
+"described": true,
+"named": true
+},
+{
+"id": "p86",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/8/83/Haibara_Ai_live_action.jpg/revision/latest?cb=20250403051531",
+"source": "Fan wiki",
+"h": "ce573272f0f0d8dc",
+"label": "Ai Haibara",
+"episode": null,
+"size": [
+1060,
+1416
+],
+"colour": true,
+"who": [
+"Ai Haibara"
+],
+"what": "A young girl portraying Ai Haibara in a live-action adaptation looks directly at the camera.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "photo",
+"focus": [
+0.62,
+0.12
+],
+"described": true,
+"named": true
+},
+{
+"id": "p87",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/b/bd/Haibara_Aims_A_Gun_2.png/revision/latest?cb=20171029061005",
+"source": "Fan wiki",
+"h": "e0e0f0e8e8f0f2e0",
+"label": "Ai Haibara",
+"episode": null,
+"size": [
+1439,
+1080
+],
+"colour": true,
+"who": [
+"Ai Haibara"
+],
+"what": "Ai Haibara points a black handgun forward with an intense expression.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.86,
+0.14
+],
+"described": true,
+"named": true
+},
+{
+"id": "p88",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/7/75/Evil_Haibara.png/revision/latest?cb=20171029060819",
+"source": "Fan wiki",
+"h": "338383c9cd494949",
+"label": "Ai Haibara",
+"episode": null,
+"size": [
+1438,
+1080
+],
+"colour": true,
+"who": [
+"Ai Haibara",
+"Conan Edogawa"
+],
+"what": "Conan Edogawa confronts Ai Haibara at night under a streetlamp.",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.17,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p89",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/2/2f/Detective_Conan_Episode_804png.png/revision/latest?cb=20200816194918",
+"source": "Fan wiki",
+"h": "d6c3e4e4e4ecf078",
+"label": "Ai Haibara",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Ai Haibara"
+],
+"what": "Ai Haibara looks downward thoughtfully while riding inside a vehicle.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p90",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/b/b7/Infobox_-_Heiji_Hattori.jpg/revision/latest?cb=20180224005659",
+"source": "Fan wiki",
+"h": "f4f878f89c181b1e",
+"label": "Heiji Hattori",
+"episode": null,
+"size": [
+800,
+446
+],
+"colour": true,
+"who": [
+"Heiji Hattori"
+],
+"what": "Heiji Hattori smirks confidently as he glances over his shoulder.",
+"shot": "close-up",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.47
+],
+"described": true,
+"named": true
+},
+{
+"id": "p91",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/6/69/Conan%27s_Hint_-_Episode_829.png/revision/latest?cb=20171025181556",
+"source": "Fan wiki",
+"h": "f0f0d4c4e4e4e4f0",
+"label": "Heiji Hattori",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Heiji Hattori",
+"Ran Mouri"
+],
+"what": "A movie poster features Heiji Hattori with a giant sword beside the title Zombie Blade as Ran Mouri looks on.",
+"shot": "wide",
+"mood": "funny",
+"period": "",
+"quality": "text",
+"focus": [
+0.88,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p92",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/b/b6/Heiji_wielding_a_Zombie_blade.jpg/revision/latest?cb=20260602025610",
+"source": "Fan wiki",
+"h": "0713131b23752daf",
+"label": "Heiji Hattori",
+"episode": null,
+"size": [
+1280,
+722
+],
+"colour": true,
+"who": [
+"Heiji Hattori"
+],
+"what": "Heiji Hattori grins while holding up a strange alien-like hand puppet.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.15,
+0.81
+],
+"described": true,
+"named": true
+},
+{
+"id": "p93",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/4/44/Kazuha_and_Heiji.webp/revision/latest?cb=20260220091748",
+"source": "Fan wiki",
+"h": "e4e6969466468686",
+"label": "Heiji Hattori",
+"episode": null,
+"size": [
+855,
+471
+],
+"colour": true,
+"who": [
+"Heiji Hattori"
+],
+"what": "A brown-haired girl winks as she stands side-by-side with Heiji Hattori.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.36,
+0.82
+],
+"described": true,
+"named": true
+},
+{
+"id": "p94",
+"url": "https://static.wikia.nocookie.net/caseclosed/images/2/2d/File_1003.jpg/revision/latest?cb=20171020030227",
+"source": "Fan wiki",
+"h": "92381cccce86147d",
+"label": "Heiji Hattori",
+"episode": null,
+"size": [
+836,
+1200
+],
+"colour": false,
+"who": [
+"Heiji Hattori",
+"Masumi Sera"
+],
+"what": "Heiji Hattori and Masumi Sera appear behind a pondering student detective in a manga panel.",
+"shot": "group",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.85
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -2281,12 +2582,15 @@
 "Conan Edogawa",
 "Ran Mouri",
 "Kogorou Mouri",
-"Kaito Kuroba"
+"Kaito Kuroba",
+"Ai Haibara",
+"Heiji Hattori"
 ],
 "episodes": [
-1223
+1223,
+1224
 ],
 "general": true,
-"next": 84,
-"updated": "2026-12-13T09:31:16Z"
+"next": 95,
+"updated": "2026-12-19T12:43:34Z"
 }

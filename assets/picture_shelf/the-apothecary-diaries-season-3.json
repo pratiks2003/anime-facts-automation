@@ -2031,6 +2031,136 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p79",
+"url": "https://kusuriyanohitorigoto.jp/season3/episodes/img/60/1.jpg",
+"source": "Official site",
+"h": "e6e4e4eccece6c2c",
+"label": "",
+"episode": 12,
+"size": [
+1440,
+810
+],
+"colour": true,
+"who": [
+"Jinshi",
+"Maomao"
+],
+"what": "Jinshi and Maomao stand outside at night, looking up toward the distance.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p80",
+"url": "https://kusuriyanohitorigoto.jp/season3/episodes/img/60/2.jpg",
+"source": "Official site",
+"h": "e3e0e0c0c0c80c0c",
+"label": "",
+"episode": 12,
+"size": [
+1440,
+810
+],
+"colour": true,
+"who": [],
+"what": "Two silhouetted figures stand by a table in a room bathed in warm golden light.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p81",
+"url": "https://kusuriyanohitorigoto.jp/season3/episodes/img/60/3.jpg",
+"source": "Official site",
+"h": "eee0e6c5ccd4c5e1",
+"label": "",
+"episode": 12,
+"size": [
+1440,
+810
+],
+"colour": true,
+"who": [],
+"what": "An extreme close-up shows an eye reflecting a person dressed in pink.",
+"shot": "close-up",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p82",
+"url": "https://kusuriyanohitorigoto.jp/season3/episodes/img/60/4.jpg",
+"source": "Official site",
+"h": "f0e0e0909c9b9b98",
+"label": "",
+"episode": 12,
+"size": [
+1440,
+810
+],
+"colour": true,
+"who": [],
+"what": "Hands clutch the chest of a dark red and teal robe.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.16
+],
+"described": true,
+"named": true
+},
+{
+"id": "p83",
+"url": "https://kusuriyanohitorigoto.jp/season3/episodes/img/60/5.jpg",
+"source": "Official site",
+"h": "d8d3d2f0f171d959",
+"label": "",
+"episode": 12,
+"size": [
+1440,
+810
+],
+"colour": true,
+"who": [
+"Jinshi"
+],
+"what": "Jinshi gazes upward in profile against the night sky.",
+"shot": "close-up",
+"mood": "pensive",
+"period": "",
+"quality": "",
+"focus": [
+0.15,
+0.48
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -2049,9 +2179,10 @@
 "Narrator"
 ],
 "episodes": [
-11
+11,
+12
 ],
 "general": true,
-"next": 79,
-"updated": "2026-12-17T10:45:04Z"
+"next": 84,
+"updated": "2026-12-19T06:42:42Z"
 }

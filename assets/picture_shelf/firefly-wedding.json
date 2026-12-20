@@ -1494,6 +1494,60 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p58",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/5/57/Shinpei_Goto_Portrait.png/revision/latest?cb=20261217013039",
+"source": "Fan wiki",
+"h": "083878f0e4e4f4b0",
+"label": "Shinpei Goto",
+"episode": null,
+"size": [
+1397,
+2048
+],
+"colour": false,
+"who": [
+"Shinpei Goto"
+],
+"what": "Shinpei Gotou is seen from behind in a kimono, glancing back over his shoulder with a slight smile.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.64,
+0.15
+],
+"described": true,
+"named": true
+},
+{
+"id": "p59",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/5/5a/FW_Alcohol_Tolerance_Top_10.png/revision/latest?cb=20261218203018",
+"source": "Fan wiki",
+"h": "8be9f574b828a9f3",
+"label": "Shinpei Goto",
+"episode": null,
+"size": [
+532,
+758
+],
+"colour": false,
+"who": [
+"Shinpei Goto"
+],
+"what": "A manga ranking list with text in Japanese surrounded by chibi versions of several characters.",
+"shot": "group",
+"mood": "funny",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1509,13 +1563,14 @@
 "Koutarou Ogawa",
 "her stepmother",
 "Yukari",
-"Aoi"
+"Aoi",
+"Shinpei Goto"
 ],
 "episodes": [
 10,
 11
 ],
 "general": true,
-"next": 58,
-"updated": "2026-12-18T18:45:07Z"
+"next": 60,
+"updated": "2026-12-20T16:09:06Z"
 }

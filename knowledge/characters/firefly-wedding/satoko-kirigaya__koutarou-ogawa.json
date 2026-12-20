@@ -1,0 +1,148 @@
+{
+  "anime": "Firefly Wedding",
+  "from": "Satoko Kirigaya",
+  "to": "Koutarou Ogawa",
+  "episode": 11,
+  "fetched_at": "2026-12-20T16:09:06.680258+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Satoko Kirigaya",
+        "voice": [
+          {
+            "point": "She speaks with polished politeness and consideration for others.",
+            "evidence": "Her demeanor is marked by politeness, consideration for others, and an innate kindness.",
+            "page": 1
+          },
+          {
+            "point": "She is deliberate about presentation, managing posture and expression as part of how she speaks to people.",
+            "evidence": "Satoko is acutely aware of her appearance, meticulously attending to every aspect of her figure, from posture to facial expressions.",
+            "page": 1
+          },
+          {
+            "point": "Under pressure, she can speak strategically and use feigned love to survive.",
+            "evidence": "To survive, she proposes marriage to him, feigning love for him to win him over.",
+            "page": 1
+          },
+          {
+            "point": "When needed, her manner turns serious and sharp rather than soft.",
+            "evidence": "While capable of seriousness and intelligence when necessary, Satoko also possesses a softer side, albeit seldom displayed to others.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "She wants to secure a prestigious marriage and make her father proud.",
+            "evidence": "Despite this, her one dream is to marry into a prestigious family and make her father proud.",
+            "page": 1
+          },
+          {
+            "point": "Her illness shapes her life and leaves her carrying a sense of limited time.",
+            "evidence": "suffers from a serious heart condition and has been told she has little time left to live.",
+            "page": 1
+          },
+          {
+            "point": "She is driven, disciplined, and intent on achieving what she sets out to do.",
+            "evidence": "Satoko possesses exceptional intelligence and unwavering determination to achieve her goals.",
+            "page": 1
+          },
+          {
+            "point": "She carries deep self-loathing and feels like a burden to others.",
+            "evidence": "Despite her outward confidence, Satoko harbors a profound self-loathing due to her illness.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She cares about Kotaro's welfare in small, domestic ways she may not voice directly.",
+            "evidence": "She exhibits deep care for her loved ones, expressing concern for Kotaro's well-being during rainy weather",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Koutarou Ogawa",
+        "voice": [],
+        "core": [
+          {
+            "point": "He is defined by long familiarity with Satoko and a duty to protect her.",
+            "evidence": "He is Satoko Kirigaya's childhood friend and bodyguard.",
+            "page": 2
+          },
+          {
+            "point": "He supports her stated dream rather than pushing his own agenda.",
+            "evidence": "Kotaro is the childhood friend and bodyguard of Satoko. Born on May 15, he has known the Kirigaya family for years and supports Satoko's dream.",
+            "page": 4
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They grew up together before the story's main events.",
+          "evidence": "She grew up alongside Kotaro Ogawa, her childhood friend, who later serves as her bodyguard.",
+          "page": 1
+        },
+        {
+          "point": "He serves as her bodyguard in the present story.",
+          "evidence": "He is Satoko Kirigaya's childhood friend and bodyguard.",
+          "page": 2
+        },
+        {
+          "point": "She shows concern for him in ordinary moments, such as rainy weather.",
+          "evidence": "She exhibits deep care for her loved ones, expressing concern for Kotaro's well-being during rainy weather",
+          "page": 1
+        }
+      ],
+      "views": [
+        {
+          "point": "Satoko sees Kotaro as someone close enough to worry over personally.",
+          "evidence": "She exhibits deep care for her loved ones, expressing concern for Kotaro's well-being during rainy weather",
+          "page": 1
+        },
+        {
+          "point": "Kotaro sees Satoko as both someone from his past and someone he must guard.",
+          "evidence": "He is Satoko Kirigaya's childhood friend and bodyguard.",
+          "page": 2
+        },
+        {
+          "point": "Kotaro backs her ambition to marry well, which suggests respect for her wishes.",
+          "evidence": "Kotaro is the childhood friend and bodyguard of Satoko. Born on May 15, he has known the Kirigaya family for years and supports Satoko's dream.",
+          "page": 4
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-island plot, reunions, family revelations, medical outcomes, and endgame relationship material because the pages do not make clear which of those happen by episode 11."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://firefly-wedding.fandom.com/wiki/Satoko_Kirigaya",
+      "title": "Satoko Kirigaya (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://firefly-wedding.fandom.com/wiki/Kotaro_Ogawa",
+      "title": "Kotaro Ogawa (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Satoko%20Kirigaya",
+      "title": "Satoko Kirigaya (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://en.wikipedia.org/wiki/Firefly_Wedding",
+      "title": "Firefly Wedding"
+    },
+    {
+      "n": 5,
+      "url": "https://www.facebook.com/61593808181898/posts/firefly-weddingjapanese-name-hotaru-no-yomeiri-%E3%83%9B%E3%82%BF%E3%83%AB%E3%81%AE%E5%AB%81%E5%85%A5%E3%82%8Aenglish-name-firefly-weddi/122128536621460272",
+      "title": "Mawiyuuu on Facebook: \"Firefly Wedding Japanese Name: Hotaru no Yomeiri (ホタルの嫁入り) English Name: Firefly Wedding Author: Ore…\""
+    }
+  ]
+}

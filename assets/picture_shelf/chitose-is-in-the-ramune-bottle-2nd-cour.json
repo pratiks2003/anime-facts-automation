@@ -1,0 +1,1461 @@
+{
+"anime": "Chitose Is in the Ramune Bottle 2nd Cour",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/8RHh2AyKRfY/maxres1.jpg",
+"source": "AniList",
+"h": "dad2daf2e2c2c0d1",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A close-up shot of a pale-haired girl's eye and cheek.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/8RHh2AyKRfY/maxres2.jpg",
+"source": "AniList",
+"h": "f93a3a1c98e8cb93",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A close-up shot of a sweating blonde girl running indoors.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/8RHh2AyKRfY/maxres3.jpg",
+"source": "AniList",
+"h": "c0e0e0f070323818",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Saku Chitose and a blonde girl standing on a balcony at night looking at fireworks.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/8RHh2AyKRfY/maxresdefault.jpg",
+"source": "AniList",
+"h": "70f0f8f9b9b9e2e6",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A blonde girl looking to the side with Japanese text overlay.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.7,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/947fe6684690b5ecf646299676818ca916f462f8.jpg",
+"source": "Shikimori",
+"h": "0e26260b1d1d4f27",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A high-speed train parked at a station platform.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/124068fb90ba264143c7e0bb27861eedcfc67b5c.jpg",
+"source": "Shikimori",
+"h": "4313b1a1f8b01010",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a pale-haired woman sleeping or resting.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/46cdbd52e080634f403ca52b0a5140a14e30aaad.jpg",
+"source": "Shikimori",
+"h": "94989a1af8e0e0d0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up shot focusing on Saku Chitose's eyes.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/2a750f2a39921ae605b4b80534c3f82d9c9c73e0.jpg",
+"source": "Shikimori",
+"h": "1010908080840446",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A still life showing bottled water, canned coffee, and snacks on a table.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/8c07eacfa51a5ea4e6a30e3b95c5b8da52d52584.jpg",
+"source": "Shikimori",
+"h": "91d332337359d8d8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Saku Chitose and a pale-haired girl standing in a train station.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/35fe8dd60bbe938bae2998fb0b690ce8f14b7178.jpg",
+"source": "Shikimori",
+"h": "6fde333739313180",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Saku Chitose and another person sitting at a counter in a dining area.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/76e1a4b2f9d1726d79561543f4ef9b9431983ea4.jpg",
+"source": "Shikimori",
+"h": "62c3cfcb8aaa07a3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A crowded train interior with many passengers holding onto overhead straps.",
+"shot": "group",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/441334936c2f58e34266826e8d6c4d037d793ede.jpg",
+"source": "Shikimori",
+"h": "666020a0a0e1f9f9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": false,
+"who": [],
+"what": "Saku Chitose in a crowded train holding onto an overhead strap.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.7
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/e1f170810e44d0657bd125f87659b3236e302ed5.jpg",
+"source": "Shikimori",
+"h": "6767e7e2e4ececc8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Saku Chitose holding a pale-haired girl close in a crowded space.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/98bd107a6e84379d09da7ed4b9736eb8afb4c85d.jpg",
+"source": "Shikimori",
+"h": "fefcdcdcfcfcfcfc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a pale-haired girl looking flushed and emotional.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/fe3710eb63a0ad8ca4d52d638ef6344cd10b12a5.jpg",
+"source": "Shikimori",
+"h": "34266c0c2c243cbc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Saku Chitose and a pale-haired girl walking outside near a station.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/6b74b143b967b685bad91298d511e04af91df522.jpg",
+"source": "Shikimori",
+"h": "644c6c7838a02810",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The storefront of a clothing shop with garments displayed outside.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/2121912f692ec6adf928fc293fc1537239b2ab1f.jpg",
+"source": "Shikimori",
+"h": "20200c0c30282425",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of several baseball caps displayed on a table.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/423f13aec57bd80ee1eb72d4c320ebbf586d5288.jpg",
+"source": "Shikimori",
+"h": "62626061696169e9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A pale-haired girl wearing a blue patterned top with a bow.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/7458c9e3f1aaaba453dfb372ba15753b74875d9e.jpg",
+"source": "Shikimori",
+"h": "3330203171e0e820",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Saku Chitose and a pale-haired girl sitting on a park bench under trees.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/6e86f87a058682650999d54debbf5180a35ea568.jpg",
+"source": "Shikimori",
+"h": "6161717170b7beb0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide shot of a city street corner with a traffic light and buildings.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/9b9eba317911aadc325dfcc257d25fc5954165bf.jpg",
+"source": "Shikimori",
+"h": "c18193302362c6c6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A top-down view of bowls of curry, rice, and side dishes on a table.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/2d8beb36557d2c2c21f3c60c766d16fe990ddfae.jpg",
+"source": "Shikimori",
+"h": "a202ccc4d4dcc7ef",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Saku Chitose and a pale-haired girl sitting together at a restaurant table.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/db583910a61f75cb501a9b027cccc2a87f66ee3d.jpg",
+"source": "Shikimori",
+"h": "b23272fadcdcf2f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Saku Chitose holding a plate and smiling while eating.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/cf2215dc9591a0681118407b4212b479f50c521e.jpg",
+"source": "Shikimori",
+"h": "c8c82435331b8d88",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up side view of someone eating a spoonful of curry.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/c1f8cb6a0b5d3ad32473e150251e9a25c8a0ee47.jpg",
+"source": "Shikimori",
+"h": "101080c4c4d094d4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide shot of city buildings under a daytime sky with clouds.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/7f067fadf51fc0576726126511659992cc135aa1.jpg",
+"source": "Shikimori",
+"h": "58181a5a5a48686c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Saku Chitose and a pale-haired girl walking down a city street.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/4e020e71178d249a19953c28aa53c507294cdeab.jpg",
+"source": "Shikimori",
+"h": "0e16949898d08008",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up shot of a pale-haired girl's eye and beauty mark.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/f05e4d7f98fb054a06fc225c6ae61cec2ab81e52.jpg",
+"source": "Shikimori",
+"h": "ceccccccccc4c0c0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Saku Chitose and a pale-haired girl standing outdoors with sunlight filtering through trees.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/6d35ce39ef8d13783f3b2bb4c7c80e8ba27a1888.jpg",
+"source": "Shikimori",
+"h": "c3c9e1e0c0e2ea6c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A pale-haired woman walking outside while talking on her phone.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/f5d7f50303bbb6e780d8ac64aaf49a68baeb7c7e.jpg",
+"source": "Shikimori",
+"h": "4f4dcdcfefe664e5",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A silhouette shot of Saku Chitose at night near a pedestrian crossing.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/71805f096f82a7220ed3b71ce6e67373139a9e04.jpg",
+"source": "Shikimori",
+"h": "67e3f97e6aeaeaea",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Saku Chitose talking on his phone at night on a city street.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/f535cb7b35f07d8d01bdd08f571afbe509f03956.jpg",
+"source": "Shikimori",
+"h": "cfcec6e6cee647a5",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Saku Chitose and a pale-haired girl walking away from the camera through a busy street at night.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/fd76f7e745e14b880a7439706cc9c75660c5aa47.jpg",
+"source": "Shikimori",
+"h": "7dcd20b9b8b8b898",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Saku Chitose smiling while walking on a city street at night.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/49063bdd5b40a1a5c7b1620f2ee1fb6233d43d5d.jpg",
+"source": "Shikimori",
+"h": "0909081414051c9c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man holding a pale-haired girl's wrist on a city street at night.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://static.wikia.nocookie.net/chiramune/images/0/01/Yuzuki_Nanase_Portrait_%28Anime%29.png/revision/latest?cb=20250927132855",
+"source": "Fan wiki",
+"h": "0111010903010101",
+"label": "Yuzuki Nanase",
+"episode": null,
+"size": [
+458,
+1000
+],
+"colour": true,
+"who": [
+"Yuzuki Nanase"
+],
+"what": "Yuzuki Nanase standing in school uniform against a white background.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://static.wikia.nocookie.net/chiramune/images/4/4c/Yuzuki_Nanase-LN.jpg/revision/latest?cb=20210226060112",
+"source": "Fan wiki",
+"h": "8f9b9b9b8f070f0f",
+"label": "Yuzuki Nanase",
+"episode": null,
+"size": [
+636,
+1130
+],
+"colour": true,
+"who": [
+"Yuzuki Nanase"
+],
+"what": "Yuzuki Nanase winking and holding a finger to her cheek near a window.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://static.wikia.nocookie.net/chiramune/images/e/e1/Saku_Chitose_Portrait_%28Anime%29.png/revision/latest?cb=20250927131847",
+"source": "Fan wiki",
+"h": "0107270101090909",
+"label": "Saku Chitose",
+"episode": null,
+"size": [
+458,
+1000
+],
+"colour": true,
+"who": [
+"Saku Chitose"
+],
+"what": "A man wearing a dark school uniform and tie.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://static.wikia.nocookie.net/chiramune/images/b/b1/Male.png/revision/latest?cb=20240811121837",
+"source": "Fan wiki",
+"h": "1c1cfcd0d8d8e060",
+"label": "Saku Chitose",
+"episode": null,
+"size": [
+750,
+600
+],
+"colour": true,
+"who": [
+"Saku Chitose"
+],
+"what": "A blue male gender symbol on a black background.",
+"shot": "object",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://static.wikia.nocookie.net/chiramune/images/5/55/Asuka_Nishino-LN.jpg/revision/latest?cb=20210226182711",
+"source": "Fan wiki",
+"h": "071b3b391c3b1f1d",
+"label": "Asuka Nishino",
+"episode": null,
+"size": [
+636,
+1130
+],
+"colour": true,
+"who": [
+"Asuka Nishino",
+"Yuzuki Nanase"
+],
+"what": "Yuzuki Nanase sitting in profile wearing a school uniform outdoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://static.wikia.nocookie.net/chiramune/images/0/0a/Yuuko_Hiiragi_Anime_Portrait.png/revision/latest?cb=20250717134312",
+"source": "Fan wiki",
+"h": "f0f0b0b0f2d0f0e1",
+"label": "Yuuko Hiiragi",
+"episode": null,
+"size": [
+1000,
+1415
+],
+"colour": true,
+"who": [
+"Yuuko Hiiragi"
+],
+"what": "Yuuko Hiiragi making an OK hand gesture with a cheerful expression.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://static.wikia.nocookie.net/chiramune/images/7/74/Yuuko_Hiiragi_Light_Novel_Portrait.png/revision/latest?cb=20250717134551",
+"source": "Fan wiki",
+"h": "60f0e0c8e0f2e0e0",
+"label": "Yuuko Hiiragi",
+"episode": null,
+"size": [
+1000,
+1415
+],
+"colour": true,
+"who": [
+"Yuuko Hiiragi"
+],
+"what": "Yuuko Hiiragi holding a plastic water bottle and smiling.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://static.wikia.nocookie.net/chiramune/images/5/5c/Haru_Aomi_Portrait_%28Anime%29.png/revision/latest?cb=20250927132615",
+"source": "Fan wiki",
+"h": "1909090801010100",
+"label": "Haru Aomi",
+"episode": null,
+"size": [
+458,
+1000
+],
+"colour": true,
+"who": [
+"Haru Aomi",
+"Yua Uchida"
+],
+"what": "Yua Uchida walking in a school uniform against a white background.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://static.wikia.nocookie.net/chiramune/images/e/ec/Haru_Aomi-LN.jpg/revision/latest?cb=20210226060059",
+"source": "Fan wiki",
+"h": "cf9b1bafaf6a7c7e",
+"label": "Haru Aomi",
+"episode": null,
+"size": [
+636,
+1130
+],
+"colour": true,
+"who": [
+"Haru Aomi"
+],
+"what": "Haru Aomi in a short-sleeve school uniform adjusting her tie.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://static.wikia.nocookie.net/chiramune/images/4/4b/Yua_Uchida_Portrait_%28Anime%29.png/revision/latest?cb=20250927132419",
+"source": "Fan wiki",
+"h": "60e0f0e0e0707060",
+"label": "Yua Uchida",
+"episode": null,
+"size": [
+427,
+1000
+],
+"colour": true,
+"who": [
+"Yua Uchida",
+"Asuka Nishino"
+],
+"what": "Asuka Nishino standing with her hands clasped in front of her.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/chiramune/images/5/56/Yua_Uchida-LN.jpg/revision/latest?cb=20210226180920",
+"source": "Fan wiki",
+"h": "8f87330733132b3f",
+"label": "Yua Uchida",
+"episode": null,
+"size": [
+636,
+1130
+],
+"colour": true,
+"who": [
+"Yua Uchida",
+"Yuzuki Nanase"
+],
+"what": "Yuzuki Nanase wearing a school uniform with cherry blossoms falling around her.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://chiramune.com/core_sys/images/contents/00000023/block/00000079/00000083.jpg",
+"source": "Official site",
+"h": "f8f8fcacac8cacac",
+"label": "",
+"episode": 10,
+"size": [
+1200,
+675
+],
+"colour": true,
+"who": [
+"Yuzuki Nanase"
+],
+"what": "A close-up side profile of Yuzuki Nanase smiling.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://chiramune.com/core_sys/images/contents/00000023/block/00000079/00000084.jpg",
+"source": "Official site",
+"h": "f9e8e8e8d8f070e0",
+"label": "",
+"episode": 10,
+"size": [
+1200,
+675
+],
+"colour": true,
+"who": [],
+"what": "A character reacting with surprise and wide eyes.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://chiramune.com/core_sys/images/contents/00000023/block/00000079/00000085.jpg",
+"source": "Official site",
+"h": "2721210dccc8c8a8",
+"label": "",
+"episode": 10,
+"size": [
+1200,
+675
+],
+"colour": true,
+"who": [
+"Kaito Asano"
+],
+"what": "Kaito Asano smiling alongside other students outdoors.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://chiramune.com/core_sys/images/contents/00000023/block/00000079/00000086.jpg",
+"source": "Official site",
+"h": "6474746464666e64",
+"label": "",
+"episode": 10,
+"size": [
+1200,
+675
+],
+"colour": false,
+"who": [
+"Yuzuki Nanase"
+],
+"what": "Yuzuki Nanase looking serious and frustrated.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://chiramune.com/core_sys/images/contents/00000023/block/00000079/00000088.jpg",
+"source": "Official site",
+"h": "33232b2b07898830",
+"label": "",
+"episode": 10,
+"size": [
+1200,
+675
+],
+"colour": true,
+"who": [
+"Saku Chitose"
+],
+"what": "Saku Chitose looking shocked with wide eyes and blushing cheeks.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p51",
+"url": "https://static.wikia.nocookie.net/chiramune/images/a/ab/Episode_23_Preview_1.png/revision/latest?cb=20261211101754",
+"source": "Fan wiki",
+"h": "a0e46c84c4626474",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Yuuko Hiiragi"
+],
+"what": "Yuuko Hiiragi looking intently next to a dark-haired male character.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://static.wikia.nocookie.net/chiramune/images/f/f7/Episode_23_Preview_2.png/revision/latest?cb=20261211101804",
+"source": "Fan wiki",
+"h": "7c6c6c7c7c78686c",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "Baseball players in uniforms seen from behind inside a dugout.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p53",
+"url": "https://static.wikia.nocookie.net/chiramune/images/d/dd/Episode_23_Preview_3.png/revision/latest?cb=20261211101813",
+"source": "Fan wiki",
+"h": "f9733b3939391919",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Yuuko Hiiragi"
+],
+"what": "Yuuko Hiiragi standing in a school uniform with a determined expression.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p54",
+"url": "https://static.wikia.nocookie.net/chiramune/images/0/03/Episode_23_Preview_4.png/revision/latest?cb=20261211101820",
+"source": "Fan wiki",
+"h": "302060c09093c8e8",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Saku Chitose"
+],
+"what": "Saku Chitose wearing a baseball uniform and holding a cap over his head.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p55",
+"url": "https://static.wikia.nocookie.net/chiramune/images/d/dc/Episode_23_Preview_5.png/revision/latest?cb=20261211101829",
+"source": "Fan wiki",
+"h": "b0b0c0c6c193c2c0",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A baseball player in uniform wearing a helmet and gripping a bat.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p56",
+"url": "https://static.wikia.nocookie.net/chiramune/images/e/e0/Episode_23_Preview_6.png/revision/latest?cb=20261211101836",
+"source": "Fan wiki",
+"h": "71f0f0b0b0f0f870",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Yuuko Hiiragi"
+],
+"what": "Yuuko Hiiragi looking forward with a gentle, soft smile.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Yuzuki Nanase",
+"Saku Chitose",
+"Asuka Nishino",
+"Yuuko Hiiragi",
+"Haru Aomi",
+"Yua Uchida"
+],
+"episodes": [
+10
+],
+"general": true,
+"next": 57,
+"updated": "2026-12-20T19:32:17Z"
+}

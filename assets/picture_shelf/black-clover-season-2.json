@@ -5048,6 +5048,331 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p189",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/8b/Zora_anime_profile.png/revision/latest?cb=20190304184729",
+"source": "Fan wiki",
+"h": "0e0f372f1f171313",
+"label": "Zora",
+"episode": null,
+"size": [
+424,
+1032
+],
+"colour": true,
+"who": [
+"Zora"
+],
+"what": "Zora Ideale stands shirtless with his hands on his hips wearing studded leather trousers.",
+"shot": "medium",
+"mood": "confident",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p190",
+"url": "https://static.wikia.nocookie.net/blackclover/images/9/9a/Zora_destroys_the_crystal.png/revision/latest?cb=20190312182448",
+"source": "Fan wiki",
+"h": "878363c3e363c3a2",
+"label": "Zora",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Zora"
+],
+"what": "Zora Ideale looks toward a bright blast of magic energy exploding in the field.",
+"shot": "medium",
+"mood": "tense",
+"period": "Royal Knights arc",
+"quality": "",
+"focus": [
+0.45,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p191",
+"url": "https://static.wikia.nocookie.net/blackclover/images/e/e0/Zora_punches_Lucifero.png/revision/latest?cb=20261219171855",
+"source": "Fan wiki",
+"h": "3cbef2f2f6fafcfc",
+"label": "Zora",
+"episode": null,
+"size": [
+1600,
+900
+],
+"colour": true,
+"who": [
+"Zora"
+],
+"what": "Zora Ideale clashes against a horned opponent amidst glowing magical runes.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p192",
+"url": "https://static.wikia.nocookie.net/blackclover/images/4/41/Zora_as_Xerx.png/revision/latest?cb=20180503173151",
+"source": "Fan wiki",
+"h": "1c0e8f03030f0d69",
+"label": "Zora",
+"episode": null,
+"size": [
+785,
+1137
+],
+"colour": false,
+"who": [
+"Zora"
+],
+"what": "Zora Ideale extends his hand forward with an intense gaze in a manga panel.",
+"shot": "medium",
+"mood": "tense",
+"period": "Spade Kingdom Raid arc",
+"quality": "",
+"focus": [
+0.85,
+0.15
+],
+"described": true,
+"named": true
+},
+{
+"id": "p193",
+"url": "https://static.wikia.nocookie.net/blackclover/images/3/30/Zora_young.png/revision/latest?cb=20190526002150",
+"source": "Fan wiki",
+"h": "3220303010b03030",
+"label": "Zora",
+"episode": null,
+"size": [
+626,
+892
+],
+"colour": true,
+"who": [
+"Zora"
+],
+"what": "A young Zora Ideale smiles softly indoors during a flashback.",
+"shot": "close-up",
+"mood": "calm",
+"period": "flashback",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p194",
+"url": "https://static.wikia.nocookie.net/blackclover/images/e/e8/Zora_and_Secre_combine_magic.png/revision/latest?cb=20261214164823",
+"source": "Fan wiki",
+"h": "f0d8e8f8f8f2b838",
+"label": "Zora",
+"episode": null,
+"size": [
+1277,
+794
+],
+"colour": true,
+"who": [
+"Zora"
+],
+"what": "Zora Ideale and an ally leap toward a horned enemy surrounded by arrays of glowing magic circles.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p195",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/8c/Zora_grimoire.png/revision/latest?cb=20190312173032",
+"source": "Fan wiki",
+"h": "183226a697c7e7fe",
+"label": "Zora",
+"episode": null,
+"size": [
+1230,
+642
+],
+"colour": true,
+"who": [
+"Zora"
+],
+"what": "A large intricate trap magic circle deploys in midair emitting bright light.",
+"shot": "object",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p196",
+"url": "https://static.wikia.nocookie.net/blackclover/images/6/6b/Zora_redirects_Magna%27s_spell.png/revision/latest?cb=20171019182039",
+"source": "Fan wiki",
+"h": "23b2c0c414838313",
+"label": "Zora",
+"episode": null,
+"size": [
+997,
+727
+],
+"colour": false,
+"who": [
+"Zora"
+],
+"what": "A blast of magic energy strikes a barrier and is redirected as a counterattack.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p197",
+"url": "https://static.wikia.nocookie.net/blackclover/images/9/99/Richita_anime_profile.png/revision/latest?cb=20210324130311",
+"source": "Fan wiki",
+"h": "04051a0922122627",
+"label": "Richita",
+"episode": null,
+"size": [
+986,
+1078
+],
+"colour": true,
+"who": [
+"Richita"
+],
+"what": "Richita smiles cheerfully while pointing forward outdoors.",
+"shot": "medium",
+"mood": "happy",
+"period": "flashback",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p198",
+"url": "https://static.wikia.nocookie.net/blackclover/images/e/e7/Richita_unbottles_five-leaf_grimoire.png/revision/latest?cb=20210331165905",
+"source": "Fan wiki",
+"h": "88c8c4c4a6e7c607",
+"label": "Richita",
+"episode": null,
+"size": [
+1918,
+1078
+],
+"colour": true,
+"who": [
+"Richita"
+],
+"what": "A five-leaf grimoire glows with intense magical light as a dark figure stands beside it.",
+"shot": "object",
+"mood": "tense",
+"period": "flashback",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p199",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/81/Richita_seals_Liebe.png/revision/latest?cb=20210331165942",
+"source": "Fan wiki",
+"h": "f1f0f3c3c3b383c7",
+"label": "Richita",
+"episode": null,
+"size": [
+1145,
+1078
+],
+"colour": true,
+"who": [
+"Richita"
+],
+"what": "A young character sitting on the grass uses magic to toast a piece of bread.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p200",
+"url": "https://static.wikia.nocookie.net/blackclover/images/7/78/Richita_and_Liebe_life_together.png/revision/latest?cb=20210104165237",
+"source": "Fan wiki",
+"h": "696d6d4d4c686d6f",
+"label": "Richita",
+"episode": null,
+"size": [
+714,
+699
+],
+"colour": false,
+"who": [
+"Richita",
+"Liebe"
+],
+"what": "A series of chibi manga panels depicts Richita and Liebe happily living together.",
+"shot": "group",
+"mood": "happy",
+"period": "flashback",
+"quality": "collage",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -5075,13 +5400,17 @@
 "Mimosa Vermillion",
 "Nacht Faust",
 "Mereoleona Vermillion",
-"Julius Novachrono"
+"Julius Novachrono",
+"Nero",
+"Zora",
+"Nacht",
+"Richita"
 ],
 "episodes": [
 11,
 12
 ],
 "general": true,
-"next": 189,
-"updated": "2026-12-19T17:15:37Z"
+"next": 201,
+"updated": "2026-12-20T02:51:26Z"
 }

@@ -210,7 +210,7 @@
         "episode": 12,
         "thread": "[Spoilers] Overgeared - Episode 12 Discussion",
         "replies": 20,
-        "views": 1147,
+        "views": 1149,
         "top": [
           "Just loved the conclusion of the first season and now they have set-up the premise for the 2nd season with some world-level event. Excited to see that. Damn, that last scene where ",
           "Did Grid do the 'title drop' at the beginning of the episode? Yoo, it's at the end of the episode too.! Also, Grid seems overgeared now, no pun intended",
@@ -448,7 +448,7 @@
         "episode": 11,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 11 Discussion",
         "replies": 11,
-        "views": 278,
+        "views": 279,
         "top": [
           "peak, but man season's ending next week :(",
           "I want to emphasize just how much the Kotobuki family adds to the humor and fun of the anime! Then, Komaro became my favorite “mascot”—to the point where getting a Komaro plushie b",
@@ -1215,7 +1215,11 @@
         "A new teaser is released",
         "Ashito and teammates face new challenges",
         "Ashito's soccer journey begins after a loss",
-        "Fukuda spots Ashito's talent and offers a tryout"
+        "Fukuda spots Ashito's talent and offers a tryout",
+        "A new teaser accompanies the announcement",
+        "Ashito and his teammates face new challenges",
+        "Ashito's soccer path begins after a painful loss",
+        "Fukuda offers Ashito a tryout"
       ],
       "adaptation": null
     },
@@ -3649,8 +3653,8 @@
       "episode": 1366,
       "aired_at": 1797665400,
       "tried_at": "2026-12-20T09:40:36+00:00",
-      "searched_at": "2026-12-19T12:40:24+00:00",
-      "searches": 1,
+      "searched_at": "2026-12-20T12:41:34+00:00",
+      "searches": 2,
       "search_result": "no page that names this episode"
     },
     "180894:12": {
@@ -3798,7 +3802,7 @@
       "episode": 12,
       "aired_at": 1797753600,
       "tried_at": "2026-12-20T09:40:36+00:00",
-      "searched_at": "2026-12-20T12:38:22+00:00",
+      "searched_at": "2026-12-20T12:41:34+00:00",
       "searches": 1,
       "search_result": "found: animetv-jp.net (found by Exa)",
       "facts": [
@@ -3816,10 +3820,10 @@
       "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
       "episode": 12,
       "aired_at": 1797769800,
-      "tried_at": "2026-12-20T12:38:22+00:00"
+      "tried_at": "2026-12-20T12:41:34+00:00"
     }
   },
-  "updated_at": "2026-12-20T12:38:22+00:00",
+  "updated_at": "2026-12-20T12:41:34+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -4386,7 +4390,7 @@
     "209219:11": {
       "show": "So What's Wrong with Getting Reborn as a Goblin?",
       "episode": 11,
-      "tried_at": "2026-12-20T12:38:22+00:00",
+      "tried_at": "2026-12-20T12:41:34+00:00",
       "searched_at": "2026-12-16T09:40:22+00:00",
       "searches": 2,
       "facts": [],
@@ -4404,7 +4408,7 @@
     "206949:11": {
       "show": "Nia Liston: The Merciless Maiden",
       "episode": 11,
-      "tried_at": "2026-12-20T00:40:37+00:00",
+      "tried_at": "2026-12-20T12:41:34+00:00",
       "searched_at": "2026-12-17T09:40:19+00:00",
       "searches": 2
     },
@@ -4487,7 +4491,7 @@
     "213805:12": {
       "show": "The Ramparts of Ice Season 2",
       "episode": 12,
-      "tried_at": "2026-12-20T12:38:22+00:00",
+      "tried_at": "2026-12-20T12:41:34+00:00",
       "searched_at": "2026-12-19T06:40:19+00:00",
       "searches": 2
     },
@@ -4582,20 +4586,20 @@
       "show": "Detective Conan",
       "episode": 1224,
       "tried_at": "2026-12-20T09:40:36+00:00",
-      "searched_at": "2026-12-19T12:40:24+00:00",
-      "searches": 1
+      "searched_at": "2026-12-20T12:41:34+00:00",
+      "searches": 2
     },
     "195571:11": {
       "show": "The Vermilion Mask",
       "episode": 11,
-      "tried_at": "2026-12-20T12:38:22+00:00",
+      "tried_at": "2026-12-20T12:41:34+00:00",
       "searched_at": "2026-12-19T15:40:40+00:00",
       "searches": 1
     },
     "966:1366": {
       "show": "Shin Chan",
       "episode": 1366,
-      "tried_at": "2026-12-20T12:38:22+00:00",
+      "tried_at": "2026-12-20T12:41:34+00:00",
       "searched_at": "2026-12-19T17:12:10+00:00",
       "searches": 1
     },
@@ -4680,27 +4684,28 @@
     "186541:12": {
       "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
       "episode": 12,
-      "tried_at": "2026-12-20T12:38:22+00:00"
+      "tried_at": "2026-12-20T12:41:34+00:00"
     }
   },
   "last_run": {
-    "at": "2026-12-20T12:38:22+00:00",
+    "at": "2026-12-20T12:41:34+00:00",
     "only": null,
     "ingested": {
       "Aoashi Season 2 ep 12": 6
     },
     "searched": [
-      "Aoashi Season 2 ep 12: 6 facts from animetv-jp.net (found by Exa)"
+      "Aoashi Season 2 ep 12: 6 facts from animetv-jp.net (found by Exa)",
+      "Shin Chan ep 1366: nothing usable"
     ],
     "search_budget": {
       "day": "2026-12-20",
-      "used": 8
+      "used": 9
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-20",
-    "used": 8
+    "used": 9
   },
   "bridges": {
     "updated_at": "2026-12-19T21:29:23+00:00",

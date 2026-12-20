@@ -1774,6 +1774,115 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p67",
+"url": "https://static.wikia.nocookie.net/blue-box/images/3/36/Kengo_Haryu_Anime.png/revision/latest?cb=20241023025027",
+"source": "Fan wiki",
+"h": "0e070f4707131b0b",
+"label": "Kengo Haryuu",
+"episode": null,
+"size": [
+604,
+1800
+],
+"colour": true,
+"who": [
+"Kengo Haryuu"
+],
+"what": "Kengo Haryuu stands in a light blue school uniform blazer and trousers, cropped at the neck.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.54,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p68",
+"url": "https://static.wikia.nocookie.net/blue-box/images/7/76/Blue_Box_Anime_Haryu_Character_Design.png/revision/latest?cb=20240323210113",
+"source": "Fan wiki",
+"h": "3b31313119091999",
+"label": "Kengo Haryuu",
+"episode": null,
+"size": [
+775,
+926
+],
+"colour": true,
+"who": [
+"Kengo Haryuu"
+],
+"what": "A character design sheet displays headshots and a full-body view of Kengo Haryuu in his school uniform.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "collage",
+"focus": [
+0.36,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p69",
+"url": "https://static.wikia.nocookie.net/blue-box/images/4/40/Ff783c98b907bbafca13c6de0da25020.jpg/revision/latest?cb=20250723193302",
+"source": "Fan wiki",
+"h": "4c667674763379d8",
+"label": "Kengo Haryuu",
+"episode": null,
+"size": [
+736,
+736
+],
+"colour": true,
+"who": [
+"Kengo Haryuu"
+],
+"what": "Kengo Haryuu smiles gently while wearing his badminton team polo shirt in a gymnasium.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p70",
+"url": "https://static.wikia.nocookie.net/blue-box/images/1/16/Episode_35_Illustration.png/revision/latest?cb=20261213114837",
+"source": "Fan wiki",
+"h": "37373f5973430303",
+"label": "",
+"episode": 11,
+"size": [
+2048,
+1448
+],
+"colour": true,
+"who": [
+"Chinatsu Kano",
+"Taiki Inomata"
+],
+"what": "Chinatsu Kano holds a blow dryer to dry Taiki Inomata's hair.",
+"shot": "medium",
+"mood": "warm",
+"period": "",
+"quality": "text",
+"focus": [
+0.3,
+0.2
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1785,12 +1894,15 @@
 "Karen",
 "Matsuoka",
 "Hina Chouno",
-"Kyou Kasahara"
+"Kyou Kasahara",
+"Kengo Haryuu",
+"Ayame Moriya"
 ],
 "episodes": [
-10
+10,
+11
 ],
 "general": true,
-"next": 67,
-"updated": "2026-12-13T17:11:11Z"
+"next": 71,
+"updated": "2026-12-20T09:43:05Z"
 }

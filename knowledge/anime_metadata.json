@@ -775,6 +775,22 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Chitose Is in the Ramune Bottle 2nd Cour",
+      "aliases": [
+        "Chiramune",
+        "Chitose Is in the Ramune Bottle Part 2",
+        "Chitose-kun wa Ramune Bin no Naka Part 2",
+        "ชีวิตรสโซดาของจิโตเสะคุง 2",
+        "チラムネ"
+      ],
+      "anilist_id": 198727,
+      "knowledge_file": "chitose_is_in_the_ramune_bottle_2nd_cour.jsonl",
+      "id_prefix": "CIIT",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

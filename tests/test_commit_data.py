@@ -76,5 +76,19 @@ class MergeTest(unittest.TestCase):
         self.assertEqual([{"id": "b", "n": 1}], commit_data.merge(base["shows"], base["shows"][1:], base["shows"]))
 
 
+
+class JsonlMergeTest(unittest.TestCase):
+    def test_same_id_in_other_words_is_kept_once_and_this_run_wins(self):
+        # 20 Dec 2026: two desk runs both wrote AS-013 in different words; both lines landed and every Reel failed.
+        theirs = '{"id": "A-1", "t": "x"}\n{"id": "A-2", "t": "old"}\n'
+        ours = '{"id": "A-1", "t": "x"}\n{"id": "A-2", "t": "new"}\n{"id": "A-3", "t": "y"}\n'
+        merged = commit_data.merge_text("k.jsonl", None, theirs, ours)
+        self.assertEqual('{"id": "A-1", "t": "x"}\n{"id": "A-2", "t": "new"}\n{"id": "A-3", "t": "y"}\n', merged)
+
+    def test_lines_without_id_still_merge_as_lines(self):
+        merged = commit_data.merge_text("log.jsonl", None, '{"a": 1}\n{"b": 2}\n', '{"a": 1}\n{"c": 3}\n')
+        self.assertEqual('{"a": 1}\n{"b": 2}\n{"c": 3}\n', merged)
+
+
 if __name__ == "__main__":
     unittest.main()

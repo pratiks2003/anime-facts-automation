@@ -92,9 +92,27 @@ def merge_text(path: str, base: Optional[str], theirs: Optional[str], ours: Opti
     if ours is None or theirs is None:
         return ours
     if path.endswith(".jsonl"):
-        seen = set(theirs.splitlines())
-        extra = [ln for ln in ours.splitlines() if ln not in seen]
-        return theirs + ("" if theirs.endswith("\n") or not theirs else "\n") + "".join(ln + "\n" for ln in extra)
+        # 20 Dec 2026: two desk runs wrote the same ids (AS-013..018) in different words; a line-by-line merge kept
+        # both, and the duplicate ids failed every Reel. Records with an id are matched by id; this run's wins.
+        def rid(ln: str):
+            try:
+                v = json.loads(ln)
+            except ValueError:
+                return None
+            return v.get("id") if isinstance(v, dict) and isinstance(v.get("id"), (str, int)) else None
+        mine = {rid(ln): ln for ln in ours.splitlines() if rid(ln) is not None}
+        out, seen_lines, seen_ids = [], set(), set()
+        for ln in theirs.splitlines() + ours.splitlines():
+            k = rid(ln)
+            if k is not None:
+                if k in seen_ids:
+                    continue
+                ln = mine.get(k, ln)
+                seen_ids.add(k)
+            if ln.strip() and ln not in seen_lines:
+                out.append(ln)
+                seen_lines.add(ln)
+        return "".join(ln + "\n" for ln in out)
     if path.endswith(".json"):
         try:
             a, o = json.loads(theirs), json.loads(ours)

@@ -1,0 +1,149 @@
+{
+  "anime": "Aoashi Season 2",
+  "from": "Ashito Aoi",
+  "to": "Noriko Aoi",
+  "episode": 12,
+  "fetched_at": "2026-12-21T15:49:47.674904+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Ashito Aoi",
+        "voice": [
+          {
+            "point": "He comes off brash and inexperienced in how he presents himself.",
+            "evidence": "Ashito is a brash and naïve kid from a remote prefecture called Ehime who has dreams of becoming the world's greatest forward.",
+            "page": 1
+          },
+          {
+            "point": "He is straightforward and impulsive, and that spills into tense moments.",
+            "evidence": "Ashito's raw talent shines on the field, but his impulsive and straightforward personality often leads to setbacks, particularly during high-stakes moments.",
+            "page": 4
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to become the best forward in the world.",
+            "evidence": "Ashito is a brash and naïve kid from a remote prefecture called Ehime who has dreams of becoming the world's greatest forward.",
+            "page": 1
+          },
+          {
+            "point": "He is driven by professional ambition through strong school or academy football.",
+            "evidence": "As he approaches the end of junior high, Ashito dreams of joining a strong high school soccer program to pursue his professional aspirations",
+            "page": 4
+          },
+          {
+            "point": "His love of football is deep, but his lack of discipline creates setbacks.",
+            "evidence": "Aoashi(アオアシ) is a Japanese sports mangaseries written and illustrated by Yūgo Kobayashi, focusing on the life of Ashito Aoi, a talented yet undisciplined third-year middle schoolsoccer player from Ehime Prefecture.",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He is away from home while his mother stays back in Ehime, which implies a quiet family separation he carries.",
+            "evidence": "She currently resides in Ehime with Shun while Ashito is away in Tokyo.",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Noriko Aoi",
+        "voice": [],
+        "core": [
+          {
+            "point": "She centers her life on keeping the family and store going in Ehime.",
+            "evidence": "The mother of Ashito and Shun, and the owner of the family's store. She currently resides in Ehime with Shun while Ashito is away in Tokyo.",
+            "page": 2
+          },
+          {
+            "point": "She supports her sons while carrying the cost and strain herself.",
+            "evidence": "His mother, Noriko Aoi, operates the family izakaya called Yu-No and has raised Ashito and Shun single-handedly after the father's absence, providing unwavering support while quietly grappling with the sacrifices of her sons' pursuits.",
+            "page": 4
+          },
+          {
+            "point": "She is initially against Ashito joining Esperion because money is tight.",
+            "evidence": "She is initially against Ashito joining Tokyo Esperion due to lack of funds.",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She supports Ashito, but she keeps her worry about the sacrifices under control instead of saying it outright.",
+            "evidence": "providing unwavering support while quietly grappling with the sacrifices of her sons' pursuits.",
+            "page": 4
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They live apart after Ashito leaves for Tokyo and Noriko remains in Ehime.",
+          "evidence": "She currently resides in Ehime with Shun while Ashito is away in Tokyo.",
+          "page": 2
+        },
+        {
+          "point": "Noriko opposes his move to Esperion at first because the family lacks money.",
+          "evidence": "She is initially against Ashito joining Tokyo Esperion due to lack of funds.",
+          "page": 3
+        },
+        {
+          "point": "Noriko is identified directly as Ashito's mother in the cast material.",
+          "evidence": "Noriko Aoi (青井 紀子, Aoi Noriko) Voiced by: Mie Sonozaki (Japanese); Monica Rial (English) Ashito and Shun's mother.",
+          "page": 3
+        },
+        {
+          "point": "Her support and sacrifice shape the family side of Ashito's football path.",
+          "evidence": "His mother, Noriko Aoi, operates the family izakaya called Yu-No and has raised Ashito and Shun single-handedly after the father's absence, providing unwavering support while quietly grappling with the sacrifices of her sons' pursuits.",
+          "page": 4
+        }
+      ],
+      "views": [
+        {
+          "point": "Ashito is the son who left home for Tokyo to chase football.",
+          "evidence": "She currently resides in Ehime with Shun while Ashito is away in Tokyo.",
+          "page": 2
+        },
+        {
+          "point": "Noriko sees his Esperion move through the practical problem of finances.",
+          "evidence": "She is initially against Ashito joining Tokyo Esperion due to lack of funds.",
+          "page": 3
+        },
+        {
+          "point": "Noriko sees Ashito as one of the sons she has raised alone and supported despite sacrifice.",
+          "evidence": "has raised Ashito and Shun single-handedly after the father's absence, providing unwavering support while quietly grappling with the sacrifices of her sons' pursuits.",
+          "page": 4
+        },
+        {
+          "point": "Ashito's family, including Noriko, is presented as central to his motivation and resilience.",
+          "evidence": "Ashito's family plays a pivotal role in shaping his motivations and resilience.",
+          "page": 4
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later manga and season-2-specific material, plus any scene-by-scene interactions or spoken lines between Ashito and Noriko, because the provided pages do not date them clearly before episode 12."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://anilist.co/search/characters?search=Ashito%20Aoi",
+      "title": "Ashito  Aoi (AniList)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Noriko%20Aoi",
+      "title": "Noriko Aoi (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://en.wikipedia.org/wiki/Aoashi",
+      "title": "Aoashi"
+    },
+    {
+      "n": 4,
+      "url": "https://grokipedia.com/page/Aoashi",
+      "title": "Aoashi — Grokipedia"
+    }
+  ]
+}

@@ -2161,6 +2161,224 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p84",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/6/6c/Ah_Duo..png/revision/latest?cb=20260729074307",
+"source": "Fan wiki",
+"h": "f0f1f3f373723232",
+"label": "Ah-Duo",
+"episode": null,
+"size": [
+4096,
+2304
+],
+"colour": true,
+"who": [
+"Ah-Duo",
+"Aaduo"
+],
+"what": "Aaduo gazes forward with a calm and composed expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p85",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/d/dc/Anshi-Design-Manga.png/revision/latest?cb=20230829201816",
+"source": "Fan wiki",
+"h": "0e0e161717171757",
+"label": "Empress Dowager Anshi",
+"episode": null,
+"size": [
+465,
+750
+],
+"colour": true,
+"who": [
+"Empress Dowager Anshi"
+],
+"what": "Empress Dowager Anshi stands holding a fan in ornate purple and gold robes.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p86",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/0/08/Gyokuyou_%28Anime%29.png/revision/latest?cb=20260403004916",
+"source": "Fan wiki",
+"h": "f2f2767673f5b4bc",
+"label": "Gyokuyou",
+"episode": null,
+"size": [
+1200,
+1200
+],
+"colour": true,
+"who": [
+"Gyokuyou"
+],
+"what": "Gyokuyou rests her chin on her hand with a contemplative look.",
+"shot": "medium",
+"mood": "thoughtful",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p87",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/9/94/Gyokuyou_at_the_Garden_Party_%28S1_Ep6%29.png/revision/latest?cb=20250517073411",
+"source": "Fan wiki",
+"h": "1c1c5c5c5c1c1e1c",
+"label": "Gyokuyou",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Gyokuyou"
+],
+"what": "Gyokuyou sits at a table with hands folded, smiling politely.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.84,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p88",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/0/09/Gyokuyou_carries_newborn_Lingli_%28S1_Ep1%29.png/revision/latest?cb=20250517065900",
+"source": "Fan wiki",
+"h": "76707374f8f8f9f9",
+"label": "Gyokuyou",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Gyokuyou"
+],
+"what": "Gyokuyou cradles a sleeping baby wrapped in swaddling blankets.",
+"shot": "medium",
+"mood": "tender",
+"period": "",
+"quality": "",
+"focus": [
+0.14,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p89",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/e/e2/Gyokuyou_feeling_nervous_%28S1_Ep2%29.png/revision/latest?cb=20250517072945",
+"source": "Fan wiki",
+"h": "6060c8c8c860f0f0",
+"label": "Gyokuyou",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Gyokuyou"
+],
+"what": "Gyokuyou makes a comical scheming face with blank eyes and a dark shadow across her forehead.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.37,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p90",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/f/fd/Halloween_Art%EF%BD%9EGyokuyou%EF%BD%9E20241016_1_1.png/revision/latest?cb=20241018201753",
+"source": "Fan wiki",
+"h": "03859582e362e2d2",
+"label": "Gyokuyou",
+"episode": null,
+"size": [
+1200,
+900
+],
+"colour": true,
+"who": [
+"Gyokuyou"
+],
+"what": "Gyokuyou dances with a fan alongside a portrait panel of another palace woman.",
+"shot": "medium",
+"mood": "lively",
+"period": "",
+"quality": "collage",
+"focus": [
+0.58,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p91",
+"url": "https://static.wikia.nocookie.net/kusuriya-no-hitorigoto/images/9/96/Twitter-kusuriya_PR-s1-2d-left-19aug2023.png/revision/latest?cb=20240730072135",
+"source": "Fan wiki",
+"h": "1b315d5d57770f19",
+"label": "Gyokuyou",
+"episode": null,
+"size": [
+1080,
+1080
+],
+"colour": true,
+"who": [
+"Gyokuyou",
+"Maomao"
+],
+"what": "Maomao and Gyokuyou pose together holding an anime broadcast countdown sign.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "text",
+"focus": [
+0.87,
+0.4
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -2176,13 +2394,17 @@
 "Uryuu",
 "White Lady",
 "Aylin",
-"Narrator"
+"Narrator",
+"Ah-Duo",
+"the emperor",
+"Empress Dowager Anshi",
+"Gyokuyou"
 ],
 "episodes": [
 11,
 12
 ],
 "general": true,
-"next": 84,
-"updated": "2026-12-19T06:42:42Z"
+"next": 92,
+"updated": "2026-12-21T02:53:03Z"
 }

@@ -1,0 +1,205 @@
+{
+  "anime": "The Apothecary Diaries Season 3",
+  "from": "Maomao",
+  "to": "Jinshi",
+  "episode": 12,
+  "fetched_at": "2026-12-21T02:53:03.037157+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Maomao",
+        "voice": [
+          {
+            "point": "She is practical and detached in how she deals with people and trouble.",
+            "evidence": "Maomao's approach to life is very practical, focused on learning to survive and thrive in whatever way her environment demands her to.",
+            "page": 1
+          },
+          {
+            "point": "She is hard to charm, so she does not indulge flattery or beauty.",
+            "evidence": "She is rarely tricked or charmed by others: she is one of the few to be unaffected by the beauty and charm of Jinshi.",
+            "page": 1
+          },
+          {
+            "point": "She tends to obey directly and keep her reactions hidden for self-protection.",
+            "evidence": "She often follows direct commands without outward protest and forces herself to not acknowledge",
+            "page": 1
+          },
+          {
+            "point": "She reads rooms well and can calm or ward off others without inviting backlash.",
+            "evidence": "she is sharp-witted, calm and mature enough to know how to read people and situations, and how to placate or intimidate aggressive peers and superiors",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "She wants to survive within a world where she has little protection or status.",
+            "evidence": "She is a pragmatic individual who is well aware of her position in the world as someone with no status who can be considered expendable",
+            "page": 1
+          },
+          {
+            "point": "Curiosity drives her into other people's problems, even when distance would be safer.",
+            "evidence": "Despite her pragmatism, Maomao's insatiable curiosity often leads her to involve herself in the problems of others.",
+            "page": 1
+          },
+          {
+            "point": "She carries a sense of justice that makes witnessed wrongs hard to ignore.",
+            "evidence": "she has a strong sense of justice, empathy, and compassion, which makes it very hard for her to ignore misdeeds and injustice once she has witnessed them.",
+            "page": 1
+          },
+          {
+            "point": "She resists closeness because she learned care can still be conditional and costly.",
+            "evidence": "She maintained a firm wall between those around her, refusing to reciprocate any attempts of people trying to get close to her",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She notices his beauty but refuses to let it move her or control her judgment.",
+            "evidence": "She is rarely tricked or charmed by others: she is one of the few to be unaffected by the beauty and charm of Jinshi.",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Jinshi",
+        "voice": [
+          {
+            "point": "In public, he presents a poised, angelic mask rather than his full self.",
+            "evidence": "while he puts on an angelic and mature persona in public, he is way more human and childish than he lets on",
+            "page": 2
+          },
+          {
+            "point": "He uses beauty and charm as tools when position or skill feel insufficient.",
+            "evidence": "thus uses his appearance and natural charm as weapons in order to make up for his perceived mediocrity in other areas.",
+            "page": 2
+          },
+          {
+            "point": "He draws Maomao into palace matters through requests tied to medicine.",
+            "evidence": "He often requests for Maomao to solve mysteries in the Imperial Palace in exchange for rare medicines.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to be useful despite feeling overshadowed and ordinary beside higher ideals.",
+            "evidence": "he possesses a severe lack of self-confidence.",
+            "page": 2
+          },
+          {
+            "point": "He feels he falls short when comparing himself to the Emperor.",
+            "evidence": "he is neither a great scholar nor a brilliant general and thus believes that he pales in comparison to the large shadow",
+            "page": 2
+          },
+          {
+            "point": "He is drawn to Maomao because she treats him differently and interests him.",
+            "evidence": "His intense interest on Maomao, whose attitude he finds refreshing and amusing, but his childish curiosity evolves into genuine romantic affection.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "His curiosity about her became real romantic feeling, which he cannot handle plainly.",
+            "evidence": "his childish curiosity evolves into genuine romantic affection.",
+            "page": 2
+          },
+          {
+            "point": "He keeps finding reasons to have her near, beyond simple work needs.",
+            "evidence": "For Jinshi, having Maomao accompany him is more than just a practical decision. He clearly enjoys having her around",
+            "page": 5
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "He repeatedly asks her to solve palace mysteries, paying with rare medicines.",
+          "evidence": "He often requests for Maomao to solve mysteries in the Imperial Palace in exchange for rare medicines.",
+          "page": 2
+        },
+        {
+          "point": "He took an interest in her intelligence and active way of moving through palace life.",
+          "evidence": "has taken an interest to Maomao's intelligence and active demeanor.",
+          "page": 4
+        },
+        {
+          "point": "She is one of the few people not swayed by his beauty or charm.",
+          "evidence": "she is one of the few to be unaffected by the beauty and charm of Jinshi.",
+          "page": 1
+        },
+        {
+          "point": "His struggle has been getting her to notice him romantically despite many attempts.",
+          "evidence": "Getting Maomao to notice him romantically has been one of Jinshi’s biggest struggles",
+          "page": 5
+        },
+        {
+          "point": "He asked her to join the trip west because he relies on her kind of intelligence.",
+          "evidence": "Rather than handling the assignment without her, he sends a letter asking her to join the journey west.",
+          "page": 5
+        },
+        {
+          "point": "The trip gives them time together away from palace routines, though no big breakthrough follows.",
+          "evidence": "Their journey gives him another opportunity to spend time with her away from the usual palace environment.",
+          "page": 5
+        }
+      ],
+      "views": [
+        {
+          "point": "Maomao sees him as beautiful and charming, but does not let that soften her judgment.",
+          "evidence": "she is one of the few to be unaffected by the beauty and charm of Jinshi.",
+          "page": 1
+        },
+        {
+          "point": "Jinshi sees her attitude as refreshing and amusing, then grows attached.",
+          "evidence": "His intense interest on Maomao, whose attitude he finds refreshing and amusing",
+          "page": 2
+        },
+        {
+          "point": "Jinshi trusts her when a situation needs a different kind of intelligence.",
+          "evidence": "Maomao continues to be someone he can rely on when a situation requires a different kind of intelligence.",
+          "page": 5
+        },
+        {
+          "point": "She becomes increasingly important in his life even without returning his cues plainly.",
+          "evidence": "while Maomao continues to become an increasingly important part of his life.",
+          "page": 5
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-reveal wiki material such as hidden parentage, explicit later romantic acceptance, and events whose timing could not be confirmed as shown by episode 12."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://kusuriya-no-hitorigoto.fandom.com/wiki/Maomao",
+      "title": "Maomao (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://kusuriya-no-hitorigoto.fandom.com/wiki/Jinshi",
+      "title": "Jinshi (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Maomao",
+      "title": "Maomao (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Jinshi",
+      "title": "Jinshi (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://fandomwire.com/the-apothecary-diaries-season-3-episode-6-recap",
+      "title": "The Apothecary Diaries Season 3 Finally Gives Jinshi a Ray of Hope"
+    },
+    {
+      "n": 6,
+      "url": "https://x.com/i/trending/2107275280138047876",
+      "title": "Apothecary Diaries Season 3 Revives Maomao-Jinshi Relationship Debate"
+    }
+  ]
+}

@@ -147,7 +147,7 @@
         "episode": 12,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 12 Discussion",
         "replies": 17,
-        "views": 641,
+        "views": 645,
         "top": [
           "ABSOLUTE CINEMA!!! ALMOST CRIED!!!",
           "ABSOLUTE CINEMA is all i can say man. The opening song placement throughout the fight just made it wayyyy wayyyy better.",
@@ -327,7 +327,7 @@
         "episode": 11,
         "thread": "[Spoilers] Firefly Wedding - Episode 11 Discussion",
         "replies": 9,
-        "views": 222,
+        "views": 225,
         "top": [
           "HUGE L from Kotaro, I expected better from him.",
           "While I understand people being mad about Kotaro and it's true that the way he's going about it is not the best, I think from his point of view it's understandable to not want her ",
@@ -386,7 +386,7 @@
         "episode": 11,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 11 Discussion",
         "replies": 13,
-        "views": 390,
+        "views": 391,
         "top": [
           "peak, but man season's ending next week :(",
           "I want to emphasize just how much the Kotobuki family adds to the humor and fun of the anime! Then, Komaro became my favorite “mascot”—to the point where getting a Komaro plushie b",
@@ -750,20 +750,20 @@
       "fan_talk": {
         "episode": 12,
         "thread": "[Spoilers] Hello, I am a Witch and my Crush Wants me to Make a Love Potion! - Episode 12 Discussion",
-        "replies": 1,
-        "views": 65,
+        "replies": 2,
+        "views": 75,
         "top": [
           "Heard some good things about it. So i just wanna ask how slow burn it is and also is it one of those cute wholesome shows about two kinda shy oblivious people? Plus nobody ever men"
         ]
       },
-      "told_episode": 11,
+      "told_episode": 12,
       "latest_facts": 5,
       "beats": [
-        "Episode 11 discussion thread",
-        "Future spoilers are prohibited",
-        "Theories must not be confirmed or denied openly",
-        "Spoiler tags should be used",
-        "Unofficial links are not allowed"
+        "Months later, the finale centers on Rose's unanswered proposal reply",
+        "Harij suggests living together at Rose's lakeside cottage",
+        "Preview stills show Rose flustered around Harij",
+        "A mysterious woman appears in one still",
+        "The episode ends with Rose's answer still being the main unresolved point"
       ],
       "adaptation": "anime vs light novel: 2 verified changes for ep 11"
     },
@@ -1834,16 +1834,13 @@
       "last_episode": 1366,
       "last_aired_at": 1797665400,
       "finale": false,
-      "told_episode": 1365,
-      "latest_facts": 7,
+      "told_episode": 1366,
+      "latest_facts": 4,
       "beats": [
-        "Viewer is on Episode 1365",
-        "Series follows Shin Nohara's antics",
         "Family and community are part of the setting",
-        "Humor comes from Shin's language and behavior",
-        "Typical gag confuses his parents",
-        "Example of the phrase mix-up",
-        "The anime shifted away from the original manga"
+        "Episode 1366 release is identified",
+        "The episode follows the prior installment",
+        "The next episode is scheduled"
       ],
       "adaptation": null
     },
@@ -1978,8 +1975,16 @@
       "last_episode": 11,
       "last_aired_at": 1797426000,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 11,
+      "latest_facts": 6,
+      "beats": [
+        "Angels are linked to the apartment attack, but not as the decision-makers",
+        "The demon side offers cooperation, and the magical girl accepts with a threat",
+        "Sasaki reframes the alliance around stopping the Kraken",
+        "Peeps confirms the isolated-space plan might work on the giant creature",
+        "Himegami is pulled into the bombing investigation",
+        "Sasaki secures one minute before the final interception as the Kraken nears shore"
+      ],
       "adaptation": null
     },
     {
@@ -2017,8 +2022,16 @@
       "last_episode": 12,
       "last_aired_at": 1797777000,
       "finale": true,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 12,
+      "latest_facts": 6,
+      "beats": [
+        "Kyle recreates the poison cookies",
+        "Kyle reveals he is a prophet and reassures Rufus",
+        "Evidence points to the Count's family",
+        "Rufus and the King trap the Count",
+        "The case ends with punishment and recovery",
+        "Pia and Rufus marry and fulfill their bet"
+      ],
       "adaptation": null
     }
   ],
@@ -3649,9 +3662,17 @@
       "episode": 1366,
       "aired_at": 1797665400,
       "tried_at": "2026-12-21T10:53:50+00:00",
-      "searched_at": "2026-12-20T12:41:34+00:00",
-      "searches": 2,
-      "search_result": "no page that names this episode"
+      "searched_at": "2026-12-21T15:40:45+00:00",
+      "searches": 3,
+      "search_result": "found: releasetime.io (found by Exa)",
+      "facts": [
+        "SC-008",
+        "SC-009",
+        "SC-010",
+        "SC-011"
+      ],
+      "url": "https://releasetime.io/anime/shin-chan/episode-1366-release-time",
+      "source": "releasetime.io (found by Exa)"
     },
     "180894:12": {
       "show": "Romelia War Chronicle",
@@ -3905,10 +3926,84 @@
       "show": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
       "episode": 12,
       "aired_at": 1797856200,
-      "tried_at": "2026-12-21T12:40:24+00:00"
+      "tried_at": "2026-12-21T12:40:24+00:00",
+      "searched_at": "2026-12-21T15:40:45+00:00",
+      "searches": 1,
+      "search_result": "found: www.anidongh.com (found by Exa)",
+      "facts": [
+        "HIAA-012",
+        "HIAA-013",
+        "HIAA-014",
+        "HIAA-015",
+        "HIAA-016"
+      ],
+      "url": "https://www.anidongh.com/2026/12/hello-i-am-a-witch-episode-12-finale-december-21.html",
+      "source": "www.anidongh.com (found by Exa)"
+    },
+    "209219:12": {
+      "show": "So What's Wrong with Getting Reborn as a Goblin?",
+      "episode": 12,
+      "aired_at": 1797858000,
+      "tried_at": "2026-12-21T15:40:45+00:00"
+    },
+    "204011:9": {
+      "show": "PSYREN",
+      "episode": 9,
+      "aired_at": 1797861600,
+      "tried_at": "2026-12-21T15:40:45+00:00"
+    },
+    "176314:11": {
+      "show": "Sasaki and Peeps Season 2",
+      "episode": 11,
+      "aired_at": 1797426000,
+      "tried_at": "2026-12-21T15:40:45+00:00",
+      "searched_at": "2026-12-21T15:40:45+00:00",
+      "searches": 1,
+      "search_result": "found: www.anidongh.com (found by Exa)",
+      "facts": [
+        "SAPS-001",
+        "SAPS-002",
+        "SAPS-003",
+        "SAPS-004",
+        "SAPS-005",
+        "SAPS-006"
+      ],
+      "url": "https://www.anidongh.com/2026/12/sasaki-peeps-s2-ep11-recap.html",
+      "source": "www.anidongh.com (found by Exa)"
+    },
+    "176314:10": {
+      "show": "Sasaki and Peeps Season 2",
+      "episode": 10,
+      "aired_at": 1796821200,
+      "tried_at": "2026-12-21T15:40:45+00:00"
+    },
+    "200455:12": {
+      "show": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+      "episode": 12,
+      "aired_at": 1797777000,
+      "tried_at": "2026-12-21T15:40:45+00:00",
+      "searched_at": "2026-12-21T15:40:45+00:00",
+      "searches": 1,
+      "search_result": "found: www.anidongh.com (found by Exa)",
+      "facts": [
+        "ETIM-001",
+        "ETIM-002",
+        "ETIM-003",
+        "ETIM-004",
+        "ETIM-005",
+        "ETIM-006"
+      ],
+      "url": "https://www.anidongh.com/2026/12/super-timid-episode-12-recap.html",
+      "source": "www.anidongh.com (found by Exa)"
+    },
+    "200455:11": {
+      "show": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+      "episode": 11,
+      "aired_at": 1797172200,
+      "tried_at": "2026-12-21T15:40:45+00:00"
     }
   },
-  "updated_at": "2026-12-21T15:32:41+00:00",
+  "updated_at": "2026-12-21T15:40:45+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -4493,7 +4588,7 @@
     "206949:11": {
       "show": "Nia Liston: The Merciless Maiden",
       "episode": 11,
-      "tried_at": "2026-12-21T03:40:22+00:00",
+      "tried_at": "2026-12-21T15:40:45+00:00",
       "searched_at": "2026-12-17T09:40:19+00:00",
       "searches": 2
     },
@@ -4576,7 +4671,7 @@
     "213805:12": {
       "show": "The Ramparts of Ice Season 2",
       "episode": 12,
-      "tried_at": "2026-12-21T03:40:22+00:00",
+      "tried_at": "2026-12-21T15:40:45+00:00",
       "searched_at": "2026-12-19T06:40:19+00:00",
       "searches": 2
     },
@@ -4771,7 +4866,7 @@
     "186541:12": {
       "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
       "episode": 12,
-      "tried_at": "2026-12-21T03:40:22+00:00",
+      "tried_at": "2026-12-21T15:40:45+00:00",
       "searched_at": "2026-12-20T19:24:49+00:00",
       "searches": 1
     },
@@ -4804,25 +4899,56 @@
     "207191:12": {
       "show": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
       "episode": 12
+    },
+    "209219:12": {
+      "show": "So What's Wrong with Getting Reborn as a Goblin?",
+      "episode": 12,
+      "tried_at": "2026-12-21T15:40:45+00:00"
+    },
+    "176314:11": {
+      "show": "Sasaki and Peeps Season 2",
+      "episode": 11,
+      "tried_at": "2026-12-21T15:40:45+00:00",
+      "searched_at": "2026-12-21T15:40:45+00:00",
+      "searches": 1
+    },
+    "200455:12": {
+      "show": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+      "episode": 12,
+      "tried_at": "2026-12-21T15:40:45+00:00"
+    },
+    "204011:9": {
+      "show": "PSYREN",
+      "episode": 9
     }
   },
   "last_run": {
-    "at": "2026-12-21T15:32:41+00:00",
-    "only": "I'm Dating a Dark Summoner",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-21T15:40:45+00:00",
+    "only": null,
+    "ingested": {
+      "Sasaki and Peeps Season 2 ep 11": 6,
+      "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé ep 12": 6,
+      "Hello, I am a Witch and my Crush Wants me to Make a Love Potion! ep 12": 5,
+      "Shin Chan ep 1366": 4
+    },
+    "searched": [
+      "Sasaki and Peeps Season 2 ep 11: 6 facts from www.anidongh.com (found by Exa)",
+      "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé ep 12: 6 facts from www.anidongh.com (found by Exa)",
+      "Hello, I am a Witch and my Crush Wants me to Make a Love Potion! ep 12: 5 facts from www.anidongh.com (found by Exa)",
+      "Shin Chan ep 1366: 4 facts from releasetime.io (found by Exa)"
+    ],
     "search_budget": {
       "day": "2026-12-21",
-      "used": 8
+      "used": 13
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-21",
-    "used": 8
+    "used": 13
   },
   "bridges": {
-    "updated_at": "2026-12-20T18:40:37+00:00",
+    "updated_at": "2026-12-21T15:40:45+00:00",
     "pairs": {
       "21": {
         "old": "Dragon Ball",
@@ -4853,7 +4979,7 @@
         "old": "Yona of the Dawn",
         "old_id": 20770,
         "traits": {
-          "recommendations": 12,
+          "recommendations": 13,
           "studios": [],
           "staff": [],
           "genres": [
@@ -4866,13 +4992,13 @@
             "Royal Affairs"
           ]
         },
-        "line": "bridge: loved Yona of the Dawn? (12 AniList recommendation votes; both Drama, Politics, Historical, Ancient China)"
+        "line": "bridge: loved Yona of the Dawn? (13 AniList recommendation votes; both Drama, Politics, Historical, Ancient China)"
       },
       "195604": {
         "old": "Naruto",
         "old_id": 20,
         "traits": {
-          "recommendations": 27,
+          "recommendations": 28,
           "studios": [
             "Studio Pierrot"
           ],
@@ -4886,36 +5012,13 @@
             "Found Family"
           ]
         },
-        "line": "bridge: loved Naruto? (27 AniList recommendation votes; same studio Studio Pierrot; both Action, Fantasy, Shounen, Found Family)"
-      },
-      "212888": {
-        "old": "Shangri-La Frontier",
-        "old_id": 151970,
-        "traits": {
-          "recommendations": 137,
-          "studios": [],
-          "staff": [],
-          "genres": [
-            "Action",
-            "Adventure",
-            "Comedy",
-            "Fantasy"
-          ],
-          "tags": [
-            "Virtual World",
-            "Slapstick",
-            "Video Games",
-            "Swordplay",
-            "Shounen"
-          ]
-        },
-        "line": "bridge: loved Shangri-La Frontier? (137 AniList recommendation votes; both Action, Adventure, Comedy, Virtual World, Slapstick, Video Games)"
+        "line": "bridge: loved Naruto? (28 AniList recommendation votes; same studio Studio Pierrot; both Action, Fantasy, Shounen, Found Family)"
       },
       "180136": {
         "old": "The Rising of the Shield Hero",
         "old_id": 99263,
         "traits": {
-          "recommendations": 19,
+          "recommendations": 20,
           "studios": [],
           "staff": [],
           "genres": [
@@ -4929,7 +5032,7 @@
             "Magic"
           ]
         },
-        "line": "bridge: loved The Rising of the Shield Hero? (19 AniList recommendation votes; both Action, Fantasy, Exiled, Isekai, Swordplay)"
+        "line": "bridge: loved The Rising of the Shield Hero? (20 AniList recommendation votes; both Action, Fantasy, Exiled, Isekai, Swordplay)"
       },
       "235": {
         "old": "Moriarty the Patriot",
@@ -4953,7 +5056,7 @@
         "old": "The Apothecary Diaries",
         "old_id": 161645,
         "traits": {
-          "recommendations": 13,
+          "recommendations": 15,
           "studios": [],
           "staff": [],
           "genres": [
@@ -4964,7 +5067,7 @@
             "Survival"
           ]
         },
-        "line": "bridge: loved The Apothecary Diaries? (13 AniList recommendation votes; both Drama, Historical, Survival)"
+        "line": "bridge: loved The Apothecary Diaries? (15 AniList recommendation votes; both Drama, Historical, Survival)"
       },
       "191656": {
         "old": "SHIMONETA: A Boring World Where the Concept of Dirty Jokes Doesn’t Exist",
@@ -5010,8 +5113,8 @@
         "line": "bridge: loved KONOSUBA -God's blessing on this wonderful world!? (78 AniList recommendation votes; both Adventure, Comedy, Fantasy, Slapstick, Magic, Parody)"
       },
       "159042": {
-        "old": "Log Horizon",
-        "old_id": 17265,
+        "old": "Fairy Tail",
+        "old_id": 6702,
         "traits": {
           "recommendations": 0,
           "studios": [],
@@ -5028,11 +5131,10 @@
             "Fantasy"
           ],
           "tags": [
-            "Magic",
-            "Isekai"
+            "Magic"
           ]
         },
-        "line": "bridge: loved Log Horizon? (same director Shinji Ishihira; both Action, Adventure, Fantasy, Magic, Isekai)"
+        "line": "bridge: loved Fairy Tail? (same director Shinji Ishihira; both Action, Adventure, Fantasy, Magic)"
       },
       "189123": {
         "old": "Asobi Asobase - workshop of fun -",
@@ -5078,6 +5180,26 @@
           ]
         },
         "line": "bridge: loved Kimi ni Todoke: From Me to You? (19 AniList recommendation votes; both Comedy, Drama, Romance, School, Shoujo, Coming of Age)"
+      },
+      "178083": {
+        "old": "WIND BREAKER",
+        "old_id": 163270,
+        "traits": {
+          "recommendations": 14,
+          "studios": [],
+          "staff": [],
+          "genres": [
+            "Action",
+            "Drama"
+          ],
+          "tags": [
+            "Shounen",
+            "Gangs",
+            "Delinquents",
+            "Urban"
+          ]
+        },
+        "line": "bridge: loved WIND BREAKER? (14 AniList recommendation votes; both Action, Drama, Shounen, Gangs, Delinquents)"
       }
     }
   }

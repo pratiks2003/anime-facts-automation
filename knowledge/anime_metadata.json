@@ -791,6 +791,37 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Sasaki and Peeps Season 2",
+      "aliases": [
+        "SasaPii 2",
+        "Sasaki to Pii-chan 2nd Season",
+        "Sasaki to Pii-chan Season 2",
+        "ซาซากิกับพีจัง ซีซั่น 2",
+        "ささピー 2",
+        "佐々木とピーちゃん 第２期"
+      ],
+      "anilist_id": 176314,
+      "knowledge_file": "sasaki_and_peeps_season_2.jsonl",
+      "id_prefix": "SAPS",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
+      "aliases": [
+        "Yowaki MAX Reijou Nano ni, Ratsuwan Konyakusha-sama no Kake ni Notte Shimatta",
+        "Несмотря на то, что я очень робкая благородная девушка, я приняла пари от своего хитрого жениха",
+        "ถึงฉันจะเป็นคุณหนูที่แสนขี้ขลาด แต่ก็ดันรับคำท้าพนันจากคู่หมั้นจอมเจ้าเล่ห์ซะแล้ว"
+      ],
+      "anilist_id": 200455,
+      "knowledge_file": "even_though_i_m_a_super_timid_noble_girl_i_accepted_the_bet_from_my_cunning_fianc.jsonl",
+      "id_prefix": "ETIM",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

@@ -76,20 +76,35 @@ class LoaderTests(unittest.TestCase):
             self.write(tmp, "a.jsonl", [json.dumps(make_record())])
             self.write(tmp, "b.jsonl", [json.dumps(make_record())])
             with self.assertRaises(KnowledgeValidationError) as ctx:
-                load_knowledge(tmp)
+                load_knowledge(tmp, strict=True)
             self.assertIn("duplicate id 'TST-001'", str(ctx.exception))
 
     def test_invalid_json_reported_with_line(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.write(tmp, "a.jsonl", [json.dumps(make_record()), "{not json"])
             with self.assertRaises(KnowledgeValidationError) as ctx:
-                load_knowledge(tmp)
+                load_knowledge(tmp, strict=True)
             self.assertIn("a.jsonl:2: invalid JSON", str(ctx.exception))
 
     def test_blank_lines_ignored(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.write(tmp, "a.jsonl", ["", json.dumps(make_record()), "   "])
             self.assertEqual(len(load_knowledge(tmp)), 1)
+
+    def test_a_run_skips_bad_lines_and_keeps_the_newest_duplicate(self):
+        # 20 Dec 2026: duplicate ids in one file failed every Reel; a run now uses everything that is good
+        with tempfile.TemporaryDirectory() as tmp:
+            newer = make_record(); newer["content"] = newer["content"] + " (newer)"
+            self.write(tmp, "a.jsonl", [json.dumps(make_record()), "{not json", json.dumps(newer)])
+            records = load_knowledge(tmp)
+            self.assertEqual(1, len(records))
+            self.assertTrue(records[0]["content"].endswith("(newer)"))
+
+    def test_a_run_still_stops_when_nothing_is_usable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.write(tmp, "a.jsonl", ["{not json"])
+            with self.assertRaises(KnowledgeValidationError):
+                load_knowledge(tmp)
 
     def test_missing_directory(self):
         with self.assertRaises(FileNotFoundError):
@@ -100,7 +115,7 @@ class RealKnowledgeTests(unittest.TestCase):
     """Guards the committed knowledge/ data so bad records fail CI."""
 
     def test_real_knowledge_is_valid(self):
-        records = load_knowledge(DEFAULT_KNOWLEDGE_DIR)
+        records = load_knowledge(DEFAULT_KNOWLEDGE_DIR, strict=True)
         self.assertGreater(len(records), 0)
 
     def test_every_anime_has_metadata(self):

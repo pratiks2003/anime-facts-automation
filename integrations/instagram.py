@@ -37,6 +37,9 @@ from typing import List, Callable, Dict, Optional, Tuple
 HOSTS = {"unified": "https://graph.facebook.com", "instagram": "https://graph.instagram.com"}
 RUPLOAD_HOST = "https://rupload.facebook.com/ig-api-upload"
 DEFAULT_API_VERSION = "v27.0"
+# Its release date (Meta changelog). Meta keeps a version at least two years and then quietly moves calls to the
+# next one; pipeline.upkeep asks for a bump when the pin is 18 months old. Update both together.
+API_VERSION_RELEASED = "2026-11-04"
 USER_AGENT = "anime-facts-automation/0.1"
 CAPTION_MAX = 2200
 MAX_VIDEO_BYTES = 300 * 1024 * 1024

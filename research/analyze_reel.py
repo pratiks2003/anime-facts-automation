@@ -141,6 +141,23 @@ def measure(video: Path, words: Optional[List[dict]] = None) -> dict:
     }
 
 
+LINK_PROBLEMS = (
+    ("no video in this post", "the post is a photo or carousel, not a video"),
+    ("unsupported url", "not a Reel or Short link"),
+    ("private", "the video is private"),
+    ("has been removed", "the video was removed"),
+    ("video unavailable", "the video is unavailable"),
+    ("not available", "the video is not available"),
+    ("does not exist", "the link points to nothing"),
+)
+
+
+def link_problem(exc: Exception) -> Optional[str]:
+    """Why the link itself cannot be studied (photo post, private, removed...), or None for a real breakage."""
+    text = str(exc).lower()
+    return next((why for needle, why in LINK_PROBLEMS if needle in text), None)
+
+
 def report(sf, reference_id: str, payload: dict) -> Optional[dict]:
     if not reference_id or sf is None:
         return None
@@ -180,12 +197,17 @@ def main(argv=None) -> int:
             log(f"Style Analyst: {str(result.get('summary', ''))[:300]}")
         return 0
     except Exception as exc:
-        log(f"FAILED {type(exc).__name__}: {exc}")
+        bad_link = link_problem(exc)
+        error = f"not a usable video: {bad_link}" if bad_link else f"{type(exc).__name__}: {exc}"
+        log(f"FAILED {error}")
         try:
-            report(sf, args.reference_id, {"status": "Failed", "error": f"{type(exc).__name__}: {exc}"[:250]})
+            report(sf, args.reference_id, {"status": "Failed", "error": error[:250]})
         except Exception as cb:
             log(f"warning: failure callback failed ({cb})")
-        return 1
+            return 1
+        # 20 Dec 2026: a photo post was sent in and the run went red. A link that is not a public video is the
+        # link's problem, not a breakage: Salesforce has it as Failed with the reason, so the run stays green.
+        return 0 if bad_link else 1
     finally:
         shutil.rmtree(work, ignore_errors=True)  # the video never outlives the job
         log("downloaded video deleted")

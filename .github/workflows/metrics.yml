@@ -15,6 +15,8 @@ on:
 
 permissions:
   contents: read
+  actions: write   # upkeep: read run logs and warnings; turn back on workflows GitHub disabled for inactivity
+  checks: read     # upkeep: GitHub's deprecation warnings on our runs
 
 concurrency:
   group: metrics
@@ -35,6 +37,7 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -51,6 +54,6 @@ jobs:
       - name: Growth data - audience hours + demographics (refreshes when older than 20 h)
         if: always()
         run: python -m pipeline.growth daily ${{ inputs.refresh_audience && '--force' || '' }}
-      - name: Early warning (Instagram token / API access) - once a day
+      - name: Early warning (Instagram token / API access) + long-term upkeep - once a day
         if: always() && (github.event_name == 'workflow_dispatch' || github.event.schedule == '47 1 * * *')
         run: python -m pipeline.health

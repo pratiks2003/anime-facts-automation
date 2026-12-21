@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write # commit new knowledge
+  actions: write  # turn back on any workflow GitHub disabled after 60 quiet days
 
 concurrency:
   group: knowledge
@@ -70,3 +71,10 @@ jobs:
           SF_CLIENT_ID: ${{ secrets.SF_KB_CLIENT_ID || secrets.SF_CLIENT_ID }}
           SF_CLIENT_SECRET: ${{ secrets.SF_KB_CLIENT_SECRET || secrets.SF_CLIENT_SECRET }}
         run: python -m tools.sync_knowledge
+
+      - name: Keep the scheduled workflows on (GitHub disables them after 60 quiet days in a public repo)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m pipeline.upkeep --reenable-only

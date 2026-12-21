@@ -70,9 +70,16 @@ def notify(sf: Optional[SalesforceClient], problems: List[Tuple[str, str]]) -> N
 
 def main(argv=None) -> int:
     problems = check()
-    notify(SalesforceClient.from_env(), problems)
+    sf = SalesforceClient.from_env()
+    notify(sf, problems)
     if not problems:
         log("all healthy")
+    try:  # long-term upkeep (21 Dec 2026): failing workflows, GitHub deprecations, logins, API version age
+        from pipeline import upkeep
+
+        upkeep.route(sf, upkeep.check())
+    except Exception as exc:  # noqa: BLE001 - the Instagram check above must never be lost to this
+        log(f"upkeep skipped: {exc}")
     return 0
 
 

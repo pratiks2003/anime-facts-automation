@@ -14,7 +14,7 @@ from .knowledge import DEFAULT_KNOWLEDGE_DIR, KnowledgeValidationError, load_kno
 def main(argv=None) -> int:
     knowledge_dir = (argv or sys.argv[1:] or [str(DEFAULT_KNOWLEDGE_DIR)])[0]
     try:
-        records = load_knowledge(knowledge_dir)
+        records = load_knowledge(knowledge_dir, strict=True)
     except (KnowledgeValidationError, FileNotFoundError) as exc:
         print(f"INVALID: {exc}", file=sys.stderr)
         return 1

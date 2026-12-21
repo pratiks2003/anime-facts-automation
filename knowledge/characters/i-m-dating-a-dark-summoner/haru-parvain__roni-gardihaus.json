@@ -1,0 +1,175 @@
+{
+  "anime": "I'm Dating a Dark Summoner",
+  "from": "Haru Parvain",
+  "to": "Roni Gardihaus",
+  "episode": 12,
+  "fetched_at": "2026-12-21T15:20:26.708549+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Haru Parvain",
+        "voice": [
+          {
+            "point": "She comes off innocent and literal, missing subtext and taking threats at face value.",
+            "evidence": "Haru, on the other hand, doesn’t know what the Phantom Thief is after and is taking this very seriously.",
+            "page": 4
+          },
+          {
+            "point": "She is naive about sex and related language.",
+            "evidence": "Erogenous Zone: Soles of her feet (she herself does not know what erogenous zone means)",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "She is shaped by duty and lineage as someone from a knight family.",
+            "evidence": "She comes from a family of knights with a long history.",
+            "page": 1
+          },
+          {
+            "point": "She left home for a reason the pages do not explain and became an adventurer.",
+            "evidence": "After leaving her home for a certain reason, she became an adventurer.",
+            "page": 1
+          },
+          {
+            "point": "She enjoys simple pleasures, especially sweets.",
+            "evidence": "She enjoys going around and eating sweets.",
+            "page": 1
+          },
+          {
+            "point": "She believes well of people, but lacks worldly understanding.",
+            "evidence": "She’s innocent and believes in the best of people, but doesn’t actually understand much about the world.",
+            "page": 4
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      },
+      {
+        "name": "Roni Gardihaus",
+        "voice": [
+          {
+            "point": "He presents as strict and serious.",
+            "evidence": "Roni Gardihaus — Strict, serious priest who becomes Amona's unlikely partner.",
+            "page": 3
+          },
+          {
+            "point": "He is perceived as uptight beside Amona's impulsive style.",
+            "evidence": "Amona, a powerful-looking but impulsive dark summoner, joins an adventuring party led by Roni, a serious and uptight priest.",
+            "page": 3
+          },
+          {
+            "point": "He knows legends and anecdotes by heart, suggesting a formal, story-steeped way of speaking.",
+            "evidence": "He is fond of legends and anecdotes, and he knows the pieces by heart.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He is a priest whose background is a church orphanage.",
+            "evidence": "He came from a church-run orphanage.",
+            "page": 2
+          },
+          {
+            "point": "He is driven by faith or duty enough to become a priest in an adventuring party.",
+            "evidence": "Roni became a priest in an adventuring party, and Lillianne seems to have become a nun at a convent.",
+            "page": 4
+          },
+          {
+            "point": "He collects wine as a hobby.",
+            "evidence": "His hobby is collecting wine.",
+            "page": 2
+          },
+          {
+            "point": "He and Amona try to keep their romance hidden from the party.",
+            "evidence": "their relationship unexpectedly becomes much closer, creating a secret romantic situation that they try to keep hidden from their fellow adventurers.",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He already has Amona, even if his attention still wanders elsewhere.",
+            "evidence": "It’s also kind of funny that Roni’s interested in this theoretical Phantom Thief when he already has Amona.",
+            "page": 4
+          }
+        ],
+        "quotes": [
+          {
+            "point": "As Roni mentions, he didn’t know that Lillianne had become a nun after they left the orphanage.",
+            "evidence": "As Roni mentions, he didn’t know that Lillianne had become a nun after they left the orphanage.",
+            "page": 4
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They begin as opposites in the same adventuring party.",
+          "evidence": "Amona, a powerful-looking but impulsive dark summoner, joins an adventuring party led by Roni, a serious and uptight priest.",
+          "page": 3
+        },
+        {
+          "point": "They clash at first, then become secret romantic partners.",
+          "evidence": "They seem like complete opposites and initially clash. However, their relationship unexpectedly becomes much closer",
+          "page": 3
+        },
+        {
+          "point": "They hide the relationship from fellow adventurers, or try to.",
+          "evidence": "creating a secret romantic situation that they try to keep hidden from their fellow adventurers.",
+          "page": 3
+        },
+        {
+          "point": "By Episode 3, everyone except Haru seems to know they are together.",
+          "evidence": "This is when Euly reveals that everyone knows Amona and Roni are a couple. At least, everyone other than Haru.",
+          "page": 4
+        },
+        {
+          "point": "Episode 3 says Haru still has not realized the relationship.",
+          "evidence": "Anyway, I wonder if Haru will ever figure out that Amona and Roni are in a relationship.",
+          "page": 4
+        },
+        {
+          "point": "Haru is not part of Roni's sexual or romantic side in the anime so far.",
+          "evidence": "Haru doesn’t even know what’s going on. She’s not getting intimate with Roni.",
+          "page": 4
+        }
+      ],
+      "views": [
+        {
+          "point": "Haru takes Roni's danger seriously in the Phantom Thief case because she lacks context.",
+          "evidence": "Haru, on the other hand, doesn’t know what the Phantom Thief is after and is taking this very seriously.",
+          "page": 4
+        },
+        {
+          "point": "Roni is framed as Haru's opposite in experience; she does not grasp the adult situation around him.",
+          "evidence": "Even if she does, it’s not as if she’ll understand the true nature of that relationship. She’s too innocent for that.",
+          "page": 4
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-arc or uncertain material from the character pages, and I did not invent direct quotes because the provided pages mostly summarize rather than transcript the anime."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://anilist.co/search/characters?search=Haru%20Parvain",
+      "title": "Haru Parvain (AniList)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Roni%20Gardihaus",
+      "title": "Roni Gardihaus (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://www.instagram.com/reel/DeKfkMlTvQm?hl=en",
+      "title": "Hakai on Instagram: \"Anime details..... Anime -I’m Dating a Dark Summoner Japanese: Dark Summoner to Dekiteiru (ダークサモナーとデ…\""
+    },
+    {
+      "n": 4,
+      "url": "https://doublesama.com/im-dating-a-dark-summoner-episode-3",
+      "title": "I'm Dating a Dark Summoner Episode 3 - Anime Series Review"
+    }
+  ]
+}

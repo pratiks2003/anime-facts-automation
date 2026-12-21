@@ -1,0 +1,1351 @@
+{
+"anime": "Sasaki and Peeps Season 2",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/gY0hpk9E7p8/maxres1.jpg",
+"source": "AniList",
+"h": "969616170f171713",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Piercarlo"
+],
+"what": "Piercarlo's red beak is open wide in an extreme close-up.",
+"shot": "close-up",
+"mood": "dramatic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/gY0hpk9E7p8/maxres2.jpg",
+"source": "AniList",
+"h": "f0f0f1fbfafafafa",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Sasaki"
+],
+"what": "Sasaki raises a glowing finger with a fierce expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.17
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/gY0hpk9E7p8/maxres3.jpg",
+"source": "AniList",
+"h": "f0f0d4d0e848c4c8",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Elsa Müller"
+],
+"what": "Elsa Müller cries while holding a handkerchief to her face.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.23
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/gY0hpk9E7p8/maxresdefault.jpg",
+"source": "AniList",
+"h": "fcfce0f0f0f0ece8",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired girl looks up with glowing yellow eyes behind promotional text.",
+"shot": "close-up",
+"mood": "intense",
+"period": "",
+"quality": "text",
+"focus": [
+0.89,
+0.14
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/aaf3df23294e4e3c3b5d295709245af1f2c8f956.jpg",
+"source": "Shikimori",
+"h": "80a0b0b0b0f0f0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kurosu"
+],
+"what": "Kurosu sits hugging her knees while blushing softly.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.12,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/3fd27de650cc0c0bc06194852e46a788ffb58f01.jpg",
+"source": "Shikimori",
+"h": "e4e4e4c6f9f8c6d6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasaki",
+"Piercarlo"
+],
+"what": "Sasaki eats a hot pot meal while Piercarlo rests on the low table.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.41,
+0.47
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/10686f213c00173b461372c9fa4eb9844ef03f4e.jpg",
+"source": "Shikimori",
+"h": "6e3e0e0e1e3c0c8c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Piercarlo"
+],
+"what": "Piercarlo the Java sparrow looks up curiously.",
+"shot": "close-up",
+"mood": "cute",
+"period": "",
+"quality": "",
+"focus": [
+0.59,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/f2bc1d4f34a642c73cb441f207f419a9b88ca09c.jpg",
+"source": "Shikimori",
+"h": "cc86a6d2f6c4c4c6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasaki"
+],
+"what": "Sasaki looks sideways with a bewildered expression.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.87,
+0.51
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/2a8d78d783b08afe6b10619cd85f2a5a6ef7b1b0.jpg",
+"source": "Shikimori",
+"h": "3430bc78686c6c2e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A grand fantasy castle with towers stands beneath the mountains.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.14,
+0.81
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/63d35affbbe6e7d78ca52b08e40b03341f25fe11.jpg",
+"source": "Shikimori",
+"h": "f9b1948c9cd6cd69",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasaki",
+"Müller",
+"Piercarlo"
+],
+"what": "Sasaki and Müller sit facing each other with Piercarlo on the table between them.",
+"shot": "wide",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.88
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/12e298c83a0510d4fd70bff3a904faed7362ee70.jpg",
+"source": "Shikimori",
+"h": "0f1010c48ecc2c0e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasaki",
+"Piercarlo"
+],
+"what": "Sasaki sits upright on a sofa in a suit beside Piercarlo perched on a stand.",
+"shot": "medium",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.64,
+0.84
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/ff0878909685cebae1cd688ee57ad661832ffc14.jpg",
+"source": "Shikimori",
+"h": "8ccc4c4c8c8c9db5",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Müller"
+],
+"what": "Müller listens attentively with a surprised sideways glance.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.96,
+0.82
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/8c030b8acc6d2a478f2fff91651de85244657b73.jpg",
+"source": "Shikimori",
+"h": "17337363736063fc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Piercarlo"
+],
+"what": "Piercarlo stands on a table looking forward.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.11,
+0.16
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/0fb6f6227f0db935df95fbf37d5e96bb0418322e.jpg",
+"source": "Shikimori",
+"h": "82f8e88ca4a4a6a6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Piercarlo",
+"Müller"
+],
+"what": "An overhead view shows Müller standing by a table where Piercarlo rests.",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/dac0daf2e8f93fbd21178f716f5b2399d1974dec.jpg",
+"source": "Shikimori",
+"h": "383939787c787979",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Müller"
+],
+"what": "Müller speaks sternly in his military uniform.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.19
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/0fd4037682adb5bdb4397a602aedac0687de7c32.jpg",
+"source": "Shikimori",
+"h": "0c15717131331332",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasaki"
+],
+"what": "Sasaki smiles politely outdoors in a suit and tie.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.88,
+0.18
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/f93acedee2e81cb646a7fcf40784a8355827d4cb.jpg",
+"source": "Shikimori",
+"h": "0901190808141217",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Piercarlo"
+],
+"what": "Piercarlo turns his head with wide eyes.",
+"shot": "close-up",
+"mood": "cute",
+"period": "",
+"quality": "",
+"focus": [
+0.11,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/a6f1d89a1977031013ec714f5022b9467d50c116.jpg",
+"source": "Shikimori",
+"h": "7371733230304854",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Elsa Müller",
+"Piercarlo"
+],
+"what": "Elsa Müller happily cradles Piercarlo in both hands.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.37,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/46235c8b3181b836ed0262ac94d72fb0af3c6cc6.jpg",
+"source": "Shikimori",
+"h": "e0e0e0e2e2b0f0e0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasaki",
+"Piercarlo"
+],
+"what": "Sasaki smiles warmly at Piercarlo perched on his hand.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.69,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/0016f66d7dd2518a3222a7fe855638de0bbf2e79.jpg",
+"source": "Shikimori",
+"h": "fcf8f8f8f2f2f8f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Adonis"
+],
+"what": "Prince Adonis smiles subtly in his royal attire.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.94,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/fa02de53e5de4e783f91be5e0b1a8a7a2bbe0dd4.jpg",
+"source": "Shikimori",
+"h": "8d9590b111f17178",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasaki",
+"Piercarlo"
+],
+"what": "Sasaki looks forward with concern while Piercarlo perches on his shoulder.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.14,
+0.81
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/327a724193bb8cd4039c86e9c05126b433fdd249.jpg",
+"source": "Shikimori",
+"h": "d3dba92939307070",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Piercarlo"
+],
+"what": "Piercarlo looks directly into the camera in a close-up portrait.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.39,
+0.82
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/a2a0d7acf35d23d1b31fa71dacedcfa3814856e2.jpg",
+"source": "Shikimori",
+"h": "cc713111170f4d55",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide view of a grand throne room with two people kneeling before the royal dais.",
+"shot": "setting",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.88
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/2cca0b668b988c4958fed7038705254675d450bd.jpg",
+"source": "Shikimori",
+"h": "94ccccec65179697",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Adonis"
+],
+"what": "The king and queen sit on the throne flanked by Prince Adonis on the stairs.",
+"shot": "medium",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.88,
+0.81
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/0ed4a1507e1f9f18e38f950bb8497fccd166984a.jpg",
+"source": "Shikimori",
+"h": "c7c7d6973d3f3f1a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasaki"
+],
+"what": "Sasaki bows respectfully while standing beside a nobleman.",
+"shot": "medium",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.11,
+0.17
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/e1cc512baf0f1b8fc470464ec75fe2403095f90b.jpg",
+"source": "Shikimori",
+"h": "323272525493d7d5",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Three noblemen confer with one another in a formal hall.",
+"shot": "group",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.36,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/c078c3db93ce73a1b19cbd941c7d949c72ed9e06.jpg",
+"source": "Shikimori",
+"h": "6765614d4c6064c6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The queen and bearded king sit together on their thrones.",
+"shot": "medium",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.64,
+0.19
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/fd1e8c28b5ce0c54533772bb66768f7e5fb7b63f.jpg",
+"source": "Shikimori",
+"h": "6767d337579e0e0e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasaki"
+],
+"what": "Sasaki kneels respectfully on a blue carpet in his business suit.",
+"shot": "medium",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.87,
+0.19
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/02b5212c42224c162f50597614dce64000edac8c.jpg",
+"source": "Shikimori",
+"h": "e0e0d4d0795961e0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasaki",
+"Elsa Müller"
+],
+"what": "Sasaki stands across from Elsa Müller in a manicured palace garden.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.16,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/98de85eade98ad6d3fbb4fe74966e593ec6480ca.jpg",
+"source": "Shikimori",
+"h": "7c7c78787c7c7874",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Elsa Müller"
+],
+"what": "Elsa Müller looks off to the side with an open smile.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.43,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/81dd1fb48b916f2fac08965b289c1ab77718a8ff.jpg",
+"source": "Shikimori",
+"h": "160e2b0f0f8ecec9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A small red dragon with glowing yellow eyes curls up on a soft surface.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/c12227b3a1041bb31c27ffc393d21dee2f216be5.jpg",
+"source": "Shikimori",
+"h": "69282c2626d2d2f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The grand facade of an ornate multi-story estate under a sunny sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.89,
+0.54
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/0419a17ecc77cc6b28bf02ce61ac9ee3942f0dc4.jpg",
+"source": "Shikimori",
+"h": "3c3c393c1c161efc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasaki",
+"Joseph",
+"Marc"
+],
+"what": "Sasaki sits around a conference table opposite Joseph and Marc.",
+"shot": "wide",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.15,
+0.83
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/6e28ba51fc206e68ff38e7dc98c99641a9be1c18.jpg",
+"source": "Shikimori",
+"h": "3c7cdcdcdcd7c6d4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Joseph",
+"Marc"
+],
+"what": "Joseph and Marc confer with smiling expressions.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.41,
+0.82
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://shikimori.io/system/screenshots/original/bf983c64d6296fe5ec1d8c7da62103e4dcc7b9ec.jpg",
+"source": "Shikimori",
+"h": "243c325213918d9c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasaki"
+],
+"what": "Sasaki leans back comfortably against a green sofa.",
+"shot": "medium",
+"mood": "relaxed",
+"period": "",
+"quality": "",
+"focus": [
+0.64,
+0.83
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://shikimori.io/system/screenshots/original/4a6e80b9370ec112b7923e6d52b19f4916181453.jpg",
+"source": "Shikimori",
+"h": "606068f0a86a62e2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kurosu"
+],
+"what": "A glowing spectral boy reaches toward Kurosu in the dark.",
+"shot": "medium",
+"mood": "eerie",
+"period": "",
+"quality": "",
+"focus": [
+0.94,
+0.85
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://shikimori.io/system/screenshots/original/9c5f412215c0bd3620cefa7576bf023c12ccb4e8.jpg",
+"source": "Shikimori",
+"h": "f6f6f6fcfcfce6ef",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young boy glows with a bright green spiritual aura.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.19,
+0.17
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://shikimori.io/system/screenshots/original/cb7e62b303e96015dac6568901417711fda883a7.jpg",
+"source": "Shikimori",
+"h": "f161372326b4a461",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kurosu"
+],
+"what": "Kurosu looks aside sadly with a red mark on her cheek.",
+"shot": "medium",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.17
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://shikimori.io/system/screenshots/original/be81bef6c5b4884330b3f608cbf9301a9f309a34.jpg",
+"source": "Shikimori",
+"h": "a3c987a3b238309d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A short-haired boy smiles excitedly toward someone.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.16
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://shikimori.io/system/screenshots/original/34780a1f38508370f446b736655d2220e55e2e1b.jpg",
+"source": "Shikimori",
+"h": "e0f0e8f0f0e8f0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A boy grins unnervingly with sunken hollow eyes glowing bright red.",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.88,
+0.17
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://shikimori.io/system/screenshots/original/b4dcdd633a507c17ae69bdfb00c7982110ba807c.jpg",
+"source": "Shikimori",
+"h": "e4e0e17070f0e0e0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A winged angel holds a boy while entangled in red ribbons.",
+"shot": "medium",
+"mood": "dramatic",
+"period": "",
+"quality": "",
+"focus": [
+0.16,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://shikimori.io/system/screenshots/original/7c3a3d6014240e8c0f2a5e20f0b39eed7aeca108.jpg",
+"source": "Shikimori",
+"h": "1f3f262e2f272ab6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kurosu"
+],
+"what": "An angry mother confronts Kurosu in an apartment while Sasaki watches.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.42,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://shikimori.io/system/screenshots/original/c919bb9198b26dc09ff3f3e40e46c6f32484e297.jpg",
+"source": "Shikimori",
+"h": "3431b5d4d4dcdadb",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sasaki"
+],
+"what": "Sasaki raises his hands apologetically while an irritated woman glares at him.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://shikimori.io/system/screenshots/original/4db3e01ad4f70a7dfe39e5e1a2abe1161896755a.jpg",
+"source": "Shikimori",
+"h": "1f3f1e5f5a5c5c4c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kurosu"
+],
+"what": "Kurosu sits dejectedly on the bedroom floor while someone lies on the bed.",
+"shot": "medium",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.79,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://sasapi-anime.com/images/story2/011/p_001.jpg",
+"source": "Official site",
+"h": "cccce4a6c8e0e8e8",
+"label": "",
+"episode": 11,
+"size": [
+1100,
+619
+],
+"colour": true,
+"who": [],
+"what": "A fiery close-up highlights intense glowing amber eyes.",
+"shot": "close-up",
+"mood": "furious",
+"period": "",
+"quality": "",
+"focus": [
+0.13,
+0.83
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://sasapi-anime.com/images/story2/011/p_002.jpg",
+"source": "Official site",
+"h": "ec64e06848404240",
+"label": "",
+"episode": 11,
+"size": [
+1100,
+619
+],
+"colour": true,
+"who": [],
+"what": "A lavender-haired girl and a young man look ahead with wary expressions.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.82
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://sasapi-anime.com/images/story2/011/p_003.jpg",
+"source": "Official site",
+"h": "2a2c707870707072",
+"label": "",
+"episode": 11,
+"size": [
+1100,
+619
+],
+"colour": true,
+"who": [],
+"what": "A dark-haired young man with yellow eyes smiles faintly.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.83
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://sasapi-anime.com/images/story2/011/p_004.jpg",
+"source": "Official site",
+"h": "b38383bb9b9bcace",
+"label": "",
+"episode": 11,
+"size": [
+1100,
+619
+],
+"colour": true,
+"who": [
+"Piercarlo"
+],
+"what": "Piercarlo chirps loudly while perched on a branch inside a room.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.91,
+0.84
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://sasapi-anime.com/images/story2/011/p_005.jpg",
+"source": "Official site",
+"h": "181aca6a62e07072",
+"label": "",
+"episode": 11,
+"size": [
+1100,
+619
+],
+"colour": true,
+"who": [
+"Shizuka Futari"
+],
+"what": "Shizuka Futari speaks with glowing amber eyes in a side-profile view.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.12,
+0.08
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://sasapi-anime.com/images/story2/011/p_006.jpg",
+"source": "Official site",
+"h": "b1f1f1f3f3e3b3cf",
+"label": "",
+"episode": 11,
+"size": [
+1100,
+619
+],
+"colour": true,
+"who": [],
+"what": "A short-haired maid winks while speaking.",
+"shot": "medium",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.37,
+0.09
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Piercarlo",
+"Sasaki",
+"Kurosu",
+"Shizuka Futari",
+"Hoshizaki-san",
+"Elsa Müller"
+],
+"episodes": [
+11
+],
+"general": true,
+"next": 51,
+"updated": "2026-12-21T18:46:18Z"
+}

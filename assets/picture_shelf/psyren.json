@@ -2307,6 +2307,31 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p89",
+"url": "https://assets.psyren-anime.com/images/wp-content/uploads/2026/12/%E2%98%85PSY09_000037.jpg",
+"source": "Official site",
+"h": "0f4f0db2b2a2aaa2",
+"label": "",
+"episode": 9,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man with long silver hair and a red visor covering his eyes grins with his hand resting on his chin.",
+"shot": "close-up",
+"mood": "sinister",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -2319,9 +2344,10 @@
 ],
 "episodes": [
 7,
-8
+8,
+9
 ],
 "general": true,
-"next": 89,
-"updated": "2026-12-16T21:16:12Z"
+"next": 90,
+"updated": "2026-12-21T18:43:29Z"
 }

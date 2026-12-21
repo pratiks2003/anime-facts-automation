@@ -1,0 +1,205 @@
+{
+  "anime": "Naruto: Shippuden",
+  "from": "Jiraiya",
+  "to": "Naruto Uzumaki",
+  "episode": null,
+  "fetched_at": "2026-12-21T15:19:38.513488+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Jiraiya",
+        "voice": [
+          {
+            "point": "He plays the fool on purpose, acting smug or selfish to get a rise out of people.",
+            "evidence": "In his interactions with others, he liked to pretend to be smug or selfish, upsetting them so that he could further rile them up with his humour.",
+            "page": 1
+          },
+          {
+            "point": "He is light-hearted, jokes at his own expense, and laughs after landing the bit.",
+            "evidence": "Jiraiya was generally light-hearted and gregarious, making jokes at his own expense and giving a mirthful laugh about it afterwards.",
+            "page": 1
+          },
+          {
+            "point": "He deflects his peeping as \"research\" for his writing.",
+            "evidence": "He often gives the reason that he is doing research for his writing.",
+            "page": 3
+          }
+        ],
+        "core": [
+          {
+            "point": "He travels to gather knowledge he can pass on to help others.",
+            "evidence": "Jiraiya travelled the world in search of knowledge that would help his friends",
+            "page": 1
+          },
+          {
+            "point": "He is driven by the prophecy that his student may save or destroy the world.",
+            "evidence": "he would travel the world and during that time meet the Child of the Prophecy, a student who would grow up to either save or destroy the world",
+            "page": 1
+          },
+          {
+            "point": "He carries guilt over war and answers it by teaching children caught in it.",
+            "evidence": "Jiraiya, guilty for his involvement in the war, decided to stay in Ame for a time in order to look after them.",
+            "page": 1
+          },
+          {
+            "point": "He wants peace, and he is moved by students who believe bloodshed can end.",
+            "evidence": "Nagato decided that it was possible to end the constant bloodshed and, though he didn't know how, that he would someday find the path to peace. Jiraiya was inspired by Nagato's words",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He sees Naruto as more than a student and keeps faith in what he might become.",
+            "evidence": "Jiraiya also saw something special in Naruto, recognising the determination and hope that reminded him of his own ideals and the future he wished to believe in.",
+            "page": 5
+          },
+          {
+            "point": "He understands Naruto's loneliness and backs his dream with more care than he says aloud.",
+            "evidence": "Jiraiya became one of the few adults who truly understood Naruto's loneliness and encouraged him to keep pursuing his dream of becoming Hokage.",
+            "page": 5
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Naruto Uzumaki",
+        "voice": [
+          {
+            "point": "He is loud, unruly, and emotionally direct rather than polished or formal.",
+            "evidence": "Naruto is noted as boisterous, exuberant, and unorthodox",
+            "page": 2
+          },
+          {
+            "point": "When worked up, he has a verbal tic at the ends of sentences.",
+            "evidence": "He inherited his mother's verbal tic, as he ends his sentences with when emotional.",
+            "page": 2
+          },
+          {
+            "point": "He ignores rank and etiquette, using nicknames over honorifics.",
+            "evidence": "he is heedless to formality and social standings, addressing certain people with nicknames instead of honourifics",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants acknowledgement after a childhood of isolation and rejection.",
+            "evidence": "This social isolation caused Naruto to crave acknowledgement, which he would gain by pulling pranks.",
+            "page": 2
+          },
+          {
+            "point": "His dream is to become Hokage because it means being seen and respected.",
+            "evidence": "Therefore, he dreamed of one day becoming Konoha's Hokage, the epitome of acknowledgement and respect from everyone in the village.",
+            "page": 2
+          },
+          {
+            "point": "He builds himself around a promise to never go back on his word.",
+            "evidence": "Naruto developed his own nindō of never going back on his word.",
+            "page": 2
+          },
+          {
+            "point": "He protects bonds fiercely because he grew up without them.",
+            "evidence": "Naruto deeply cherishes these bonds and will go to great lengths to protect them",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Jiraiya's belief in him matters more than Naruto is likely to say outright.",
+            "evidence": "For Naruto, Jiraiya was more than a powerful ninja who taught him new techniques; he was a mentor, a source of guidance, and a person whose belief in him meant a great deal.",
+            "page": 5
+          },
+          {
+            "point": "He came to feel Jiraiya as found family, not only a teacher.",
+            "evidence": "Jiraiya became more like a foster father to Naruto, and they each felt like a found family.",
+            "page": 6
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Jiraiya is Naruto's godfather because Minato named him after Jiraiya's book hero.",
+          "evidence": "He was named after Naruto Musasabi, the protagonist of Jiraiya's first book, which made the Sannin his godfather.",
+          "page": 2
+        },
+        {
+          "point": "Jiraiya took Naruto on as a student and taught him major techniques.",
+          "evidence": "He trained Naruto in important techniques, including the Summoning Jutsu and the Rasengan",
+          "page": 5
+        },
+        {
+          "point": "Their bond grew from teacher and student into something deeper.",
+          "evidence": "What began as a teacher-student relationship gradually became something much deeper, built on trust, guidance, humour, and mutual respect.",
+          "page": 5
+        },
+        {
+          "point": "They spent time bickering and joking, which became part of how they connected.",
+          "evidence": "Their time together was filled with funny moments, playful arguments, and unforgettable adventures",
+          "page": 5
+        },
+        {
+          "point": "The anime ends Part I with them leaving to train together for over two years.",
+          "evidence": "with Naruto and Jiraiya training together for over two years until _Naruto Shippuden_ started.",
+          "page": 6
+        }
+      ],
+      "views": [
+        {
+          "point": "Jiraiya sees special determination and hope in Naruto, tied to his own ideals.",
+          "evidence": "Jiraiya also saw something special in Naruto, recognising the determination and hope that reminded him of his own ideals",
+          "page": 5
+        },
+        {
+          "point": "Jiraiya understands Naruto's loneliness and encourages his Hokage dream.",
+          "evidence": "Jiraiya became one of the few adults who truly understood Naruto's loneliness and encouraged him to keep pursuing his dream of becoming Hokage.",
+          "page": 5
+        },
+        {
+          "point": "Naruto sees Jiraiya as mentor, guidance, and someone whose faith in him matters.",
+          "evidence": "For Naruto, Jiraiya was more than a powerful ninja who taught him new techniques; he was a mentor, a source of guidance, and a person whose belief in him meant a great deal.",
+          "page": 5
+        },
+        {
+          "point": "They come to feel like family, not only master and student.",
+          "evidence": "Jiraiya became more like a foster father to Naruto, and they each felt like a found family.",
+          "page": 6
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later Shippuden material and end-state claims, including Jiraiya's final mission, his death, Naruto becoming Jiraiya's successor, and Naruto becoming Hokage, because episode is null and those pages also cover later arcs."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://naruto.fandom.com/wiki/Jiraiya",
+      "title": "Jiraiya (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://naruto.fandom.com/wiki/Naruto_Uzumaki",
+      "title": "Naruto Uzumaki (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Jiraiya",
+      "title": "Jiraiya (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Naruto%20Uzumaki",
+      "title": "Naruto Uzumaki (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://www.instagram.com/reel/DftX5FggKDZ?hl=en",
+      "title": "𝗨𝗭𝗨𝗠𝗔𝗞𝗜 • 𝗡𝗔𝗥𝗨𝗧𝗢 on Instagram: \"The relationship between Jiraiya and Naruto Uzumaki is one of the most meaningful bonds in the Narut…\""
+    },
+    {
+      "n": 6,
+      "url": "https://www.cbr.com/naruto-shippuden-pain-arc-still-the-best",
+      "title": "https://www.cbr.com/naruto-shippuden-pain-arc-still-the-best/"
+    }
+  ]
+}

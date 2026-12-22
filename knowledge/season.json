@@ -147,7 +147,7 @@
         "episode": 12,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 12 Discussion",
         "replies": 17,
-        "views": 734,
+        "views": 739,
         "top": [
           "ABSOLUTE CINEMA!!! ALMOST CRIED!!!",
           "ABSOLUTE CINEMA is all i can say man. The opening song placement throughout the fight just made it wayyyy wayyyy better.",
@@ -386,7 +386,7 @@
         "episode": 11,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 11 Discussion",
         "replies": 13,
-        "views": 454,
+        "views": 456,
         "top": [
           "peak, but man season's ending next week :(",
           "I want to emphasize just how much the Kotobuki family adds to the humor and fun of the anime! Then, Komaro became my favorite “mascot”—to the point where getting a Komaro plushie b",
@@ -738,7 +738,7 @@
         "episode": 12,
         "thread": "[Spoilers] Hello, I am a Witch and my Crush Wants me to Make a Love Potion! - Episode 12 Discussion",
         "replies": 23,
-        "views": 568,
+        "views": 571,
         "top": [
           "Finally oh finally. Ah.. we need some OVA or 1 special episode as bonus",
           "This was such a joy to watch, def the cutest romance of the season. And while the Billaura age gap is still weird I'm glad she genuinely fell in love and didn't need to end up usin",
@@ -838,13 +838,13 @@
       "last_episode": 12,
       "last_aired_at": 1797942300,
       "finale": false,
-      "told_episode": 11,
+      "told_episode": 12,
       "latest_facts": 4,
       "beats": [
-        "Nia sets Lynokis on a money-making goal",
-        "Nia finds a hidden dungeon in the lake",
-        "Nia pulls Lynokis into the unexplored dungeon",
-        "A giant slime traps them inside"
+        "The page contains general news items",
+        "The page includes review and feature indexes",
+        "The anime appears in a seasonal listing",
+        "Only a streaming review link references the series"
       ],
       "adaptation": null
     },
@@ -1915,14 +1915,14 @@
       "last_episode": 11,
       "last_aired_at": 1797948000,
       "finale": true,
-      "told_episode": 10,
+      "told_episode": 11,
       "latest_facts": 5,
       "beats": [
-        "Saku's injury is exposed in the ninth inning",
-        "Saku chooses to keep fighting",
-        "He endures pain to make contact",
-        "Haru is moved by Saku's determination",
-        "A past impression of Saku is revisited"
+        "Practice match against Ashiba begins",
+        "Haru chooses action over talk",
+        "The team huddles before tip-off",
+        "Fuji High falls behind by the third quarter",
+        "Haru pushes herself against Mai"
       ],
       "adaptation": null
     },
@@ -4019,10 +4019,48 @@
       "show": "Nia Liston: The Merciless Maiden",
       "episode": 12,
       "aired_at": 1797942300,
-      "tried_at": "2026-12-22T12:40:31+00:00"
+      "tried_at": "2026-12-22T12:40:31+00:00",
+      "searched_at": "2026-12-22T15:40:26+00:00",
+      "searches": 1,
+      "search_result": "found: www.animenewsnetwork.com (found by Tavily)",
+      "facts": [
+        "NLTM-011",
+        "NLTM-012",
+        "NLTM-013",
+        "NLTM-014"
+      ],
+      "url": "https://www.animenewsnetwork.com/encyclopedia/anime/episodes/2027-01-08",
+      "source": "www.animenewsnetwork.com (found by Tavily)"
+    },
+    "207329:12": {
+      "show": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+      "episode": 12,
+      "aired_at": 1797951600,
+      "tried_at": "2026-12-22T15:40:26+00:00"
+    },
+    "209502:12": {
+      "show": "The Cold Sato-san is Only Sweet to Me",
+      "episode": 12,
+      "aired_at": 1797944400,
+      "tried_at": "2026-12-22T15:40:26+00:00"
+    },
+    "198727:11": {
+      "show": "Chitose Is in the Ramune Bottle 2nd Cour",
+      "episode": 11,
+      "aired_at": 1797948000,
+      "tried_at": "2026-12-22T15:40:26+00:00",
+      "facts": [
+        "CIIT-007",
+        "CIIT-008",
+        "CIIT-009",
+        "CIIT-010",
+        "CIIT-011"
+      ],
+      "url": "https://chiramune.fandom.com/wiki/Episode_24",
+      "source": "fan wiki"
     }
   },
-  "updated_at": "2026-12-22T15:08:35+00:00",
+  "updated_at": "2026-12-22T15:40:26+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -4684,7 +4722,7 @@
     "206401:12": {
       "show": "FX Fighter Kurumi-chan",
       "episode": 12,
-      "tried_at": "2026-12-22T02:45:17+00:00",
+      "tried_at": "2026-12-22T15:40:26+00:00",
       "searched_at": "2026-12-19T00:42:25+00:00",
       "searches": 2
     },
@@ -4716,7 +4754,7 @@
     "205909:11": {
       "show": "Firefly Wedding",
       "episode": 11,
-      "tried_at": "2026-12-22T02:45:17+00:00",
+      "tried_at": "2026-12-22T15:40:26+00:00",
       "searched_at": "2026-12-20T06:40:29+00:00",
       "searches": 2,
       "chapters": "29,30",
@@ -4791,7 +4829,7 @@
     "235:1224": {
       "show": "Detective Conan",
       "episode": 1224,
-      "tried_at": "2026-12-22T02:45:17+00:00",
+      "tried_at": "2026-12-22T15:40:26+00:00",
       "searched_at": "2026-12-20T12:41:34+00:00",
       "searches": 2
     },
@@ -4878,7 +4916,7 @@
     "191788:12": {
       "show": "Aoashi Season 2",
       "episode": 12,
-      "tried_at": "2026-12-22T02:45:17+00:00",
+      "tried_at": "2026-12-22T15:40:26+00:00",
       "searched_at": "2026-12-21T12:40:24+00:00",
       "searches": 2
     },
@@ -4975,23 +5013,53 @@
     "206949:12": {
       "show": "Nia Liston: The Merciless Maiden",
       "episode": 12,
-      "tried_at": "2026-12-22T12:40:31+00:00"
+      "tried_at": "2026-12-22T12:40:31+00:00",
+      "searched_at": "2026-12-22T15:40:26+00:00",
+      "searches": 1,
+      "facts": [],
+      "url": "https://www.animenewsnetwork.com/encyclopedia/anime/episodes/2027-01-08",
+      "source": "www.animenewsnetwork.com (found by Tavily)",
+      "changes": 0
+    },
+    "209502:12": {
+      "show": "The Cold Sato-san is Only Sweet to Me",
+      "episode": 12,
+      "tried_at": "2026-12-22T15:40:26+00:00"
+    },
+    "198727:11": {
+      "show": "Chitose Is in the Ramune Bottle 2nd Cour",
+      "episode": 11,
+      "tried_at": "2026-12-22T15:40:26+00:00",
+      "chapters": "6",
+      "facts": [],
+      "url": "https://chiramune.fandom.com/wiki/Episode_24",
+      "source": "fan wiki",
+      "changes": 0
+    },
+    "207329:12": {
+      "show": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+      "episode": 12
     }
   },
   "last_run": {
-    "at": "2026-12-22T15:08:35+00:00",
-    "only": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-22T15:40:26+00:00",
+    "only": null,
+    "ingested": {
+      "Chitose Is in the Ramune Bottle 2nd Cour ep 11": 5,
+      "Nia Liston: The Merciless Maiden ep 12": 4
+    },
+    "searched": [
+      "Nia Liston: The Merciless Maiden ep 12: 4 facts from www.animenewsnetwork.com (found by Tavily)"
+    ],
     "search_budget": {
       "day": "2026-12-22",
-      "used": 7
+      "used": 9
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-22",
-    "used": 7
+    "used": 9
   },
   "bridges": {
     "updated_at": "2026-12-22T12:40:31+00:00",

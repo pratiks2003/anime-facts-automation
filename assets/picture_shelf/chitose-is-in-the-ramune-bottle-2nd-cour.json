@@ -1442,6 +1442,333 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p57",
+"url": "https://chiramune.com/core_sys/images/contents/00000024/block/00000085/00000089.jpg",
+"source": "Official site",
+"h": "c282d2e2e2e2e2e7",
+"label": "",
+"episode": 11,
+"size": [
+1200,
+675
+],
+"colour": false,
+"who": [
+"Yuzuki Nanase"
+],
+"what": "Yuzuki Nanase peeks from behind a door with a gentle smile.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.08,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p58",
+"url": "https://chiramune.com/core_sys/images/contents/00000024/block/00000085/00000090.jpg",
+"source": "Official site",
+"h": "2246c6cecd4dcee6",
+"label": "",
+"episode": 11,
+"size": [
+1200,
+675
+],
+"colour": true,
+"who": [
+"Yuzuki Nanase",
+"Saku Chitose"
+],
+"what": "Yuzuki Nanase stands next to Saku Chitose with a soft expression.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p59",
+"url": "https://chiramune.com/core_sys/images/contents/00000024/block/00000085/00000091.jpg",
+"source": "Official site",
+"h": "666b4bdb4a4a4e46",
+"label": "",
+"episode": 11,
+"size": [
+1200,
+675
+],
+"colour": true,
+"who": [
+"Yuzuki Nanase",
+"Haru Aomi"
+],
+"what": "Haru Aomi looks intently at Yuzuki Nanase in a close conversation.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p60",
+"url": "https://chiramune.com/core_sys/images/contents/00000024/block/00000085/00000092.jpg",
+"source": "Official site",
+"h": "c0c0c8c8e8a02825",
+"label": "",
+"episode": 11,
+"size": [
+1200,
+675
+],
+"colour": true,
+"who": [
+"Yuzuki Nanase",
+"Saku Chitose"
+],
+"what": "Yuzuki Nanase and Saku Chitose stand together outdoors under an umbrella while it rains.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p61",
+"url": "https://chiramune.com/core_sys/images/contents/00000024/block/00000085/00000093.jpg",
+"source": "Official site",
+"h": "c1c3a0a990dccccc",
+"label": "",
+"episode": 11,
+"size": [
+1200,
+675
+],
+"colour": true,
+"who": [
+"Haru Aomi"
+],
+"what": "Haru Aomi holds a pastry in the kitchen while talking with another girl.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.22,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p62",
+"url": "https://chiramune.com/core_sys/images/contents/00000024/block/00000085/00000094.jpg",
+"source": "Official site",
+"h": "1232b29735313196",
+"label": "",
+"episode": 11,
+"size": [
+1200,
+675
+],
+"colour": true,
+"who": [
+"Haru Aomi"
+],
+"what": "Haru Aomi looks forward with a focused and determined expression.",
+"shot": "close-up",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p63",
+"url": "https://static.wikia.nocookie.net/chiramune/images/1/15/Episode_24_Preview_1.png/revision/latest?cb=20261218110743",
+"source": "Fan wiki",
+"h": "f8ccc4d78e8e0f8e",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Haru Aomi"
+],
+"what": "Haru Aomi smiles warmly while looking directly at the camera.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p64",
+"url": "https://static.wikia.nocookie.net/chiramune/images/8/83/Episode_24_Preview_2.png/revision/latest?cb=20261218110754",
+"source": "Fan wiki",
+"h": "89c4c4c8d8d9dbd7",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Asuka Nishino"
+],
+"what": "Asuka Nishino looks towards the side with a gentle and thoughtful expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.72,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p65",
+"url": "https://static.wikia.nocookie.net/chiramune/images/8/88/Episode_24_Preview_3.png/revision/latest?cb=20261218110801",
+"source": "Fan wiki",
+"h": "263294b5c3715191",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Haru Aomi"
+],
+"what": "Haru Aomi lies on a wooden floor in a basketball uniform, looking exhausted.",
+"shot": "medium",
+"mood": "tired",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.82
+],
+"described": true,
+"named": true
+},
+{
+"id": "p66",
+"url": "https://static.wikia.nocookie.net/chiramune/images/e/e0/Episode_24_Preview_4.png/revision/latest?cb=20261218110806",
+"source": "Fan wiki",
+"h": "f0707070321a54b6",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Asuka Nishino"
+],
+"what": "Asuka Nishino smiles gently in her basketball uniform on the court.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p67",
+"url": "https://static.wikia.nocookie.net/chiramune/images/f/f2/Episode_24_Preview_5.png/revision/latest?cb=20261218110812",
+"source": "Fan wiki",
+"h": "9e9eaa989c941337",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Haru Aomi"
+],
+"what": "Haru Aomi plays basketball intently on the court wearing her FUJI jersey.",
+"shot": "medium",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.78
+],
+"described": true,
+"named": true
+},
+{
+"id": "p68",
+"url": "https://static.wikia.nocookie.net/chiramune/images/2/27/Episode_24_Preview_6.png/revision/latest?cb=20261218110815",
+"source": "Fan wiki",
+"h": "03078f8fe3e26637",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Saku Chitose"
+],
+"what": "Saku Chitose looks surprised or concerned during a sunset outdoors.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.8
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1453,9 +1780,10 @@
 "Yua Uchida"
 ],
 "episodes": [
-10
+10,
+11
 ],
 "general": true,
-"next": 57,
-"updated": "2026-12-20T19:32:17Z"
+"next": 69,
+"updated": "2026-12-22T15:45:12Z"
 }

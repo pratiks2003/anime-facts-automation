@@ -1133,6 +1133,169 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p44",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/NL_EP12_bamen000012s.jpg",
+"source": "Official site",
+"h": "fcb8f8989c9ccccc",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston",
+"Hildetaura Altoire"
+],
+"what": "Nia Liston looks surprised next to Hildetaura Altoire who is laughing brightly.",
+"shot": "close-up",
+"mood": "happy",
+"period": "Episode 12",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/NL_EP12_bamen000024s.jpg",
+"source": "Official site",
+"h": "8c84d079696d78e8",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Reliared Silver"
+],
+"what": "Reliared Silver stands outside a large building, embracing herself.",
+"shot": "setting",
+"mood": "lonely",
+"period": "Episode 12",
+"quality": "",
+"focus": [
+0.5,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/NL_EP12_bamen000105s.jpg",
+"source": "Official site",
+"h": "dad5f4f1d999d949",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia Liston"
+],
+"what": "Nia Liston has an intense, angry expression in front of flames.",
+"shot": "medium",
+"mood": "tense",
+"period": "Episode 12",
+"quality": "",
+"focus": [
+0.7,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/NL_EP12_bamen000145s.jpg",
+"source": "Official site",
+"h": "cad7fbf9f9f9bb9b",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Lynette Blanc"
+],
+"what": "Lynette Blanc looks down with a sad and worried expression.",
+"shot": "close-up",
+"mood": "sad",
+"period": "Episode 12",
+"quality": "",
+"focus": [
+0.5,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/NL_EP12_bamen000183s.jpg",
+"source": "Official site",
+"h": "f09e8c1d0e0c31f0",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nia"
+],
+"what": "Nia appears as an angel with white wings, smiling gently.",
+"shot": "medium",
+"mood": "calm",
+"period": "Episode 12",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://kyoranreijo-pr.com/wp/wp-content/uploads/2026/12/NL_EP12_bamen000196s.jpg",
+"source": "Official site",
+"h": "fcf066eeefcdeea6",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fressa"
+],
+"what": "Fressa sits at a bar counter resting her chin on her hand while a man smokes next to her.",
+"shot": "medium",
+"mood": "calm",
+"period": "Episode 12",
+"quality": "",
+"focus": [
+0.35,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1150,9 +1313,10 @@
 ],
 "episodes": [
 10,
-11
+11,
+12
 ],
 "general": true,
-"next": 44,
-"updated": "2026-12-15T15:42:02Z"
+"next": 50,
+"updated": "2026-12-22T15:48:39Z"
 }

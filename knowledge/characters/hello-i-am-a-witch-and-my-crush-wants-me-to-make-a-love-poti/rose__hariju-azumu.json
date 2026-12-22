@@ -1,0 +1,153 @@
+{
+  "anime": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
+  "from": "Rose",
+  "to": "Hariju Azumu",
+  "episode": 12,
+  "fetched_at": "2026-12-22T15:09:56.938162+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Rose",
+        "voice": [],
+        "core": [
+          {
+            "point": "She lives alone after losing her mother and grandmother. Solitude shapes her daily life.",
+            "evidence": "A witch who lives alone at a hermitage following the deaths of her mother and grandmother.",
+            "page": 4
+          },
+          {
+            "point": "She has loved Harij since meeting him four years earlier.",
+            "evidence": "She first met Harij four years prior to the start of the story, falling for him due to his kindness and handsomeness",
+            "page": 4
+          },
+          {
+            "point": "She wants Harij to keep coming back, so she stalls him with ingredient errands.",
+            "evidence": "She decides to make him collect ingredients for her as a way for him to keep returning to the hermitage.",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She is hurt that her love is one-sided, but keeps acting around it instead of saying it.",
+            "evidence": "though is slightly dismayed when she realizes he doesn't reciprocate in the slightest.",
+            "page": 4
+          },
+          {
+            "point": "She already made a love potion with Harij in mind and hid that fact.",
+            "evidence": "in reality she had secretly created one with him in mind.",
+            "page": 4
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Hariju Azumu",
+        "voice": [],
+        "core": [
+          {
+            "point": "He serves the palace as an elite knight and comes from nobility.",
+            "evidence": "He's a high ranking elite knight in the service of the Royal Palace. His father is also a nobleman.",
+            "page": 2
+          },
+          {
+            "point": "He comes to Rose because he needs a love potion.",
+            "evidence": "He visits the witch's hermitage to request a love potion.",
+            "page": 2
+          },
+          {
+            "point": "At first he wants to finish Rose's tasks fast so he can get away from her.",
+            "evidence": "which leads to him rushing with the tasks so she can leave him alone.",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He begins to return Rose's feelings, but refuses to admit it.",
+            "evidence": "However, over time he slowly begins to reciprocate her feelings, despite not wanting to admit it.",
+            "page": 4
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Harij visits Rose's hermitage and asks her to make a love potion.",
+          "evidence": "Rose, a witch nicknamed the \"Witch of the Lake\", is asked by a visitor, Harij Azm to produce a love potion.",
+          "page": 4
+        },
+        {
+          "point": "Rose lies that no potion is available, though she already made one.",
+          "evidence": "When he suddenly comes to the hermitage to get a love potion, she lies and says they are out of stock",
+          "page": 4
+        },
+        {
+          "point": "Rose sends Harij after ingredients so he has to keep returning.",
+          "evidence": "She decides to make him collect ingredients for her as a way for him to keep returning to the hermitage.",
+          "page": 4
+        },
+        {
+          "point": "His repeated visits annoy him because he would rather avoid spending time with her.",
+          "evidence": "which only annoys him further, as he'd much rather do anything else than to spend time with her.",
+          "page": 3
+        },
+        {
+          "point": "Rose fell for Harij years before the story after an earlier meeting.",
+          "evidence": "She first met Harij four years prior to the start of the story, falling for him due to his kindness and handsomeness",
+          "page": 4
+        },
+        {
+          "point": "Harij keeps doing the tasks quickly because Rose frustrates him at first.",
+          "evidence": "her constantly asking him to get more and more absurd ingredients for the potion often annoys and frustrates him",
+          "page": 4
+        }
+      ],
+      "views": [
+        {
+          "point": "Rose sees Harij as kind and handsome, and that first impression became love.",
+          "evidence": "falling for him due to his kindness and handsomeness",
+          "page": 4
+        },
+        {
+          "point": "Rose knows Harij does not return her feelings at first.",
+          "evidence": "she realizes he doesn't reciprocate in the slightest.",
+          "page": 4
+        },
+        {
+          "point": "Harij initially does not like Rose at all.",
+          "evidence": "Initially, he does not like Rose at all",
+          "page": 4
+        },
+        {
+          "point": "Harij later starts to return Rose's feelings, but hides it.",
+          "evidence": "he slowly begins to reciprocate her feelings, despite not wanting to admit it.",
+          "page": 4
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-volume material, episode-count details beyond what the pages clearly tie to shown events, and any claim that could not be confirmed as occurring by episode 12."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://anilist.co/search/characters?search=Rose",
+      "title": "Koro-sensei (AniList)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Hariju%20Azumu",
+      "title": "Hariju Azumu (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://en.wikipedia.org/wiki/Hello,_I_am_a_Witch,_and_My_Crush_Wants_Me_to_Make_a_Love_Potion!",
+      "title": "Hello, I am a Witch, and My Crush Wants Me to Make a Love Potion!"
+    },
+    {
+      "n": 4,
+      "url": "https://en.wikipedia.org/wiki/Hi,_I'm_a_Witch,_and_My_Crush_Wants_Me_to_Make_a_Love_Potion",
+      "title": "Hello, I am a Witch, and My Crush Wants Me to Make a Love Potion! - Wikipedia"
+    }
+  ]
+}

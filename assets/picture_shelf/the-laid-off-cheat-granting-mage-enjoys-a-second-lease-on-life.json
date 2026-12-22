@@ -1138,6 +1138,111 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p46",
+"url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/wordpress/wp-content/uploads/8df4a808f415ece722304d91efc20e0d.jpg",
+"source": "Official site",
+"h": "7644f4b1e1e4c4d0",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Lily Flambert"
+],
+"what": "Lily Flambert looks back over her shoulder with a sharp, determined expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.11,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/wordpress/wp-content/uploads/dcaef4aaef76e30a6af3206ec440b583.jpg",
+"source": "Official site",
+"h": "c4e0723263658d31",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "Children gather outside to paint a large portrait on an outdoor canvas board.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/wordpress/wp-content/uploads/5ed4069a1b5681d2f91f3a1ba634864d.jpg",
+"source": "Official site",
+"h": "f1734317170c4cec",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Mirabelle",
+"Ansatsu no Haha"
+],
+"what": "Mirabelle runs forward while Ansatsu no Haha chases behind her with a wide shouting expression.",
+"shot": "action",
+"mood": "energetic",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.21
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/wordpress/wp-content/uploads/41665117bf1a3a5b25dae24581f88339.jpg",
+"source": "Official site",
+"h": "2dafeeede5f1633b",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "Multiple chibi boys tumble headfirst into a pile with bold Japanese sound effect text across the frame.",
+"shot": "action",
+"mood": "funny",
+"period": "",
+"quality": "text",
+"focus": [
+0.87,
+0.22
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1155,9 +1260,10 @@
 ],
 "episodes": [
 10,
-11
+11,
+12
 ],
 "general": true,
-"next": 46,
-"updated": "2026-12-18T04:43:33Z"
+"next": 50,
+"updated": "2026-12-22T18:42:19Z"
 }

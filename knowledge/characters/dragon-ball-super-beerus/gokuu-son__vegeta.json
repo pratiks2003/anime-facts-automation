@@ -1,0 +1,123 @@
+{
+  "anime": "Dragon Ball Super: Beerus",
+  "from": "Gokuu Son",
+  "to": "Vegeta",
+  "episode": 11,
+  "fetched_at": "2026-12-23T02:50:39.114257+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Gokuu Son",
+        "voice": [],
+        "core": [
+          {
+            "point": "He starts as an isolated boy who treats his keepsake like family because his grandfather is gone.",
+            "evidence": "He lives in this forest alone as his grandpa passed away, he only has this special orb-like object called a Dragon Ball to remember him by, which he will sometimes talk to as if it is his Grandpa Gohan.",
+            "page": 1
+          },
+          {
+            "point": "He is shaped by travel, friendship, and training with others.",
+            "evidence": "As the series continues, Gokuu meets Bulma, a brilliant teenage girl, and they go on a journey to collect these 7 magical dragon balls",
+            "page": 1
+          },
+          {
+            "point": "He keeps entering tournaments and training, which marks him as a fighter who keeps pursuing growth.",
+            "evidence": "Participating in several World Martials Arts Tournaments,",
+            "page": 1
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      },
+      {
+        "name": "Vegeta",
+        "voice": [
+          {
+            "point": "He speaks from pride and superiority, holding himself above most people he meets.",
+            "evidence": "His royal status seems to have caused him to develop an inflated sense of superiority and he holds himself above most people he encounters.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He is driven by bitterness over his lost home and people.",
+            "evidence": "Vegeta is haughty, arrogant, and filled with hatred and bitterness as a result of the destruction of his home planet",
+            "page": 2
+          },
+          {
+            "point": "He trains as a defining habit and pursuit.",
+            "evidence": "Hobby: Training",
+            "page": 2
+          },
+          {
+            "point": "He cannot stand being behind Gokuu and trains to surpass him.",
+            "evidence": "Vegeta ne supporte plus (et ne l’a jamais supporté) d’être derrière Gokū, et il s’est toujours entraîné dans l’optique de devenir meilleur.",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Bulma being struck triggers a personal rage he does not frame as softness.",
+            "evidence": "Beerus a osé lever la main sur Bulma, de quoi provoquer la colère de Vegeta, qui s’est immédiatement lancé à l’attaque de son nouvel ennemi.",
+            "page": 3
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They become rivals after their first fight at the start of Dragon Ball Z.",
+          "evidence": "Goku and Vegeta became rivals after they fought the first time at the start of Dragon Ball Z.",
+          "page": 4
+        },
+        {
+          "point": "By Super, Vegeta has become part of Gokuu's group and fought major enemies beside him.",
+          "evidence": "Le guerrier, d’abord ennemi, est devenu un membre du groupe de Gokū et a combattu à ses côtés les grands méchants de la saga",
+          "page": 3
+        },
+        {
+          "point": "During Beerus, Vegeta lands a hit that Gokuu could not manage on Kaio's planet.",
+          "evidence": "Sur la Planète de Maître Kaïô, Gokū n’a pas pu le battre, ni le toucher, même en allant jusqu’à se transformer en Super Saiyan 3… Ce que réussit pourtant à faire Vegeta",
+          "page": 3
+        }
+      ],
+      "views": [
+        {
+          "point": "Vegeta sees Gokuu as the one ahead of him, the standard he cannot accept trailing.",
+          "evidence": "Vegeta ne supporte plus (et ne l’a jamais supporté) d’être derrière Gokū",
+          "page": 3
+        },
+        {
+          "point": "One article frames them as mostly equal until a later power shift, showing a rivalry built on parity.",
+          "evidence": "Vegeta caught up in Resurrection F and the two were mostly equal until Goku unlocked Ultra Instinct in Dragon Ball Super.",
+          "page": 4
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later Dragon Ball Super material such as Resurrection F, Gokū Black, the Tournament of Power, Ultra Instinct, Black Frieza, and any final rivalry claims because the given episode is Beerus and those events are after it."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://anilist.co/search/characters?search=Gokuu%20Son",
+      "title": "Gokuu Son (AniList)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Vegeta",
+      "title": "Vegeta (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://serieously.ouest-france.fr/dragon-ball-super-vegeta-est-il-plus-fort-que-son-goku",
+      "title": "Dragon Ball Super : Vegeta est-il plus fort que Son Gokū ?"
+    },
+    {
+      "n": 4,
+      "url": "https://gamerant.com/dragon-ball-super-2-goku-vs-vegeta-new-rival",
+      "title": "Dragon Ball Super 2: Goku's Final Rival Officially Isn't Vegeta"
+    }
+  ]
+}

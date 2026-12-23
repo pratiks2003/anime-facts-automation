@@ -1198,6 +1198,112 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p46",
+"url": "https://sekamajo-anime.com/assets/img/story/smh_12_001_1.webp",
+"source": "Official site",
+"h": "8ccccaca969494b0",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Rona Hermit"
+],
+"what": "Rona Hermit stands before multiple glowing digital data screens.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.2,
+0.65
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://sekamajo-anime.com/assets/img/story/smh_12_001_2.webp",
+"source": "Official site",
+"h": "c8b5171313838001",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Rona Hermit"
+],
+"what": "Rona Hermit eats food on a stick next to another companion.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://sekamajo-anime.com/assets/img/story/smh_12_001_3.webp",
+"source": "Official site",
+"h": "11e8a8e0c486b4a0",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [],
+"what": "A light-brown-haired character looks slightly concerned or focused.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://sekamajo-anime.com/assets/img/story/smh_12_001_4.webp",
+"source": "Official site",
+"h": "ecbc93d3d3d3c6d7",
+"label": "",
+"episode": 12,
+"size": [
+960,
+540
+],
+"colour": true,
+"who": [
+"Aries Bluemoon"
+],
+"what": "Characters wearing colorful traditional Japanese yukatas gather outdoors.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1217,9 +1323,10 @@
 ],
 "episodes": [
 10,
-11
+11,
+12
 ],
 "general": true,
-"next": 46,
-"updated": "2026-12-17T16:29:43Z"
+"next": 50,
+"updated": "2026-12-23T18:46:52Z"
 }

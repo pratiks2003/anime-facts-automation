@@ -1332,6 +1332,164 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p51",
+"url": "https://sasapi-anime.com/images/story2/012/p_001.jpg",
+"source": "Official site",
+"h": "ffcfccfeecec4e4d",
+"label": "",
+"episode": 12,
+"size": [
+1100,
+619
+],
+"colour": true,
+"who": [],
+"what": "A winged bird flies closely past a dragon's armored head during a battle.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://sasapi-anime.com/images/story2/012/p_002.jpg",
+"source": "Official site",
+"h": "ccccc6c6e6c6c08e",
+"label": "",
+"episode": 12,
+"size": [
+1100,
+619
+],
+"colour": true,
+"who": [
+"Hoshizaki-san"
+],
+"what": "Hoshizaki-san looks up with a surprised and slightly flushed expression.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p53",
+"url": "https://sasapi-anime.com/images/story2/012/p_003.jpg",
+"source": "Official site",
+"h": "ecb0b0e14400068c",
+"label": "",
+"episode": 12,
+"size": [
+1100,
+619
+],
+"colour": true,
+"who": [
+"Magical Pink"
+],
+"what": "Magical Pink poses dynamically surrounded by a bright pink magical aura.",
+"shot": "action",
+"mood": "energetic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p54",
+"url": "https://sasapi-anime.com/images/story2/012/p_004.jpg",
+"source": "Official site",
+"h": "64c4441c19989894",
+"label": "",
+"episode": 12,
+"size": [
+1100,
+619
+],
+"colour": true,
+"who": [
+"Sasaki"
+],
+"what": "Sasaki looks forward with an intense, angry expression surrounded by green energy.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p55",
+"url": "https://sasapi-anime.com/images/story2/012/p_005.jpg",
+"source": "Official site",
+"h": "e2e6b5b43cc9ccd4",
+"label": "",
+"episode": 12,
+"size": [
+1100,
+619
+],
+"colour": true,
+"who": [
+"Kurosu"
+],
+"what": "A blonde boy and Kurosu stand next to each other outdoors in a forest.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p56",
+"url": "https://sasapi-anime.com/images/story2/012/p_006.jpg",
+"source": "Official site",
+"h": "d4e89296cc4c6d31",
+"label": "",
+"episode": 12,
+"size": [
+1100,
+619
+],
+"colour": true,
+"who": [],
+"what": "A pet bird flies forward above a glowing green magical summoning circle.",
+"shot": "action",
+"mood": "mystical",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1343,9 +1501,10 @@
 "Elsa Müller"
 ],
 "episodes": [
-11
+11,
+12
 ],
 "general": true,
-"next": 51,
-"updated": "2026-12-21T18:46:18Z"
+"next": 57,
+"updated": "2026-12-23T18:47:52Z"
 }

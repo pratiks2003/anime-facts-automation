@@ -1,0 +1,211 @@
+{
+  "anime": "Black Clover Season 2",
+  "from": "Liebe",
+  "to": "Richita",
+  "episode": 12,
+  "fetched_at": "2026-12-23T15:10:10.471869+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Liebe",
+        "voice": [
+          {
+            "point": "He speaks with open contempt toward devils and includes himself in that judgment.",
+            "evidence": "Because of his past and upbringings, Liebe declares all devils are scum with himself being no exception.",
+            "page": 1
+          },
+          {
+            "point": "He mocks stronger devils rather than showing deference.",
+            "evidence": "Liebe mockingly refers to another devil, Zagred, as his senior, while also ridiculing his brethren's loss with a sneer.",
+            "page": 1
+          },
+          {
+            "point": "He uses a distinct laugh.",
+            "evidence": "He has a unique way of laughing: ゲゲゲ.",
+            "page": 1
+          },
+          {
+            "point": "He threatens bluntly when cornered or angry.",
+            "evidence": "Liebe threatens to take all of Asta's body.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants a body tied to the grimoire.",
+            "evidence": "Liebe desires a physical body connected to the five-leaf clover grimoire.",
+            "page": 1
+          },
+          {
+            "point": "His life in the underworld left him hating devils.",
+            "evidence": "Liebe harbors a deep hatred for other devils due to the cruel torment he suffered every day of his life in the underworld",
+            "page": 1
+          },
+          {
+            "point": "Richita's death sharpens that hatred into revenge.",
+            "evidence": "When Lucifero killed her, Liebe was overcome with grief, which fueled his intense hatred for devils.",
+            "page": 2
+          },
+          {
+            "point": "He can return help when someone reaches him with trust.",
+            "evidence": "He is also capable of gratitude and reciprocation as seen when he declares it is his turn to help Asta achieve his dream",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Richita's love changed his view of himself and the world, even if he later covers that with hatred.",
+            "evidence": "Her love and kindness changes how he views himself and the world.",
+            "page": 2
+          },
+          {
+            "point": "He carries grief for Richita beneath his anger.",
+            "evidence": "a fact proven as Liebe is shown to feel hatred and sadness for others- a characteristic most likely born from the love Liebe received from Richita.",
+            "page": 1
+          }
+        ],
+        "quotes": [
+          {
+            "point": "ゲゲゲ",
+            "evidence": "He has a unique way of laughing: ゲゲゲ.",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Richita",
+        "voice": [
+          {
+            "point": "She speaks plainly and directly.",
+            "evidence": "Richita is a compassionate and straightforward woman. She says what is on her mind",
+            "page": 2
+          },
+          {
+            "point": "She does not hesitate to voice care through action.",
+            "evidence": "she perceived him as an injured child, rather than a devil.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "She helps a child in need even when that child is a devil.",
+            "evidence": "and does not hesitate to help a child in need, despite the fact that said child is a devil.",
+            "page": 2
+          },
+          {
+            "point": "She carries regret over leaving Asta behind.",
+            "evidence": "She feels regret for having to abandon her son Asta at Hage Village.",
+            "page": 2
+          },
+          {
+            "point": "Her body harms others, so she lives apart and makes painful choices to protect children.",
+            "evidence": "Richita is forced to live on the outskirts of a village due to her strange body that drains magic and lifeforce from others.",
+            "page": 2
+          },
+          {
+            "point": "She refuses to lose another child.",
+            "evidence": "Refusing to let another child go, Richita grabs onto Liebe and absorbs Lucifero's magic power.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She sees Liebe first as a hurt child, not a monster.",
+            "evidence": "When she first found Liebe, she perceived him as an injured child, rather than a devil.",
+            "page": 2
+          },
+          {
+            "point": "Her ordinary happiest life is being with her sons.",
+            "evidence": "Richita's favorite things were casual daily routines, Asta, and Liebe.",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "She finds him collapsed in the woods, brings him home, adopts him, and names him Liebe.",
+          "evidence": "She brings the devil back to her house and takes care of him, adopting him as her son and naming him Liebe.",
+          "page": 2
+        },
+        {
+          "point": "They live a light daily life together before Lucifero finds them.",
+          "evidence": "The pair live a carefree and fun-filled life together, until Lucifero discovers that there is a devil in the living world",
+          "page": 2
+        },
+        {
+          "point": "She protects him when Lucifero tries to take his body.",
+          "evidence": "Refusing to let another child go, Richita grabs onto Liebe and absorbs Lucifero's magic power.",
+          "page": 2
+        },
+        {
+          "point": "As she dies, she seals him into the grimoire to keep him safe.",
+          "evidence": "As she dies, she puts Liebe into the five-leaf clover grimoire so he can grow up safe from Lucifero.",
+          "page": 2
+        },
+        {
+          "point": "Her death leaves him grieving and turns his hatred toward devils into a mission.",
+          "evidence": "When Lucifero killed her, Liebe was overcome with grief, which fueled his intense hatred for devils.",
+          "page": 2
+        }
+      ],
+      "views": [
+        {
+          "point": "Richita sees Liebe as an injured child before she sees him as a devil.",
+          "evidence": "When she first found Liebe, she perceived him as an injured child, rather than a devil.",
+          "page": 2
+        },
+        {
+          "point": "Richita treats him as her son.",
+          "evidence": "After she rescued him, she adopted him and raised him as her son.",
+          "page": 2
+        },
+        {
+          "point": "Liebe is shaped by her love and kindness.",
+          "evidence": "Her love and kindness changes how he views himself and the world.",
+          "page": 2
+        },
+        {
+          "point": "Liebe's grief for her shows how deeply he loved her.",
+          "evidence": "When Lucifero killed her, Liebe was overcome with grief",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later material such as Richita being resurrected as a Paladin, later training and pact details with Asta, and season 2 article claims, because the pages indicate or imply events beyond the allowed anime point or give no clear timing."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://blackclover.fandom.com/wiki/Liebe",
+      "title": "Liebe (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://blackclover.fandom.com/wiki/Richita",
+      "title": "Richita (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Liebe",
+      "title": "Johan Liebert (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Richita",
+      "title": "Licita (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://www.yahoo.com/entertainment/tv/articles/black-clover-why-licita-left-143014721.html",
+      "title": "Black Clover: Why Licita Left Asta, Explained"
+    },
+    {
+      "n": 6,
+      "url": "https://www.soapcentral.com/anime/10-characters-who-will-steal-the-show-in-black-clover-season-2",
+      "title": "10 Characters Who Will Steal the Show in Black Clover Season 2"
+    }
+  ]
+}

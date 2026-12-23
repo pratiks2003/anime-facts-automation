@@ -2424,6 +2424,167 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p90",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000027/block/00000085/00000108.jpg",
+"source": "Official site",
+"h": "3028303010306848",
+"label": "",
+"episode": 12,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A blonde man with glasses and white coat looks forward with a neutral expression.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p91",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000027/block/00000085/00000109.jpg",
+"source": "Official site",
+"h": "800486b7b3b6e6e7",
+"label": "",
+"episode": 12,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "Nagisa Natsunagi lies on a hospital bed with her eyes closed.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p92",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000027/block/00000085/00000110.jpg",
+"source": "Official site",
+"h": "b68cccccccccccac",
+"label": "",
+"episode": 12,
+"size": [
+1500,
+844
+],
+"colour": false,
+"who": [
+"Siesta",
+"Kimihiko Kimizuka"
+],
+"what": "Siesta and Kimihiko Kimizuka stand side-by-side in a hallway.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p93",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000027/block/00000085/00000111.jpg",
+"source": "Official site",
+"h": "e0f060666eeaf0f0",
+"label": "",
+"episode": 12,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Charlotte Arisaka Anderson"
+],
+"what": "Charlotte Arisaka Anderson points a gun forward with a serious look.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p94",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000027/block/00000085/00000112.jpg",
+"source": "Official site",
+"h": "c0c0c888e0f0e4a6",
+"label": "",
+"episode": 12,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Siesta smiles warmly in a close-up shot.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p95",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000027/block/00000085/00000113.jpg",
+"source": "Official site",
+"h": "f878f1f3b3870704",
+"label": "",
+"episode": 12,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Koumori"
+],
+"what": "Koumori looks back with a slight smile.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -2436,9 +2597,10 @@
 ],
 "episodes": [
 10,
-11
+11,
+12
 ],
 "general": true,
-"next": 90,
-"updated": "2026-12-16T15:47:33Z"
+"next": 96,
+"updated": "2026-12-23T15:44:29Z"
 }

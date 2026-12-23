@@ -1225,14 +1225,15 @@
       "last_episode": 12,
       "last_aired_at": 1798029000,
       "finale": false,
-      "told_episode": 11,
-      "latest_facts": 5,
+      "told_episode": 12,
+      "latest_facts": 6,
       "beats": [
-        "Kimihiko and Siesta stop a hijacking",
-        "Their life becomes globe-trotting crime-solving",
-        "A year passes after her death",
-        "A new case reopens old wounds",
-        "The case connects murder and conspiracy to his dead partner"
+        "Hel appears in Nagisa's body",
+        "Hel's life is tied to Alicia's heart",
+        "A flashback reframes Hel's past",
+        "Hel and Siesta join forces against Betelgeuse",
+        "Hel rejects Seed and dies with him",
+        "Siesta survives, but Nagisa remains asleep"
       ],
       "adaptation": null
     },
@@ -4110,10 +4111,35 @@
       "show": "The Detective Is Already Dead Season 2",
       "episode": 12,
       "aired_at": 1798029000,
-      "tried_at": "2026-12-23T12:40:25+00:00"
+      "tried_at": "2026-12-23T12:40:25+00:00",
+      "searched_at": "2026-12-23T15:40:39+00:00",
+      "searches": 1,
+      "search_result": "found: vviptimes.com (found by Exa)",
+      "facts": [
+        "TDIA-033",
+        "TDIA-034",
+        "TDIA-035",
+        "TDIA-036",
+        "TDIA-037",
+        "TDIA-038"
+      ],
+      "url": "https://vviptimes.com/the-detective-is-already-dead-season-2-episode-12-exact-global-release-times-and-the-episode-11-reckoning/",
+      "source": "vviptimes.com (found by Exa)"
+    },
+    "211778:12": {
+      "show": "The World's Strongest Witch",
+      "episode": 12,
+      "aired_at": 1798030800,
+      "tried_at": "2026-12-23T15:40:39+00:00"
+    },
+    "176314:12": {
+      "show": "Sasaki and Peeps Season 2",
+      "episode": 12,
+      "aired_at": 1798030800,
+      "tried_at": "2026-12-23T15:40:39+00:00"
     }
   },
-  "updated_at": "2026-12-23T15:22:56+00:00",
+  "updated_at": "2026-12-23T15:40:39+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -4809,7 +4835,7 @@
     "205909:11": {
       "show": "Firefly Wedding",
       "episode": 11,
-      "tried_at": "2026-12-23T03:40:38+00:00",
+      "tried_at": "2026-12-23T15:40:39+00:00",
       "searched_at": "2026-12-20T06:40:29+00:00",
       "searches": 2,
       "chapters": "29,30",
@@ -4884,7 +4910,7 @@
     "235:1224": {
       "show": "Detective Conan",
       "episode": 1224,
-      "tried_at": "2026-12-23T03:40:38+00:00",
+      "tried_at": "2026-12-23T15:40:39+00:00",
       "searched_at": "2026-12-20T12:41:34+00:00",
       "searches": 2
     },
@@ -4964,7 +4990,7 @@
     "209872:12": {
       "show": "Ranma1/2 (2024) Season 3",
       "episode": 12,
-      "tried_at": "2026-12-23T01:29:10+00:00",
+      "tried_at": "2026-12-23T15:40:39+00:00",
       "searched_at": "2026-12-21T10:53:50+00:00",
       "searches": 2
     },
@@ -5074,9 +5100,9 @@
     "206949:12": {
       "show": "Nia Liston: The Merciless Maiden",
       "episode": 12,
-      "tried_at": "2026-12-23T01:29:10+00:00",
-      "searched_at": "2026-12-22T15:40:26+00:00",
-      "searches": 1,
+      "tried_at": "2026-12-23T15:40:39+00:00",
+      "searched_at": "2026-12-23T15:40:39+00:00",
+      "searches": 2,
       "facts": [],
       "url": "https://www.animenewsnetwork.com/encyclopedia/anime/episodes/2027-01-08",
       "source": "www.animenewsnetwork.com (found by Tavily)",
@@ -5121,22 +5147,36 @@
       "show": "The Detective Is Already Dead Season 2",
       "episode": 12,
       "tried_at": "2026-12-23T12:40:25+00:00"
+    },
+    "211778:12": {
+      "show": "The World's Strongest Witch",
+      "episode": 12,
+      "tried_at": "2026-12-23T15:40:39+00:00"
+    },
+    "176314:12": {
+      "show": "Sasaki and Peeps Season 2",
+      "episode": 12,
+      "tried_at": "2026-12-23T15:40:39+00:00"
     }
   },
   "last_run": {
-    "at": "2026-12-23T15:22:56+00:00",
-    "only": "Black Clover Season 2",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-23T15:40:39+00:00",
+    "only": null,
+    "ingested": {
+      "The Detective Is Already Dead Season 2 ep 12": 6
+    },
+    "searched": [
+      "The Detective Is Already Dead Season 2 ep 12: 6 facts from vviptimes.com (found by Exa)"
+    ],
     "search_budget": {
       "day": "2026-12-23",
-      "used": 6
+      "used": 8
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-23",
-    "used": 6
+    "used": 8
   },
   "bridges": {
     "updated_at": "2026-12-23T09:40:32+00:00",

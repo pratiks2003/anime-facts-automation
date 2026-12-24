@@ -1,0 +1,96 @@
+{
+  "anime": "The Apothecary Diaries Season 3",
+  "from": "Gyokuyou",
+  "to": "Jinshi",
+  "episode": 12,
+  "fetched_at": "2026-12-24T17:09:29.553697+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Gyokuyou",
+        "voice": [],
+        "core": [
+          {
+            "point": "She is marked out in the inner court by beauty, status, and having already borne the Emperor a child.",
+            "evidence": "Her red hair and green eyes distinguish her from the other consorts, that being part of the reasons she became the Emperor's favoured consort, having already given birth to a girl of his.",
+            "page": 1
+          },
+          {
+            "point": "She keeps her circle small on purpose and is careful about trust.",
+            "evidence": "Despite these circumstances, she is very careful of whom she keeps around so she has the smallest retinue of all the high consorts.",
+            "page": 1
+          },
+          {
+            "point": "By Season 3, her position has risen and changed court politics because her son is now crown prince.",
+            "evidence": "Gyokuyou is empress, and her son is the crown prince. It was announced at the New Year, and it reshapes the court.",
+            "page": 3
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      },
+      {
+        "name": "Jinshi",
+        "voice": [],
+        "core": [
+          {
+            "point": "He runs inner palace affairs from an official role presented as a eunuch.",
+            "evidence": "Jinshi is the eunuch in charge of the affairs of the inner palace.",
+            "page": 2
+          },
+          {
+            "point": "His beauty shapes how others see him, including women and men alike.",
+            "evidence": "He is described as having a face capable even of outshining the consorts in beauty, amazing women and men alike.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He cares about Maomao's opinion in a way he does not about others'.",
+            "evidence": "the one person who treats losing it as an upgrade is the one whose opinion he actually cares about.",
+            "page": 3
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [],
+      "views": [
+        {
+          "point": "Gyokuyou likely sees court life through trust and caution, so anyone near power is filtered by that instinct.",
+          "evidence": "she is very careful of whom she keeps around so she has the smallest retinue of all the high consorts.",
+          "page": 1
+        },
+        {
+          "point": "Jinshi is someone others first experience as beauty and rank before anything personal.",
+          "evidence": "He is described as having a face capable even of outshining the consorts in beauty, amazing women and men alike.",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-arc relationship claims, marriage talk, parentage assertions from comments, and any direct Gyokuyou-to-Jinshi interactions because the provided pages do not verify them onscreen by Episode 12."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://anilist.co/search/characters?search=Gyokuyou",
+      "title": "Gyokuyou (AniList)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Jinshi",
+      "title": "Jinshi (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://senpaivibes.com/apothecary-diaries-season-3-recap",
+      "title": "Apothecary Diaries Season 3 Recap: The Clue You Forgot"
+    },
+    {
+      "n": 4,
+      "url": "https://www.facebook.com/updateanimeind/posts/ini-dia-nih-anime-kusuriya-no-hitorigoto-3rd-season-the-apothecary-diaries-seaso/122245097732341128",
+      "title": "Update Anime Indonesia on Facebook: \"Ini dia nih 😂 Anime: Kusuriya no Hitorigoto 3rd Season (The Apothecary Diaries Season 3) Genre: Dram…\""
+    }
+  ]
+}

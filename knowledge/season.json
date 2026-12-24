@@ -147,7 +147,7 @@
         "episode": 12,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 12 Discussion",
         "replies": 19,
-        "views": 849,
+        "views": 850,
         "top": [
           "ABSOLUTE CINEMA!!! ALMOST CRIED!!!",
           "ABSOLUTE CINEMA is all i can say man. The opening song placement throughout the fight just made it wayyyy wayyyy better.",
@@ -208,10 +208,12 @@
       "fan_talk": {
         "episode": 26,
         "thread": "[Spoilers] The Exiled Heavy Knight Knows How to Game the System - Episode 26 Discussion ",
-        "replies": 1,
-        "views": 52,
+        "replies": 3,
+        "views": 67,
         "top": [
-          "I feel like this was done pretty well. There was the problem of the recaps and flashbacks. They were a bit much at times. It feels like it was aired specifically for TV and they ha"
+          "I feel like this was done pretty well. There was the problem of the recaps and flashbacks. They were a bit much at times. It feels like it was aired specifically for TV and they ha",
+          "Sticked to the end because I love RPGs, but God were those infinite fillers, recaps and flashbacks frustrating to watch. EVERY EPISODE... MULTIPLE TIMES PER. Jesus.",
+          "Definitely one of the shows I was most excited to watch each week of this season. I like the personalities and dynamics of the characters a lot, Studio Gohands made all of the comb"
         ]
       },
       "told_episode": 26,
@@ -509,7 +511,7 @@
         "episode": 11,
         "thread": "[Spoilers] Blue Box Season 2 – Episode 11 Discussion",
         "replies": 18,
-        "views": 263,
+        "views": 264,
         "top": [
           "Every single episode of this anime makes me want to have a relationship, but the fact that it won't even be similar to the one shown here... Just makes me feel sad sometimes.(Where",
           "I feel bad for Hina, I'm just gonna quote Kyo today. >It feels sad to let romance dictate your relationships",
@@ -566,11 +568,11 @@
       "fan_talk": {
         "episode": 13,
         "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 13 Discussion",
-        "replies": 9,
-        "views": 175,
+        "replies": 11,
+        "views": 191,
         "top": [
-          "And so ends one of the most interesting Roma series of recent times. More than a beautiful love story, it was a beautiful friendship story. The 4 boys addressed various common them",
           "Koucha Agasawa really knows how to write good characters with satisfying emotional and romantic closure. Confrontation with family felt a little rushed but overall great developmen",
+          "And so ends one of the most interesting Roma series of recent times. More than a beautiful love story, it was a beautiful friendship story. The 4 boys addressed various common them",
           "So much warmth in today's episode <33 I'm glad Agasawa sensei got both her works to be adapted so wonderfully! Will miss the characters dearly ( ,_,)",
           "It's... all over...",
           "Someone, please save this image and do that \"Absolute Cinema\" thing with it."
@@ -1376,7 +1378,7 @@
       "trending": 44,
       "score": 65,
       "episodes": 12,
-      "status": "RELEASING",
+      "status": "FINISHED",
       "season": "FALL 2026",
       "genres": [
         "Action",
@@ -4224,7 +4226,7 @@
       "tried_at": "2026-12-24T18:40:34+00:00"
     }
   },
-  "updated_at": "2026-12-24T18:43:50+00:00",
+  "updated_at": "2026-12-24T18:57:24+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -4920,7 +4922,7 @@
     "205909:11": {
       "show": "Firefly Wedding",
       "episode": 11,
-      "tried_at": "2026-12-24T06:40:25+00:00",
+      "tried_at": "2026-12-24T18:57:24+00:00",
       "searched_at": "2026-12-20T06:40:29+00:00",
       "searches": 2,
       "chapters": "29,30",
@@ -5075,7 +5077,7 @@
     "209872:12": {
       "show": "Ranma1/2 (2024) Season 3",
       "episode": 12,
-      "tried_at": "2026-12-24T06:40:25+00:00",
+      "tried_at": "2026-12-24T18:57:24+00:00",
       "searched_at": "2026-12-21T10:53:50+00:00",
       "searches": 2
     },
@@ -5185,7 +5187,7 @@
     "206949:12": {
       "show": "Nia Liston: The Merciless Maiden",
       "episode": 12,
-      "tried_at": "2026-12-24T06:40:25+00:00",
+      "tried_at": "2026-12-24T18:57:24+00:00",
       "searched_at": "2026-12-23T15:40:39+00:00",
       "searches": 2,
       "facts": [],
@@ -5250,14 +5252,14 @@
     "211778:12": {
       "show": "The World's Strongest Witch",
       "episode": 12,
-      "tried_at": "2026-12-24T06:40:25+00:00",
+      "tried_at": "2026-12-24T18:57:24+00:00",
       "searched_at": "2026-12-23T19:09:27+00:00",
       "searches": 1
     },
     "176314:12": {
       "show": "Sasaki and Peeps Season 2",
       "episode": 12,
-      "tried_at": "2026-12-24T06:40:25+00:00",
+      "tried_at": "2026-12-24T18:57:24+00:00",
       "searched_at": "2026-12-23T21:40:29+00:00",
       "searches": 1,
       "facts": [
@@ -5273,7 +5275,9 @@
     "213805:13": {
       "show": "The Ramparts of Ice Season 2",
       "episode": 13,
-      "tried_at": "2026-12-24T15:40:39+00:00"
+      "tried_at": "2026-12-24T15:40:39+00:00",
+      "searched_at": "2026-12-24T18:57:24+00:00",
+      "searches": 1
     },
     "211877:12": {
       "show": "My Girlfriend's Friend",
@@ -5286,7 +5290,8 @@
       "show": "The Exiled Heavy Knight Knows How to Game the System",
       "episode": 26,
       "searched_at": "2026-12-24T18:40:34+00:00",
-      "searches": 1
+      "searches": 1,
+      "tried_at": "2026-12-24T18:57:24+00:00"
     },
     "212503:12": {
       "show": "The Iceblade Sorcerer Shall Rule the World II",
@@ -5295,23 +5300,19 @@
     }
   },
   "last_run": {
-    "at": "2026-12-24T18:43:50+00:00",
+    "at": "2026-12-24T18:57:24+00:00",
     "only": null,
-    "ingested": {
-      "The Exiled Heavy Knight Knows How to Game the System ep 26": 6
-    },
-    "searched": [
-      "The Exiled Heavy Knight Knows How to Game the System ep 26: 6 facts from gamefaqs.gamespot.com (found by Exa)"
-    ],
+    "ingested": {},
+    "searched": [],
     "search_budget": {
       "day": "2026-12-24",
-      "used": 8
+      "used": 9
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-24",
-    "used": 8
+    "used": 9
   },
   "bridges": {
     "updated_at": "2026-12-24T06:40:25+00:00",

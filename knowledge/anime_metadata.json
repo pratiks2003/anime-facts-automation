@@ -822,6 +822,18 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "My Girlfriend's Friend",
+      "aliases": [
+        "Kanojo no Tomodachi"
+      ],
+      "anilist_id": 211877,
+      "knowledge_file": "my_girlfriend_s_friend.jsonl",
+      "id_prefix": "MGSF",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

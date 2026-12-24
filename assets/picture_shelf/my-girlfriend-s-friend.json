@@ -1,0 +1,127 @@
+{
+"anime": "My Girlfriend's Friend",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/E-stx_wwVSs/maxres1.jpg",
+"source": "AniList",
+"h": "98181838180c4c4c",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Tomoko Yoshioka",
+"Takeru Hidaka"
+],
+"what": "Tomoko Yoshioka and Takeru Hidaka are standing together indoors, looking thoughtfully towards the side.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.28
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/E-stx_wwVSs/maxres2.jpg",
+"source": "AniList",
+"h": "2e2a32f060f0b296",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Tomoko Yoshioka"
+],
+"what": "Tomoko Yoshioka has tears welling up in her red eyes with a serious expression.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/E-stx_wwVSs/maxres3.jpg",
+"source": "AniList",
+"h": "472b3b3132724edc",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Kaori Koga"
+],
+"what": "Kaori Koga looks forward with a soft, gentle smile and glowing green eyes.",
+"shot": "close-up",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/E-stx_wwVSs/maxresdefault.jpg",
+"source": "AniList",
+"h": "dedfbfb7b33bbabe",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Kaori Koga"
+],
+"what": "Kaori Koga stands wearing a beige sweater with Japanese promotional text at the bottom.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.35
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Tomoko Yoshioka",
+"Kaori Koga",
+"Takeru Hidaka",
+"Kaori no Haha",
+"Miyuki"
+],
+"episodes": [
+12
+],
+"general": true,
+"next": 5,
+"updated": "2026-12-24T15:43:07Z"
+}

@@ -1550,6 +1550,56 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p62",
+"url": "https://static.wikia.nocookie.net/the-ramparts-of-ice/images/0/0e/The_Ramparts_of_Ice_S02_Key_Visual.webp/revision/latest?cb=20260827132458",
+"source": "Fan wiki",
+"h": "b296070b5be7c763",
+"label": "",
+"episode": 13,
+"size": [
+1436,
+2030
+],
+"colour": true,
+"who": [],
+"what": "Students sit at their desks in a classroom.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p63",
+"url": "https://static.wikia.nocookie.net/the-ramparts-of-ice/images/2/28/The_Ramparts_of_Ice_S02_Teaser_Visual.webp/revision/latest?cb=20260709142152",
+"source": "Fan wiki",
+"h": "e48c109c8e0e8408",
+"label": "",
+"episode": 13,
+"size": [
+1436,
+2030
+],
+"colour": true,
+"who": [],
+"what": "Collage of different character moments against a sunset sky.",
+"shot": "",
+"mood": "calm",
+"period": "",
+"quality": "collage",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1562,9 +1612,10 @@
 ],
 "episodes": [
 11,
-12
+12,
+13
 ],
 "general": true,
-"next": 62,
-"updated": "2026-12-17T18:06:38Z"
+"next": 64,
+"updated": "2026-12-24T15:42:45Z"
 }

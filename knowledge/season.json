@@ -90,7 +90,7 @@
         "episode": 12,
         "thread": "[Spoilers] The Apothecary Diaries Season 3 - Episode 12 Discussion ",
         "replies": 100,
-        "views": 2947,
+        "views": 2951,
         "top": [
           "Ah-duo is like:",
           "it's not social media, Shinji is disgusting, a borderline rapist all the way, always was, always will be, and their relationship is toxic af, not romantic at all, plainly disgustin",
@@ -147,7 +147,7 @@
         "episode": 12,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 12 Discussion",
         "replies": 19,
-        "views": 842,
+        "views": 844,
         "top": [
           "ABSOLUTE CINEMA!!! ALMOST CRIED!!!",
           "ABSOLUTE CINEMA is all i can say man. The opening song placement throughout the fight just made it wayyyy wayyyy better.",
@@ -185,7 +185,7 @@
       "trending": 37,
       "score": 68,
       "episodes": 26,
-      "status": "RELEASING",
+      "status": "FINISHED",
       "season": "SUMMER 2026",
       "genres": [
         "Action",
@@ -200,24 +200,11 @@
         "Carlos",
         "Reiss"
       ],
-      "next_episode": 26,
-      "next_airing_at": 1798125960,
-      "last_episode": 25,
-      "last_aired_at": 1797521160,
-      "finale": false,
-      "fan_talk": {
-        "episode": 25,
-        "thread": "[Spoilers] The Exiled Heavy Knight Knows How to Game the System - Episode 25 Discussion",
-        "replies": 6,
-        "views": 189,
-        "top": [
-          "Yeah I have to agree, the pacing on this ep was abysmal. If they did a cut of this and removed the fluff, this anime wouldn't be half bad.",
-          "I dozed off, glad I saw your comment so there's no need to go back to rewatch anything.",
-          "Bruh we can just literally watch the OP and that's the episode right there.",
-          "You can play it on 3x speed abd nit miss a thing, this pacing is horrendous",
-          "Wild. I found this episode to be pretty great. Stakes were set up better than the Patchwork, the team is finally cohering into a single unit with all the relationship drama from be"
-        ]
-      },
+      "next_episode": null,
+      "next_airing_at": null,
+      "last_episode": 26,
+      "last_aired_at": 1798125960,
+      "finale": true,
       "told_episode": 25,
       "latest_facts": 6,
       "beats": [
@@ -387,7 +374,7 @@
         "episode": 11,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 11 Discussion",
         "replies": 13,
-        "views": 529,
+        "views": 530,
         "top": [
           "peak, but man season's ending next week :(",
           "I want to emphasize just how much the Kotobuki family adds to the humor and fun of the anime! Then, Komaro became my favorite “mascot”—to the point where getting a Komaro plushie b",
@@ -453,7 +440,7 @@
         "episode": 12,
         "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 12 Discussion",
         "replies": 14,
-        "views": 367,
+        "views": 370,
         "top": [
           "Kazuma's voice actor for the slime is absolutely perfect. its felt like crossover event just kazuma and rain arguing with each other",
           "~~~ MOGU MOGU MOGU / 10 ~~~",
@@ -473,68 +460,6 @@
         "Rein and Mirabelle face the monster together"
       ],
       "adaptation": "anime vs manga: 2 verified changes for ep 11"
-    },
-    {
-      "anilist_id": 159042,
-      "name": "Reincarnated as a Sword Season 2",
-      "aliases": [
-        "Reincarnated as a Sword Season 2",
-        "Tensei Shitara Ken Deshita 2nd Season",
-        "Reincarnated as a Sword II",
-        "I Became the Sword by Transmigrating 2",
-        "TenKen 2",
-        "ซวยเหลือหลาย เกิดใหม่กลายเป็นดาบ ภาค 2",
-        "TENKEN - Reincarnato in una spada"
-      ],
-      "url": "https://anilist.co/anime/159042",
-      "popularity": 61698,
-      "trending": 41,
-      "score": 75,
-      "episodes": 12,
-      "status": "FINISHED",
-      "season": "FALL 2026",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "source": "LIGHT_NOVEL",
-      "characters": [
-        "Fran",
-        "Shishou",
-        "Urushi",
-        "Jean du Vix",
-        "Stephan",
-        "Lich"
-      ],
-      "next_episode": null,
-      "next_airing_at": null,
-      "last_episode": 12,
-      "last_aired_at": 1797435000,
-      "finale": true,
-      "fan_talk": {
-        "episode": 12,
-        "thread": "[Spoilers] Reincarnated as a Sword Season 2 - Episode 12 Discussion",
-        "replies": 8,
-        "views": 352,
-        "top": [
-          "Fran making friends is wonderful, but Fran punching her sword so hard her hand hurts so that she can hug him and make sure he knows he's the best sword-teacher around was the best.",
-          "The first arc of S2 was not my favorite but the anime version was still better than the novels. In the novels it was just \"random mob enemy appears, Fran defeats it, repeat ad naus",
-          "I hope we don't have to wait 3 years for S3.",
-          "I'm on Fran's side, curry is the best dish in the world, be it Japanese, Indian, Thai, any country really. I really hope we get a season 3 since it says \"to be continued\". A number",
-          "I love Fran, such a fun show"
-        ]
-      },
-      "told_episode": 12,
-      "latest_facts": 5,
-      "beats": [
-        "Season opening is described as uneven",
-        "The latter half improved momentum",
-        "Episode 12 is treated as the ending",
-        "The ending leaves room for continuation",
-        "The finish feels ambiguous"
-      ],
-      "adaptation": null
     },
     {
       "anilist_id": 189123,
@@ -629,13 +554,15 @@
       "last_episode": 13,
       "last_aired_at": 1798124160,
       "finale": true,
-      "told_episode": 12,
-      "latest_facts": 4,
+      "told_episode": 13,
+      "latest_facts": 6,
       "beats": [
-        "Koyuki and Minato grow closer",
-        "Yota confesses to Miki",
-        "Some feelings are spoken while others stay hidden",
-        "The relationships become more complicated"
+        "Koyuki becomes afraid of her feelings",
+        "Minato misreads Koyuki and turns to Momoka",
+        "Yota's confession changes Miki",
+        "Miki realizes romantic feelings for Yota",
+        "Yota keeps their bond as friends",
+        "The episode ends on uncertainty for the four students"
       ],
       "adaptation": null
     },
@@ -679,7 +606,7 @@
         "episode": 12,
         "thread": "[Spoilers] Tokyo Revengers: War of the Three Titans Arc - Episode 12 Discussion",
         "replies": 5,
-        "views": 103,
+        "views": 104,
         "top": [
           "Bruh this story is pretty weird and cringe now... The dark impulse is because she broke his toy...",
           "What do you mean this is \"finishing\" in one episode? This is the last season? Also damn bruh Mikey needs to go like asap."
@@ -2027,6 +1954,50 @@
         "Rufus and the King trap the Count",
         "The case ends with punishment and recovery",
         "Pia and Rufus marry and fulfill their bet"
+      ],
+      "adaptation": null
+    },
+    {
+      "anilist_id": 211877,
+      "name": "My Girlfriend's Friend",
+      "aliases": [
+        "My Girlfriend's Friend",
+        "Kanojo no Tomodachi"
+      ],
+      "url": "https://anilist.co/anime/211877",
+      "popularity": 16877,
+      "trending": 4,
+      "score": 47,
+      "episodes": 12,
+      "status": "FINISHED",
+      "season": "FALL 2026",
+      "genres": [
+        "Drama",
+        "Ecchi",
+        "Romance"
+      ],
+      "source": "MANGA",
+      "characters": [
+        "Tomoko Yoshioka",
+        "Kaori Koga",
+        "Takeru Hidaka",
+        "Kaori no Haha",
+        "Miyuki"
+      ],
+      "next_episode": null,
+      "next_airing_at": null,
+      "last_episode": 12,
+      "last_aired_at": 1797782700,
+      "finale": true,
+      "told_episode": 12,
+      "latest_facts": 6,
+      "beats": [
+        "Sato stays cold toward Oshio after the haunted house incident",
+        "Oshio realizes he upset Sato but does not know why",
+        "Sato's father pushes them to talk over pancakes",
+        "Oshio explains why he fell for Sato",
+        "They clear up the misunderstanding and go to the festival together",
+        "The episode ends with them still holding hands and meeting Suna"
       ],
       "adaptation": null
     }
@@ -4163,9 +4134,56 @@
       ],
       "url": "https://vviptimes.com/a-returners-magic-should-be-special-season-2-episode-12-finale-time-recap/",
       "source": "vviptimes.com (found by Exa)"
+    },
+    "180136:26": {
+      "show": "The Exiled Heavy Knight Knows How to Game the System",
+      "episode": 26,
+      "aired_at": 1798125960,
+      "tried_at": "2026-12-24T15:40:39+00:00"
+    },
+    "213805:13": {
+      "show": "The Ramparts of Ice Season 2",
+      "episode": 13,
+      "aired_at": 1798124160,
+      "tried_at": "2026-12-24T15:40:39+00:00",
+      "facts": [
+        "TROI-017",
+        "TROI-018",
+        "TROI-019",
+        "TROI-020",
+        "TROI-021",
+        "TROI-022"
+      ],
+      "url": "https://the-ramparts-of-ice.fandom.com/wiki/The_Ramparts_of_Ice_Season_2",
+      "source": "fan wiki"
+    },
+    "211877:12": {
+      "show": "My Girlfriend's Friend",
+      "episode": 12,
+      "aired_at": 1797782700,
+      "tried_at": "2026-12-24T15:40:39+00:00",
+      "searched_at": "2026-12-24T15:40:39+00:00",
+      "searches": 1,
+      "search_result": "found: www.youtube.com (found by Tavily)",
+      "facts": [
+        "MGSF-001",
+        "MGSF-002",
+        "MGSF-003",
+        "MGSF-004",
+        "MGSF-005",
+        "MGSF-006"
+      ],
+      "url": "https://www.youtube.com/watch?v=c0h3HZopkJA",
+      "source": "www.youtube.com (found by Tavily)"
+    },
+    "211877:11": {
+      "show": "My Girlfriend's Friend",
+      "episode": 11,
+      "aired_at": 1797177900,
+      "tried_at": "2026-12-24T15:40:39+00:00"
     }
   },
-  "updated_at": "2026-12-24T15:08:06+00:00",
+  "updated_at": "2026-12-24T15:40:39+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -4854,7 +4872,7 @@
     "212503:11": {
       "show": "The Iceblade Sorcerer Shall Rule the World II",
       "episode": 11,
-      "tried_at": "2026-12-24T01:35:06+00:00",
+      "tried_at": "2026-12-24T15:40:39+00:00",
       "searched_at": "2026-12-19T09:26:46+00:00",
       "searches": 2
     },
@@ -4943,7 +4961,7 @@
     "195571:11": {
       "show": "The Vermilion Mask",
       "episode": 11,
-      "tried_at": "2026-12-24T01:35:06+00:00",
+      "tried_at": "2026-12-24T15:40:39+00:00",
       "searched_at": "2026-12-20T21:40:32+00:00",
       "searches": 2
     },
@@ -4957,7 +4975,7 @@
     "180894:12": {
       "show": "Romelia War Chronicle",
       "episode": 12,
-      "tried_at": "2026-12-24T01:35:06+00:00",
+      "tried_at": "2026-12-24T15:40:39+00:00",
       "searched_at": "2026-12-21T06:40:42+00:00",
       "searches": 2,
       "facts": [],
@@ -5009,7 +5027,7 @@
     "202250:12": {
       "show": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
       "episode": 12,
-      "tried_at": "2026-12-24T01:35:06+00:00",
+      "tried_at": "2026-12-24T15:40:39+00:00",
       "searched_at": "2026-12-21T09:40:21+00:00",
       "searches": 2
     },
@@ -5208,22 +5226,43 @@
       "url": "https://www.achriom.com/blog/fall-2026-anime-where-the-manga-picks-up/",
       "source": "www.achriom.com (found by Exa)",
       "changes": 0
+    },
+    "213805:13": {
+      "show": "The Ramparts of Ice Season 2",
+      "episode": 13,
+      "tried_at": "2026-12-24T15:40:39+00:00"
+    },
+    "211877:12": {
+      "show": "My Girlfriend's Friend",
+      "episode": 12,
+      "tried_at": "2026-12-24T15:40:39+00:00",
+      "searched_at": "2026-12-24T15:40:39+00:00",
+      "searches": 1
+    },
+    "180136:26": {
+      "show": "The Exiled Heavy Knight Knows How to Game the System",
+      "episode": 26
     }
   },
   "last_run": {
-    "at": "2026-12-24T15:08:06+00:00",
-    "only": "The Apothecary Diaries Season 3",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-24T15:40:39+00:00",
+    "only": null,
+    "ingested": {
+      "The Ramparts of Ice Season 2 ep 13": 6,
+      "My Girlfriend's Friend ep 12": 6
+    },
+    "searched": [
+      "My Girlfriend's Friend ep 12: 6 facts from www.youtube.com (found by Tavily)"
+    ],
     "search_budget": {
       "day": "2026-12-24",
-      "used": 4
+      "used": 6
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-24",
-    "used": 4
+    "used": 6
   },
   "bridges": {
     "updated_at": "2026-12-24T06:40:25+00:00",

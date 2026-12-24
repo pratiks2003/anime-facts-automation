@@ -1,0 +1,178 @@
+{
+  "anime": "Tokyo Revengers: War of the Three Titans Arc",
+  "from": "Takashi Mitsuya",
+  "to": "Ken Ryuuguji",
+  "episode": 12,
+  "fetched_at": "2026-12-24T12:44:10.677929+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Takashi Mitsuya",
+        "voice": [],
+        "core": [
+          {
+            "point": "He keeps himself steady and lifts the group instead of escalating things.",
+            "evidence": "Mitsuya is a calm, levelheaded person who once served as the main source of positivity in Tokyo Manji Gang.",
+            "page": 1
+          },
+          {
+            "point": "He avoids fights when he can, but he will fight to protect people he cares about.",
+            "evidence": "Mitsuya is a pacifist, preferring to not get into an altercation if possible, but at the same time, will not hesitate to fight to protect what is dear to him.",
+            "page": 1
+          },
+          {
+            "point": "He carries family responsibility early and acts like a parent at home.",
+            "evidence": "He cares for his two younger sisters, Luna and Mana, acting as a parental figure for them since their mother is rarely at home due to work.",
+            "page": 1
+          },
+          {
+            "point": "He wants a future in design, and making things matters to how he sees himself.",
+            "evidence": "His dream is to be a designer.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He mirrors Draken enough that their bond is marked on both their bodies, not spoken out.",
+            "evidence": "He and Draken are named \"The Twin Dragons of Toman\" due to both of them sharing the same tattoo that Mitsuya tagged on a wall.",
+            "page": 1
+          },
+          {
+            "point": "Draken is part of his earliest circle, which suggests trust he does not need to announce.",
+            "evidence": "He is a childhood friend of Draken.",
+            "page": 3
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Ken Ryuguji",
+        "voice": [],
+        "core": [
+          {
+            "point": "He is wild on the surface, but he makes hard calls based on responsibility.",
+            "evidence": "Draken is quite the wild individual but also has very serious and stern nature.",
+            "page": 2
+          },
+          {
+            "point": "He hates arrogance and looks down on people he judges as lesser.",
+            "evidence": "He is rude to those he considers beneath him and makes it clear he does not like them.",
+            "page": 2
+          },
+          {
+            "point": "He is the mature counterweight in leadership and pushes the right thing over impulse.",
+            "evidence": "Unlike Mikey, Draken is the more mature and logical of the two.",
+            "page": 2
+          },
+          {
+            "point": "He cares through action, not confession, and goes out of his way for people he loves.",
+            "evidence": "He hates overtly showing affection to the ones he cares about but will go to great lengths to take care of Mikey.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He treats Mitsuya as someone from childhood, part of his real home rather than just the gang.",
+            "evidence": "He is a childhood friend of Draken.",
+            "page": 3
+          },
+          {
+            "point": "Their shared dragon mark suggests closeness he would express through symbols and history, not words.",
+            "evidence": "He and Draken are named \"The Twin Dragons of Toman\" due to both of them sharing the same tattoo that Mitsuya tagged on a wall.",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They are both founding members of Toman.",
+          "evidence": "is a founding member and the of the Tokyo Manji Gang.",
+          "page": 1
+        },
+        {
+          "point": "They are linked as the Twin Dragons because they share the same dragon tattoo.",
+          "evidence": "He and Draken are named \"The Twin Dragons of Toman\" due to both of them sharing the same tattoo that Mitsuya tagged on a wall.",
+          "page": 1
+        },
+        {
+          "point": "They knew each other from childhood, not just from gang life.",
+          "evidence": "He is a childhood friend of Draken.",
+          "page": 3
+        },
+        {
+          "point": "Mitsuya met Draken after running away from home and seeing a dragon pattern on a wall.",
+          "evidence": "One day, on an unusual event, Mitsuya fled from his home, leaving his sisters alone. That time, when he was alone, he saw an unusual pattern on a wall without realizing that somebody was closely observing him. It was Ken Ryuguji aka Draken.",
+          "page": 5
+        },
+        {
+          "point": "Draken fed Mitsuya when he was hungry, and that meeting turned into a bond.",
+          "evidence": "realizing that Draken offered him food. As Mitsuya was hungry, he accepted Draken’s offer and ate to his fill.",
+          "page": 5
+        },
+        {
+          "point": "Mitsuya changed his look after meeting Draken and took on a matching tattoo.",
+          "evidence": "After meeting Draken he changed his hairstyle and got a braid (Chapter 122). Table of Contents He, at that moment, also got a tattoo mirroring those of Draken on the side of his head.",
+          "page": 5
+        }
+      ],
+      "views": [
+        {
+          "point": "Mitsuya sees Draken as a person he grew up with and patterned himself alongside.",
+          "evidence": "After meeting Draken he changed his hairstyle and got a braid (Chapter 122). Table of Contents He, at that moment, also got a tattoo mirroring those of Draken on the side of his head.",
+          "page": 5
+        },
+        {
+          "point": "Mitsuya and Draken are framed as a matched pair inside Toman, not separate presences.",
+          "evidence": "He and Draken are named \"The Twin Dragons of Toman\" due to both of them sharing the same tattoo that Mitsuya tagged on a wall.",
+          "page": 1
+        },
+        {
+          "point": "Draken took Mitsuya in with practical care when they first met.",
+          "evidence": "realizing that Draken offered him food. As Mitsuya was hungry, he accepted Draken’s offer and ate to his fill.",
+          "page": 5
+        },
+        {
+          "point": "Draken appears in Mitsuya's history as someone close enough to become part of his identity.",
+          "evidence": "It was Ken Ryuguji aka Draken. At that moment, he met Draken (Chapter 122).",
+          "page": 5
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out post-episode 12 material such as Brahman, adult futures, chapter-numbered events from later arcs, later cast announcements, rankings, and anything whose timing could not be confirmed from these pages."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://tokyorevengers.fandom.com/wiki/Takashi_Mitsuya",
+      "title": "Takashi Mitsuya (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://tokyorevengers.fandom.com/wiki/Ken_Ryuguji",
+      "title": "Ken Ryuguji (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Takashi%20Mitsuya",
+      "title": "Takashi Mitsuya (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Ken%20Ryuuguji",
+      "title": "Ken Ryuuguji (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://quotetheanime.com/tokyo-revengers/takashi-mitsuya-wiki",
+      "title": "Takashi Mitsuya | Tokyo Revengers Wiki (INFO) - QTA"
+    },
+    {
+      "n": 6,
+      "url": "https://www.youtube.com/watch?v=YgZ0M470sYg",
+      "title": "Tokyo Revengers War of the Three Titans Arc First Trailer!"
+    }
+  ]
+}

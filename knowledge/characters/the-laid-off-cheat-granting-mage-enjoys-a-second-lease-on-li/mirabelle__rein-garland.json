@@ -1,0 +1,139 @@
+{
+"anime": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+"from": "Mirabelle",
+"to": "Rein Garland",
+"episode": 12,
+"fetched_at": "2026-12-24T10:09:21.970985+00:00",
+"file": {
+"characters": [
+{
+"name": "Mirabelle",
+"voice": [],
+"core": [
+{
+"point": "She enters the story carrying a painful past.",
+"evidence": "He soon joins forces with Lily, Margaret and Mirabelle, each carrying their own painful past.",
+"page": 2
+},
+{
+"point": "She is an assassin who was hired to kill Rein and Lily.",
+"evidence": "Mirabelle, an assassin hired to kill Rein and Lily by Cornelius, fights alongside them there",
+"page": 3
+},
+{
+"point": "She leaves assassination behind after that fight.",
+"evidence": "Mirabelle, an assassin hired to kill Rein and Lily by Cornelius, fights alongside them there and afterwards gives up assassination to join the guild.",
+"page": 3
+},
+{
+"point": "She was raised by the Mother of Assassins, which ties her to that former life.",
+"evidence": "Among those he encounters is Mirabelle, an assassin raised by the Mother of Assassins, who eventually leaves her former life behind and joins Blue Crystals.",
+"page": 3
+}
+],
+"unsaid": [
+{
+"point": "Fighting beside Rein before quitting assassination suggests a shift from target to ally she would not say plainly.",
+"evidence": "Mirabelle, an assassin hired to kill Rein and Lily by Cornelius, fights alongside them there and afterwards gives up assassination to join the guild.",
+"page": 3
+}
+],
+"quotes": []
+},
+{
+"name": "Rein Garland",
+"voice": [],
+"core": [
+{
+"point": "Being expelled by his guild pushes him into a second life as an adventurer.",
+"evidence": "After being expelled from his guild, enhancement mage Rein retrieves the power he previously granted to their equipment and sets off as an adventurer.",
+"page": 2
+},
+{
+"point": "He feels betrayed by companions he trusted.",
+"evidence": "Feeling betrayed by the people he regarded as his companions, Rein recollects the enchantments on their gear and recovers his accumulated bonus points.",
+"page": 3
+},
+{
+"point": "He carries responsibility for others' survival in battle.",
+"evidence": "みんなの防具はもう限界だ。俺が失敗すればみんなが死ぬ。",
+"page": 2
+},
+{
+"point": "His unusual gift is reclaiming and reusing the power he placed into equipment.",
+"evidence": "Rein is unusual in that he can withdraw abnormally large amount of points he has already granted and reuse them elsewhere",
+"page": 3
+}
+],
+"unsaid": [
+{
+"point": "He acts from fear of failing others and getting them killed, which he is unlikely to say directly outside battle.",
+"evidence": "みんなの防具はもう限界だ。俺が失敗すればみんなが死ぬ。",
+"page": 2
+}
+],
+"quotes": [
+{
+"point": "みんなの防具はもう限界だ。俺が失敗すればみんなが死ぬ。",
+"evidence": "みんなの防具はもう限界だ。俺が失敗すればみんなが死ぬ。",
+"page": 2
+}
+]
+}
+],
+"pair": {
+"moments": [
+{
+"point": "Mirabelle is hired to kill Rein and Lily.",
+"evidence": "Mirabelle, an assassin hired to kill Rein and Lily by Cornelius",
+"page": 3
+},
+{
+"point": "At the ruins, Mirabelle fights alongside Rein instead.",
+"evidence": "Mirabelle, an assassin hired to kill Rein and Lily by Cornelius, fights alongside them there",
+"page": 3
+},
+{
+"point": "After that, she gives up assassination and joins the guild Rein is part of.",
+"evidence": "and afterwards gives up assassination to join the guild.",
+"page": 3
+},
+{
+"point": "The trailer groups Rein and Mirabelle as allies traveling together.",
+"evidence": "He soon joins forces with Lily, Margaret and Mirabelle, each carrying their own painful past.",
+"page": 2
+}
+],
+"views": [
+{
+"point": "Mirabelle first sees Rein as a target under a contract, then as someone she can stand beside.",
+"evidence": "Mirabelle, an assassin hired to kill Rein and Lily by Cornelius, fights alongside them there and afterwards gives up assassination to join the guild.",
+"page": 3
+},
+{
+"point": "Rein sees Mirabelle as someone he can join forces with despite her past.",
+"evidence": "He soon joins forces with Lily, Margaret and Mirabelle, each carrying their own painful past.",
+"page": 2
+}
+]
+},
+"cut_for_spoilers": "I left out later manga and novel material after Mirabelle joins the guild, plus broader THUG, dragon, and political arcs, because the pages do not make clear what the anime had shown by episode 12."
+},
+"pages": [
+{
+"n": 1,
+"url": "https://anilist.co/search/characters?search=Mirabelle",
+"title": "Aiko Senoo (AniList)"
+},
+{
+"n": 2,
+"url": "https://www.youtube.com/watch?v=P00ZQkCYUn0",
+"title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Anime Trailer"
+},
+{
+"n": 3,
+"url": "https://en.wikipedia.org/wiki/The_Laid-Off_Cheat-Granting_Mage_Enjoys_a_Second_Lease_on_Life",
+"title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life"
+}
+]
+}

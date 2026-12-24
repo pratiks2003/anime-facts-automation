@@ -1,0 +1,190 @@
+{
+  "anime": "The Apothecary Diaries Season 3",
+  "from": "Ah-Duo",
+  "to": "Jinshi",
+  "episode": 12,
+  "fetched_at": "2026-12-24T02:49:34.457090+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Ah-Duo",
+        "voice": [
+          {
+            "point": "She presents herself with restraint and austerity rather than warmth in public.",
+            "evidence": "She is very spartan on the outside yet has a motherly side to her.",
+            "page": 1
+          },
+          {
+            "point": "Her inner thoughts frame people through courtly metaphor, calling a partner choice a \"flower.\"",
+            "evidence": "As Ah-Duo quietly wonders which “flower” her son will eventually choose,",
+            "page": 3
+          }
+        ],
+        "core": [
+          {
+            "point": "She is bound to the palace and the emperor by old ties from childhood.",
+            "evidence": "She was the current Emperor's milk sibling and childhood crush, being just a year older than him.",
+            "page": 1
+          },
+          {
+            "point": "She carries lasting grief from giving birth young and losing the child.",
+            "evidence": "She became the previous Emperor's consort and gave birth to his child at 18, who was stillborn.",
+            "page": 1
+          },
+          {
+            "point": "She lives with the bodily cost of that loss and the status it froze her into.",
+            "evidence": "The ordeal made her infertile, but circumstances between her and the royal family allowed her to keep her position as a High Consort.",
+            "page": 1
+          },
+          {
+            "point": "Her concern centers on Jinshi's future and whom he will choose.",
+            "evidence": "As Ah-Duo quietly wonders which “flower” her son will eventually choose,",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She thinks of Jinshi as her son, even while court roles conceal that bond.",
+            "evidence": "Ah-Duo and Empress Dowager Anshi switched their newborn sons, meaning Jinshi is actually the biological child of Ah-Duo and the Emperor",
+            "page": 3
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Jinshi",
+        "voice": [
+          {
+            "point": "He maintains a court persona instead of speaking plainly when emotions run high.",
+            "evidence": "Jinshi drops his usual Imperial Brother act, pins Maomao down, and kisses her out of jealousy and desperation.",
+            "page": 3
+          },
+          {
+            "point": "He hides intent behind playful or indirect wording, turning feelings into a game.",
+            "evidence": "Jinshi wants to know how to defeat an opponent in a battle of “mind games.”",
+            "page": 3
+          },
+          {
+            "point": "His social presence is disarming; beauty does part of the talking before he does.",
+            "evidence": "He is described as having a face capable even of outshining the consorts in beauty, amazing women and men alike.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He is drawn to sharp minds and lively behavior, which is why Maomao catches his attention.",
+            "evidence": "has taken an interest to Maomao's intelligence and active demeanor.",
+            "page": 2
+          },
+          {
+            "point": "He struggles to control jealousy and fear after seeing Maomao with another man and in danger.",
+            "evidence": "It is clear from the beginning that he is struggling to control his emotions.",
+            "page": 3
+          },
+          {
+            "point": "He wants Maomao enough that her suggestion he marry someone else makes him lose his temper.",
+            "evidence": "When she casually suggests that he marry Lishu now that it is clear they are not related by blood, Jinshi finally loses his temper.",
+            "page": 3
+          },
+          {
+            "point": "He is burdened by uncertainty over bloodline and what it means for his future.",
+            "evidence": "The question of his royal bloodline and future clan status adds even more weight to his complicated relationship with Maomao.",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He wants Maomao in a way that comes out as jealousy, not confession.",
+            "evidence": "Jinshi drops his usual Imperial Brother act, pins Maomao down, and kisses her out of jealousy and desperation.",
+            "page": 3
+          },
+          {
+            "point": "He seeks advice after she turns his move back on him, showing he feels outmatched by her.",
+            "evidence": "Still embarrassed by what happened, Jinshi tries to get advice from a nervous Basen",
+            "page": 3
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "By this point, he has already taken interest in her mind and energy.",
+          "evidence": "has taken an interest to Maomao's intelligence and active demeanor.",
+          "page": 2
+        },
+        {
+          "point": "Episode 12 builds to their most intense clash so far rather than a romantic payoff.",
+          "evidence": "the Cour 1 finale focuses less on solving mysteries and more on the emotions behind them.",
+          "page": 3
+        },
+        {
+          "point": "After the lion incident, he finds her alone in the garden at night.",
+          "evidence": "However, Jinshi soon finds her under the night sky.",
+          "page": 3
+        },
+        {
+          "point": "She tells him to marry Lishu, and that pushes him into open anger.",
+          "evidence": "When she casually suggests that he marry Lishu now that it is clear they are not related by blood, Jinshi finally loses his temper.",
+          "page": 3
+        },
+        {
+          "point": "He kisses her in jealousy and desperation, exposing the imbalance she fears.",
+          "evidence": "Jinshi drops his usual Imperial Brother act, pins Maomao down, and kisses her out of jealousy and desperation.",
+          "page": 3
+        },
+        {
+          "point": "She reverses the encounter with techniques she learned growing up, then leaves calmly.",
+          "evidence": "Maomao then calmly excuses herself and walks away.",
+          "page": 3
+        }
+      ],
+      "views": [
+        {
+          "point": "Jinshi sees Maomao as intelligent and active, which is what first singles her out to him.",
+          "evidence": "has taken an interest to Maomao's intelligence and active demeanor.",
+          "page": 2
+        },
+        {
+          "point": "Jinshi is jealous of her attention to others and hurt by the thought of her with someone else.",
+          "evidence": "Maomao wore his silver moon-and-poppy hairpin to his matchmaking banquet, danced with Rikuson right in front of him",
+          "page": 3
+        },
+        {
+          "point": "Maomao reads love through danger and control because of what she learned around courtesans.",
+          "evidence": "her belief, shaped by her time around the courtesans of Verdigris House, that love can be a trap.",
+          "page": 3
+        },
+        {
+          "point": "Both hide what they want, so each experiences the other through misread signals and clashes.",
+          "evidence": "it shows what happens when two people who hide their feelings finally clash because neither knows how to express what they really want.",
+          "page": 3
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-arc material and unverified claims from recap articles, including detailed lineage explanations and succession backstory that the pages do not clearly date before or at Episode 12."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://anilist.co/search/characters?search=Ah-Duo",
+      "title": "Aaduo (AniList)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Jinshi",
+      "title": "Jinshi (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://fandomwire.com/the-apothecary-diaries-season-3-episode-12-recap",
+      "title": "The Apothecary Diaries Season 3 Pairs Maomao’s Boldest Move With a Royal Bombshell"
+    },
+    {
+      "n": 4,
+      "url": "https://www.sportskeeda.com/anime/is-jinshi-eunuch-the-apothecary-diaries-his-secret-explained",
+      "title": "Is Jinshi a eunuch in The Apothecary Diaries? His secret explained"
+    }
+  ]
+}

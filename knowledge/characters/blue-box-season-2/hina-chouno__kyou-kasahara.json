@@ -1,0 +1,186 @@
+{
+  "anime": "Blue Box Season 2",
+  "from": "Hina Chouno",
+  "to": "Kyou Kasahara",
+  "episode": 11,
+  "fetched_at": "2026-12-24T19:49:20.575070+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Hina Chouno",
+        "voice": [
+          {
+            "point": "She speaks directly about feelings and tells people not to let others define them.",
+            "evidence": "If you have any doubts, I think you should avoid letting others define your feelings. (to Akari)",
+            "page": 1
+          },
+          {
+            "point": "She is lively and often inserts herself into romance talk around her friends.",
+            "evidence": "Hina is energetic and enjoys sticking her head into people’s romance.",
+            "page": 1
+          },
+          {
+            "point": "She jokes by turning her talent into a bit and charging friends to watch practice.",
+            "evidence": "Often jokes at her friends by charging them Yen for watching her practice rhythmic gymnastics.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "She is devoted to gymnastics and will endure work if it gets her where she wants to go.",
+            "evidence": "She is extremely devoted to her gymnastics, and always looks out for her friends. She is not fond of working hard, but is willing to put in the effort if it helps her achieve her goals.",
+            "page": 1
+          },
+          {
+            "point": "She thinks in terms of tolerating effort for results, not loving the grind itself.",
+            "evidence": "I'm not very good at putting in the effort. But if I can put up with something in order to get it done, then I'll put up with it.",
+            "page": 1
+          },
+          {
+            "point": "She admires head-on persistence in others, which suggests what she values in struggle.",
+            "evidence": "She admires Taiki's headstrong stance towards tackling challenges.",
+            "page": 3
+          }
+        ],
+        "unsaid": [],
+        "quotes": [
+          {
+            "point": "I'm not very good at putting in the effort. But if I can put up with something in order to get it done, then I'll put up with it.",
+            "evidence": "I'm not very good at putting in the effort. But if I can put up with something in order to get it done, then I'll put up with it.",
+            "page": 1
+          },
+          {
+            "point": "If you have any doubts, I think you should avoid letting others define your feelings.",
+            "evidence": "If you have any doubts, I think you should avoid letting others define your feelings. (to Akari)",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Kyou Kasahara",
+        "voice": [
+          {
+            "point": "He speaks bluntly enough that friends read him as harsh.",
+            "evidence": "Because he is often times blunt, Taiki calls him harsh.",
+            "page": 2
+          },
+          {
+            "point": "He usually talks from a level-headed, big-picture view.",
+            "evidence": "Kyo is level-headed, able to read situations rationally and always look at the bigger picture.",
+            "page": 2
+          },
+          {
+            "point": "Under real tension, his composure slips and he says silly things.",
+            "evidence": "During truly tense situations, such as when Hina asks Chinatsu romantic questions, Kyo can get anxious and say silly things.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He prefers not to get dragged into drama, but he still cares about his friends.",
+            "evidence": "He does not like to get involved with other people's issues, but deep down he cares genuinely about what his friends are going through.",
+            "page": 2
+          },
+          {
+            "point": "He sees value in plain honesty, even when it lands hard.",
+            "evidence": "\"It's not bad having one person telling it like it is,\" (Ch. 80).",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He claims distance from others' problems, but admits care beneath that stance.",
+            "evidence": "“I’m not the type to get involved in other people’s problems… but I care.”",
+            "page": 2
+          }
+        ],
+        "quotes": [
+          {
+            "point": "It's not bad having one person telling it like it is,",
+            "evidence": "\"It's not bad having one person telling it like it is,\" (Ch. 80).",
+            "page": 2
+          },
+          {
+            "point": "I’m not the type to get involved in other people’s problems… but I care.",
+            "evidence": "“I’m not the type to get involved in other people’s problems… but I care.”",
+            "page": 2
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They are established as friends alongside Taiki in junior high at Eimei.",
+          "evidence": "Hina is friends with both Kyou Kasahara and Taiki Inomata, frequently teasing the latter whenever the three hang out.",
+          "page": 3
+        },
+        {
+          "point": "Kyou is likewise introduced as friends with both Taiki and Hina.",
+          "evidence": "He is friends with both Taiki Inomata and Hina Chono.",
+          "page": 4
+        },
+        {
+          "point": "Kyou gets visibly tense during romance talk that Hina pushes around others.",
+          "evidence": "During truly tense situations, such as when Hina asks Chinatsu romantic questions, Kyo can get anxious and say silly things.",
+          "page": 2
+        }
+      ],
+      "views": [
+        {
+          "point": "Hina treats him as part of her close friend circle from junior high.",
+          "evidence": "Hina is friends with both Kyou Kasahara and Taiki Inomata",
+          "page": 3
+        },
+        {
+          "point": "Kyou cares about what friends go through, even if he avoids involvement on the surface.",
+          "evidence": "He does not like to get involved with other people's issues, but deep down he cares genuinely about what his friends are going through.",
+          "page": 2
+        },
+        {
+          "point": "Their temperaments contrast: she is energetic and romance-forward, he is rational and reserved.",
+          "evidence": "Hina is energetic and enjoys sticking her head into people’s romance.",
+          "page": 1
+        },
+        {
+          "point": "Their temperaments contrast: he reads the room calmly until Hina's romance probing raises tension.",
+          "evidence": "During truly tense situations, such as when Hina asks Chinatsu romantic questions, Kyo can get anxious and say silly things.",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out graduation, later relationships, university paths, national-team future, season 2 aftermath details, and the 2026 video analysis because the pages place them after the anime point or do not date them clearly before episode 11."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://bluebox.fandom.com/wiki/Hina_Chono",
+      "title": "Hina Chono (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://bluebox.fandom.com/wiki/Kyo_Kasahara",
+      "title": "Kyo Kasahara (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Hina%20Chouno",
+      "title": "Hina Chouno (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Kyou%20Kasahara",
+      "title": "Kyou Kasahara (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://www.sportskeeda.com/anime/news-blue-box-season-2-confirmed-production",
+      "title": "Blue Box season 2 confirmed to be in production"
+    },
+    {
+      "n": 6,
+      "url": "https://www.youtube.com/watch?v=ohH_gohgYnA",
+      "title": "Hina Chono Could Read Everyone But Herself | Blue Box"
+    }
+  ]
+}

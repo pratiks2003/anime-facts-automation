@@ -1,0 +1,164 @@
+{
+  "anime": "Firefly Wedding",
+  "from": "Koutarou Ogawa",
+  "to": "Satoko Kirigaya",
+  "episode": 11,
+  "fetched_at": "2026-12-24T14:00:28.534770+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Koutarou Ogawa",
+        "voice": [],
+        "core": [
+          {
+            "point": "Duty governs him. He serves the Kirigaya family and acts as Satoko's bodyguard.",
+            "evidence": "Kotaro grew up alongside Satoko Kirigaya and became her bodyguard, following his family's longstanding service to the Kirigaya family.",
+            "page": 1
+          },
+          {
+            "point": "He is protective and attentive to Satoko's safety and comfort.",
+            "evidence": "Kotaro is loyal, caring, and protective, especially toward Satoko. He takes his duty as her bodyguard seriously and is concerned for her safety and well-being.",
+            "page": 1
+          },
+          {
+            "point": "Failure weighs on him as a moral burden.",
+            "evidence": "When they reunite at Isekichi, he is ashamed of having failed to protect her and offers to commit seppuku once they return home, but Satoko stops him.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He loves Satoko, but keeps it buried because he puts his role before himself.",
+            "evidence": "Kotaro has romantic feelings for Satoko, but keeps them hidden out of respect for his duties as her bodyguard.",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Satoko Kirigaya",
+        "voice": [
+          {
+            "point": "She speaks with politeness and consideration, even when under pressure.",
+            "evidence": "Her demeanor is marked by politeness, consideration for others, and an innate kindness.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "She wants to marry well for her family's sake and make her father proud.",
+            "evidence": "Despite this, her one dream is to marry into a prestigious family and make her father proud.",
+            "page": 2
+          },
+          {
+            "point": "She is driven, strategic, and will act decisively to survive.",
+            "evidence": "Satoko possesses exceptional intelligence and unwavering determination to achieve her goals.",
+            "page": 2
+          },
+          {
+            "point": "Her illness shapes her life and sense of self.",
+            "evidence": "Satoko harbors a profound self-loathing due to her illness.",
+            "page": 2
+          },
+          {
+            "point": "She tries to be useful and not become a burden to others.",
+            "evidence": "Feeling like a burden, she wishes her family to minimize expenses for her funeral.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She cares about Kotaro's wellbeing in small, domestic ways she may not openly dwell on.",
+            "evidence": "She exhibits deep care for her loved ones, expressing concern for Kotaro's well-being during rainy weather",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They grew up together before he became her bodyguard.",
+          "evidence": "Kotaro grew up alongside Satoko Kirigaya and became her bodyguard",
+          "page": 1
+        },
+        {
+          "point": "Their bond is strained by class and role differences.",
+          "evidence": "Although he cares deeply for Satoko, their different social positions complicate their relationship.",
+          "page": 1
+        },
+        {
+          "point": "He goes to Tennyo Island to bring her back after her kidnapping.",
+          "evidence": "Following Satoko's kidnapping, Kotaro travels to Tennyo Island to bring her home.",
+          "page": 1
+        },
+        {
+          "point": "At Isekichi, he confesses failure and offers seppuku; she stops him.",
+          "evidence": "When they reunite at Isekichi, he is ashamed of having failed to protect her and offers to commit seppuku once they return home, but Satoko stops him.",
+          "page": 1
+        },
+        {
+          "point": "He knows and remembers her tastes, like her love of konpeito.",
+          "evidence": "He is also attentive to her preferences, including her love of konpeito.",
+          "page": 1
+        },
+        {
+          "point": "She worries about him and has known him since childhood.",
+          "evidence": "She grew up alongside Kotaro Ogawa, her childhood friend, who later serves as her bodyguard.",
+          "page": 2
+        }
+      ],
+      "views": [
+        {
+          "point": "Koutarou sees Satoko as someone he must protect and serve before all else.",
+          "evidence": "Kotaro is loyal, caring, and protective, especially toward Satoko. He takes his duty as her bodyguard seriously",
+          "page": 1
+        },
+        {
+          "point": "Koutarou also sees her as the woman he loves, though he hides it.",
+          "evidence": "Kotaro has romantic feelings for Satoko, but keeps them hidden out of respect for his duties as her bodyguard.",
+          "page": 1
+        },
+        {
+          "point": "Satoko sees Koutarou as a trusted person from home and cares for his wellbeing.",
+          "evidence": "She exhibits deep care for her loved ones, expressing concern for Kotaro's well-being during rainy weather",
+          "page": 2
+        },
+        {
+          "point": "Satoko knows him as the childhood friend who became her guard.",
+          "evidence": "She grew up alongside Kotaro Ogawa, her childhood friend, who later serves as her bodyguard.",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later outcomes, deeper relationship shifts, and endgame revelations from pages 1 and 4 because the pages do not clearly mark them as shown by episode 11."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://firefly-wedding.fandom.com/wiki/Kotaro_Ogawa",
+      "title": "Kotaro Ogawa (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://firefly-wedding.fandom.com/wiki/Satoko_Kirigaya",
+      "title": "Satoko Kirigaya (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Satoko%20Kirigaya",
+      "title": "Satoko Kirigaya (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://en.wikipedia.org/wiki/Firefly_Wedding",
+      "title": "Firefly Wedding"
+    },
+    {
+      "n": 5,
+      "url": "https://www.facebook.com/61593808181898/posts/firefly-weddingjapanese-name-hotaru-no-yomeiri-%E3%83%9B%E3%82%BF%E3%83%AB%E3%81%AE%E5%AB%81%E5%85%A5%E3%82%8Aenglish-name-firefly-weddi/122128536621460272",
+      "title": "Mawiyuuu on Facebook: \"Firefly Wedding Japanese Name: Hotaru no Yomeiri (ホタルの嫁入り) English Name: Firefly Wedding Author: Ore…\""
+    }
+  ]
+}

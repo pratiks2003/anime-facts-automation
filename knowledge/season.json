@@ -449,6 +449,19 @@
       "last_episode": 12,
       "last_aired_at": 1797951600,
       "finale": true,
+      "fan_talk": {
+        "episode": 12,
+        "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 12 Discussion",
+        "replies": 14,
+        "views": 366,
+        "top": [
+          "Kazuma's voice actor for the slime is absolutely perfect. its felt like crossover event just kazuma and rain arguing with each other",
+          "~~~ MOGU MOGU MOGU / 10 ~~~",
+          "Fantastic adaptation that managed to crawl out of depths and actually come towards sunlight like Rein leaving the cave. It was so BRIGHT you could no longer ignore it past that poi",
+          "Great finale to this season and teaser for the next. It really struck me with this episode - here we are, at the last episode of the season, and I still can't figure out why this s",
+          "Peak animation, peak comedy and peak action ahh 😂😭"
+        ]
+      },
       "told_episode": 12,
       "latest_facts": 6,
       "beats": [
@@ -499,6 +512,19 @@
       "last_episode": 12,
       "last_aired_at": 1797435000,
       "finale": true,
+      "fan_talk": {
+        "episode": 12,
+        "thread": "[Spoilers] Reincarnated as a Sword Season 2 - Episode 12 Discussion",
+        "replies": 8,
+        "views": 351,
+        "top": [
+          "Fran making friends is wonderful, but Fran punching her sword so hard her hand hurts so that she can hug him and make sure he knows he's the best sword-teacher around was the best.",
+          "The first arc of S2 was not my favorite but the anime version was still better than the novels. In the novels it was just \"random mob enemy appears, Fran defeats it, repeat ad naus",
+          "I hope we don't have to wait 3 years for S3.",
+          "I'm on Fran's side, curry is the best dish in the world, be it Japanese, Indian, Thai, any country really. I really hope we get a season 3 since it says \"to be continued\". A number",
+          "I love Fran, such a fun show"
+        ]
+      },
       "told_episode": 12,
       "latest_facts": 5,
       "beats": [
@@ -545,6 +571,19 @@
       "last_episode": 11,
       "last_aired_at": 1797751800,
       "finale": false,
+      "fan_talk": {
+        "episode": 11,
+        "thread": "[Spoilers] Blue Box Season 2 – Episode 11 Discussion",
+        "replies": 16,
+        "views": 256,
+        "top": [
+          "Every single episode of this anime makes me want to have a relationship, but the fact that it won't even be similar to the one shown here... Just makes me feel sad sometimes.(Where",
+          "I feel bad for Hina, I'm just gonna quote Kyo today. >It feels sad to let romance dictate your relationships",
+          "I always feel bad for Hina since she's such a nice girl, hard to move on from that first person you fall in love with. It's funny that she asks Kyo if he knows any nice guys when h",
+          "yes another great episode!! the new rival mochizuki rage baited taiki outta nowhere 🤣🤣 I think the next episode will be tournament focused I want taiki to win..",
+          "Hina at last... I absolutely loved the first part of this episode. Seeing Hina again after the season had (rightfully) focused on Taiki and Chinatsu was such a pleasure. The look i"
+        ]
+      },
       "told_episode": 11,
       "latest_facts": 4,
       "beats": [
@@ -590,6 +629,19 @@
       "last_episode": 12,
       "last_aired_at": 1797519360,
       "finale": false,
+      "fan_talk": {
+        "episode": 12,
+        "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 12 Discussion",
+        "replies": 37,
+        "views": 1114,
+        "top": [
+          "MINATO GOTTA CHILL HOLYY also, the look on her mother's face is all too familiar.. ( ,_,)",
+          "ngl I want a girl like Minato",
+          "NOOOO dont make the last episode depression xD",
+          "I want to get married.",
+          "This episode got me like that"
+        ]
+      },
       "told_episode": 12,
       "latest_facts": 4,
       "beats": [
@@ -4126,7 +4178,7 @@
       "source": "vviptimes.com (found by Exa)"
     }
   },
-  "updated_at": "2026-12-24T13:48:06+00:00",
+  "updated_at": "2026-12-24T13:59:05+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -5172,21 +5224,15 @@
     }
   },
   "last_run": {
-    "at": "2026-12-24T13:48:06+00:00",
-    "only": "A Returner's Magic Should be Special Season 2",
+    "at": "2026-12-24T13:59:05+00:00",
+    "only": "Firefly Wedding",
     "ingested": {},
     "searched": [],
     "search_budget": {
       "day": "2026-12-24",
       "used": 4
     },
-    "errors": [
-      "fan talk Detective Conan: HTTPError",
-      "fan talk The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life: HTTPError",
-      "fan talk Reincarnated as a Sword Season 2: HTTPError",
-      "fan talk Blue Box Season 2: HTTPError",
-      "fan talk The Ramparts of Ice Season 2: HTTPError"
-    ]
+    "errors": []
   },
   "search_budget": {
     "day": "2026-12-24",

@@ -1,0 +1,205 @@
+{
+  "anime": "Tokyo Revengers: War of the Three Titans Arc",
+  "from": "Takashi Mitsuya",
+  "to": "Ken Ryuguji",
+  "episode": 12,
+  "fetched_at": "2026-12-24T10:59:41.175757+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Takashi Mitsuya",
+        "voice": [
+          {
+            "point": "He comes off calm and measured, the one who steadies people before things spiral.",
+            "evidence": "Mitsuya is a calm, levelheaded person who once served as the main source of positivity in Tokyo Manji Gang.",
+            "page": 1
+          },
+          {
+            "point": "He tends to keep things positive rather than dramatic, even with a hard home life.",
+            "evidence": "Despite his rough upbringing, he tackles every day with a smile.",
+            "page": 1
+          },
+          {
+            "point": "He avoids fights when he can, so his words likely try to de-escalate first.",
+            "evidence": "Mitsuya is a pacifist, preferring to not get into an altercation if possible",
+            "page": 1
+          },
+          {
+            "point": "When someone he cares about is slipping, he turns blunt and corrective.",
+            "evidence": "He has shown an angrier side to him, getting frustrated at Takemichi when he was losing and told him to stay focused.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He is driven to protect the people he loves, even if that means fighting.",
+            "evidence": "will not hesitate to fight to protect what is dear to him.",
+            "page": 1
+          },
+          {
+            "point": "He carries adult responsibility at home and acts more like a parent than a brother.",
+            "evidence": "He cares for his two younger sisters, Luna and Mana, acting as a parental figure for them since their mother is rarely at home due to work.",
+            "page": 1
+          },
+          {
+            "point": "He wants a life in design, not just gang life.",
+            "evidence": "His dream is to be a designer.",
+            "page": 1
+          },
+          {
+            "point": "He puts care into making and fixing things with his hands.",
+            "evidence": "He likes the moment when ironing removes the wrinkles.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He respects Draken as someone important to him, likely more than he says aloud.",
+            "evidence": "Draken: Respect",
+            "page": 1
+          },
+          {
+            "point": "Draken is part of his earliest bonds, which gives the connection private weight.",
+            "evidence": "He is a childhood friend of Draken.",
+            "page": 3
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Ken Ryuguji",
+        "voice": [
+          {
+            "point": "He speaks rough and direct, with little interest in sounding polite.",
+            "evidence": "Draken is quite the wild individual but also has very serious and stern nature.",
+            "page": 2
+          },
+          {
+            "point": "He has contempt for arrogance and likely talks sharply to people acting superior.",
+            "evidence": "Like Mikey, he dislikes people who act both cocky and high and mighty.",
+            "page": 2
+          },
+          {
+            "point": "He can be harsh toward people he dismisses.",
+            "evidence": "He is rude to those he considers beneath him and makes it clear he does not like them.",
+            "page": 2
+          },
+          {
+            "point": "When it matters, he speaks from duty and accepts blame without excuses.",
+            "evidence": "understanding the man's rage and that it was better to receive his anger without a word than to try and defend themselves.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He is drawn to strength and tests himself against it.",
+            "evidence": "He loves a good fight and relishes meeting strong opponents.",
+            "page": 2
+          },
+          {
+            "point": "He is the practical one, driven by judgment more than impulse.",
+            "evidence": "Unlike Mikey, Draken is the more mature and logical of the two.",
+            "page": 2
+          },
+          {
+            "point": "He protects people through actions, not open sentiment.",
+            "evidence": "He hates overtly showing affection to the ones he cares about but will go to great lengths to take care of Mikey.",
+            "page": 2
+          },
+          {
+            "point": "He respects Mikey deeply, which shapes many of his choices.",
+            "evidence": "The person he respects is Manjiro Sano (Mikey).",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He hides care behind irritation and work; he does not like saying affection outright.",
+            "evidence": "He hates overtly showing affection to the ones he cares about but will go to great lengths to take care of Mikey.",
+            "page": 2
+          },
+          {
+            "point": "He values Mitsuya as an early bond, though the page only states the history plainly.",
+            "evidence": "He is a childhood friend of Draken.",
+            "page": 3
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They grew up connected early; the page states they were childhood friends.",
+          "evidence": "He is a childhood friend of Draken.",
+          "page": 3
+        },
+        {
+          "point": "Mitsuya met Draken after running away from home and being drawn to a wall pattern.",
+          "evidence": "One day, on an unusual event, Mitsuya fled from his home, leaving his sisters alone. That time, when he was alone, he saw an unusual pattern on a wall",
+          "page": 4
+        },
+        {
+          "point": "Draken noticed Mitsuya then, which led to their first meeting.",
+          "evidence": "It was Ken Ryuguji aka Draken. At that moment, he met Draken (Chapter 122).",
+          "page": 4
+        },
+        {
+          "point": "Draken fed Mitsuya when he was hungry after he ran away.",
+          "evidence": "realizing that Draken offered him food. As Mitsuya was hungry, he accepted Draken’s offer and ate to his fill.",
+          "page": 4
+        },
+        {
+          "point": "They share the Twin Dragons identity through matching dragon imagery.",
+          "evidence": "He and Draken are named \"The Twin Dragons of Toman\" due to both of them sharing the same tattoo that Mitsuya tagged on a wall.",
+          "page": 1
+        }
+      ],
+      "views": [
+        {
+          "point": "Mitsuya sees Draken with respect.",
+          "evidence": "Draken: Respect",
+          "page": 1
+        },
+        {
+          "point": "Their bond is framed as long-standing, not just gang-based.",
+          "evidence": "He is a childhood friend of Draken.",
+          "page": 3
+        },
+        {
+          "point": "Draken is presented as mature and logical, which fits why Mitsuya would rely on him.",
+          "evidence": "Unlike Mikey, Draken is the more mature and logical of the two.",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-arc material and anything clearly marked beyond the anime window, including Chapter 122 backstory details, future timelines, deaths, adult outcomes, and 2026 game or trailer material, because the pages do not show these as safely covered by episode 12."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://tokyorevengers.fandom.com/wiki/Takashi_Mitsuya",
+      "title": "Takashi Mitsuya (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://tokyorevengers.fandom.com/wiki/Ken_Ryuguji",
+      "title": "Ken Ryuguji (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Takashi%20Mitsuya",
+      "title": "Takashi Mitsuya (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://quotetheanime.com/tokyo-revengers/takashi-mitsuya-wiki",
+      "title": "Takashi Mitsuya | Tokyo Revengers Wiki (INFO) - QTA"
+    },
+    {
+      "n": 5,
+      "url": "https://www.youtube.com/watch?v=YgZ0M470sYg",
+      "title": "Tokyo Revengers War of the Three Titans Arc First Trailer!"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "anime": "The Apothecary Diaries Season 3",
+  "from": "Ah-Duo",
+  "to": "the emperor",
+  "episode": 12,
+  "fetched_at": "2026-12-24T18:45:08.637188+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Ah-Duo",
+        "voice": [
+          {
+            "point": "She presents herself with restraint and austerity rather than softness.",
+            "evidence": "She is very spartan on the outside yet has a motherly side to her.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "She carries the loss of her child and the injury that left her infertile.",
+            "evidence": "She became the previous Emperor's consort and gave birth to his child at 18, who was stillborn. The ordeal made her infertile",
+            "page": 1
+          },
+          {
+            "point": "She keeps a high rank despite damage and court circumstances that could have removed her.",
+            "evidence": "but circumstances between her and the royal family allowed her to keep her position as a High Consort.",
+            "page": 1
+          },
+          {
+            "point": "She protects vulnerable girls in the inner court and acts from a maternal impulse.",
+            "evidence": "They were the ones who protected Lishu from the perverted previous Emperor.",
+            "page": 3
+          },
+          {
+            "point": "She is capable in danger and not merely ornamental court nobility.",
+            "evidence": "she was not at all just a court lady. She was clearly very strong in her own right and had the capacity to fend off attackers on her own.",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She has long treated Lishu like a daughter, showing the motherhood she was denied.",
+            "evidence": "The way she treats Lishu like she is her own daughter also showcases how kind Ah Duo is.",
+            "page": 3
+          },
+          {
+            "point": "Her bond with the Emperor runs deeper than rank or marriage, more like a lifelong companion.",
+            "evidence": "They were not at all just husband and wife. They grew up together, and Ah Duo was very much like a friend and companion to the future king.",
+            "page": 3
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "The Emperor",
+        "voice": [
+          {
+            "point": "He is hard to read and rarely says what he feels openly.",
+            "evidence": "It was nice to see what the Emperor actually felt because he is a very mysterious man who hardly ever expressed his mind.",
+            "page": 3
+          }
+        ],
+        "core": [
+          {
+            "point": "He has loved Ah-Duo since childhood, before duty turned them into ruler and consort.",
+            "evidence": "it was apparent that the Emperor fell in love with his friend from a very young age.",
+            "page": 3
+          },
+          {
+            "point": "He chooses closeness with Ah-Duo over courtly pressure and other attendants.",
+            "evidence": "Even when he was pestered by his lady-in-waiting, he chose Ah Duo as his companion.",
+            "page": 3
+          },
+          {
+            "point": "He carries sadness when Ah-Duo is absent from the palace.",
+            "evidence": "In this segment, we also see the Emperor becoming sad about the fact that Ah Duo was not at the palace anymore.",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He still sees Ah-Duo as his first and truest attachment, not just a former consort.",
+            "evidence": "She was the first woman to become his concubine, their friendship transforming into something more over time.",
+            "page": 4
+          },
+          {
+            "point": "He regards Lishu with a protective, almost parental concern alongside Ah-Duo.",
+            "evidence": "Lishu has always been like a daughterly figure to both the Emperor and Ah Duo.",
+            "page": 3
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They knew each other in childhood and played together with Gaoshun.",
+          "evidence": "when they were young, Gaoshun, the Emperor and Ah Duo used to play together.",
+          "page": 3
+        },
+        {
+          "point": "As children, his preference for her was already visible.",
+          "evidence": "Even when he was pestered by his lady-in-waiting, he chose Ah Duo as his companion.",
+          "page": 3
+        },
+        {
+          "point": "Their bond began as friendship before becoming a consort relationship.",
+          "evidence": "They knew each other as children, and the Emperor clearly had genuine feelings for her.",
+          "page": 4
+        },
+        {
+          "point": "She became his first consort after years of closeness.",
+          "evidence": "She was the first woman to become his concubine, their friendship transforming into something more over time.",
+          "page": 4
+        },
+        {
+          "point": "They endured a tragic loss when her child was stillborn and she became infertile.",
+          "evidence": "She became the previous Emperor's consort and gave birth to his child at 18, who was stillborn. The ordeal made her infertile",
+          "page": 1
+        },
+        {
+          "point": "Together, they protected Lishu from the former Emperor.",
+          "evidence": "They were the ones who protected Lishu from the perverted previous Emperor.",
+          "page": 3
+        }
+      ],
+      "views": [
+        {
+          "point": "Ah-Duo is more than a wife to him; she is his oldest companion and first love.",
+          "evidence": "Ah Duo was very much like a friend and companion to the future king.",
+          "page": 3
+        },
+        {
+          "point": "He sees her absence keenly and feels it rather than treating it as court routine.",
+          "evidence": "we also see the Emperor becoming sad about the fact that Ah Duo was not at the palace anymore.",
+          "page": 3
+        },
+        {
+          "point": "She stands in a role beyond concubine in his life and memory.",
+          "evidence": "They were not at all just husband and wife.",
+          "page": 3
+        },
+        {
+          "point": "Their shared care for Lishu suggests Ah-Duo sees him as someone she can trust in protecting others.",
+          "evidence": "Lishu has always been like a daughterly figure to both the Emperor and Ah Duo.",
+          "page": 3
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out claims that appear to reveal identities or future-status information, such as Ah-Duo being Jinshi’s biological mother, because the pages do not make clear whether that reveal is safely within episode 12."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://anilist.co/search/characters?search=Ah-Duo",
+      "title": "Aaduo (AniList)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=the%20emperor",
+      "title": "Issei Hyoudou (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://leisurebyte.com/the-apothecary-diaries-season-3-episode-8-review",
+      "title": "The Apothecary Diaries Season 3 Episode 8 Review: Ah Duo Was the Emperor’s First Love | Leisurebyte"
+    },
+    {
+      "n": 4,
+      "url": "https://butwhytho.net/2026/11/the-apothecary-diaries-season-3-episode-8",
+      "title": "The Apothecary Diaries Season 3 Episode 8 Review - But Why Tho?"
+    }
+  ]
+}

@@ -1600,6 +1600,33 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p64",
+"url": "https://static.wikia.nocookie.net/the-ramparts-of-ice/images/1/18/Momoka_Kuriki_Webtoon.jpg/revision/latest?cb=20260709124201",
+"source": "Fan wiki",
+"h": "121c2f2606063a3a",
+"label": "Momoka",
+"episode": null,
+"size": [
+1200,
+1194
+],
+"colour": true,
+"who": [
+"Momoka"
+],
+"what": "Momoka Kuriki looks back with speech bubbles above her head while walking down the street.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.11,
+0.18
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1608,7 +1635,12 @@
 "Youta Hino",
 "Miki Azumi",
 "Tsukiko Shimojima",
-"Akine Atagawa"
+"Akine Atagawa",
+"Koyuki",
+"Minato",
+"Momoka",
+"Yota",
+"Miki"
 ],
 "episodes": [
 11,
@@ -1616,6 +1648,6 @@
 13
 ],
 "general": true,
-"next": 64,
-"updated": "2026-12-24T15:42:45Z"
+"next": 65,
+"updated": "2026-12-24T21:59:43Z"
 }

@@ -1,0 +1,200 @@
+{
+  "anime": "The Ramparts of Ice Season 2",
+  "from": "Miki Azumi",
+  "to": "Youta Hino",
+  "episode": 13,
+  "fetched_at": "2026-12-24T21:59:43.832119+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Miki Azumi",
+        "voice": [
+          {
+            "point": "She presents herself as bright and socially easy, which makes people read her as approachable.",
+            "evidence": "Known as an idol among the first years because of her bubbly personality, Miki is popular with everyone.",
+            "page": 1
+          },
+          {
+            "point": "She can be blunt when protecting people she cares about.",
+            "evidence": "She is brutally honest because of how protective she is of her friends.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "She changed herself after being mocked for her temperament in middle school.",
+            "evidence": "In middle school, she was nicknamed \"Gorilla\" because of her temperament; as a result, Miki decided to adopt a more feminine demeanor in order to fit in.",
+            "page": 1
+          },
+          {
+            "point": "She wants to be accepted without hiding the self she shows her close friends.",
+            "evidence": "She wants to show her true self but wants to fit in; her school persona is very girly, she wishes she could be who she is with Yota, Minato, and Koyuki with everyone.",
+            "page": 1
+          },
+          {
+            "point": "Being seen as an idol is uncomfortable for her, even though she is good with people.",
+            "evidence": "Even though she is a people person, she hates being seen as an idol.",
+            "page": 1
+          },
+          {
+            "point": "Her honesty helps and hurts her, so speaking plainly costs her something.",
+            "evidence": "Her honesty has brought her joy and pain.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She plans to confess to Yota, but her feelings overwhelm her before she can do it.",
+            "evidence": "In Season 2, Episode 11 (Episode 25 overall), titled \"Weekend,\" Miki invites Yota Hino out, hoping to confess her feelings.",
+            "page": 3
+          },
+          {
+            "point": "Her feelings for Yota are strong enough that trying to speak them makes her break down.",
+            "evidence": "The moment takes an emotional turn as Miki struggles with her feelings and breaks down in tears.",
+            "page": 3
+          },
+          {
+            "point": "She had been overthinking her feelings for Yota before accepting that she likes him.",
+            "evidence": "this season is all about Miki coming to terms with the fact that she likes Yota and was just overthinking their relationship before.",
+            "page": 4
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Youta Hino",
+        "voice": [
+          {
+            "point": "He comes off relaxed and optimistic, which steadies the people around him.",
+            "evidence": "Yota is a high school student whose laid-back attitude and unwavering optimism provide a refreshing counterpoint to the more troubled souls around him.",
+            "page": 2
+          },
+          {
+            "point": "Near Miki, his usual ease breaks and he gets awkward.",
+            "evidence": "However, he turns clumsy when he's close to Miki.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He is motivated by care for others and usually responds with support.",
+            "evidence": "He is compassionate, supportive, and empathetic.",
+            "page": 2
+          },
+          {
+            "point": "He assumes disappointment is safer than hope, so he downplays what he wants.",
+            "evidence": "He has spent his entire life downplaying himself and his desires.",
+            "page": 4
+          },
+          {
+            "point": "He avoids wanting too much because he expects that hope will end badly.",
+            "evidence": "He worries that if he wishes for too much, then he will end up getting disappointed when things don't happen",
+            "page": 4
+          },
+          {
+            "point": "He has to learn that he can accept happiness instead of doubting it away.",
+            "evidence": "He needs to learn to accept that happiness can come his way and that he should relish it instead of constantly questioning whether or not it's real.",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He confessed before because he thought she did not return his feelings and wanted to clear the air.",
+            "evidence": "In season one, Yota was very open about the fact that he didn't really see a point in confessing his feelings because he was positive that Miki didn't feel that way about him.",
+            "page": 4
+          },
+          {
+            "point": "He wanted things to go back to their old ease, not to ask for more.",
+            "evidence": "He just wanted to get it over with so they could move on and go back to how they were before.",
+            "page": 4
+          },
+          {
+            "point": "When Miki may return his feelings, he cannot trust it and spirals inward.",
+            "evidence": "Yota spends most of the episode wondering if anything that happened was real because he genuinely never fathomed the fact that Miki would ever return his feelings.",
+            "page": 4
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They are established as part of the same close friend group with Minato and Koyuki.",
+          "evidence": "She is best friends with Koyuki, Yota, and Minato.",
+          "page": 1
+        },
+        {
+          "point": "Miki has a private self she wishes she could show everyone, including the self she has with Yota.",
+          "evidence": "she wishes she could be who she is with Yota, Minato, and Koyuki with everyone.",
+          "page": 1
+        },
+        {
+          "point": "Season 1 built to Yota confessing after Miki had already learned how he felt.",
+          "evidence": "The only reason why he confessed at all was that he wanted to clear the air since she had already found out.",
+          "page": 4
+        },
+        {
+          "point": "By Season 2 Episode 11, Miki asks Yota out intending to confess.",
+          "evidence": "In Season 2, Episode 11 (Episode 25 overall), titled \"Weekend,\" Miki invites Yota Hino out, hoping to confess her feelings.",
+          "page": 3
+        },
+        {
+          "point": "That date turns painful when Miki cannot get through her feelings and cries.",
+          "evidence": "The moment takes an emotional turn as Miki struggles with her feelings and breaks down in tears.",
+          "page": 3
+        },
+        {
+          "point": "Their usual easy bond is shaken when both start overthinking after his confession.",
+          "evidence": "Suddenly, he's overthinking things, which leads to her overthinking things, and now the very carefree relationship that they cherished so much ended up being put at risk.",
+          "page": 4
+        }
+      ],
+      "views": [
+        {
+          "point": "Miki sees Yota as one of the few people around whom she can be her real self.",
+          "evidence": "she wishes she could be who she is with Yota, Minato, and Koyuki with everyone.",
+          "page": 1
+        },
+        {
+          "point": "Yota acts differently around Miki than around others; she matters enough to unsettle him.",
+          "evidence": "However, he turns clumsy when he's close to Miki.",
+          "page": 2
+        },
+        {
+          "point": "Yota thinks so little of his chances with Miki that her love feels unreal to him.",
+          "evidence": "he genuinely never fathomed the fact that Miki would ever return his feelings.",
+          "page": 4
+        },
+        {
+          "point": "Yota believed Miki did not feel the same, which shaped how cautiously he handled his confession.",
+          "evidence": "he didn't really see a point in confessing his feelings because he was positive that Miki didn't feel that way about him.",
+          "page": 4
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out wiki material beyond these pages' safe pre-episode character basics and omitted any exact spoken dialogue because the provided pages did not include verifiable lines said by Miki or Youta."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://the-ramparts-of-ice.fandom.com/wiki/Miki_Azumi",
+      "title": "Miki Azumi (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://the-ramparts-of-ice.fandom.com/wiki/Yota_Hino",
+      "title": "Yota Hino (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://www.instagram.com/p/Dgy5fuamfu7",
+      "title": "24hr Anime news on Instagram: \"Miki Azumi's emotional moment in The Ramparts of Ice has fans hurting! In Season 2, Episode 11 (Epis…\""
+    },
+    {
+      "n": 4,
+      "url": "https://www.animenewsnetwork.com/review/the-ramparts-of-ice-season-2/episode-25/.244729",
+      "title": "Episode 25 - The Ramparts of Ice Season 2 - Anime News Network"
+    }
+  ]
+}

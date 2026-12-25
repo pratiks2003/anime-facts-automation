@@ -1,0 +1,107 @@
+{
+  "anime": "Tokyo Revengers: War of the Three Titans Arc",
+  "from": "Sanzu",
+  "to": "Mucho",
+  "episode": 13,
+  "fetched_at": "2026-12-25T19:10:17.699065+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Sanzu",
+        "voice": [
+          {
+            "point": "He rarely talks and presents a calm front as a teenager.",
+            "evidence": "As a teenager, Sanzu has a calm demeanor and rarely talks.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He is driven by loyalty to the person he follows.",
+            "evidence": "He was extremely loyal and much nicer to those he follows and worships.",
+            "page": 1
+          },
+          {
+            "point": "He wants to be Mikey's right-hand man.",
+            "evidence": "His dream is to be Mikey's right-hand man.",
+            "page": 1
+          },
+          {
+            "point": "Before meeting Mucho, he was hard for gangs to control.",
+            "evidence": "In his younger days, before meeting Yasuhiro Muto, he was described as a wild horse who couldn’t keep himself out of trouble.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He acted close to Mucho while hiding betrayal underneath.",
+            "evidence": "Sanzu confessed that he just pretended all those times to get his trust.",
+            "page": 3
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Mucho",
+        "voice": [],
+        "core": [],
+        "unsaid": [],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Sanzu later followed Mucho into Tenjiku.",
+          "evidence": "later followed Yasuhiro Muto into Tenjiku.",
+          "page": 1
+        },
+        {
+          "point": "Before meeting Mucho, Sanzu was seen as a hard-to-manage wild horse.",
+          "evidence": "In his younger days, before meeting Yasuhiro Muto, he was described as a wild horse who couldn’t keep himself out of trouble.",
+          "page": 1
+        },
+        {
+          "point": "A character-book anecdote says Sanzu gave Mucho a hostile birthday gift and failed to please him.",
+          "evidence": "On Mucho's birthday, Sanzu tracked people who didn't like him and beat them, shaved their hair, wrapped it all up, and gave it to Mucho as a gift. However, he got angry.",
+          "page": 1
+        },
+        {
+          "point": "Sanzu says he finds Mucho hard to read.",
+          "evidence": "Sanzu thinks Mucho is hard to understand sometimes.",
+          "page": 1
+        }
+      ],
+      "views": [
+        {
+          "point": "Sanzu saw Mucho as someone worth following for a time.",
+          "evidence": "later followed Yasuhiro Muto into Tenjiku.",
+          "page": 1
+        },
+        {
+          "point": "Sanzu also found Mucho difficult to understand.",
+          "evidence": "Sanzu thinks Mucho is hard to understand sometimes.",
+          "page": 1
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-timeline roles, crimes, reveals, deaths, chapter-255 events, and adult-era traits because the pages do not make clear they are shown by episode 13 of the anime."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://tokyorevengers.fandom.com/wiki/Haruchiyo_Sanzu",
+      "title": "Haruchiyo Sanzu (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://www.youtube.com/watch?v=PRCDNq5O9QY",
+      "title": "Every Member of Kanto Manji Gang in Tokyo Revengers Explained in 31 Minutes!"
+    },
+    {
+      "n": 3,
+      "url": "https://www.ibtimes.com/tokyo-revengers-255-scans-powerful-hurdle-takemichi-needs-surpass-prevent-carnage-3525303",
+      "title": "'Tokyo Revengers' 255 Scans: The Powerful Hurdle Takemichi Needs To Surpass To Prevent Carnage | IBTimes"
+    }
+  ]
+}

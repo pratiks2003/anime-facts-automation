@@ -4281,6 +4281,442 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p159",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/a/a3/Shuji_Hanma_%282005_-_Anime%29.png/revision/latest?cb=20220411081325",
+"source": "Fan wiki",
+"h": "7070f0f0707cf08e",
+"label": "Hanma",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Hanma"
+],
+"what": "Hanma smirks calmly with his head tilted against a stone wall.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Bloody Halloween",
+"quality": "",
+"focus": [
+0.5,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p160",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/6/6c/Shuji_Hanma_%28Anime%29.png/revision/latest?cb=20220411081355",
+"source": "Fan wiki",
+"h": "e0f0f0e874eae8e9",
+"label": "Hanma",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Hanma"
+],
+"what": "An adult Hanma wearing glasses and a formal suit points his tattooed hand forward.",
+"shot": "close-up",
+"mood": "calm",
+"period": "future",
+"quality": "",
+"focus": [
+0.38,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p161",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/a/aa/Shuji_Hanma_%28Full_body_-_Manga%29.png/revision/latest?cb=20230327022701",
+"source": "Fan wiki",
+"h": "e0f070e0f09c2662",
+"label": "Hanma",
+"episode": null,
+"size": [
+1190,
+2048
+],
+"colour": true,
+"who": [
+"Hanma"
+],
+"what": "Hanma stands wearing an ornate patterned purple coat and matching trousers.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p162",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/2/27/Hanma_blocks_Mikey%27s_kick_%28anime%29.png/revision/latest?cb=20210607140201",
+"source": "Fan wiki",
+"h": "6d79f3b89a3e0f0b",
+"label": "Hanma",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hanma"
+],
+"what": "Hanma rears back a punch as he attacks an opponent in the rain before a crowd.",
+"shot": "action",
+"mood": "violent",
+"period": "Bloody Halloween",
+"quality": "",
+"focus": [
+0.89,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p163",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/c/cc/Mikey_knocks_out_Hanma_with_a_single_kick_%28anime%29.png/revision/latest?cb=20210830185249",
+"source": "Fan wiki",
+"h": "f1b3d2c24c48084c",
+"label": "Hanma",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hanma",
+"Manjirou Sano",
+"Takemichi Hanagaki",
+"Chifuyu Matsuno"
+],
+"what": "Manjirou Sano executes a flying kick during a brawl while Takemichi and others watch in shock.",
+"shot": "action",
+"mood": "intense",
+"period": "Bloody Halloween",
+"quality": "",
+"focus": [
+0.45,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p164",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/5/50/Takemichi_meets_Hanma_%28anime%29.png/revision/latest?cb=20210628134550",
+"source": "Fan wiki",
+"h": "f0f0f0f8f8bc3a7a",
+"label": "Hanma",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hanma"
+],
+"what": "Hanma in glasses and a pinstriped suit looks forward while speaking to someone in the foreground.",
+"shot": "medium",
+"mood": "serious",
+"period": "future",
+"quality": "",
+"focus": [
+0.4,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p165",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/a/ab/Hanma_and_Kisaki_prepare_for_their_attack_%28manga%29.png/revision/latest?cb=20210706011413",
+"source": "Fan wiki",
+"h": "c7c7932033336068",
+"label": "Hanma",
+"episode": null,
+"size": [
+1097,
+1105
+],
+"colour": false,
+"who": [
+"Hanma"
+],
+"what": "Manga panels show Hanma riding a motorcycle and brandishing a pipe.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "collage",
+"focus": [
+0.63,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p166",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/7/77/Kisaki%2C_Takemichi%2C_Chifuyu%2C_and_Hanma_express_their_mutual_hatred_%28manga%29.png/revision/latest?cb=20210702043200",
+"source": "Fan wiki",
+"h": "2f0a1b1b5b557557",
+"label": "Hanma",
+"episode": null,
+"size": [
+1585,
+767
+],
+"colour": false,
+"who": [
+"Hanma",
+"Kisaki"
+],
+"what": "Kisaki and Hanma lean against a balcony railing looking out over the Tokyo skyline at night.",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p167",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/0/05/Tetta_Kisaki_%282005_-_Anime%29.png/revision/latest?cb=20220411082715",
+"source": "Fan wiki",
+"h": "cab8b4e0e0f0d9c3",
+"label": "Kisaki",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Kisaki"
+],
+"what": "Kisaki glances sideways through his gold-rimmed glasses with an analytical stare.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Bloody Halloween",
+"quality": "",
+"focus": [
+0.6,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p168",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/6/64/Tetta_Kisaki_%28Anime%29.png/revision/latest?cb=20220411063254",
+"source": "Fan wiki",
+"h": "f0d0d0cce87169e8",
+"label": "Kisaki",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": true,
+"who": [
+"Kisaki"
+],
+"what": "Adult Kisaki stares straight ahead wearing rectangular glasses and an earring.",
+"shot": "close-up",
+"mood": "cold",
+"period": "future",
+"quality": "",
+"focus": [
+0.38,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p169",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/5/5c/Tetta_Kisaki_%28Full_body_-_Manga%29.png/revision/latest?cb=20230327022659",
+"source": "Fan wiki",
+"h": "70f0e4e4e8e87070",
+"label": "Kisaki",
+"episode": null,
+"size": [
+1331,
+4096
+],
+"colour": true,
+"who": [
+"Kisaki"
+],
+"what": "Kisaki stands with one hand in his pocket wearing an ornate patterned blue and red suit.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p170",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/5/5a/Baji_attacks_Kisaki_%28anime%29.png/revision/latest?cb=20210823183350",
+"source": "Fan wiki",
+"h": "9ca6c0942632332d",
+"label": "Kisaki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kisaki"
+],
+"what": "A black-haired fighter swings an iron pipe at a gang member amid wrecked cars.",
+"shot": "action",
+"mood": "intense",
+"period": "Bloody Halloween",
+"quality": "",
+"focus": [
+0.8,
+0.75
+],
+"described": true,
+"named": true
+},
+{
+"id": "p171",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/7/7d/Kisaki_forcing_Draken_to_kill_%28anime%29.png/revision/latest?cb=20210705141646",
+"source": "Fan wiki",
+"h": "c4ccccc6c6cec6e6",
+"label": "Kisaki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kisaki"
+],
+"what": "Kisaki smirks malevolently in a dimly lit room.",
+"shot": "close-up",
+"mood": "sinister",
+"period": "future",
+"quality": "",
+"focus": [
+0.35,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p172",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/0/0b/Kisaki_is_chosen_as_the_new_Third_Division_Captain_%28anime%29.png/revision/latest?cb=20210712130558",
+"source": "Fan wiki",
+"h": "3173f1f271713171",
+"label": "Kisaki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kisaki"
+],
+"what": "Kisaki glares angrily forward while wearing glasses and his black gang uniform.",
+"shot": "close-up",
+"mood": "angry",
+"period": "Bloody Halloween",
+"quality": "",
+"focus": [
+0.38,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p173",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/1/1d/Kisaki_protecting_Mikey_%28anime%29.png/revision/latest?cb=20210823183232",
+"source": "Fan wiki",
+"h": "0787478f0e0e25b1",
+"label": "Kisaki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kisaki"
+],
+"what": "Kisaki slams an opponent down violently onto a car wreck in a junkyard.",
+"shot": "action",
+"mood": "violent",
+"period": "Bloody Halloween",
+"quality": "",
+"focus": [
+0.65,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p174",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/e/eb/Kisaki_questioning_Takemichi_and_Chifuyu_%28anime%29.png/revision/latest?cb=20210920155346",
+"source": "Fan wiki",
+"h": "501070b193929292",
+"label": "Kisaki",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kisaki"
+],
+"what": "Adult Kisaki in a three-piece suit gestures with his hand while standing among men in suits.",
+"shot": "medium",
+"mood": "serious",
+"period": "future",
+"quality": "",
+"focus": [
+0.89,
+0.35
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -4313,7 +4749,10 @@
 "Mitsuya",
 "Draken",
 "Sanzu",
-"Ken Ryuguji"
+"Ken Ryuguji",
+"Hanma",
+"Kisaki",
+"Mucho"
 ],
 "episodes": [
 11,
@@ -4321,6 +4760,6 @@
 13
 ],
 "general": true,
-"next": 159,
-"updated": "2026-12-25T18:55:23Z"
+"next": 175,
+"updated": "2026-12-25T19:10:17Z"
 }

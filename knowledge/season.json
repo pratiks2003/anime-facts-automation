@@ -209,7 +209,7 @@
         "episode": 26,
         "thread": "[Spoilers] The Exiled Heavy Knight Knows How to Game the System - Episode 26 Discussion ",
         "replies": 21,
-        "views": 342,
+        "views": 343,
         "top": [
           "Sticked to the end because I love RPGs, but God were those infinite fillers, recaps and flashbacks frustrating to watch. EVERY EPISODE... MULTIPLE TIMES PER. Jesus.",
           "I feel like this was done pretty well. There was the problem of the recaps and flashbacks. They were a bit much at times. It feels like it was aired specifically for TV and they ha",
@@ -325,16 +325,20 @@
       "last_episode": 12,
       "last_aired_at": 1798209000,
       "finale": true,
+      "fan_talk": {
+        "episode": 12,
+        "thread": "[Spoilers] Firefly Wedding - Episode 12 Discussion ",
+        "replies": 0,
+        "views": 7,
+        "top": []
+      },
       "told_episode": 12,
-      "latest_facts": 4,
+      "latest_facts": 5,
       "beats": [
-        "Kotaro and Shinpei oppose each other over Satoko",
-        "Their feelings collide directly",
-        "Satoko faces her future",
-        "Satoko makes a decision",
         "Kotaro moves to bring Satoko back",
         "Shinpei refuses to let Satoko go",
         "Their feelings clash head-on",
+        "Satoko faces her future",
         "Satoko makes her decision"
       ],
       "adaptation": null
@@ -563,7 +567,7 @@
         "episode": 13,
         "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 13 Discussion",
         "replies": 22,
-        "views": 681,
+        "views": 682,
         "top": [
           "So much warmth in today's episode <33 I'm glad Agasawa sensei got both her works to be adapted so wonderfully! Will miss the characters dearly ( ,_,)",
           "don't forget to read the epilogue guys",
@@ -621,21 +625,16 @@
       "last_aired_at": 1798215780,
       "finale": true,
       "told_episode": 13,
-      "latest_facts": 5,
+      "latest_facts": 6,
       "beats": [
-        "Hanma lives a dull life at sixteen",
-        "Hanma meets Kisaki at a batting center",
-        "The story shifts to the Fifth Division",
-        "Sanzu joins on Mikey's orders",
-        "Mucho teaches Sanzu shogi",
-        "Kakucho's past leads him to South",
         "The episode presents three character-focused stories",
         "Hanma meets Kisaki during a dull period in his life",
         "The story shifts to the Fifth Division of Toman",
         "Sanzu joins on Mikey's orders and learns shogi from Mucho",
-        "Kakucho's story explains how he ends up meeting South"
+        "Kakucho's story explains how he ends up meeting South",
+        "Kakucho's past leads him to South"
       ],
-      "adaptation": "anime vs manga: 6 verified changes for ep 12, chapters 237-242"
+      "adaptation": "anime vs manga: 3 verified changes for ep 13, Chapter 205, Chapter 206, Chapter 227 (p. 7 - 16)"
     },
     {
       "anilist_id": 207191,
@@ -1770,12 +1769,6 @@
       "told_episode": 11,
       "latest_facts": 6,
       "beats": [
-        "Mugino confronts Kaede at the bus terminal",
-        "Mugino reveals Item is fighting for revenge",
-        "Mugino survives self-electrocution but Kaede escapes",
-        "Mugino kills the handler over the Hanano affair",
-        "Frenda proves the recovered body was not Hanano",
-        "Hanano is alive and admits she set it all in motion",
         "Mugino corners Kaede at the bus terminal",
         "Item fights for revenge, not just survival",
         "Mugino survives after stopping her own heart",
@@ -4316,7 +4309,7 @@
       "source": "fan wiki"
     }
   },
-  "updated_at": "2026-12-25T19:00:33+00:00",
+  "updated_at": "2026-12-25T19:07:42+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -5410,18 +5403,25 @@
     },
     "178083:13": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
-      "episode": 13
+      "episode": 13,
+      "tried_at": "2026-12-25T19:07:42+00:00",
+      "chapters": "Chapter 205, Chapter 206, Chapter 227 (p. 7 - 16)",
+      "facts": [
+        "TRWO-048",
+        "TRWO-049",
+        "TRWO-050",
+        "TRWO-051"
+      ],
+      "url": "https://tokyorevengers.fandom.com/wiki/Episode_63",
+      "source": "fan wiki",
+      "changes": 3
     }
   },
   "last_run": {
-    "at": "2026-12-25T19:00:33+00:00",
-    "only": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+    "at": "2026-12-25T19:07:42+00:00",
+    "only": "Tokyo Revengers: War of the Three Titans Arc",
     "ingested": {},
-    "searched": [
-      "Firefly Wedding ep 12: 4 facts from us.oricon-group.com (found by Exa)",
-      "A Certain Dark Item ep 11: 6 facts from www.anidongh.com (found by Exa)",
-      "Firefly Wedding ep 12: 5 facts from us.oricon-group.com (found by Exa)"
-    ],
+    "searched": [],
     "search_budget": {
       "day": "2026-12-25",
       "used": 9

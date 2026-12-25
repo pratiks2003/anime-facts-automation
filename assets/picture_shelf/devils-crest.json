@@ -1,0 +1,2021 @@
+{
+"anime": "Devils' Crest",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/z_aHrTag3Ig/maxres1.jpg",
+"source": "AniList",
+"h": "f0f5f464e4cc4c4c",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Sawa Ashihara",
+"Minagi Sano"
+],
+"what": "Sawa Ashihara and Minagi Sano stand armed in a dungeon hallway.",
+"shot": "medium",
+"mood": "tense",
+"period": "dungeon exploration",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/z_aHrTag3Ig/maxres2.jpg",
+"source": "AniList",
+"h": "20063636363838a8",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara"
+],
+"what": "Yuuma Ashihara looks up with a worried, dirt-smudged face.",
+"shot": "close-up",
+"mood": "scared",
+"period": "prologue",
+"quality": "",
+"focus": [
+0.42,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/z_aHrTag3Ig/maxres3.jpg",
+"source": "AniList",
+"h": "ede8f8f094343c1c",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Kenji Kondo"
+],
+"what": "Kenji Kondo speaks passionately with a determined expression.",
+"shot": "close-up",
+"mood": "determined",
+"period": "dungeon exploration",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/z_aHrTag3Ig/maxresdefault.jpg",
+"source": "AniList",
+"h": "4c4c143070744c4c",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara"
+],
+"what": "Yuuma Ashihara holds up a magical card outdoors.",
+"shot": "close-up",
+"mood": "calm",
+"period": "card summoning",
+"quality": "text",
+"focus": [
+0.65,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/a31c1921dcad4bf61343b8fc896211400e7f8b42.jpg",
+"source": "Shikimori",
+"h": "2263515c4449c291",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara",
+"Kenji Kondo"
+],
+"what": "Yuuma Ashihara hands a magical card to Kenji Kondo.",
+"shot": "medium",
+"mood": "friendly",
+"period": "daytime",
+"quality": "",
+"focus": [
+0.35,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/b89207928f582e9341e98e9ebe788ba259a4e6b6.jpg",
+"source": "Shikimori",
+"h": "e1e7e7cdcd9f89c0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara",
+"Sawa Ashihara",
+"Minagi Sano",
+"Kenji Kondo"
+],
+"what": "The group of adventurers gathers on a green grassy field.",
+"shot": "wide",
+"mood": "calm",
+"period": "daytime",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/170ce2b18867524b4e671a9cbfb9ce85f5a2624b.jpg",
+"source": "Shikimori",
+"h": "f8f8f2d1d3e76767",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kenji Kondo"
+],
+"what": "Kenji Kondo looks down thoughtfully, touching his chin.",
+"shot": "close-up",
+"mood": "thoughtful",
+"period": "daytime",
+"quality": "",
+"focus": [
+0.62,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/a5e7c60b4595a86726c7630f365d6b5d1497b81c.jpg",
+"source": "Shikimori",
+"h": "f1b9316134317175",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sawa Ashihara"
+],
+"what": "Sawa Ashihara looks at Kenji Kondo with a slight look of surprise.",
+"shot": "medium",
+"mood": "curious",
+"period": "daytime",
+"quality": "",
+"focus": [
+0.88,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/d0379459b72ba4b09df5e5b8b0104785b036b970.jpg",
+"source": "Shikimori",
+"h": "6e06c65e9f1f1746",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sawa Ashihara",
+"Kenji Kondo"
+],
+"what": "Kenji Kondo grabs Sawa Ashihara by the collar during an argument.",
+"shot": "medium",
+"mood": "tense",
+"period": "daytime",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/ca7960d212b34adae015489f49d763a5bcb99f64.jpg",
+"source": "Shikimori",
+"h": "d1b13179d989bc9c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara",
+"Sawa Ashihara"
+],
+"what": "Sawa Ashihara and Yuuma Ashihara look at a holographic map screen.",
+"shot": "medium",
+"mood": "serious",
+"period": "briefing",
+"quality": "",
+"focus": [
+0.68,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/e5184ba6fb4d4239a94a1e0b1025f726f6aaba98.jpg",
+"source": "Shikimori",
+"h": "e898911997179697",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up shot shows a hand holding a glowing magical card with intricate runes.",
+"shot": "close-up",
+"mood": "mystical",
+"period": "card summoning",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/b4266ef4ac7109915185508f984136e40d94d369.jpg",
+"source": "Shikimori",
+"h": "c8f0f0a0a0e0b4a4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide view of a grand castle nestled in a dense forest.",
+"shot": "setting",
+"mood": "calm",
+"period": "location shot",
+"quality": "",
+"focus": [
+0.5,
+0.75
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/cd55c4e53a39d2653335186632c3fc41e4d06c37.jpg",
+"source": "Shikimori",
+"h": "ec6ce422622262e3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sawa Ashihara",
+"Kenji Kondo"
+],
+"what": "Kenji Kondo and Sawa Ashihara walk towards a large castle entrance.",
+"shot": "wide",
+"mood": "calm",
+"period": "arrival",
+"quality": "",
+"focus": [
+0.72,
+0.58
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/98d4fe0982e860b44dcb6d51648409c81f228572.jpg",
+"source": "Shikimori",
+"h": "f2dad2e4ecfcf0e6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shin Haizaki"
+],
+"what": "Shin Haizaki holds up a glowing holographic device near classmates.",
+"shot": "medium",
+"mood": "neutral",
+"period": "school days",
+"quality": "",
+"focus": [
+0.52,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/5848aa6495448e03591f6694c7b93a318b56b630.jpg",
+"source": "Shikimori",
+"h": "60327c9ccacccac2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Minagi Sano",
+"Kenji Kondo"
+],
+"what": "Minagi Sano and Kenji Kondo stand side by side watching outside.",
+"shot": "medium",
+"mood": "calm",
+"period": "dungeon exploration",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/0cefba17ed802951ac1272aff9596da56aff9548.jpg",
+"source": "Shikimori",
+"h": "60c78b38b8d8f4e4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sawa Ashihara"
+],
+"what": "Sawa Ashihara walks in profile wearing her witch hat.",
+"shot": "close-up",
+"mood": "calm",
+"period": "daytime",
+"quality": "",
+"focus": [
+0.75,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/9a189691989ddc017dfd533fcf426ca364d7647e.jpg",
+"source": "Shikimori",
+"h": "484c5c3070725a4c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara"
+],
+"what": "Yuuma Ashihara smiles gently while holding a magical card.",
+"shot": "medium",
+"mood": "happy",
+"period": "daytime",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/0d8be892ccef5c0d2eb38f259e38c57349d6e3c3.jpg",
+"source": "Shikimori",
+"h": "c6c2e6c6c6d6d6d6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sawa Ashihara",
+"Kenji Kondo"
+],
+"what": "Sawa Ashihara casts a vibrant purple magic spell next to Kenji Kondo.",
+"shot": "action",
+"mood": "triumphant",
+"period": "magic combat",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/a17e83dd932e64801603fe1e4f646c091dc9c1fd.jpg",
+"source": "Shikimori",
+"h": "b0f0b0f1d1c9f8ea",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A small white unicorn-eared creature scurries across the stone floor.",
+"shot": "close-up",
+"mood": "cute",
+"period": "pet",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/fab155cd908a0540013e3e8eff4f1384f7199ff4.jpg",
+"source": "Shikimori",
+"h": "3c7e5edace8eac2d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sawa Ashihara",
+"Minagi Sano"
+],
+"what": "Sawa Ashihara and Minagi Sano look on with wide, starry eyes.",
+"shot": "group",
+"mood": "excited",
+"period": "reaction",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/f892be98025c45e2b00909b282233d7ef1a61109.jpg",
+"source": "Shikimori",
+"h": "ecee3e7e6e6d6d3b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara",
+"Sawa Ashihara",
+"Minagi Sano"
+],
+"what": "Sawa Ashihara holds the small white creature while Minagi Sano and Yuuma Ashihara look on.",
+"shot": "medium",
+"mood": "warm",
+"period": "inn",
+"quality": "",
+"focus": [
+0.5,
+0.65
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/56846ea6f9e9943ba8948e6b2e774e264e0d2ea9.jpg",
+"source": "Shikimori",
+"h": "143b33b1d8687070",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The small white creature blushes with a cute, confused expression.",
+"shot": "close-up",
+"mood": "funny",
+"period": "pet",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/889a2fab3ce20fc049bc0d1d0eeee0b5e42462cd.jpg",
+"source": "Shikimori",
+"h": "80404252e2c0c0c2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kenji Kondo"
+],
+"what": "Kenji Kondo wields a sword surrounded by swirling orange flames.",
+"shot": "action",
+"mood": "triumphant",
+"period": "combat",
+"quality": "",
+"focus": [
+0.65,
+0.72
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/8b7bf1acf160a388b9c483f3144c32ebd42267bf.jpg",
+"source": "Shikimori",
+"h": "c8cae6e4e0e1f1d0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara"
+],
+"what": "Yuuma Ashihara carries a lit torch while exploring a dark dungeon.",
+"shot": "medium",
+"mood": "tense",
+"period": "dungeon exploration",
+"quality": "",
+"focus": [
+0.5,
+0.75
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/1f1e56845c0dbfaf397aacb58628da18e299fee1.jpg",
+"source": "Shikimori",
+"h": "c0c6e2e9e9e8e8c8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Minagi Sano",
+"Sawa Ashihara"
+],
+"what": "Minagi Sano and Sawa Ashihara smile happily while holding hands.",
+"shot": "close-up",
+"mood": "happy",
+"period": "school days",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/bf8fc2cbc7b3ed6729823c880ba2d856b5818ff1.jpg",
+"source": "Shikimori",
+"h": "84d2d6969686a2a4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Teruki Sugamo"
+],
+"what": "Teruki Sugamo wears armor and grinds his teeth in anger.",
+"shot": "medium",
+"mood": "angry",
+"period": "combat",
+"quality": "",
+"focus": [
+0.52,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/d8699f1cd7597aa5bff3d381c0f2680726dd5322.jpg",
+"source": "Shikimori",
+"h": "e0c0e04040e0d080",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aria Misono"
+],
+"what": "Aria Misono bares her teeth with an enraged and frustrated expression.",
+"shot": "close-up",
+"mood": "angry",
+"period": "combat",
+"quality": "",
+"focus": [
+0.62,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/f1fab4075f3b475820961591b05d4fad438b770f.jpg",
+"source": "Shikimori",
+"h": "7171969696b0f04d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A massive ritual chamber glows with eerie blue magical flames.",
+"shot": "setting",
+"mood": "dark",
+"period": "boss room",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/b7f8c460185567978769ad800075ed9139f1020a.jpg",
+"source": "Shikimori",
+"h": "f0f0b9b83e0ec6cc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A massive red dragon rests in a grand chamber before the party of adventurers.",
+"shot": "wide",
+"mood": "tense",
+"period": "boss fight",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/11f6348b329417c0595b974c6133d0311cd0aecd.jpg",
+"source": "Shikimori",
+"h": "3870707070787030",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A gigantic red dragon breathes a torrent of fierce orange fire.",
+"shot": "action",
+"mood": "tense",
+"period": "boss fight",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/8e0750230b5eed0e416aacaa675f7645dab0d2e5.jpg",
+"source": "Shikimori",
+"h": "19b9781818181a03",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sawa Ashihara"
+],
+"what": "Sawa Ashihara closes her eyes in deep concentration.",
+"shot": "close-up",
+"mood": "serious",
+"period": "magic casting",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/633b45d55d256bb5c63fc50b66541c8e39690309.jpg",
+"source": "Shikimori",
+"h": "7cfceae0e4e0e0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Minagi Sano"
+],
+"what": "Minagi Sano casts a bright green glowing healing spell.",
+"shot": "close-up",
+"mood": "calm",
+"period": "magic casting",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/0433e7824a82c38ab03cef1a4b933a2b3816cffb.jpg",
+"source": "Shikimori",
+"h": "f5f4e4ccecb0b028",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kenji Kondo"
+],
+"what": "Kenji Kondo faces a roaring red dragon with his sword drawn.",
+"shot": "action",
+"mood": "tense",
+"period": "boss fight",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/7/7c/Ashihara_Sawa_anime_demon_costume_design_sheet.jpg/revision/latest?cb=20261125043441",
+"source": "Fan wiki",
+"h": "6b6b6b6b6b4b6b6b",
+"label": "Sawa Ashihara",
+"episode": null,
+"size": [
+1900,
+1343
+],
+"colour": true,
+"who": [
+"Sawa Ashihara"
+],
+"what": "Character turnaround sheet showing Sawa Ashihara in her magical battle suit.",
+"shot": "group",
+"mood": "neutral",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/e/ee/Ashihara_Sawa_anime_expressions_sheet.jpg/revision/latest?cb=20261125045934",
+"source": "Fan wiki",
+"h": "6d69292d2d6d6d6d",
+"label": "Sawa Ashihara",
+"episode": null,
+"size": [
+1900,
+1343
+],
+"colour": true,
+"who": [
+"Sawa Ashihara"
+],
+"what": "Facial expression sheet for Sawa Ashihara in school uniform.",
+"shot": "group",
+"mood": "neutral",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/7/73/Ashihara_Sawa_Actual_Magic_costume_character_visual.jpg/revision/latest?cb=20261005140437",
+"source": "Fan wiki",
+"h": "4a5a193878e66864",
+"label": "Sawa Ashihara",
+"episode": null,
+"size": [
+1080,
+1527
+],
+"colour": true,
+"who": [
+"Sawa Ashihara"
+],
+"what": "Official character promotional art of Sawa Ashihara in her witch outfit.",
+"shot": "",
+"mood": "triumphant",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/7/74/Sawa_anime_character_visual.jpg/revision/latest?cb=20260705023548",
+"source": "Fan wiki",
+"h": "7060787878e66e5b",
+"label": "Sawa Ashihara",
+"episode": null,
+"size": [
+1061,
+1500
+],
+"colour": true,
+"who": [
+"Sawa Ashihara"
+],
+"what": "Character reference sheet of Sawa Ashihara in school uniform with character name text.",
+"shot": "",
+"mood": "neutral",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/3/33/Sawa_anime_Actual_Magic_costume_design_sheet.jpg/revision/latest?cb=20261125044041",
+"source": "Fan wiki",
+"h": "3333333333333333",
+"label": "Sawa Ashihara",
+"episode": null,
+"size": [
+1900,
+1343
+],
+"colour": true,
+"who": [
+"Sawa Ashihara"
+],
+"what": "Front and back view character model sheet of Sawa Ashihara in witch gear.",
+"shot": "group",
+"mood": "neutral",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/d/d0/Sawa_character_design_announcement.jpg/revision/latest?cb=20260425210434",
+"source": "Fan wiki",
+"h": "6363612567646060",
+"label": "Sawa Ashihara",
+"episode": null,
+"size": [
+1200,
+1408
+],
+"colour": true,
+"who": [
+"Sawa Ashihara"
+],
+"what": "Side poses and profile views of Sawa Ashihara in her school uniform.",
+"shot": "group",
+"mood": "neutral",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/3/31/Anime_Battle_Key_Art.jpg/revision/latest?cb=20261005135539",
+"source": "Fan wiki",
+"h": "d4cc4cd6f0e0e8e8",
+"label": "Sawa Ashihara",
+"episode": null,
+"size": [
+1500,
+2122
+],
+"colour": true,
+"who": [
+"Sawa Ashihara",
+"Minagi Sano",
+"Kenji Kondo"
+],
+"what": "Promotional key visual featuring the main party of adventurers.",
+"shot": "",
+"mood": "triumphant",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/f/f7/Minagi_Sano_anime_Actual_Magic_costume_character_visual.jpg/revision/latest?cb=20261005140811",
+"source": "Fan wiki",
+"h": "1232193979cc6464",
+"label": "Minagi Sano",
+"episode": null,
+"size": [
+1080,
+1527
+],
+"colour": true,
+"who": [
+"Minagi Sano"
+],
+"what": "Full body character reference sheet for Minagi Sano in her priestess outfit.",
+"shot": "",
+"mood": "calm",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.35,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/a/ae/Sano_Minagi_anime_Actual_Magic_costume_design_sheet.jpg/revision/latest?cb=20261125045826",
+"source": "Fan wiki",
+"h": "4b4b4b53734b535b",
+"label": "Minagi Sano",
+"episode": null,
+"size": [
+1900,
+1343
+],
+"colour": true,
+"who": [
+"Minagi Sano"
+],
+"what": "Turnaround and model views for Minagi Sano in priestess attire.",
+"shot": "group",
+"mood": "neutral",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/7/76/Sano_Minagi_anime_expressions_sheet.jpg/revision/latest?cb=20261125045353",
+"source": "Fan wiki",
+"h": "6929696d49496d2d",
+"label": "Minagi Sano",
+"episode": null,
+"size": [
+1900,
+1343
+],
+"colour": true,
+"who": [
+"Minagi Sano"
+],
+"what": "Facial expressions for Minagi Sano in school uniform.",
+"shot": "group",
+"mood": "happy",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/6/68/Minagi_anime_character_visual.jpg/revision/latest?cb=20260705023638",
+"source": "Fan wiki",
+"h": "79696a5a7afc5653",
+"label": "Minagi Sano",
+"episode": null,
+"size": [
+1061,
+1500
+],
+"colour": true,
+"who": [
+"Minagi Sano"
+],
+"what": "Character promotional sheet for Minagi Sano in school jacket.",
+"shot": "",
+"mood": "happy",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/e/e6/Minagi_character_design_announcement.jpg/revision/latest?cb=20260425210433",
+"source": "Fan wiki",
+"h": "6363737b70606060",
+"label": "Minagi Sano",
+"episode": null,
+"size": [
+1200,
+1616
+],
+"colour": true,
+"who": [
+"Minagi Sano"
+],
+"what": "Full body illustration of Minagi Sano in school uniform with coat.",
+"shot": "medium",
+"mood": "calm",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/d/df/Demons_Crest_anime_key_visual.jpg/revision/latest?cb=20260705030236",
+"source": "Fan wiki",
+"h": "f1f8cede89883511",
+"label": "Minagi Sano",
+"episode": null,
+"size": [
+1910,
+2700
+],
+"colour": true,
+"who": [
+"Minagi Sano",
+"Yuuma Ashihara",
+"Sawa Ashihara",
+"Kenji Kondo"
+],
+"what": "Promotional poster art of the party reflected in a puddle.",
+"shot": "",
+"mood": "calm",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/1/1d/Ashihara_Yuuma_anime_expressions_sheet.jpg/revision/latest?cb=20261125050058",
+"source": "Fan wiki",
+"h": "696d2929292d2d2d",
+"label": "Yuuma Ashihara",
+"episode": null,
+"size": [
+1900,
+1343
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara"
+],
+"what": "Facial expression sheet for Yuuma Ashihara in school uniform.",
+"shot": "group",
+"mood": "neutral",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/9/9f/Ashihara_Yuuma_actual_magic_costume_character_visual.jpg/revision/latest?cb=20261005140039",
+"source": "Fan wiki",
+"h": "4a4a191a38f87064",
+"label": "Yuuma Ashihara",
+"episode": null,
+"size": [
+1080,
+1527
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara"
+],
+"what": "Character promotional sheet for Yuuma Ashihara in adventurer gear.",
+"shot": "",
+"mood": "triumphant",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/0/00/Yuuma_anime_character_visual.jpg/revision/latest?cb=20260705023518",
+"source": "Fan wiki",
+"h": "6868787466e47453",
+"label": "Yuuma Ashihara",
+"episode": null,
+"size": [
+1061,
+1500
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara"
+],
+"what": "Full body character reference for Yuuma Ashihara in school uniform.",
+"shot": "",
+"mood": "calm",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/4/45/Yuuma_anime_Actual_Magic_costume_design_sheet.jpg/revision/latest?cb=20261125042553",
+"source": "Fan wiki",
+"h": "5959555356545547",
+"label": "Yuuma Ashihara",
+"episode": null,
+"size": [
+1900,
+1343
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara"
+],
+"what": "Character turnaround sheet for Yuuma Ashihara in his adventurer clothing.",
+"shot": "group",
+"mood": "neutral",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p51",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/c/ce/Yuuma_character_design_announcement.jpg/revision/latest?cb=20260425210435",
+"source": "Fan wiki",
+"h": "6363617373607070",
+"label": "Yuuma Ashihara",
+"episode": null,
+"size": [
+1200,
+1854
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara"
+],
+"what": "Close-up portrait and outfit detail of Yuuma Ashihara in school uniform.",
+"shot": "medium",
+"mood": "calm",
+"period": "character design",
+"quality": "",
+"focus": [
+0.75,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/8/8e/Demons_Crest_anime_announcement_illustration_website.png/revision/latest?cb=20260420215823",
+"source": "Fan wiki",
+"h": "60e2ccecccd890c8",
+"label": "Yuuma Ashihara",
+"episode": null,
+"size": [
+2400,
+2900
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara"
+],
+"what": "Dynamic promotional art featuring Yuuma Ashihara and Sawa Ashihara in combat gear.",
+"shot": "",
+"mood": "action",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p53",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/e/e8/Kondou_Kenji_anime_Actual_Magic_costume_character_visual.jpg/revision/latest?cb=20261005140637",
+"source": "Fan wiki",
+"h": "1a6a602606ce6a64",
+"label": "Kenji Kondo",
+"episode": null,
+"size": [
+1080,
+1527
+],
+"colour": true,
+"who": [
+"Kenji Kondo"
+],
+"what": "Full body character reference sheet for Kenji Kondo as a warrior.",
+"shot": "",
+"mood": "triumphant",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p54",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/8/81/Kondou_Kenji_anime_expressions_sheet.jpg/revision/latest?cb=20261125050705",
+"source": "Fan wiki",
+"h": "696968326969292d",
+"label": "Kenji Kondo",
+"episode": null,
+"size": [
+1900,
+1343
+],
+"colour": true,
+"who": [
+"Kenji Kondo"
+],
+"what": "Facial expressions sheet for Kenji Kondo in school clothes.",
+"shot": "group",
+"mood": "neutral",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p55",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/9/97/Kondou_Kenji_anime_school_uniform_design_sheet.jpg/revision/latest?cb=20261125042733",
+"source": "Fan wiki",
+"h": "29292b2d29292b2b",
+"label": "Kenji Kondo",
+"episode": null,
+"size": [
+1900,
+1343
+],
+"colour": true,
+"who": [
+"Kenji Kondo"
+],
+"what": "Turnaround model sheet for Kenji Kondo in his green jacket school uniform.",
+"shot": "group",
+"mood": "neutral",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p56",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/b/b1/Kenji_anime_character_visual.jpg/revision/latest?cb=20260705023614",
+"source": "Fan wiki",
+"h": "64697b6666e6655b",
+"label": "Kenji Kondo",
+"episode": null,
+"size": [
+1061,
+1500
+],
+"colour": true,
+"who": [
+"Kenji Kondo"
+],
+"what": "Promotional character art of Kenji Kondo standing confidently in school uniform.",
+"shot": "",
+"mood": "confident",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p57",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/5/5b/Kenji_character_design_announcement.jpg/revision/latest?cb=20260425210436",
+"source": "Fan wiki",
+"h": "3333357730303060",
+"label": "Kenji Kondo",
+"episode": null,
+"size": [
+1200,
+1692
+],
+"colour": true,
+"who": [
+"Kenji Kondo"
+],
+"what": "Upper body portrait and smile expression for Kenji Kondo.",
+"shot": "medium",
+"mood": "happy",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p58",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/3/33/Misono_Aria_anime_school_uniform_character_visual.jpg/revision/latest?cb=20261005125848",
+"source": "Fan wiki",
+"h": "6064666162e65a53",
+"label": "Aria Misono",
+"episode": null,
+"size": [
+1080,
+1527
+],
+"colour": true,
+"who": [
+"Aria Misono"
+],
+"what": "Full body character reference for Aria Misono in school uniform.",
+"shot": "",
+"mood": "proud",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p59",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/e/e6/Misono_Aria_anime_expression_sheet.jpg/revision/latest?cb=20261125031020",
+"source": "Fan wiki",
+"h": "696b696969694949",
+"label": "Aria Misono",
+"episode": null,
+"size": [
+1900,
+1343
+],
+"colour": true,
+"who": [
+"Aria Misono"
+],
+"what": "Facial expressions sheet for Aria Misono showing various moods.",
+"shot": "group",
+"mood": "neutral",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p60",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/7/70/Aria_Ria_Actual_Magic_costume_character_visual.jpg/revision/latest?cb=20261125010949",
+"source": "Fan wiki",
+"h": "1d395a6b5ce86c64",
+"label": "Aria Misono",
+"episode": null,
+"size": [
+1080,
+1527
+],
+"colour": true,
+"who": [
+"Aria Misono"
+],
+"what": "Promotional character art of Aria Misono in a battle warrior outfit.",
+"shot": "",
+"mood": "proud",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p61",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/0/01/Ria_anime_Actual_Magic_costume_design_sheet.jpg/revision/latest?cb=20261125050325",
+"source": "Fan wiki",
+"h": "2436363736363636",
+"label": "Aria Misono",
+"episode": null,
+"size": [
+1900,
+1343
+],
+"colour": true,
+"who": [
+"Aria Misono"
+],
+"what": "Turnaround model sheet for Aria Misono in warrior gear.",
+"shot": "group",
+"mood": "neutral",
+"period": "character design",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p62",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/3/32/Aria.png/revision/latest?cb=20221116010220",
+"source": "Fan wiki",
+"h": "90967eeece584b4b",
+"label": "Aria Misono",
+"episode": null,
+"size": [
+800,
+738
+],
+"colour": true,
+"who": [
+"Aria Misono"
+],
+"what": "Character profile info sheet featuring Aria Misono.",
+"shot": "medium",
+"mood": "neutral",
+"period": "character design",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p63",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/d/da/1-2.jpg/revision/latest?cb=20230131180021",
+"source": "Fan wiki",
+"h": "810b2357c5aeaa1a",
+"label": "Aria Misono",
+"episode": null,
+"size": [
+2048,
+1453
+],
+"colour": true,
+"who": [
+"Aria Misono",
+"Yuuma Ashihara",
+"Sawa Ashihara",
+"Minagi Sano",
+"Kenji Kondo"
+],
+"what": "Key visual artwork showing all main characters in school uniforms.",
+"shot": "group",
+"mood": "happy",
+"period": "promo art",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p64",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/e/e3/Watamaki_Sumika_anime_school_uniform_character_visual.jpg/revision/latest?cb=20261005130500",
+"source": "Fan wiki",
+"h": "6065656b79f66657",
+"label": "Sumika Watamaki",
+"episode": null,
+"size": [
+1080,
+1527
+],
+"colour": true,
+"who": [
+"Sumika Watamaki"
+],
+"what": "Full body character promotional sheet for Sumika Watamaki in school uniform.",
+"shot": "",
+"mood": "calm",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p65",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/9/98/Watamaki_Sumika_website_profile.png/revision/latest?cb=20240630053540",
+"source": "Fan wiki",
+"h": "80b27ede9e085b5b",
+"label": "Sumika Watamaki",
+"episode": null,
+"size": [
+800,
+738
+],
+"colour": true,
+"who": [
+"Sumika Watamaki"
+],
+"what": "Character profile sheet for Sumika Watamaki with descriptive Japanese text.",
+"shot": "medium",
+"mood": "calm",
+"period": "character design",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p66",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/7/7c/Sumika_Actual_Magic_costume_character_visual.jpg/revision/latest?cb=20261125010231",
+"source": "Fan wiki",
+"h": "5b7a7a385bfa6268",
+"label": "Sumika Watamaki",
+"episode": null,
+"size": [
+1080,
+1527
+],
+"colour": true,
+"who": [
+"Sumika Watamaki"
+],
+"what": "Full body character reference for Sumika Watamaki in her priestess attire.",
+"shot": "",
+"mood": "calm",
+"period": "promo art",
+"quality": "cover",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p67",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/e/e8/1-7.jpg/revision/latest?cb=20260925124552",
+"source": "Fan wiki",
+"h": "0e3311b0043c7c7c",
+"label": "Sumika Watamaki",
+"episode": null,
+"size": [
+1443,
+2048
+],
+"colour": false,
+"who": [
+"Sumika Watamaki"
+],
+"what": "A dark, eerie grayscale still showing shadowy figures in a corridor.",
+"shot": "setting",
+"mood": "creepy",
+"period": "flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p68",
+"url": "https://static.wikia.nocookie.net/demonscrest/images/4/42/1-8.jpg/revision/latest?cb=20260925124726",
+"source": "Fan wiki",
+"h": "f3f0fcf0f1d9d2b8",
+"label": "Sumika Watamaki",
+"episode": null,
+"size": [
+1443,
+2048
+],
+"colour": false,
+"who": [
+"Sumika Watamaki"
+],
+"what": "A dramatic grayscale action still featuring Sumika Watamaki holding a weapon.",
+"shot": "medium",
+"mood": "tense",
+"period": "combat",
+"quality": "",
+"focus": [
+0.5,
+0.75
+],
+"described": true,
+"named": true
+},
+{
+"id": "p69",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000030/block/00000111/00000144.jpg",
+"source": "Official site",
+"h": "6c66c7c3e363f373",
+"label": "",
+"episode": 8,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a grinning, sinister character face in shadow.",
+"shot": "close-up",
+"mood": "sinister",
+"period": "climax",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p70",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000030/block/00000111/00000145.jpg",
+"source": "Official site",
+"h": "66e6a4bc9adaf8ec",
+"label": "",
+"episode": 8,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara",
+"Minagi Sano"
+],
+"what": "Yuuma Ashihara and Minagi Sano look on with tense expressions during a crisis.",
+"shot": "medium",
+"mood": "tense",
+"period": "climax",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p71",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000030/block/00000111/00000146.jpg",
+"source": "Official site",
+"h": "1898c8e8f8f878f0",
+"label": "",
+"episode": 8,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Minagi Sano"
+],
+"what": "Minagi Sano's eyes glow with bright blue magical energy as she casts a spell.",
+"shot": "close-up",
+"mood": "powerful",
+"period": "magic combat",
+"quality": "",
+"focus": [
+0.65,
+0.65
+],
+"described": true,
+"named": true
+},
+{
+"id": "p72",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000030/block/00000111/00000147.jpg",
+"source": "Official site",
+"h": "fce1e3f0f0f0e2c7",
+"label": "",
+"episode": 8,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Kenji Kondo"
+],
+"what": "Kenji Kondo stares forward with an intense, furious expression.",
+"shot": "close-up",
+"mood": "angry",
+"period": "combat",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p73",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000030/block/00000111/00000148.jpg",
+"source": "Official site",
+"h": "f1f9f0b4b4b0bebe",
+"label": "",
+"episode": 8,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A man in a light blue uniform shirt and dark tie stands with a spot of blood on his shoulder.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.25,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p74",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000030/block/00000111/00000149.jpg",
+"source": "Official site",
+"h": "182c7cd6f2f3e3e3",
+"label": "",
+"episode": 8,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A masked figure with glowing red eye slits and spiky hair tufts raises a gloved hand.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.33,
+0.21
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Sawa Ashihara",
+"Minagi Sano",
+"Yuuma Ashihara",
+"Kenji Kondo",
+"Aria Misono",
+"Sumika Watamaki"
+],
+"episodes": [
+8
+],
+"general": true,
+"next": 75,
+"updated": "2026-12-25T12:50:03Z"
+}

@@ -834,6 +834,22 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Devils' Crest",
+      "aliases": [
+        "DemoKure",
+        "Demons' Crest",
+        "Diabelska pieczęć",
+        "ปริศนาตราปีศาจ",
+        "デモクレ"
+      ],
+      "anilist_id": 203275,
+      "knowledge_file": "devils_crest.jsonl",
+      "id_prefix": "DCA",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

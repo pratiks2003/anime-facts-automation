@@ -3979,6 +3979,656 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p152",
+"url": "https://static.wikia.nocookie.net/onepiece/images/b/b7/One_Piece_novel_HEROINES_episode_PERONA.png/revision/latest?cb=20210205102427",
+"source": "Fan wiki",
+"h": "630f03273f0d3373",
+"label": "Perona",
+"episode": null,
+"size": [
+1393,
+2000
+],
+"colour": true,
+"who": [
+"Perona"
+],
+"what": "Perona floats midair in a gothic dress holding her umbrella and teddy bear.",
+"shot": "wide",
+"mood": "calm",
+"period": "Return to Sabaody Arc",
+"quality": "text",
+"focus": [
+0.72,
+0.07
+],
+"described": true,
+"named": true
+},
+{
+"id": "p153",
+"url": "https://static.wikia.nocookie.net/onepiece/images/4/4a/Perona_Anime_Post_Timeskip_Infobox.png/revision/latest?cb=20260921004558",
+"source": "Fan wiki",
+"h": "678187870b2f0b5b",
+"label": "Perona",
+"episode": null,
+"size": [
+1077,
+2285
+],
+"colour": true,
+"who": [
+"Perona"
+],
+"what": "Perona's ruffled black-and-white dress and torso are shown from the neck down as she holds a plush bear.",
+"shot": "medium",
+"mood": "neutral",
+"period": "Return to Sabaody Arc",
+"quality": "",
+"focus": [
+0.45,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p154",
+"url": "https://static.wikia.nocookie.net/onepiece/images/a/ad/Perona_Anime_Pre_Timeskip_Infobox.png/revision/latest?cb=20160812223500",
+"source": "Fan wiki",
+"h": "f4f0f6f0c8dc70d8",
+"label": "Perona",
+"episode": null,
+"size": [
+1088,
+2820
+],
+"colour": true,
+"who": [
+"Perona"
+],
+"what": "Perona's striped tights and red miniskirt are shown from the chest down.",
+"shot": "medium",
+"mood": "neutral",
+"period": "Thriller Bark Arc",
+"quality": "",
+"focus": [
+0.63,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p155",
+"url": "https://static.wikia.nocookie.net/onepiece/images/2/24/Perona_Post_Timeskip_Color_Scheme.png/revision/latest?cb=20260921005049",
+"source": "Fan wiki",
+"h": "1f357155651d3b6f",
+"label": "Perona",
+"episode": null,
+"size": [
+1500,
+1218
+],
+"colour": true,
+"who": [
+"Perona"
+],
+"what": "Perona flies across the sky holding a red umbrella alongside her ghost minions.",
+"shot": "action",
+"mood": "playful",
+"period": "Thriller Bark Arc",
+"quality": "",
+"focus": [
+0.89,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p156",
+"url": "https://static.wikia.nocookie.net/onepiece/images/8/8b/Perona%27s_Manga_Color_Scheme.png/revision/latest?cb=20230220231731",
+"source": "Fan wiki",
+"h": "e0e1f7b7a6cfebf1",
+"label": "Perona",
+"episode": null,
+"size": [
+673,
+1620
+],
+"colour": true,
+"who": [
+"Perona"
+],
+"what": "Perona's midsection and striped stockings are shown in her Thriller Bark outfit.",
+"shot": "medium",
+"mood": "neutral",
+"period": "Thriller Bark Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p157",
+"url": "https://static.wikia.nocookie.net/onepiece/images/b/ba/Perona_Portrait.png/revision/latest?cb=20240802120023",
+"source": "Fan wiki",
+"h": "c08a9ab2b2e8edf1",
+"label": "Perona",
+"episode": null,
+"size": [
+884,
+884
+],
+"colour": true,
+"who": [
+"Perona"
+],
+"what": "Perona glares forward angrily with wide black eyes and pink bangs.",
+"shot": "close-up",
+"mood": "angry",
+"period": "Thriller Bark Arc",
+"quality": "",
+"focus": [
+0.5,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p158",
+"url": "https://static.wikia.nocookie.net/onepiece/images/e/ee/Perona_Digitally_Colored_Manga_After_Timeskip.png/revision/latest?cb=20211013020631",
+"source": "Fan wiki",
+"h": "a3e6c74f1e391958",
+"label": "Perona",
+"episode": null,
+"size": [
+626,
+1000
+],
+"colour": true,
+"who": [
+"Perona"
+],
+"what": "Perona poses in her tiered black gown holding a plush doll while a ghost floats beside her.",
+"shot": "wide",
+"mood": "playful",
+"period": "Return to Sabaody Arc",
+"quality": "",
+"focus": [
+0.65,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p159",
+"url": "https://static.wikia.nocookie.net/onepiece/images/2/27/Perona_Anime_Concept_Art.png/revision/latest?cb=20180910003606",
+"source": "Fan wiki",
+"h": "0f0d0f8f96362727",
+"label": "Perona",
+"episode": null,
+"size": [
+532,
+1064
+],
+"colour": true,
+"who": [
+"Perona"
+],
+"what": "Perona stands confidently holding her umbrella with one hand on her hip.",
+"shot": "wide",
+"mood": "confident",
+"period": "Thriller Bark Arc",
+"quality": "",
+"focus": [
+0.87,
+0.36
+],
+"described": true,
+"named": true
+},
+{
+"id": "p160",
+"url": "https://static.wikia.nocookie.net/onepiece/images/a/a5/Gloriosa_Anime_Concept_Art.png/revision/latest?cb=20180911023826",
+"source": "Fan wiki",
+"h": "0101090f27270f27",
+"label": "Gloriosa",
+"episode": null,
+"size": [
+632,
+1064
+],
+"colour": true,
+"who": [
+"Gloriosa"
+],
+"what": "Gloriosa stands holding her snake-headed walking staff.",
+"shot": "medium",
+"mood": "serious",
+"period": "Amazon Lily Arc",
+"quality": "",
+"focus": [
+0.42,
+0.77
+],
+"described": true,
+"named": true
+},
+{
+"id": "p161",
+"url": "https://static.wikia.nocookie.net/onepiece/images/2/29/Gloriosa_Anime_Infobox.png/revision/latest?cb=20250820070441",
+"source": "Fan wiki",
+"h": "787cf27a2263efc1",
+"label": "Gloriosa",
+"episode": null,
+"size": [
+590,
+1046
+],
+"colour": true,
+"who": [
+"Gloriosa"
+],
+"what": "Gloriosa looks sideways with a grim, concerned expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Amazon Lily Arc",
+"quality": "",
+"focus": [
+0.38,
+0.73
+],
+"described": true,
+"named": true
+},
+{
+"id": "p162",
+"url": "https://static.wikia.nocookie.net/onepiece/images/2/2e/Gloriosa_Manga_Color_Scheme.png/revision/latest?cb=20240803190421",
+"source": "Fan wiki",
+"h": "55550dbf4b0bb337",
+"label": "Gloriosa",
+"episode": null,
+"size": [
+857,
+784
+],
+"colour": true,
+"who": [
+"Gloriosa"
+],
+"what": "Gloriosa smiles broadly while holding her staff in a manga panel.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "Amazon Lily Arc",
+"quality": "lowres",
+"focus": [
+0.63,
+0.88
+],
+"described": true,
+"named": true
+},
+{
+"id": "p163",
+"url": "https://static.wikia.nocookie.net/onepiece/images/2/2c/Rayleigh_Meets_With_Sandersonia%2C_Marigold_and_Gloriosa.png/revision/latest?cb=20220913101623",
+"source": "Fan wiki",
+"h": "8401515317952a83",
+"label": "Gloriosa",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Gloriosa"
+],
+"what": "Gloriosa stands in front of Sandersonia, Marigold, and Rayleigh on Amazon Lily.",
+"shot": "group",
+"mood": "calm",
+"period": "Post-War Arc",
+"quality": "",
+"focus": [
+0.85,
+0.95
+],
+"described": true,
+"named": true
+},
+{
+"id": "p164",
+"url": "https://static.wikia.nocookie.net/onepiece/images/a/aa/Gloriosa_44_Years_Ago.png/revision/latest?cb=20250803150704",
+"source": "Fan wiki",
+"h": "795e37092f178ce5",
+"label": "Gloriosa",
+"episode": null,
+"size": [
+707,
+1586
+],
+"colour": false,
+"who": [
+"Gloriosa"
+],
+"what": "A woman's bare legs and decorative skirt are shown stepping forward in a manga panel.",
+"shot": "medium",
+"mood": "dramatic",
+"period": "Egghead Arc",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p165",
+"url": "https://static.wikia.nocookie.net/onepiece/images/4/4b/Rocks_Pirates_Prepare_To_Invade.png/revision/latest?cb=20260402163030",
+"source": "Fan wiki",
+"h": "c938788d878fcf4e",
+"label": "Gloriosa",
+"episode": null,
+"size": [
+2608,
+1378
+],
+"colour": false,
+"who": [
+"Gloriosa"
+],
+"what": "Members of the Rocks Pirates are shown across multiple panels in a manga flashback.",
+"shot": "group",
+"mood": "menacing",
+"period": "Egghead Arc",
+"quality": "collage",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p166",
+"url": "https://static.wikia.nocookie.net/onepiece/images/b/b9/Gloriosa_God_Valley.png/revision/latest?cb=20250525160158",
+"source": "Fan wiki",
+"h": "fbf9f9fcf6b6160e",
+"label": "Gloriosa",
+"episode": null,
+"size": [
+469,
+770
+],
+"colour": true,
+"who": [
+"Gloriosa"
+],
+"what": "A young woman wearing an officer's coat stands with a snake coiled around her neck.",
+"shot": "close-up",
+"mood": "neutral",
+"period": "Egghead Arc",
+"quality": "",
+"focus": [
+0.62,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p167",
+"url": "https://static.wikia.nocookie.net/onepiece/images/a/a8/Kuja_Pirates_Pick_Up_Luffy.png/revision/latest?cb=20240803190248",
+"source": "Fan wiki",
+"h": "a38ba329cbc21256",
+"label": "Gloriosa",
+"episode": null,
+"size": [
+1400,
+974
+],
+"colour": true,
+"who": [
+"Gloriosa"
+],
+"what": "Gloriosa stands below Sandersonia and Marigold with Boa Hancock visible behind them.",
+"shot": "group",
+"mood": "calm",
+"period": "Amazon Lily Arc",
+"quality": "",
+"focus": [
+0.86,
+0.79
+],
+"described": true,
+"named": true
+},
+{
+"id": "p168",
+"url": "https://static.wikia.nocookie.net/onepiece/images/e/e3/Gol_D._Roger_Digitally_Colored_Manga_Color_Scheme.png/revision/latest?cb=20211015123109",
+"source": "Fan wiki",
+"h": "b6316d4643e34e5c",
+"label": "Gol D. Roger",
+"episode": null,
+"size": [
+846,
+1382
+],
+"colour": true,
+"who": [
+"Gol D. Roger"
+],
+"what": "A close-up of Gol D. Roger's torso wearing his captain coat.",
+"shot": "close-up",
+"mood": "proud",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.45,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p169",
+"url": "https://static.wikia.nocookie.net/onepiece/images/2/24/Gol_D._Roger_Anime_Infobox.png/revision/latest?cb=20230612100153",
+"source": "Fan wiki",
+"h": "5e1656323030ece4",
+"label": "Gol D. Roger",
+"episode": null,
+"size": [
+1188,
+1080
+],
+"colour": true,
+"who": [
+"Gol D. Roger"
+],
+"what": "Gol D. Roger smiling confidently wearing his pirate captain hat and coat.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p170",
+"url": "https://static.wikia.nocookie.net/onepiece/images/b/bb/Gol_D._Roger_Manga_Color_Scheme.png/revision/latest?cb=20220504182933",
+"source": "Fan wiki",
+"h": "63636321b3322626",
+"label": "Gol D. Roger",
+"episode": null,
+"size": [
+592,
+1274
+],
+"colour": true,
+"who": [
+"Gol D. Roger"
+],
+"what": "Gol D. Roger joyfully holding a large mug filled with foamy beer.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p171",
+"url": "https://static.wikia.nocookie.net/onepiece/images/3/3c/Gol_D_Roger_Anime_Concept_Art.png/revision/latest?cb=20200104162145",
+"source": "Fan wiki",
+"h": "070b1b0b0b0d1b13",
+"label": "Gol D. Roger",
+"episode": null,
+"size": [
+455,
+1028
+],
+"colour": true,
+"who": [
+"Gol D. Roger"
+],
+"what": "A close-up of someone's hands locked in a wooden cangue with a chain.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p172",
+"url": "https://static.wikia.nocookie.net/onepiece/images/4/4d/Shyarly_Predicts_the_Future_to_Roger.png/revision/latest?cb=20230617125910",
+"source": "Fan wiki",
+"h": "7371a1a1a42c343e",
+"label": "Gol D. Roger",
+"episode": null,
+"size": [
+1914,
+1080
+],
+"colour": true,
+"who": [
+"Gol D. Roger"
+],
+"what": "Gol D. Roger looking ahead amongst coral and marine scenery.",
+"shot": "medium",
+"mood": "calm",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p173",
+"url": "https://static.wikia.nocookie.net/onepiece/images/3/3d/Roger%27s_Initial_Appearance.png/revision/latest?cb=20230613002512",
+"source": "Fan wiki",
+"h": "e0e1ea66d2d2c6e6",
+"label": "Gol D. Roger",
+"episode": null,
+"size": [
+746,
+1017
+],
+"colour": true,
+"who": [
+"Gol D. Roger"
+],
+"what": "A back view of Gol D. Roger standing proudly in his captain coat.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p174",
+"url": "https://static.wikia.nocookie.net/onepiece/images/6/69/Garp_%26_Roger_Beat_Demon_Rocks.png/revision/latest?cb=20251109151158",
+"source": "Fan wiki",
+"h": "362e268e9e1e3627",
+"label": "Gol D. Roger",
+"episode": null,
+"size": [
+2013,
+1921
+],
+"colour": false,
+"who": [
+"Gol D. Roger",
+"Monkey D. Luffy"
+],
+"what": "Luffy delivering a powerful punch in a dynamic manga panel with sound effect kanji.",
+"shot": "action",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p175",
+"url": "https://static.wikia.nocookie.net/onepiece/images/3/3a/Garp_And_Roger_Clash_44_Years_Ago.png/revision/latest?cb=20250803151049",
+"source": "Fan wiki",
+"h": "a32b3331b8f9b62a",
+"label": "Gol D. Roger",
+"episode": null,
+"size": [
+1757,
+1149
+],
+"colour": false,
+"who": [
+"Gol D. Roger",
+"Monkey D. Garp"
+],
+"what": "Garp and Roger engaged in a fierce brawl in a manga panel.",
+"shot": "action",
+"mood": "tense",
+"period": "Flashback",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -3992,10 +4642,13 @@
 "Kaido",
 "Straw Hat Crew",
 "Shanks",
-"Gecko Moria"
+"Gecko Moria",
+"Perona",
+"Gloriosa",
+"Gol D. Roger"
 ],
 "episodes": [],
 "general": true,
-"next": 152,
-"updated": "2026-12-19T15:58:30Z"
+"next": 176,
+"updated": "2026-12-25T03:59:03Z"
 }

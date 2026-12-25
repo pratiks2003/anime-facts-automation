@@ -2584,7 +2584,10 @@
 "Kogorou Mouri",
 "Kaito Kuroba",
 "Ai Haibara",
-"Heiji Hattori"
+"Heiji Hattori",
+"Edogawa Conan",
+"Eiichi Happo",
+"Kogoro"
 ],
 "episodes": [
 1223,
@@ -2592,5 +2595,5 @@
 ],
 "general": true,
 "next": 95,
-"updated": "2026-12-19T12:43:34Z"
+"updated": "2026-12-25T04:09:18Z"
 }

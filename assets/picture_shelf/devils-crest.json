@@ -2002,6 +2002,165 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p75",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000031/block/00000117/00000151.jpg",
+"source": "Official site",
+"h": "c58784ccce8cec84",
+"label": "",
+"episode": 9,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Kakeru Niki"
+],
+"what": "Kakeru Niki stares ahead with a glowing blue crest in his eye as a bright magical sphere charges in front of him.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.1,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p76",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000031/block/00000117/00000152.jpg",
+"source": "Official site",
+"h": "e863e1a0e0e0a3cb",
+"label": "",
+"episode": 9,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Aria Misono"
+],
+"what": "Aria Misono looks alarmed with wide eyes as a clawed grey hand reaches near her face against a bright sunset.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p77",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000031/block/00000117/00000153.jpg",
+"source": "Official site",
+"h": "8091b030307868c6",
+"label": "",
+"episode": 9,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Yuuma Ashihara"
+],
+"what": "Yuuma Ashihara stares in disbelief as the nails of his hand turn into sharp black claws.",
+"shot": "close-up",
+"mood": "troubled",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p78",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000031/block/00000117/00000154.jpg",
+"source": "Official site",
+"h": "b8b87079713939b3",
+"label": "",
+"episode": 9,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "An orange-haired child wearing an X-shaped hair clip and a brown hooded cloak glances sideways nervously.",
+"shot": "medium",
+"mood": "concerned",
+"period": "",
+"quality": "",
+"focus": [
+0.9,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p79",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000031/block/00000117/00000155.jpg",
+"source": "Official site",
+"h": "e978323e7f6e6ce6",
+"label": "",
+"episode": 9,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Sawa Ashihara",
+"Yuuma Ashihara"
+],
+"what": "Sawa Ashihara in a witch's hat stands alongside Yuuma Ashihara and their companions in fantasy gear outdoors.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.15,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p80",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000031/block/00000117/00000156.jpg",
+"source": "Official site",
+"h": "078ef4647070e1e6",
+"label": "",
+"episode": 9,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A small white rabbit monster with a horn on its forehead peeks suspiciously out from behind green foliage.",
+"shot": "medium",
+"mood": "cautious",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.45
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -2013,9 +2172,10 @@
 "Sumika Watamaki"
 ],
 "episodes": [
-8
+8,
+9
 ],
 "general": true,
-"next": 75,
-"updated": "2026-12-25T12:50:03Z"
+"next": 81,
+"updated": "2026-12-25T15:42:38Z"
 }

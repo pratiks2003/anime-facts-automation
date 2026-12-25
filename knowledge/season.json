@@ -208,8 +208,8 @@
       "fan_talk": {
         "episode": 26,
         "thread": "[Spoilers] The Exiled Heavy Knight Knows How to Game the System - Episode 26 Discussion ",
-        "replies": 18,
-        "views": 312,
+        "replies": 19,
+        "views": 316,
         "top": [
           "Sticked to the end because I love RPGs, but God were those infinite fillers, recaps and flashbacks frustrating to watch. EVERY EPISODE... MULTIPLE TIMES PER. Jesus.",
           "I feel like this was done pretty well. There was the problem of the recaps and flashbacks. They were a bit much at times. It feels like it was aired specifically for TV and they ha",
@@ -558,7 +558,7 @@
         "episode": 13,
         "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 13 Discussion",
         "replies": 21,
-        "views": 627,
+        "views": 629,
         "top": [
           "So much warmth in today's episode <33 I'm glad Agasawa sensei got both her works to be adapted so wonderfully! Will miss the characters dearly ( ,_,)",
           "goodbye to one of my most favorite animes of the year, i am definitely gonna miss this thursdays man 😭",
@@ -2005,11 +2005,11 @@
       "last_episode": 9,
       "last_aired_at": 1798200000,
       "finale": false,
-      "told_episode": 8,
+      "told_episode": 9,
       "latest_facts": 2,
       "beats": [
-        "Heroes remain trapped",
-        "The cause is treated as obvious"
+        "Yuuma and Sawa are introduced playing the game",
+        "The situation suddenly changes"
       ],
       "adaptation": null
     }
@@ -4230,7 +4230,16 @@
       "show": "Devils' Crest",
       "episode": 9,
       "aired_at": 1798200000,
-      "tried_at": "2026-12-25T12:40:27+00:00"
+      "tried_at": "2026-12-25T12:40:27+00:00",
+      "searched_at": "2026-12-25T15:40:28+00:00",
+      "searches": 1,
+      "search_result": "found: releasetime.io (found by Exa)",
+      "facts": [
+        "DCA-003",
+        "DCA-004"
+      ],
+      "url": "https://releasetime.io/anime/devils-crest/episode-9-release-time",
+      "source": "releasetime.io (found by Exa)"
     },
     "203275:8": {
       "show": "Devils' Crest",
@@ -4246,9 +4255,21 @@
       ],
       "url": "https://www.animenewsnetwork.com/episode-review",
       "source": "www.animenewsnetwork.com (found by Tavily)"
+    },
+    "205909:12": {
+      "show": "Firefly Wedding",
+      "episode": 12,
+      "aired_at": 1798209000,
+      "tried_at": "2026-12-25T15:40:28+00:00"
+    },
+    "186742:11": {
+      "show": "A Certain Dark Item",
+      "episode": 11,
+      "aired_at": 1798205400,
+      "tried_at": "2026-12-25T15:40:28+00:00"
     }
   },
-  "updated_at": "2026-12-25T15:24:20+00:00",
+  "updated_at": "2026-12-25T15:40:28+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -5051,7 +5072,7 @@
     "191656:11": {
       "show": "Even the Student Council Has Its Holes!",
       "episode": 11,
-      "tried_at": "2026-12-25T01:27:35+00:00",
+      "tried_at": "2026-12-25T15:40:28+00:00",
       "searched_at": "2026-12-21T00:40:23+00:00",
       "searches": 2
     },
@@ -5124,14 +5145,14 @@
     "186541:12": {
       "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
       "episode": 12,
-      "tried_at": "2026-12-25T01:27:35+00:00",
+      "tried_at": "2026-12-25T15:40:28+00:00",
       "searched_at": "2026-12-22T00:40:23+00:00",
       "searches": 2
     },
     "208025:12": {
       "show": "I'm Dating a Dark Summoner",
       "episode": 12,
-      "tried_at": "2026-12-25T01:27:35+00:00",
+      "tried_at": "2026-12-25T15:40:28+00:00",
       "searched_at": "2026-12-22T06:40:51+00:00",
       "searches": 2,
       "facts": [],
@@ -5174,7 +5195,7 @@
     "209219:12": {
       "show": "So What's Wrong with Getting Reborn as a Goblin?",
       "episode": 12,
-      "tried_at": "2026-12-25T01:27:35+00:00",
+      "tried_at": "2026-12-25T15:40:28+00:00",
       "searched_at": "2026-12-23T03:40:38+00:00",
       "searches": 2
     },
@@ -5326,23 +5347,39 @@
     "203275:9": {
       "show": "Devils' Crest",
       "episode": 9,
-      "tried_at": "2026-12-25T12:40:27+00:00"
+      "tried_at": "2026-12-25T12:40:27+00:00",
+      "searched_at": "2026-12-25T15:40:28+00:00",
+      "searches": 1
+    },
+    "205909:12": {
+      "show": "Firefly Wedding",
+      "episode": 12,
+      "tried_at": "2026-12-25T15:40:28+00:00"
+    },
+    "186742:11": {
+      "show": "A Certain Dark Item",
+      "episode": 11,
+      "tried_at": "2026-12-25T15:40:28+00:00"
     }
   },
   "last_run": {
-    "at": "2026-12-25T15:24:20+00:00",
-    "only": "The Ramparts of Ice Season 2",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-25T15:40:28+00:00",
+    "only": null,
+    "ingested": {
+      "Devils' Crest ep 9": 2
+    },
+    "searched": [
+      "Devils' Crest ep 9: 2 facts from releasetime.io (found by Exa)"
+    ],
     "search_budget": {
       "day": "2026-12-25",
-      "used": 4
+      "used": 6
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-25",
-    "used": 4
+    "used": 6
   },
   "bridges": {
     "updated_at": "2026-12-25T03:40:21+00:00",

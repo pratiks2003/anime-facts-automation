@@ -1,0 +1,150 @@
+{
+  "anime": "The Exiled Heavy Knight Knows How to Game the System",
+  "from": "Elymas Edvan",
+  "to": "Ruche",
+  "episode": 26,
+  "fetched_at": "2026-12-25T02:48:57.488116+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Elymas Edvan",
+        "voice": [
+          {
+            "point": "He is direct and states need plainly when it matters.",
+            "evidence": "The video opens with Elymas’ striking line to Ruche: “I need you.”",
+            "page": 1
+          },
+          {
+            "point": "He speaks from certainty, with a tone grounded in knowledge others do not share.",
+            "evidence": "even when he is mocked, he himself holds unshakable knowledge.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to reach the top and become the strongest despite being scorned as defective.",
+            "evidence": "The newly released second trailer depicts the journey of Elymas and Ruche toward becoming the “strongest,” even as they are scorned for belonging to the “defective class.”",
+            "page": 1
+          },
+          {
+            "point": "He carries exile and the loss of his birthright after his class was judged defective.",
+            "evidence": "was stripped of his position as next head of the house and unjustly exiled.",
+            "page": 1
+          },
+          {
+            "point": "He is driven by past-life game knowledge and uses it as a practical edge.",
+            "evidence": "Elymas leverages his past-life knowledge to the fullest, beginning his efficient conquest of this world.",
+            "page": 1
+          },
+          {
+            "point": "He believes the class everyone rejects is actually the strongest.",
+            "evidence": "And Elymas knew. That the Heavy Knight was the strongest class of all!",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He depends on Ruche early and says it in a rare plain admission.",
+            "evidence": "The video opens with Elymas' striking line to Ruche: \"I need you.\"",
+            "page": 2
+          },
+          {
+            "point": "He quickly trusts her even while both are judged by others.",
+            "evidence": "The two trust each other quickly upon meeting, despite the cold stares they receive from the other adventurers.",
+            "page": 1
+          }
+        ],
+        "quotes": [
+          {
+            "point": "I need you.",
+            "evidence": "“I need you.”",
+            "page": 1
+          },
+          {
+            "point": "I need you.",
+            "evidence": "\"I need you.\"",
+            "page": 2
+          }
+        ]
+      },
+      {
+        "name": "Ruche",
+        "voice": [],
+        "core": [
+          {
+            "point": "She is willing to move with Elymas toward strength even while being looked down on.",
+            "evidence": "The newly released second trailer depicts the journey of Elymas and Ruche toward becoming the “strongest,” even as they are scorned for belonging to the “defective class.”",
+            "page": 1
+          },
+          {
+            "point": "She forms trust with Elymas quickly despite social hostility around them.",
+            "evidence": "The two trust each other quickly upon meeting, despite the cold stares they receive from the other adventurers.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She trusts Elymas soon after meeting him, even under other adventurers' scrutiny.",
+            "evidence": "The two trust each other quickly upon meeting, despite the cold stares they receive from the other adventurers.",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They meet and trust each other quickly.",
+          "evidence": "The two trust each other quickly upon meeting, despite the cold stares they receive from the other adventurers.",
+          "page": 1
+        },
+        {
+          "point": "Their shared path is framed as a climb toward becoming the strongest.",
+          "evidence": "The newly released second trailer depicts the journey of Elymas and Ruche toward becoming the “strongest,”",
+          "page": 1
+        },
+        {
+          "point": "Others scorn both of them for the defective class.",
+          "evidence": "even as they are scorned for belonging to the “defective class.”",
+          "page": 1
+        },
+        {
+          "point": "A key early beat is Elymas telling her he needs her.",
+          "evidence": "The video opens with Elymas’ striking line to Ruche: “I need you.”",
+          "page": 1
+        },
+        {
+          "point": "They fight side by side as they power up and use their skills.",
+          "evidence": "the visual portrayal of Elymas and Ruche powering up as they activate their skills.",
+          "page": 1
+        }
+      ],
+      "views": [
+        {
+          "point": "Elymas sees Ruche as someone he needs.",
+          "evidence": "The video opens with Elymas' striking line to Ruche: \"I need you.\"",
+          "page": 2
+        },
+        {
+          "point": "Elymas and Ruche see each other as trustworthy very early.",
+          "evidence": "The two trust each other quickly upon meeting, despite the cold stares they receive from the other adventurers.",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "Most requested details for Ruche's voice, private feelings, and exact dialogue were left out because these pages do not quote her directly or clearly place more character-specific material within the anime by episode 26."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://www.animationmagazine.net/2026/06/the-exiled-heavy-knight-knows-how-to-game-the-system-gets-exclusive-u-s-kv-new-preview",
+      "title": "'The Exiled Heavy Knight Knows How to Game the System' Gets Exclusive U.S. KV & New Preview - Animation Magazine"
+    },
+    {
+      "n": 2,
+      "url": "https://www.prnewswire.com/news-releases/the-exiled-heavy-knight-knows-how-to-game-the-system-releases-exclusive-us-key-visual-and-epic-second-main-pv-302800737.html",
+      "title": "\"The Exiled Heavy Knight Knows How to Game the System\" Releases Exclusive US Key Visual and Epic Second Main PV"
+    }
+  ]
+}

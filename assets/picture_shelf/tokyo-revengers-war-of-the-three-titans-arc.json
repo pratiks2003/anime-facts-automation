@@ -4744,6 +4744,197 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p176",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/8/89/Shuji_Hanma_%28Full_body_-_Anime%29.png/revision/latest?cb=20210330141945",
+"source": "Fan wiki",
+"h": "0111110101010103",
+"label": "Shuji Hanma",
+"episode": null,
+"size": [
+638,
+911
+],
+"colour": true,
+"who": [
+"Shuji Hanma"
+],
+"what": "Shuji Hanma stands wearing a light grey casual shirt and dark trousers, holding up a playing card.",
+"shot": "medium",
+"mood": "calm",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p177",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/1/1f/Shuji_Hanma_%28Tenjiku_Full_body_-_Anime%29.png/revision/latest?cb=20230618094202",
+"source": "Fan wiki",
+"h": "0501170701090f03",
+"label": "Shuji Hanma",
+"episode": null,
+"size": [
+634,
+906
+],
+"colour": true,
+"who": [
+"Shuji Hanma"
+],
+"what": "Shuji Hanma stands in a long red coat holding up a playing card.",
+"shot": "medium",
+"mood": "dark",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.15
+],
+"described": true,
+"named": true
+},
+{
+"id": "p178",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/2/2c/Shuji_Hanma_%282005_-_Manga%29.png/revision/latest?cb=20220411053759",
+"source": "Fan wiki",
+"h": "3333332b1313139e",
+"label": "Shuji Hanma",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Shuji Hanma"
+],
+"what": "Shuji Hanma shows a close-up smiling portrait with long dangling earrings.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p179",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/9/96/Shuji_Hanma_%28Eighth_Time_Leap_-_Manga%29.png/revision/latest?cb=20220411043401",
+"source": "Fan wiki",
+"h": "1333332a06255692",
+"label": "Shuji Hanma",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Shuji Hanma"
+],
+"what": "Shuji Hanma is shown in a pinstripe suit and round glasses with dangling earrings.",
+"shot": "close-up",
+"mood": "cool",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p180",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/b/b0/Shuji_Hanma_%28Manga%29.png/revision/latest?cb=20220426173407",
+"source": "Fan wiki",
+"h": "0e161616060b7969",
+"label": "Shuji Hanma",
+"episode": null,
+"size": [
+3277,
+4096
+],
+"colour": false,
+"who": [
+"Shuji Hanma"
+],
+"what": "Shuji Hanma smiles widely wearing a high-collared uniform and dangling earrings.",
+"shot": "close-up",
+"mood": "dark",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p181",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/b/b3/Tetta_Kisaki_%28Tenjiku_Full_body_-_Anime%29.png/revision/latest?cb=20230618095915",
+"source": "Fan wiki",
+"h": "0101011309090f1d",
+"label": "Tetta Kisaki",
+"episode": null,
+"size": [
+598,
+855
+],
+"colour": true,
+"who": [
+"Tetta Kisaki",
+"Shuji Hanma"
+],
+"what": "Shuji Hanma stands full-body in a long red coat with dark pants.",
+"shot": "medium",
+"mood": "tense",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.15
+],
+"described": true,
+"named": true
+},
+{
+"id": "p182",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/8/8c/Tetta_Kisaki_%28Full_body_-_Anime%29.png/revision/latest?cb=20210330141826",
+"source": "Fan wiki",
+"h": "0101071f0f010101",
+"label": "Tetta Kisaki",
+"episode": null,
+"size": [
+598,
+854
+],
+"colour": true,
+"who": [
+"Tetta Kisaki",
+"Shuji Hanma"
+],
+"what": "Shuji Hanma stands full-body wearing a black uniform with gold embroidery on the sleeve.",
+"shot": "medium",
+"mood": "tense",
+"period": "Three Deities Arc",
+"quality": "",
+"focus": [
+0.5,
+0.2
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -4780,7 +4971,9 @@
 "Hanma",
 "Kisaki",
 "Mucho",
-"Haruchiyo Sanzu"
+"Haruchiyo Sanzu",
+"Shuji Hanma",
+"Tetta Kisaki"
 ],
 "episodes": [
 11,
@@ -4788,6 +4981,6 @@
 13
 ],
 "general": true,
-"next": 176,
-"updated": "2026-12-25T21:00:39Z"
+"next": 183,
+"updated": "2026-12-25T21:22:10Z"
 }

@@ -1,0 +1,190 @@
+{
+  "anime": "Tokyo Revengers: War of the Three Titans Arc",
+  "from": "Shuji Hanma",
+  "to": "Tetta Kisaki",
+  "episode": 13,
+  "fetched_at": "2026-12-25T21:19:30.597467+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Shuji Hanma",
+        "voice": [
+          {
+            "point": "He likes to say boredom out loud, so his speech should turn flat or mocking when nothing excites him.",
+            "evidence": "His favorite thing to say out loud is つまねぇ.",
+            "page": 1
+          },
+          {
+            "point": "He speaks like someone chasing thrills, treating fights and schemes as entertainment.",
+            "evidence": "His single purpose in life is to find excitement, taking to street violence as a means to relieve his intense boredom.",
+            "page": 1
+          },
+          {
+            "point": "He gloats in chaos and sounds euphoric when violence breaks out around him.",
+            "evidence": "He is also known to gloat and enjoy the chaos caused by their crimes, sometimes reacting with euphoria at being at the center of the battle",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants stimulation more than power. He follows plans that keep him amused.",
+            "evidence": "It is for this reason that he eventually allies himself with Tetta Kisaki and cares little if the latter exploits him, as he finds exhilaration in following his plans.",
+            "page": 1
+          },
+          {
+            "point": "He does not care much about consequences, other people, or even his own life.",
+            "evidence": "As long as he can entertain himself, Hanma cares little about the consequences or the collateral damage that is caused by his actions.",
+            "page": 1
+          },
+          {
+            "point": "He is cruel and enjoys hurting people as part of the fun.",
+            "evidence": "Hanma is also cruel; he eagerly enjoys violence and takes an active role in Kisaki's plans.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "His bond with Kisaki is real, even if he would rather frame it as amusement than loyalty.",
+            "evidence": "Despite this, his friendship with Kisaki being true following the latter's death, Hanma has a standard value toward the allies whom he sided with",
+            "page": 1
+          },
+          {
+            "point": "He signed on with Kisaki because Kisaki could cure his boredom in a way winning fights could not.",
+            "evidence": "he eventually allies himself with Tetta Kisaki and cares little if the latter exploits him, as he finds exhilaration in following his plans.",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Tetta Kisaki",
+        "voice": [
+          {
+            "point": "He speaks from calculation, using fear and control rather than force.",
+            "evidence": "Although average in stature, his power to rule with fear makes even those stronger than him obey him.",
+            "page": 2
+          },
+          {
+            "point": "He talks like a planner who studies people and situations in detail before moving.",
+            "evidence": "researching to the minimal detail and acute precision to set in motion his plans.",
+            "page": 2
+          },
+          {
+            "point": "He frames Takemichi with loaded irony, calling him his hero with both respect and scorn.",
+            "evidence": "Kisaki's maniacal fixation made him often refer to Takemichi as his \"hero\" both as a sign of begrudging respect and scorn",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants power above all and builds toward the top through manipulation.",
+            "evidence": "The entirety of his actions in the entire story revolves around becoming the most powerful and influential criminal in Tokyo.",
+            "page": 2
+          },
+          {
+            "point": "He treats people as tools and sacrifices them if that advances his plan.",
+            "evidence": "Kisaki cares little about his subordinates and superiors alike, seeing both groups as tools for his success.",
+            "page": 2
+          },
+          {
+            "point": "His drive is tied to Hinata and to proving himself superior to Takemichi.",
+            "evidence": "Kisaki's number one drive in life is his obsessive love for Hinata developed during his childhood.",
+            "page": 2
+          },
+          {
+            "point": "Under the control, he carries deep insecurity and an inferiority complex.",
+            "evidence": "As seen by his childhood, where he used to be more timid and introvert, Kisaki was dominated by deep layers of insecurity.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He keeps Hanma close because Hanma is useful in the secret work behind the scenes.",
+            "evidence": "Hanma (Valhalla): They are connected behind people's back",
+            "page": 2
+          },
+          {
+            "point": "He values Hanma as a partner in hidden operations, even if he would never admit attachment.",
+            "evidence": "He also garners the trust of a few powerful and notable delinquents, which allows him in turn to gain control of their underlings.",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Hanma became Kisaki's right-hand man and followed him into other gangs.",
+          "evidence": "Hanma was the right-hand man and confidant of Tetta Kisaki, who he followed into different delinquent organizations",
+          "page": 1
+        },
+        {
+          "point": "Hanma allied with Kisaki because Kisaki's schemes entertained him.",
+          "evidence": "he eventually allies himself with Tetta Kisaki and cares little if the latter exploits him, as he finds exhilaration in following his plans.",
+          "page": 1
+        },
+        {
+          "point": "Their link is secretive and operates behind other people's backs.",
+          "evidence": "Hanma (Valhalla): They are connected behind people's back",
+          "page": 2
+        },
+        {
+          "point": "Kisaki's relationship chart says he keeps Hanma around to be amused.",
+          "evidence": "Kisaki: To be amused",
+          "page": 1
+        }
+      ],
+      "views": [
+        {
+          "point": "Hanma sees Kisaki as a source of excitement worth following, even if Kisaki uses him.",
+          "evidence": "he eventually allies himself with Tetta Kisaki and cares little if the latter exploits him, as he finds exhilaration in following his plans.",
+          "page": 1
+        },
+        {
+          "point": "Kisaki sees Hanma as a hidden accomplice in schemes, a useful connection behind the scenes.",
+          "evidence": "Hanma (Valhalla): They are connected behind people's back",
+          "page": 2
+        },
+        {
+          "point": "Hanma's feelings toward Kisaki run deeper than convenience, though he hides that behind thrill-seeking.",
+          "evidence": "Despite this, his friendship with Kisaki being true following the latter's death",
+          "page": 1
+        },
+        {
+          "point": "Kisaki's chart reduces Hanma to amusement, showing a colder view of the bond.",
+          "evidence": "Kisaki: To be amused",
+          "page": 1
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-arc roles, deaths, final-timeline outcomes, and claims from pages 4 and 5 that could not be placed before episode 13 or conflicted with other pages."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://tokyorevengers.fandom.com/wiki/Shuji_Hanma",
+      "title": "Shuji Hanma (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://tokyorevengers.fandom.com/wiki/Tetta_Kisaki",
+      "title": "Tetta Kisaki (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Tetta%20Kisaki",
+      "title": "Tetta Kisaki (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://www.vcgamers.com/news/en/kisaki-tetta-the-criminal-mastermind-in-tokyo-revengers",
+      "title": "Kisaki Tetta: The Criminal Mastermind in Tokyo Revengers"
+    },
+    {
+      "n": 5,
+      "url": "https://www.vcgamers.com/news/en/shuji-hanma-character-tokyo-revengers",
+      "title": "Shuji Hanma, Annoying Villain Character in Tokyo Revengers"
+    }
+  ]
+}

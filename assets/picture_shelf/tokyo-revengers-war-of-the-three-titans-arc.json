@@ -4717,6 +4717,33 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p175",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/9/99/Haruchiyo_Sanzu_%28Unknown_-_Anime%29.png/revision/latest?cb=20261225190752",
+"source": "Fan wiki",
+"h": "8789d0f965232e1e",
+"label": "Haruchiyo Sanzu",
+"episode": null,
+"size": [
+800,
+1000
+],
+"colour": true,
+"who": [
+"Haruchiyo Sanzu"
+],
+"what": "Haruchiyo Sanzu looks to the side with an anxious expression and scratches across his bruised face.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Tenjiku Arc",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -4752,7 +4779,8 @@
 "Ken Ryuguji",
 "Hanma",
 "Kisaki",
-"Mucho"
+"Mucho",
+"Haruchiyo Sanzu"
 ],
 "episodes": [
 11,
@@ -4760,6 +4788,6 @@
 13
 ],
 "general": true,
-"next": 175,
-"updated": "2026-12-25T20:43:43Z"
+"next": 176,
+"updated": "2026-12-25T21:00:39Z"
 }

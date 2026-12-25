@@ -1,0 +1,171 @@
+{
+  "anime": "Tokyo Revengers: War of the Three Titans Arc",
+  "from": "Haruchiyo Sanzu",
+  "to": "Mucho",
+  "episode": 13,
+  "fetched_at": "2026-12-25T20:57:45.049439+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Haruchiyo Sanzu",
+        "voice": [
+          {
+            "point": "He is quiet as a teen and tends to hold back rather than fill space.",
+            "evidence": "As a teenager, Sanzu has a calm demeanor and rarely talks.",
+            "page": 1
+          },
+          {
+            "point": "He speaks from loyalty and frames obedience around rank and reverence.",
+            "evidence": "When encountering Takemichi, Sanzu ordered him to be silent for the \"king\" would speak",
+            "page": 1
+          },
+          {
+            "point": "He talks about Mucho in family terms, not just gang rank.",
+            "evidence": "he always wanted to be a real brother in Sanz's words that he always wanted to be Mucho -like brother.",
+            "page": 3
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to serve the person he admires most and make that service his place.",
+            "evidence": "His dream is to be Mikey's right-hand man.",
+            "page": 1
+          },
+          {
+            "point": "He carries a need to belong because other groups could not handle him.",
+            "evidence": "This made it quite difficult for other divisions in the gang to manage him.",
+            "page": 1
+          },
+          {
+            "point": "He is strongly loyal to the captain he follows and goes where that captain goes.",
+            "evidence": "later goes to the heavenly, saying that he wants to follow the captain",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He wants Mucho as an older-brother figure and does not say it plainly in the open.",
+            "evidence": "he always wanted to be a real brother in Sanz's words that he always wanted to be Mucho -like brother.",
+            "page": 3
+          },
+          {
+            "point": "The mask gift reads as care that matters to him more than he would admit.",
+            "evidence": "Mucho was the one who gave a mask to the 5th Division Vice-Captain, Harushiyo Sanzu",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Yasuhiro Muto",
+        "voice": [
+          {
+            "point": "He speaks with a stern, controlled manner and does not show much outward feeling.",
+            "evidence": "Mucho had a very stern and cold personality where he rarely showed any emotions when he spoke.",
+            "page": 2
+          },
+          {
+            "point": "He addresses Sanzu through action more than talk, with practical care.",
+            "evidence": "handed him the mask with the words, 'You suffer a lot from your scars'.",
+            "page": 3
+          }
+        ],
+        "core": [
+          {
+            "point": "Loyalty governs him, even when that loyalty pulls him in conflict.",
+            "evidence": "Although he was a traitor, he had extreme feelings when it came to loyalty.",
+            "page": 2
+          },
+          {
+            "point": "He was trusted to police betrayal inside the gang.",
+            "evidence": "The 5th Division, led by him, was to punish suspected traitors within Toman",
+            "page": 2
+          },
+          {
+            "point": "He values force and control when he needs results.",
+            "evidence": "When fighting, Mucho becomes very violent and is willing to go as far as severely injuring individuals just to achieve his goal.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He takes responsibility for Sanzu because Mikey put Sanzu under him.",
+            "evidence": "Mikey asked Mucho to take the Sans.",
+            "page": 3
+          },
+          {
+            "point": "His gift to cover Sanzu's scars shows a protective attention he does not spell out.",
+            "evidence": "The reason why he is wearing a mask is to cover the scars on both ends of his lips, and the 5th division captain, Mucho, handed him the mask",
+            "page": 3
+          }
+        ],
+        "quotes": [
+          {
+            "point": "You suffer a lot from your scars",
+            "evidence": "You suffer a lot from your scars",
+            "page": 3
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Mucho is Sanzu's captain and Sanzu is his vice-captain in Toman's 5th Division.",
+          "evidence": "Harushiyo Sanzu was Mucho’s right-hand man and the Vice-Captain of the 5th Division of Toman.",
+          "page": 2
+        },
+        {
+          "point": "Mucho gives Sanzu a mask to cover the scars at his mouth.",
+          "evidence": "Mucho was the one who gave a mask to the 5th Division Vice-Captain, Harushiyo Sanzu",
+          "page": 2
+        },
+        {
+          "point": "The page says Mikey placed Sanzu with Mucho because other divisions struggled with him.",
+          "evidence": "In the past, Sanz was so uncomfortable in other troops, so Mikey asked Mucho to take the Sans.",
+          "page": 3
+        },
+        {
+          "point": "Sanzu wants to follow Mucho when Mucho moves on.",
+          "evidence": "later goes to the heavenly, saying that he wants to follow the captain",
+          "page": 3
+        }
+      ],
+      "views": [
+        {
+          "point": "Sanzu sees Mucho as captain, right hand, and almost the older brother he wants.",
+          "evidence": "he always wanted to be a real brother in Sanz's words that he always wanted to be Mucho -like brother.",
+          "page": 3
+        },
+        {
+          "point": "Mucho sees Sanzu as someone under his care who suffers over his scars.",
+          "evidence": "handed him the mask with the words, 'You suffer a lot from your scars'.",
+          "page": 3
+        },
+        {
+          "point": "The relationship is framed inside rank and trust: captain and right-hand man.",
+          "evidence": "Harushiyo Sanzu was Mucho’s right-hand man and the Vice-Captain of the 5th Division of Toman.",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later timeline roles, later personality shifts, later crimes, death-related material, and final-future outcomes because the pages mix anime-covered material with manga-only and post-episode events, and the timing is not safely limited to episode 13."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://tokyorevengers.fandom.com/wiki/Haruchiyo_Sanzu",
+      "title": "Haruchiyo Sanzu (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://quotetheanime.com?p=62021",
+      "title": "Yasuhiro Muto (WIKI) | Tokyo Revengers - QTA"
+    },
+    {
+      "n": 3,
+      "url": "https://en.namu.wiki/w/%EC%82%B0%EC%A6%88%20%ED%95%98%EB%A3%A8%EC%B9%98%EC%9A%94",
+      "title": "Sanz Haruchiyo - NamuWiki"
+    }
+  ]
+}

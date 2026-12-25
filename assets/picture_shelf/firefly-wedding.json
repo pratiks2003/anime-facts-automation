@@ -1548,6 +1548,610 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p60",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/HY_ep12_senkou_Still_003.jpg",
+"source": "Official site",
+"h": "e8e8e8ecdcc6ce8e",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koutarou Ogawa"
+],
+"what": "Koutarou Ogawa draws his katana with a fierce, determined expression.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p61",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/HY_ep12_Still_017.jpg",
+"source": "Official site",
+"h": "f0e0e4ccd496f0f0",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya"
+],
+"what": "Satoko Kirigaya smiles excitedly while playing cat's cradle with a red string.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p62",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/HY_ep12_Still_023.jpg",
+"source": "Official site",
+"h": "f0e0e0e0e1e1e071",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Koutarou Ogawa"
+],
+"what": "A young Koutarou Ogawa blushes with a startled, wide-eyed look.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p63",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/HY_ep12_Still_078.jpg",
+"source": "Official site",
+"h": "e3f3f1e2e0c8ccec",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya"
+],
+"what": "Satoko Kirigaya weeps as tears stream down her face.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "watermark",
+"focus": [
+0.55,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p64",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/HY_ep12_Still_090.jpg",
+"source": "Official site",
+"h": "848c96f2e2e2d2d2",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shinpei Gotou"
+],
+"what": "Shinpei Gotou clutches his face with a crazed grin beneath a dark purple aura.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p65",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/HY_ep12_Still_116.jpg",
+"source": "Official site",
+"h": "0303292121616333",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya",
+"Shinpei Gotou"
+],
+"what": "Satoko Kirigaya laughs joyfully beside Shinpei Gotou inside a room.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p66",
+"url": "https://hotaru-anime.com/news/wp-content/uploads/2026/12/hotaru_arasuji_12.jpg",
+"source": "Official site",
+"h": "8b9b999999999989",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Sunlight streams into a dark rocky cave entrance with Japanese text beside it.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p67",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/9/96/FW_Anime_Art.jpg/revision/latest?cb=20261206110155",
+"source": "Fan wiki",
+"h": "a2aeddecec24f6c6",
+"label": "",
+"episode": 12,
+"size": [
+2000,
+3000
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya",
+"Shinpei Gotou"
+],
+"what": "Shinpei Gotou kneels before Satoko Kirigaya in a grassy field illuminated by glowing fireflies beneath a starry sky.",
+"shot": "wide",
+"mood": "romantic",
+"period": "",
+"quality": "",
+"focus": [
+0.16,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p68",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/f/f1/FW_Anime_Teaser_1.jpg/revision/latest?cb=20261206090138",
+"source": "Fan wiki",
+"h": "1e1e66c29293d67e",
+"label": "",
+"episode": 12,
+"size": [
+1352,
+1912
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya",
+"Shinpei Gotou"
+],
+"what": "A blood-spattered Shinpei Gotou smiles down lovingly at Satoko Kirigaya on an anime promotional poster.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "cover",
+"focus": [
+0.34,
+0.28
+],
+"described": true,
+"named": true
+},
+{
+"id": "p69",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/d/d1/FW_Anime_Teaser_2.jpg/revision/latest?cb=20261212122725",
+"source": "Fan wiki",
+"h": "a2a9998cacade4c6",
+"label": "",
+"episode": 12,
+"size": [
+1418,
+2004
+],
+"colour": true,
+"who": [
+"Shinpei Gotou",
+"Satoko Kirigaya"
+],
+"what": "Shinpei Gotou looks up at Satoko Kirigaya under a starry sky on a promotional poster.",
+"shot": "wide",
+"mood": "romantic",
+"period": "",
+"quality": "text",
+"focus": [
+0.4,
+0.85
+],
+"described": true,
+"named": true
+},
+{
+"id": "p70",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/b/b6/FW_Anime_Teaser_3.jpg/revision/latest?cb=20261212122730",
+"source": "Fan wiki",
+"h": "929230dcdc4cfc9e",
+"label": "",
+"episode": 12,
+"size": [
+1418,
+2004
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya",
+"Shinpei Gotou"
+],
+"what": "Shinpei sits holding a bloody katana next to Satoko dressed in a white bridal hood under wisteria blossoms.",
+"shot": "medium",
+"mood": "ominous",
+"period": "",
+"quality": "cover",
+"focus": [
+0.08,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p71",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/2/23/FW_EP10_SI.jpg/revision/latest?cb=20261211153637",
+"source": "Fan wiki",
+"h": "a7afcbcbd2941c14",
+"label": "",
+"episode": 12,
+"size": [
+3840,
+2160
+],
+"colour": true,
+"who": [
+"Mitsueda",
+"Asagiri"
+],
+"what": "Asagiri looks somber in her elaborate courtesan attire beside Mitsueda.",
+"shot": "medium",
+"mood": "solemn",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p72",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/f/f3/FW_EP11_SI.jpg/revision/latest?cb=20261218165308",
+"source": "Fan wiki",
+"h": "03430707951cc347",
+"label": "",
+"episode": 12,
+"size": [
+4093,
+2894
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya",
+"Shinpei Gotou"
+],
+"what": "Satoko Kirigaya sits back-to-back with Shinpei Gotou surrounded by white blossoms.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p73",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/0/0e/FW_EP3_SI.jpg/revision/latest?cb=20261206111516",
+"source": "Fan wiki",
+"h": "b4f0743825656df5",
+"label": "",
+"episode": 12,
+"size": [
+1200,
+1697
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya",
+"Shinpei Gotou"
+],
+"what": "Satoko hugs Shinpei from behind, resting her cheek against his hair while he looks down thoughtfully.",
+"shot": "close-up",
+"mood": "tender",
+"period": "",
+"quality": "watermark",
+"focus": [
+0.1,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p74",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/8/83/FW_EP4_SI.jpg/revision/latest?cb=20261206111517",
+"source": "Fan wiki",
+"h": "928c249e941e6c2b",
+"label": "",
+"episode": 12,
+"size": [
+1200,
+1697
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya",
+"Shinpei Gotou"
+],
+"what": "Satoko excitedly points out at glowing fireflies in the garden while Shinpei rests his chin in his hand and watches her.",
+"shot": "medium",
+"mood": "warm",
+"period": "",
+"quality": "",
+"focus": [
+0.68,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p75",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/f/f0/FW_EP6_SI.jpg/revision/latest?cb=20261206111519",
+"source": "Fan wiki",
+"h": "72e1e938fc647733",
+"label": "",
+"episode": 12,
+"size": [
+1200,
+1697
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya"
+],
+"what": "Satoko Kirigaya tenderly holds and comforts a weeping young girl in a colorful kimono.",
+"shot": "close-up",
+"mood": "tender",
+"period": "",
+"quality": "",
+"focus": [
+0.18,
+0.13
+],
+"described": true,
+"named": true
+},
+{
+"id": "p76",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/d/d5/FW_EP5_SI.jpg/revision/latest?cb=20261206111518",
+"source": "Fan wiki",
+"h": "63717163676747ef",
+"label": "",
+"episode": 12,
+"size": [
+1200,
+675
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya",
+"Shinpei Gotou"
+],
+"what": "Shinpei and Satoko sit together in lightweight kimonos as Shinpei gently caresses her chin.",
+"shot": "medium",
+"mood": "tender",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.16
+],
+"described": true,
+"named": true
+},
+{
+"id": "p77",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/7/7f/FW_EP12_SI.jpg/revision/latest?cb=20261225172824",
+"source": "Fan wiki",
+"h": "381e4e7ffb7b7339",
+"label": "",
+"episode": 12,
+"size": [
+724,
+1024
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya"
+],
+"what": "Satoko Kirigaya smiles brightly while walking beside a tall man in a blue kimono amidst peonies.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p78",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/2/21/FW_EP2_SI.jpg/revision/latest?cb=20261206111515",
+"source": "Fan wiki",
+"h": "d060616160e2e3c3",
+"label": "",
+"episode": 12,
+"size": [
+1024,
+724
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya",
+"Shinpei Gotou"
+],
+"what": "Shinpei holds Satoko close amidst blooming white camellias, both marked with traces of blood.",
+"shot": "medium",
+"mood": "romantic",
+"period": "",
+"quality": "",
+"focus": [
+0.1,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p79",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/5/5f/FW_EP8_SI.jpg/revision/latest?cb=20261206111521",
+"source": "Fan wiki",
+"h": "b1e0cdcdc9339686",
+"label": "",
+"episode": 12,
+"size": [
+1024,
+724
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya"
+],
+"what": "Satoko reaches eagerly toward a jar of konpeito candies being held up playfully by a young man.",
+"shot": "medium",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.31,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p80",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/1/15/FW_EP9_SI.jpg/revision/latest?cb=20261206111522",
+"source": "Fan wiki",
+"h": "1898908084a567c7",
+"label": "",
+"episode": 12,
+"size": [
+724,
+1024
+],
+"colour": true,
+"who": [
+"Shinpei Goto"
+],
+"what": "Shinpei Goto and another muscular man stand covered in blood after a fight.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.91,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p81",
+"url": "https://static.wikia.nocookie.net/hotaru-no-yomeiri/images/0/09/FW_EP7_SI.jpg/revision/latest?cb=20261206111520",
+"source": "Fan wiki",
+"h": "4d5d1f1f1b195929",
+"label": "",
+"episode": 12,
+"size": [
+723,
+1024
+],
+"colour": true,
+"who": [
+"Satoko Kirigaya",
+"Shinpei Goto"
+],
+"what": "Shinpei Goto and Satoko Kirigaya hold each other on a beach beneath glowing fireflies.",
+"shot": "wide",
+"mood": "romantic",
+"period": "",
+"quality": "",
+"focus": [
+0.12,
+0.45
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1568,9 +2172,10 @@
 ],
 "episodes": [
 10,
-11
+11,
+12
 ],
 "general": true,
-"next": 60,
-"updated": "2026-12-24T14:00:28Z"
+"next": 82,
+"updated": "2026-12-25T18:50:14Z"
 }

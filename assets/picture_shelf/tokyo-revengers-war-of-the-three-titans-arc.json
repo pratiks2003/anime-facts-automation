@@ -4254,6 +4254,31 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p158",
+"url": "https://static.wikia.nocookie.net/tokyo-revengers/images/f/ff/Episode_63_%28Thumbnail%29.png/revision/latest?cb=20261222102718",
+"source": "Fan wiki",
+"h": "8889838381a1a1a1",
+"label": "",
+"episode": 13,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a man wearing glasses smirking with his hand raised to his face.",
+"shot": "close-up",
+"mood": "sinister",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -4290,9 +4315,10 @@
 ],
 "episodes": [
 11,
-12
+12,
+13
 ],
 "general": true,
-"next": 158,
-"updated": "2026-12-24T12:44:10Z"
+"next": 159,
+"updated": "2026-12-25T18:43:45Z"
 }

@@ -1204,6 +1204,168 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p47",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000023/block/00000051/00000089.jpg",
+"source": "Official site",
+"h": "c2d2d0f2f2c6c670",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Shizuri Mugino"
+],
+"what": "Shizuri Mugino laughs maniacally with green energy spheres glowing behind her in a dark room.",
+"shot": "medium",
+"mood": "manic",
+"period": "Sisters Arc",
+"quality": "",
+"focus": [
+0.55,
+0.18
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000023/block/00000051/00000090.jpg",
+"source": "Official site",
+"h": "b1f130b0b9f9eb03",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": false,
+"who": [
+"Frenda Seivelun"
+],
+"what": "Frenda Seivelun reaches out in desperation while backing away on the ground.",
+"shot": "medium",
+"mood": "desperate",
+"period": "Sisters Arc",
+"quality": "",
+"focus": [
+0.38,
+0.16
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000023/block/00000051/00000091.jpg",
+"source": "Official site",
+"h": "f0f0f8d2923368e0",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Frenda Seivelun"
+],
+"what": "Frenda Seivelun stares forward with wide, shocked eyes and an open mouth.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "Sisters Arc",
+"quality": "",
+"focus": [
+0.62,
+0.18
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000023/block/00000051/00000092.jpg",
+"source": "Official site",
+"h": "f1e7e4f8f8f8786c",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": false,
+"who": [
+"Frenda Seivelun"
+],
+"what": "Frenda Seivelun is seen in extreme close-up with a strained, uneasy expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Sisters Arc",
+"quality": "",
+"focus": [
+0.92,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p51",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000023/block/00000051/00000093.jpg",
+"source": "Official site",
+"h": "e0e1e1e1b1333329",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": false,
+"who": [
+"Shizuri Mugino"
+],
+"what": "Shizuri Mugino glares fiercely with a savage, crazed grin.",
+"shot": "close-up",
+"mood": "menacing",
+"period": "Sisters Arc",
+"quality": "",
+"focus": [
+0.5,
+0.46
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://toaru-project.com/item/core_sys/images/contents/00000023/block/00000051/00000094.jpg",
+"source": "Official site",
+"h": "bc786a6767476378",
+"label": "",
+"episode": 11,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Saiai Kinuhata"
+],
+"what": "Saiai Kinuhata stands alone in an underground arched tunnel looking down at her phone.",
+"shot": "wide",
+"mood": "calm",
+"period": "Sisters Arc",
+"quality": "",
+"focus": [
+0.3,
+0.54
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1216,9 +1378,10 @@
 ],
 "episodes": [
 9,
-10
+10,
+11
 ],
 "general": true,
-"next": 47,
-"updated": "2026-12-18T18:47:05Z"
+"next": 53,
+"updated": "2026-12-25T18:51:41Z"
 }

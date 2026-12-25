@@ -1,0 +1,112 @@
+{
+  "anime": "The Ramparts of Ice Season 2",
+  "from": "Koyuki Hikawa",
+  "to": "her mother",
+  "episode": 13,
+  "fetched_at": "2026-12-25T15:09:20.368512+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Koyuki Hikawa",
+        "voice": [
+          {
+            "point": "She presents herself as cold and distant, which shapes how others hear her.",
+            "evidence": "Her classmates call her \"The Ice Queen' as a result of her seemingly cold attitude towards others.",
+            "page": 1
+          },
+          {
+            "point": "She speaks bluntly when she sees someone being mistreated.",
+            "evidence": "she was portrayed as blunt and vocal on what she hates, as evident when Miki was being singled out by her friends in class 1-5.",
+            "page": 1
+          },
+          {
+            "point": "She tends to hold back and wait rather than chase people.",
+            "evidence": "Due to past experiences in middle school, Koyuki resolved to wait for friendships, instead of chase after fake ones.",
+            "page": 1
+          },
+          {
+            "point": "She hides feelings behind emotional walls instead of saying them plainly.",
+            "evidence": "Koyuki put up \"walls\" to protect her true feelings and thoughts from everyone else around her.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "Past bullying, family strain, and failed relationships still govern her choices.",
+            "evidence": "Haunted by past relationships, bullying, hostility, family issues, and the weight of her own expectations",
+            "page": 2
+          },
+          {
+            "point": "She still cares what others think, even when she claims not to.",
+            "evidence": "Despite claiming not to care as much, she still wonders why people fear her so much.",
+            "page": 1
+          },
+          {
+            "point": "She feels others deeply and is moved by their pain.",
+            "evidence": "As the story progress, it was shown that Koyuki is an empath.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She feels guilty when she wounds people, even on purpose.",
+            "evidence": "Koyuki feels bad when she hurts someone through her words, even if it's intentional or not.",
+            "page": 1
+          },
+          {
+            "point": "Being with Minato starts to bring out the self she keeps hidden.",
+            "evidence": "When Koyuki starts hanging around with Minato, Miki and Yota; she slowly starts tearing down the wall, revealing her true personality.",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Koyuki Hikawa's mother",
+        "voice": [],
+        "core": [],
+        "unsaid": [],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Her parents are divorced, shaping the home life behind Koyuki's walls.",
+          "evidence": "Background: Her parents divorced.",
+          "page": 1
+        }
+      ],
+      "views": [
+        {
+          "point": "Koyuki carries family issues as part of what made her shut people out.",
+          "evidence": "Haunted by past relationships, bullying, hostility, family issues, and the weight of her own expectations",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out page 4 material about Koyuki and her mother because it is presented as post-season-2 ending manga spoilers, and the mother's characterization is not otherwise established in the pages."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://the-ramparts-of-ice.fandom.com/wiki/Koyuki_Hikawa",
+      "title": "Koyuki Hikawa (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Koyuki%20Hikawa",
+      "title": "Koyuki Hikawa (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://noscriptneeded.com/the-ramparts-of-ice-season-2-release-schedule",
+      "title": "The Ramparts of Ice Season 2: Release Schedule & Guide"
+    },
+    {
+      "n": 4,
+      "url": "https://www.youtube.com/watch?v=LMWGLmZo-jg",
+      "title": "What Happens AFTER The Ramparts of Ice Anime? Koyuki's Last Secret (Manga Spoilers)"
+    }
+  ]
+}

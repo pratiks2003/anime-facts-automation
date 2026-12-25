@@ -90,7 +90,7 @@
         "episode": 12,
         "thread": "[Spoilers] The Apothecary Diaries Season 3 - Episode 12 Discussion ",
         "replies": 101,
-        "views": 3027,
+        "views": 3030,
         "top": [
           "Ah-duo is like:",
           "it's not social media, Shinji is disgusting, a borderline rapist all the way, always was, always will be, and their relationship is toxic af, not romantic at all, plainly disgustin",
@@ -147,7 +147,7 @@
         "episode": 12,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 12 Discussion",
         "replies": 19,
-        "views": 885,
+        "views": 886,
         "top": [
           "ABSOLUTE CINEMA!!! ALMOST CRIED!!!",
           "ABSOLUTE CINEMA is all i can say man. The opening song placement throughout the fight just made it wayyyy wayyyy better.",
@@ -331,7 +331,11 @@
         "Kotaro and Shinpei oppose each other over Satoko",
         "Their feelings collide directly",
         "Satoko faces her future",
-        "Satoko makes a decision"
+        "Satoko makes a decision",
+        "Kotaro moves to bring Satoko back",
+        "Shinpei refuses to let Satoko go",
+        "Their feelings clash head-on",
+        "Satoko makes her decision"
       ],
       "adaptation": null
     },
@@ -559,7 +563,7 @@
         "episode": 13,
         "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 13 Discussion",
         "replies": 22,
-        "views": 680,
+        "views": 681,
         "top": [
           "So much warmth in today's episode <33 I'm glad Agasawa sensei got both her works to be adapted so wonderfully! Will miss the characters dearly ( ,_,)",
           "don't forget to read the epilogue guys",
@@ -617,14 +621,19 @@
       "last_aired_at": 1798215780,
       "finale": true,
       "told_episode": 13,
-      "latest_facts": 6,
+      "latest_facts": 5,
       "beats": [
         "Hanma lives a dull life at sixteen",
         "Hanma meets Kisaki at a batting center",
         "The story shifts to the Fifth Division",
         "Sanzu joins on Mikey's orders",
         "Mucho teaches Sanzu shogi",
-        "Kakucho's past leads him to South"
+        "Kakucho's past leads him to South",
+        "The episode presents three character-focused stories",
+        "Hanma meets Kisaki during a dull period in his life",
+        "The story shifts to the Fifth Division of Toman",
+        "Sanzu joins on Mikey's orders and learns shogi from Mucho",
+        "Kakucho's story explains how he ends up meeting South"
       ],
       "adaptation": "anime vs manga: 6 verified changes for ep 12, chapters 237-242"
     },
@@ -1766,7 +1775,13 @@
         "Mugino survives self-electrocution but Kaede escapes",
         "Mugino kills the handler over the Hanano affair",
         "Frenda proves the recovered body was not Hanano",
-        "Hanano is alive and admits she set it all in motion"
+        "Hanano is alive and admits she set it all in motion",
+        "Mugino corners Kaede at the bus terminal",
+        "Item fights for revenge, not just survival",
+        "Mugino survives after stopping her own heart",
+        "Mugino kills the handler who approved the duel",
+        "Frenda proves the recovered remains were not Hanano",
+        "Hanano is alive and reveals herself as the fifth person"
       ],
       "adaptation": null
     },
@@ -4252,14 +4267,15 @@
       "episode": 12,
       "aired_at": 1798209000,
       "tried_at": "2026-12-25T15:40:28+00:00",
-      "searched_at": "2026-12-25T18:40:48+00:00",
+      "searched_at": "2026-12-25T18:53:24+00:00",
       "searches": 1,
       "search_result": "found: us.oricon-group.com (found by Exa)",
       "facts": [
         "FW-030",
         "FW-031",
         "FW-032",
-        "FW-033"
+        "FW-033",
+        "FW-034"
       ],
       "url": "https://us.oricon-group.com/news/9684/",
       "source": "us.oricon-group.com (found by Exa)"
@@ -4269,7 +4285,7 @@
       "episode": 11,
       "aired_at": 1798205400,
       "tried_at": "2026-12-25T15:40:28+00:00",
-      "searched_at": "2026-12-25T18:40:48+00:00",
+      "searched_at": "2026-12-25T18:53:24+00:00",
       "searches": 1,
       "search_result": "found: www.anidongh.com (found by Exa)",
       "facts": [
@@ -4287,7 +4303,7 @@
       "show": "Tokyo Revengers: War of the Three Titans Arc",
       "episode": 13,
       "aired_at": 1798215780,
-      "tried_at": "2026-12-25T18:40:48+00:00",
+      "tried_at": "2026-12-25T18:53:24+00:00",
       "facts": [
         "TRWO-042",
         "TRWO-043",
@@ -4300,7 +4316,7 @@
       "source": "fan wiki"
     }
   },
-  "updated_at": "2026-12-25T18:43:54+00:00",
+  "updated_at": "2026-12-25T18:53:24+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -5071,14 +5087,14 @@
     "235:1224": {
       "show": "Detective Conan",
       "episode": 1224,
-      "tried_at": "2026-12-25T18:40:48+00:00",
+      "tried_at": "2026-12-25T18:53:24+00:00",
       "searched_at": "2026-12-20T12:41:34+00:00",
       "searches": 2
     },
     "195571:11": {
       "show": "The Vermilion Mask",
       "episode": 11,
-      "tried_at": "2026-12-25T18:40:48+00:00",
+      "tried_at": "2026-12-25T18:53:24+00:00",
       "searched_at": "2026-12-20T21:40:32+00:00",
       "searches": 2
     },
@@ -5092,7 +5108,7 @@
     "180894:12": {
       "show": "Romelia War Chronicle",
       "episode": 12,
-      "tried_at": "2026-12-25T18:40:48+00:00",
+      "tried_at": "2026-12-25T18:53:24+00:00",
       "searched_at": "2026-12-21T06:40:42+00:00",
       "searches": 2,
       "facts": [],
@@ -5110,7 +5126,7 @@
     "169581:13": {
       "show": "Magical Explorer",
       "episode": 13,
-      "tried_at": "2026-12-25T18:40:48+00:00",
+      "tried_at": "2026-12-25T18:53:24+00:00",
       "searched_at": "2026-12-21T18:40:25+00:00",
       "searches": 2,
       "facts": [],
@@ -5144,7 +5160,7 @@
     "202250:12": {
       "show": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
       "episode": 12,
-      "tried_at": "2026-12-25T18:40:48+00:00",
+      "tried_at": "2026-12-25T18:53:24+00:00",
       "searched_at": "2026-12-21T09:40:21+00:00",
       "searches": 2
     },
@@ -5240,7 +5256,7 @@
     "200455:12": {
       "show": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
       "episode": 12,
-      "tried_at": "2026-12-25T18:40:48+00:00",
+      "tried_at": "2026-12-25T18:53:24+00:00",
       "searched_at": "2026-12-23T06:40:29+00:00",
       "searches": 2
     },
@@ -5358,7 +5374,7 @@
       "show": "My Girlfriend's Friend",
       "episode": 12,
       "tried_at": "2026-12-25T06:40:34+00:00",
-      "searched_at": "2026-12-25T18:40:48+00:00",
+      "searched_at": "2026-12-25T18:53:24+00:00",
       "searches": 2
     },
     "180136:26": {
@@ -5398,16 +5414,17 @@
     }
   },
   "last_run": {
-    "at": "2026-12-25T18:43:54+00:00",
+    "at": "2026-12-25T18:53:24+00:00",
     "only": null,
     "ingested": {
-      "Tokyo Revengers: War of the Three Titans Arc ep 13": 6,
-      "Firefly Wedding ep 12": 4,
+      "Tokyo Revengers: War of the Three Titans Arc ep 13": 5,
+      "Firefly Wedding ep 12": 5,
       "A Certain Dark Item ep 11": 6
     },
     "searched": [
       "Firefly Wedding ep 12: 4 facts from us.oricon-group.com (found by Exa)",
-      "A Certain Dark Item ep 11: 6 facts from www.anidongh.com (found by Exa)"
+      "A Certain Dark Item ep 11: 6 facts from www.anidongh.com (found by Exa)",
+      "Firefly Wedding ep 12: 5 facts from us.oricon-group.com (found by Exa)"
     ],
     "search_budget": {
       "day": "2026-12-25",

@@ -1564,14 +1564,16 @@
 "who": [
 "Koutarou Ogawa"
 ],
-"what": "Koutarou Ogawa draws his katana with a fierce, determined expression.",
+"what": "Koutarou Ogawa draws his katana with a stern expression in a backlit cave.",
 "shot": "medium",
-"mood": "tense",
+"mood": "serious",
 "period": "",
 "quality": "",
 "focus": [
 0.5,
-0.4
+0.4,
+0.55,
+0.22
 ],
 "described": true,
 "named": true
@@ -1592,13 +1594,15 @@
 "Satoko Kirigaya"
 ],
 "what": "Satoko Kirigaya smiles excitedly while playing cat's cradle with a red string.",
-"shot": "medium",
+"shot": "close-up",
 "mood": "happy",
 "period": "",
 "quality": "",
 "focus": [
 0.5,
-0.35
+0.35,
+0.52,
+0.22
 ],
 "described": true,
 "named": true
@@ -1618,14 +1622,16 @@
 "who": [
 "Koutarou Ogawa"
 ],
-"what": "A young Koutarou Ogawa blushes with a startled, wide-eyed look.",
+"what": "Koutarou Ogawa glances forward with a blushing and surprised expression.",
 "shot": "close-up",
 "mood": "surprised",
 "period": "",
 "quality": "",
 "focus": [
 0.55,
-0.4
+0.4,
+0.56,
+0.25
 ],
 "described": true,
 "named": true
@@ -1645,14 +1651,16 @@
 "who": [
 "Satoko Kirigaya"
 ],
-"what": "Satoko Kirigaya weeps as tears stream down her face.",
+"what": "Satoko Kirigaya weeps with clenched hand as tears stream down her face.",
 "shot": "close-up",
 "mood": "sad",
 "period": "",
 "quality": "watermark",
 "focus": [
 0.55,
-0.35
+0.35,
+0.58,
+0.25
 ],
 "described": true,
 "named": true
@@ -1672,14 +1680,15 @@
 "who": [
 "Shinpei Gotou"
 ],
-"what": "Shinpei Gotou clutches his face with a crazed grin beneath a dark purple aura.",
+"what": "Shinpei Gotou grips his face with an unhinged expression surrounded by purple light.",
 "shot": "medium",
 "mood": "dark",
 "period": "",
 "quality": "",
 "focus": [
 0.45,
-0.45
+0.45,
+0.35
 ],
 "described": true,
 "named": true
@@ -1700,14 +1709,16 @@
 "Satoko Kirigaya",
 "Shinpei Gotou"
 ],
-"what": "Satoko Kirigaya laughs joyfully beside Shinpei Gotou inside a room.",
+"what": "Satoko Kirigaya laughs cheerfully as Shinpei Gotou gazes at her with a smile.",
 "shot": "medium",
 "mood": "happy",
 "period": "",
 "quality": "",
 "focus": [
 0.35,
-0.5
+0.5,
+0.3,
+0.48
 ],
 "described": true,
 "named": true
@@ -1725,14 +1736,15 @@
 ],
 "colour": true,
 "who": [],
-"what": "Sunlight streams into a dark rocky cave entrance with Japanese text beside it.",
+"what": "Sunlight pours through the opening of a rocky stone cave overlooking mountains.",
 "shot": "setting",
 "mood": "calm",
 "period": "",
 "quality": "text",
 "focus": [
 0.65,
-0.5
+0.5,
+0.48
 ],
 "described": true,
 "named": true
@@ -1809,14 +1821,15 @@
 "Shinpei Gotou",
 "Satoko Kirigaya"
 ],
-"what": "Shinpei Gotou looks up at Satoko Kirigaya under a starry sky on a promotional poster.",
+"what": "Shinpei Gotou holds Satoko Kirigaya's hands under fireflies on a poster with Japanese title text.",
 "shot": "wide",
 "mood": "romantic",
 "period": "",
 "quality": "text",
 "focus": [
 0.4,
-0.85
+0.85,
+0.8
 ],
 "described": true,
 "named": true
@@ -1865,14 +1878,15 @@
 "Mitsueda",
 "Asagiri"
 ],
-"what": "Asagiri looks somber in her elaborate courtesan attire beside Mitsueda.",
+"what": "Mitsueda stands close behind Asagiri as she looks away thoughtfully.",
 "shot": "medium",
-"mood": "solemn",
+"mood": "tense",
 "period": "",
 "quality": "",
 "focus": [
 0.85,
-0.4
+0.4,
+0.88
 ],
 "described": true,
 "named": true
@@ -1893,14 +1907,16 @@
 "Satoko Kirigaya",
 "Shinpei Gotou"
 ],
-"what": "Satoko Kirigaya sits back-to-back with Shinpei Gotou surrounded by white blossoms.",
+"what": "Satoko Kirigaya eats a treat beside Shinpei Gotou amid white floral blossoms.",
 "shot": "medium",
-"mood": "calm",
+"mood": "romantic",
 "period": "",
 "quality": "",
 "focus": [
 0.35,
-0.3
+0.3,
+0.38,
+0.2
 ],
 "described": true,
 "named": true
@@ -2029,16 +2045,19 @@
 ],
 "colour": true,
 "who": [
-"Satoko Kirigaya"
+"Satoko Kirigaya",
+"Shinpei Gotou"
 ],
-"what": "Satoko Kirigaya smiles brightly while walking beside a tall man in a blue kimono amidst peonies.",
+"what": "Shinpei Gotou embraces Satoko Kirigaya from behind in a garden of blooming peonies.",
 "shot": "medium",
-"mood": "cheerful",
+"mood": "romantic",
 "period": "",
 "quality": "",
 "focus": [
 0.4,
-0.45
+0.45,
+0.65,
+0.35
 ],
 "described": true,
 "named": true
@@ -2177,5 +2196,5 @@
 ],
 "general": true,
 "next": 82,
-"updated": "2026-12-25T18:50:14Z"
+"updated": "2026-12-25T18:57:21Z"
 }

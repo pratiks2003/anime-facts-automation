@@ -1220,14 +1220,16 @@
 "who": [
 "Shizuri Mugino"
 ],
-"what": "Shizuri Mugino laughs maniacally with green energy spheres glowing behind her in a dark room.",
+"what": "Shizuri Mugino stands with arms outstretched, glowing green energy orbs floating near her hands.",
 "shot": "medium",
-"mood": "manic",
-"period": "Sisters Arc",
+"mood": "tense",
+"period": "",
 "quality": "",
 "focus": [
 0.55,
-0.18
+0.18,
+0.49,
+0.44
 ],
 "described": true,
 "named": true
@@ -1247,14 +1249,15 @@
 "who": [
 "Frenda Seivelun"
 ],
-"what": "Frenda Seivelun reaches out in desperation while backing away on the ground.",
+"what": "Frenda Seivelun reaches out her hand anxiously in a dim corridor.",
 "shot": "medium",
-"mood": "desperate",
-"period": "Sisters Arc",
+"mood": "tense",
+"period": "",
 "quality": "",
 "focus": [
 0.38,
-0.16
+0.16,
+0.44
 ],
 "described": true,
 "named": true
@@ -1274,14 +1277,16 @@
 "who": [
 "Frenda Seivelun"
 ],
-"what": "Frenda Seivelun stares forward with wide, shocked eyes and an open mouth.",
+"what": "Frenda Seivelun looks shocked and panicked with wide eyes.",
 "shot": "close-up",
 "mood": "shocked",
-"period": "Sisters Arc",
+"period": "",
 "quality": "",
 "focus": [
 0.62,
-0.18
+0.18,
+0.48,
+0.36
 ],
 "described": true,
 "named": true
@@ -1301,14 +1306,16 @@
 "who": [
 "Frenda Seivelun"
 ],
-"what": "Frenda Seivelun is seen in extreme close-up with a strained, uneasy expression.",
+"what": "Frenda Seivelun looks down with a grim expression.",
 "shot": "close-up",
-"mood": "tense",
-"period": "Sisters Arc",
+"mood": "grim",
+"period": "",
 "quality": "",
 "focus": [
 0.92,
-0.22
+0.22,
+0.77,
+0.36
 ],
 "described": true,
 "named": true
@@ -1328,14 +1335,16 @@
 "who": [
 "Shizuri Mugino"
 ],
-"what": "Shizuri Mugino glares fiercely with a savage, crazed grin.",
+"what": "Shizuri Mugino smiles menacingly with a wild expression.",
 "shot": "close-up",
-"mood": "menacing",
-"period": "Sisters Arc",
+"mood": "dark",
+"period": "",
 "quality": "",
 "focus": [
 0.5,
-0.46
+0.46,
+0.49,
+0.45
 ],
 "described": true,
 "named": true
@@ -1353,16 +1362,18 @@
 ],
 "colour": true,
 "who": [
-"Saiai Kinuhata"
+"Saiai Kinuhata",
+"Frenda Seivelun"
 ],
-"what": "Saiai Kinuhata stands alone in an underground arched tunnel looking down at her phone.",
+"what": "Frenda Seivelun stands alone in a dark tunnel, looking at her smartphone.",
 "shot": "wide",
-"mood": "calm",
-"period": "Sisters Arc",
+"mood": "somber",
+"period": "",
 "quality": "",
 "focus": [
 0.3,
-0.54
+0.54,
+0.29
 ],
 "described": true,
 "named": true
@@ -1383,5 +1394,5 @@
 ],
 "general": true,
 "next": 53,
-"updated": "2026-12-25T18:51:41Z"
+"updated": "2026-12-25T19:01:47Z"
 }

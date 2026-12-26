@@ -5373,6 +5373,62 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p201",
+"url": "https://img.imageimg.net/artist/bclover2/img/story_thumbnail_image_1001581.jpg",
+"source": "Official site",
+"h": "2901111212000010",
+"label": "",
+"episode": 13,
+"size": [
+1000,
+562
+],
+"colour": true,
+"who": [
+"Asta",
+"Kuro Nero"
+],
+"what": "Asta smiling with Kuro Nero perched on his shoulder.",
+"shot": "medium",
+"mood": "calm",
+"period": "Season 2",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p202",
+"url": "https://static.wikia.nocookie.net/blackclover/images/e/ed/One-shot.png/revision/latest?cb=20190907002301",
+"source": "Fan wiki",
+"h": "451f1d0d27311d0d",
+"label": "",
+"episode": 13,
+"size": [
+898,
+1313
+],
+"colour": true,
+"who": [
+"Asta",
+"Yuno Grinbell"
+],
+"what": "Asta holds up a grimoire with Yuno beneath him in front of an ornate background.",
+"shot": "group",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.61,
+0.57
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -5408,9 +5464,10 @@
 ],
 "episodes": [
 11,
-12
+12,
+13
 ],
 "general": true,
-"next": 201,
-"updated": "2026-12-23T15:24:10Z"
+"next": 203,
+"updated": "2026-12-26T15:52:16Z"
 }

@@ -1,0 +1,931 @@
+{
+"anime": "#I'm Looking For a Zombie",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/Q72YGjPWpRc/maxres1.jpg",
+"source": "AniList",
+"h": "c8ecb993b39313b3",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Aki"
+],
+"what": "Aki stands in an indoor hallway with her arms spread wide and a delighted expression.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.18
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/Q72YGjPWpRc/maxres2.jpg",
+"source": "AniList",
+"h": "30d05899b93cac6c",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Natsuki"
+],
+"what": "Natsuki smiles cheerfully while splashing water outdoors in the sunlight.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.43,
+0.15
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/Q72YGjPWpRc/maxres3.jpg",
+"source": "AniList",
+"h": "2b0b0b7b094d4d55",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Bold yellow Japanese text appears on a dark blue background.",
+"shot": "object",
+"mood": "neutral",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/Q72YGjPWpRc/maxresdefault.jpg",
+"source": "AniList",
+"h": "3d6ddff77f7ecb4f",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Yuu"
+],
+"what": "Yuu looks downward with a focused, blushing expression in extreme close-up.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "watermark",
+"focus": [
+0.85,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/9d79edce647156f555d2f5553c5cd24823f0deb3.jpg",
+"source": "Shikimori",
+"h": "4aee8e94d40fcecc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aki"
+],
+"what": "Aki leaps into the air with both fists raised high against a bright blue sky.",
+"shot": "medium",
+"mood": "excited",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/be5d827a79d951571d8f367bd6c7d8d704c6fb3c.jpg",
+"source": "Shikimori",
+"h": "b37331b1f1727838",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Haru"
+],
+"what": "Haru leans forward smiling warmly with green hair and thick eyebrows.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/96785e9a91e37f84761f4c83824210064b2aebbe.jpg",
+"source": "Shikimori",
+"h": "3c323ad24c983cf0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Natsuki"
+],
+"what": "Natsuki holds the steering wheel behind the windshield of a blue truck.",
+"shot": "medium",
+"mood": "focused",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/fc70a8f657b2ca6c931b39b37da87f80d45dbf0b.jpg",
+"source": "Shikimori",
+"h": "e1f0c0c8d890d8d8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Natsuki"
+],
+"what": "Natsuki smiles gently with a slight blush while sitting in the truck.",
+"shot": "close-up",
+"mood": "sweet",
+"period": "",
+"quality": "",
+"focus": [
+0.88,
+0.47
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/55dcd805cbe41e4100ddf481b9dc77587820c160.jpg",
+"source": "Shikimori",
+"h": "9fccd4e1ccccdc7e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A small blue truck travels across a distant road under an expansive cloudy blue sky.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.91
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/036a19aa6734f62fbde642ce421a210624fbb4b8.jpg",
+"source": "Shikimori",
+"h": "71d3d3bbadaedeed",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aki"
+],
+"what": "Aki gazes excitedly over a railing toward a lush river valley and distant buildings.",
+"shot": "medium",
+"mood": "amazed",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.82
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/b0c23e5ea780fcf7e70b6fbf07c1ad8af780e26c.jpg",
+"source": "Shikimori",
+"h": "9c9c95973b0a38ca",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aki",
+"Haru"
+],
+"what": "Aki stands atop the truck cab looking outward while Haru sits on the truck bed.",
+"shot": "medium",
+"mood": "adventurous",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/e705a6749407bfccd6c9778f5f15485daa1e24fb.jpg",
+"source": "Shikimori",
+"h": "fea6f6d2f0f0e0c2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An abandoned multi-story concrete apartment complex is covered in creeping vegetation.",
+"shot": "setting",
+"mood": "desolate",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/a15b79f95420b45f2f46742457f17de226f82009.jpg",
+"source": "Shikimori",
+"h": "191959b999a999f9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Natsuki"
+],
+"what": "Natsuki drives the vehicle along a road, smiling peacefully in profile.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/00ae17938effb0ac05f0d1d5885a3790888d1035.jpg",
+"source": "Shikimori",
+"h": "c0505030b0bdf1f1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aki"
+],
+"what": "Aki brushes her hair back with a serene smile against the open sky.",
+"shot": "close-up",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.41,
+0.23
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/2ee7b37ae3a38558730a4152ee9b25a5d9d06988.jpg",
+"source": "Shikimori",
+"h": "d1b090800159f87d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Several spotted deer graze and rest in a vibrant green field beside overgrown ruins.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.61,
+0.21
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/415cf8809310471bda60070c9ec889d7f957598b.jpg",
+"source": "Shikimori",
+"h": "cecee9e5e4e8ccc8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aki",
+"Haru",
+"Natsuki"
+],
+"what": "The trio stops their blue truck on a mossy overgrown road overlooking city ruins.",
+"shot": "wide",
+"mood": "hopeful",
+"period": "",
+"quality": "",
+"focus": [
+0.86,
+0.65
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/0a72a5523e0f6cec9ef658b565f5b1fb76181fd9.jpg",
+"source": "Shikimori",
+"h": "e6f3f1a0e2e2c2c6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aki"
+],
+"what": "Aki clutches her head in comic horror and disbelief in the back of the truck.",
+"shot": "medium",
+"mood": "panicked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/adaac2818b9493bc117a379bedfbe0e9e3be28c1.jpg",
+"source": "Shikimori",
+"h": "67631391b3226060",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A high-angle view shows the blue three-wheeled truck driving down a paved roadway.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.31,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/11d332424188380b6614f966f36f807183a4936e.jpg",
+"source": "Shikimori",
+"h": "ecfdb5b58135a5a5",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Vines and greenery sprout across the balconies of an abandoned concrete building.",
+"shot": "setting",
+"mood": "quiet",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/8dea1ce459c2a36ef96c3b7ec8e290b5cb8e57d8.jpg",
+"source": "Shikimori",
+"h": "b6d2f0262a38bca5",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Haru"
+],
+"what": "Haru stands facing an abandoned building beside the truck while someone waves nearby.",
+"shot": "medium",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.92,
+0.58
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/067dd0baa6064db8a12158bc064de5ddeb31be5d.jpg",
+"source": "Shikimori",
+"h": "1e1e1a1a92dadafa",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Natsuki"
+],
+"what": "Natsuki holds her bag and peeks carefully around the corner into an overgrown building.",
+"shot": "medium",
+"mood": "cautious",
+"period": "",
+"quality": "",
+"focus": [
+0.53,
+0.85
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/5b169d13c1b629fa21e8d96f58c574f0418199aa.jpg",
+"source": "Shikimori",
+"h": "70f0c4ccd4d0d090",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aki",
+"Haru",
+"Natsuki"
+],
+"what": "Haru, Natsuki, and Aki stand together from behind, casting long shadows ahead.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/467838356e460813fdbc1b46383d7950f762fd3d.jpg",
+"source": "Shikimori",
+"h": "2684240202084840",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": false,
+"who": [],
+"what": "A mummified zombie corpse lies dried up and motionless on the floor.",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/ac5a640e9df811e40defa1eb655e502d45e82653.jpg",
+"source": "Shikimori",
+"h": "f8b8b8ace4f0f8fa",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aki",
+"Haru",
+"Natsuki"
+],
+"what": "Natsuki and Aki inspect a fallen zombie corpse while Haru watches from the entrance.",
+"shot": "group",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.83,
+0.9
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/10c02f92669e249ba0430e3288cc4beb0eeb4d59.jpg",
+"source": "Shikimori",
+"h": "303030f060e0c080",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Haru"
+],
+"what": "Haru looks back over his shoulder with an alarmed and hesitant expression.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.54,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/08fe486dac24e0c936fdb5d7fd7c5a702ec76065.jpg",
+"source": "Shikimori",
+"h": "eeecf57978109ccc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aki",
+"Haru",
+"Natsuki"
+],
+"what": "Haru sits curled up on the floor in despair while Aki and Natsuki look down at him.",
+"shot": "medium",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/e243b97a6bac1c8a1f0ccaa0956d1dcfab67b201.jpg",
+"source": "Shikimori",
+"h": "85e969753531d9e4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aki",
+"Haru",
+"Natsuki"
+],
+"what": "Aki raises her hands in joy inside an apartment room while Haru and Natsuki look on.",
+"shot": "wide",
+"mood": "excited",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/318bc33f744fe2219f508e1e0239db41e6a78a41.jpg",
+"source": "Shikimori",
+"h": "f5f1f1b131b1f1f1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aki"
+],
+"what": "Aki holds a glass of iced tea with a playful, sparkling smirk.",
+"shot": "close-up",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.2
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/c88a34041217e2ae320b05a870824a173ae9b5f1.jpg",
+"source": "Shikimori",
+"h": "1c4ecb4c0c464461",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A huge swarm of zombies fills the screen with outstretched arms.",
+"shot": "wide",
+"mood": "terrifying",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/17d45fc358178f04b3859dc7ed274d0ae4811d3d.jpg",
+"source": "Shikimori",
+"h": "e0f0a0e02024d898",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sakura",
+"Yuu"
+],
+"what": "Yuu crouches tensely with clenched fists beside Sakura on top of a vehicle.",
+"shot": "medium",
+"mood": "anxious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/fc45f9d9aa53a72d00e32f773104069dea0207bc.jpg",
+"source": "Shikimori",
+"h": "01913775d49438b8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A group of gaunt zombies swarms around an upright arcade machine.",
+"shot": "medium",
+"mood": "creepy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/eb4fae5871304e0ad56e9d355fcb30e32027e9f1.jpg",
+"source": "Shikimori",
+"h": "6560002e3a3cb434",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aki",
+"Haru",
+"Natsuki"
+],
+"what": "Haru carries a passenger over his shoulder while Aki and Natsuki flee from zombies.",
+"shot": "group",
+"mood": "frantic",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/8b02943a099fb4c69ce1cd68187e5bbe00a70d19.jpg",
+"source": "Shikimori",
+"h": "1430204c0d393858",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A muscular gray monstrous creature leaps high into the blue sky.",
+"shot": "action",
+"mood": "threatening",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/6dede413bc963ef6a557e34e811875b7afd213c2.jpg",
+"source": "Shikimori",
+"h": "c4ececec67eef9fa",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Aki"
+],
+"what": "Aki glares forward with a fierce, confident grin while gripping a saw.",
+"shot": "close-up",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Aki",
+"Natsuki",
+"Sakura",
+"Zomko",
+"Yuu",
+"Touka Matsuda"
+],
+"episodes": [
+11
+],
+"general": true,
+"next": 35,
+"updated": "2026-12-26T15:46:23Z"
+}

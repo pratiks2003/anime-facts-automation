@@ -81,15 +81,15 @@
       "last_episode": 13,
       "last_aired_at": 1798293600,
       "finale": true,
-      "told_episode": 12,
+      "told_episode": 13,
       "latest_facts": 6,
       "beats": [
-        "Nero and Zora create an opening",
-        "Yami's attack starts the final battle",
-        "Asta sees Liebe's memories through Unite",
-        "Liebe's guilt over Richita is revealed",
-        "Asta and Liebe deepen their bond",
-        "They achieve true Unite"
+        "Asta and Yuno grow up as orphans",
+        "Asta is born without magic",
+        "Yuno is recognized as a prodigy",
+        "The two receive very different grimoires",
+        "Asta and Yuno enter the Magic Knights race",
+        "Only one can claim the title"
       ],
       "adaptation": "anime vs manga: 2 verified changes for ep 12, chapters 324-329"
     },
@@ -254,7 +254,7 @@
         "episode": 12,
         "thread": "[Spoilers] Firefly Wedding - Episode 12 Discussion ",
         "replies": 6,
-        "views": 255,
+        "views": 258,
         "top": [
           "I watched the episode after all holiday celebrations had been taken care of. Pretty good episode overall. I can definitely understand people not wanting to follow the rest of the s",
           "Honestly, some episodes were super fun, while others were a total mess... the characters are straight-up unhinged and/or immature, and it got a bit cringe at times. Still, it was a",
@@ -289,7 +289,7 @@
       "trending": 60,
       "score": 75,
       "episodes": 12,
-      "status": "RELEASING",
+      "status": "FINISHED",
       "season": "FALL 2026",
       "genres": [
         "Comedy",
@@ -305,24 +305,11 @@
         "Satomi Hiratsuka",
         "Ume Mizunoe"
       ],
-      "next_episode": 12,
-      "next_airing_at": 1798299000,
-      "last_episode": 11,
-      "last_aired_at": 1797694200,
-      "finale": false,
-      "fan_talk": {
-        "episode": 11,
-        "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 11 Discussion",
-        "replies": 13,
-        "views": 604,
-        "top": [
-          "peak, but man season's ending next week :(",
-          "I want to emphasize just how much the Kotobuki family adds to the humor and fun of the anime! Then, Komaro became my favorite “mascot”—to the point where getting a Komaro plushie b",
-          "Was not aware we had an ecchi tag for forum posts. how do you use them? And once again, Hisako's mom is the hero we don't deserve. xD",
-          "Man I am sad 12 will be last ep i Will miss ume tan and arisu and kaichou and michinoku and the manga was delayed bruh",
-          "Ok so this week she's not BAKUSHIN she's Golshi xD This swimsuit... dang it only hides what legally needs to be hidden, nothing more lmao And I'm seeing that gif of golshi peace pe"
-        ]
-      },
+      "next_episode": null,
+      "next_airing_at": null,
+      "last_episode": 12,
+      "last_aired_at": 1798299000,
+      "finale": true,
       "told_episode": 11,
       "latest_facts": 7,
       "beats": [
@@ -498,7 +485,7 @@
         "episode": 13,
         "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 13 Discussion",
         "replies": 24,
-        "views": 810,
+        "views": 812,
         "top": [
           "So much warmth in today's episode <33 I'm glad Agasawa sensei got both her works to be adapted so wonderfully! Will miss the characters dearly ( ,_,)",
           "don't forget to read the epilogue guys",
@@ -713,7 +700,7 @@
         "episode": 12,
         "thread": "[Spoilers] Nia Liston: The Merciless Maiden - Episode 12 Discussion",
         "replies": 6,
-        "views": 166,
+        "views": 167,
         "top": [
           "Considering everything Lynette said to Nia, I wonder how much Lynokis told Lynette about Nia. Like, does Lynette also know that Nia is a reincarnator? Also, for those who haven't s",
           "this anime is soo good. i am going to miss the ED next cour, hope next OP and ED are as good",
@@ -1924,8 +1911,14 @@
       "last_episode": 12,
       "last_aired_at": 1798295400,
       "finale": true,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 11,
+      "latest_facts": 4,
+      "beats": [
+        "No episode plot summary is provided",
+        "The transcript focuses on a model-building stream",
+        "The speaker discusses the D Gundam First HG build",
+        "Other topics replace any anime episode details"
+      ],
       "adaptation": null
     },
     {
@@ -4341,9 +4334,69 @@
       "episode": 23,
       "aired_at": 1797001200,
       "tried_at": "2026-12-26T10:19:41+00:00"
+    },
+    "195604:13": {
+      "show": "Black Clover Season 2",
+      "episode": 13,
+      "aired_at": 1798293600,
+      "tried_at": "2026-12-26T15:40:25+00:00",
+      "facts": [
+        "BCS-042",
+        "BCS-043",
+        "BCS-044",
+        "BCS-045",
+        "BCS-046",
+        "BCS-047"
+      ],
+      "url": "https://blackclover.fandom.com/wiki/Black_Clover_%28series%29",
+      "source": "fan wiki"
+    },
+    "191656:12": {
+      "show": "Even the Student Council Has Its Holes!",
+      "episode": 12,
+      "aired_at": 1798299000,
+      "tried_at": "2026-12-26T15:40:25+00:00"
+    },
+    "118123:397": {
+      "show": "Holo no Graffiti",
+      "episode": 397,
+      "aired_at": 1797757200,
+      "tried_at": "2026-12-26T15:40:25+00:00",
+      "searched_at": "2026-12-26T15:40:25+00:00",
+      "searches": 1,
+      "search_result": "no page that names this episode"
+    },
+    "118123:396": {
+      "show": "Holo no Graffiti",
+      "episode": 396,
+      "aired_at": 1797152400,
+      "tried_at": "2026-12-26T15:40:25+00:00"
+    },
+    "199007:12": {
+      "show": "#I'm Looking For a Zombie",
+      "episode": 12,
+      "aired_at": 1798295400,
+      "tried_at": "2026-12-26T15:40:25+00:00"
+    },
+    "199007:11": {
+      "show": "#I'm Looking For a Zombie",
+      "episode": 11,
+      "aired_at": 1797690600,
+      "tried_at": "2026-12-26T15:40:25+00:00",
+      "searched_at": "2026-12-26T15:40:25+00:00",
+      "searches": 1,
+      "search_result": "found: www.youtube.com (found by Tavily)",
+      "facts": [
+        "IMLF-001",
+        "IMLF-002",
+        "IMLF-003",
+        "IMLF-004"
+      ],
+      "url": "https://www.youtube.com/watch?v=k4vt66Jbkk0",
+      "source": "www.youtube.com (found by Tavily)"
     }
   },
-  "updated_at": "2026-12-26T15:07:58+00:00",
+  "updated_at": "2026-12-26T15:40:25+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -5194,14 +5247,14 @@
     "209872:12": {
       "show": "Ranma1/2 (2024) Season 3",
       "episode": 12,
-      "tried_at": "2026-12-26T00:40:37+00:00",
+      "tried_at": "2026-12-26T15:40:25+00:00",
       "searched_at": "2026-12-21T10:53:50+00:00",
       "searches": 2
     },
     "191788:12": {
       "show": "Aoashi Season 2",
       "episode": 12,
-      "tried_at": "2026-12-26T00:40:37+00:00",
+      "tried_at": "2026-12-26T15:40:25+00:00",
       "searched_at": "2026-12-21T12:40:24+00:00",
       "searches": 2
     },
@@ -5315,7 +5368,7 @@
     "209502:12": {
       "show": "The Cold Sato-san is Only Sweet to Me",
       "episode": 12,
-      "tried_at": "2026-12-26T00:40:37+00:00",
+      "tried_at": "2026-12-26T15:40:25+00:00",
       "searched_at": "2026-12-24T00:40:28+00:00",
       "searches": 2
     },
@@ -5373,7 +5426,7 @@
     "211778:12": {
       "show": "The World's Strongest Witch",
       "episode": 12,
-      "tried_at": "2026-12-26T00:40:37+00:00",
+      "tried_at": "2026-12-26T15:40:25+00:00",
       "searched_at": "2026-12-25T01:27:35+00:00",
       "searches": 2
     },
@@ -5471,7 +5524,9 @@
     "195571:12": {
       "show": "The Vermilion Mask",
       "episode": 12,
-      "tried_at": "2026-12-26T09:40:39+00:00"
+      "tried_at": "2026-12-26T09:40:39+00:00",
+      "searched_at": "2026-12-26T15:40:25+00:00",
+      "searches": 1
     },
     "966:1367": {
       "show": "Shin Chan",
@@ -5484,22 +5539,42 @@
       "tried_at": "2026-12-26T10:19:41+00:00",
       "searched_at": "2026-12-26T10:19:41+00:00",
       "searches": 1
+    },
+    "191656:12": {
+      "show": "Even the Student Council Has Its Holes!",
+      "episode": 12,
+      "tried_at": "2026-12-26T15:40:25+00:00"
+    },
+    "199007:12": {
+      "show": "#I'm Looking For a Zombie",
+      "episode": 12,
+      "tried_at": "2026-12-26T15:40:25+00:00"
+    },
+    "195604:13": {
+      "show": "Black Clover Season 2",
+      "episode": 13
     }
   },
   "last_run": {
-    "at": "2026-12-26T15:07:58+00:00",
-    "only": "Detective Conan",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-26T15:40:25+00:00",
+    "only": null,
+    "ingested": {
+      "Black Clover Season 2 ep 13": 6,
+      "#I'm Looking For a Zombie ep 11": 4
+    },
+    "searched": [
+      "Holo no Graffiti ep 397: nothing usable",
+      "#I'm Looking For a Zombie ep 11: 4 facts from www.youtube.com (found by Tavily)"
+    ],
     "search_budget": {
       "day": "2026-12-26",
-      "used": 10
+      "used": 13
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-26",
-    "used": 10
+    "used": 13
   },
   "bridges": {
     "updated_at": "2026-12-26T00:40:37+00:00",

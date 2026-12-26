@@ -865,6 +865,22 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "#I'm Looking For a Zombie",
+      "aliases": [
+        "#Zombie Sagashitemasu",
+        "#ตามหาซอมบี้",
+        "Zommasu",
+        "В поисках зомби",
+        "ゾンます"
+      ],
+      "anilist_id": 199007,
+      "knowledge_file": "i_m_looking_for_a_zombie.jsonl",
+      "id_prefix": "IMLF",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

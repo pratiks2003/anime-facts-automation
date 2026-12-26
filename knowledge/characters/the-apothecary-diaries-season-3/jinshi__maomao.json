@@ -1,0 +1,200 @@
+{
+  "anime": "The Apothecary Diaries Season 3",
+  "from": "Jinshi",
+  "to": "Maomao",
+  "episode": 12,
+  "fetched_at": "2026-12-26T02:49:42.068544+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Jinshi",
+        "voice": [
+          {
+            "point": "He presents himself through beauty and polish; his presence is meant to affect people on sight.",
+            "evidence": "He is described as having a face capable even of outshining the consorts in beauty, amazing women and men alike.",
+            "page": 1
+          },
+          {
+            "point": "He draws close through requests and invitations rather than blunt confession.",
+            "evidence": "Rather than handling the assignment without her, he sends a letter asking her to join the journey west.",
+            "page": 3
+          },
+          {
+            "point": "He keeps formal control in public because his role limits ordinary behavior.",
+            "evidence": "This is particularly interesting because Jinshi’s position makes it difficult for him to interact with Maomao like an ordinary person.",
+            "page": 3
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants Maomao to notice him as more than a superior, and keeps trying despite little reward.",
+            "evidence": "Getting Maomao to notice him romantically has been one of Jinshi’s biggest struggles in The Apothecary Diaries.",
+            "page": 3
+          },
+          {
+            "point": "He depends on her mind when others around him are capable but think differently.",
+            "evidence": "Jinshi has no shortage of capable people around him, but Maomao continues to be someone he can rely on when a situation requires a different kind of intelligence.",
+            "page": 3
+          },
+          {
+            "point": "Duty restrains him; his feelings are often pushed behind responsibility.",
+            "evidence": "He has to travel under a disguise, and his personal feelings often take a back seat to his responsibilities.",
+            "page": 3
+          },
+          {
+            "point": "What began as curiosity turned into respect for her intellect and independence.",
+            "evidence": "Jinshi finds himself falling for Maomao after initially seeing her as an unfamiliar puzzle, but later develops a deep respect for her intellect, medical capabilities and independence.",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Having her near is personal for him, not only practical, even when she misses that meaning.",
+            "evidence": "For Jinshi, having Maomao accompany him is more than just a practical decision. He clearly enjoys having her around",
+            "page": 3
+          },
+          {
+            "point": "He sees her as increasingly central to his life, even without a romantic breakthrough.",
+            "evidence": "Jinshi trusts Maomao’s abilities and wants her around, while Maomao continues to become an increasingly important part of his life.",
+            "page": 3
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Maomao",
+        "voice": [
+          {
+            "point": "She is curious by nature and gets pulled into problems because she cannot ignore them.",
+            "evidence": "Not allowed to leave, her curious personality and skills begin to rope her into mysterious problems that can affect the whole country.",
+            "page": 2
+          },
+          {
+            "point": "She responds to him with distance, not the admiration he expects from others.",
+            "evidence": "Despite his looks, position, and countless attempts to get closer to her, Maomao rarely gives him the reaction he wants.",
+            "page": 3
+          },
+          {
+            "point": "Her mind moves first to practical trouble, not romance, when he asks things of her.",
+            "evidence": "She immediately starts worrying about how she will convince Granny to let her leave, knowing that another journey with Jinshi could bring plenty of trouble.",
+            "page": 3
+          }
+        ],
+        "core": [
+          {
+            "point": "She is an apothecary shaped by the red light district and by caring for its people.",
+            "evidence": "Maomao works as an apothecary in the red light district, helping her mentor and father Luomen in caring for its residents",
+            "page": 2
+          },
+          {
+            "point": "She is driven by observation; small physical details make her investigate.",
+            "evidence": "Its unusual irrigation system and the sight of a farmer aggressively stomping on barley plants give her reasons to pay closer attention.",
+            "page": 3
+          },
+          {
+            "point": "She tries to avoid Jinshi’s attention even while staying close to palace matters.",
+            "evidence": "Seasons 1 and 2 of “The Apothecary Diaries” follow Maomao as she quickly becomes a major figure in Li’s future, without having high status, all while solving palace mysteries and trying to avoid the attention of Jinshi",
+            "page": 4
+          },
+          {
+            "point": "She carries a hard time admitting trust and respect, even when she feels both.",
+            "evidence": "Though more reserved, Maomao doesn’t hate or dislike Jinshi, but rather struggles profoundly with admitting how much she trusts and respects him.",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She does not dislike him; her reserve hides trust and respect she does not want to name.",
+            "evidence": "Though more reserved, Maomao doesn’t hate or dislike Jinshi, but rather struggles profoundly with admitting how much she trusts and respects him.",
+            "page": 4
+          },
+          {
+            "point": "She already sees him as a friend, though she keeps distance from his charm.",
+            "evidence": "Maomao not falling for Jinshi’s charm and looks and keeping her distance, to slowly starting to see him as a friend.",
+            "page": 4
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "He takes an interest in her early because of her mind and active nature.",
+          "evidence": "has taken an interest to Maomao's intelligence and active demeanor.",
+          "page": 1
+        },
+        {
+          "point": "Across Seasons 1 and 2, she keeps distance while their bond slowly shifts toward friendship.",
+          "evidence": "go from Maomao not falling for Jinshi’s charm and looks and keeping her distance, to slowly starting to see him as a friend.",
+          "page": 4
+        },
+        {
+          "point": "By Season 3, his effort to get her romantic attention is an ongoing struggle.",
+          "evidence": "Getting Maomao to notice him romantically has been one of Jinshi’s biggest struggles in The Apothecary Diaries.",
+          "page": 3
+        },
+        {
+          "point": "In 'The Paper Village,' he asks her by letter to travel west with him.",
+          "evidence": "Rather than handling the assignment without her, he sends a letter asking her to join the journey west.",
+          "page": 3
+        },
+        {
+          "point": "On that trip, he enjoys being with her beyond the needs of the mission.",
+          "evidence": "For Jinshi, having Maomao accompany him is more than just a practical decision. He clearly enjoys having her around",
+          "page": 3
+        },
+        {
+          "point": "This episode frames progress as trust and importance, not a confession or breakthrough.",
+          "evidence": "doesn’t deliver a major romantic breakthrough, but it does highlight something important about their relationship.",
+          "page": 3
+        }
+      ],
+      "views": [
+        {
+          "point": "Jinshi sees her as a puzzle first, then as someone he deeply respects and falls for.",
+          "evidence": "Jinshi finds himself falling for Maomao after initially seeing her as an unfamiliar puzzle, but later develops a deep respect for her intellect, medical capabilities and independence.",
+          "page": 4
+        },
+        {
+          "point": "Jinshi sees her as the person he wants nearby when a case needs another kind of mind.",
+          "evidence": "Maomao continues to be someone he can rely on when a situation requires a different kind of intelligence.",
+          "page": 3
+        },
+        {
+          "point": "Maomao sees him with caution and keeps emotional distance from his charm and looks.",
+          "evidence": "Maomao not falling for Jinshi’s charm and looks and keeping her distance",
+          "page": 4
+        },
+        {
+          "point": "Maomao does trust and respect him, but has trouble admitting it even to herself.",
+          "evidence": "struggles profoundly with admitting how much she trusts and respects him.",
+          "page": 4
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later Season 3 specifics from page 4, including named future events and relationship turns in the Western capital, because the timing after episode 12 cannot be confirmed from the provided pages."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://anilist.co/search/characters?search=Jinshi",
+      "title": "Jinshi (AniList)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Maomao",
+      "title": "Maomao (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://fandomwire.com/the-apothecary-diaries-season-3-episode-6-recap",
+      "title": "The Apothecary Diaries Season 3 Finally Gives Jinshi a Ray of Hope"
+    },
+    {
+      "n": 4,
+      "url": "https://cumberlink.com/life-entertainment/local/article_4244b8d9-8002-416b-9db8-999fdcc7d1f3.html",
+      "title": "'The Apothecary Diaries': What to expect from Season 3"
+    }
+  ]
+}

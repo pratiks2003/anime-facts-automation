@@ -1053,6 +1053,31 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p43",
+"url": "http://img.youtube.com/vi/FxqkKokTyzw/maxresdefault.jpg",
+"source": "Official site",
+"h": "1333333137551733",
+"label": "",
+"episode": 12,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "An empty indoor school hallway and staircase with Japanese text overlay.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.125,
+0.15
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -1066,9 +1091,10 @@
 "episodes": [
 9,
 10,
-11
+11,
+12
 ],
 "general": true,
-"next": 43,
-"updated": "2026-12-19T18:42:53Z"
+"next": 44,
+"updated": "2026-12-26T18:50:34Z"
 }

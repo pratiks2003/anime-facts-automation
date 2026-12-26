@@ -881,6 +881,22 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Holo no Graffiti",
+      "aliases": [
+        "Hologra",
+        "Hologra 3D Short Animation",
+        "Hololive",
+        "הולולייב",
+        "ホロぐら"
+      ],
+      "anilist_id": 118123,
+      "knowledge_file": "holo_no_graffiti.jsonl",
+      "id_prefix": "HNG",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

@@ -1,0 +1,787 @@
+{
+"anime": "Holo no Graffiti",
+"pictures": [
+{
+"id": "p1",
+"url": "https://shikimori.io/system/screenshots/original/61cf74dce6c3e5a891bc28b88dd50febdb74f55d.jpg?1611343779",
+"source": "Shikimori",
+"h": "4c4ccc888e1c1998",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "An empty office interior with desks and computers.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://shikimori.io/system/screenshots/original/7ce3503992d8e9d8e5edb994b77656f5d6a72165.jpg?1611343779",
+"source": "Shikimori",
+"h": "7979ebe9e9f0481a",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "Papers and notes are stuck on a wall above a desk.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://shikimori.io/system/screenshots/original/400cfd6f1ca52f338a1b34eac2f0f7a440437f17.jpg?1611343780",
+"source": "Shikimori",
+"h": "0e0e0e1c83838f8d",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A character in a cap stands in a brightly lit room holding a device.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://shikimori.io/system/screenshots/original/f4a726075ade63dfde5a03ddfdb97bfc1d4d5a5c.jpg?1611343780",
+"source": "Shikimori",
+"h": "f3939bf9f8f8f8f9",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [
+"Fubuki Shirakami"
+],
+"what": "Fubuki Shirakami smiling closely to the camera.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/84e8120d5d968d785c08ea327b4fd75a4e810037.jpg?1611343780",
+"source": "Shikimori",
+"h": "c0d0d4f0e8d4d4cc",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [
+"Fubuki Shirakami"
+],
+"what": "Fubuki Shirakami has hypnotic spiral patterns in her eyes.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/32a7b4db720ff712bfe332266657cbdb75dee62b.jpg?1611343780",
+"source": "Shikimori",
+"h": "07070b8989991c0c",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired girl speaks in an office setting.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/35d67dc45f268e5a7cffd30a12fbaaca7529499c.jpg?1611343781",
+"source": "Shikimori",
+"h": "101896bc0e2672c6",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A red motorcycle parked in an office with shelves of binders.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/d05f91e690f190b3dc0f7b298e27336f7769d04c.jpg?1611343781",
+"source": "Shikimori",
+"h": "342022262321a206",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [
+"Fubuki Shirakami"
+],
+"what": "Fubuki Shirakami stands next to another character in a cap.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/edee61dc32b814d5cbe5664aac9276958e514885.jpg?1611343781",
+"source": "Shikimori",
+"h": "2327250503240404",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [
+"Fubuki Shirakami"
+],
+"what": "Fubuki Shirakami looks surprised with a lightbulb icon floating next to her.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/db4d48b4aa62f0893399db9920913cee97cc0bfc.jpg?1611343782",
+"source": "Shikimori",
+"h": "59e8fef4c4722633",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A girl sitting at a desk holds up a sign that says matsuri.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/cfd337ee5be5eca410cce73c79584ecd9abfbc37.jpg?1611343782",
+"source": "Shikimori",
+"h": "f26a7232b2e2e4e8",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a brown-haired girl's green eyes.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/49b7a17d9b04c2c94bee3ef55a23920872b54564.jpg?1611343782",
+"source": "Shikimori",
+"h": "111312146c481b35",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [
+"Fubuki Shirakami"
+],
+"what": "Fubuki Shirakami and other characters pose with silly expressions.",
+"shot": "group",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/dd941cafaa58c4c4883668b5cb2c044109ea49fb.jpg?1611343783",
+"source": "Shikimori",
+"h": "637131630e8eac28",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A coffee table with snacks and a remote control in a room.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/ca73ef7b33054c132d16a0e3728f2f4a6997b619.jpg?1611343783",
+"source": "Shikimori",
+"h": "9e17150726071727",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A character wearing glasses and camouflage looks down at a paper.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/656aa9648b934d5cfe79cfd2b02ff490375c9525.jpg?1611343783",
+"source": "Shikimori",
+"h": "2b2b3b3b32333333",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a character with glasses and a serious expression.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/a63ff14437958c4ecb97fd7a9273a3b0954269fd.jpg?1611343783",
+"source": "Shikimori",
+"h": "2021612427252709",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [
+"Aqua Minato"
+],
+"what": "Aqua Minato smiles happily in a maid outfit.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/233038b3c681ee2c8c866dee78fcd8364b62f709.jpg?1611343784",
+"source": "Shikimori",
+"h": "e6bd29292d0b9952",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [
+"Ayame Nakiri"
+],
+"what": "Ayame Nakiri holds a fan of cards and smiles.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/a600847c2476c0a3984299b00cb9080b9992e983.jpg?1611343784",
+"source": "Shikimori",
+"h": "f8b8bab84e1e5951",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A character sits on a green couch in an office room.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/3a4125786b760360abc7b39d143337b7313e026f.jpg?1611343784",
+"source": "Shikimori",
+"h": "984c0c2e2626b292",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A closed cardboard box sits on the floor.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/a6833ba0ae91ec10e67b0db73a2df6c357eb528a.jpg?1611343785",
+"source": "Shikimori",
+"h": "a6eccd67c3e2f191",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "Characters close together with blushing expressions.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/d75ead02ce4be7fe1a11298f0f9890b7102bb323.jpg?1611343785",
+"source": "Shikimori",
+"h": "8080c6c7c7868787",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [
+"Fubuki Shirakami"
+],
+"what": "Fubuki Shirakami looks down at another seated character.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/7bab41e3ab7568f98996610727fa5a9a9dba3de4.jpg?1611343785",
+"source": "Shikimori",
+"h": "c7cb5bd397831313",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A character wearing glasses looks at a patterned smartphone.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/49fd8a2dd8810a521975e1dc29c45ddd371d7117.jpg?1611343785",
+"source": "Shikimori",
+"h": "736363a37373148c",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A blonde character looks down with a gentle smile.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/0c5156edde51bb85e571dfebb157088fec1a3612.jpg?1611343786",
+"source": "Shikimori",
+"h": "02060e24644d0c0d",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "Several characters gathered together smiling.",
+"shot": "group",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/81072728f5bf87401c42f874035904a53bf4c901.jpg?1611343786",
+"source": "Shikimori",
+"h": "3333336b49d99998",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A character holds a black camera up to take a picture.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/9f62e9664cfb8a7fb41cda218f97a33bdef32462.jpg?1611343786",
+"source": "Shikimori",
+"h": "707070b0b4a48445",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A character is tied up with ropes while another looks on.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/9e7274cb73e157014a215e8b6629e91bcf21ff54.jpg?1611343787",
+"source": "Shikimori",
+"h": "0e0d9596363d396b",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [
+"Ayame Nakiri"
+],
+"what": "Ayame Nakiri stands in front of a room with a poster on the wall.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/8072db02e97ac2bd1dc8a91b387258f599509bf6.jpg?1611343787",
+"source": "Shikimori",
+"h": "3e363637919392c2",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "Two characters close together with their faces near each other.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/1afe5e3e7bd76dfc7a9fe335a603e61cf493d371.jpg?1611343787",
+"source": "Shikimori",
+"h": "9c988ccccccc9cdc",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A character points towards a globe graphic in the background.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/ed7b35df1a103719a4914887201b0081e27febfb.jpg?1611343788",
+"source": "Shikimori",
+"h": "3424c6c7071f878f",
+"label": "",
+"episode": null,
+"size": [
+854,
+480
+],
+"colour": true,
+"who": [],
+"what": "A large spherical object resembling a Pokéball.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Marine Houshou",
+"Suisei Hoshimachi",
+"Korone Inugami",
+"Pekora Usada",
+"Gura Gawr",
+"Fubuki Shirakami"
+],
+"episodes": [
+396
+],
+"general": true,
+"next": 31,
+"updated": "2026-12-26T17:47:52Z"
+}

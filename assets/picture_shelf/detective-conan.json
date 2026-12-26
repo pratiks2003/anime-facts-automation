@@ -2587,7 +2587,9 @@
 "Heiji Hattori",
 "Edogawa Conan",
 "Eiichi Happo",
-"Kogoro"
+"Kogoro",
+"Happo",
+"Sadakane Hanano"
 ],
 "episodes": [
 1223,
@@ -2596,5 +2598,5 @@
 ],
 "general": true,
 "next": 95,
-"updated": "2026-12-26T12:42:18Z"
+"updated": "2026-12-26T15:09:00Z"
 }

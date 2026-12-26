@@ -4629,6 +4629,222 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p176",
+"url": "https://static.wikia.nocookie.net/onepiece/images/f/f0/Boa_Hancock_Anime_Infobox.png/revision/latest?cb=20230126022456",
+"source": "Fan wiki",
+"h": "8bd9d8e8980d0d0d",
+"label": "Boa Hancock",
+"episode": null,
+"size": [
+1000,
+2062
+],
+"colour": true,
+"who": [
+"Boa Hancock"
+],
+"what": "Boa Hancock stands in her red and white floral patterned outfit.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p177",
+"url": "https://static.wikia.nocookie.net/onepiece/images/7/76/Hancock_%26_Salome_Anime_Concept_Art.png/revision/latest?cb=20200104164703",
+"source": "Fan wiki",
+"h": "1e1e0e0e0f0f0f19",
+"label": "Boa Hancock",
+"episode": null,
+"size": [
+907,
+1033
+],
+"colour": true,
+"who": [
+"Boa Hancock"
+],
+"what": "Boa Hancock poses full length with her giant snake Salome.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p178",
+"url": "https://static.wikia.nocookie.net/onepiece/images/d/d0/Boa_Hancock_Looking_Down_on_Marines.png/revision/latest?cb=20240221223049",
+"source": "Fan wiki",
+"h": "762626a69d98ecec",
+"label": "Boa Hancock",
+"episode": null,
+"size": [
+1171,
+733
+],
+"colour": true,
+"who": [
+"Boa Hancock"
+],
+"what": "Boa Hancock looks down at men swooning and kneeling before her in an interior hall.",
+"shot": "medium",
+"mood": "comic",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p179",
+"url": "https://static.wikia.nocookie.net/onepiece/images/a/a9/One_Piece_novel_HEROINES_episode_HANCOCK.png/revision/latest?cb=20210912195602",
+"source": "Fan wiki",
+"h": "0d0f8e8c0d4c0f33",
+"label": "Boa Hancock",
+"episode": null,
+"size": [
+738,
+1080
+],
+"colour": true,
+"who": [
+"Boa Hancock"
+],
+"what": "A vertical book or magazine page features a green-dressed character with Japanese text and an episode title overlay.",
+"shot": "",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.7,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p180",
+"url": "https://static.wikia.nocookie.net/onepiece/images/8/85/Hancock_Anime_Concept_Art.png/revision/latest?cb=20200104173134",
+"source": "Fan wiki",
+"h": "0e1737173727210e",
+"label": "Boa Hancock",
+"episode": null,
+"size": [
+499,
+1032
+],
+"colour": true,
+"who": [
+"Boa Hancock"
+],
+"what": "A close-up view of Boa Hancock's ornate yellow and red patterned dress and white cloak.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p181",
+"url": "https://static.wikia.nocookie.net/onepiece/images/2/2f/Boa_Hancock%27s_Outfit_in_Stampede.png/revision/latest?cb=20200829033718",
+"source": "Fan wiki",
+"h": "953535d197d7d35b",
+"label": "Boa Hancock",
+"episode": null,
+"size": [
+800,
+563
+],
+"colour": true,
+"who": [
+"Boa Hancock"
+],
+"what": "Character sheet showing multiple angles and outfits of Boa Hancock with Japanese text boxes.",
+"shot": "group",
+"mood": "neutral",
+"period": "",
+"quality": "text",
+"focus": [
+0.7,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p182",
+"url": "https://static.wikia.nocookie.net/onepiece/images/1/1c/Hancock_Premier_Show.png/revision/latest?cb=20201115131252",
+"source": "Fan wiki",
+"h": "60f1f0f09c8686ca",
+"label": "Boa Hancock",
+"episode": null,
+"size": [
+467,
+864
+],
+"colour": true,
+"who": [
+"Boa Hancock"
+],
+"what": "A cosplay shot shows a person wearing Boa Hancock's red patterned outfit and white cape.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "photo",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p183",
+"url": "https://static.wikia.nocookie.net/onepiece/images/5/53/Log_Hancock.png/revision/latest?cb=20160802190004",
+"source": "Fan wiki",
+"h": "616d0707070f1b79",
+"label": "Boa Hancock",
+"episode": null,
+"size": [
+1072,
+1500
+],
+"colour": true,
+"who": [
+"Boa Hancock"
+],
+"what": "Boa Hancock poses with a fur wrap in a Log Collection promotional image with text overlay at the bottom.",
+"shot": "medium",
+"mood": "confident",
+"period": "",
+"quality": "text",
+"focus": [
+0.6,
+0.4
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -4645,10 +4861,12 @@
 "Gecko Moria",
 "Perona",
 "Gloriosa",
-"Gol D. Roger"
+"Gol D. Roger",
+"Boa Hancock",
+"Luffy"
 ],
 "episodes": [],
 "general": true,
-"next": 176,
-"updated": "2026-12-25T03:59:03Z"
+"next": 184,
+"updated": "2026-12-26T01:19:12Z"
 }

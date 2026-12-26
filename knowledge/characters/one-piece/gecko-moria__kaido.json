@@ -1,0 +1,153 @@
+{
+  "anime": "One Piece",
+  "from": "Gecko Moria",
+  "to": "Kaido",
+  "episode": null,
+  "fetched_at": "2026-12-26T01:19:12.292097+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Gecko Moria",
+        "voice": [
+          {
+            "point": "He grins through most situations and carries a manic laugh as part of his presence.",
+            "evidence": "Similar to fellow Warlord Donquixote Doflamingo, in most situations Moria is constantly grinning maniacally",
+            "page": 1
+          },
+          {
+            "point": "His distinct laugh is part of how he sounds when he is enjoying himself or asserting control.",
+            "evidence": "Like many others, Moria has a distinct style of laughing: \"Kishishishi\".",
+            "page": 1
+          },
+          {
+            "point": "He defaults to ordering others to do the work instead of acting himself.",
+            "evidence": "his motto is and his favorite phrase is お前がやれ.",
+            "page": 1
+          },
+          {
+            "point": "He warns in blunt, fatal terms when speaking about weak crews facing the New World.",
+            "evidence": "At Thriller Bark, he told Luffy that with his current strength, he would lose his crew.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to become Pirate King by surrounding himself with powerful subordinates.",
+            "evidence": "Moria desires to become the new Pirate King and believes that this is possible to achieve if he has powerful subordinates.",
+            "page": 1
+          },
+          {
+            "point": "He believes a true pirate should not fear even death.",
+            "evidence": "He also believes that a true pirate should fear nothing, not even death.",
+            "page": 1
+          },
+          {
+            "point": "After losing his crew to Kaidou, he built a worldview around never feeling that loss again.",
+            "evidence": "The loss of his crew to Kaidou changed Moria's outlook on life substantially, making him believe that subordinates are better off as zombies",
+            "page": 1
+          },
+          {
+            "point": "One of his driving motives became making a zombie strong enough to defeat Kaidou.",
+            "evidence": "In addition, creating a zombie powerful enough to defeat Kaidou became one of Moria's driving motivations.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He carries trauma from Kaidou wiping out his crew, and his whole zombie system is a shield against that pain.",
+            "evidence": "Shell-shocked and traumatized by the horrific event, Moria immediately departed from the New World",
+            "page": 1
+          },
+          {
+            "point": "His warning about losing a crew sounds like lived knowledge, not just taunting.",
+            "evidence": "At Thriller Bark, he told Luffy that with his current strength, he would lose his crew. His prediction came true",
+            "page": 1
+          }
+        ],
+        "quotes": [
+          {
+            "point": "Kishishishi",
+            "evidence": "Like many others, Moria has a distinct style of laughing: \"Kishishishi\".",
+            "page": 1
+          },
+          {
+            "point": "With your strength, you'll just die anyway if you continue on your voyage.",
+            "evidence": "With your strength, you'll just die anyway if you continue on your voyage. —Gecko Moria",
+            "page": 4
+          }
+        ]
+      },
+      {
+        "name": "Kaido",
+        "voice": [],
+        "core": [],
+        "unsaid": [],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Moria returned to Wano to battle Kaidou, and Kaidou's side exterminated his crew.",
+          "evidence": "He set out to sea as captain of the Gecko Pirates, but returned to Wano to battle Kaidou, resulting in the extermination of his crew.",
+          "page": 1
+        },
+        {
+          "point": "That loss changed Moria's life and pushed him toward zombies and stolen shadows.",
+          "evidence": "This traumatic event led Moria to seek power through an army of zombies, constructed by his subordinate, Dr. Hogback.",
+          "page": 1
+        },
+        {
+          "point": "Moria had fought an Emperor before, which frames Kaidou as a past test he survived only by losing everything.",
+          "evidence": "Moria has a lot of experience, having fought many opponents in the past, including an Emperor.",
+          "page": 1
+        },
+        {
+          "point": "Moria's drive later narrowed into making a force that could beat Kaidou.",
+          "evidence": "In addition, creating a zombie powerful enough to defeat Kaidou became one of Moria's driving motivations.",
+          "page": 1
+        }
+      ],
+      "views": [
+        {
+          "point": "Moria sees Kaidou as the source of his greatest loss and the benchmark of the power he failed to overcome.",
+          "evidence": "his last encounter with the Emperor known as Kaidou ended with Moria being the sole survivor of his crew.",
+          "page": 1
+        },
+        {
+          "point": "Moria sees Kaidou and the New World as proof that weak crews are doomed.",
+          "evidence": "He also appears to have considerable knowledge of the New World and how terrifying it is.",
+          "page": 1
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later material and uncertain claims after the anime-safe Thriller Bark context, including post-war events, Blackbeard conflict, Seraphim, and the Kozuki lineage articles, because the pages place them later or do not make their anime timing clear."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://onepiece.fandom.com/wiki/Gecko_Moria",
+      "title": "Gecko Moria (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Gecko%20Moria",
+      "title": "Moria Gecko (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Kaido",
+      "title": "Shun Kaidou (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://gamerant.com/one-piece-gecko-moria-join-cross-guild",
+      "title": "One Piece: Gecko Moria Will Join The Cross Guild, And Here's Why"
+    },
+    {
+      "n": 5,
+      "url": "https://www.cbr.com/one-piece-chapter-1158-gecko-moria-kozuki-clan-wano-origin",
+      "title": "One Piece's Latest Villain Plot Twist Marks The Beginning of the End For The Final Saga"
+    }
+  ]
+}

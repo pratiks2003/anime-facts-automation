@@ -850,6 +850,21 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Please Excuse My Younger Brothers",
+      "aliases": [
+        "Sorry About My Little Brothers",
+        "Uchi no Otouto-domo ga Sumimasen",
+        "UchiOto",
+        "うち弟"
+      ],
+      "anilist_id": 203490,
+      "knowledge_file": "please_excuse_my_younger_brothers.jsonl",
+      "id_prefix": "PEMY",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

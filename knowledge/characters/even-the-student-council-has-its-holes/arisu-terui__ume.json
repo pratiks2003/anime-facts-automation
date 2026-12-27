@@ -1,0 +1,139 @@
+{
+  "anime": "Even the Student Council Has Its Holes!",
+  "from": "Arisu Terui",
+  "to": "Ume",
+  "episode": 12,
+  "fetched_at": "2026-12-27T04:13:16.279478+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Arisu Terui",
+        "voice": [
+          {
+            "point": "She presents herself as polite and soft-spoken, but that surface drops when she is irritated.",
+            "evidence": "She comes from a wealthy family and hides a violent, temperamental side beneath her polite, soft-spoken persona",
+            "page": 3
+          }
+        ],
+        "core": [
+          {
+            "point": "She is driven by competence and control, backing hard decisions with preparation.",
+            "evidence": "She ruthlessly slashes club budgets for the coming term, yet because she always conducts thorough research beforehand, no one dares to challenge her decisions.",
+            "page": 1
+          },
+          {
+            "point": "She is built as someone who excels at nearly everything, academically and physically.",
+            "evidence": "She excels in both academics and athletics, making her arguably the most formidable character in the story.",
+            "page": 1
+          },
+          {
+            "point": "She carries a fearsome reputation from her temper and past behavior at school.",
+            "evidence": "She was previously a delinquent in junior high school, and is still feared by students and staff alike.",
+            "page": 3
+          },
+          {
+            "point": "She is self-conscious about her chest, especially beside other girls around her.",
+            "evidence": "She is self-conscious about her smaller chest compared to Hisako's and Komaro's.",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She seems to think she and Ume get along well, even if his first read on her was fear.",
+            "evidence": "She maintains what she believes to be a good relationship with her cute junior, Ume Mizunoe; however, Ume’s first impression of her was that she was a \"scary person.\"",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Ume Mizunoe",
+        "voice": [
+          {
+            "point": "He often plays the straight man against the council's odd behavior.",
+            "evidence": "subsequently becoming the straight man to the other council members.",
+            "page": 3
+          }
+        ],
+        "core": [
+          {
+            "point": "He joined the student council to avoid repeating a year because some subjects are weak for him.",
+            "evidence": "He joins the student council as secretary on the recommendation of his homeroom teacher to avoid repeating a year due to his poor performance in certain subjects",
+            "page": 3
+          },
+          {
+            "point": "He is stronger in literature than in math and science.",
+            "evidence": "a young literary enthusiast",
+            "page": 3
+          },
+          {
+            "point": "He struggles specifically with math and science.",
+            "evidence": "A first-year high school student who excels in humanities but struggles in math and science.",
+            "page": 3
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "She believes they have a good relationship within the council.",
+          "evidence": "She maintains what she believes to be a good relationship with her cute junior, Ume Mizunoe",
+          "page": 1
+        },
+        {
+          "point": "His first impression of her was fear.",
+          "evidence": "Ume’s first impression of her was that she was a \"scary person.\"",
+          "page": 1
+        },
+        {
+          "point": "When odd things happen on campus, he even suspects her first.",
+          "evidence": "whenever Ume encounters a suspicious incident on campus, he instinctively lists Terui-senpai as a potential person of interest.",
+          "page": 1
+        }
+      ],
+      "views": [
+        {
+          "point": "Arisu sees Ume as her cute junior and assumes they are on good terms.",
+          "evidence": "She maintains what she believes to be a good relationship with her cute junior, Ume Mizunoe",
+          "page": 1
+        },
+        {
+          "point": "Ume initially sees Arisu as scary.",
+          "evidence": "Ume’s first impression of her was that she was a \"scary person.\"",
+          "page": 1
+        },
+        {
+          "point": "Ume sees Arisu as plausible trouble whenever something suspicious happens.",
+          "evidence": "he instinctively lists Terui-senpai as a potential person of interest.",
+          "page": 1
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later relationship hints, cast-trailer material, and any manga-era developments whose timing before episode 12 could not be verified from these pages."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://anilist.co/search/characters?search=Arisu%20Terui",
+      "title": "Arisu Terui (AniList)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Ume",
+      "title": "Kenma Kozume (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://en.wikipedia.org/wiki/Seitokai_ni_mo_Ana_wa_Aru!",
+      "title": "Even the Student Council Has Its Holes! - Wikipedia"
+    },
+    {
+      "n": 4,
+      "url": "https://www.crunchyroll.com/news/latest/2026/8/1/even-the-student-council-has-its-holes-anime-arisu-terui-cast",
+      "title": "Even the Student Council Has Its Holes! Anime Reveals Arisu Terui Cast"
+    }
+  ]
+}

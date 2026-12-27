@@ -1,0 +1,912 @@
+{
+"anime": "Mission: Yozakura Family Season 2 Part 2",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/059cJjeY19Y/maxres1.jpg",
+"source": "AniList",
+"h": "051c176706079393",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Shion Yozakura"
+],
+"what": "Shion Yozakura wears a black top with a wheel design and headphones.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/059cJjeY19Y/maxres2.jpg",
+"source": "AniList",
+"h": "3b33313032b2b2f0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Mutsumi Yozakura"
+],
+"what": "Mutsumi Yozakura looks forward with a concerned expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/059cJjeY19Y/maxres3.jpg",
+"source": "AniList",
+"h": "b4b4b6b6f6b630f0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "An elderly man is suspended upside down while someone watches him in an alleyway.",
+"shot": "wide",
+"mood": "surreal",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://shikimori.io/system/screenshots/original/9bd8b4de749f7e8c9f4ef1225a3f6f0aa7661d9e.jpg",
+"source": "Shikimori",
+"h": "c4c4c4c6cec6c6cd",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiyou Asano",
+"Mutsumi Yozakura"
+],
+"what": "Taiyou Asano looks bewildered next to Mutsumi Yozakura against a patterned background.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/8a3e9e0dc022ee544315febfbf01d60539012ecd.jpg",
+"source": "Shikimori",
+"h": "ded4dbd3b2f2eaf8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Futaba Yozakura"
+],
+"what": "Futaba Yozakura sits on a pink table surrounded by snacks and bandages.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/906613a45063a6b159ab6e87d1ada60e3605a99e.jpg",
+"source": "Shikimori",
+"h": "cfc7d3d3d7d73129",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiyou Asano"
+],
+"what": "Taiyou Asano looks ahead with a tear under his eye.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/7521c8daba71a4f7c1f4db6011814f9d972fc4cf.jpg",
+"source": "Shikimori",
+"h": "7b6a6e4ecfc74f5b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shinzo Yozakura",
+"Shion Yozakura"
+],
+"what": "Shinzo Yozakura stands protectively behind Shion Yozakura as she works on a laptop.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/bcf2199bb444243b034e49046300781eec38cbe7.jpg",
+"source": "Shikimori",
+"h": "9eefefcddf472d39",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kengo Yozakura"
+],
+"what": "Kengo Yozakura poses shirtless with cat ears and a bell collar, holding a spray can.",
+"shot": "medium",
+"mood": "playful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/62a762a92f9869457fbec644de8e20d241c14866.jpg",
+"source": "Shikimori",
+"h": "971f3f3331979fcd",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Mutsumi Yozakura"
+],
+"what": "Mutsumi Yozakura closes her eyes with a gentle expression.",
+"shot": "close-up",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/96b51739b8b5705b683f1df4eb0d5ee939492586.jpg",
+"source": "Shikimori",
+"h": "9313a73e37279393",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kyouichirou Yozakura"
+],
+"what": "Kyouichirou Yozakura holds a spray can with a stressed smile against a glowing background.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/9e876820ae6cadcc00c9cd362e922b1eb4221916.jpg",
+"source": "Shikimori",
+"h": "72666676267672a2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Futaba Yozakura"
+],
+"what": "Futaba Yozakura in a maid outfit holds a needle while other family members are nearby.",
+"shot": "medium",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/d4f3009790aca64894ac5e48bb12ac8b5130f4bc.jpg",
+"source": "Shikimori",
+"h": "4cccec7056160707",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kyouichirou Yozakura"
+],
+"what": "Kyouichirou Yozakura stands in a suit with a distressed facial expression.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/c94e35f006d8273f43d23b1438fd058c985fa527.jpg",
+"source": "Shikimori",
+"h": "cc8c2e36d6c34367",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Futaba Yozakura",
+"Kyouichirou Yozakura"
+],
+"what": "Futaba Yozakura throws needles into Kyouichirou Yozakura's face while he sits in a suit.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/766c77812fe33570f1dec9a0659791af6c0a87b0.jpg",
+"source": "Shikimori",
+"h": "0200101018180993",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Goliath"
+],
+"what": "Goliath crawls outdoors alongside a small armored character.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/7f5a73e6008122f0854629fa49efe0734b45dcb5.jpg",
+"source": "Shikimori",
+"h": "8ec8cdcce5607070",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kyouichirou Yozakura"
+],
+"what": "Kyouichirou Yozakura dressed in a pink baby costume wears a pacifier while another character feeds him.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/941df063094ab6541fad1ed4585285047b2aac38.jpg",
+"source": "Shikimori",
+"h": "e0e6c6caeec4c4c8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Mutsumi Yozakura"
+],
+"what": "Mutsumi Yozakura smiles gently against a bright green background.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/1385c34898aec296ad8fe673081ae04176236002.jpg",
+"source": "Shikimori",
+"h": "7060e2d0f8f9d9da",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A golden mechanical structure opens up, revealing glowing panels.",
+"shot": "setting",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/1c992c3f053e3a88fd5db19a6b85228c4c82fa67.jpg",
+"source": "Shikimori",
+"h": "000c0c0808280808",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Kyouichirou Yozakura"
+],
+"what": "Kyouichirou Yozakura shines with a radiant, blissful expression.",
+"shot": "close-up",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/e463d7fa4e3175e9c420b07b0c3dfd7c4a851b0d.jpg",
+"source": "Shikimori",
+"h": "0c9c54f4f0e2e2e2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Mutsumi Yozakura"
+],
+"what": "Mutsumi Yozakura is shown in profile with shadowed eyes.",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/ccb0b0b9da4b3e9fb9f5503712ac947a34c07dec.jpg",
+"source": "Shikimori",
+"h": "a6d2d2d8d8d8c888",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shion Yozakura",
+"Kengo Yozakura",
+"Shinzo Yozakura",
+"Futaba Yozakura",
+"Goliath"
+],
+"what": "The members of the Yozakura family pose together in a group shot.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/fae0e4b1c96736349e2e6a95a693cf75ca7e07b9.jpg",
+"source": "Shikimori",
+"h": "199b59511719d5c7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A room is filled with medical charts and equipment, crossed by light beams.",
+"shot": "setting",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/ca000b282385468d2715b0824ca6bda532f9f712.jpg",
+"source": "Shikimori",
+"h": "72322e373d474d4d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiyou Asano",
+"Kyouichirou Yozakura",
+"Mutsumi Yozakura",
+"Futaba Yozakura",
+"Kengo Yozakura"
+],
+"what": "The Yozakura family gathers around with smiles.",
+"shot": "group",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/980675e38ec1eef5bfe0dcd1576d4ea45936c327.jpg",
+"source": "Shikimori",
+"h": "f3fbd8c4e4e6c48c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Mutsumi Yozakura",
+"Taiyou Asano"
+],
+"what": "Mutsumi Yozakura and Taiyou Asano sit together at a dining table sharing a meal.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/11c493ca83c3b5d3d0dce51b3963336684c36f77.jpg",
+"source": "Shikimori",
+"h": "346727637b63f3d3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The exterior of a Donny's restaurant stands under a blue sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/7f03efde463eddd19e411a764d04c2cd77d3b60f.jpg",
+"source": "Shikimori",
+"h": "3636763e1206cf66",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiyou Asano"
+],
+"what": "Taiyou Asano stands inside a restaurant talking to a waitress holding a menu.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/92dc064016a77e279692244955af0e5729c73da9.jpg",
+"source": "Shikimori",
+"h": "0525d4108025e7e7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Mutsumi Yozakura",
+"Taiyou Asano"
+],
+"what": "Mutsumi Yozakura and Taiyou Asano sit together in a restaurant booth.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/3741a007e8e45658180dc1b32293a0b6f4058796.jpg",
+"source": "Shikimori",
+"h": "31333731e868e0e4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Momo Yozakura"
+],
+"what": "Momo Yozakura sits at a restaurant table with multiple colorful drinks in front of him.",
+"shot": "medium",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/928d0ee5bfc21911c4d98e529a6563810ce68b96.jpg",
+"source": "Shikimori",
+"h": "d8c87cde363e2e83",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Taiyou Asano",
+"Momo Yozakura"
+],
+"what": "Taiyou Asano looks toward Momo Yozakura as he eats noodles in a restaurant.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/486fbdf2eadba90eb964c3fe2c6e609bb05bd08c.jpg",
+"source": "Shikimori",
+"h": "2424aca88828c0c4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up shows an elderly man's face through round spectacles.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/b1db0ee7cfb2535dc456b789a4c04c7ef6ed11f0.jpg",
+"source": "Shikimori",
+"h": "e7e3f3734dc9c9e9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Mutsumi Yozakura"
+],
+"what": "Mutsumi Yozakura sheds a single tear from her blue eye.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/f1d6afddd3d13cb9933ae141027723a79c7954da.jpg",
+"source": "Shikimori",
+"h": "f4b4f0f0f0f0f8fe",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two hands hold each other tightly, showcasing a ring on one finger.",
+"shot": "close-up",
+"mood": "romantic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/eae73908c0f3c933a6e2dab9d0c97001c5c446b2.jpg",
+"source": "Shikimori",
+"h": "66babbaaae343c9c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A multi-panel vertical split displays different characters in various close-up shots.",
+"shot": "",
+"mood": "dynamic",
+"period": "",
+"quality": "collage",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/862cd9fac6c518b2d45faa932bd9c05bf19b7b65.jpg",
+"source": "Shikimori",
+"h": "206576767e7e7e7e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Futaba Yozakura",
+"Mutsumi Yozakura",
+"Momo Yozakura"
+],
+"what": "Futaba Yozakura and Momo Yozakura interact near a restaurant booth where Mutsumi Yozakura sits.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Mutsumi Yozakura",
+"Taiyou Asano",
+"Shion Yozakura",
+"Kyouichirou Yozakura",
+"Futaba Yozakura",
+"Shinzo Yozakura"
+],
+"episodes": [
+12
+],
+"general": true,
+"next": 34,
+"updated": "2026-12-27T13:53:23Z"
+}

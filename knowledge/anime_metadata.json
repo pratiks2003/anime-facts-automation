@@ -897,6 +897,18 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Mission: Yozakura Family Season 2 Part 2",
+      "aliases": [
+        "Yozakura-san Chi no Daisakusen 2nd Season Part 2"
+      ],
+      "anilist_id": 213657,
+      "knowledge_file": "mission_yozakura_family_season_2_part_2.jsonl",
+      "id_prefix": "MYFS",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

@@ -85,7 +85,7 @@
         "episode": 13,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 13 Discussion",
         "replies": 8,
-        "views": 364,
+        "views": 369,
         "top": [
           "I was waiting for Lucius to appear! Overall, I think Season 2 was amazing. It had some of my favorite moments (Magna vs Dante, amazing fight.) And I can't wait for the Final Season",
           "Amazing episode and overall a great season, Honestly as much as I expected it, I did not think the cliffhanger was going to be that crazy (as someone that have NOT read the manga)",
@@ -267,7 +267,7 @@
         "episode": 12,
         "thread": "[Spoilers] Firefly Wedding - Episode 12 Discussion ",
         "replies": 8,
-        "views": 311,
+        "views": 316,
         "top": [
           "I watched the episode after all holiday celebrations had been taken care of. Pretty good episode overall. I can definitely understand people not wanting to follow the rest of the s",
           "Honestly, some episodes were super fun, while others were a total mess... the characters are straight-up unhinged and/or immature, and it got a bit cringe at times. Still, it was a",
@@ -327,7 +327,7 @@
         "episode": 12,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 12 Discussion",
         "replies": 10,
-        "views": 382,
+        "views": 385,
         "top": [
           "It was nice man. Really want a season 2 announcement already.",
           "Very nice finish to the season. I loved the art shift when Ume and Hisako were walking together - it was like her whole world went bright and festive for a bit there. And it was ni",
@@ -390,7 +390,7 @@
         "episode": 12,
         "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 12 Discussion",
         "replies": 14,
-        "views": 463,
+        "views": 464,
         "top": [
           "Kazuma's voice actor for the slime is absolutely perfect. its felt like crossover event just kazuma and rain arguing with each other",
           "~~~ MOGU MOGU MOGU / 10 ~~~",
@@ -508,7 +508,7 @@
         "episode": 13,
         "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 13 Discussion",
         "replies": 24,
-        "views": 861,
+        "views": 862,
         "top": [
           "So much warmth in today's episode <33 I'm glad Agasawa sensei got both her works to be adapted so wonderfully! Will miss the characters dearly ( ,_,)",
           "Koucha Agasawa really knows how to write good characters with satisfying emotional and romantic closure. Confrontation with family felt a little rushed but overall great developmen",
@@ -618,7 +618,7 @@
         "episode": 12,
         "thread": "[Spoilers] Hello, I am a Witch and my Crush Wants me to Make a Love Potion! - Episode 12 Discussion",
         "replies": 28,
-        "views": 821,
+        "views": 822,
         "top": [
           "Finally oh finally. Ah.. we need some OVA or 1 special episode as bonus",
           "This was such a joy to watch, def the cutest romance of the season. And while the Billaura age gap is still weird I'm glad she genuinely fell in love and didn't need to end up usin",
@@ -4462,7 +4462,7 @@
       "source": "www.youtube.com (found by Tavily)"
     }
   },
-  "updated_at": "2026-12-27T01:42:58+00:00",
+  "updated_at": "2026-12-27T01:57:52+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -5634,23 +5634,25 @@
     "195604:13": {
       "show": "Black Clover Season 2",
       "episode": 13,
-      "tried_at": "2026-12-26T17:45:26+00:00"
+      "tried_at": "2026-12-26T17:45:26+00:00",
+      "searched_at": "2026-12-27T01:57:52+00:00",
+      "searches": 1
     }
   },
   "last_run": {
-    "at": "2026-12-27T01:42:58+00:00",
-    "only": "The Ramparts of Ice Season 2",
+    "at": "2026-12-27T01:57:52+00:00",
+    "only": "Black Clover Season 2",
     "ingested": {},
     "searched": [],
     "search_budget": {
       "day": "2026-12-27",
-      "used": 1
+      "used": 2
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-27",
-    "used": 1
+    "used": 2
   },
   "bridges": {
     "updated_at": "2026-12-26T21:40:26+00:00",

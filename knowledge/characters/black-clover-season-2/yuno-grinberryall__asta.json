@@ -1,0 +1,220 @@
+{
+  "anime": "Black Clover Season 2",
+  "from": "Yuno Grinberryall",
+  "to": "Asta",
+  "episode": 13,
+  "fetched_at": "2026-12-27T01:59:13.520389+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Yuno Grinberryall",
+        "voice": [
+          {
+            "point": "He speaks only when needed and keeps his words spare.",
+            "evidence": "Yuno has a calm and emotionless demeanor and speaks only when he really needs to convey his thoughts.",
+            "page": 1
+          },
+          {
+            "point": "His phrasing is easy to misread because he says little and leaves intent unstated.",
+            "evidence": "His manner of speaking often makes people misinterpret what he means.",
+            "page": 1
+          },
+          {
+            "point": "He is blunt and does not soften what he thinks.",
+            "evidence": "Yuno is also known to be very blunt and not hold back what he thinks.",
+            "page": 1
+          },
+          {
+            "point": "Around Asta, he drops some of the distance and shows a lighter side.",
+            "evidence": "While Yuno acts mostly cold and distant to his squadmates within the Golden Dawn, he reveals a more lighthearted side towards Asta.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to become Wizard King, a goal shaped by growing up with Asta.",
+            "evidence": "Yuno harbors a strong ambition to be the Wizard King, which he developed while growing up with Asta.",
+            "page": 1
+          },
+          {
+            "point": "His rivalry with Asta is a main engine for his growth.",
+            "evidence": "It is their rivalry that acts as their motivation to improve themselves.",
+            "page": 1
+          },
+          {
+            "point": "He learned tenacity early and refuses to give up.",
+            "evidence": "One is his tenacity and will to never give up, both of which he learned from training together with Asta in their early days.",
+            "page": 1
+          },
+          {
+            "point": "He carries an old vow to never cry again after Asta saved him.",
+            "evidence": "He started to change after Asta saved him while showing his dream and determination, after which he made a promise to never cry again.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He is proud of Asta in a way that reads like an older brother, but he does not say it outright.",
+            "evidence": "Acting as an older brother figure, Yuno sheds his aloof attitude whenever Asta proves his strength, showing what can be seen as genuine warmth and pride.",
+            "page": 1
+          },
+          {
+            "point": "He quietly protects Asta and will act fast if anyone threatens him.",
+            "evidence": "Yuno has a sense of rivalry with him so strong that he will go to any length to stop anyone who tries to put Asta in harm's way.",
+            "page": 1
+          },
+          {
+            "point": "He measures himself against Asta more than he admits.",
+            "evidence": "While Asta considers Yuno to always be of step ahead of him, Yuno admits that it always felt like the opposite.",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Asta",
+        "voice": [
+          {
+            "point": "He says everything at full volume and announces his aims even when people mock him.",
+            "evidence": "He tends to shout to express his thoughts and goals, much to the annoyance of some of those around him, and often in spite of other people's opinions.",
+            "page": 2
+          },
+          {
+            "point": "He is simple and direct, and he struggles with long explanations.",
+            "evidence": "Asta is also the simple and direct type, as he prefers simple and direct explanations as he can become confused with too much information.",
+            "page": 2
+          },
+          {
+            "point": "He can answer insults with sarcasm instead of folding under them.",
+            "evidence": "To counteract this, Asta appears to have developed a slightly sarcastic nature as he tries to defend himself.",
+            "page": 2
+          },
+          {
+            "point": "His tact can fail him; he blurts things out without reading the room.",
+            "evidence": "His naivete constantly leads him to blurt out things with little to no tact or care for the situation at hand",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants the same crown as Yuno and says it openly.",
+            "evidence": "Asta and Yuno are two orphans who want the same thing: to become the Wizard King,",
+            "page": 4
+          },
+          {
+            "point": "He trains his body because he cannot use magic.",
+            "evidence": "He dreams of becoming ​the Wizard King but is unable to use magic, so he trains to build up his physical strength.",
+            "page": 3
+          },
+          {
+            "point": "He refuses to give up, and that stubborn endurance defines him.",
+            "evidence": "Asta's determination to never give up, added with his own steel fortitude during grueling or harsh battles",
+            "page": 2
+          },
+          {
+            "point": "He carried insecurity about lacking magic and talent, especially next to gifted mages like Yuno.",
+            "evidence": "Asta unknowingly had an inferiority complex compared to those born with great talent as mages, like Yuno, making him doubt himself and his own abilities.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Yuno's talent gets under his skin, even while he loves and respects him.",
+            "evidence": "Asta unknowingly had an inferiority complex compared to those born with great talent as mages, like Yuno, making him doubt himself and his own abilities.",
+            "page": 2
+          },
+          {
+            "point": "He still keeps seeing Yuno as the one ahead of him.",
+            "evidence": "While Asta considers Yuno to always be of step ahead of him",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They were raised together at the church in Hage as fellow orphans.",
+          "evidence": "Asta is Yuno's foster brother, best friend and rival who grew up together in Hage.",
+          "page": 1
+        },
+        {
+          "point": "They made the same vow: each wants to become Wizard King first.",
+          "evidence": "Both of them are aiming for the title of Wizard King and competing to get the title first.",
+          "page": 1
+        },
+        {
+          "point": "Their rivalry stays friendly, not mean-spirited.",
+          "evidence": "In spite of their long-term competition and the differences in their personalities and abilities, they do not antagonize each other.",
+          "page": 1
+        },
+        {
+          "point": "They fight well together and become stronger side by side.",
+          "evidence": "The two are comfortable fighting alongside each other, and become a powerful force in combat when they work together.",
+          "page": 1
+        },
+        {
+          "point": "As kids, Asta saved Yuno and changed the course of Yuno's life.",
+          "evidence": "He started to change after Asta saved him while showing his dream and determination",
+          "page": 1
+        },
+        {
+          "point": "Their reunion leads into a joint fight against Lucifero in this season.",
+          "evidence": "However, hope still lies with Asta and his foster brother, Yuno Grinberryall.",
+          "page": 4
+        }
+      ],
+      "views": [
+        {
+          "point": "Yuno sees Asta as his foster brother, best friend, and rival all at once.",
+          "evidence": "Asta is Yuno's foster brother, best friend and rival who grew up together in Hage.",
+          "page": 1
+        },
+        {
+          "point": "Yuno never dismisses Asta's power, even when Asta does.",
+          "evidence": "Yuno never underestimates Asta and recognizes his potential and power, even where Asta himself does not",
+          "page": 1
+        },
+        {
+          "point": "Asta sees Yuno as one step ahead of him.",
+          "evidence": "While Asta considers Yuno to always be of step ahead of him",
+          "page": 1
+        },
+        {
+          "point": "Both respect and acknowledge each other openly through action.",
+          "evidence": "Yuno and Asta have a mutual respect and acknowledgement for one another",
+          "page": 1
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-rank promotions, captain succession, royal-family and vessel reveals, final outcomes, and article details that clearly occur after episode 13 because the pages place them beyond the allowed anime point or do not date them safely."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://blackclover.fandom.com/wiki/Yuno_Grinberryall",
+      "title": "Yuno Grinberryall (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://blackclover.fandom.com/wiki/Asta",
+      "title": "Asta (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Asta",
+      "title": "Asta (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://www.cbr.com/black-clover-season-2-asta-yuno-reunion",
+      "title": "Black Clover Season 2 Finally Reunites Asta and Yuno for Their Biggest Battle Yet"
+    },
+    {
+      "n": 5,
+      "url": "https://www.cbr.com/black-clover-strongest-vice-captains",
+      "title": "5 Strongest Vice-Captains in Black Clover, Ranked"
+    }
+  ]
+}

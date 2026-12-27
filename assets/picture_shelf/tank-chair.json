@@ -1,0 +1,1437 @@
+{
+"anime": "TANK CHAIR",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/ihAvU833DHA/maxres1.jpg",
+"source": "AniList",
+"h": "e4e5d59d9bc2ce8c",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A masked warrior sits ready in a futuristic chair with a pink-and-white armored exoskeleton.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/ihAvU833DHA/maxres2.jpg",
+"source": "AniList",
+"h": "dddc9b93b6a63e3e",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Touko Kurosaka"
+],
+"what": "A blonde-haired character wearing a tactical mask and gear looks forward.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/ihAvU833DHA/maxres3.jpg",
+"source": "AniList",
+"h": "d8dcd89898fcfefe",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Dr. Radio"
+],
+"what": "A blonde scientist with purple eyes and braided hair looks calmly at the viewer.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/ihAvU833DHA/maxresdefault.jpg",
+"source": "AniList",
+"h": "9cfce8f8e4f0f0f0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Sensei"
+],
+"what": "A blue-toned side profile of a bespectacled character with red eyes and glowing background elements.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/c9bf4b3c724836838bccb157fd95b68aa55a31e2.jpg",
+"source": "Shikimori",
+"h": "e3e0c0485878a890",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide shot of a futuristic metropolis with large digital billboards and an industrial rooftop.",
+"shot": "setting",
+"mood": "atmospheric",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/628b5ca12b9513474c027ad5cc5beb6e013c45ec.jpg",
+"source": "Shikimori",
+"h": "81048626f470d4f6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An aerial view of dense city blocks with skyscrapers and elevated transport lines.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/8e134ed6e1ff60a579176a5af3ebecc3dfe74c33.jpg",
+"source": "Shikimori",
+"h": "f9f9f8f0f0f0e5fc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A white transport truck parked in front of a standing sign on a city street.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/09cad1730a8cdaf57f837adc3fecf51aa7927e2e.jpg",
+"source": "Shikimori",
+"h": "620c8ccccccc9494",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two police officers wearing helmets and uniforms inside a vehicle.",
+"shot": "medium",
+"mood": "neutral",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/eb1f97b338c422142d277b79ca725164816c1abd.jpg",
+"source": "Shikimori",
+"h": "fcfc7cfcf4f4e4e0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A white vehicle drives past tall urban buildings along a city street.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/47c88e435ae22fa4a04b4816bc1494d97cb99c56.jpg",
+"source": "Shikimori",
+"h": "cbcadadacacac4c0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A giant gorilla with glowing red eyes glares through a metal gate at a person.",
+"shot": "medium",
+"mood": "threatening",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/5cba7b18f8ba6be2f4d2c45ae11474d8fad1e50b.jpg",
+"source": "Shikimori",
+"h": "eccccccc8c8ccecf",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A document featuring a photograph and text about a massive gorilla with glowing red eyes.",
+"shot": "object",
+"mood": "dark",
+"period": "",
+"quality": "text",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/32112f1fdd03889386f7385de9316eba12391af7.jpg",
+"source": "Shikimori",
+"h": "1030303030143038",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Gorou Arashiyama"
+],
+"what": "An older man with sunglasses exhales smoke in a dimly lit indoor space.",
+"shot": "medium",
+"mood": "cool",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/84272cca65825488da64bedbb06a747075deea23.jpg",
+"source": "Shikimori",
+"h": "5070b8d0c0c0d0d8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A dark, rundown building with glowing lights stands under a moody sky.",
+"shot": "setting",
+"mood": "creepy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/11c862d47cdc138ce23dca023607ef8626504f51.jpg",
+"source": "Shikimori",
+"h": "f0f0f0f0f8f0b0fa",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuka Taira"
+],
+"what": "A young girl holds up a decorated tablet covered in stickers and tape.",
+"shot": "medium",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/cad9bc5c1c8021ad829d85942083005c1c9b47dd.jpg",
+"source": "Shikimori",
+"h": "f0f0f0f0f0f8f1b9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuka Taira"
+],
+"what": "A young girl with dark hair and a yellow hoodie stands with her eyes closed peacefully.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/e0eb745ed7510563208fa41703239a5bc13152ad.jpg",
+"source": "Shikimori",
+"h": "0632303030203030",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuka Taira"
+],
+"what": "A young girl in a colorful jacket walks down a crowded, neon-lit alleyway at night.",
+"shot": "wide",
+"mood": "atmospheric",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/da20539a47b11ce948bffedde876f37dc4a8ec44.jpg",
+"source": "Shikimori",
+"h": "fcfcf8fcfcbcf4f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuka Taira"
+],
+"what": "A young girl with a backpack stands facing a closed industrial doorway.",
+"shot": "medium",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/4977defc016df9c8b77f82ad68d8728ac67f490c.jpg",
+"source": "Shikimori",
+"h": "ded7d7859e9ee2fe",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two individuals wearing masks and hospital gowns sit at a reception desk.",
+"shot": "medium",
+"mood": "creepy",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/ed63d4c2592be2d73e6228aa1ec7b93cbd28252f.jpg",
+"source": "Shikimori",
+"h": "bfee9ebeb6e666e6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuka Taira"
+],
+"what": "A young girl with a backpack stands inside a dimly lit hospital room facing a seated patient.",
+"shot": "medium",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/fca536cf7b9179638b0bd6613377976cdd5cb3b4.jpg",
+"source": "Shikimori",
+"h": "afaefef4f4e4fcf8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuka Taira"
+],
+"what": "A young girl stands by a hospital bed talking to a patient sitting in a wheelchair with an IV drip.",
+"shot": "wide",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/493be9b4877f7811a64cd6c41f1e82ba6c838499.jpg",
+"source": "Shikimori",
+"h": "65270696176775a7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuka Taira"
+],
+"what": "A young dark-haired girl winks and poses playfully against a colorful background.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/e90b256c8c6863e3ae283ac117f44d434ae0234a.jpg",
+"source": "Shikimori",
+"h": "f6f6f6f4b1b1e7e7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuka Taira"
+],
+"what": "A young girl squats down to speak with a patient sitting in a wheelchair.",
+"shot": "medium",
+"mood": "tender",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/a64b7b7f6988adb8473557730627572c635a157f.jpg",
+"source": "Shikimori",
+"h": "e0c2c2e2e2e198bc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a sharp katana blade resting on a red surface.",
+"shot": "object",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/c95b3b45f830e84abb79466b22d002dc00465ca9.jpg",
+"source": "Shikimori",
+"h": "4c99332870f1f1f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuka Taira"
+],
+"what": "A young girl looks shocked and wide-eyed amidst a swirl of bloody red energy.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/bda486f6570c5ab8f09af6ad8e62368fa40571cf.jpg",
+"source": "Shikimori",
+"h": "379793b1f0f2f0f1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A weathered, multi-story building glows with amber lights at night.",
+"shot": "setting",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/d2b1c447dfa53abf61e58ad4873c7b35bcaeee87.jpg",
+"source": "Shikimori",
+"h": "e0e0f0f2e6e4e4e4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man with a bandage on his head yells frantically next to a chimpanzee.",
+"shot": "close-up",
+"mood": "panic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/f1fd53ff49b3fbd27c367355ff08d537868c1bdf.jpg",
+"source": "Shikimori",
+"h": "f0e0e0e8ececece8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An overhead view of a chaotic indoor lounge area littered with papers and debris.",
+"shot": "wide",
+"mood": "chaotic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/ba2ac37ebb64ba8f2abc15d2c8232f7ab3ec9bd0.jpg",
+"source": "Shikimori",
+"h": "c8cc48c8889292d6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two figures in dark tactical gear look toward a person sitting in a wheelchair.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/3bcff6a27ebb9acf25064abdf191ebf99a8b8952.jpg",
+"source": "Shikimori",
+"h": "78f8f8d8f8e9e1e1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a character wearing a hockey mask with holes and robotic armor elements.",
+"shot": "close-up",
+"mood": "ominous",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/8eb342bd079c887b4688a39be6c3425f6f5f28a5.jpg",
+"source": "Shikimori",
+"h": "808000c284a8e0c0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An overhead view of a defeated figure lying in a pool of bright pink fluid next to a chair and scattered items.",
+"shot": "wide",
+"mood": "violent",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/8f85cb63340a1d7645c049e2337f9f091122a4df.jpg",
+"source": "Shikimori",
+"h": "c6e4e8f4d4d0f0e0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a defeated ape-like character lying in a spreading pool of bright pink fluid.",
+"shot": "action",
+"mood": "brutal",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/ff7166091fbe1f4e4f7dbf8298b15291520adea2.jpg",
+"source": "Shikimori",
+"h": "c8f0f0d090dacbc3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A character aims a heavy rifle forward during an intense encounter.",
+"shot": "action",
+"mood": "action",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/4992e937ea5b1a8ce3c8dfe7a83078ff3aba0b2f.jpg",
+"source": "Shikimori",
+"h": "838a93bba393a3b2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a large blue robotic eye glowing with sharp electric sparks.",
+"shot": "close-up",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/d44b9e6705c8d40da075f36c88bc60e7c441ac25.jpg",
+"source": "Shikimori",
+"h": "e5ececcecfcfc6d4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagi Taira"
+],
+"what": "A character in a specialized wheelchair rolls forward through a splatter of bright pink liquid.",
+"shot": "action",
+"mood": "action",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://static.wikia.nocookie.net/tank-chair/images/9/99/Female.png/revision/latest?cb=20250302112509",
+"source": "Fan wiki",
+"h": "e88e078ef0f0f0f0",
+"label": "Shizuka Taira",
+"episode": null,
+"size": [
+654,
+1017
+],
+"colour": true,
+"who": [
+"Shizuka Taira"
+],
+"what": "A stylized pink female gender symbol against a solid dark and bright pink background.",
+"shot": "setting",
+"mood": "striking",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://static.wikia.nocookie.net/tank-chair/images/8/8d/Screenshot_2025-09-16_171249.png/revision/latest?cb=20250916211718",
+"source": "Fan wiki",
+"h": "870f87c7cecdcd8f",
+"label": "Shizuka Taira",
+"episode": null,
+"size": [
+888,
+866
+],
+"colour": false,
+"who": [
+"Shizuka Taira"
+],
+"what": "A manga panel showing a dark-haired girl standing in a doorway smiling and talking with speech bubbles.",
+"shot": "medium",
+"mood": "casual",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://static.wikia.nocookie.net/tank-chair/images/3/3f/Nagi_Taira_%28Anime%29.webp/revision/latest?cb=20261223224644",
+"source": "Fan wiki",
+"h": "307070f4f0929294",
+"label": "Nagi Taira",
+"episode": null,
+"size": [
+677,
+1011
+],
+"colour": true,
+"who": [
+"Nagi Taira"
+],
+"what": "A manga character wearing a dark hoodie sits upright in a wheelchair.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://static.wikia.nocookie.net/tank-chair/images/d/d6/Nagi_Taira_%28Manga%29.png/revision/latest?cb=20261224000841",
+"source": "Fan wiki",
+"h": "7898d8d09ae86c2f",
+"label": "Nagi Taira",
+"episode": null,
+"size": [
+1044,
+1709
+],
+"colour": true,
+"who": [
+"Nagi Taira"
+],
+"what": "A manga panel of a dark-haired character holding up a damaged mask with a serious expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://static.wikia.nocookie.net/tank-chair/images/4/4f/Nagi%27s_Hitman_Outfit_%28Anime%29.png/revision/latest?cb=20261224175336",
+"source": "Fan wiki",
+"h": "731d1f0f1f979f90",
+"label": "Nagi Taira",
+"episode": null,
+"size": [
+513,
+954
+],
+"colour": true,
+"who": [
+"Nagi Taira"
+],
+"what": "A armored combatant stands amidst a pile of defeated enemies.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://static.wikia.nocookie.net/tank-chair/images/2/2b/Nagi_Psychic_Space_%28Anime%29.png/revision/latest?cb=20261224164737",
+"source": "Fan wiki",
+"h": "202634f0f8e04032",
+"label": "Nagi Taira",
+"episode": null,
+"size": [
+606,
+802
+],
+"colour": true,
+"who": [
+"Nagi Taira"
+],
+"what": "A character in a plain hospital gown sits on a wooden chair over a red watery expanse.",
+"shot": "medium",
+"mood": "surreal",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://static.wikia.nocookie.net/tank-chair/images/7/73/Tank_Chair_MK1_%28Anime%29.webp/revision/latest?cb=20261224165750",
+"source": "Fan wiki",
+"h": "0020684b26262623",
+"label": "Nagi Taira",
+"episode": null,
+"size": [
+1280,
+1280
+],
+"colour": true,
+"who": [
+"Nagi Taira"
+],
+"what": "A full-body shot of an armored combat wheelchair equipped with dual swords against a green background.",
+"shot": "object",
+"mood": "cool",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://static.wikia.nocookie.net/tank-chair/images/9/92/Nagi_Psychic_Space.png/revision/latest?cb=20260409151742",
+"source": "Fan wiki",
+"h": "828180868abaaaae",
+"label": "Nagi Taira",
+"episode": null,
+"size": [
+919,
+1044
+],
+"colour": false,
+"who": [
+"Nagi Taira"
+],
+"what": "A side-profile manga illustration of a character sitting upright on a chair with mud-stained boots.",
+"shot": "medium",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://static.wikia.nocookie.net/tank-chair/images/3/32/Nagi_Wearing_Mark_1.png/revision/latest?cb=20260409150019",
+"source": "Fan wiki",
+"h": "200284851526838f",
+"label": "Nagi Taira",
+"episode": null,
+"size": [
+660,
+919
+],
+"colour": false,
+"who": [
+"Nagi Taira"
+],
+"what": "A detailed manga illustration of an armored battle wheelchair resting among defeated foes.",
+"shot": "medium",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p44",
+"url": "https://static.wikia.nocookie.net/tank-chair/images/b/b5/Nagi%27s_Hitman_Outfit.jpg/revision/latest?cb=20261224175133",
+"source": "Fan wiki",
+"h": "0f0f25470f575753",
+"label": "Nagi Taira",
+"episode": null,
+"size": [
+432,
+1167
+],
+"colour": false,
+"who": [
+"Nagi Taira"
+],
+"what": "A close-up manga shot of a character holding dual swords standing over a pile of skulls.",
+"shot": "action",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p45",
+"url": "https://static.wikia.nocookie.net/tank-chair/images/b/b9/Screenshot_2025-09-15_180014.png/revision/latest?cb=20250915220122",
+"source": "Fan wiki",
+"h": "fefaf9f9b860848c",
+"label": "Sensei",
+"episode": null,
+"size": [
+1189,
+766
+],
+"colour": false,
+"who": [
+"Sensei"
+],
+"what": "A manga action panel depicting a massive explosion or wave crashing violently.",
+"shot": "action",
+"mood": "explosive",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p46",
+"url": "https://www.tankchair-anime.com/assets/images/episode/12/1.jpg",
+"source": "Official site",
+"h": "8484d4e0e0e4e2e1",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagi Taira"
+],
+"what": "A close-up of a dark-haired character with blood on their face and glowing eyes looking intense.",
+"shot": "close-up",
+"mood": "ferocious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p47",
+"url": "https://www.tankchair-anime.com/assets/images/episode/12/2.jpg",
+"source": "Official site",
+"h": "080c0c8ccccccccc",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuka Taira"
+],
+"what": "A glowing silhouette of a young girl standing with her hand resting on her head against a bright background.",
+"shot": "medium",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p48",
+"url": "https://www.tankchair-anime.com/assets/images/episode/12/3.jpg",
+"source": "Official site",
+"h": "185070646ce86464",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Shizuka Taira"
+],
+"what": "A monstrous creature with glowing purple patterns and sharp teeth emerges in a psychedelic void.",
+"shot": "action",
+"mood": "surreal",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p49",
+"url": "https://www.tankchair-anime.com/assets/images/episode/12/4.jpg",
+"source": "Official site",
+"h": "e0e0e6e3f0f0dcdc",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagi Taira"
+],
+"what": "A bloodied character lies trapped and unconscious inside a narrow, organic green crevice.",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p50",
+"url": "https://www.tankchair-anime.com/assets/images/episode/12/5.jpg",
+"source": "Official site",
+"h": "f8fcf4f6e6f3f3d1",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagi Taira"
+],
+"what": "A close-up of a severely injured character with blood splattered across their face and one glowing eye.",
+"shot": "close-up",
+"mood": "painful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p51",
+"url": "https://www.tankchair-anime.com/assets/images/episode/12/6.jpg",
+"source": "Official site",
+"h": "c0e8eac0c8988898",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Dr. Radio"
+],
+"what": "A blonde scientist with glasses points forward angrily against a fiery red background.",
+"shot": "medium",
+"mood": "angry",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p52",
+"url": "https://www.tankchair-anime.com/assets/images/episode/12/7.jpg",
+"source": "Official site",
+"h": "480850e1727674ec",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagi Taira"
+],
+"what": "A figure stands in a shallow red liquid expanse as a large rock floats in the sky above.",
+"shot": "wide",
+"mood": "surreal",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p53",
+"url": "https://www.tankchair-anime.com/assets/images/episode/12/8.jpg",
+"source": "Official site",
+"h": "c0c2c2f0f0e0c4cc",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nagi Taira"
+],
+"what": "A character in a white shirt sits alone on a chair in the middle of a red body of water.",
+"shot": "wide",
+"mood": "lonely",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p54",
+"url": "https://www.tankchair-anime.com/assets/images/episode/12/9.jpg",
+"source": "Official site",
+"h": "e0f0f0e0e0e0e0e0",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Sensei"
+],
+"what": "A blue-tinted portrait of a bespectacled character with flowing hair and a serious look.",
+"shot": "close-up",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Shizuka Taira",
+"Nagi Taira",
+"Naozumi Kurosaka",
+"Touko Kurosaka",
+"Uzu",
+"Sensei"
+],
+"episodes": [
+12
+],
+"general": true,
+"next": 55,
+"updated": "2026-12-27T15:50:43Z"
+}

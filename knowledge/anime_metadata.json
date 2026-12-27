@@ -909,6 +909,20 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "TANK CHAIR",
+      "aliases": [
+        "TANK CHAIR: Sensha Isu",
+        "Кресло-танк",
+        "เข็นล่าฆ่าโหด -TANK CHAIR-"
+      ],
+      "anilist_id": 209499,
+      "knowledge_file": "tank_chair.jsonl",
+      "id_prefix": "TC",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

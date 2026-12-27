@@ -5429,6 +5429,224 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p203",
+"url": "https://static.wikia.nocookie.net/blackclover/images/d/d3/Charlotte_restrains_Balman.png/revision/latest?cb=20190205154012",
+"source": "Fan wiki",
+"h": "79f5f6faf2f7fa7b",
+"label": "Charlotte Roselei",
+"episode": null,
+"size": [
+1920,
+1388
+],
+"colour": true,
+"who": [
+"Charlotte Roselei"
+],
+"what": "Charlotte Roselei summons magical threads that cover her in a giant cocoon-like mass.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p204",
+"url": "https://static.wikia.nocookie.net/blackclover/images/4/40/Charlotte_restrains_Vanica_in_briars.png/revision/latest?cb=20261010194013",
+"source": "Fan wiki",
+"h": "8dcd7232a1e2e2e8",
+"label": "Charlotte Roselei",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Charlotte Roselei"
+],
+"what": "Charlotte Roselei summons briar vines and blue roses in a dynamic battle stance.",
+"shot": "action",
+"mood": "dramatic",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p205",
+"url": "https://static.wikia.nocookie.net/blackclover/images/9/9c/Scarlet_Battle_Spear_Charlotte.png/revision/latest?cb=20261114212435",
+"source": "Fan wiki",
+"h": "c4e070f89e0c44cd",
+"label": "Charlotte Roselei",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Charlotte Roselei"
+],
+"what": "A giant monster-like creature wrapped in thorny vines with red roses.",
+"shot": "wide",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p206",
+"url": "https://static.wikia.nocookie.net/blackclover/images/1/15/Charlotte_new_dress.png/revision/latest?cb=20190206163227",
+"source": "Fan wiki",
+"h": "eccccc969633170d",
+"label": "Charlotte Roselei",
+"episode": null,
+"size": [
+1123,
+1331
+],
+"colour": true,
+"who": [
+"Charlotte Roselei"
+],
+"what": "Charlotte Roselei stands tall in a shining blue dress surrounded by a bright aura.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p207",
+"url": "https://static.wikia.nocookie.net/blackclover/images/0/05/Charlotte_as_Magic_Knight.png/revision/latest?cb=20190417165914",
+"source": "Fan wiki",
+"h": "232387060f04276f",
+"label": "Charlotte Roselei",
+"episode": null,
+"size": [
+943,
+1427
+],
+"colour": true,
+"who": [
+"Charlotte Roselei"
+],
+"what": "Charlotte Roselei stands outdoors in a dark setting, holding out her hand.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p208",
+"url": "https://static.wikia.nocookie.net/blackclover/images/8/82/Charlotte_and_Mereoleona_in_the_hot_spring.png/revision/latest?cb=20190226143050",
+"source": "Fan wiki",
+"h": "dbdbd9d4e4e5c4d6",
+"label": "Charlotte Roselei",
+"episode": null,
+"size": [
+1649,
+1078
+],
+"colour": true,
+"who": [
+"Charlotte Roselei"
+],
+"what": "Charlotte Roselei looks surprised while bathing.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p209",
+"url": "https://static.wikia.nocookie.net/blackclover/images/3/3c/Yami_breaks_Charlotte%27s_curse.png/revision/latest?cb=20190205154056",
+"source": "Fan wiki",
+"h": "74e6e7e6e6dcac28",
+"label": "Charlotte Roselei",
+"episode": null,
+"size": [
+1596,
+1078
+],
+"colour": true,
+"who": [
+"Charlotte Roselei",
+"Yami Sukehiro"
+],
+"what": "Yami Sukehiro stands triumphantly over a defeated opponent surrounded by brush.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p210",
+"url": "https://static.wikia.nocookie.net/blackclover/images/b/b2/Charlotte_and_Yami_have_dinner.png/revision/latest?cb=20200317212543",
+"source": "Fan wiki",
+"h": "e3e6b6e565717163",
+"label": "Charlotte Roselei",
+"episode": null,
+"size": [
+1691,
+984
+],
+"colour": true,
+"who": [
+"Charlotte Roselei",
+"Yami Sukehiro"
+],
+"what": "Yami Sukehiro and Charlotte Roselei sit across from each other at a table outdoors at night.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -5461,7 +5679,8 @@
 "Zora",
 "Nacht",
 "Richita",
-"Yuno Grinberryall"
+"Yuno Grinberryall",
+"Charlotte Roselei"
 ],
 "episodes": [
 11,
@@ -5469,6 +5688,6 @@
 13
 ],
 "general": true,
-"next": 203,
-"updated": "2026-12-27T03:44:14Z"
+"next": 211,
+"updated": "2026-12-27T15:15:38Z"
 }

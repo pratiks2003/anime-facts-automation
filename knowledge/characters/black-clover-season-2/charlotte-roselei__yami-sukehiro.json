@@ -1,0 +1,216 @@
+{
+  "anime": "Black Clover Season 2",
+  "from": "Charlotte Roselei",
+  "to": "Yami Sukehiro",
+  "episode": 13,
+  "fetched_at": "2026-12-27T15:09:15.583002+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Charlotte Roselei",
+        "voice": [
+          {
+            "point": "She presents herself as quiet, cold, and controlled, hiding emotion behind a stern front.",
+            "evidence": "Charlotte appears as a quiet, cold and indifferent woman who keeps her emotions controlled and well hidden.",
+            "page": 1
+          },
+          {
+            "point": "Around Yami, her inner voice tells her to stay composed even when she is flustered.",
+            "evidence": "despite inwardly having an inward monologue that constantly appears to say calm down, especially around Yami Sukehiro.",
+            "page": 1
+          },
+          {
+            "point": "She often stays outwardly indifferent and lets chaos play out unless duty requires action.",
+            "evidence": "She often does not respond to situations that go out of hand, preferring to appear indifferent and let things play out.",
+            "page": 1
+          },
+          {
+            "point": "She does fire back at reckless captains, especially Yami, when she thinks they are being stupid.",
+            "evidence": "she often quips back at her fellow captains when they make rash decisions or do something she considers stupid, particularly Yami.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "Duty to the kingdom comes before social life or romance in how she lives.",
+            "evidence": "Charlotte considers her duty to the kingdom to be her foremost responsibility, with little interest in the social aspects of life.",
+            "page": 1
+          },
+          {
+            "point": "She values strength and self-reliance after being pursued by weaker suitors.",
+            "evidence": "being constantly pursued by suitors that were weaker than her soured her view of men as a whole.",
+            "page": 1
+          },
+          {
+            "point": "Her curse shaped her life; she wanted to break it by becoming strong herself.",
+            "evidence": "Charlotte resolves to become strong enough to break the curse herself and later joins the Blue Rose squad.",
+            "page": 1
+          },
+          {
+            "point": "She struggles to open up and express herself even when she has something real to say.",
+            "evidence": "She also has a hard time being open with most people and expressing herself on occasion.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She is secretly in love with Yami and hides it behind harshness and anger.",
+            "evidence": "However, she is secretly in love with Yami, despite always treating him harshly.",
+            "page": 1
+          },
+          {
+            "point": "Yami saving her from the curse made her fall in love with him on the spot.",
+            "evidence": "At that point, Charlotte falls in love with Yami, effectively having her heart stolen,",
+            "page": 1
+          }
+        ],
+        "quotes": [
+          {
+            "point": "Spiny Prickly Queen.",
+            "evidence": "calls her \"Spiny Prickly Queen.\"",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Yami Sukehiro",
+        "voice": [
+          {
+            "point": "He speaks in a rough, threatening way and can jump to death threats fast.",
+            "evidence": "Yami is uncouth, reckless, slovenly, slightly hypocritical, and prone to delivering death threats at the slightest provocation.",
+            "page": 2
+          },
+          {
+            "point": "He is brash and stoic, preferring action over speeches or soft explanation.",
+            "evidence": "He is typically a brash but stoic man who believes more in actions than in words.",
+            "page": 2
+          },
+          {
+            "point": "He intimidates with words or force and often escalates arguments into shouting.",
+            "evidence": "Yami also has a penchant for intimidation whether he uses threatening words or physically harms his target",
+            "page": 2
+          },
+          {
+            "point": "His humor and management style lean into rough teasing and tough love.",
+            "evidence": "Furthermore, he also prefers instilling tough love to his subordinates by giving them dangerous missions.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He values merit over status and gives chances to people others reject.",
+            "evidence": "Yami also does not discriminate people according to their social status or circumstances",
+            "page": 2
+          },
+          {
+            "point": "His past as an outcast likely drives his sympathy for misfits under him.",
+            "evidence": "His concern for them is likely tied to his own circumstances, being treated as an outcast in his youth like they are.",
+            "page": 2
+          },
+          {
+            "point": "He protects his people like family, even if he acts disrespectful on the surface.",
+            "evidence": "Overall, although not openly demonstrated, Yami is protective of those under his command, seeing them more like family than subordinates.",
+            "page": 2
+          },
+          {
+            "point": "He pushes people into danger because he believes pressure makes them grow.",
+            "evidence": "He believes that it is the best way for them to overcome their limits and grow stronger.",
+            "page": 2
+          }
+        ],
+        "unsaid": [],
+        "quotes": [
+          {
+            "point": "Spiny Prickly Queen.",
+            "evidence": "calls her \"Spiny Prickly Queen.\"",
+            "page": 1
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "As children, Yami cut through Charlotte's runaway briars and saved her from surrendering to the curse.",
+          "evidence": "Yami Sukehiro cuts through the briars and chastises her for relying only on herself.",
+          "page": 1
+        },
+        {
+          "point": "That rescue is the moment Charlotte fell in love with him.",
+          "evidence": "At that point, Charlotte falls in love with Yami, effectively having her heart stolen,",
+          "page": 1
+        },
+        {
+          "point": "By the current anime material, Yami still teases her rather than recognizing what she feels.",
+          "evidence": "Yami repeatedly teases her and calls her \"Spiny Prickly Queen.\"",
+          "page": 1
+        },
+        {
+          "point": "Their captain dynamic includes Charlotte snapping back when Yami acts rashly.",
+          "evidence": "she often quips back at her fellow captains when they make rash decisions or do something she considers stupid, particularly Yami.",
+          "page": 1
+        },
+        {
+          "point": "During the cave battle near Nairn, Charlotte arrived with other captains to save Yami.",
+          "evidence": "In a cave outside of Nairn, Charlotte, Nozel Silva, and Jack the Ripper arrive to save Yami",
+          "page": 1
+        }
+      ],
+      "views": [
+        {
+          "point": "Charlotte sees Yami as the man who saved her and the person she loves in secret.",
+          "evidence": "However, she is secretly in love with Yami, despite always treating him harshly.",
+          "page": 1
+        },
+        {
+          "point": "Charlotte is especially rattled by Yami; he breaks her composure more than anyone else.",
+          "evidence": "she still is capable of losing her composure and becoming annoyed, which almost always involves Yami teasing of her.",
+          "page": 1
+        },
+        {
+          "point": "Yami treats Charlotte like someone he can tease and needle by nickname.",
+          "evidence": "Yami repeatedly teases her and calls her \"Spiny Prickly Queen.\"",
+          "page": 1
+        },
+        {
+          "point": "Yami appears oblivious to romance in general from the supplied material, so his view of her stays at banter and captain respect.",
+          "evidence": "The only person somehow incapable of understanding anything is Yami himself.",
+          "page": 5
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later confession material, chapter-specific manga payoffs, post-anime relationship developments, and any later arc status changes because the pages place them after Season 2 or do not make their timing safe for episode 13 of Black Clover Season 2."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://blackclover.fandom.com/wiki/Charlotte_Roselei",
+      "title": "Charlotte Roselei (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://blackclover.fandom.com/wiki/Yami_Sukehiro",
+      "title": "Yami Sukehiro (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Charlotte%20Roselei",
+      "title": "Charlotte Roselei (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Yami%20Sukehiro",
+      "title": "Yami Sukehiro (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://mystiqora.com/does-charlotte-confess-her-love-to-yami-in-season-2-black-clover-yamichar-romance-breakdown",
+      "title": "Does Charlotte Confess Her Love To Yami In Season 2 Black Clover? YamiChar Romance Breakdown - Mystiqora"
+    },
+    {
+      "n": 6,
+      "url": "https://www.sportskeeda.com/anime/does-yami-sukehiro-love-interest-black-clover-explained",
+      "title": "Does Yami Sukehiro have a love interest in Black Clover? Explained"
+    }
+  ]
+}

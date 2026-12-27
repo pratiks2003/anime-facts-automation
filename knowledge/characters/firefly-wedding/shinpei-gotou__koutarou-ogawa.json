@@ -1,0 +1,195 @@
+{
+  "anime": "Firefly Wedding",
+  "from": "Shinpei Gotou",
+  "to": "Koutarou Ogawa",
+  "episode": 12,
+  "fetched_at": "2026-12-27T02:49:55.381074+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Shinpei Gotou",
+        "voice": [
+          {
+            "point": "He comes off teasing and callous, with jokes that can turn cruel.",
+            "evidence": "His demeanor is characterized by a teasing and somewhat callous nature, although he occasionally displays a more caring and protective side, particularly towards Satoko and those he values.",
+            "page": 1
+          },
+          {
+            "point": "He can speak with chilling ease about killing, without remorse in his tone.",
+            "evidence": "Goto exhibits significant mental instability, showcasing a chilling ease in taking lives without a hint of remorse or guilt.",
+            "page": 1
+          },
+          {
+            "point": "His speech around Satoko shifts from transactional acceptance to devoted future-husband language.",
+            "evidence": "He is earnestly devoted to Satoko as his future wife, but he is also prone to extreme jealousy and will even threaten to kill Satoko if he distrusts her loyalty.",
+            "page": 3
+          }
+        ],
+        "core": [
+          {
+            "point": "He starts by helping Satoko for gain, not care.",
+            "evidence": "Shinpei initially accepted it for what she promised him, but over time came to develop genuine feelings for her.",
+            "page": 1
+          },
+          {
+            "point": "He carries an abusive childhood that left him numb and shaped his longing to be loved.",
+            "evidence": "His frightening skill and jealousy sit beside a deep longing to be loved, shaped by an abusive childhood.",
+            "page": 4
+          },
+          {
+            "point": "His devotion can turn possessive when he feels insecure.",
+            "evidence": "He falls for Satoko after accepting her marriage proposal, but his devotion often becomes possessiveness.",
+            "page": 4
+          },
+          {
+            "point": "He is driven to keep Satoko and those he values safe, even from his ruthless mindset.",
+            "evidence": "This protective instinct reveals a different facet of his personality beneath the otherwise unstable and ruthless exterior.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Satoko's tolerance reaches a part of him no one else does, and he falls hard because of it.",
+            "evidence": "After Satoko displayed what Goto stated as a tolerance for him he fell head over heels in love with her.",
+            "page": 1
+          },
+          {
+            "point": "He wants love badly enough that he clings to the role of her future husband.",
+            "evidence": "He is earnestly devoted to Satoko as his future wife, but he is also prone to extreme jealousy and will even threaten to kill Satoko if he distrusts her loyalty.",
+            "page": 3
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Koutarou Ogawa",
+        "voice": [
+          {
+            "point": "He speaks from duty first and puts his role before his feelings.",
+            "evidence": "Kotaro has romantic feelings for Satoko, but keeps them hidden out of respect for his duties as her bodyguard.",
+            "page": 2
+          },
+          {
+            "point": "His tone is protective and attentive to what Satoko needs and likes.",
+            "evidence": "He is also attentive to her preferences, including her love of konpeito.",
+            "page": 2
+          },
+          {
+            "point": "When he thinks he knows best, he can sound stubborn.",
+            "evidence": "His feelings for Satoko sometimes make him stubborn, particularly when he believes he knows what is best for her.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He is driven by loyalty to Satoko and the Kirigaya family.",
+            "evidence": "Kotaro grew up alongside Satoko Kirigaya and became her bodyguard, following his family's longstanding service to the Kirigaya family.",
+            "page": 2
+          },
+          {
+            "point": "He loves Satoko, but class difference and duty keep him restrained.",
+            "evidence": "Although he cares deeply for Satoko, their different social positions complicate their relationship.",
+            "page": 2
+          },
+          {
+            "point": "He is burdened by failing to protect her after the kidnapping.",
+            "evidence": "When they reunite at Isekichi, he is ashamed of having failed to protect her and offers to commit seppuku once they return home, but Satoko stops him.",
+            "page": 2
+          },
+          {
+            "point": "He must learn to respect Satoko's choice even when it hurts him.",
+            "evidence": "He eventually learns to respect her wishes, even when they conflict with his own.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He loves Satoko and keeps it hidden behind service and restraint.",
+            "evidence": "Kotaro has romantic feelings for Satoko, but keeps them hidden out of respect for his duties as her bodyguard.",
+            "page": 2
+          },
+          {
+            "point": "He sees Shinpei as a danger because of what Satoko means to him.",
+            "evidence": "There, he discovers her growing attachment to Shinpei Goto, whom he initially distrusts because of Shinpei's violent nature.",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Kotaro goes to Tennyo Island to bring Satoko home and meets Shinpei as the obstacle.",
+          "evidence": "Following Satoko's kidnapping, Kotaro travels to Tennyo Island to bring her home. There, he discovers her growing attachment to Shinpei Goto",
+          "page": 2
+        },
+        {
+          "point": "Kotaro distrusts Shinpei at first because Shinpei is violent.",
+          "evidence": "There, he discovers her growing attachment to Shinpei Goto, whom he initially distrusts because of Shinpei's violent nature.",
+          "page": 2
+        },
+        {
+          "point": "They begin as romantic rivals around Satoko.",
+          "evidence": "Kotaro begins as a romantic rival and becomes an uneasy ally; Mitsueda is first his employer, then part of their escape from the island.",
+          "page": 4
+        },
+        {
+          "point": "Their rivalry shifts into uneasy cooperation.",
+          "evidence": "Their rivalry gradually becomes cooperation, though he continues to challenge Shinpei’s violence.",
+          "page": 4
+        },
+        {
+          "point": "Kotaro eventually helps Satoko pursue a future with Shinpei.",
+          "evidence": "Although he initially tries to take her home against her wishes, he eventually accepts her decision and helps her pursue a future with Shinpei.",
+          "page": 2
+        }
+      ],
+      "views": [
+        {
+          "point": "Kotaro sees Shinpei as dangerous because of his violence.",
+          "evidence": "There, he discovers her growing attachment to Shinpei Goto, whom he initially distrusts because of Shinpei's violent nature.",
+          "page": 2
+        },
+        {
+          "point": "Kotaro keeps challenging Shinpei's violence even after they cooperate.",
+          "evidence": "Their rivalry gradually becomes cooperation, though he continues to challenge Shinpei’s violence.",
+          "page": 4
+        },
+        {
+          "point": "Shinpei sees Kotaro as a romantic rival near Satoko.",
+          "evidence": "Kotaro begins as a romantic rival and becomes an uneasy ally",
+          "page": 4
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later manga material and unclear timing, including Chapter 41 and Chapter 68 details, later letters, and any later-life or endgame developments, because the pages do not show whether episode 12 has covered them."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://firefly-wedding.fandom.com/wiki/Shinpei_Goto",
+      "title": "Shinpei Goto (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://firefly-wedding.fandom.com/wiki/Kotaro_Ogawa",
+      "title": "Kotaro Ogawa (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Shinpei%20Gotou",
+      "title": "Shinpei Gotou (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://fireflywedding.space/characters",
+      "title": "Firefly Wedding Characters & Relationship Guide"
+    },
+    {
+      "n": 5,
+      "url": "https://www.facebook.com/61593808181898/posts/firefly-weddingjapanese-name-hotaru-no-yomeiri-%E3%83%9B%E3%82%BF%E3%83%AB%E3%81%AE%E5%AB%81%E5%85%A5%E3%82%8Aenglish-name-firefly-weddi/122128536621460272",
+      "title": "Mawiyuuu on Facebook: \"Firefly Wedding Japanese Name: Hotaru no Yomeiri (ホタルの嫁入り) English Name: Firefly Wedding Author: Ore…\""
+    }
+  ]
+}

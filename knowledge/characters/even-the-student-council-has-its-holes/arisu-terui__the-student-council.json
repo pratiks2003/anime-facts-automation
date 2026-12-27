@@ -1,0 +1,165 @@
+{
+  "anime": "Even the Student Council Has Its Holes!",
+  "from": "Arisu Terui",
+  "to": "the student council",
+  "episode": 12,
+  "fetched_at": "2026-12-27T04:00:43.792192+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Arisu Terui",
+        "voice": [
+          {
+            "point": "She presents herself with a playful fake scare, then pulls back into a joke.",
+            "evidence": "\"Boo! Surprise! Just kidding!\"",
+            "page": 5
+          },
+          {
+            "point": "She is described as someone who watches over the council with a smile, but speaks as the straight man and also jokes.",
+            "evidence": "She always watches over everyone in the student council with a smile. She's more of a straight man, but she also makes jokes.",
+            "page": 4
+          },
+          {
+            "point": "Her speech can be sharp and unsparing enough that her mere presence silences a room.",
+            "evidence": "She is feared throughout the school for her aggressive nature—she wouldn't hesitate to deliver a kick to the groin right off the bat—and her sharp, unsparing tongue; her presence on stage at a school assembly is enough to silence all chatte",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "She is driven by competence and standards, especially in science and council work.",
+            "evidence": "Her strongest subjects are biology and chemistry; she has even won awards in competitions.",
+            "page": 2
+          },
+          {
+            "point": "She backs her decisions with research and cuts budgets without flinching.",
+            "evidence": "She ruthlessly slashes club budgets for the coming term, yet because she always conducts thorough research beforehand, no one dares to challenge her decisions.",
+            "page": 2
+          },
+          {
+            "point": "She carries a split image: refined heiress on sight, martial force in practice.",
+            "evidence": "Raised in a wealthy, refined family, she appears at first glance to be a gentle, traditional beauty—the sort raised in the lap of luxury—but she is also skilled in martial arts.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She believes she has a good bond with Ume and likely values that more than she says.",
+            "evidence": "She maintains what she believes to be a good relationship with her cute junior, Ume Mizunoe; however, Ume’s first impression of her was that she was a \"scary person.\"",
+            "page": 2
+          },
+          {
+            "point": "She is framed as scary but kind and refined, suggesting care she does not lead with openly.",
+            "evidence": "a scary yet kind and refined treasurer",
+            "page": 1
+          }
+        ],
+        "quotes": [
+          {
+            "point": "\"Boo! Surprise! Just kidding!\"",
+            "evidence": "\"Boo! Surprise! Just kidding!\"",
+            "page": 5
+          }
+        ]
+      },
+      {
+        "name": "Ume Mizunoe",
+        "voice": [],
+        "core": [
+          {
+            "point": "He joins the council because his science grades threaten his promotion.",
+            "evidence": "First-year Ume Mizunoe at Fujinasu Academy has top grades in Japanese language class, but terrible grades in the sciences, so much so it's affecting his ability to move up a grade.",
+            "page": 1
+          },
+          {
+            "point": "He is academically lopsided: strong in Japanese, weak in science.",
+            "evidence": "While her grades in Japanese are outstanding, her science subjects are disastrous, jeopardizing her chances of advancing to the next grade.",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He keeps Arisu in mind as a possible culprit whenever something feels off, showing fear and fixation he would not say kindly.",
+            "evidence": "In fact, whenever Ume encounters a suspicious incident on campus, he instinctively lists Terui-senpai as a potential person of interest.",
+            "page": 2
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "They meet through the student council after Ume joins to fix his grades.",
+          "evidence": "To improve his academic standing, he becomes a member of the student council, where he meets a charismatic but sullen president, a scary yet kind and refined treasurer",
+          "page": 1
+        },
+        {
+          "point": "Arisu sees Ume as her cute junior and thinks their relationship is good.",
+          "evidence": "She maintains what she believes to be a good relationship with her cute junior, Ume Mizunoe; however, Ume’s first impression of her was that she was a \"scary person.\"",
+          "page": 2
+        },
+        {
+          "point": "Ume's first read on Arisu is fear.",
+          "evidence": "Ume’s first impression of her was that she was a \"scary person.\"",
+          "page": 2
+        },
+        {
+          "point": "Their dynamic in the anime setup is senior treasurer and first-year council member.",
+          "evidence": "Arisu Terui is the treasurer of the student council in her second year of high school.",
+          "page": 4
+        }
+      ],
+      "views": [
+        {
+          "point": "Arisu views Ume as a cute junior and believes they get along.",
+          "evidence": "She maintains what she believes to be a good relationship with her cute junior, Ume Mizunoe",
+          "page": 2
+        },
+        {
+          "point": "Ume views Arisu first as scary.",
+          "evidence": "Ume’s first impression of her was that she was a \"scary person.\"",
+          "page": 2
+        },
+        {
+          "point": "Ume is suspicious enough of Arisu that he mentally names her when something strange happens.",
+          "evidence": "whenever Ume encounters a suspicious incident on campus, he instinctively lists Terui-senpai as a potential person of interest.",
+          "page": 2
+        },
+        {
+          "point": "The series framing casts Arisu as scary but kind and refined around Ume's council life.",
+          "evidence": "a scary yet kind and refined treasurer",
+          "page": 1
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out manga chapter listings, broad wiki character claims that may extend past episode 12, and any later-story material whose anime timing could not be confirmed from these pages."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://even-the-student-council-has-its-holes.fandom.com/wiki/Even_the_Student_Council_Has_Its_Holes%21_Wiki",
+      "title": "Even the Student Council Has Its Holes! Wiki (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://anilist.co/search/characters?search=Arisu%20Terui",
+      "title": "Arisu Terui (AniList)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=the%20student%20council",
+      "title": "Kyousuke Munakata (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "http://en.mantan-web.jp/e_article/20260801dog00m200001000a.html",
+      "title": "Even the student council has its weaknesses!:Shizuka Ishigami to voice Arisu Terui, the student council treasurer and \"slender, super-strong beautiful girl,\" in the TV anime based on the popular manga from \"Magazine.\" | MANTANWEB（まんたんウェブ）"
+    },
+    {
+      "n": 5,
+      "url": "https://www.youtube.com/watch?v=mxOLiywRVAg",
+      "title": "Even the Student Council Has Its Holes! | Character Introduction: Arisu Terui"
+    }
+  ]
+}

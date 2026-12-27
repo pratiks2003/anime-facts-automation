@@ -923,6 +923,16 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Spirit Circle",
+      "aliases": [],
+      "anilist_id": 219548,
+      "knowledge_file": "spirit_circle.jsonl",
+      "id_prefix": "SCA",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

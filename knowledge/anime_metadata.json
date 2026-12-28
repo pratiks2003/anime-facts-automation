@@ -963,6 +963,33 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Suikoden",
+      "aliases": [
+        "Gensou Suikoden",
+        "Suikoden: The Anime"
+      ],
+      "anilist_id": 187316,
+      "knowledge_file": "suikoden.jsonl",
+      "id_prefix": "SUI",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "MAGICAL GIRL RAISING PROJECT restart",
+      "aliases": [
+        "MahoIku",
+        "Mahou Shoujo Ikusei Keikaku: restart",
+        "まほいく"
+      ],
+      "anilist_id": 160803,
+      "knowledge_file": "magical_girl_raising_project_restart.jsonl",
+      "id_prefix": "MGRP",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

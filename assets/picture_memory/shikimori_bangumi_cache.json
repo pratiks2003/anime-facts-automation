@@ -7606,6 +7606,44 @@
       ]
     }
   },
+  "spiritcircle": {
+    "shikimori": {
+      "at": "2026-12-28T18:46:17+00:00",
+      "id": 65323,
+      "screens": [
+        "https://shikimori.io/system/screenshots/original/6d93b18622b960e5771f1b3f879e12f9b0def93d.webp",
+        "https://shikimori.io/system/screenshots/original/2a2bd2329c8762f82fa8dc6e5d04ffff7a52e87f.webp",
+        "https://shikimori.io/system/screenshots/original/c9b91005e7e444632772449125efee8c49bea196.webp",
+        "https://shikimori.io/system/screenshots/original/8a1ed3a3833243f34ac749f5b597f0ae1041e2ec.webp",
+        "https://shikimori.io/system/screenshots/original/3c2aca1a85da586ab2a75ea5477cebb051886968.webp",
+        "https://shikimori.io/system/screenshots/original/b31876fc7d0e7c4c4e8286cfa56198efd997f66f.webp",
+        "https://shikimori.io/system/screenshots/original/e831cbb071c59152d314564628a1dbbe8cbe930d.webp",
+        "https://shikimori.io/system/screenshots/original/bb83ab0b3096b552f38029f2203a7b6030efe354.webp",
+        "https://shikimori.io/system/screenshots/original/494643882b9b5e7ed13db807215504c5e841a882.webp",
+        "https://shikimori.io/system/screenshots/original/272165ca390a22f01b14c47d477cb26a7b0d4f1e.webp",
+        "https://shikimori.io/system/screenshots/original/d4696be5a72cfa83971c43e2294d5e06a9a179f5.webp",
+        "https://shikimori.io/system/screenshots/original/8bf94dd557077833fc0d544531d0aaea19b544f9.webp",
+        "https://shikimori.io/system/screenshots/original/ee1a59e0220f8b21c5716c315c46b20372888a69.webp",
+        "https://shikimori.io/system/screenshots/original/f4304da202a8187caba96fc18bf6bbe9c6804c5a.webp",
+        "https://shikimori.io/system/screenshots/original/129b41377dce673b9128eb4787a2452790db51be.webp",
+        "https://shikimori.io/system/screenshots/original/474bf5d239fa830ed8cd35c195c38f0481b4d019.webp",
+        "https://shikimori.io/system/screenshots/original/6e568cca75b6ac05b91cef95fccbfaccc1442c3a.webp",
+        "https://shikimori.io/system/screenshots/original/e69621f4c4b8824110abf57cd1a450082372efe9.webp",
+        "https://shikimori.io/system/screenshots/original/128a7f67778c26fc881b42439832bc96a1988bb2.webp",
+        "https://shikimori.io/system/screenshots/original/cfff1ddceea12eccf786461cb81864602541fc1c.webp",
+        "https://shikimori.io/system/screenshots/original/0a5c1e70acb5d4be8234c632bbf1bdf9a397a5ca.webp",
+        "https://shikimori.io/system/screenshots/original/e606f896b2fbdec57684e4caa5e7b20222103ff0.webp",
+        "https://shikimori.io/system/screenshots/original/2ba0b89e314aed8e2983cee859ef98376da42060.webp",
+        "https://shikimori.io/system/screenshots/original/a21a53e133ff05aee2e731503ea30c9d3ed5c4a2.webp",
+        "https://shikimori.io/system/screenshots/original/c4367ba1ebfbd104a1c44f9ac62c3d59b6700610.webp",
+        "https://shikimori.io/system/screenshots/original/cc4d82ee283ec425fbf9fc31962beeb224383fa0.webp",
+        "https://shikimori.io/system/screenshots/original/7f97d2a6db30c0c5d63d6cddc2e9bc1d31a894b0.webp",
+        "https://shikimori.io/system/screenshots/original/df3fe4c0430a4fc325124df0f6d4810bff3ed4c2.webp",
+        "https://shikimori.io/system/screenshots/original/88f481ec477238570ebc481bfa425cbc2016cc69.webp",
+        "https://shikimori.io/system/screenshots/original/e70da7dbeba57101ad7577db2dc45acfe2a00a60.webp"
+      ]
+    }
+  },
   "steelballrunjojosbizarreadventure2nd3rdstage": {
     "bangumi": {
       "aliases": {

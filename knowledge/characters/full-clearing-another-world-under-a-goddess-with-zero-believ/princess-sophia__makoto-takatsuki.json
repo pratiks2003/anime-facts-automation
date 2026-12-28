@@ -1,0 +1,92 @@
+{
+"anime": "Full Clearing Another World under a Goddess with Zero Believers",
+"from": "Princess Sophia",
+"to": "Makoto Takatsuki",
+"episode": 12,
+"fetched_at": "2026-12-28T15:09:55.475998+00:00",
+"file": {
+"characters": [
+{
+"name": "Makoto Takatsuki",
+"voice": [
+{
+"point": "His outward manner should read restrained; he keeps sharper comments inside rather than saying them aloud.",
+"evidence": "He tends to be snarky in his own internal narration, but never out loud.",
+"page": 2
+},
+{
+"point": "He should sound like a game-minded nerd who frames the world through RPG logic.",
+"evidence": "He's a passionate gamer who loves RPGs and was initially happy about being transported to another world",
+"page": 2
+}
+],
+"core": [
+{
+"point": "He wants to make his own way as an adventurer despite being weak compared with everyone else.",
+"evidence": "Unlike the others, he receives weak stats and basic abilities",
+"page": 1
+},
+{
+"point": "He is driven to survive by planning, caution, and tricks because a fair fight is not for him.",
+"evidence": "Since his base stats are so low, he knows he'll lose a straight fight. So he relies on ingenuity to win",
+"page": 2
+},
+{
+"point": "He carries the sting of being left behind and underestimated, even after a year of effort.",
+"evidence": "After spending a year training and being rejected by Princess Sophia, the Water Priestess of Goddess Eir, Makoto sets out on his own.",
+"page": 1
+}
+],
+"unsaid": [],
+"quotes": []
+},
+{
+"name": "Princess Sophia",
+"voice": [],
+"core": [
+{
+"point": "She holds authority in religion and status, framed as a princess and priestess tied to Eir.",
+"evidence": "Princess Sophia, the Water Priestess of Goddess Eir",
+"page": 1
+}
+],
+"unsaid": [],
+"quotes": []
+}
+],
+"pair": {
+"moments": [
+{
+"point": "After a year of training, Sophia rejects Makoto, and he leaves to go his own way.",
+"evidence": "After spending a year training and being rejected by Princess Sophia, the Water Priestess of Goddess Eir, Makoto sets out on his own.",
+"page": 1
+}
+],
+"views": [
+{
+"point": "Makoto likely sees Sophia through the memory of rejection that pushed him out on his own.",
+"evidence": "After spending a year training and being rejected by Princess Sophia, the Water Priestess of Goddess Eir, Makoto sets out on his own.",
+"page": 1
+},
+{
+"point": "Sophia is presented as someone with standing over Makoto at that point: a princess and priestess who turns him away.",
+"evidence": "being rejected by Princess Sophia, the Water Priestess of Goddess Eir",
+"page": 1
+}
+]
+},
+"cut_for_spoilers": "I left out nearly all Sophia material and later Makoto material from page 2, including engagement and godhood-related items, because the pages do not show whether they occur by episode 12 and page 1 only confirms an early rejection."
+},
+"pages": [
+{
+"n": 1,
+"url": "https://www.bubbleblabber.com/2026/10/english-dub-review-full-clearing-another-world-under-a-goddess-with-zero-believers-makoto-takatsuki-becomes-a-believer",
+"title": "English Dub Review: Full Clearing Another World Under a Goddess with Zero Believers \"Makoto Takatsuki Becomes a Believer\" - Bubbleblabber"
+},
+{
+"n": 2,
+"url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/FullClearingAnotherWorldUnderAGoddessWithZeroBelievers",
+"title": "Characters in Full Clearing Another World under a Goddess with Zero Believers - TV Tropes"
+}
+]
+}

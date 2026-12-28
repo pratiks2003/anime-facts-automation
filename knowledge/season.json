@@ -147,7 +147,7 @@
         "episode": 26,
         "thread": "[Spoilers] The Exiled Heavy Knight Knows How to Game the System - Episode 26 Discussion ",
         "replies": 28,
-        "views": 537,
+        "views": 539,
         "top": [
           "Sticked to the end because I love RPGs, but God were those infinite fillers, recaps and flashbacks frustrating to watch. EVERY EPISODE... MULTIPLE TIMES PER. Jesus.",
           "I feel like this was done pretty well. There was the problem of the recaps and flashbacks. They were a bit much at times. It feels like it was aired specifically for TV and they ha",
@@ -267,7 +267,7 @@
         "episode": 12,
         "thread": "[Spoilers] Firefly Wedding - Episode 12 Discussion ",
         "replies": 10,
-        "views": 434,
+        "views": 436,
         "top": [
           "I watched the episode after all holiday celebrations had been taken care of. Pretty good episode overall. I can definitely understand people not wanting to follow the rest of the s",
           "Honestly, some episodes were super fun, while others were a total mess... the characters are straight-up unhinged and/or immature, and it got a bit cringe at times. Still, it was a",
@@ -327,7 +327,7 @@
         "episode": 12,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 12 Discussion",
         "replies": 16,
-        "views": 782,
+        "views": 786,
         "top": [
           "It was nice man. Really want a season 2 announcement already.",
           "Very nice finish to the season. I loved the art shift when Ume and Hisako were walking together - it was like her whole world went bright and festive for a bit there. And it was ni",
@@ -390,7 +390,7 @@
         "episode": 12,
         "thread": "[Spoilers] The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life - Episode 12 Discussion",
         "replies": 14,
-        "views": 510,
+        "views": 511,
         "top": [
           "Kazuma's voice actor for the slime is absolutely perfect. its felt like crossover event just kazuma and rain arguing with each other",
           "~~~ MOGU MOGU MOGU / 10 ~~~",
@@ -450,7 +450,7 @@
         "episode": 12,
         "thread": "[Spoilers] Blue Box Season 2 – Episode 12 Discussion [FINAL]\n",
         "replies": 3,
-        "views": 222,
+        "views": 225,
         "top": [
           "It’s great to see Taiki win the tournament and humble Sazikawa, who were way too overconfident about taking the game. They’ve set up some interesting new characters for Season 3. I",
           "What a beautiful beating that presumptuous Sajikawa had. Taiki's determination snatched that sucker grin from him, replacing it with that of astonishment. After winning the tournam",
@@ -1900,8 +1900,15 @@
       "last_episode": 12,
       "last_aired_at": 1798277100,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 12,
+      "latest_facts": 5,
+      "beats": [
+        "Seven siblings serve Marronnier as knights",
+        "The brothers travel as diplomats",
+        "Each brother is defined by personality and skill",
+        "Diplomatic missions introduce the wider world",
+        "Politics and traditions shape their journey"
+      ],
       "adaptation": null
     },
     {
@@ -1938,8 +1945,14 @@
       "last_episode": 12,
       "last_aired_at": 1797948000,
       "finale": true,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 12,
+      "latest_facts": 4,
+      "beats": [
+        "Episode 12 is only positioned as the finale",
+        "No finale plot is claimed in the review",
+        "The verdict does not include Episode 12 events",
+        "The finale is framed as potentially changing the score"
+      ],
       "adaptation": null
     }
   ],
@@ -4354,7 +4367,7 @@
       "show": "Holo no Graffiti",
       "episode": 397,
       "aired_at": 1797757200,
-      "tried_at": "2026-12-28T09:40:22+00:00",
+      "tried_at": "2026-12-28T15:40:53+00:00",
       "searched_at": "2026-12-27T15:40:34+00:00",
       "searches": 2,
       "search_result": "no page that names this episode"
@@ -4428,9 +4441,9 @@
       "show": "Holo no Graffiti",
       "episode": 398,
       "aired_at": 1798362000,
-      "tried_at": "2026-12-28T06:40:29+00:00",
-      "searched_at": "2026-12-27T12:40:29+00:00",
-      "searches": 1,
+      "tried_at": "2026-12-28T15:40:53+00:00",
+      "searched_at": "2026-12-28T15:40:53+00:00",
+      "searches": 2,
       "search_result": "no page that names this episode"
     },
     "186541:13": {
@@ -4480,7 +4493,7 @@
       "show": "Dragon Ball Super: Beerus",
       "episode": 12,
       "aired_at": 1798380900,
-      "tried_at": "2026-12-28T06:40:29+00:00",
+      "tried_at": "2026-12-28T15:40:53+00:00",
       "searched_at": "2026-12-27T18:40:29+00:00",
       "searches": 1,
       "search_result": "found: en.mantan-web.jp (found by Exa)",
@@ -4536,16 +4549,69 @@
       "show": "Spirit Circle",
       "episode": 1,
       "aired_at": 1798362000,
-      "tried_at": "2026-12-28T09:40:22+00:00",
+      "tried_at": "2026-12-28T15:40:53+00:00",
       "searched_at": "2026-12-27T18:40:29+00:00",
       "searches": 1,
       "search_result": "found: www.animenewsnetwork.com (found by Tavily)",
       "facts": [],
       "url": "https://www.animenewsnetwork.com/news/2006-12-12/coyote-ragtime-show-episode-1-online",
       "source": "www.animenewsnetwork.com (found by Tavily)"
+    },
+    "204011:10": {
+      "show": "PSYREN",
+      "episode": 10,
+      "aired_at": 1798466400,
+      "tried_at": "2026-12-28T15:40:53+00:00"
+    },
+    "212799:12": {
+      "show": "The Seven Knights of the Marronnier Kingdom",
+      "episode": 12,
+      "aired_at": 1798277100,
+      "tried_at": "2026-12-28T15:40:53+00:00",
+      "searched_at": "2026-12-28T15:40:53+00:00",
+      "searches": 1,
+      "search_result": "found: www.cbr.com (found by Tavily)",
+      "facts": [
+        "TSKO-001",
+        "TSKO-002",
+        "TSKO-003",
+        "TSKO-004",
+        "TSKO-005"
+      ],
+      "url": "https://www.cbr.com/new-fantasy-anime-2026-worth-watching",
+      "source": "www.cbr.com (found by Tavily)"
+    },
+    "212799:11": {
+      "show": "The Seven Knights of the Marronnier Kingdom",
+      "episode": 11,
+      "aired_at": 1797672300,
+      "tried_at": "2026-12-28T15:40:53+00:00"
+    },
+    "200294:12": {
+      "show": "Super Psychic Policeman Chojo",
+      "episode": 12,
+      "aired_at": 1797948000,
+      "tried_at": "2026-12-28T15:40:53+00:00",
+      "searched_at": "2026-12-28T15:40:53+00:00",
+      "searches": 1,
+      "search_result": "found: www.youtube.com (found by Tavily)",
+      "facts": [
+        "SPPC-001",
+        "SPPC-002",
+        "SPPC-003",
+        "SPPC-004"
+      ],
+      "url": "https://www.youtube.com/watch?v=d8DnxuHo1rc",
+      "source": "www.youtube.com (found by Tavily)"
+    },
+    "200294:11": {
+      "show": "Super Psychic Policeman Chojo",
+      "episode": 11,
+      "aired_at": 1797343200,
+      "tried_at": "2026-12-28T15:40:53+00:00"
     }
   },
-  "updated_at": "2026-12-28T15:08:35+00:00",
+  "updated_at": "2026-12-28T15:40:53+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -5428,7 +5494,7 @@
     "208025:12": {
       "show": "I'm Dating a Dark Summoner",
       "episode": 12,
-      "tried_at": "2026-12-28T00:40:54+00:00",
+      "tried_at": "2026-12-28T15:40:53+00:00",
       "searched_at": "2026-12-22T06:40:51+00:00",
       "searches": 2,
       "facts": [],
@@ -5603,7 +5669,7 @@
     "213805:13": {
       "show": "The Ramparts of Ice Season 2",
       "episode": 13,
-      "tried_at": "2026-12-28T00:40:54+00:00",
+      "tried_at": "2026-12-28T15:40:53+00:00",
       "searched_at": "2026-12-26T01:21:32+00:00",
       "searches": 2
     },
@@ -5679,7 +5745,7 @@
     "235:1225": {
       "show": "Detective Conan",
       "episode": 1225,
-      "tried_at": "2026-12-28T00:40:54+00:00",
+      "tried_at": "2026-12-28T15:40:53+00:00",
       "searched_at": "2026-12-27T12:40:29+00:00",
       "searches": 2
     },
@@ -5748,7 +5814,7 @@
     "186541:13": {
       "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
       "episode": 13,
-      "tried_at": "2026-12-28T00:40:54+00:00",
+      "tried_at": "2026-12-28T15:40:53+00:00",
       "searched_at": "2026-12-27T19:52:50+00:00",
       "searches": 1,
       "facts": [],
@@ -5795,25 +5861,52 @@
       "tried_at": "2026-12-28T09:40:22+00:00",
       "searched_at": "2026-12-27T18:40:29+00:00",
       "searches": 1
+    },
+    "212799:12": {
+      "show": "The Seven Knights of the Marronnier Kingdom",
+      "episode": 12,
+      "tried_at": "2026-12-28T15:40:53+00:00",
+      "searched_at": "2026-12-28T15:40:53+00:00",
+      "searches": 1,
+      "facts": [],
+      "url": "https://www.cbr.com/new-fantasy-anime-2026-worth-watching",
+      "source": "www.cbr.com (found by Tavily)",
+      "changes": 0
+    },
+    "200294:12": {
+      "show": "Super Psychic Policeman Chojo",
+      "episode": 12,
+      "tried_at": "2026-12-28T15:40:53+00:00"
+    },
+    "204011:10": {
+      "show": "PSYREN",
+      "episode": 10
     }
   },
   "last_run": {
-    "at": "2026-12-28T15:08:35+00:00",
-    "only": "Full Clearing Another World under a Goddess with Zero Believers",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-28T15:40:53+00:00",
+    "only": null,
+    "ingested": {
+      "The Seven Knights of the Marronnier Kingdom ep 12": 5,
+      "Super Psychic Policeman Chojo ep 12": 4
+    },
+    "searched": [
+      "The Seven Knights of the Marronnier Kingdom ep 12: 5 facts from www.cbr.com (found by Tavily)",
+      "Super Psychic Policeman Chojo ep 12: 4 facts from www.youtube.com (found by Tavily)",
+      "Holo no Graffiti ep 398: nothing usable"
+    ],
     "search_budget": {
       "day": "2026-12-28",
-      "used": 6
+      "used": 10
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-28",
-    "used": 6
+    "used": 10
   },
   "bridges": {
-    "updated_at": "2026-12-27T18:40:29+00:00",
+    "updated_at": "2026-12-28T15:40:53+00:00",
     "pairs": {
       "21": {
         "old": "Dragon Ball",
@@ -5944,7 +6037,7 @@
         "old": "KONOSUBA -God's blessing on this wonderful world!",
         "old_id": 21202,
         "traits": {
-          "recommendations": 84,
+          "recommendations": 86,
           "studios": [],
           "staff": [],
           "genres": [
@@ -5958,25 +6051,30 @@
             "Parody"
           ]
         },
-        "line": "bridge: loved KONOSUBA -God's blessing on this wonderful world!? (84 AniList recommendation votes; both Adventure, Comedy, Fantasy, Slapstick, Magic, Parody)"
+        "line": "bridge: loved KONOSUBA -God's blessing on this wonderful world!? (86 AniList recommendation votes; both Adventure, Comedy, Fantasy, Slapstick, Magic, Parody)"
       },
       "189123": {
-        "old": "Horimiya",
-        "old_id": 124080,
+        "old": "Asobi Asobase - workshop of fun -",
+        "old_id": 101001,
         "traits": {
-          "recommendations": 24,
+          "recommendations": 0,
           "studios": [],
-          "staff": [],
+          "staff": [
+            [
+              "Yuuko Kakihara",
+              "Series Composition",
+              "Series Composition"
+            ]
+          ],
           "genres": [
-            "Romance",
             "Slice of Life"
           ],
           "tags": [
-            "Coming of Age",
-            "School"
+            "School",
+            "School Club"
           ]
         },
-        "line": "bridge: loved Horimiya? (24 AniList recommendation votes; both Romance, Slice of Life, Coming of Age, School)"
+        "line": "bridge: loved Asobi Asobase - workshop of fun -? (same series composition Yuuko Kakihara; both Slice of Life, School, School Club)"
       },
       "213805": {
         "old": "Kimi ni Todoke: From Me to You",
@@ -6005,7 +6103,7 @@
         "old": "WIND BREAKER",
         "old_id": 163270,
         "traits": {
-          "recommendations": 17,
+          "recommendations": 16,
           "studios": [],
           "staff": [],
           "genres": [
@@ -6019,13 +6117,13 @@
             "Urban"
           ]
         },
-        "line": "bridge: loved WIND BREAKER? (17 AniList recommendation votes; both Action, Drama, Shounen, Delinquents, Gangs)"
+        "line": "bridge: loved WIND BREAKER? (16 AniList recommendation votes; both Action, Drama, Shounen, Delinquents, Gangs)"
       },
       "207191": {
         "old": "Snow White with the Red Hair",
         "old_id": 21058,
         "traits": {
-          "recommendations": 43,
+          "recommendations": 44,
           "studios": [],
           "staff": [],
           "genres": [
@@ -6036,7 +6134,7 @@
             "Medieval"
           ]
         },
-        "line": "bridge: loved Snow White with the Red Hair? (43 AniList recommendation votes; both Fantasy, Romance, Medieval)"
+        "line": "bridge: loved Snow White with the Red Hair? (44 AniList recommendation votes; both Fantasy, Romance, Medieval)"
       }
     }
   }

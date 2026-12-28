@@ -1,0 +1,876 @@
+{
+"anime": "Super Psychic Policeman Chojo",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/rYpXoCdTNQI/maxres1.jpg",
+"source": "AniList",
+"h": "58989b193b3b1151",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "An older man in a suit looks toward a female police officer and Meguru Choujou inside a station.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.25
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/rYpXoCdTNQI/maxres2.jpg",
+"source": "AniList",
+"h": "15357171e9c89090",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "An older man looks forward with sparkling eyes and a blushing expression.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/rYpXoCdTNQI/maxres3.jpg",
+"source": "AniList",
+"h": "7072f2e2d31a9b9f",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Meguru Choujou looks irritated while pointing at a small robot toy.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/rYpXoCdTNQI/maxresdefault.jpg",
+"source": "AniList",
+"h": "cc45464c56166e73",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A man with dark hair and a jacket has a wide, mischievous grin with his tongue sticking out.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "text",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/0f26fb8999d2e5cf2c5c6ee526b3df27dd46ad07.jpg",
+"source": "Shikimori",
+"h": "ddc5c6d3d0d4f2e1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide view of a small police station building exterior with characters standing outside.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/c69010852a33086e0aba80ea99ee760be1c539af.jpg",
+"source": "Shikimori",
+"h": "0747570721258189",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An older man with a mustache looks stressed and angry with sweat on his face, pointing a finger forward.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/2318e16996168ceb16d50f9ce0fea6ec7cca7470.jpg",
+"source": "Shikimori",
+"h": "f5494d0d0815bcba",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An older man and a female police officer stand near a park bench.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/37e8cb31d2acf304c9dd12b2b175463d98e749f3.jpg",
+"source": "Shikimori",
+"h": "f8e8e0f8d8d0cece",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up of a character yelling in frustration or surprise with wide eyes and sweat.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/9178913bd56432681ca1c14e7a0edb4cf547cddd.jpg",
+"source": "Shikimori",
+"h": "14240607978f0f0f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Meguru Choujou"
+],
+"what": "Meguru Choujou smiles confidently with his signature split-color hair.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/cda6d85452e9423814258667dd69ca2d6350fc8c.jpg",
+"source": "Shikimori",
+"h": "f0f8f0f0e1e1f0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Meguru Choujou"
+],
+"what": "A close-up on Meguru Choujou's eye and face as he looks downward with a calm expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/4ae98933251c6e0c0802f4a69f2bf27638463650.jpg",
+"source": "Shikimori",
+"h": "d3de3e3e3f1f3635",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An older man in a blue uniform and a female officer walk outdoors under a blue sky.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.6
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/f2075db03a961acb4ae4b7e6e2b89630431f3250.jpg",
+"source": "Shikimori",
+"h": "81060d4b66334303",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Meguru Choujou"
+],
+"what": "Meguru Choujou points upward with a relaxed, sly expression.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/8e1044dd13afed7c2c8bde7d540e079ea32f90d3.jpg",
+"source": "Shikimori",
+"h": "f3f19091511f6870",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide shot of characters standing in front of a large stone wall in an outdoor area.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/ee801c8cb69d325929e2de47544bf61c05ff9440.jpg",
+"source": "Shikimori",
+"h": "8584ae0e25e54444",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Meguru Choujou"
+],
+"what": "Meguru Choujou talks to a young boy wearing a cap near a stone wall.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/7994bcb0cb60c2b6e8ca185d0c316471ded3dfb5.jpg",
+"source": "Shikimori",
+"h": "3a5a19959d997073",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young boy in a cap looks shocked and yells while pointing forward.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/f277909d71245b1c8945470d6c4b61f4fb74628f.jpg",
+"source": "Shikimori",
+"h": "64ecccccccce8d8f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Meguru Choujou"
+],
+"what": "Meguru Choujou raises a gloved finger with a confident smile.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/47f45a3b6db8e247b296462fec33ed2e3217bb10.jpg",
+"source": "Shikimori",
+"h": "6f2faded6761efce",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Meguru Choujou",
+"Nao Ippongi"
+],
+"what": "Meguru Choujou unpacks items from an orange bag while Nao Ippongi stands nearby watching.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.35,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/f5d4d9c79b16502abf24e25b0343c8b544f9584e.jpg",
+"source": "Shikimori",
+"h": "128321203032a627",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Meguru Choujou"
+],
+"what": "Meguru Choujou winks happily while holding up toy racing cars.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/5fad440293a3bdb08b90d4c5f7745432459ee06f.jpg",
+"source": "Shikimori",
+"h": "4d6da313131d191e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Meguru Choujou",
+"Nao Ippongi"
+],
+"what": "Meguru Choujou and Nao Ippongi walk side by side along a path lined with trees.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/e6b0d8f3ca704c213c5953807e0d63abf939bfb8.jpg",
+"source": "Shikimori",
+"h": "c373636121212141",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nao Ippongi"
+],
+"what": "Nao Ippongi looks sideways with a focused and determined expression near a building.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/e4f6e9d97e026ce338a2bb05e950b1b2f035af80.jpg",
+"source": "Shikimori",
+"h": "b0b08d83dc783a2b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Meguru Choujou",
+"Nao Ippongi"
+],
+"what": "Meguru Choujou gestures in the foreground while Nao Ippongi stands ready in the background.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/826fce43d84de426ef6125828745454bb4c2689d.jpg",
+"source": "Shikimori",
+"h": "8f07170589c1e767",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nao Ippongi"
+],
+"what": "Nao Ippongi clenches her fists with a serious, determined look on her face.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/d855de1fa234ef5f7ea68472fbe19de17e8441d2.jpg",
+"source": "Shikimori",
+"h": "4c4ddc5cf45c7878",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nao Ippongi"
+],
+"what": "A close-up on Nao Ippongi's wide, surprised eye.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/4a7dc56f767334bc77df312af72d9ef9583e0c2c.jpg",
+"source": "Shikimori",
+"h": "e0746c6c68e0b0b8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Meguru Choujou"
+],
+"what": "Meguru Choujou uses psychic powers surrounded by glowing blue energy next to a glowing figure.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/c208112810041ce82e0f232a8f3e154470fc9383.jpg",
+"source": "Shikimori",
+"h": "333371616173f3a1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nao Ippongi"
+],
+"what": "Nao Ippongi talks while holding up a finger beside another character.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/55b89f909049b7611bb7b266de8bdead8c9813d0.jpg",
+"source": "Shikimori",
+"h": "36706061541470f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An older character lies flat on the floor surrounded by scattered papers, looking defeated.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/2f022f7de0e8cefebb3ed3bc23c8c3dafde06cad.jpg",
+"source": "Shikimori",
+"h": "000c0c8fcf4d4d2d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A smiling man wearing sunglasses and a yellow jacket looks cheerful outdoors.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/11c2052ba3ad6cbc29e6f7417804e18e4d894698.jpg",
+"source": "Shikimori",
+"h": "259f0626a6c0e192",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide shot of a group of people standing on an open paved courtyard.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/a1f6ab8131963aa98943b9329388f65d6c5cf324.jpg",
+"source": "Shikimori",
+"h": "101e169d98d1d1c9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide establishing shot of tall modern skyscrapers under a blue sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/3dd013de0f71eda48f9d3eb4cfbabadaeaa16597.jpg",
+"source": "Shikimori",
+"h": "b220420a019b1a42",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A female character stands inside a large empty training room with a kanji banner on the wall.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/17c5153c02e4fa39eb1d80fe7bbfd26091b645b2.jpg",
+"source": "Shikimori",
+"h": "d8bcbccc5c4c4a61",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Meguru Choujou"
+],
+"what": "Meguru Choujou has a scheming, dark expression against a swirling purple background.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.7,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/62b65e435d788a68997dfce25db694e8b44ad88e.jpg",
+"source": "Shikimori",
+"h": "22f21393535b1b1b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A man in a yellow jacket gestures grandly indoors while a group of people and a woman look on.",
+"shot": "wide",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/9049efd01be9b58061a4edaec40695ad31d781f8.jpg",
+"source": "Shikimori",
+"h": "ce470f0dec6417d6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A smiling man wearing sunglasses and a yellow jacket laughs heartily indoors.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Meguru Choujou",
+"Nao Ippongi",
+"Robo-kun",
+"Shousuke Samon",
+"Sakura Teshigawara"
+],
+"episodes": [
+12
+],
+"general": true,
+"next": 34,
+"updated": "2026-12-28T15:46:52Z"
+}

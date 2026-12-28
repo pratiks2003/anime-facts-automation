@@ -933,6 +933,36 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "The Seven Knights of the Marronnier Kingdom",
+      "aliases": [
+        "Los siete caballeros del Reino Marronnier",
+        "Marronnier Oukoku no Shichinin no Kishi",
+        "Os Sete Cavaleiros do Reino Marronnier",
+        "Siedmiu Rycerzy Królestwa Marronnier",
+        "เจ็ดอัศวินแห่งอาณาจักรมาร์รอนเนียร์"
+      ],
+      "anilist_id": 212799,
+      "knowledge_file": "the_seven_knights_of_the_marronnier_kingdom.jsonl",
+      "id_prefix": "TSKO",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
+    },
+    {
+      "name": "Super Psychic Policeman Chojo",
+      "aliases": [
+        "Choujun! Choujou Senpai",
+        "Патрульный-экстрасенс Тёдзё",
+        "ตำรวจคู่หูพลังจิต"
+      ],
+      "anilist_id": 200294,
+      "knowledge_file": "super_psychic_policeman_chojo.jsonl",
+      "id_prefix": "SPPC",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

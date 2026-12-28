@@ -1,0 +1,1156 @@
+{
+"anime": "The Seven Knights of the Marronnier Kingdom",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/wk26nTxUzPY/maxres1.jpg",
+"source": "AniList",
+"h": "d6f6465696b79757",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Knights sit together at a long wooden table sharing a meal inside the castle.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/wk26nTxUzPY/maxres2.jpg",
+"source": "AniList",
+"h": "005acbafb3f3e3e2",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Harapeko",
+"Kemonotsukai"
+],
+"what": "Kemonotsukai's arm holds a perched hawk while Harapeko looks on cheerfully beside him.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.77,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/wk26nTxUzPY/maxres3.jpg",
+"source": "AniList",
+"h": "f3870d2386868a89",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Title card displaying the anime title over a castle background.",
+"shot": "setting",
+"mood": "triumphant",
+"period": "",
+"quality": "text",
+"focus": [
+0.63,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/wk26nTxUzPY/maxresdefault.jpg",
+"source": "AniList",
+"h": "5919990949150717",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "Several knights in red tunics walk together in an outdoor courtyard.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.85,
+0.32
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/922b91c3d974d73292b1ec954569cffaf5fab201.jpg",
+"source": "Shikimori",
+"h": "8c149490d0d8d0d4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Baribara"
+],
+"what": "Baribara looks forward with a neutral expression in a close-up shot.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.39,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/7c83d369712d8793f6a2b46af97eada0ce7fadc9.jpg",
+"source": "Shikimori",
+"h": "0b1b1b1818343434",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Baribara",
+"Peregrinus"
+],
+"what": "Baribara in a white shawl stands next to Peregrinus in the castle courtyard.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/c25b9e18da9a2257a355f88d0c263a0070766ac9.jpg",
+"source": "Shikimori",
+"h": "cbaae6cccce4b2b3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A close-up shot of a table laden with fresh bread, a pizza, and bowls of food.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.61,
+0.53
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/4314e27a779fe72d80e78f8adea176e22d1f4508.jpg",
+"source": "Shikimori",
+"h": "cd0d09c859595828",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nemukunai",
+"Baribara"
+],
+"what": "Nemukunai holds bread while Baribara walks in the background of the dining hall.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.26,
+0.58
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/acd320312776aaab19d941dd820c6bb8954f3e1d.jpg",
+"source": "Shikimori",
+"h": "484445474b3b29c1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Knights gather around a large banquet table while a dog rests on the floor.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.51,
+0.69
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/d1ecb5c10ef78223928c5f47b87675dd7389bd20.jpg",
+"source": "Shikimori",
+"h": "f1f0e0a6b69f9f9b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Peregrinus",
+"Baribara"
+],
+"what": "Peregrinus and Baribara converse indoors near a stone wall.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.69
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/be6307e065a528dbdfedf91bd7138de9d616a84b.jpg",
+"source": "Shikimori",
+"h": "dc8ccf868e0e0696",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hugo"
+],
+"what": "Hugo stands near a stone tower under a bright blue sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.81,
+0.81
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/76fbca3ba716946ecf336fba395ce8b862b04c7e.jpg",
+"source": "Shikimori",
+"h": "ce5c1c0606961c9d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hugo"
+],
+"what": "Hugo stands outdoors with a mustache and a decorated collar on his red tunic.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.72,
+0.77
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/8e66508ec0ee957462ab4b67a66ec66f7a176882.jpg",
+"source": "Shikimori",
+"h": "3c34343654564666",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Baribara"
+],
+"what": "An overhead view of the knights dining at a long table with a dog nearby and Baribara sitting below.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.44,
+0.86
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/93c4677734db040af7b7655e2530367cf6003cfb.jpg",
+"source": "Shikimori",
+"h": "d793b3b3333333b3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A glowing montage collage showcases the cheerful knights smiling and posing.",
+"shot": "group",
+"mood": "funny",
+"period": "",
+"quality": "collage",
+"focus": [
+0.55,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/f352756374fb632633c3f5af599b5ea6308bc11d.jpg",
+"source": "Shikimori",
+"h": "1060a0a4b0b032c6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Harapeko"
+],
+"what": "Harapeko smiles happily while holding a slice of food.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.61,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/5f89944000144b3e4bff2ad9ab4496817394f2d4.jpg",
+"source": "Shikimori",
+"h": "cec767e3ed1c3c38",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nemukunai",
+"Hakuai"
+],
+"what": "Nemukunai and Hakuai converse with gentle expressions.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.32
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/f7d88713a5efbabc9bf2eeb03bca946d4fdaaa96.jpg",
+"source": "Shikimori",
+"h": "9931317d8ce6d653",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide view of a stone castle rampart under a sunny sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.54
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/5dfea5b036c3212b7d0b67d09bec48eacc3533d6.jpg",
+"source": "Shikimori",
+"h": "83839303c3cbc383",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Eleonora"
+],
+"what": "Eleonora holds up a sword with a determined look.",
+"shot": "medium",
+"mood": "action",
+"period": "",
+"quality": "",
+"focus": [
+0.49,
+0.54
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/ba47b4f8535a12462690e43cb4e721f433ea780f.jpg",
+"source": "Shikimori",
+"h": "ef323333373d3576",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Peregrinus",
+"Baribara"
+],
+"what": "Peregrinus and Baribara stand talking against a scenic mountain backdrop.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.73,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/70600beb28e134caa8237079f22c8e7d8c808cc3.jpg",
+"source": "Shikimori",
+"h": "646c24656c2c4d8d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Eleonora"
+],
+"what": "Eleonora wields a sword dynamically in an outdoor garden courtyard.",
+"shot": "action",
+"mood": "action",
+"period": "",
+"quality": "",
+"focus": [
+0.81,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/e982421469cf6a8cc08b1a0d2abc225c724a71a6.jpg",
+"source": "Shikimori",
+"h": "59599909495b5b17",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Several knights walk across a stone-paved courtyard.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.32,
+0.81
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/ff870e8405be97d7a4e65a3dbf05e31fb74c1302.jpg",
+"source": "Shikimori",
+"h": "070f8b838bcf8fcf",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tsurugijiman"
+],
+"what": "Tsurugijiman draws his sword with an eager expression.",
+"shot": "medium",
+"mood": "action",
+"period": "",
+"quality": "",
+"focus": [
+0.51,
+0.77
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/e87e0634edeff8ce25c963f7967807d6b339c780.jpg",
+"source": "Shikimori",
+"h": "32141d07159d9ab1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A stone building with a red-tiled roof and a central courtyard well.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.56,
+0.77
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/37521731dffb89a07ebd2fba476952cda50a116c.jpg",
+"source": "Shikimori",
+"h": "d2cc79759cd9dcd8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Brunhild"
+],
+"what": "Brunhild smiles softly with a blushed expression beside another woman.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.82
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/b20ec7baccc309a1ef2c846ee8dfb69ce7a21f50.jpg",
+"source": "Shikimori",
+"h": "6d4d6d2f431b1819",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Brunhild"
+],
+"what": "Brunhild walks outside in a long dress while someone holds a parasol over her.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.79,
+0.76
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/d66f490230c49db0bfeda90feddfc86b187ad173.jpg",
+"source": "Shikimori",
+"h": "b13164860666687a",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Peregrinus"
+],
+"what": "Peregrinus sits at a wooden desk writing documents by candlelight.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.82,
+0.54
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/d95a5b7298e43e82c59a1f29091720fd3eb033c3.jpg",
+"source": "Shikimori",
+"h": "c7c7c3c28787c7c7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Peregrinus",
+"Nemukunai"
+],
+"what": "Nemukunai hands a document to Peregrinus sitting at his desk.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.54
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/67f634d9d521d2209a0e8c767c2f71a3226d1a20.jpg",
+"source": "Shikimori",
+"h": "706878f0f0f07474",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nemukunai"
+],
+"what": "A close-up profile shot of Nemukunai looking thoughtfully.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.77,
+0.44
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/6d3cb87984cd6dc02adc9d021676305476f08afd.jpg",
+"source": "Shikimori",
+"h": "0086ca89c8687950",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A picturesque medieval castle stands surrounded by lush green trees.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.49,
+0.53
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/778486f095eca82a6aa7f30b2a17273b30200a3e.jpg",
+"source": "Shikimori",
+"h": "49c8d5971f1c4c0c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tsurugijiman"
+],
+"what": "Tsurugijiman meticulously inspects a branch outdoors.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.54
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/ce3a3a46c5e09c58232b8f5f0df88f7b74a6f6bc.jpg",
+"source": "Shikimori",
+"h": "b1e13131383434a4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tsurugijiman"
+],
+"what": "Tsurugijiman talks with another knight near some trees.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.57,
+0.56
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/355aa0cf22275c0b5d82819216060a188bad85ec.jpg",
+"source": "Shikimori",
+"h": "ca5ac2c2424b5f57",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Nemukunai",
+"Hakuai"
+],
+"what": "Nemukunai laughs covering his mouth while Hakuai talks nearby in the woods.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.65
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/e413a73061a8f17ddc2432d313f38ada6d788c2e.jpg",
+"source": "Shikimori",
+"h": "0713133333333607",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Hakuai"
+],
+"what": "Hakuai smiles happily with eyes closed in a close-up.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.51,
+0.77
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://www.nhk-character.com/chara/marronnier/wp-content/themes/marronnier/img/story12-1-top.webp",
+"source": "Official site",
+"h": "cfc7cbecc9c1cbc1",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tsurugijiman"
+],
+"what": "Tsurugijiman gently places his hands on the shoulders of a white-haired person.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.73,
+0.79
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://www.nhk-character.com/chara/marronnier/wp-content/themes/marronnier/img/story12-2-8so.webp",
+"source": "Official site",
+"h": "1f0f476763636707",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Eleonora"
+],
+"what": "Eleonora has her face touched by a furry animal paw in a close-up.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.53,
+0.82
+],
+"described": true,
+"named": true
+},
+{
+"id": "p36",
+"url": "https://www.nhk-character.com/chara/marronnier/wp-content/themes/marronnier/img/story12-3-w0l.webp",
+"source": "Official site",
+"h": "ecec66260616070f",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A variety of jungle animals including a lion and monkeys gathered together.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.77,
+0.81
+],
+"described": true,
+"named": true
+},
+{
+"id": "p37",
+"url": "https://www.nhk-character.com/chara/marronnier/wp-content/themes/marronnier/img/story12-4-asm.webp",
+"source": "Official site",
+"h": "f0e8f0f03330b0f2",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A white-haired character in patterned robes raises their arms cheerfully.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.51,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p38",
+"url": "https://www.nhk-character.com/chara/marronnier/wp-content/themes/marronnier/img/story12-5-noo.webp",
+"source": "Official site",
+"h": "0614d4b4bca98892",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Eleonora"
+],
+"what": "Eleonora holds a cat outdoors in a wooded setting.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.49,
+0.26
+],
+"described": true,
+"named": true
+},
+{
+"id": "p39",
+"url": "https://www.nhk-character.com/chara/marronnier/wp-content/themes/marronnier/img/trailer12-t4n.webp",
+"source": "Official site",
+"h": "e0e0f0d4f0e4b8f0",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An astrological chart background with Japanese text reading 'The Girl and Me'.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "text",
+"focus": [
+0.51,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p40",
+"url": "https://www.nhk-character.com/chara/marronnier/wp-content/themes/marronnier/img/story11-1-z21.webp",
+"source": "Official site",
+"h": "723876361c3c3e36",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A colorful parrot is tied with ropes near a puff of smoke.",
+"shot": "close-up",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.49,
+0.26
+],
+"described": true,
+"named": true
+},
+{
+"id": "p41",
+"url": "https://www.nhk-character.com/chara/marronnier/wp-content/themes/marronnier/img/story11-2-ch2.webp",
+"source": "Official site",
+"h": "b0606060f2f2f2f0",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A blonde-haired character touches their cheek thoughtfully.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.51,
+0.49
+],
+"described": true,
+"named": true
+},
+{
+"id": "p42",
+"url": "https://www.nhk-character.com/chara/marronnier/wp-content/themes/marronnier/img/story11-3-5n4.webp",
+"source": "Official site",
+"h": "0707252323236060",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An orange-haired character smiles warmly outdoors.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.51,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p43",
+"url": "https://www.nhk-character.com/chara/marronnier/wp-content/themes/marronnier/img/story11-4-6z4.webp",
+"source": "Official site",
+"h": "8fcb420b0b0bab2a",
+"label": "",
+"episode": 12,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Eleonora"
+],
+"what": "Eleonora holds a feathered fan near a tree in an outdoor setting.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.53
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Kemonotsukai",
+"Tsurugijiman",
+"Nemukunai",
+"Hakuai",
+"Atsugariya",
+"Samugariya"
+],
+"episodes": [
+12
+],
+"general": true,
+"next": 44,
+"updated": "2026-12-28T15:45:29Z"
+}

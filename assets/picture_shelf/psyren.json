@@ -2359,6 +2359,34 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p91",
+"url": "https://static.wikia.nocookie.net/psyren/images/3/3a/Ageha_Thumb.png/revision/latest?cb=20100826223100",
+"source": "Fan wiki",
+"h": "393c3c3a1a000000",
+"label": "children of Elmore Wood",
+"episode": null,
+"size": [
+828,
+828
+],
+"colour": false,
+"who": [
+"children of Elmore Wood",
+"Ageha Yoshina"
+],
+"what": "Ageha Yoshina smiles warmly while looking down from the upper corner of the panel.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.12,
+0.12
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -2367,7 +2395,14 @@
 "Asaga Hiryuu",
 "Kabuto Kirisaki",
 "Oboro Mochizuki",
-"Kyle Tenjuin"
+"Kyle Tenjuin",
+"Dolkey",
+"Goldov",
+"Hiryu Asaga",
+"W.I.S.E",
+"children of Elmore Wood",
+"Gizzani",
+"Gordoff"
 ],
 "episodes": [
 7,
@@ -2376,6 +2411,6 @@
 10
 ],
 "general": true,
-"next": 91,
-"updated": "2026-12-28T18:46:16Z"
+"next": 92,
+"updated": "2026-12-29T15:12:35Z"
 }

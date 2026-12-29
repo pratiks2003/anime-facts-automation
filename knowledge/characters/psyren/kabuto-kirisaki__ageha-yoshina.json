@@ -1,0 +1,174 @@
+{
+  "anime": "PSYREN",
+  "from": "Kabuto Kirisaki",
+  "to": "Ageha Yoshina",
+  "episode": 10,
+  "fetched_at": "2026-12-29T15:12:35.385417+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Kabuto Kirisaki",
+        "voice": [
+          {
+            "point": "He presents himself as breezy and flirt-first, making a habit of chasing women and sidestepping trouble.",
+            "evidence": "Kabuto is a local playboy who seems to spend his time hitting on attractive women.",
+            "page": 1
+          },
+          {
+            "point": "He keeps things light and evasive because his default way of coping is to run from trouble.",
+            "evidence": "Kabuto's former way of life was running away from problems and annoying stuff as a way to achieve peace",
+            "page": 1
+          },
+          {
+            "point": "He talks and acts like someone who dislikes conflict, with escape as his signature move.",
+            "evidence": "He has a cheerful, carefree personality and dislikes both trouble and violence; his specialty is running away.",
+            "page": 3
+          },
+          {
+            "point": "He uses a familiar, admiring nickname for his uncle, which shows casual, affectionate speech.",
+            "evidence": "He looks up to his uncle, the journalist Toji Kirisaki, affectionately calling him \"Ojiki\" (Boss/Uncle).",
+            "page": 3
+          }
+        ],
+        "core": [
+          {
+            "point": "At first he wants peace by avoiding burdens, not by facing them.",
+            "evidence": "Kabuto's former way of life was running away from problems and annoying stuff as a way to achieve peace",
+            "page": 1
+          },
+          {
+            "point": "He changes when he realizes dodging pain only dumps it onto someone else.",
+            "evidence": "after being told by his uncle that the only one who will achieve peace will be himself and that the problems he is trying to escape from are pushed to someone else, he decides to change.",
+            "page": 1
+          },
+          {
+            "point": "He enters Psyren partly to change his luck and make something of himself.",
+            "evidence": "Kabuto goes to Psyren to try to make his fortune",
+            "page": 1
+          },
+          {
+            "point": "He notices danger and reads people well, so survival and judgment shape him.",
+            "evidence": "He also possesses keen eyesight and a sharp eye for reading people. He is a feminist who treats men and women very differently.",
+            "page": 3
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He is drawn to Amamiya enough that it affects who he listens to and how he acts.",
+            "evidence": "he was the only one who listened to Amamiya's instructions, though that is probably due to his affections for her.",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Ageha Yoshina",
+        "voice": [
+          {
+            "point": "He comes off rough and impulsive, speaking and acting from the gut.",
+            "evidence": "Ageha is wild and reckless.",
+            "page": 2
+          },
+          {
+            "point": "He is a goofball with a short fuse, so his tone can swing fast from joking to forceful.",
+            "evidence": "He is short-tempered, impulsive, and a bit of a goofball.",
+            "page": 4
+          },
+          {
+            "point": "Once he decides, he can speak and act with chilling finality.",
+            "evidence": "he possesses good situational judgment, insight, and self-control; he also has a cold-blooded side that allows him to calmly and unhesitatingly carry out a decision",
+            "page": 4
+          }
+        ],
+        "core": [
+          {
+            "point": "He enters Psyren to find Amamiya after she vanishes.",
+            "evidence": "He first enters the game seeking the whereabouts of his classmate, Sakurako Amamiya.",
+            "page": 2
+          },
+          {
+            "point": "He is driven by protection. Getting stronger matters because he wants others safe.",
+            "evidence": "However, he says that he fights to become stronger to protect the people around him.",
+            "page": 2
+          },
+          {
+            "point": "His emotions power him, so he runs hot and acts from feeling as much as reason.",
+            "evidence": "He is fueled and inspired by his emotional state, to the point where his highly volatile PSI, Melchsee's Door, is based off of his emotions.",
+            "page": 2
+          },
+          {
+            "point": "He is willing to use violence and bear the moral weight if someone threatens his people.",
+            "evidence": "Another notable fact about Ageha is that he is willing to get his hands dirty",
+            "page": 2
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "On his second visit to Psyren, Ageha joins up with Kabuto as their group expands.",
+          "evidence": "On his second visit to Psyren, he and his other friends team up with Oboro and Kabuto.",
+          "page": 2
+        },
+        {
+          "point": "Kabuto helps Ageha test whether Psyren is really the future.",
+          "evidence": "When Kabuto assists him in discovering whether Psyren really does take place in the future",
+          "page": 2
+        },
+        {
+          "point": "Kabuto and Ageha both appear among the people the main trailer shows as the conflict grows.",
+          "evidence": "Ageha, Sakurako, Hiryu Asaga, Oboro Mochizuki and Kabuto Kirisaki appear as the conflict expands.",
+          "page": 6
+        }
+      ],
+      "views": [
+        {
+          "point": "Kabuto likely sees Ageha as someone worth backing in Psyren, since he assists his investigation.",
+          "evidence": "When Kabuto assists him in discovering whether Psyren really does take place in the future",
+          "page": 2
+        },
+        {
+          "point": "Ageha treats Kabuto as part of his side once the team forms on the second visit.",
+          "evidence": "On his second visit to Psyren, he and his other friends team up with Oboro and Kabuto.",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-growth material and outcomes, including Kabuto sacrificing himself, his later fight result, and future anime scheduling details, because the pages do not show whether those are within episode 10."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://psyren.fandom.com/wiki/Kabuto_Kirisaki",
+      "title": "Kabuto Kirisaki (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://psyren.fandom.com/wiki/Ageha_Yoshina",
+      "title": "Ageha Yoshina (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Kabuto%20Kirisaki",
+      "title": "Kabuto Kirisaki (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Ageha%20Yoshina",
+      "title": "Ageha Yoshina (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://pops.today/animation/2610-kirisaki-kabuto",
+      "title": "Funko Pop! Kirisaki Kabuto #2610 Psyren Animation"
+    },
+    {
+      "n": 6,
+      "url": "https://pixeltwelve.com/articles/psyren-anime-october-5-release-date-trailer-cast",
+      "title": "PSYREN Anime: Crunchyroll Time, Cast and October 5 Premiere | Pixel Twelve"
+    }
+  ]
+}

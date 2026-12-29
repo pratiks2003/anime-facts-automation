@@ -990,6 +990,18 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "HORROR COLLECTOR",
+      "aliases": [
+        "Kyoufu Collector"
+      ],
+      "anilist_id": 203473,
+      "knowledge_file": "horror_collector.jsonl",
+      "id_prefix": "HC",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

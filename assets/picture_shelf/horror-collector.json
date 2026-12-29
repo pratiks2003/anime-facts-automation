@@ -1,0 +1,730 @@
+{
+"anime": "HORROR COLLECTOR",
+"pictures": [
+{
+"id": "p1",
+"url": "https://shikimori.io/system/screenshots/original/56f09cc1925f520c18c1e7d260adf512f9fb2bb2.jpg",
+"source": "Shikimori",
+"h": "02020a0e47464747",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A schoolgirl with short brown hair stands by an open door looking into a room.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.72,
+0.22
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://shikimori.io/system/screenshots/original/6702b8cf3c0b8aa498d219390fc7199593e92c8b.jpg",
+"source": "Shikimori",
+"h": "7cff9e7cffdffeff",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A wide aerial view of a coastal city extending toward the sea under a blue sky.",
+"shot": "setting",
+"mood": "peaceful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://shikimori.io/system/screenshots/original/8dd04f29d3e5d4018b683daf8d691a6766715c61.jpg",
+"source": "Shikimori",
+"h": "0000033130b2f8f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A woman with her brown hair tied back looks to the side with a serious expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.63,
+0.28
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://shikimori.io/system/screenshots/original/9d8ec3ab53535a91cdfbd9c1ab1edbc67968fd17.jpg",
+"source": "Shikimori",
+"h": "ce66262666c6c7c6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Pedestrians walk down a sunlit sidewalk bordered by a row of trees.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.82,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/9b9195aab093ed1ac4b36624dcbcc7075eb1f606.jpg",
+"source": "Shikimori",
+"h": "044068e9e9d9c979",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two schoolgirls hold small electric fans to their faces while walking outside.",
+"shot": "medium",
+"mood": "weary",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/7332fa89ea27a7696dc25e28fefeb0183dcff065.jpg",
+"source": "Shikimori",
+"h": "f1b8f1f9f9f173e8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An elderly woman wearing round glasses smiles warmly in soft light.",
+"shot": "close-up",
+"mood": "gentle",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/c485329707d446f2939fda27a44a89d2db7df7ad.jpg",
+"source": "Shikimori",
+"h": "80808084c4c0c0c0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An extreme close-up of wide eyes with pinprick pupils glowing in shadow.",
+"shot": "close-up",
+"mood": "creepy",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/d8a565f217b563d37945845686b6e8cebaa10461.jpg",
+"source": "Shikimori",
+"h": "7353531307064e04",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": false,
+"who": [],
+"what": "A terrifying entity with a sharp grinning mouth and a single red eye looms in the darkness.",
+"shot": "close-up",
+"mood": "terrifying",
+"period": "",
+"quality": "",
+"focus": [
+0.88,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/ed118f52a9979bab0ed3424c8ce2c9d519662c25.jpg",
+"source": "Shikimori",
+"h": "3094969213b2124e",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two girls kneel on the floor of a bedroom and hug each other tightly.",
+"shot": "medium",
+"mood": "emotional",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/410cfac1e8bf4298c805cffe7f5df3c4fa096d65.jpg",
+"source": "Shikimori",
+"h": "fff5f2b0f1f9d850",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired girl looks up in sheer panic and terror.",
+"shot": "close-up",
+"mood": "terrified",
+"period": "",
+"quality": "",
+"focus": [
+0.42,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/3fa04e4b9f19e1acc0529fea646dc072a8ca680e.jpg",
+"source": "Shikimori",
+"h": "002020e0e8e06060",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A woman's face grins sinisterly in harsh red light with glowing white spectacles.",
+"shot": "close-up",
+"mood": "sinister",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/2e68f22fb36d95f9640ec94e727f12981b737eea.jpg",
+"source": "Shikimori",
+"h": "fbf3bbbfbf373737",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A girl stands outside drenched in an eerie crimson glow from the street.",
+"shot": "medium",
+"mood": "eerie",
+"period": "",
+"quality": "",
+"focus": [
+0.82,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/a708e56a74f0fe10a93910742898c11725a650ee.jpg",
+"source": "Shikimori",
+"h": "fffffbf3f7ffbbbf",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A view of trees and bushes bathed in intense supernatural red light.",
+"shot": "setting",
+"mood": "ominous",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/6beac6ca8b1b8e757382785cfd69f88f9d06289b.jpg",
+"source": "Shikimori",
+"h": "8080889c9494949c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "The dark silhouette of a person stands in a hallway lit from behind by red light.",
+"shot": "wide",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.43,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/48e409c52f3c816ae3a122ff902987f5b0539f22.jpg",
+"source": "Shikimori",
+"h": "f0f0e8ccccecccb4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two girls stand facing each other indoors in warm sunset lighting.",
+"shot": "medium",
+"mood": "somber",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/d2dbedbd7eeea786c91ee26417388fa2343dcd6b.jpg",
+"source": "Shikimori",
+"h": "a0b4b4b4b4a494a4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": false,
+"who": [],
+"what": "The exterior of a modern apartment complex standing in deep nighttime darkness.",
+"shot": "setting",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/0e604c5018146e65c1752df583884c71fa97acda.jpg",
+"source": "Shikimori",
+"h": "e1e0e0f3e161e0e0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A sinister face emerging from the dark with blank white eyes and a wide toothy grin.",
+"shot": "close-up",
+"mood": "creepy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/ad06588aa6868aa13c1ca871cbead5621a9769be.jpg",
+"source": "Shikimori",
+"h": "3076f0f071b07044",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Lightning sparks and mystical energy erupt from an open book held in someone's hands.",
+"shot": "object",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/ce659824a553a34e92f1fdc87e13025d346fac53.jpg",
+"source": "Shikimori",
+"h": "e0e0e0e0e0e0c0c0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fushigi Senno"
+],
+"what": "Fushigi Senno holds an open book and looks forward with a resolute expression.",
+"shot": "medium",
+"mood": "focused",
+"period": "",
+"quality": "",
+"focus": [
+0.57,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/24661a4b02d60188ad7e9d851798c661c845d294.jpg",
+"source": "Shikimori",
+"h": "7068507060606b63",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Jimmy"
+],
+"what": "Jimmy peers curiously upward while wearing his yellow hooded raincoat.",
+"shot": "close-up",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.88,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/66291c48898a789b525504c4e2faca938f81ecf1.jpg",
+"source": "Shikimori",
+"h": "34b0b2b070707070",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fushigi Senno",
+"Jimmy"
+],
+"what": "Fushigi Senno and Jimmy stand together on a dim street at night beneath a streetlight.",
+"shot": "wide",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.42,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/8a04946edde76286ff330c1336b3443b2b5bc18d.jpg",
+"source": "Shikimori",
+"h": "79f9f9f1ecf8b890",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Jimmy"
+],
+"what": "Jimmy stands quietly on a dark path wearing his yellow raincoat.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/f84f684906484325e7554c2b96aaaa5962a5a1c7.jpg",
+"source": "Shikimori",
+"h": "f0f0e0e060606064",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Fushigi Senno"
+],
+"what": "Fushigi Senno glances sideways with a stern look under his red hood.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.56,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/ce4f9efae4689258e54a5ca3d0c857e0c93e576c.jpg",
+"source": "Shikimori",
+"h": "c0c1d8b0f0f0f4c6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A schoolgirl with brown hair smiles cheerfully outdoors in the golden hour sun.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.87,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/0aacb04cf47f47228c3dd1f48ba3466ad7285031.jpg",
+"source": "Shikimori",
+"h": "0121b6b6b6a2a2b0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A blonde schoolgirl walks down a country road flanked by her classmates.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.44,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/c08251ed0351294d1179bf9b08b0cf38f4dec768.jpg",
+"source": "Shikimori",
+"h": "5000001010000000",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A white writhing humanoid figure appears in the middle of a golden wheat field.",
+"shot": "wide",
+"mood": "eerie",
+"period": "",
+"quality": "",
+"focus": [
+0.48,
+0.37
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/28bdde49c34261008bdfd75d135b9015ccadaf3c.jpg",
+"source": "Shikimori",
+"h": "000c190819999999",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An exterior view of a Japanese high school building against a bright blue sky.",
+"shot": "setting",
+"mood": "bright",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/20e4916cfafb5a4f95488eae4aad5972a55a5628.jpg",
+"source": "Shikimori",
+"h": "0021212127671b3b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "High school students in blazers gather and converse around desks in their classroom.",
+"shot": "group",
+"mood": "lively",
+"period": "",
+"quality": "",
+"focus": [
+0.58,
+0.35
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Fushigi Senno",
+"Jimmy",
+"Himitsu Senno",
+"Aoi Kasa no Otoko",
+"Sachiko Konno",
+"Momo"
+],
+"episodes": [
+12
+],
+"general": true,
+"next": 29,
+"updated": "2026-12-29T09:47:25Z"
+}

@@ -1,0 +1,829 @@
+{
+"anime": "Doraemon (2005)",
+"pictures": [
+{
+"id": "p1",
+"url": "https://shikimori.io/system/screenshots/original/19780763541f0a45ba6639f1352e38f63cef2bf7.jpg?1677267707",
+"source": "Shikimori",
+"h": "9f9f9e7448061379",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "An exterior view of a two-story residential house under a bright sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://shikimori.io/system/screenshots/original/f408214211ee8a88d73a5bc3a568e396dbd54cb3.jpg?1677267708",
+"source": "Shikimori",
+"h": "f0fc7c591c2b31b1",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon"
+],
+"what": "Doraemon looks down at a cluttered room with scattered items and boxes.",
+"shot": "medium",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://shikimori.io/system/screenshots/original/f323df9c0d58d346d88006390cc51f224d0b87d7.jpg?1677267709",
+"source": "Shikimori",
+"h": "3492d1f2e1d0def0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon",
+"Nobita Nobi"
+],
+"what": "Doraemon talks to Nobita standing near an open box inside a room.",
+"shot": "medium",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://shikimori.io/system/screenshots/original/9932e86d60272b6d78d190311d2d00c8a4fb3b6f.jpg?1677267709",
+"source": "Shikimori",
+"h": "87236be9e161f3f3",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon"
+],
+"what": "Doraemon has a sad or disappointed facial expression in close-up.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/7baaa2a9b56c3bbe9e688438fe1c78d4338fbf1e.jpg?1677267710",
+"source": "Shikimori",
+"h": "0f06327030333321",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Nobita Nobi"
+],
+"what": "Nobita eats dorayaki with a concentrated or thoughtful expression.",
+"shot": "close-up",
+"mood": "thoughtful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/0914f7e1c739c19c5032a11e50e7baf4a40f00d4.jpg?1677267710",
+"source": "Shikimori",
+"h": "2c0e2e66e64c6828",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon",
+"Nobita Nobi"
+],
+"what": "Nobita looks angrily at Doraemon while holding a white round object.",
+"shot": "medium",
+"mood": "angry",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/49f842f65c9b73b7b442e61d0329f3606eed6395.jpg?1677267710",
+"source": "Shikimori",
+"h": "0f376cccce0f0f0f",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Nobita Nobi"
+],
+"what": "A reflection of Nobita's face is shown looking into a polished round red ball.",
+"shot": "close-up",
+"mood": "curious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/1a114303917c8a95851f197b949f5589920f96b6.jpg?1677267711",
+"source": "Shikimori",
+"h": "636363e3a3934327",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon",
+"Nobita Nobi"
+],
+"what": "Nobita looks sideways while talking to Doraemon.",
+"shot": "medium",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/28116fe55bfb3936ab76c1d3ab1679bdf2a6a64f.jpg?1677267711",
+"source": "Shikimori",
+"h": "8b2342d6cccee8e0",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon",
+"Nobita Nobi"
+],
+"what": "Nobita gestures happily to Doraemon inside the room.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/db903f9d33d8b456616f0456989bf177715237d8.jpg?1677267711",
+"source": "Shikimori",
+"h": "319cacb4f0e189ad",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon"
+],
+"what": "Doraemon smiles gently while looking forward.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/7b3ce158a630847cc70149084cb74474d1d0b7fd.jpg?1677267712",
+"source": "Shikimori",
+"h": "0909286841111929",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon"
+],
+"what": "Doraemon happily holds up a green spray bottle gadget.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/4746de0083eac7b6d0ac79792f141d5ad6ec7825.jpg?1677267712",
+"source": "Shikimori",
+"h": "cbab2737375f57fe",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon",
+"Nobita Nobi"
+],
+"what": "Doraemon glares angrily with arms crossed while Nobita sits at his desk.",
+"shot": "medium",
+"mood": "angry",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/3af10b29ae6f0413f8677ddf6bacb9a5d0796532.jpg?1677267712",
+"source": "Shikimori",
+"h": "ab3b3337f3616169",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon",
+"Nobita Nobi"
+],
+"what": "Doraemon yells out loud with an open mouth while Nobita sits studying at his desk.",
+"shot": "medium",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/8dd45f3d00d1dd48c0e3bd115693b6b1f83a742f.jpg?1677267713",
+"source": "Shikimori",
+"h": "1000029296969614",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon",
+"Nobita Nobi"
+],
+"what": "Doraemon looks worried and upset while talking to Nobita who wears a school backpack.",
+"shot": "medium",
+"mood": "worried",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/a50c8cf63d8e599074014169e2fd3154bd1f2c77.jpg?1677267713",
+"source": "Shikimori",
+"h": "67e7ebf96969cf87",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon",
+"Nobita Nobi"
+],
+"what": "Nobita looks distressed with a backpack on while Doraemon looks on from behind.",
+"shot": "medium",
+"mood": "worried",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/c6b3417bdaff7f2f6637c6b8bab622732df580bc.jpg?1677267713",
+"source": "Shikimori",
+"h": "1e66d69a1a0e0e88",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon",
+"Nobita Nobi"
+],
+"what": "Nobita and Doraemon stand outside near a gate, looking alarmed.",
+"shot": "medium",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/bc13ddd8f6d0b5c242223eb5c51f98c1b1fac67c.jpg?1677267714",
+"source": "Shikimori",
+"h": "c1cd4d57171672e2",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "The front entrance and gate of a residential house viewed from the street.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/8d7d605ebcc1cea74c09a770004bf6cdcaa93050.jpg?1677267714",
+"source": "Shikimori",
+"h": "783838294bcf663f",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A girl in a yellow shirt reaches out near a checkered dining table.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/7948d813bdcc2e138bd5bb99c17a96fbc97afa6b.jpg?1677267715",
+"source": "Shikimori",
+"h": "c7c7b733b7af8dec",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon",
+"Nobita Nobi"
+],
+"what": "Nobita and a girl sit at a low table as Doraemon yells with a wide-open mouth.",
+"shot": "medium",
+"mood": "funny",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/e992820643d6f54696fcff9d4ec9933251c4511c.jpg?1677267715",
+"source": "Shikimori",
+"h": "6dcf9676323a2d8e",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Nobita Nobi"
+],
+"what": "Nobita falls backward in shock with wide eyes and crossed marks in his pupils.",
+"shot": "close-up",
+"mood": "shocked",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/65dc6b58851efe417774b180299a4493938492e1.jpg?1677267715",
+"source": "Shikimori",
+"h": "d9f9e361656d697b",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon",
+"Nobita Nobi"
+],
+"what": "Nobita looks cautiously from behind a utility pole while Doraemon looks forward.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/63db6969c9c03a6da2150eea58403281af858770.jpg?1677267716",
+"source": "Shikimori",
+"h": "e6ad35c4c5a69e33",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "An aerial bird's-eye view of a peaceful suburban neighborhood with traditional houses.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/f78936753faa0aef6edd6bdde189e972829f6248.jpg?1677267716",
+"source": "Shikimori",
+"h": "7ad232ea8c321c0e",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Nobita Nobi"
+],
+"what": "Nobita stands on a street holding two green spray bottles with a worried expression.",
+"shot": "medium",
+"mood": "worried",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/61fb6eb6389999e9fa8ad6ce80ccc172c9598a29.jpg?1677267716",
+"source": "Shikimori",
+"h": "3d3f1e1ab38dcfd1",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon"
+],
+"what": "Doraemon peeks in through a sliding door while a woman holds a paper inside.",
+"shot": "medium",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.8,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/c1f31f72bc223be298ba1b2276118ee5722d5ddd.jpg?1677267717",
+"source": "Shikimori",
+"h": "fb723024614162e3",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "An empty narrow alleyway lined with traditional walls and utility poles.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/c914367e76df647ae042dd1d362f4abfd3cf773f.jpg?1677267717",
+"source": "Shikimori",
+"h": "d7d37b13191e3218",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Takeshi Gouda",
+"Suneo Honekawa"
+],
+"what": "Takeshi and Suneo look sternly toward the side.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/8a16ff0fb84d7ee660f4fe214fa82bb89a8a471b.jpg?1677267717",
+"source": "Shikimori",
+"h": "32181931092d3bd3",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Doraemon",
+"Takeshi Gouda",
+"Suneo Honekawa"
+],
+"what": "Doraemon angrily grabs Takeshi by the collar while Suneo looks on.",
+"shot": "medium",
+"mood": "angry",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/961b5d6ac3d110947b0d360a6588ac286b694b22.jpg?1677267718",
+"source": "Shikimori",
+"h": "8d8d3d3d1d1919b9",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Nobita Nobi"
+],
+"what": "Nobita stands outside ringing a doorbell at a house entrance.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.85,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/60146f40541f1627aff211a4850e1916137119b6.jpg?1677267718",
+"source": "Shikimori",
+"h": "9179491869281e1e",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A man in a green robe speaks while looking surprised.",
+"shot": "medium",
+"mood": "surprised",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/fa25244ffce9be8a25764a1b70d9b47fd4a25d16.jpg?1677267718",
+"source": "Shikimori",
+"h": "d9fd4d5dcd5e63bb",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A man in a green robe sits on the tatami floor holding a small object.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Doraemon",
+"Nobita Nobi",
+"Shizuka Minamoto",
+"Suneo Honekawa",
+"Takeshi Gouda",
+"Dorami"
+],
+"episodes": [
+947
+],
+"general": true,
+"next": 31,
+"updated": "2026-12-29T15:43:13Z"
+}

@@ -1002,6 +1002,16 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "Doraemon (2005)",
+      "aliases": [],
+      "anilist_id": 8687,
+      "knowledge_file": "doraemon_2005.jsonl",
+      "id_prefix": "DOR",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

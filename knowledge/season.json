@@ -85,7 +85,7 @@
         "episode": 13,
         "thread": "[Spoilers] Black Clover 2nd Season - Episode 13 Discussion",
         "replies": 13,
-        "views": 720,
+        "views": 721,
         "top": [
           "I was waiting for Lucius to appear! Overall, I think Season 2 was amazing. It had some of my favorite moments (Magna vs Dante, amazing fight.) And I can't wait for the Final Season",
           "Amazing episode and overall a great season, Honestly as much as I expected it, I did not think the cliffhanger was going to be that crazy (as someone that have NOT read the manga)",
@@ -267,7 +267,7 @@
         "episode": 12,
         "thread": "[Spoilers] Firefly Wedding - Episode 12 Discussion ",
         "replies": 13,
-        "views": 484,
+        "views": 486,
         "top": [
           "I watched the episode after all holiday celebrations had been taken care of. Pretty good episode overall. I can definitely understand people not wanting to follow the rest of the s",
           "i'm still sticking with the show cuz i love bonkers yandere characters but i was pretty surprised by kotaro's sudden change of heart... like how does bro go from completely obsesse",
@@ -327,7 +327,7 @@
         "episode": 12,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 12 Discussion",
         "replies": 18,
-        "views": 922,
+        "views": 925,
         "top": [
           "It was nice man. Really want a season 2 announcement already.",
           "Very nice finish to the season. I loved the art shift when Ume and Hisako were walking together - it was like her whole world went bright and festive for a bit there. And it was ni",
@@ -450,7 +450,7 @@
         "episode": 12,
         "thread": "[Spoilers] Blue Box Season 2 – Episode 12 Discussion [FINAL]\n",
         "replies": 4,
-        "views": 295,
+        "views": 296,
         "top": [
           "It’s great to see Taiki win the tournament and humble Sazikawa, who were way too overconfident about taking the game. They’ve set up some interesting new characters for Season 3. I",
           "What a beautiful beating that presumptuous Sajikawa had. Taiki's determination snatched that sucker grin from him, replacing it with that of astonishment. After winning the tournam",
@@ -565,7 +565,7 @@
         "episode": 13,
         "thread": "[Spoilers] Tokyo Revengers: War of the Three Titans Arc - Episode 13 Discussion ",
         "replies": 5,
-        "views": 177,
+        "views": 178,
         "top": [
           "and here i was thinking, i was watching a random old episode and blaming the sources i got it from",
           "weird end to the season ngl crazy cliffhanger see you in 10 years for s5",
@@ -1940,8 +1940,14 @@
       "last_episode": 947,
       "last_aired_at": 1798272000,
       "finale": false,
-      "told_episode": null,
-      "latest_facts": 0,
+      "told_episode": 947,
+      "latest_facts": 4,
+      "beats": [
+        "Episode 947 release is listed",
+        "This episode follows episode 946",
+        "The next episode is scheduled",
+        "The 2005 series is described as a new production"
+      ],
       "adaptation": null
     }
   ],
@@ -4439,7 +4445,7 @@
       "show": "Holo no Graffiti",
       "episode": 398,
       "aired_at": 1798362000,
-      "tried_at": "2026-12-29T06:40:27+00:00",
+      "tried_at": "2026-12-29T15:40:22+00:00",
       "searched_at": "2026-12-28T15:40:53+00:00",
       "searches": 2,
       "search_result": "no page that names this episode"
@@ -4698,9 +4704,32 @@
       "episode": 11,
       "aired_at": 1797691500,
       "tried_at": "2026-12-29T09:40:39+00:00"
+    },
+    "8687:947": {
+      "show": "Doraemon (2005)",
+      "episode": 947,
+      "aired_at": 1798272000,
+      "tried_at": "2026-12-29T15:40:22+00:00",
+      "searched_at": "2026-12-29T15:40:22+00:00",
+      "searches": 1,
+      "search_result": "found: releasetime.io (found by Exa)",
+      "facts": [
+        "DOR-001",
+        "DOR-002",
+        "DOR-003",
+        "DOR-004"
+      ],
+      "url": "https://releasetime.io/anime/doraemon-2005/episode-947-release-time",
+      "source": "releasetime.io (found by Exa)"
+    },
+    "8687:946": {
+      "show": "Doraemon (2005)",
+      "episode": 946,
+      "aired_at": 1797667200,
+      "tried_at": "2026-12-29T15:40:22+00:00"
     }
   },
-  "updated_at": "2026-12-29T15:08:14+00:00",
+  "updated_at": "2026-12-29T15:40:22+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -5691,7 +5720,7 @@
     "207329:12": {
       "show": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
       "episode": 12,
-      "tried_at": "2026-12-29T00:40:23+00:00",
+      "tried_at": "2026-12-29T15:40:22+00:00",
       "searched_at": "2026-12-24T03:40:25+00:00",
       "searches": 2,
       "facts": [
@@ -5776,7 +5805,7 @@
       "episode": 26,
       "searched_at": "2026-12-26T06:40:48+00:00",
       "searches": 2,
-      "tried_at": "2026-12-29T00:40:23+00:00"
+      "tried_at": "2026-12-29T15:40:22+00:00"
     },
     "212503:12": {
       "show": "The Iceblade Sorcerer Shall Rule the World II",
@@ -5898,7 +5927,7 @@
     "189123:12": {
       "show": "Blue Box Season 2",
       "episode": 12,
-      "tried_at": "2026-12-29T02:47:57+00:00",
+      "tried_at": "2026-12-29T15:40:22+00:00",
       "searched_at": "2026-12-29T12:40:26+00:00",
       "searches": 2,
       "facts": [
@@ -5944,7 +5973,7 @@
     "205896:12": {
       "show": "Full Clearing Another World under a Goddess with Zero Believers",
       "episode": 12,
-      "tried_at": "2026-12-29T00:40:23+00:00",
+      "tried_at": "2026-12-29T15:40:22+00:00",
       "searched_at": "2026-12-29T07:25:13+00:00",
       "searches": 2,
       "facts": [],
@@ -6014,22 +6043,33 @@
       "tried_at": "2026-12-29T07:25:13+00:00",
       "searched_at": "2026-12-28T18:40:39+00:00",
       "searches": 1
+    },
+    "8687:947": {
+      "show": "Doraemon (2005)",
+      "episode": 947,
+      "tried_at": "2026-12-29T15:40:22+00:00",
+      "searched_at": "2026-12-29T15:40:22+00:00",
+      "searches": 1
     }
   },
   "last_run": {
-    "at": "2026-12-29T15:08:14+00:00",
-    "only": "PSYREN",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-29T15:40:22+00:00",
+    "only": null,
+    "ingested": {
+      "Doraemon (2005) ep 947": 4
+    },
+    "searched": [
+      "Doraemon (2005) ep 947: 4 facts from releasetime.io (found by Exa)"
+    ],
     "search_budget": {
       "day": "2026-12-29",
-      "used": 6
+      "used": 8
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-29",
-    "used": 6
+    "used": 8
   },
   "bridges": {
     "updated_at": "2026-12-29T12:40:26+00:00",

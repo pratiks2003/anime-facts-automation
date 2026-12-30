@@ -2585,6 +2585,168 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p96",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000033/block/00000106/00000143.jpg",
+"source": "Official site",
+"h": "8d8e3e3033131818",
+"label": "",
+"episode": 13,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Nagisa Natsunagi"
+],
+"what": "Nagisa Natsunagi lies asleep with her eyes closed.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p97",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000033/block/00000106/00000144.jpg",
+"source": "Official site",
+"h": "7c6ce8e0f07078f0",
+"label": "",
+"episode": 13,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Siesta looks sideways with a gentle expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p98",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000033/block/00000106/00000145.jpg",
+"source": "Official site",
+"h": "6674783977677363",
+"label": "",
+"episode": 13,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Kimihiko Kimizuka"
+],
+"what": "Kimihiko Kimizuka points a handgun forward with a serious look.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p99",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000033/block/00000106/00000146.jpg",
+"source": "Official site",
+"h": "f0f0707570706560",
+"label": "",
+"episode": 13,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Siesta"
+],
+"what": "Siesta stares forward intensely in her maid outfit.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p100",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000033/block/00000106/00000147.jpg",
+"source": "Official site",
+"h": "8080c0c0c1c0e0e0",
+"label": "",
+"episode": 13,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Yui Saikawa"
+],
+"what": "Yui Saikawa touches her ear with a serious expression.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p101",
+"url": "https://tanmoshi-anime.jp/Season2/core_sys/images/contents/00000033/block/00000106/00000148.jpg",
+"source": "Official site",
+"h": "f8fcfcfcf4fcdcdc",
+"label": "",
+"episode": 13,
+"size": [
+1500,
+844
+],
+"colour": false,
+"who": [
+"Charlotte Arisaka Anderson"
+],
+"what": "Charlotte Arisaka Anderson looks forward with a determined expression.",
+"shot": "close-up",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -2598,9 +2760,10 @@
 "episodes": [
 10,
 11,
-12
+12,
+13
 ],
 "general": true,
-"next": 96,
-"updated": "2026-12-23T15:44:29Z"
+"next": 102,
+"updated": "2026-12-30T15:43:00Z"
 }

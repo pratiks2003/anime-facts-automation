@@ -267,7 +267,7 @@
         "episode": 12,
         "thread": "[Spoilers] Firefly Wedding - Episode 12 Discussion ",
         "replies": 13,
-        "views": 518,
+        "views": 519,
         "top": [
           "I watched the episode after all holiday celebrations had been taken care of. Pretty good episode overall. I can definitely understand people not wanting to follow the rest of the s",
           "Really nice ep! I hope season 2 will be as good as this one bc it was peak yandere 👌 maybe the animators will take liberties with the end of the story ^^ 🤞",
@@ -327,7 +327,7 @@
         "episode": 12,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 12 Discussion",
         "replies": 18,
-        "views": 1005,
+        "views": 1008,
         "top": [
           "It was nice man. Really want a season 2 announcement already.",
           "Very nice finish to the season. I loved the art shift when Ume and Hisako were walking together - it was like her whole world went bright and festive for a bit there. And it was ni",
@@ -442,7 +442,7 @@
         "episode": 13,
         "thread": "[Spoilers] The Ramparts of Ice Season 2 – Episode 13 Discussion",
         "replies": 27,
-        "views": 1018,
+        "views": 1019,
         "top": [
           "So much warmth in today's episode <33 I'm glad Agasawa sensei got both her works to be adapted so wonderfully! Will miss the characters dearly ( ,_,)",
           "Koucha Agasawa really knows how to write good characters with satisfying emotional and romantic closure. Confrontation with family felt a little rushed but overall great developmen",
@@ -708,7 +708,7 @@
         "episode": 12,
         "thread": "[Spoilers] Dragon Ball Super: Beerus - Episode 12 Discussion",
         "replies": 2,
-        "views": 133,
+        "views": 134,
         "top": [
           "I really loved the original episode, I have a really soft spot for it since it was the first piece of Dragon Ball Super I had ever watched bck then. However I think this new versio"
         ]
@@ -763,7 +763,7 @@
         "episode": 12,
         "thread": "[Spoilers] Full Clearing Another World under a Goddess with Zero Believers - Episode 12 Discussion",
         "replies": 8,
-        "views": 179,
+        "views": 180,
         "top": [
           "They made it kinda clear that Sofia also has a skill akin to calm mind, which she seems to have on most of the time. Makoto does not have it on nearly as much mostly because he kno",
           "The tension between Makato and Sofia makes for a great ending.",
@@ -868,15 +868,15 @@
       "last_episode": 13,
       "last_aired_at": 1798633800,
       "finale": true,
-      "told_episode": 12,
+      "told_episode": 13,
       "latest_facts": 6,
       "beats": [
-        "Hel appears in Nagisa's body",
-        "Hel's life is tied to Alicia's heart",
-        "A flashback reframes Hel's past",
-        "Hel and Siesta join forces against Betelgeuse",
-        "Hel rejects Seed and dies with him",
-        "Siesta survives, but Nagisa remains asleep"
+        "Kimihiko and Siesta seek a way to wake Nagisa",
+        "The Inventor fails and Scarlet becomes the next lead",
+        "The Tuner council confronts them about changing the future",
+        "Siesta resigns and names Nagisa as her successor",
+        "Kimihiko and Siesta share a quiet date and confess their feelings",
+        "Siesta disappears by morning"
       ],
       "adaptation": null
     },
@@ -4507,10 +4507,23 @@
       "show": "The Detective Is Already Dead Season 2",
       "episode": 13,
       "aired_at": 1798633800,
-      "tried_at": "2026-12-30T12:40:24+00:00"
+      "tried_at": "2026-12-30T12:40:24+00:00",
+      "searched_at": "2026-12-30T15:40:28+00:00",
+      "searches": 1,
+      "search_result": "found: vviptimes.com (found by Exa)",
+      "facts": [
+        "TDIA-059",
+        "TDIA-060",
+        "TDIA-061",
+        "TDIA-062",
+        "TDIA-063",
+        "TDIA-064"
+      ],
+      "url": "https://vviptimes.com/detective-is-already-dead-season-2-episode-13-release-time-recap/",
+      "source": "vviptimes.com (found by Exa)"
     }
   },
-  "updated_at": "2026-12-30T15:08:47+00:00",
+  "updated_at": "2026-12-30T15:40:28+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -5556,7 +5569,7 @@
     "176314:12": {
       "show": "Sasaki and Peeps Season 2",
       "episode": 12,
-      "tried_at": "2026-12-30T00:40:29+00:00",
+      "tried_at": "2026-12-30T15:40:28+00:00",
       "searched_at": "2026-12-25T03:40:21+00:00",
       "searches": 2,
       "facts": [
@@ -5593,14 +5606,14 @@
     "212503:12": {
       "show": "The Iceblade Sorcerer Shall Rule the World II",
       "episode": 12,
-      "tried_at": "2026-12-29T23:47:30+00:00",
+      "tried_at": "2026-12-30T15:40:28+00:00",
       "searched_at": "2026-12-26T03:40:24+00:00",
       "searches": 2
     },
     "203275:9": {
       "show": "Devils' Crest",
       "episode": 9,
-      "tried_at": "2026-12-30T00:40:29+00:00",
+      "tried_at": "2026-12-30T15:40:28+00:00",
       "searched_at": "2026-12-26T17:45:26+00:00",
       "searches": 2,
       "facts": [],
@@ -5687,7 +5700,7 @@
     "199007:12": {
       "show": "#I'm Looking For a Zombie",
       "episode": 12,
-      "tried_at": "2026-12-30T00:40:29+00:00",
+      "tried_at": "2026-12-30T15:40:28+00:00",
       "searched_at": "2026-12-28T03:40:29+00:00",
       "searches": 2
     },
@@ -5734,7 +5747,7 @@
     "213657:12": {
       "show": "Mission: Yozakura Family Season 2 Part 2",
       "episode": 12,
-      "tried_at": "2026-12-29T23:47:30+00:00",
+      "tried_at": "2026-12-30T15:40:28+00:00",
       "searched_at": "2026-12-28T21:40:29+00:00",
       "searches": 2,
       "facts": [],
@@ -5830,9 +5843,9 @@
     "8687:947": {
       "show": "Doraemon (2005)",
       "episode": 947,
-      "tried_at": "2026-12-30T03:40:24+00:00",
-      "searched_at": "2026-12-29T15:40:22+00:00",
-      "searches": 1
+      "tried_at": "2026-12-30T15:40:28+00:00",
+      "searched_at": "2026-12-30T15:40:28+00:00",
+      "searches": 2
     },
     "152677:13": {
       "show": "The Detective Is Already Dead Season 2",
@@ -5841,19 +5854,23 @@
     }
   },
   "last_run": {
-    "at": "2026-12-30T15:08:47+00:00",
-    "only": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
-    "ingested": {},
-    "searched": [],
+    "at": "2026-12-30T15:40:28+00:00",
+    "only": null,
+    "ingested": {
+      "The Detective Is Already Dead Season 2 ep 13": 6
+    },
+    "searched": [
+      "The Detective Is Already Dead Season 2 ep 13: 6 facts from vviptimes.com (found by Exa)"
+    ],
     "search_budget": {
       "day": "2026-12-30",
-      "used": 1
+      "used": 3
     },
     "errors": []
   },
   "search_budget": {
     "day": "2026-12-30",
-    "used": 1
+    "used": 3
   },
   "bridges": {
     "updated_at": "2026-12-30T09:40:24+00:00",

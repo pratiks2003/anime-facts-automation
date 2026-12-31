@@ -1,0 +1,200 @@
+{
+  "anime": "One Piece",
+  "from": "Bartolomeo",
+  "to": "Monkey D. Luffy",
+  "episode": null,
+  "fetched_at": "2026-12-31T15:23:12.280073+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Bartolomeo",
+        "voice": [
+          {
+            "point": "He speaks in a crude, taunting way and needles crowds and opponents without caring if they hate him.",
+            "evidence": "He is also very provocative, as Bartolomeo not only taunts the crowd with his shenanigans, but also mocks his opponents, usually in a nonchalant manner.",
+            "page": 1
+          },
+          {
+            "point": "He says bluntly that public approval means nothing to him.",
+            "evidence": "bluntly having stated to Dagama that popularity among an audience of jackasses is the least of his concerns.",
+            "page": 1
+          },
+          {
+            "point": "Around Luffy, his swagger breaks. He gets shy, screams, cries, and uses hero-worship language.",
+            "evidence": "Bartolomeo has been shown to get easily excited when he sees the people he idolizes as when he saw Roronoa Zoro, he burst into tears out of joy.",
+            "page": 1
+          },
+          {
+            "point": "He has a distinct verbal tic at the end of sentences.",
+            "evidence": "Bartolomeo has a distinct speech style, ending his sentences with \"-dabe\", a copula originating from northeast Japan dialects",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "Luffy's survival at Loguetown changed his life and pushed him from mob boss to pirate.",
+            "evidence": "Bartolomeo was inspired to become a pirate after witnessing Monkey D. Luffy's failed execution in Loguetown.",
+            "page": 1
+          },
+          {
+            "point": "He wants to serve Luffy's dream rather than chase only his own.",
+            "evidence": "Later on, his dreams changed after he saw Luffy at Loguetown and he decided to help Luffy become the Pirate King.",
+            "page": 5
+          },
+          {
+            "point": "He is fiercely loyal to his own people and reacts with violence when they are hurt.",
+            "evidence": "Bartolomeo seems to care for his crew, as he violently beat up Vice Admiral Maynard for what he did to Gambia.",
+            "page": 1
+          },
+          {
+            "point": "He lives with low regard for most people, but keeps a code about friends made in battle.",
+            "evidence": "Bartolomeo stated that those who fought together are friends and he would not let a friend die without helping.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He is overwhelmed by devotion to Luffy and can barely handle meeting him face to face.",
+            "evidence": "Bartolomeo also expressed shyness towards Luffy as he hesitated to speak to him face to face.",
+            "page": 1
+          },
+          {
+            "point": "He wants Luffy's respect so badly that he entered the tournament to bring him the prize.",
+            "evidence": "It has been revealed that he only entered the tournament in order to win the Mera Mera no Mi and give it to Luffy, thus gaining his respect.",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Monkey D. Luffy",
+        "voice": [
+          {
+            "point": "He talks in a simple, direct way and often cuts through confusion to the one thing that matters.",
+            "evidence": "because he views the world in a straightforward and simple manner, he is occasionally the only person who can see past the events and see what should be done.",
+            "page": 4
+          },
+          {
+            "point": "He frames life and goals in terms of freedom.",
+            "evidence": "He believes that being the Pirate King means having the most freedom in the world.",
+            "page": 2
+          },
+          {
+            "point": "He is lightheaded and funny in everyday moments, often reacting with childlike wonder.",
+            "evidence": "At first glance, Luffy does not appear to be very intelligent, often seeing things in childish manner and can easily be amazed by the simplest things.",
+            "page": 4
+          }
+        ],
+        "core": [
+          {
+            "point": "He is driven by becoming Pirate King and by a dream he keeps close.",
+            "evidence": "He pursues the legendary treasure of the late Gol D. Roger in order to become the new Pirate King and reach a further, untold dream",
+            "page": 2
+          },
+          {
+            "point": "He values friends over prizes and status.",
+            "evidence": "Luffy replies that his friends are more important.",
+            "page": 5
+          },
+          {
+            "point": "He will fight any power that stands in his way or harms his people.",
+            "evidence": "he has an unstoppable sense of determination, optimism and commitment and will do anything to stand up for his friends and comrades.",
+            "page": 4
+          },
+          {
+            "point": "His fear rarely shows, except around his grandfather.",
+            "evidence": "His only display of true fear is towards his grandfather, to the point that he does not fight back and is intimidated at the mere mention of him.",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He may not say it plainly, but his choices show that people matter more to him than powerful rewards.",
+            "evidence": "Bartolomeo asks Luffy why he would give up winning the Mera Mera devil fruit to which Luffy replies that his friends are more important.",
+            "page": 5
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Bartolomeo's bond to Luffy begins at Loguetown, when he sees Luffy survive the execution stand.",
+          "evidence": "Bartolomeo was inspired to become a pirate after witnessing Monkey D. Luffy's failed execution in Loguetown.",
+          "page": 1
+        },
+        {
+          "point": "They meet in Dressrosa while both are gladiators in the Corrida Colosseum.",
+          "evidence": "Bartolomeo encountered Luffy on Dressrosa two years later while they were both competing as gladiators in the Corrida Colosseum",
+          "page": 1
+        },
+        {
+          "point": "In Dressrosa, Luffy tells Bartolomeo he will drop the prize because his friends matter more.",
+          "evidence": "Bartolomeo asks Luffy why he would give up winning the Mera Mera devil fruit to which Luffy replies that his friends are more important.",
+          "page": 5
+        },
+        {
+          "point": "Bartolomeo helps Luffy and the Straw Hats bring down Doflamingo in Dressrosa.",
+          "evidence": "assisted the Straw Hat Pirates in overthrowing Donquixote Doflamingo.",
+          "page": 1
+        },
+        {
+          "point": "After Dressrosa, Bartolomeo pledges himself and his crew to Luffy.",
+          "evidence": "Before the Straw Hats leave, Bartolomeo pleads his allegiance to them.",
+          "page": 5
+        }
+      ],
+      "views": [
+        {
+          "point": "Bartolomeo sees Luffy as a hero and almost an object of worship.",
+          "evidence": "Bartolomeo became a massive fan of Luffy's and views him as his hero, even to the point of practically worshiping him.",
+          "page": 1
+        },
+        {
+          "point": "Bartolomeo sees protecting Luffy's name as personal duty and attacks people who mock him.",
+          "evidence": "His respect for Luffy is so deep that he would get angry and attack anyone who would mock Luffy",
+          "page": 1
+        },
+        {
+          "point": "Luffy shows Bartolomeo what kind of man he is by choosing friends over power.",
+          "evidence": "Luffy replies that his friends are more important.",
+          "page": 5
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out material tied to later arcs or unclear timing, including the Red Hair Pirates clash, ship destruction, unknown status, later adventures, and any facts not clearly shown before a null-bounded older anime point."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://onepiece.fandom.com/wiki/Bartolomeo",
+      "title": "Bartolomeo (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://onepiece.fandom.com/wiki/Monkey_D._Luffy",
+      "title": "Monkey D. Luffy (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Bartolomeo",
+      "title": "Bartolomeo (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Monkey%20D.%20Luffy",
+      "title": "Luffy Monkey (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://wiki.sportskeeda.com/one-piece/bartolomeo-one-piece",
+      "title": "Who is Bartolomeo in One Piece?"
+    },
+    {
+      "n": 6,
+      "url": "https://daddyjim.ai/one-piece/group/Barto-Club",
+      "title": "Barto Club | One Piece Wiki | Daddy Jim Headquarters"
+    }
+  ]
+}

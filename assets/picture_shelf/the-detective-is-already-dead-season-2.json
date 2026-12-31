@@ -2747,6 +2747,332 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p102",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/1/1f/Stephen_LN.jpg/revision/latest?cb=20210521181303",
+"source": "Fan wiki",
+"h": "13794f072361c1c1",
+"label": "Steven Bluefield",
+"episode": null,
+"size": [
+510,
+1470
+],
+"colour": true,
+"who": [
+"Steven Bluefield"
+],
+"what": "A close-up view of a person wearing a white jacket and a dark patterned tie.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p103",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/5/5d/Scarlet_LN.jpg/revision/latest?cb=20260901013203",
+"source": "Fan wiki",
+"h": "9998909191958787",
+"label": "Scarlet",
+"episode": null,
+"size": [
+1200,
+1200
+],
+"colour": true,
+"who": [
+"Scarlet"
+],
+"what": "A close-up portrait of a light-haired smiling character with golden eyes and a red bow.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p104",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/6/61/Slider_Light_Novel.jpg/revision/latest?cb=20210414191134",
+"source": "Fan wiki",
+"h": "b07535313030343c",
+"label": "Tuners",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Tuners",
+"Siesta"
+],
+"what": "Siesta extends her hand towards Kimihiko Kimizuka against a bright background.",
+"shot": "medium",
+"mood": "nostalgic",
+"period": "",
+"quality": "",
+"focus": [
+0.3,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p105",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/1/12/Hel_V5.png/revision/latest?cb=20220327062110",
+"source": "Fan wiki",
+"h": "051b13110d070707",
+"label": "Hel",
+"episode": null,
+"size": [
+1416,
+2136
+],
+"colour": true,
+"who": [
+"Hel"
+],
+"what": "Hel looks forward with a serious expression, wearing a dark cap and jacket.",
+"shot": "close-up",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p106",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/a/a5/Hel.jpg/revision/latest?cb=20211030085535",
+"source": "Fan wiki",
+"h": "fbb77373b16de8eb",
+"label": "Hel",
+"episode": null,
+"size": [
+806,
+806
+],
+"colour": true,
+"who": [
+"Hel"
+],
+"what": "Hel stands in her military-style uniform with a red cap against a glowing background.",
+"shot": "medium",
+"mood": "determined",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p107",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/0/05/Img_comicLM02.jpg/revision/latest?cb=20211012123650",
+"source": "Fan wiki",
+"h": "1a5b5836357355cc",
+"label": "Hel",
+"episode": null,
+"size": [
+1512,
+2148
+],
+"colour": true,
+"who": [
+"Hel",
+"Siesta"
+],
+"what": "Siesta and Hel appear on a book cover illustration with text overlays.",
+"shot": "group",
+"mood": "dramatic",
+"period": "",
+"quality": "cover",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p108",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/3/3b/Tantei_V2-08.jpg/revision/latest?cb=20210524230434",
+"source": "Fan wiki",
+"h": "b3321b3ba93c3c39",
+"label": "Hel",
+"episode": null,
+"size": [
+1443,
+2048
+],
+"colour": false,
+"who": [
+"Hel"
+],
+"what": "A manga panel showing a dynamic action shot with a character's intense gaze from underneath a hat.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true,
+"named": true
+},
+{
+"id": "p109",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/1/1e/Tantei_V3-08.jpg/revision/latest?cb=20210524231553",
+"source": "Fan wiki",
+"h": "1f6f67213100034f",
+"label": "Hel",
+"episode": null,
+"size": [
+1443,
+2048
+],
+"colour": false,
+"who": [
+"Hel"
+],
+"what": "A black and white manga panel depicting characters embracing closely.",
+"shot": "medium",
+"mood": "emotional",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p110",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/8/86/Tantei_V4-11.jpg/revision/latest?cb=20210624161433",
+"source": "Fan wiki",
+"h": "380e070787ddd191",
+"label": "Hel",
+"episode": null,
+"size": [
+1443,
+2048
+],
+"colour": false,
+"who": [
+"Hel"
+],
+"what": "A split-panel manga page showing different character angles and close expressions.",
+"shot": "medium",
+"mood": "dramatic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p111",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/8/84/Tantei_V5-06.jpg/revision/latest?cb=20210624162613",
+"source": "Fan wiki",
+"h": "e48c1c160e6c58d9",
+"label": "Hel",
+"episode": null,
+"size": [
+1443,
+2048
+],
+"colour": false,
+"who": [
+"Hel"
+],
+"what": "Hel holds out a sword in a dynamic, sweeping dark manga panel.",
+"shot": "action",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.7
+],
+"described": true,
+"named": true
+},
+{
+"id": "p112",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/6/67/Tantei_V5-07.jpg/revision/latest?cb=20210624162639",
+"source": "Fan wiki",
+"h": "cf070b0803969019",
+"label": "Hel",
+"episode": null,
+"size": [
+1443,
+2048
+],
+"colour": false,
+"who": [
+"Hel"
+],
+"what": "Hel embraces someone tightly in a dramatic black and white illustration.",
+"shot": "medium",
+"mood": "melancholic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p113",
+"url": "https://static.wikia.nocookie.net/the-detective-is-already-dead/images/a/af/Tantei_V4-13.jpg/revision/latest?cb=20210624161429",
+"source": "Fan wiki",
+"h": "e8f8e4aacc8e4f47",
+"label": "Seed",
+"episode": null,
+"size": [
+1443,
+2048
+],
+"colour": false,
+"who": [
+"Seed"
+],
+"what": "A long-haired character in detailed armor looking forward with a serious expression.",
+"shot": "medium",
+"mood": "grim",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -2755,7 +3081,13 @@
 "Kimihiko Kimizuka",
 "Yui Saikawa",
 "Charlotte Arisaka Anderson",
-"Alicia"
+"Alicia",
+"Steven Bluefield",
+"Scarlet",
+"Tuners",
+"Hel",
+"Betelgeuse",
+"Seed"
 ],
 "episodes": [
 10,
@@ -2764,6 +3096,6 @@
 13
 ],
 "general": true,
-"next": 102,
-"updated": "2026-12-30T15:43:00Z"
+"next": 114,
+"updated": "2026-12-31T02:54:52Z"
 }

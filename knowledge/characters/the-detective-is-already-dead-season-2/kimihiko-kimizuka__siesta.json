@@ -1,0 +1,160 @@
+{
+  "anime": "The Detective Is Already Dead Season 2",
+  "from": "Kimihiko Kimizuka",
+  "to": "Siesta",
+  "episode": 13,
+  "fetched_at": "2026-12-31T02:54:52.394159+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Kimihiko Kimizuka",
+        "voice": [],
+        "core": [
+          {
+            "point": "He tries to live quietly after Siesta, aiming for an ordinary, low-energy life until a new request pulls him back in.",
+            "evidence": "After Siesta died, he wanted to start living a lethargic life. Until he receives a request from Nagisa Natsunagi.",
+            "page": 1
+          },
+          {
+            "point": "Trouble follows him, so he stays clear-headed in danger and functions well under pressure.",
+            "evidence": "Kimihiko is known to be a magnet for trouble and because of this, he's able to think things clearly even in the most perilous of situations.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "Their bond still weighs on him after her death, and the story frames it as complicated rather than settled.",
+            "evidence": "Even the finale of the anime reinforced the complicated relationship between Kimihiko and Siesta.",
+            "page": 4
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Siesta",
+        "voice": [
+          {
+            "point": "She presents herself with a formal title and speaks from a position of authority.",
+            "evidence": "She calls herself the Great Detective.",
+            "page": 3
+          },
+          {
+            "point": "She keeps a calm, professional front, as if she can see the answer before others do.",
+            "evidence": "Siesta is an enigmatic and brilliant master detective characterized by her calm composure and extraordinary intellect, often claiming to solve cases before they even begin.",
+            "page": 2
+          },
+          {
+            "point": "She needles Kimihiko with dry wit and playful teasing.",
+            "evidence": "she also possesses a teasing and playful side, frequently using dry wit to provoke her sidekick, Kimihiko.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "She is driven by detective work and by protecting the client above all.",
+            "evidence": "Siesta was someone who believed in protecting the interests of her clients.",
+            "page": 2
+          },
+          {
+            "point": "She is defined by secrecy and unanswered facts, even at the level of identity.",
+            "evidence": "Her real name, age, and nationality are unknown.",
+            "page": 2
+          },
+          {
+            "point": "She accepted death and wanted what she built to continue after her.",
+            "evidence": "Siesta also explains that she had accepted her death and wanted to ensure that her legacy would continue.",
+            "page": 4
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "She chose Kimihiko as her assistant and kept him close for years, which suggests trust she does not state plainly.",
+            "evidence": "She took Kimihiko Kimizuka as her assistant four years prior to the main story.",
+            "page": 2
+          }
+        ],
+        "quotes": [
+          {
+            "point": "She calls herself the Great Detective.",
+            "evidence": "She calls herself the Great Detective.",
+            "page": 3
+          }
+        ]
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "She is the one who takes him on as her assistant four years before the main story.",
+          "evidence": "She took Kimihiko Kimizuka as her assistant four years prior to the main story.",
+          "page": 2
+        },
+        {
+          "point": "They spend years together traveling, solving cases, and fighting SPES.",
+          "evidence": "Kimihiko became her assistant, and together they spent three years traveling the world, solving cases, and fighting an underground organization called SPES.",
+          "page": 5
+        },
+        {
+          "point": "Their partnership ends when Siesta dies during a mission.",
+          "evidence": "However, their partnership came to a sudden end when Siesta died during a dangerous mission.",
+          "page": 5
+        },
+        {
+          "point": "Season 1 ties Nagisa to Siesta through her heart and brings Siesta's consciousness back through Nagisa's body.",
+          "evidence": "Just when it looked like hope was all lost, Siesta's consciousness surfaced through Nagisa's body.",
+          "page": 4
+        },
+        {
+          "point": "By the Season 1 finale, the anime still frames them as close partners, not a defined romance.",
+          "evidence": "the series depicts a close partnership between Kimihiko and Siesta, though their relationship remains that of detective and assistant.",
+          "page": 4
+        }
+      ],
+      "views": [
+        {
+          "point": "Siesta sees Kimihiko as her sidekick and the person she provokes with dry humor.",
+          "evidence": "she also possesses a teasing and playful side, frequently using dry wit to provoke her sidekick, Kimihiko.",
+          "page": 2
+        },
+        {
+          "point": "Kimihiko carries her loss and keeps being pulled by her legacy instead of escaping it.",
+          "evidence": "Driven by residual memories and Siesta's lingering legacy, Kimihiko and Nagisa are pulled back into the world of mysteries",
+          "page": 5
+        },
+        {
+          "point": "The anime presents their connection as unresolved and complicated.",
+          "evidence": "The biggest question heading into The Detective Is Already Dead Season 2 Episode 1 is how Kimihiko will deal with Siesta's continued presence.",
+          "page": 4
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later-arc wiki material and any details whose timing could not be verified before episode 13, including broader lore such as the Twelve Tuners and Seven Tools when not shown here as anime-safe context."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://the-detective-is-already-dead.fandom.com/wiki/Kimihiko_Kimizuka",
+      "title": "Kimihiko Kimizuka (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://the-detective-is-already-dead.fandom.com/wiki/Siesta",
+      "title": "Siesta (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Siesta",
+      "title": "Siesta (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://www.soapcentral.com/anime/the-detective-is-already-dead-season-2-episode-1-release-date-everything-need-know",
+      "title": "The Detective Is Already Dead Season 2 Episode 1: Release date and everything we need to know"
+    },
+    {
+      "n": 5,
+      "url": "https://www.facebook.com/rana.gope.5201/posts/anime-name-the-detective-is-already-dead-episodes-12-episodes-season-2-imdb-rati/1629751095518926",
+      "title": "Raja Gope on Facebook: \"Anime Name: The Detective Is Already Dead ​Episodes: 12 Episodes (Season 2) ​IMDb Rating: 6.1 / 10 ​…\""
+    }
+  ]
+}

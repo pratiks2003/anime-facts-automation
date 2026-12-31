@@ -1,0 +1,858 @@
+{
+"anime": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/zRvOQb5Vic8/maxres1.jpg",
+"source": "AniList",
+"h": "3060603030338387",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A blonde-haired elf boy holds a book and looks forward with a serious expression.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Childhood",
+"quality": "",
+"focus": [
+0.52,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/zRvOQb5Vic8/maxres2.jpg",
+"source": "AniList",
+"h": "f0e0e8f1f2f0c4c4",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Minori"
+],
+"what": "Minori smiles warmly with a slight blush on her cheeks.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/zRvOQb5Vic8/maxres3.jpg",
+"source": "AniList",
+"h": "88848484844484c8",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Minori"
+],
+"what": "Minori appears with teary eyes over an overlaid Japanese subtitle line.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "text",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://shikimori.io/system/screenshots/original/40f31f1d54b490598b46ba3c41efed642eff1d1b.webp",
+"source": "Shikimori",
+"h": "e3e3e2f2f2f47068",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young elf boy with blonde hair in a green cloak looks intently forward with a slight frown.",
+"shot": "close-up",
+"mood": "serious",
+"period": "Childhood",
+"quality": "",
+"focus": [
+0.5,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/1204f40629bd7e4b7c20b84cfb9d72cabf28607f.webp",
+"source": "Shikimori",
+"h": "0080808080808008",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An elderly elf's hooded face is shown in close-up with a stern eye looking to the side.",
+"shot": "close-up",
+"mood": "tense",
+"period": "Childhood",
+"quality": "",
+"focus": [
+0.25,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/1188c1d790e1fd60c8a0adfe2264061c36a278d7.webp",
+"source": "Shikimori",
+"h": "4c6465e56366e2e3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An elderly hooded elf approaches a young blonde elf boy standing with two older elves on a wooden deck.",
+"shot": "medium",
+"mood": "calm",
+"period": "Childhood",
+"quality": "",
+"focus": [
+0.65,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/3300b6d25c7dedd8207313dab2ab0e511c3da9ed.webp",
+"source": "Shikimori",
+"h": "9a3333333333f0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An elderly hooded elf closes his eyes with a gentle expression, holding a white cloth.",
+"shot": "close-up",
+"mood": "calm",
+"period": "Childhood",
+"quality": "",
+"focus": [
+0.5,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/ee37125139bd24a543f23942d1e6fe094b3eec9f.webp",
+"source": "Shikimori",
+"h": "49cdcccccccccccc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Two adult elves stand side by side outside in front of greenery.",
+"shot": "medium",
+"mood": "calm",
+"period": "Childhood",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/1f6a6583d1d1b5cc8c65d2bae358dd7d83a50244.webp",
+"source": "Shikimori",
+"h": "d0e179384e8efcb1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An elderly elf stands on a wooden deck talking to a young blonde elf boy while another elf looks on.",
+"shot": "wide",
+"mood": "calm",
+"period": "Childhood",
+"quality": "",
+"focus": [
+0.3,
+0.55
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/0196d519460ec60abfb5183b6d39a184bb46466e.webp",
+"source": "Shikimori",
+"h": "8012e2a6b2b6b6d4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Character reference designs of the young blonde elf boy and the elderly hooded elf.",
+"shot": "group",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/ed17c34967fbe9dd7ee82274fded95774eadfbc9.webp",
+"source": "Shikimori",
+"h": "9e1f1b0f0d0e8b9b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A massive glowing tree stands at the center with magical golden rings of light surrounding it.",
+"shot": "setting",
+"mood": "triumphant",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/90d63624e52244e2356cbc1cb17c87f96fb21b3b.webp",
+"source": "Shikimori",
+"h": "070f0f06272b2e36",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A vast green forest surrounds a giant ancient tree under a bright sky with a faint rainbow.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/aa9cc14118bc4aa3e10b25b87115d438c75bb8fc.webp",
+"source": "Shikimori",
+"h": "3032c2c737139bce",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An elderly hooded elf stands leaning on a wooden staff in an open courtyard.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/7c022c0024f8e6f4492003bcc7e1754c2bf23b26.webp",
+"source": "Shikimori",
+"h": "8180c0c2332223c3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young blonde elf boy with a confident expression poses outdoors near a tree.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Youth",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/e836ed72431ff36759d75e078746a3695577e585.webp",
+"source": "Shikimori",
+"h": "c3d3c7c94b8df1f7",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young elf boy looks toward a traditional wooden building nestled in a lush forest.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/632ad22ae98c67a8da4f82575e6da4000ad919a8.webp",
+"source": "Shikimori",
+"h": "18d8dcdcccdc8ccc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young blonde elf boy stands proudly raising his fist in triumph before a large stone structure.",
+"shot": "medium",
+"mood": "triumphant",
+"period": "Youth",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/92ee8d4dd5b814011a2810c364e8b5f3a6e9e6e3.webp",
+"source": "Shikimori",
+"h": "33334e1434961707",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young blonde elf boy looks straight ahead with a determined expression against a green field background.",
+"shot": "close-up",
+"mood": "serious",
+"period": "Youth",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/905876f79b556445c1ff8e819321dfdf1ede2ec0.webp",
+"source": "Shikimori",
+"h": "73737373727c66e6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An elderly elf holds out an old metal key in the palm of his hand.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/2ecd959e372c5ed5839fe6c58474221fb80c6be2.webp",
+"source": "Shikimori",
+"h": "0312170c30e2e698",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A lone traveler walks along a massive tree branch bridging across a deep forest.",
+"shot": "wide",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/890e756e3e966e67090fd04d13b05f95f08b0939.webp",
+"source": "Shikimori",
+"h": "f8f8c0c094246080",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young blonde elf boy stands leaning against a tree overlooking a vast, misty forest landscape.",
+"shot": "wide",
+"mood": "calm",
+"period": "Youth",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/5615bbc0a3d55ad5977295196ca8b2fac6fd7a6c.webp",
+"source": "Shikimori",
+"h": "cc9cbcf4b4b1b8f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Gallius"
+],
+"what": "Gallius with glasses and a red cloak smiles softly while holding his hands together in a snowy forest setting.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/02a91aa8bcd725dc1c26ac924239cb8856d25085.webp",
+"source": "Shikimori",
+"h": "c0cccc6e4ec6860f",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young blonde elf boy casts a spell, creating a bright swirl of magical light in the woods.",
+"shot": "action",
+"mood": "triumphant",
+"period": "Youth",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/d08e366fed6412619961a837dc731d2cf7713d96.webp",
+"source": "Shikimori",
+"h": "b3f3733333d5cd4d",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Gallius"
+],
+"what": "Gallius with glasses smiles warmly in a close-up shot.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/2332048203d1b2092e6630c7f7b27b6622b613b5.webp",
+"source": "Shikimori",
+"h": "0f272e1eaa3c9c3c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Grillet"
+],
+"what": "A young blonde elf boy sits talking with Grillet who is lying down smiling in a grassy field.",
+"shot": "medium",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.6,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/745e307ce81f514848c825196ffe9e1ec0895a15.webp",
+"source": "Shikimori",
+"h": "60c1c36626260666",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young blonde elf boy smiles brightly with a cheerful expression.",
+"shot": "close-up",
+"mood": "happy",
+"period": "Youth",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/8717423e7033c5b8ea28cafac10f4afbbdd87574.webp",
+"source": "Shikimori",
+"h": "9f373d3c26c6e6e4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Grillet"
+],
+"what": "Grillet lies down on the grass looking upward with a relaxed, content smile.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/8fee37dd2c913a32acf02b4a81e0740dfc530aa1.webp",
+"source": "Shikimori",
+"h": "e0ea6c2d653138cc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Numerous old hardcover books are stacked haphazardly on a surface.",
+"shot": "object",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/3c78e6e1adcfae0a447474c1d9ef4d4bfef9f3de.webp",
+"source": "Shikimori",
+"h": "d8c8b89292ba94c1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An open ancient book displays illustrated pages with mystical glowing figures and symbols.",
+"shot": "object",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/e2622ca3de0b3cf3d694c066023929f85cfa9ebf.webp",
+"source": "Shikimori",
+"h": "d0c0c091e9f8d4c4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young elf boy stands in a forest facing a group of armed rough-looking men.",
+"shot": "medium",
+"mood": "tense",
+"period": "Youth",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/2470b9e371c9c81fbf5969af38cf374cdc893562.webp",
+"source": "Shikimori",
+"h": "dcdcfc6eecbdd5c8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A young blonde elf boy holds out his hand as a glowing golden magical circle forms in front of his palm.",
+"shot": "action",
+"mood": "tense",
+"period": "Youth",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/bd84eb7902d9386293fdfe9d8d789ab5f2f22581.webp",
+"source": "Shikimori",
+"h": "e0e0e0e0e0d8b8be",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Minori"
+],
+"what": "Minori looks exhausted and defeated with drooping eyes and a distressed expression.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/189afe1fd0affe1a41e69d3ff160bcba2232f54a.webp",
+"source": "Shikimori",
+"h": "e9fbf37371d1f1f8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A glowing green magical explosion or barrier bursts forth in a dark forest clearing.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/f8f73aec6654e3502b29ffe96f6921ea400f7c31.webp",
+"source": "Shikimori",
+"h": "e4e4c2e67674b0f0",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A glowing pink intricate magical circle is cast onto a dark surface or garment.",
+"shot": "object",
+"mood": "mysterious",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Minori",
+"Liese Klein",
+"Gallius",
+"Silpha",
+"Rahab",
+"Grillet"
+],
+"episodes": [
+1
+],
+"general": true,
+"next": 34,
+"updated": "2026-12-31T09:45:08Z"
+}

@@ -1012,6 +1012,19 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend",
+      "aliases": [
+        "Majutsu wo Kiwamete Tabi ni Deta Tensei Elf, Moteamashita Jumyou de Ikeru Densetsu to Naru",
+        "Tensei Elf ni Yoru 900-Nen no Yuukku Slow Life"
+      ],
+      "anilist_id": 202503,
+      "knowledge_file": "the_reincarnated_elf_left_on_a_journey_to_master_his_magic_and_with_his_extra_lifespan_became_a_living_legend.jsonl",
+      "id_prefix": "TREL",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

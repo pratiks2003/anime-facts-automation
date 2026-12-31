@@ -1,0 +1,99 @@
+{
+"anime": "MONOGATARI Series: OFF & MONSTER Season - Wazamonogatari: Karen Ogre",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/SJk6B_8NBx0/maxres2.jpg",
+"source": "AniList",
+"h": "959c94f4e024a6cd",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Karen Araragi"
+],
+"what": "Karen Araragi looks back over her shoulder while hiking with a backpack.",
+"shot": "medium",
+"mood": "calm",
+"period": "Wazamonogatari: Karen Ogre",
+"quality": "text",
+"focus": [
+0.56,
+0.15
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/SJk6B_8NBx0/maxres3.jpg",
+"source": "AniList",
+"h": "f0f0e0e4e8e8c8c8",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Karen Araragi"
+],
+"what": "Karen Araragi looks up from behind at glowing blue lights floating among the trees.",
+"shot": "wide",
+"mood": "wondrous",
+"period": "Wazamonogatari: Karen Ogre",
+"quality": "text",
+"focus": [
+0.5,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/SJk6B_8NBx0/maxresdefault.jpg",
+"source": "AniList",
+"h": "3333716969b31313",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Karen Araragi"
+],
+"what": "Karen Araragi smiles brightly with her mouth open and fang showing.",
+"shot": "close-up",
+"mood": "cheerful",
+"period": "Wazamonogatari: Karen Ogre",
+"quality": "text",
+"focus": [
+0.63,
+0.22
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Shinobu Oshino",
+"Karen Araragi",
+"Koyomi Araragi",
+"Tsukihi Araragi",
+"Yotsugi Ononoki"
+],
+"episodes": [
+1
+],
+"general": true,
+"next": 4,
+"updated": "2026-12-31T17:27:26Z"
+}

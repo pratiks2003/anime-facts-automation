@@ -1025,6 +1025,16 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "MONOGATARI Series: OFF & MONSTER Season - Wazamonogatari: Karen Ogre",
+      "aliases": [],
+      "anilist_id": 195448,
+      "knowledge_file": "monogatari_series_off_monster_season_wazamonogatari_karen_ogre.jsonl",
+      "id_prefix": "MSOM",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

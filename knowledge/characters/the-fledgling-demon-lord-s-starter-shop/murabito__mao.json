@@ -1,0 +1,106 @@
+{
+  "anime": "The Fledgling Demon Lord's Starter Shop",
+  "from": "Murabito",
+  "to": "Mao",
+  "episode": 1,
+  "fetched_at": "2027-01-01T15:19:26.201765+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Murabito",
+        "voice": [],
+        "core": [
+          {
+            "point": "He is trying to keep a once-legendary item shop alive in peacetime.",
+            "evidence": "that peace has left a legendary item shop struggling to survive. Everything changes when its owner, Murabito, meets a mysterious girl named Mao",
+            "page": 2
+          },
+          {
+            "point": "He joins a rebuilding effort with Mao and Ash after meeting Mao.",
+            "evidence": "Together, they try to rebuild the struggling shop!",
+            "page": 2
+          },
+          {
+            "point": "He crosses paths with Mao in a story framed around second chances after war.",
+            "evidence": "a charming post-war fantasy comedy about second chances.",
+            "page": 3
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      },
+      {
+        "name": "Mao",
+        "voice": [],
+        "core": [
+          {
+            "point": "She presents herself as the Demon Lord who was supposed to be dead for ten years.",
+            "evidence": "Mao, who claims to be the Demon Lord supposed to have died 10 years ago!",
+            "page": 3
+          },
+          {
+            "point": "She enters Murabito's life as a mystery that changes his situation.",
+            "evidence": "Everything changes when its owner, Murabito, meets a mysterious girl named Mao, who is actually the former Demon Lord",
+            "page": 2
+          },
+          {
+            "point": "She becomes part of the effort to rebuild the failing shop.",
+            "evidence": "Together, they try to rebuild the struggling shop!",
+            "page": 2
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Murabito meets Mao, and that meeting changes the course of the shop's story.",
+          "evidence": "Everything changes when its owner, Murabito, meets a mysterious girl named Mao",
+          "page": 2
+        },
+        {
+          "point": "They work together with Ash to rebuild the struggling item shop.",
+          "evidence": "Together, they try to rebuild the struggling shop!",
+          "page": 2
+        },
+        {
+          "point": "Their story starts when Murabito crosses paths with Mao in a peaceful post-war world.",
+          "evidence": "when struggling item shop owner Murabito crosses paths with Mao, who claims to be the Demon Lord supposed to have died 10 years ago!",
+          "page": 3
+        }
+      ],
+      "views": [
+        {
+          "point": "Murabito is positioned to see Mao first as a mysterious girl tied to a major reveal.",
+          "evidence": "meets a mysterious girl named Mao, who is actually the former Demon Lord",
+          "page": 2
+        },
+        {
+          "point": "Mao is framed in the story as someone whose arrival changes Murabito's life and work.",
+          "evidence": "Everything changes when its owner, Murabito, meets a mysterious girl named Mao",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "The provided pages are promo summaries, not episode-specific scene records, so I left out voice, direct quotes, and deeper feelings because the pages do not show what either character says or feels on screen by episode 1."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://anilist.co/search/characters?search=Mao",
+      "title": "Maomao (AniList)"
+    },
+    {
+      "n": 2,
+      "url": "https://www.instagram.com/reel/Dg6IEonC1eb",
+      "title": "Movie Guy on Instagram: \"The Fledgling Demon Lord's Starter Shop (Sudachi no Maoujou) Ten years after the Hero defeated the D…\""
+    },
+    {
+      "n": 3,
+      "url": "https://www.instagram.com/reel/DgsdGHpNC6q",
+      "title": "new_anime02 on Instagram: \"\"Sudachi no Maoujou\" (The Fledgling Demon Lord's Starter Shop) Main PV & January 4, 2027 Broadcast P…\""
+    }
+  ]
+}

@@ -9073,6 +9073,160 @@
     }
   },
   "thefledglingdemonlordsstartershop": {
+    "bangumi": {
+      "aliases": {
+        "136033": [
+          "マオ＝マオーウ",
+          "玛奥＝玛欧姆",
+          "女"
+        ],
+        "136034": [
+          "ムラビト",
+          "村人",
+          "男",
+          "18"
+        ],
+        "136035": [
+          "アッシュ",
+          "亚修",
+          "阿修、亚瑟",
+          "男",
+          "27"
+        ],
+        "229699": [
+          "ジャバラ",
+          "男"
+        ],
+        "231688": [
+          "クチモグラ",
+          "嘴鼹鼠"
+        ],
+        "231689": [
+          "村長",
+          "村长",
+          "男"
+        ],
+        "231692": [
+          "リラ"
+        ],
+        "231694": [
+          "シャリテ",
+          "女"
+        ],
+        "231700": [
+          "タチバナ",
+          "男"
+        ],
+        "231703": [
+          "アリス",
+          "爱丽丝",
+          "女"
+        ],
+        "231704": [
+          "仕立て屋さん",
+          "女"
+        ],
+        "231705": [
+          "カート先生",
+          "卡特先生",
+          "男"
+        ]
+      },
+      "at": "2027-01-01T15:22:20+00:00",
+      "characters": [
+        {
+          "id": 136033,
+          "image": "https://lain.bgm.tv/pic/crt/l/a3/31/136033_crt_V1t96.jpg",
+          "name": "マオ＝マオーウ",
+          "relation": "主角"
+        },
+        {
+          "id": 136034,
+          "image": "https://lain.bgm.tv/pic/crt/l/7b/5d/136034_crt_6ALVS.jpg",
+          "name": "ムラビト",
+          "relation": "主角"
+        },
+        {
+          "id": 136035,
+          "image": "https://lain.bgm.tv/pic/crt/l/cd/46/136035_crt_AQiIN.jpg",
+          "name": "アッシュ",
+          "relation": "主角"
+        },
+        {
+          "id": 229699,
+          "image": "https://lain.bgm.tv/pic/crt/l/d0/8e/229699_crt_r0zqQ.jpg",
+          "name": "ジャバラ",
+          "relation": "配角"
+        },
+        {
+          "id": 231688,
+          "image": "https://lain.bgm.tv/pic/crt/l/0f/50/231688_crt_hLGZ2.jpg",
+          "name": "クチモグラ",
+          "relation": "配角"
+        },
+        {
+          "id": 231689,
+          "image": "https://lain.bgm.tv/pic/crt/l/4a/f7/231689_crt_bqX4z.jpg",
+          "name": "村長",
+          "relation": "配角"
+        },
+        {
+          "id": 231692,
+          "image": "https://lain.bgm.tv/pic/crt/l/60/c8/231692_crt_Gsvvk.jpg",
+          "name": "リラ",
+          "relation": "配角"
+        },
+        {
+          "id": 231694,
+          "image": "https://lain.bgm.tv/pic/crt/l/46/ea/231694_crt_yMgGa.jpg",
+          "name": "シャリテ",
+          "relation": "配角"
+        },
+        {
+          "id": 231700,
+          "image": "https://lain.bgm.tv/pic/crt/l/e6/28/231700_crt_e2b2v.jpg",
+          "name": "タチバナ",
+          "relation": "配角"
+        },
+        {
+          "id": 231703,
+          "image": "https://lain.bgm.tv/pic/crt/l/a5/ba/231703_crt_uSE55.jpg",
+          "name": "アリス",
+          "relation": "闲角"
+        },
+        {
+          "id": 231704,
+          "image": "https://lain.bgm.tv/pic/crt/l/3a/12/231704_crt_c70A6.jpg",
+          "name": "仕立て屋さん",
+          "relation": "闲角"
+        },
+        {
+          "id": 231705,
+          "image": "https://lain.bgm.tv/pic/crt/l/95/10/231705_crt_nA1Zt.jpg",
+          "name": "カート先生",
+          "relation": "闲角"
+        },
+        {
+          "id": 231706,
+          "image": "https://lain.bgm.tv/pic/crt/l/68/b4/231706_crt_VhGt9.jpg",
+          "name": "農場長",
+          "relation": "闲角"
+        },
+        {
+          "id": 231707,
+          "image": "https://lain.bgm.tv/pic/crt/l/17/3a/231707_crt_6r6uV.jpg",
+          "name": "おかみさん",
+          "relation": "闲角"
+        },
+        {
+          "id": 231708,
+          "image": "https://lain.bgm.tv/pic/crt/l/ea/36/231708_crt_k9lTl.jpg",
+          "name": "ユーリス",
+          "relation": "闲角"
+        }
+      ],
+      "id": 663525
+    },
     "shikimori": {
       "at": "2027-01-01T09:41:58+00:00",
       "id": 64467,

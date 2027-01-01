@@ -2161,6 +2161,160 @@
 ],
 "described": true,
 "named": true
+},
+{
+"id": "p81",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000032/block/00000123/00000158.jpg",
+"source": "Official site",
+"h": "4f0f0f0f0e0d1713",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A bizarre blue fly-like monster with large red eyes hovering in the air.",
+"shot": "medium",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p82",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000032/block/00000123/00000159.jpg",
+"source": "Official site",
+"h": "1c1c3f3735319197",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A brown-haired boy looking intently to the right in profile outdoors.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p83",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000032/block/00000123/00000160.jpg",
+"source": "Official site",
+"h": "38393333ae0f1f1f",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "Magical glowing projectiles grazing against a tree trunk.",
+"shot": "action",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p84",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000032/block/00000123/00000161.jpg",
+"source": "Official site",
+"h": "2767676171f1f0c4",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [],
+"what": "A young brown-haired girl looking with a worried expression holding a staff.",
+"shot": "close-up",
+"mood": "sad",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p85",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000032/block/00000123/00000162.jpg",
+"source": "Official site",
+"h": "0d0d313131133333",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Sawa Ashihara"
+],
+"what": "Sawa Ashihara with glowing pink eyes and a dark purple hood looks forward defiantly.",
+"shot": "close-up",
+"mood": "intense",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p86",
+"url": "https://demonscrest-anime.com/core_sys/images/contents/00000032/block/00000123/00000163.jpg",
+"source": "Official site",
+"h": "f0f0f0e0e060f0d0",
+"label": "",
+"episode": 10,
+"size": [
+1500,
+844
+],
+"colour": true,
+"who": [
+"Kai Kisanuki"
+],
+"what": "Kai Kisanuki with blue hair partially covering his eye looks upward thoughtfully.",
+"shot": "close-up",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
 }
 ],
 "people": [
@@ -2173,9 +2327,10 @@
 ],
 "episodes": [
 8,
-9
+9,
+10
 ],
 "general": true,
-"next": 81,
-"updated": "2026-12-25T15:42:38Z"
+"next": 87,
+"updated": "2027-01-01T15:46:34Z"
 }

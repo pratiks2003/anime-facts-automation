@@ -1,0 +1,125 @@
+{
+"anime": "The Fledgling Demon Lord's Starter Shop",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/7JCdAr1CsSQ/maxres1.jpg",
+"source": "AniList",
+"h": "b6b6b2f2bba9a193",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Murabito"
+],
+"what": "Murabito grits his teeth in frustration while wearing a green bandana and apron.",
+"shot": "medium",
+"mood": "frustrated",
+"period": "",
+"quality": "",
+"focus": [
+0.55,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/7JCdAr1CsSQ/maxres2.jpg",
+"source": "AniList",
+"h": "2727766626273752",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Mao"
+],
+"what": "Mao grins mischievously while wearing goggles on her forehead and peeking over a fluffy black surface.",
+"shot": "close-up",
+"mood": "mischievous",
+"period": "",
+"quality": "",
+"focus": [
+0.45,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/7JCdAr1CsSQ/maxres3.jpg",
+"source": "AniList",
+"h": "f8f8ecf8f8f8f87c",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [],
+"what": "A blue-haired demon boy with pointed ears, a single horn, and facial markings looks up in surprise.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "",
+"quality": "watermark",
+"focus": [
+0.65,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/7JCdAr1CsSQ/maxresdefault.jpg",
+"source": "AniList",
+"h": "e3317579733327b6",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Mao"
+],
+"what": "Mao blushes slightly while gazing forward with wide golden eyes.",
+"shot": "close-up",
+"mood": "shy",
+"period": "",
+"quality": "text",
+"focus": [
+0.88,
+0.45
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Mao",
+"Murabito",
+"Ash",
+"Jabara",
+"Kuchi Mogura",
+"Charite"
+],
+"episodes": [
+1
+],
+"general": true,
+"next": 5,
+"updated": "2027-01-01T09:49:14Z"
+}

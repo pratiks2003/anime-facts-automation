@@ -1035,6 +1035,19 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "The Fledgling Demon Lord's Starter Shop",
+      "aliases": [
+        "Sudachi no Maoujou",
+        "Замок начинающего владыки демонов"
+      ],
+      "anilist_id": 213497,
+      "knowledge_file": "the_fledgling_demon_lord_s_starter_shop.jsonl",
+      "id_prefix": "TFDL",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

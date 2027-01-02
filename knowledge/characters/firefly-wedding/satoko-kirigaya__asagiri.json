@@ -1,0 +1,174 @@
+{
+  "anime": "Firefly Wedding",
+  "from": "Satoko Kirigaya",
+  "to": "Asagiri",
+  "episode": 12,
+  "fetched_at": "2027-01-02T15:09:32.216359+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Satoko Kirigaya",
+        "voice": [
+          {
+            "point": "She presents herself with formal care and self-control.",
+            "evidence": "Her demeanor is marked by politeness, consideration for others, and an innate kindness.",
+            "page": 1
+          },
+          {
+            "point": "She is deliberate about how she appears and speaks.",
+            "evidence": "Satoko is acutely aware of her appearance, meticulously attending to every aspect of her figure, from posture to facial expressions.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "She wants a marriage that honors her family and her father.",
+            "evidence": "Despite this, her one dream is to marry into a prestigious family and make her father proud.",
+            "page": 1
+          },
+          {
+            "point": "Her illness shapes her life and her sense of worth.",
+            "evidence": "suffers from a serious heart condition and has been told she has little time left to live.",
+            "page": 1
+          },
+          {
+            "point": "She is driven, strategic, and hard to turn aside.",
+            "evidence": "Satoko possesses exceptional intelligence and unwavering determination to achieve her goals.",
+            "page": 1
+          },
+          {
+            "point": "She carries private self-hatred and feels like a burden.",
+            "evidence": "Despite her outward confidence, Satoko harbors a profound self-loathing due to her illness.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "At first, her words of love to Shinpei are a tactic, not trust.",
+            "evidence": "Though her affection for him was initially feigned, Satoko gradually came to develop genuine feelings for him.",
+            "page": 1
+          }
+        ],
+        "quotes": []
+      },
+      {
+        "name": "Asagiri",
+        "voice": [
+          {
+            "point": "She speaks directly and resists being managed by anyone.",
+            "evidence": "Asagiri is an independent and strong-willed woman who values her freedom and dislikes being controlled by others.",
+            "page": 2
+          },
+          {
+            "point": "She often sounds playful or teasing even when she is serious.",
+            "evidence": "She is outspoken and carries herself with confidence, often speaking to others in a playful or teasing manner.",
+            "page": 2
+          },
+          {
+            "point": "She can turn bluntness into a way of pushing people forward.",
+            "evidence": "She remains blunt and harsh, but she uses that harshness to push Satoko toward her own happiness",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "Freedom and self-protection matter more to her than pleasing others.",
+            "evidence": "After years of mistreatment on Tennyo Island, she came to believe that no one would help her and that she had to protect herself.",
+            "page": 2
+          },
+          {
+            "point": "She keeps power through information, distance, and control.",
+            "evidence": "She is observant and well-informed, using her connections and knowledge of others to her advantage.",
+            "page": 2
+          },
+          {
+            "point": "She resents people who can choose a future she was denied.",
+            "evidence": "However, she harbors resentment toward those who can freely pursue their own happiness, a freedom her life on the island never allowed her.",
+            "page": 2
+          },
+          {
+            "point": "Under her guarded manner, she is bound by devotion.",
+            "evidence": "Despite her behavior, Asagiri is deeply devoted to Mitsueda and places his safety above her own.",
+            "page": 2
+          }
+        ],
+        "unsaid": [],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Satoko is sent to persuade Asagiri to accept a buyout.",
+          "evidence": "Mitsueda promises Satoko Kirigaya evidence of her stepmother Rie's crimes if she can convince Asagiri to accept a buyout.",
+          "page": 2
+        },
+        {
+          "point": "Asagiri already knows Satoko's situation and tests her instead of agreeing.",
+          "evidence": "Already aware of Satoko's illness, failed escape, and feelings for Shinpei Goto, Asagiri sees through the plan and pretends to consider it if Satoko completes a series of errands",
+          "page": 2
+        },
+        {
+          "point": "Asagiri later admits resentment toward Satoko's freedom to choose.",
+          "evidence": "she reveals that she longed for freedom and had been toying with Satoko and Shinpei out of resentment for their ability to choose their own future.",
+          "page": 2
+        },
+        {
+          "point": "The guide frames Asagiri as someone who becomes important to Satoko.",
+          "evidence": "She becomes Satoko’s confidante and ally.",
+          "page": 6
+        }
+      ],
+      "views": [
+        {
+          "point": "Asagiri sees Satoko clearly and is not fooled by her approach.",
+          "evidence": "Asagiri sees through the plan",
+          "page": 2
+        },
+        {
+          "point": "Asagiri knows Satoko is sick and emotionally tied to Shinpei.",
+          "evidence": "Already aware of Satoko's illness, failed escape, and feelings for Shinpei Goto",
+          "page": 2
+        },
+        {
+          "point": "Satoko approaches Asagiri as someone who may hold leverage over her family problem.",
+          "evidence": "Mitsueda promises Satoko Kirigaya evidence of her stepmother Rie's crimes if she can convince Asagiri to accept a buyout.",
+          "page": 2
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later reconciliation, later alliance details, later relationships, later status changes, and endgame outcomes because the pages place them after this point or do not date them to episode 12."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://firefly-wedding.fandom.com/wiki/Satoko_Kirigaya",
+      "title": "Satoko Kirigaya (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://firefly-wedding.fandom.com/wiki/Asagiri",
+      "title": "Asagiri (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Satoko%20Kirigaya",
+      "title": "Satoko Kirigaya (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Asagiri",
+      "title": "Gen Asagiri (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://fireflywedding.space/characters/satoko",
+      "title": "Satoko Kirigaya: Age, Voice & Story | Firefly Wedding"
+    },
+    {
+      "n": 6,
+      "url": "https://fireflywedding.space/characters",
+      "title": "Firefly Wedding Characters & Relationship Guide"
+    }
+  ]
+}

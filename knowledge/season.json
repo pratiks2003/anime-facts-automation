@@ -204,7 +204,7 @@
         "episode": 12,
         "thread": "[Spoilers] Even the Student Council Has Its Holes! - Episode 12 Discussion",
         "replies": 19,
-        "views": 1133,
+        "views": 1135,
         "top": [
           "It was nice man. Really want a season 2 announcement already.",
           "Very nice finish to the season. I loved the art shift when Ume and Hisako were walking together - it was like her whole world went bright and festive for a bit there. And it was ni",
@@ -263,7 +263,7 @@
         "episode": 12,
         "thread": "[Spoilers] Blue Box Season 2 – Episode 12 Discussion [FINAL]\n",
         "replies": 11,
-        "views": 414,
+        "views": 416,
         "top": [
           "It’s great to see Taiki win the tournament and humble Sazikawa, who were way too overconfident about taking the game. They’ve set up some interesting new characters for Season 3. I",
           "What a beautiful beating that presumptuous Sajikawa had. Taiki's determination snatched that sucker grin from him, replacing it with that of astonishment. After winning the tournam",
@@ -534,7 +534,7 @@
         "episode": 12,
         "thread": "[Spoilers] Full Clearing Another World under a Goddess with Zero Believers - Episode 12 Discussion",
         "replies": 9,
-        "views": 224,
+        "views": 225,
         "top": [
           "They made it kinda clear that Sofia also has a skill akin to calm mind, which she seems to have on most of the time. Makoto does not have it on nearly as much mostly because he kno",
           "The tension between Makato and Sofia makes for a great ending.",
@@ -597,7 +597,7 @@
         "episode": 13,
         "thread": "[Spoilers] Tantei wa mou, Shindeiru. Season 2 - Episode 13 Discussion",
         "replies": 1,
-        "views": 130,
+        "views": 133,
         "top": [
           "The final episode mirrors the first episode of the first season in terms of duration, which could be a sign that the adaptation ends here—and, in my opinion, that’s fine; for the m"
         ]
@@ -4480,7 +4480,7 @@
       "source": "releasetime.io (found by Exa)"
     }
   },
-  "updated_at": "2027-01-02T15:08:15+00:00",
+  "updated_at": "2027-01-02T15:40:22+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -5618,7 +5618,7 @@
     "235:1225": {
       "show": "Detective Conan",
       "episode": 1225,
-      "tried_at": "2027-01-02T00:40:55+00:00",
+      "tried_at": "2027-01-02T15:40:22+00:00",
       "searched_at": "2026-12-27T12:40:29+00:00",
       "searches": 2
     },
@@ -5693,7 +5693,7 @@
     "186541:13": {
       "show": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
       "episode": 13,
-      "tried_at": "2027-01-02T00:40:55+00:00",
+      "tried_at": "2027-01-02T15:40:22+00:00",
       "searched_at": "2026-12-29T00:40:23+00:00",
       "searches": 2,
       "facts": [],
@@ -5704,7 +5704,7 @@
     "213657:12": {
       "show": "Mission: Yozakura Family Season 2 Part 2",
       "episode": 12,
-      "tried_at": "2027-01-01T23:52:23+00:00",
+      "tried_at": "2027-01-02T15:40:22+00:00",
       "searched_at": "2026-12-28T21:40:29+00:00",
       "searches": 2,
       "facts": [],
@@ -5752,7 +5752,7 @@
     "212799:12": {
       "show": "The Seven Knights of the Marronnier Kingdom",
       "episode": 12,
-      "tried_at": "2027-01-02T00:40:55+00:00",
+      "tried_at": "2027-01-02T15:40:22+00:00",
       "searched_at": "2026-12-29T17:24:49+00:00",
       "searches": 2,
       "facts": [],
@@ -5832,7 +5832,7 @@
     "213497:1": {
       "show": "The Fledgling Demon Lord's Starter Shop",
       "episode": 1,
-      "tried_at": "2027-01-01T23:52:23+00:00",
+      "tried_at": "2027-01-02T15:40:22+00:00",
       "searched_at": "2027-01-02T12:40:46+00:00",
       "searches": 2,
       "facts": [],
@@ -5843,9 +5843,13 @@
     "203275:10": {
       "show": "Devils' Crest",
       "episode": 10,
-      "tried_at": "2027-01-02T00:40:55+00:00",
-      "searched_at": "2027-01-01T15:40:19+00:00",
-      "searches": 1
+      "tried_at": "2027-01-02T15:40:22+00:00",
+      "searched_at": "2027-01-02T15:40:22+00:00",
+      "searches": 2,
+      "facts": [],
+      "url": "https://sokuja.id/blog/demons-crest-episode-11-sub-indo/",
+      "source": "sokuja.id (found by Exa)",
+      "changes": 0
     },
     "235:1226": {
       "show": "Detective Conan",
@@ -5875,19 +5879,19 @@
     }
   },
   "last_run": {
-    "at": "2027-01-02T15:08:15+00:00",
-    "only": "Firefly Wedding",
+    "at": "2027-01-02T15:40:22+00:00",
+    "only": null,
     "ingested": {},
     "searched": [],
     "search_budget": {
       "day": "2027-01-02",
-      "used": 6
+      "used": 7
     },
     "errors": []
   },
   "search_budget": {
     "day": "2027-01-02",
-    "used": 6
+    "used": 7
   },
   "bridges": {
     "updated_at": "2027-01-01T23:52:23+00:00",

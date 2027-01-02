@@ -708,6 +708,18 @@
       "last_episode": 10,
       "last_aired_at": 1798466400,
       "finale": true,
+      "fan_talk": {
+        "episode": 10,
+        "thread": "[Spoilers] PSYREN - Episode 10 Discussion",
+        "replies": 16,
+        "views": 256,
+        "top": [
+          "it was supposed to end with 13 episodes but it was shorten to 10 because of production issues the upcoming episodes that are going to be released in March were supposed to be the l",
+          "Bad adaptation. It disappointed me although i'm not a Psyren fan. The animation quality is bad, there's cgi and only has ten eps why not twelve?",
+          "And so concludes this first, troubled season of *Psyren*—ending with two fewer episodes than originally planned. I must say that, even though the series may have started with expec",
+          "i feel like the core story of this show has quite a bit of potential even though its held back so much by how bad it looks, which is kind of a shame for a show that is so focused o"
+        ]
+      },
       "told_episode": 10,
       "latest_facts": 5,
       "beats": [
@@ -4455,7 +4467,7 @@
       "source": "kanzentv.com (found by Exa)"
     }
   },
-  "updated_at": "2027-01-02T06:40:21+00:00",
+  "updated_at": "2027-01-02T06:47:54+00:00",
   "adaptations": {
     "178083:10": {
       "show": "Tokyo Revengers: War of the Three Titans Arc",
@@ -5820,7 +5832,7 @@
     }
   },
   "last_run": {
-    "at": "2027-01-02T06:40:21+00:00",
+    "at": "2027-01-02T06:47:54+00:00",
     "only": null,
     "ingested": {},
     "searched": [],

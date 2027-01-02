@@ -1048,6 +1048,19 @@
       "genres": [],
       "active": true,
       "image_block_terms": []
+    },
+    {
+      "name": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
+      "aliases": [
+        "Odebu Akujo ni Tensei Shitara, Naze ka Last Boss Ouji-sama ni Shuuchaku Sareteimasu",
+        "When I Reincarnated as a Chubby Villainess, For Some Reason, I'm Being Relentlessly Pursued by the Final Boss Prince!"
+      ],
+      "anilist_id": 207782,
+      "knowledge_file": "the_final_boss_prince_is_somehow_obsessed_with_the_chubby_villainess_reincarnated_me.jsonl",
+      "id_prefix": "TFBP",
+      "genres": [],
+      "active": true,
+      "image_block_terms": []
     }
   ]
 }

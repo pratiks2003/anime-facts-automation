@@ -1,0 +1,949 @@
+{
+"anime": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
+"pictures": [
+{
+"id": "p1",
+"url": "https://i.ytimg.com/vi/FTug94f5v68/maxres1.jpg",
+"source": "AniList",
+"h": "c6e2e2e2e0e49899",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Celine Eldred smiles happily with a yellow rose blooming in front of her.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.48,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p2",
+"url": "https://i.ytimg.com/vi/FTug94f5v68/maxres2.jpg",
+"source": "AniList",
+"h": "3c44662e24243218",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Celine Eldred blushes warmly with her eyes closed in relief and happiness.",
+"shot": "close-up",
+"mood": "romantic",
+"period": "",
+"quality": "",
+"focus": [
+0.38,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p3",
+"url": "https://i.ytimg.com/vi/FTug94f5v68/maxres3.jpg",
+"source": "AniList",
+"h": "0000000880820191",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Wilfred Percival"
+],
+"what": "Wilfred Percival glares darkly with piercing yellow eyes.",
+"shot": "close-up",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.65,
+0.32
+],
+"described": true,
+"named": true
+},
+{
+"id": "p4",
+"url": "https://i.ytimg.com/vi/FTug94f5v68/maxresdefault.jpg",
+"source": "AniList",
+"h": "ab2474b484a4e448",
+"label": "",
+"episode": null,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Celine Eldred",
+"Wilfred Percival"
+],
+"what": "Wilfred Percival cups Celine Eldred's blushing cheek as he leans in close.",
+"shot": "close-up",
+"mood": "romantic",
+"period": "",
+"quality": "text",
+"focus": [
+0.65,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p5",
+"url": "https://shikimori.io/system/screenshots/original/44cd89b98f143383d13ad1d5e85d7a4fcb9818d3.webp",
+"source": "Shikimori",
+"h": "04042561e1e36b53",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Wilfred Percival"
+],
+"what": "Wilfred Percival stares out from under a dark hood with glowing yellow eyes.",
+"shot": "close-up",
+"mood": "dark",
+"period": "",
+"quality": "",
+"focus": [
+0.52,
+0.42
+],
+"described": true,
+"named": true
+},
+{
+"id": "p6",
+"url": "https://shikimori.io/system/screenshots/original/143b40669bf4615d89753fec0972f87ef21b9f81.webp",
+"source": "Shikimori",
+"h": "9098383c3a391c1b",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Celine Eldred sits on a sofa holding an open book and smiling.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.32,
+0.46
+],
+"described": true,
+"named": true
+},
+{
+"id": "p7",
+"url": "https://shikimori.io/system/screenshots/original/98f75ab45a1c3e8f90695323711e57c00f269cab.webp",
+"source": "Shikimori",
+"h": "7b0c92c67370f08c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "Exterior view of an opulent white mansion with blue roofs under a clear sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p8",
+"url": "https://shikimori.io/system/screenshots/original/788fa35bbb267b5ffd613b819faada26aded8456.webp",
+"source": "Shikimori",
+"h": "5d1c1d0d364ef1f1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Young chubby Celine Eldred stands with her hands pressed against a full-length mirror.",
+"shot": "medium",
+"mood": "shocked",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.87,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p9",
+"url": "https://shikimori.io/system/screenshots/original/3b609788bce680aea049c064628725b416eb7341.webp",
+"source": "Shikimori",
+"h": "0200d8d89c94c4c2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A sick young woman lies unconscious in a hospital bed wearing an oxygen mask.",
+"shot": "medium",
+"mood": "sad",
+"period": "prologue",
+"quality": "",
+"focus": [
+0.42,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p10",
+"url": "https://shikimori.io/system/screenshots/original/fb3bd39728fdc67d037839a3a211218c729558fe.webp",
+"source": "Shikimori",
+"h": "ccc4d5d3ed693068",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Young chubby Celine Eldred clutches her cheeks in utter shock.",
+"shot": "medium",
+"mood": "shocked",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.38,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p11",
+"url": "https://shikimori.io/system/screenshots/original/7d317a60bf9008889624f5f722a02c949a0d64e6.webp",
+"source": "Shikimori",
+"h": "f0f0e8e8e8c8c6cc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Young chubby Celine Eldred enthusiastically stuffs food into her mouth.",
+"shot": "medium",
+"mood": "funny",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.62,
+0.35
+],
+"described": true,
+"named": true
+},
+{
+"id": "p12",
+"url": "https://shikimori.io/system/screenshots/original/c93fdcb34f25de359838959572f5d0d7c76f13a2.webp",
+"source": "Shikimori",
+"h": "30747070707070f1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Young Celine Eldred looks on in profile with wide, surprised eyes.",
+"shot": "close-up",
+"mood": "surprised",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.88,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p13",
+"url": "https://shikimori.io/system/screenshots/original/56a6efb2ab2b3f94f6c36d4dcf42010ca1181f73.webp",
+"source": "Shikimori",
+"h": "3838f8f8f4dcd490",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "A chibi young Celine Eldred throws an angry tantrum while two maids cry in panic.",
+"shot": "group",
+"mood": "funny",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.55,
+0.3
+],
+"described": true,
+"named": true
+},
+{
+"id": "p14",
+"url": "https://shikimori.io/system/screenshots/original/ac3ecba331eb294ffa7bb7de3f062e5180441483.webp",
+"source": "Shikimori",
+"h": "3919193f3e373537",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Adele",
+"Louis"
+],
+"what": "Louis and Adele gaze lovingly at each other surrounded by sparkling light.",
+"shot": "medium",
+"mood": "romantic",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p15",
+"url": "https://shikimori.io/system/screenshots/original/baf6ee2e974e298092d383e219f19e0e8fd5ceef.webp",
+"source": "Shikimori",
+"h": "9080c1c0c0189092",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A hospitalized girl sits looking out the window at a sunset with a book on her table.",
+"shot": "medium",
+"mood": "calm",
+"period": "prologue",
+"quality": "",
+"focus": [
+0.72,
+0.45
+],
+"described": true,
+"named": true
+},
+{
+"id": "p16",
+"url": "https://shikimori.io/system/screenshots/original/6227bf1d43cfd8717187bd655ff22c5ecc70851c.webp",
+"source": "Shikimori",
+"h": "c6c0d0e2e6f6e6f4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Young chubby Celine Eldred charges furiously forward enveloped in a fiery red aura.",
+"shot": "medium",
+"mood": "determined",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.8,
+0.28
+],
+"described": true,
+"named": true
+},
+{
+"id": "p17",
+"url": "https://shikimori.io/system/screenshots/original/eef5b0f174407290e2cf5291a33dfc87e906e1d2.webp",
+"source": "Shikimori",
+"h": "13b7f7f7ceccccc8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Young chubby Celine Eldred runs through a garden path, sweating and exhausted.",
+"shot": "wide",
+"mood": "exhausted",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.5,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p18",
+"url": "https://shikimori.io/system/screenshots/original/fe7131c242b231c535ee23964d4d26df0f10104e.webp",
+"source": "Shikimori",
+"h": "c8f3f0f0f1909ece",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Young Celine Eldred wipes sweat from her forehead and smiles with satisfaction.",
+"shot": "close-up",
+"mood": "happy",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.55,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p19",
+"url": "https://shikimori.io/system/screenshots/original/aeca68da3a6566c81ff05c6f9247710780b877c2.webp",
+"source": "Shikimori",
+"h": "e4244767733371e1",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Adele",
+"Celine Eldred"
+],
+"what": "Young Celine Eldred stands on a path watching Adele walk by in the garden.",
+"shot": "wide",
+"mood": "calm",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.73,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p20",
+"url": "https://shikimori.io/system/screenshots/original/a97f0879af916539c4a3ae5bf0997f04c1e810b5.webp",
+"source": "Shikimori",
+"h": "b9717171b3b2b2b2",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A noble family sits around a lavishly set dining table in a grand hall.",
+"shot": "setting",
+"mood": "formal",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p21",
+"url": "https://shikimori.io/system/screenshots/original/b8f53d9809605780395ea49ea95947120bd1f7e8.webp",
+"source": "Shikimori",
+"h": "e9e9dcdc8e0e48cc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Young Celine Eldred sits before a tiny piece of meat served on a large white plate.",
+"shot": "object",
+"mood": "funny",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.5,
+0.65
+],
+"described": true,
+"named": true
+},
+{
+"id": "p22",
+"url": "https://shikimori.io/system/screenshots/original/8d0b405251ea08ae089317357d1919d29a2965f7.webp",
+"source": "Shikimori",
+"h": "8e8c8e96961333b3",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A stern dark-haired nobleman sits at the dining table with his hands clasped.",
+"shot": "medium",
+"mood": "tense",
+"period": "",
+"quality": "",
+"focus": [
+0.48,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p23",
+"url": "https://shikimori.io/system/screenshots/original/132faa6931aefa551cdfe87ab03346886ecf3a29.webp",
+"source": "Shikimori",
+"h": "e0e0f0e0f4b1a3d6",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Close-up of young Celine Eldred's chubby chin and a flower-shaped silver necklace.",
+"shot": "close-up",
+"mood": "calm",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.55,
+0.7
+],
+"described": true,
+"named": true
+},
+{
+"id": "p24",
+"url": "https://shikimori.io/system/screenshots/original/43053320d4e489453cac1102fc8451942ed45a89.webp",
+"source": "Shikimori",
+"h": "d39399b9b89a9cec",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Adele",
+"Celine Eldred"
+],
+"what": "Adele clasps her hands in awe while young Celine Eldred laughs joyfully behind her.",
+"shot": "medium",
+"mood": "happy",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.4,
+0.5
+],
+"described": true,
+"named": true
+},
+{
+"id": "p25",
+"url": "https://shikimori.io/system/screenshots/original/f315d6b0f4511a4c053493e50ce86df4515712b1.webp",
+"source": "Shikimori",
+"h": "d3b396b6b1f5d5d4",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Louis"
+],
+"what": "Young Louis stands outdoors in formal attire looking forward calmly.",
+"shot": "medium",
+"mood": "calm",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p26",
+"url": "https://shikimori.io/system/screenshots/original/0b69c1977955bb843bccfabe2ea278e1ebac8b1d.webp",
+"source": "Shikimori",
+"h": "cccccec686878f89",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Louis"
+],
+"what": "Louis poses gracefully in a fur-trimmed coat surrounded by sparkling light.",
+"shot": "medium",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.48,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p27",
+"url": "https://shikimori.io/system/screenshots/original/2ffedf995ce6acfb34cb18fa02afb9acf8957238.webp",
+"source": "Shikimori",
+"h": "7372727272766060",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A silver-haired man wearing spectacles adjusts the frame with his hand.",
+"shot": "medium",
+"mood": "serious",
+"period": "",
+"quality": "",
+"focus": [
+0.62,
+0.38
+],
+"described": true,
+"named": true
+},
+{
+"id": "p28",
+"url": "https://shikimori.io/system/screenshots/original/c00dbd3a66c90c3d98ec6d42150bb81b24d2f247.webp",
+"source": "Shikimori",
+"h": "eace9632b296cccc",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A short-haired maid smiles warmly with closed eyes.",
+"shot": "close-up",
+"mood": "happy",
+"period": "",
+"quality": "",
+"focus": [
+0.5,
+0.4
+],
+"described": true,
+"named": true
+},
+{
+"id": "p29",
+"url": "https://shikimori.io/system/screenshots/original/0fcb0040ad737182c80fc502a8b96511e21bff3d.webp",
+"source": "Shikimori",
+"h": "2ad3d36a733b5ad8",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "A palace tower stands against a warm orange sunset sky.",
+"shot": "setting",
+"mood": "calm",
+"period": "",
+"quality": "",
+"focus": [
+0.75,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p30",
+"url": "https://shikimori.io/system/screenshots/original/a8ff214494775436484b97d8f9851f17e78558e4.webp",
+"source": "Shikimori",
+"h": "cbc8c9694d5575c9",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [],
+"what": "An unconscious boy lies in bed as dark curse markings spread across his neck and chest.",
+"shot": "close-up",
+"mood": "tense",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.5,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p31",
+"url": "https://shikimori.io/system/screenshots/original/e5a5b69bd09b4b9947eecc60c12f3d3a289e8670.webp",
+"source": "Shikimori",
+"h": "2aababd8de6c2831",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "A doctor examines a bedridden boy while young Celine Eldred watches anxiously.",
+"shot": "medium",
+"mood": "tense",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.75,
+0.52
+],
+"described": true,
+"named": true
+},
+{
+"id": "p32",
+"url": "https://shikimori.io/system/screenshots/original/f8af04f073ca6a7745fd610b5c11e1b05d7b9b47.webp",
+"source": "Shikimori",
+"h": "cfc6c6cec6763038",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "A mustachioed doctor and young Celine Eldred look on with serious, worried expressions.",
+"shot": "medium",
+"mood": "tense",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.4,
+0.48
+],
+"described": true,
+"named": true
+},
+{
+"id": "p33",
+"url": "https://shikimori.io/system/screenshots/original/f791fb4100c5f99839b984fbb15ac9c3426fc612.webp",
+"source": "Shikimori",
+"h": "91d9c1020e64f676",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Young Celine Eldred flails helplessly among a huge mound of colorful dresses on a bed.",
+"shot": "medium",
+"mood": "funny",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.8,
+0.8
+],
+"described": true,
+"named": true
+},
+{
+"id": "p34",
+"url": "https://shikimori.io/system/screenshots/original/8723582f45f8f997e03e3814de49ab306a0e6349.webp",
+"source": "Shikimori",
+"h": "8b89bbbbabec7c7c",
+"label": "",
+"episode": null,
+"size": [
+1920,
+1080
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Young Celine Eldred in a long white pinafore dress talks with a maid in her bedroom.",
+"shot": "medium",
+"mood": "calm",
+"period": "childhood",
+"quality": "",
+"focus": [
+0.68,
+0.62
+],
+"described": true,
+"named": true
+},
+{
+"id": "p35",
+"url": "https://img.youtube.com/vi/EB8n8bVi0oU/maxresdefault.jpg",
+"source": "Official site",
+"h": "e5e1f9f9d9da4ee6",
+"label": "",
+"episode": 1,
+"size": [
+1280,
+720
+],
+"colour": true,
+"who": [
+"Celine Eldred"
+],
+"what": "Young chubby Celine Eldred blushes and pouts resolutely with clenched fists.",
+"shot": "close-up",
+"mood": "determined",
+"period": "childhood",
+"quality": "text",
+"focus": [
+0.66,
+0.45
+],
+"described": true,
+"named": true
+}
+],
+"people": [
+"Celine Eldred",
+"Wilfred Percival",
+"Adele",
+"Louis",
+"Richard"
+],
+"episodes": [
+1
+],
+"general": true,
+"next": 36,
+"updated": "2027-01-02T09:44:04Z"
+}

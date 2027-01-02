@@ -1,0 +1,221 @@
+{
+  "anime": "Naruto: Shippuden",
+  "from": "Shisui Uchiha",
+  "to": "Itachi Uchiha",
+  "episode": null,
+  "fetched_at": "2027-01-02T02:52:12.846131+00:00",
+  "file": {
+    "characters": [
+      {
+        "name": "Shisui Uchiha",
+        "voice": [
+          {
+            "point": "He speaks without arrogance and will correct people plainly when needed.",
+            "evidence": "He was never arrogant about his own talent or accomplishments, yet was not above telling others when they made mistakes.",
+            "page": 1
+          },
+          {
+            "point": "He weighs situations from more than one angle instead of clinging to one ideal.",
+            "evidence": "At the same time, he was open-minded, never stubbornly believing in one ideal solely and strove to see that unique nature of current situation before him.",
+            "page": 1
+          },
+          {
+            "point": "He notices what others feel and picks up small details fast.",
+            "evidence": "He was also shown to be very perceptive and intuitive even from a young age, able to see through the emotional nature of others and likewise able to notice the smallest details around him.",
+            "page": 1
+          },
+          {
+            "point": "He teaches a shinobi code built on sacrifice and working from the shadows.",
+            "evidence": "Shisui taught Itachi that \"self-sacrifice… a nameless shinobi who protects peace from within its shadow…\" was the true mark of a shinobi.",
+            "page": 1
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants peace between clan and village, even if he must act from the shadows.",
+            "evidence": "Shisui’s motivations were deeply rooted in his desire to protect the village and maintain peace.",
+            "page": 5
+          },
+          {
+            "point": "He carries guilt over letting a friend die out of envy and treats himself like a murderer.",
+            "evidence": "The guilt of what he had done led Shisui to consider himself a murderer, causing him to awaken his Mangekyō Sharingan,",
+            "page": 1
+          },
+          {
+            "point": "He is devoted to both the Uchiha and Konoha, even when those loyalties clash.",
+            "evidence": "Although Shisui was devoted to his clan, he was equally devoted to the well-being of his village, a trait his own clan was apparently ignorant of.",
+            "page": 1
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He sees Itachi as a younger brother and cares for him with protective warmth.",
+            "evidence": "Shisui came to care for Itachi very much; in fact, he was like a big brother to Itachi.",
+            "page": 1
+          },
+          {
+            "point": "He trusts Itachi with matters tied to peace and the village's future.",
+            "evidence": "Fearing that Danzō was right in Shisui's inability to stop the Uchiha's revolt and that the elder would continue to pursue his left eye as well, Shisui entrusted it to Itachi, telling him to protect both the village and the Uchiha name.",
+            "page": 1
+          }
+        ],
+        "quotes": [
+          {
+            "point": "self-sacrifice… a nameless shinobi who protects peace from within its shadow…",
+            "evidence": "Shisui taught Itachi that \"self-sacrifice… a nameless shinobi who protects peace from within its shadow…\" was the true mark of a shinobi.",
+            "page": 1
+          }
+        ]
+      },
+      {
+        "name": "Itachi Uchiha",
+        "voice": [
+          {
+            "point": "He speaks in a calm, responsible, measured way and tries to be accurate.",
+            "evidence": "From a young age, Itachi was calm and responsible, showing noticeable maturity for his age and insight on how to deal with every situation.",
+            "page": 2
+          },
+          {
+            "point": "He is not boastful and does not underestimate people.",
+            "evidence": "Never arrogant about his own abilities nor underestimating others, most things he said would be unbiased and accurate.",
+            "page": 2
+          },
+          {
+            "point": "He thinks before speaking, observing from a distance to understand first.",
+            "evidence": "He lived at a distance, observing individuals and ideas without getting directly involved so that he could fully understand them.",
+            "page": 2
+          },
+          {
+            "point": "He can come off awkward even when he means well.",
+            "evidence": "Ultimately, this made Itachi socially awkward, as despite his kind attitude, he struggled to relate to and get close with others.",
+            "page": 2
+          }
+        ],
+        "core": [
+          {
+            "point": "He wants to end fighting and was pushed toward pacifism by war trauma.",
+            "evidence": "The death and destruction he experienced at such a young age traumatised Itachi and made him a pacifist,",
+            "page": 2
+          },
+          {
+            "point": "He trains relentlessly because he wants to be useful to others.",
+            "evidence": "He trained tirelessly to improve himself as quickly as he could and subjected himself to all of the shinobi life's inconveniences without complaint for the simple motivation of being useful to others.",
+            "page": 2
+          },
+          {
+            "point": "He thinks beyond clan pride and values the bigger picture.",
+            "evidence": "though he loved his family and wanted the best for them, he knew there were more important things than the Uchiha's personal aspirations.",
+            "page": 2
+          },
+          {
+            "point": "He quietly aims for the village's highest role but keeps it private.",
+            "evidence": "Itachi's dream was to become Hokage, though he kept it hidden from others.",
+            "page": 2
+          }
+        ],
+        "unsaid": [
+          {
+            "point": "He sees Shisui as an older-brother figure, not only a comrade.",
+            "evidence": "Shisui was the best friend of Itachi Uchiha; in fact, Itachi thought of him as an older brother.",
+            "page": 3
+          },
+          {
+            "point": "He is drawn to Shisui as a moral guide and closest bond.",
+            "evidence": "Masashi Kishimoto showcased Shisui as the only person who was extremely close to Itachi, nearly considered his best friend by many fans.",
+            "page": 6
+          }
+        ],
+        "quotes": []
+      }
+    ],
+    "pair": {
+      "moments": [
+        {
+          "point": "Shisui met Itachi when Itachi was five, and they became best friends with a brother-like bond.",
+          "evidence": "A year later, he met a 5-year-old Itachi Uchiha, whom he became best friends with and formed a brother-like bond.",
+          "page": 1
+        },
+        {
+          "point": "They trained together and taught each other new tricks as they grew close.",
+          "evidence": "Soon, the two became best friends, forming a brother-like bond as they continued to teach the other new tricks.",
+          "page": 2
+        },
+        {
+          "point": "Shisui was told to monitor Itachi because Itachi's Anbu role mattered to the clan's future.",
+          "evidence": "When Itachi began to act oddly, Shisui was instructed by the Konoha Military Police Force to monitor Itachi because the younger Uchiha's position in Anbu was instrumental to the Uchiha's future status in Konoha.",
+          "page": 1
+        },
+        {
+          "point": "In the anime, Shisui taught Itachi to build his own morals from different viewpoints.",
+          "evidence": "After having driven out the Root ninja, Itachi learned from Shisui about having his own sense of morals from various viewpoints instead of one.",
+          "page": 2
+        },
+        {
+          "point": "Shisui acted like a big brother to Itachi and shaped his idea of what a shinobi is.",
+          "evidence": "Shisui taught Itachi that \"self-sacrifice… a nameless shinobi who protects peace from within its shadow…\" was the true mark of a shinobi.",
+          "page": 1
+        },
+        {
+          "point": "Their bond is described as a strong brotherhood by outside commentary.",
+          "evidence": "Despite being viewed as terrifying enemies, Itachi and Shisui were very close comrades who shared a strong brotherhood bond in the eyes of many fans.",
+          "page": 6
+        }
+      ],
+      "views": [
+        {
+          "point": "Shisui sees Itachi as someone he must protect and guide like a younger brother.",
+          "evidence": "Shisui came to care for Itachi very much; in fact, he was like a big brother to Itachi.",
+          "page": 1
+        },
+        {
+          "point": "Shisui sympathizes with Itachi when others in the clan do not.",
+          "evidence": "Unbeknownst to the clan, Shisui in reality sympathised with Itachi, not wanting the Uchiha to go to war with the village.",
+          "page": 1
+        },
+        {
+          "point": "Itachi sees Shisui as an older brother, not just a friend.",
+          "evidence": "Shisui was the best friend of Itachi Uchiha; in fact, Itachi thought of him as an older brother.",
+          "page": 3
+        },
+        {
+          "point": "Itachi takes Shisui as a model for ideals and goals.",
+          "evidence": "According to Itachi, he and Naruto Uzumaki hold similar ideals and goals. Shisui also gr",
+          "page": 1
+        }
+      ]
+    },
+    "cut_for_spoilers": "I left out later deaths, motive reveals, Akatsuki-era material, and post-massacre judgments because the request gives no episode and several pages include events clearly beyond earlier anime material."
+  },
+  "pages": [
+    {
+      "n": 1,
+      "url": "https://naruto.fandom.com/wiki/Shisui_Uchiha",
+      "title": "Shisui Uchiha (fan wiki)"
+    },
+    {
+      "n": 2,
+      "url": "https://naruto.fandom.com/wiki/Itachi_Uchiha",
+      "title": "Itachi Uchiha (fan wiki)"
+    },
+    {
+      "n": 3,
+      "url": "https://anilist.co/search/characters?search=Shisui%20Uchiha",
+      "title": "Shisui Uchiha (AniList)"
+    },
+    {
+      "n": 4,
+      "url": "https://anilist.co/search/characters?search=Itachi%20Uchiha",
+      "title": "Itachi Uchiha (AniList)"
+    },
+    {
+      "n": 5,
+      "url": "https://fandorable.com/anime/naruto/characters-naruto/shisui-uchiha",
+      "title": "Shisui Uchiha (Character) - Naruto - Fandorable"
+    },
+    {
+      "n": 6,
+      "url": "https://fandomwire.com/its-not-the-typical-uchiha-bond-naruto-fans-know-shisuis-obsession-with-itachi-has-a-way-deeper-meaning-than-everyone-thinks",
+      "title": "\"It's Not the Typical Uchiha Bond\": Naruto Fans Know Shisui's Obsession With Itachi Has a Way Deeper Meaning Than Everyone Thinks"
+    }
+  ]
+}
